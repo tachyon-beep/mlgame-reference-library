@@ -47,9 +47,26 @@ async function print() {
           }
         }
       }
+      for (const folio of document.querySelectorAll('.print-topics li > .folio')) {
+        const row = folio.parentElement;
+        if (folio.scrollWidth > folio.clientWidth + 1 ||
+            folio.getBoundingClientRect().right > row.getBoundingClientRect().right + 1) {
+          issues.push('Clipped topic folio: ' + row.textContent);
+        }
+      }
+      for (const list of document.querySelectorAll('p.refs')) {
+        const label = list.querySelector('strong');
+        if (label?.innerText !== 'Related rules · Book pages') issues.push('Missing related-rule list label');
+        for (const link of list.querySelectorAll('a')) {
+          const folio = link.querySelector('[data-folio]');
+          if (!folio || '#' + folio.dataset.folio !== link.hash || !/^\d+$/.test(folio.innerText)) {
+            issues.push('Missing or mismatched related-rule locator: ' + link.innerText);
+          }
+        }
+      }
       return issues;
     });
-    if (problems.length) throw new Error(problems.length + ' table layout issues: ' + problems.slice(0, 12).join(' / '));
+    if (problems.length) throw new Error(problems.length + ' print layout issues: ' + problems.slice(0, 12).join(' / '));
     await page.pdf({path: output, preferCSSPageSize: true, printBackground: true,
       tagged: true, outline: true, timeout: 600000});
   } finally {

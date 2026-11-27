@@ -11,7 +11,7 @@ h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-
 @page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
 @page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
-@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+@media print{.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
 .series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
 @media print{:root{background:white}}
 
@@ -21,7 +21,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 @media print{
   .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
   .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
-  .print-topics .folio{min-width:4ch}
+  .print-topics li>a{min-width:0}
+  .print-topics .folio{flex:none;white-space:nowrap}
   caption{break-after:avoid}
 }
 
@@ -29,6 +30,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 .reference-table caption{color:var(--green);font-size:.98em}
 .fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
 .fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.fields col:first-child{width:28%}
+.reference-table .table-context th{width:auto;text-align:left;border-bottom:0;background:white;color:var(--green)}
 .roles th:first-child{width:34%}.roles th:last-child{width:19%}
 .faces th:first-child{width:12%}.faces th:last-child{width:18%}
 .cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
@@ -56,14 +59,64 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 @media print{[id="01-battle--play-one-round"]{break-before:page}}
 
 .deployment svg{width:78mm;font-size:2.2px}
-@media print{.glossary-entry,.replay-step{break-inside:avoid}}
+@media print{.glossary-entry,.replay-step,.boundary-examples{break-inside:avoid}}
 .deck-lookup,.glossary-finder{table-layout:fixed}
 .deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
 .glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
 @media print{.faces{break-inside:avoid}}
 
 @media print{[id="appendix-d-example--fixed-replay"]{break-before:page}.play-step{break-inside:avoid}.play-step .print-topics ul{margin-block:.4em .8em}}
-</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html">Contents</a> <a href="appendix-c-encounters.html">Previous</a></div></nav><main><article id="appendix-d-example"><header class="chapter"><div class="number">Appendix D</div><h1>Worked battle</h1></header><p>A playable instance of the board-presence scenario. Coordinates, decisions and dice below are original example inputs. Use the cited procedures with other legal choices and fresh rolls to play another battle.</p>
+
+h4:has(+.identifier){margin-bottom:.25em}
+h4+.identifier{margin-top:0;border-bottom:0;padding-bottom:0}
+@media print{
+  h4+.identifier,.table-intro{break-after:avoid}
+  p:has(>strong:only-child):has(+ul){break-after:avoid}
+}
+
+/* Front matter */
+.cover .series{display:block;font:600 1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:.015em}
+.cover .series strong{margin-right:.25em}
+.titleblock .purpose{max-width:34em;margin-top:1.3em;font:1.1rem/1.45 "Source Serif 4","Liberation Serif",serif}
+.cover .imprint{display:flex;justify-content:flex-start;gap:3em;flex-wrap:wrap;margin-top:0}
+.imprint dt,.directory-heading .column-label{font:600 .86rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.imprint dd{margin:.3em 0 0;font:1rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.book-directory .directory-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+.book-directory h3{margin:.7em 0 .3em}
+.book-directory ul{list-style:none;padding:0;margin:.3em 0 .8em}
+.book-directory li{font:1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;padding:.28em 0}
+#contents .book-directory li a{display:flex;gap:.7em;align-items:baseline}
+#contents .book-directory a:has(.folio)::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.citation{break-inside:avoid}
+@media print{
+  #contents .book-directory li{display:block;font:10.5pt/1.35 "Source Sans 3","Liberation Sans",sans-serif}
+  #contents h2{margin:.2em 0 .5em;font-size:23pt}
+  #contents h2[id$="open-board"]{break-before:page}
+  #contents h2[id$="read-a-rule"]{font-size:17pt;margin-top:.8em}
+  #contents .reference-table{table-layout:fixed}
+  #contents .reference-table th:first-child{width:20%}
+  #contents .reference-table th:last-child{width:29%}
+  .book-directory .folio{font-size:9pt}
+  .cover .series{font-size:12pt}
+  .cover .purpose{font-size:13pt}
+}
+
+.attack-ratings,.attack-properties {font-variant-numeric:tabular-nums}
+.attack-ratings :is(td,th):nth-child(n+5),.attack-ratings :is(td,th):nth-child(2),
+.attack-properties :is(td,th):nth-child(2) {text-align:right}
+@media print {
+  .attack-ratings :is(th,td) {padding-inline:.31em}
+  .attack-properties th:first-child {width:16%}
+  .attack-properties th:nth-child(2) {width:9%}
+}
+
+.deployment-coordinates :is(th,td):not(:first-child) {text-align:right}
+
+@media print, (min-width: 700px) {
+  .deployment-setup {display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; break-inside:avoid}
+  .deployment-setup .table-wrap,.deployment-setup figure {margin:.5em 0}
+}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html#directory">Contents</a> <a href="appendix-c-encounters.html">Previous</a></div></nav><main><article id="appendix-d-example"><header class="chapter"><div class="number">Appendix D</div><h1>Worked battle</h1></header><p>A playable instance of the board-presence scenario. Coordinates, decisions and dice below are original example inputs. Use the cited procedures with other legal choices and fresh rolls to play another battle.</p>
 <p>To reproduce the result, set up both crews, <a href="appendix-d-example.html#deployment">deploy them</a>, then follow the <a href="appendix-d-example.html#fixed-replay">fixed replay</a>. For a fresh game with the same position, use the <a href="appendix-d-example.html#play-sequence">play sequence</a> with your own choices and rolls.</p>
 <h2>Set up the crews</h2>
 <p>Each side fields ten eligible ordinary line members from an already formed roster. The commander stays off-board. The example begins at crew selection; funding and recruitment are a separate procedure.</p>
@@ -75,12 +128,14 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <p>Source pp. 6, 57, 66, 87, 101, 102, 325, 326, 327, 337, 419.</p>
 <h2 id="deployment">Deploy the crews</h2>
 <p>Measure from the lower-left corner of the plan. The x-coordinate increases to the right and y increases upward.</p>
-<figure class="deployment">
-    <svg viewBox="-1 -5 50 54" role="img" aria-label="Starting positions of both crews and the two objectives. Exact coordinates follow in the board table." xmlns="http://www.w3.org/2000/svg">
+<div class="deployment-setup"><figure class="deployment">
+    <svg viewBox="-1 -5 50 54" role="img" aria-label="Starting positions of both crews and the two objectives. The unit and objective tables give exact coordinates." xmlns="http://www.w3.org/2000/svg">
     <rect width="48" height="48" fill="none" stroke="currentColor" stroke-width=".25"/>
     <path d="M 24 0 v 48" stroke="currentColor" stroke-width=".2" stroke-dasharray="1 1"/>
     <text x="10" y="-1.5" text-anchor="middle">A</text><text x="8.2" y="44.95" text-anchor="end">A1</text><circle cx="10" cy="44.25" r="0.5"/><text x="8.2" y="40.45" text-anchor="end">A2</text><circle cx="10" cy="39.75" r="0.5"/><text x="8.2" y="35.95" text-anchor="end">A3</text><circle cx="10" cy="35.25" r="0.5"/><text x="8.2" y="31.45" text-anchor="end">A4</text><circle cx="10" cy="30.75" r="0.5"/><text x="8.2" y="26.95" text-anchor="end">A5</text><circle cx="10" cy="26.25" r="0.5"/><text x="8.2" y="22.45" text-anchor="end">A6</text><circle cx="10" cy="21.75" r="0.5"/><text x="8.2" y="17.95" text-anchor="end">A7</text><circle cx="10" cy="17.25" r="0.5"/><text x="8.2" y="13.45" text-anchor="end">A8</text><circle cx="10" cy="12.75" r="0.5"/><text x="8.2" y="8.95" text-anchor="end">A9</text><circle cx="10" cy="8.25" r="0.5"/><text x="8.2" y="4.45" text-anchor="end">A10</text><circle cx="10" cy="3.75" r="0.5"/><text x="39" y="-1.5" text-anchor="middle">B</text><text x="37.2" y="44.95" text-anchor="end">B1</text><circle cx="39" cy="44.25" r="0.5"/><text x="37.2" y="40.45" text-anchor="end">B2</text><circle cx="39" cy="39.75" r="0.5"/><text x="37.2" y="35.95" text-anchor="end">B3</text><circle cx="39" cy="35.25" r="0.5"/><text x="37.2" y="31.45" text-anchor="end">B4</text><circle cx="39" cy="30.75" r="0.5"/><text x="37.2" y="26.95" text-anchor="end">B5</text><circle cx="39" cy="26.25" r="0.5"/><text x="37.2" y="22.45" text-anchor="end">B6</text><circle cx="39" cy="21.75" r="0.5"/><text x="37.2" y="17.95" text-anchor="end">B7</text><circle cx="39" cy="17.25" r="0.5"/><text x="37.2" y="13.45" text-anchor="end">B8</text><circle cx="39" cy="12.75" r="0.5"/><text x="37.2" y="8.95" text-anchor="end">B9</text><circle cx="39" cy="8.25" r="0.5"/><text x="37.2" y="4.45" text-anchor="end">B10</text><circle cx="39" cy="3.75" r="0.5"/><rect x="23.5" y="37.0" width="1" height="1"/><rect x="23.5" y="10.0" width="1" height="1"/></svg>
-    <figcaption>Initial deployment, viewed from above. A faces right and B faces left. Circles mark bases and squares mark objectives. Unit numbers increase up the board from the lower-left origin.</figcaption></figure><div class="table-wrap"><table class="reference-table fields"><caption>Board</caption><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Board dimensions</td><td>48 × 48 inches</td></tr><tr><td>Dividing line</td><td>x = 24 inches</td></tr><tr><td>Base diameter</td><td>1 inch</td></tr><tr><td>Base centres · x (inches)</td><td>A = 10 · B = 39</td></tr><tr><td>Base centres · y (inches), in unit-number order</td><td>3.75, 8.25, 12.75, 17.25, 21.75, 26.25, 30.75, 35.25, 39.75, 44.25</td></tr><tr><td>Facing at deployment</td><td>A = positive x · B = negative x</td></tr><tr><td>Objective centres · (x, y) in inches</td><td>(24, 10.5), (24, 37.5)</td></tr></tbody></table></div>
+    <figcaption>Initial deployment, viewed from above. A faces right and B faces left. Circles mark bases and squares mark objectives. Unit numbers increase up the board from the lower-left origin.</figcaption></figure><div class="table-wrap"><table class="reference-table fields"><caption>Board</caption><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Board dimensions</td><td>48 × 48 inches</td></tr><tr><td>Dividing line</td><td>x = 24 inches</td></tr><tr><td>Base diameter</td><td>1 inch</td></tr><tr><td>Facing at deployment</td><td>A = positive x · B = negative x</td></tr></tbody></table></div></div>
+<div class="table-wrap"><table class="reference-table deployment-coordinates"><caption>Base centres from the lower-left corner, in inches</caption><thead><tr><th scope="col">Unit pair</th><th scope="col">Side A · x</th><th scope="col">Side B · x</th><th scope="col">Shared y</th></tr></thead><tbody><tr><td>A1 and B1</td><td>10</td><td>39</td><td>3.75</td></tr><tr><td>A2 and B2</td><td>10</td><td>39</td><td>8.25</td></tr><tr><td>A3 and B3</td><td>10</td><td>39</td><td>12.75</td></tr><tr><td>A4 and B4</td><td>10</td><td>39</td><td>17.25</td></tr><tr><td>A5 and B5</td><td>10</td><td>39</td><td>21.75</td></tr><tr><td>A6 and B6</td><td>10</td><td>39</td><td>26.25</td></tr><tr><td>A7 and B7</td><td>10</td><td>39</td><td>30.75</td></tr><tr><td>A8 and B8</td><td>10</td><td>39</td><td>35.25</td></tr><tr><td>A9 and B9</td><td>10</td><td>39</td><td>39.75</td></tr><tr><td>A10 and B10</td><td>10</td><td>39</td><td>44.25</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="reference-table deployment-coordinates"><caption>Objective centres from the same corner, in inches</caption><thead><tr><th scope="col">Objective</th><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody><tr><td>1</td><td>24</td><td>10.5</td></tr><tr><td>2</td><td>24</td><td>37.5</td></tr></tbody></table></div>
 <p>Players stop adding optional structures and obstacles. Both containers fit between firing lanes, each with a footprint one inch across. The paired pieces in each row see one another.</p>
 <h2 id="fixed-replay">Replay the fixed battle</h2>
 <p>Use the stated decisions and dice in order. Check the board against the recorded result after each step.</p>
@@ -112,10 +167,12 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <p>A activates its ten units without actions. Complete the end phase and apply the scenario check.</p>
 <div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Side B · end-phase morale, if retested</td><td>3</td></tr></tbody></table></div>
 <p><strong>Board check.</strong> A has ten on the board and B has zero. No eligible recovery or rally remains. A wins at round end. Objective points are A 10 and B 0.</p>
+<section class="boundary-examples">
 <h2>Boundary examples</h2>
 <p>A side has one incapacitated unit on the board. Count it as present. Continue if its opponent also has a unit. <a href="06-encounters.html#m.presence_end">Test for an empty side</a></p>
 <p>Both sides have zero units when closure is complete, with unequal objective scores. The board result is a draw. <a href="06-encounters.html#m.presence_points">Credit ranked enemy departures</a> · <a href="06-encounters.html#m.presence_end">Test for an empty side</a> · <a href="06-encounters.html#m.presence_result">Determine the survivor result</a></p>
 <p>Two units oppose an ability; an eligible responder ties the user’s successful non-extreme total. The effect stands. The responder must exceed that total except for the special double-six result. <a href="01-battle.html#m.ability_attempt">Activate a rated ability</a> · <a href="01-battle.html#m.ability_react">Contest an ability roll</a></p>
+</section>
 <h2 id="play-sequence">Play sequence</h2>
 <p>Use these steps in order for a fresh game. The numbers beside the rulings give their Book pages.</p>
 <section class="play-step">

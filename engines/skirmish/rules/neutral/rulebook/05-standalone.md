@@ -20,6 +20,8 @@
 
 #### Set independent-game parameters
 
+`m.event_founding_limit` · Source pp. 319–320
+
 **When** — Before independent roster creation  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -35,11 +37,11 @@
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Allocate founding funds](02-rosters.md#m.roster_budget)
 
-`m.event_founding_limit` · Source pp. 319, 320
-
 <a id="m.event_standing"></a>
 
 #### Assign independent-game standing
+
+`m.event_standing` · Source pp. 243, 320, 324
 
 **When** — Before independent play; publish the starting value in an organized event’s rules pack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -56,11 +58,11 @@
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.event_standing` · Source pp. 243, 320, 324
-
 <a id="m.event_register_members"></a>
 
 #### Register and represent every independent roster member
+
+`m.event_register_members` · Source pp. 96, 319, 320
 
 **When** — When registering a side for independent play.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -75,11 +77,11 @@
 
 **Related rules** — [Roster template](appendix-a-glossary.md#t.founding_list) · [Roster](appendix-a-glossary.md#t.roster) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Support member](appendix-a-glossary.md#t.support_member) · [Validate core membership](02-rosters.md#m.roster_line_ratio)
 
-`m.event_register_members` · Source pp. 96, 319, 320
-
 <a id="m.event_rare_equipment"></a>
 
 #### Permit a capped rare-item purchase at founding
+
+`m.event_rare_equipment` · Source p. 319
 
 **When** — Before independent roster creation, then when purchasing and assigning equipment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -96,11 +98,11 @@
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Validate carried items](02-rosters.md#m.roster_slot_budget) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
-`m.event_rare_equipment` · Source pp. 319
-
 <a id="m.event_base_skill"></a>
 
 #### Record an ordinary starting skill or ability
+
+`m.event_base_skill` · Source pp. 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 319
 
 **When** — At independent roster founding, before allocating additional free skills.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -117,11 +119,11 @@
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Skill modifier](appendix-a-glossary.md#t.skill_modifier) · [Ability effect](appendix-a-glossary.md#t.ability_effect) · [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Skill eligibility for ordinary roster A](02-rosters.md#m.roster_standard_a_skills) · [Skill eligibility for ordinary roster B](02-rosters.md#m.roster_standard_b_skills) · [Skill eligibility for ordinary roster C](02-rosters.md#m.roster_standard_c_skills) · [Skill eligibility for ordinary roster D](02-rosters.md#m.roster_standard_d_skills) · [Skill eligibility for ordinary roster E](02-rosters.md#m.roster_standard_e_skills) · [Skill eligibility for ordinary roster F](02-rosters.md#m.roster_standard_f_skills)
 
-`m.event_base_skill` · Source pp. 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 319
-
 <a id="m.event_extra_skills"></a>
 
 #### Allocate starting skills by budget
+
+`m.event_extra_skills` · Source pp. 319–320
 
 **When** — When building independent rosters  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -138,11 +140,11 @@
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
-`m.event_extra_skills` · Source pp. 319, 320
-
 <a id="m.event_extra_stats"></a>
 
 #### Allocate starting statistic increases
+
+`m.event_extra_stats` · Source pp. 144, 320
 
 **When** — When building independent rosters  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -155,11 +157,11 @@
 
 **Related rules** — [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Profile](appendix-a-glossary.md#t.profile) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps)
 
-`m.event_extra_stats` · Source pp. 144, 320
-
 <a id="m.event_fixed_rating"></a>
 
 #### Keep the independent roster rating fixed
+
+`m.event_fixed_rating` · Source p. 320
 
 **When** — At independent roster setup and throughout the game or event.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -174,11 +176,11 @@
 
 **Related rules** — [Roster rating](appendix-a-glossary.md#t.roster_value) · [Roster](appendix-a-glossary.md#t.roster) · [Event format](appendix-a-glossary.md#t.event_format) · [Allocate starting statistic increases](05-standalone.md#m.event_extra_stats) · [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Separate tied leaders by roster results](05-standalone.md#m.event_top_tie)
 
-`m.event_fixed_rating` · Source pp. 320
-
 <a id="m.event_crew_policy"></a>
 
 #### Set crew-size policy for independent scenarios
+
+`m.event_crew_policy` · Source p. 321
 
 **When** — When selecting a scenario or agreeing crew sizes before an independent game or event.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -195,11 +197,11 @@
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Roster](appendix-a-glossary.md#t.roster) · [Scenario](appendix-a-glossary.md#t.scenario) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
-`m.event_crew_policy` · Source pp. 321
-
 <a id="m.event_board_format"></a>
 
 #### Choose the terrain format for an independent game or event
+
+`m.event_board_format` · Source p. 321
 
 **When** — When selecting the independent game’s board or setting the event schedule.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -216,11 +218,11 @@
 
 **Related rules** — [Board](appendix-a-glossary.md#t.board) · [Event format](appendix-a-glossary.md#t.event_format) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
-`m.event_board_format` · Source pp. 321
-
 <a id="m.event_home_assignment"></a>
 
 #### Determine the home side in an independent game
+
+`m.event_home_assignment` · Source pp. 243, 321, 343
 
 **When** — During setup for an independent scenario with a home-side advantage.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -231,20 +233,18 @@
 
 **Result** — Apply the relevant home-side effects to that side.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Some scenarios assign the benefit to a particular role. The standalone guidance gives no general precedence rule for overlapping assignments.
-- Page 243 gives a separate option when the defender has the home advantage. Roll D3 before crew selection. The defender may include up to that many support members at no cost.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+- Source p. 243 gives a separate option when the defender has the home advantage. Roll D3 before crew selection. The defender may include up to that many support members at no cost.
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Side](appendix-a-glossary.md#t.side) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Select home support](03-campaigns.md#m.campaign_support_presence)
-
-`m.event_home_assignment` · Source pp. 243, 321, 343
 
 <a id="m.event_rescue_assignment"></a>
 
 #### Assign rescue roles and a detainee for independent play
+
+`m.event_rescue_assignment` · Source pp. 321, 343
 
 **When** — During setup for an independent rescue scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -257,19 +257,17 @@
 
 **Result** — In that encounter the attacking side is the rescuing side. Its encounter-specific setup calls for a random detainee from its own roster. The defender receives the home-side advantage.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The general guidance offers player selection or a random draw. The encounter specifies a random draw. Record which setup convention the participants adopt.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Custody record](appendix-a-glossary.md#t.custody_record) · [Roster](appendix-a-glossary.md#t.roster) · [Scenario](appendix-a-glossary.md#t.scenario) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Assign detained units and patrol](06-encounters.md#m.rescue_setup) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion)
-
-`m.event_rescue_assignment` · Source pp. 321, 343
 
 <a id="m.event_moderated_play"></a>
 
 #### Allow a moderator to control scenario elements
+
+`m.event_moderated_play` · Source pp. 321, 323
 
 **When** — When setting up moderated independent play or a campaign event.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -286,11 +284,11 @@
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Scenario](appendix-a-glossary.md#t.scenario) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Event format](appendix-a-glossary.md#t.event_format)
 
-`m.event_moderated_play` · Source pp. 321, 323
-
 <a id="m.event_reset_units"></a>
 
 #### Restore between event games
+
+`m.event_reset_units` · Source pp. 320, 322
 
 **When** — At transition between games  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -301,11 +299,11 @@
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.event_reset_units` · Source pp. 320, 322
-
 <a id="m.event_top_tie"></a>
 
 #### Separate tied leaders by roster results
+
+`m.event_top_tie` · Source pp. 320, 323
 
 **When** — After event points are tallied.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -314,16 +312,12 @@
 
 **Result** — During each game’s wrap-up, record the scenario’s gains and losses to standing, any changes to territory size and the outcome of the capture check. Start wealth at zero and accumulate the scenario’s financial rewards. After the final round, rank by total event points. If the leaders tie on points, compare standing, higher first. If still tied, compare wealth, higher first. Lower-ranked ties may stand.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed sequence ends with wealth. It supplies no further deciding criterion if the leaders remain level. Territory size is recorded during wrap-up and has no place in this individual ranking.
 - The example covers two tied leaders. Applying the same comparison to a larger tie requires an organizer decision.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Convert game results to event points](05-standalone.md#m.event_scoring) · [Check for a captive](03-campaigns.md#m.custody_check) · [Allocate founding funds](02-rosters.md#m.roster_budget)
-
-`m.event_top_tie` · Source pp. 320, 323
 
 <a id="topic-322"></a>
 
@@ -358,6 +352,8 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 #### Pair tournament opponents
 
+`m.event_pairing` · Source p. 322
+
 **When** — Before each tournament round  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
@@ -371,11 +367,11 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format)
 
-`m.event_pairing` · Source pp. 322
-
 <a id="m.event_scoring"></a>
 
 #### Convert game results to event points
+
+`m.event_scoring` · Source p. 322
 
 **When** — When recording a tournament game  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -390,11 +386,11 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Scenario](appendix-a-glossary.md#t.scenario) · [Event configuration](appendix-a-glossary.md#r.event_configuration)
 
-`m.event_scoring` · Source pp. 322
-
 <a id="m.event_optional_points"></a>
 
 #### Award optional event bonuses
+
+`m.event_optional_points` · Source p. 322
 
 **When** — When scoring a finished game.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -409,11 +405,11 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Convert game results to event points](05-standalone.md#m.event_scoring) · [Check for a captive](03-campaigns.md#m.custody_check)
 
-`m.event_optional_points` · Source pp. 322
-
 <a id="m.event_team_draw"></a>
 
 #### Group participants by roster type
+
+`m.event_team_draw` · Source p. 323
 
 **When** — When organising an optional campaign event.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -426,11 +422,11 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Pair tournament opponents](05-standalone.md#m.event_pairing) · [Event format](appendix-a-glossary.md#t.event_format)
 
-`m.event_team_draw` · Source pp. 323
-
 <a id="m.event_map_ranking"></a>
 
 #### Determine a team event by territory
+
+`m.event_map_ranking` · Source p. 323
 
 **When** — When running the optional map-based event.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -443,23 +439,23 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Pair tournament opponents](05-standalone.md#m.event_pairing) · [Event format](appendix-a-glossary.md#t.event_format)
 
-`m.event_map_ranking` · Source pp. 323
-
 <a id="m.event_example_roster"></a>
 
 #### Apply an example event roster budget
+
+`m.event_example_roster` · Source pp. 96, 243, 320, 324
 
 **When** — At roster creation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Applies when** — The organiser has adopted one of the example event packs.
 
-**Result** — Use the ordinary founding lists introduced on page 96, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed standing, zero wealth and the corresponding support cap.
+**Result** — Use the ordinary founding lists introduced on Source p. 96, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed standing, zero wealth and the corresponding support cap.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The packs repeat the temporary-hire exclusion from the minimum. They give no exception to the general exclusion of support members on page 320. Fill the minimum from the roster list before counting either category toward the maximum.
-- Use the pack’s stated support cap. At standing 5 and 15 the general auxiliary table on page 243 would give two and four shared places respectively. Page 324 explicitly allows one and three support members respectively and gives no separate pack limit for combat auxiliaries.
+- The packs repeat the temporary-hire exclusion from the minimum. They give no exception to the general exclusion of support members on Source p. 320. Fill the minimum from the roster list before counting either category toward the maximum.
+- Use the pack’s stated support cap. At standing 5 and 15 the general auxiliary table on Source p. 243 would give two and four shared places respectively. Source p. 324 explicitly allows one and three support members respectively and gives no separate pack limit for combat auxiliaries.
 
 | Entry | Budget | Min units | Max units | Specialist cap | Standing score | Support cap |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -467,15 +463,13 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 | two day | 1750 | 10 | 20 | 4 | 15 | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Roster template](appendix-a-glossary.md#t.founding_list)
-
-`m.event_example_roster` · Source pp. 96, 243, 320, 324
 
 <a id="m.event_example_advances"></a>
 
 #### Allocate starting skills and rating increases
+
+`m.event_example_advances` · Source pp. 320, 324
 
 **When** — At creation of an example event roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -493,11 +487,11 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 
 **Related rules** — [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Allocate starting statistic increases](05-standalone.md#m.event_extra_stats) · [Apply an example event roster budget](05-standalone.md#m.event_example_roster) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw)
 
-`m.event_example_advances` · Source pp. 320, 324
-
 <a id="m.event_example_market"></a>
 
 #### Extend roster equipment eligibility
+
+`m.event_example_market` · Source p. 324
 
 **When** — When equipping an example event roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -509,8 +503,6 @@ For each market purchase enforce the recipient’s ordinary equipment types and 
 **Result** — Include all common market items. The maximum rarity for extra market purchases is 9 in the one-day pack and 11 in the two-day pack. Assign purchases within each unit’s permitted equipment types and weapon allowance.
 
 **Related rules** — [Apply an example event roster budget](05-standalone.md#m.event_example_roster) · [Roster template](appendix-a-glossary.md#t.founding_list)
-
-`m.event_example_market` · Source pp. 324
 
 **Procedures specified elsewhere**
 

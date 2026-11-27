@@ -20,7 +20,7 @@ For either conflicting roster entry, agree which access tier applies and record 
 
 Read all effects for the selected face as one skill. [Die-face procedure](01-battle.md#m.skill_draw_outcomes "Book page"). For physical card copies, turn to [Card decks](#card-decks "Book page").
 
-[Mobility](#mobility "Book page") · [Physical](#physical "Book page") · [Contact](#contact "Book page") · [Concealment](#concealment "Book page") · [Resolve](#resolve "Book page") · [Command](#command "Book page") · [Patrol](#patrol "Book page") · [Momentum](#momentum "Book page") · [Logistics](#logistics "Book page") · [Ranged](#ranged "Book page")
+<nav class="topics" aria-label="Skill groups"><a href="#mobility">Mobility</a> · <a href="#physical">Physical</a> · <a href="#contact">Contact</a> · <a href="#concealment">Concealment</a> · <a href="#resolve">Resolve</a> · <a href="#command">Command</a> · <a href="#patrol">Patrol</a> · <a href="#momentum">Momentum</a> · <a href="#logistics">Logistics</a> · <a href="#ranged">Ranged</a></nav>
 
 ### Mobility
 
@@ -146,7 +146,7 @@ Read all effects for the selected face as one skill. [Die-face procedure](01-bat
 
 Read each row as one physical copy. Keep repeated effects when building the deck. Match the source page and row to identify the copy. A dash means the card list gives no board restriction. Follow the effect for its eligibility and timing, or [find a card by play window](08-tactical-cards.md#topic-card-windows "Book page").
 
-[General](#general "Book page") · [Compensation](#compensation "Book page") · [Roster 097](#roster-097 "Book page") · [Roster 099](#roster-099 "Book page") · [Roster 101](#roster-101 "Book page") · [Roster 103](#roster-103 "Book page") · [Roster 105](#roster-105 "Book page") · [Roster 107](#roster-107 "Book page") · [Roster 109](#roster-109 "Book page") · [Roster 113](#roster-113 "Book page") · [Roster 122](#roster-122 "Book page") · [Roster 125](#roster-125 "Book page") · [Roster 132](#roster-132 "Book page")
+<nav class="topics" aria-label="Card decks"><a href="#general">General</a> · <a href="#compensation">Compensation</a> · <a href="#roster-097">Roster 097</a> · <a href="#roster-099">Roster 099</a> · <a href="#roster-101">Roster 101</a> · <a href="#roster-103">Roster 103</a> · <a href="#roster-105">Roster 105</a> · <a href="#roster-107">Roster 107</a> · <a href="#roster-109">Roster 109</a> · <a href="#roster-113">Roster 113</a> · <a href="#roster-122">Roster 122</a> · <a href="#roster-125">Roster 125</a> · <a href="#roster-132">Roster 132</a></nav>
 
 ### General
 

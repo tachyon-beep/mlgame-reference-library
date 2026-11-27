@@ -19,13 +19,13 @@ This book follows **revision 7.03 of the supplied compilation, dated 26 November
 
 | Evidence | How to use it |
 | --- | --- |
-| Cover and title information, pp. 1–2 | Page 1 retains an earlier revision line, 6.02.5 dated 27 October 2019. The title information on p. 2 gives 7.03 and its date. The latest row on p. 490 corroborates the number. |
-| Provenance statement, p. 2 | The editors combined published rules, official corrections and answers, and separately marked unofficial community answers. Keep that distinction when citing an interpretation. The editors also describe correcting obvious errors and flagging uncertainty around other proposed corrections. |
-| Contents, p. 5, and section openings, pp. 434 and 490 | References in this book use the printed number on the page body, which matches its one-based PDF position. For example, the contents points to 489 for the revision register, but the register itself is on 490. |
+| Cover and title information, Source pp. 1–2 | Source p. 1 retains an earlier revision line, 6.02.5 dated 27 October 2019. The title information on Source p. 2 gives 7.03 and its date. The latest row on Source p. 490 corroborates the number. |
+| Provenance statement, Source p. 2 | The editors combined published rules, official corrections and answers, and separately marked unofficial community answers. Keep that distinction when citing an interpretation. The editors also describe correcting obvious errors and flagging uncertainty around other proposed corrections. |
+| Contents, Source p. 5, and section openings, Source pp. 434 and 490 | Book references give the location in this volume. Source references use the page printed in the compilation, which matches its one-based PDF position. The compilation contents gives Source p. 489 for the revision register. The register begins on Source p. 490. |
 
 ## Specification · Revision register
 
-Every numbered entry on p. 490 appears below, in the source’s newest-first order. These are neutral summaries of the changes the editors recorded. Use them to locate the affected subject. The register supplies no independent play procedure.
+Every numbered entry on Source p. 490 appears below, in the source’s newest-first order. These are neutral summaries of the changes the editors recorded. Use them to locate the affected subject. The register supplies no independent play procedure.
 
 | Source revision | Recorded change |
 | --- | --- |

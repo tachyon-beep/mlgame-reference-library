@@ -89,7 +89,7 @@ A declared unit operation with an eligibility rule and a cost within the activat
 
 One unit of the ordinary two-slot activation allowance. An explicitly free action leaves the remaining allowance available.
 
-`t.slot` · Source pp. 20, 21
+`t.slot` · Source pp. 20–21
 
 </section>
 
@@ -101,7 +101,7 @@ One unit of the ordinary two-slot activation allowance. An explicitly free actio
 
 One unit's opportunity to act when selected, including any compulsory behavior.
 
-`t.activation` · Source pp. 19, 20
+`t.activation` · Source pp. 19–20
 
 </section>
 
@@ -113,7 +113,7 @@ One unit's opportunity to act when selected, including any compulsory behavior.
 
 A battle-level switch between the patrol procedure and ordinary activations.
 
-`t.alarm_state` · Source pp. 327, 328
+`t.alarm_state` · Source pp. 327–328
 
 </section>
 
@@ -209,7 +209,7 @@ The scenario flag on a detained participant-owned unit. Release and extraction a
 
 A selected battlefield configuration that changes setup, terrain, and sometimes event effects.
 
-`t.environment_mode` · Source pp. 305, 306, 307
+`t.environment_mode` · Source pp. 305–307
 
 </section>
 
@@ -377,7 +377,7 @@ An auxiliary selected for battles in the ordinary manner that uses the same capa
 
 A two-die target for a unit’s ability to give or follow instructions.
 
-`t.command` · Source pp. 6, 7
+`t.command` · Source pp. 6–7
 
 </section>
 
@@ -425,7 +425,7 @@ The minimum modified total on two six-sided dice for the unit to pass a composur
 
 A marker-based effect on a unit or item. Several conditions can coexist with one posture.
 
-`t.condition` · Source pp. 15, 16
+`t.condition` · Source pp. 15–16
 
 </section>
 
@@ -497,7 +497,7 @@ A campaign record that can change owners and grant resources or benefits.
 
 The open, in partial cover or in full cover result for a particular observer and target. Geometry and board representation determine the result.
 
-`t.cover_grade` · Source pp. 11, 12, 13
+`t.cover_grade` · Source pp. 11–13
 
 </section>
 
@@ -545,7 +545,7 @@ The amount of reserve lost on an unprevented ordinary wound. A special profile c
 
 An event linking an attacker, the selected item profile and the intended recipient. Declaring an attempt and scoring an impact are separate events.
 
-`t.shot` · Source pp. 43, 44
+`t.shot` · Source pp. 43–44
 
 </section>
 
@@ -689,7 +689,7 @@ A temporary campaign agreement carrying benefits, obligations and a record of te
 
 An exit objective with a boarded-unit list, a launch state and a timed closure track.
 
-`t.extraction_transport` · Source pp. 404, 405
+`t.extraction_transport` · Source pp. 404–405
 
 </section>
 
@@ -737,7 +737,7 @@ The ordinary ninety-degree horizontal sector centered on an upright unit’s fac
 
 In three dimensions, at least half the target is obscured. Flat-tile cover uses its own half-base boundary.
 
-`t.full_cover` · Source pp. 12, 13
+`t.full_cover` · Source pp. 12–13
 
 </section>
 
@@ -1001,7 +1001,7 @@ An individual condition that forces movement and limits responses until a succes
 
 In three dimensions, some but less than half of the target is obscured; the flat-tile test instead uses visible base geometry.
 
-`t.partial_cover` · Source pp. 12, 13
+`t.partial_cover` · Source pp. 12–13
 
 </section>
 
@@ -1037,7 +1037,7 @@ Equipment that lets a patrol guard check for attackers outside its forward arc a
 
 A defender initially drawn for patrol activations under a scenario’s stealth procedure.
 
-`t.patrol_guard` · Source pp. 327, 328
+`t.patrol_guard` · Source pp. 327–328
 
 </section>
 
@@ -1061,7 +1061,7 @@ The signed attack-profile modifier to an ordinary protection roll.
 
 An acquired change to statistics, role or skills, with a specified effect on unit value.
 
-`t.unit_upgrade` · Source pp. 143, 144
+`t.unit_upgrade` · Source pp. 143–144
 
 </section>
 
@@ -1493,7 +1493,7 @@ A learned exception that applies at a specified check, action or movement step.
 
 A line member eligible for chosen improvements under the asset-control campaign.
 
-`t.specialist` · Source pp. 143, 144
+`t.specialist` · Source pp. 143–144
 
 </section>
 
@@ -1517,7 +1517,7 @@ A side statistic that can set support capacity and affect access to purchases.
 
 Eligible roster members selected to take part from deployment. Some scenarios add units later.
 
-`t.starting_crew` · Source pp. 326, 327
+`t.starting_crew` · Source pp. 326–327
 
 </section>
 
@@ -1709,7 +1709,7 @@ A profile property that changes eligibility, timing, dice or effects under a sta
 
 A campaign mode in which a side classification restricts its markets, partners and hires.
 
-`t.classification_series` · Source pp. 162, 163
+`t.classification_series` · Source pp. 162–163
 
 </section>
 
@@ -1876,7 +1876,7 @@ For each placed marker, identify its origin and every eligible covered base befo
 | recipient | [Unit](#t.unit "Book page") | 0 or more |
 
 
-`r.area_recipients` · Source pp. 43, 44
+`r.area_recipients` · Source pp. 43–44
 
 </section>
 
@@ -1894,7 +1894,7 @@ An asset-control campaign tracks the contested holdings in play.
 | asset | [Controlled asset](#t.holding "Book page") | 1 or more |
 
 
-`r.asset_series_control` · Source pp. 137, 138
+`r.asset_series_control` · Source pp. 137–138
 
 </section>
 
@@ -2004,7 +2004,7 @@ Each awarded cargo marker belongs to one carrier. A carrier may accumulate multi
 | marker | [Cargo marker](#t.cargo_marker "Book page") | 0 or more |
 
 
-`r.cargo_carriage` · Source pp. 350, 351
+`r.cargo_carriage` · Source pp. 350–351
 
 </section>
 
@@ -2247,7 +2247,7 @@ Detection pairs a particular patrol unit with an opposing unit while the encount
 | battle alarm | [Alarm state](#t.alarm_state "Book page") | Exactly 1 |
 
 
-`r.guard_alert` · Source pp. 327, 328
+`r.guard_alert` · Source pp. 327–328
 
 </section>
 
@@ -2285,7 +2285,7 @@ A temporary hire serves one employing side during its service and has its own un
 | member profile | [Profile](#t.profile "Book page") | Exactly 1 |
 
 
-`r.hired_unit_service` · Source pp. 232, 233
+`r.hired_unit_service` · Source pp. 232–233
 
 </section>
 
@@ -2303,7 +2303,7 @@ An enterprise lists qualifying targets. Control of a target activates that direc
 | listed link target | [Enterprise](#t.enterprise "Book page") | Exactly 1 |
 
 
-`r.holding_bonus_link` · Source pp. 187, 188, 189, 190, 191, 192, 193, 194
+`r.holding_bonus_link` · Source pp. 187–194
 
 </section>
 
@@ -2511,7 +2511,7 @@ For a deployed ordinary unit exactly one of these four posture roles applies. Ad
 | additional condition | [Condition](#t.condition "Book page") | 0 or more |
 
 
-`r.posture_options` · Source pp. 15, 16
+`r.posture_options` · Source pp. 15–16
 
 </section>
 
@@ -2778,7 +2778,7 @@ A selected unit directs one ordinary single-target attempt at an opposing unit u
 | selected profile | [Attack profile](#t.attack_profile "Book page") | Exactly 1 |
 
 
-`r.shot_participants` · Source pp. 43, 44
+`r.shot_participants` · Source pp. 43–44
 
 </section>
 
@@ -2892,7 +2892,7 @@ The retirement encounter tracks each attacker who boarded this transport separat
 | retiring side | [Side](#t.side "Book page") | Exactly 1 |
 
 
-`r.transport_manifest` · Source pp. 404, 405
+`r.transport_manifest` · Source pp. 404–405
 
 </section>
 
@@ -2911,7 +2911,7 @@ Ordinary activation consumes the selected unit’s readiness.
 | consumed marker | [Readiness](#t.readiness "Book page") | Exactly 1 |
 
 
-`r.turn_owner` · Source pp. 19, 20
+`r.turn_owner` · Source pp. 19–20
 
 </section>
 
@@ -2930,7 +2930,7 @@ Each side in the two-market campaign has one current classification.
 | mode | [Two-market campaign](#t.classification_series "Book page") | Exactly 1 |
 
 
-`r.two_market_side` · Source pp. 162, 163
+`r.two_market_side` · Source pp. 162–163
 
 </section>
 
@@ -3014,6 +3014,6 @@ Cover is assessed from an observer toward one target. The reverse pairing requir
 | grade | [Cover grade](#t.cover_grade "Book page") | Exactly 1 |
 
 
-`r.view_cover` · Source pp. 11, 12, 13
+`r.view_cover` · Source pp. 11–13
 
 </section>

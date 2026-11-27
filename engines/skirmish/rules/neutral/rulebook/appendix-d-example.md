@@ -16,18 +16,18 @@ Number each side’s units 1–10. Each unit costs 55 currency and each crew is 
 
 | Rating | Value |
 | --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 inches |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4+ |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4+ |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3+ |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7+ |
-| [Composure](appendix-a-glossary.md#t.composure) | 8+ |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 7+ |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 7+ |
+| [Movement allowance](appendix-a-glossary.md#t.movement_allowance "Book page") | 5 inches |
+| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy "Book page") | 4+ |
+| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy "Book page") | 4+ |
+| [Strength](appendix-a-glossary.md#t.strength "Book page") | 3 |
+| [Resistance](appendix-a-glossary.md#t.resistance "Book page") | 3 |
+| [Wound reserve](appendix-a-glossary.md#t.reserve_points "Book page") | 1 |
+| [Reflex](appendix-a-glossary.md#t.reflex "Book page") | 3+ |
+| [Attack count](appendix-a-glossary.md#t.attack_count "Book page") | 1 |
+| [Command](appendix-a-glossary.md#t.command "Book page") | 7+ |
+| [Composure](appendix-a-glossary.md#t.composure "Book page") | 8+ |
+| [Resolve](appendix-a-glossary.md#t.resolve "Book page") | 7+ |
+| [Reasoning](appendix-a-glossary.md#t.reasoning "Book page") | 7+ |
 
 
 **Ranged item.** Through 18 inches, apply +1 to hit. Beyond that distance through 24 inches, the modifier is 0. Strength 3, penetration 0, damage 1. Supply target 2+. [Select the printed example or worked battle profile](01-battle.md#m.item_mode_example "Book page") · [Restore supply without testing](01-battle.md#m.automatic_reload "Book page").
@@ -51,10 +51,31 @@ Measure from the lower-left corner of the plan. The x-coordinate increases to th
 | Board dimensions | 48 × 48 inches |
 | Dividing line | x = 24 inches |
 | Base diameter | 1 inch |
-| Base centres · x (inches) | A = 10 · B = 39 |
-| Base centres · y (inches), in unit-number order | 3.75, 8.25, 12.75, 17.25, 21.75, 26.25, 30.75, 35.25, 39.75, 44.25 |
 | Facing at deployment | A = positive x · B = negative x |
-| Objective centres · (x, y) in inches | (24, 10.5), (24, 37.5) |
+
+
+**Base centres from the lower-left corner, in inches**
+
+| Unit pair | Side A · x | Side B · x | Shared y |
+| --- | --- | --- | --- |
+| A1 and B1 | 10 | 39 | 3.75 |
+| A2 and B2 | 10 | 39 | 8.25 |
+| A3 and B3 | 10 | 39 | 12.75 |
+| A4 and B4 | 10 | 39 | 17.25 |
+| A5 and B5 | 10 | 39 | 21.75 |
+| A6 and B6 | 10 | 39 | 26.25 |
+| A7 and B7 | 10 | 39 | 30.75 |
+| A8 and B8 | 10 | 39 | 35.25 |
+| A9 and B9 | 10 | 39 | 39.75 |
+| A10 and B10 | 10 | 39 | 44.25 |
+
+
+**Objective centres from the same corner, in inches**
+
+| Objective | x | y |
+| --- | --- | --- |
+| 1 | 24 | 10.5 |
+| 2 | 24 | 37.5 |
 
 
 Players stop adding optional structures and obstacles. Both containers fit between firing lanes, each with a footprint one inch across. The paired pieces in each row see one another.
@@ -159,6 +180,8 @@ A activates its ten units without actions. Complete the end phase and apply the 
 
 **Board check.** A has ten on the board and B has zero. No eligible recovery or rally remains. A wins at round end. Objective points are A 10 and B 0.
 
+<section class="boundary-examples">
+
 ## Boundary examples
 
 A side has one incapacitated unit on the board. Count it as present. Continue if its opponent also has a unit. [Test for an empty side](06-encounters.md#m.presence_end "Book page")
@@ -166,6 +189,8 @@ A side has one incapacitated unit on the board. Count it as present. Continue if
 Both sides have zero units when closure is complete, with unequal objective scores. The board result is a draw. [Credit ranked enemy departures](06-encounters.md#m.presence_points "Book page") · [Test for an empty side](06-encounters.md#m.presence_end "Book page") · [Determine the survivor result](06-encounters.md#m.presence_result "Book page")
 
 Two units oppose an ability; an eligible responder ties the user’s successful non-extreme total. The effect stands. The responder must exceed that total except for the special double-six result. [Activate a rated ability](01-battle.md#m.ability_attempt "Book page") · [Contest an ability roll](01-battle.md#m.ability_react "Book page")
+
+</section>
 
 <a id="play-sequence"></a>
 

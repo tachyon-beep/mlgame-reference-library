@@ -10,11 +10,11 @@
 
 ### Playing a season
 
-1. Assign rosters to regions, announce the cycle dates and found each roster with 1,000 currency, one area and one standing. During a cycle, two rosters can play across regions, but that battle cannot increase either roster’s area. [Organization and regions](#m.legacy_organization) · [Founding](#m.legacy_founding) (pp. 434–437).
-2. Before each battle, buy advances and hire, determine the encounter, build the board, draw tactical cards, select crews, then deploy. A held captive can change the encounter choice. With chosen selection, roll any variable maximum **before** secretly choosing up to that many eligible members. With random selection, draw the stated number from eligible unit cards, first reducing each officer with multiple configurations to one randomly chosen card. [Battle preparation](#m.legacy_pre_battle) · [Crew cap](#m.legacy_choose_crew) (pp. 442–446).
-3. During battle, record each member’s experience. An action that removes an enemy earns one per removal, plus one per commander or deputy removed. A later effect from an earlier action earns no such award. A member that rallies earns one. Apply the encounter’s own awards as directed. [Direct removals](03-campaigns.md#m.campaign_experience_direct) (p. 438).
+1. Assign rosters to regions, announce the cycle dates and found each roster with 1,000 currency, one area and one standing. During a cycle, two rosters can play across regions, but that battle cannot increase either roster’s area. [Organization and regions](#m.legacy_organization) · [Founding](#m.legacy_founding) (Source pp. 434–437).
+2. Before each battle, buy advances and hire, determine the encounter, build the board, draw tactical cards, select crews, then deploy. A held captive can change the encounter choice. With chosen selection, roll any variable maximum **before** secretly choosing up to that many eligible members. With random selection, draw the stated number from eligible unit cards, first reducing each officer with multiple configurations to one randomly chosen card. [Battle preparation](#m.legacy_pre_battle) · [Crew cap](#m.legacy_choose_crew) (Source pp. 442–446).
+3. During battle, record each member’s experience. An action that removes an enemy earns one per removal, plus one per commander or deputy removed. A later effect from an earlier action earns no such award. A member that rallies earns one. Apply the encounter’s own awards as directed. [Direct removals](03-campaigns.md#m.campaign_experience_direct) (Source p. 438).
 4. At settlement, resolve injuries and custody, collect any cycle income due under the timing agreed for the season, apply encounter rewards, assign duties, update the roster, then report the result. [Settlement](#m.legacy_post_post "Book page") · Source pp. 441–442, 447–450.
-5. Apply final-cycle effects, resolve the regional final and complete the between-season roster changes before registering returning or new rosters. [Regional final](#m.legacy_final_finalists) · [Next season](#m.legacy_next_registration) · [Special sites](#m.legacy_site_draw) (pp. 451–454).
+5. Apply final-cycle effects, resolve the regional final and complete the between-season roster changes before registering returning or new rosters. [Regional final](#m.legacy_final_finalists) · [Next season](#m.legacy_next_registration) · [Special sites](#m.legacy_site_draw) (Source pp. 451–454).
 
 ### Choose when to collect area income
 
@@ -33,6 +33,8 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 #### Organize a historical area campaign
 
+`m.legacy_organization` · Source pp. 434, 436
+
 **When** — Before the first season.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
@@ -48,11 +50,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Report a historical campaign result](09-historical.md#m.legacy_post_report) · [Open a historical area-campaign roster](09-historical.md#m.legacy_founding)
 
-`m.legacy_organization` · Source pp. 434, 436
-
 <a id="m.legacy_schedule"></a>
 
 #### Schedule historical area seasons
+
+`m.legacy_schedule` · Source pp. 434, 435, 436, 437, 451
 
 **When** — At founding and before each following season.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -69,11 +71,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Collect historical area income](09-historical.md#m.legacy_cycle_income) · [Select a region’s two finalists](09-historical.md#m.legacy_final_finalists) · [Award the regional title](09-historical.md#m.legacy_final_title) · [Register for the next area season](09-historical.md#m.legacy_next_registration)
 
-`m.legacy_schedule` · Source pp. 434, 435, 436, 437, 451
-
 <a id="m.legacy_region_assignment"></a>
 
 #### Assign rosters to campaign regions
+
+`m.legacy_region_assignment` · Source pp. 434–436
 
 **When** — Before the historical campaign starts.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -90,11 +92,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Campaign](appendix-a-glossary.md#t.campaign) · [Check a historical battle across regions](09-historical.md#m.legacy_interregion_battle)
 
-`m.legacy_region_assignment` · Source pp. 434, 435, 436
-
 <a id="m.legacy_interregion_battle"></a>
 
 #### Check a historical battle across regions
+
+`m.legacy_interregion_battle` · Source p. 435
 
 **When** — When selecting an opponent and settling campaign rewards.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -111,33 +113,31 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Territory](appendix-a-glossary.md#t.territory) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.legacy_interregion_battle` · Source pp. 435
-
 <a id="m.legacy_cycle_income"></a>
 
 #### Collect historical area income
 
-**When** — Once per cycle after the first. Page 437 uses cycle start. Page 447 uses the income step after the roster’s first battle of the cycle.  
+`m.legacy_cycle_income` · Source pp. 436, 437, 447
+
+**When** — Once per cycle after the first. Source p. 437 uses cycle start. Source p. 447 uses the income step after the roster’s first battle of the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Applies when** — The participants are using the superseded area campaign.
 
 **Result** — Collect once for the cycle. Base income in currency units equals ten times the roster’s current area size.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Apply any special territory or other effect modifying this base award.
 - Use one of the two stated timings consistently. Record collection for the cycle so the same roster receives the award only once.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Territory](appendix-a-glossary.md#t.territory) · [Roster](appendix-a-glossary.md#t.roster) · [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.legacy_cycle_income` · Source pp. 436, 437, 447
 
 <a id="m.legacy_post_post"></a>
 
 #### Close a historical campaign battle
+
+`m.legacy_post_post` · Source pp. 436, 443, 447
 
 **When** — After the battle with both participants present.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -148,11 +148,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Collect historical area income](09-historical.md#m.legacy_cycle_income) · [Sequence a historical roster update](09-historical.md#m.legacy_post_roster) · [Report a historical campaign result](09-historical.md#m.legacy_post_report)
 
-`m.legacy_post_post` · Source pp. 436, 443, 447
-
 <a id="m.legacy_founding"></a>
 
 #### Open a historical area-campaign roster
+
+`m.legacy_founding` · Source p. 437
 
 **When** — Before the roster’s first campaign battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -169,11 +169,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Purchase a historical member improvement](09-historical.md#m.legacy_chosen_upgrade) · [Draw a historical captive](09-historical.md#m.legacy_setup_custody) · [Collect historical area income](09-historical.md#m.legacy_cycle_income) · [Determine a historical special site](09-historical.md#m.legacy_site_draw)
 
-`m.legacy_founding` · Source pp. 437
-
 <a id="m.legacy_chosen_upgrade"></a>
 
 #### Purchase a historical member improvement
+
+`m.legacy_chosen_upgrade` · Source pp. 438–440
 
 **When** — During advancement purchases before the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -190,11 +190,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Look up chosen advancement cost and value](03-campaigns.md#m.upgrade_price_table) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Prepare a historical campaign battle](09-historical.md#m.legacy_pre_battle)
 
-`m.legacy_chosen_upgrade` · Source pp. 438, 439, 440
-
 <a id="m.legacy_line_upgrade"></a>
 
 #### Resolve historical line-member development
+
+`m.legacy_line_upgrade` · Source p. 439
 
 **When** — When an ordinary line member reaches six experience.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -213,11 +213,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Purchase a historical member improvement](09-historical.md#m.legacy_chosen_upgrade) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps)
 
-`m.legacy_line_upgrade` · Source pp. 439
-
 <a id="m.legacy_skill_access"></a>
 
 #### Check historical skill group and access
+
+`m.legacy_skill_access` · Source pp. 438, 440
 
 **When** — When an eligible member buys a chosen or random skill.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -230,19 +230,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — Commanders, deputies, trainees and specialists use eight historical groups: mobility, physical, contact, concealment, resolve, command, ranged and logistics. Use the roster and rank access list to distinguish primary, secondary and other groups for pricing. Regardless of roster, commanders treat command as primary and deputies as secondary. Apply the purchased selection method, reroll a random skill already owned and record the resulting skill on the member.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The historical page refers to a table below that the compilation does not supply there. For random faces the executable uses the matching eight groups in the general skill table as a fallback. Their historical face order cannot be confirmed from this page.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Purchase a historical member improvement](09-historical.md#m.legacy_chosen_upgrade) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw)
-
-`m.legacy_skill_access` · Source pp. 438, 440
 
 <a id="m.legacy_setup_custody"></a>
 
 #### Draw a historical captive
+
+`m.legacy_setup_custody` · Source pp. 441–442
 
 **When** — After resolving end-of-battle casualties when only one side has members on the board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -253,19 +251,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — Roll two dice and add the number of opposing members removed, including end casualties. On 13 or higher draw a removed enemy at random. Discard critical-injury draws and draw again without replacement. Record the selected captive, owner and holder on the two rosters. The captive cannot play while held.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - This printing expressly excludes critical injuries. A draw of an already dead member conflicts with recording a captive and has no explicit resolution.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Custody record](appendix-a-glossary.md#t.custody_record)
-
-`m.legacy_setup_custody` · Source pp. 441, 442
 
 <a id="m.legacy_setup_rescue"></a>
 
 #### Override a historical encounter for a captive
+
+`m.legacy_setup_rescue` · Source pp. 442, 444
 
 **When** — At the next meeting with the roster holding the member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -282,11 +278,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Select the historical campaign encounter](09-historical.md#m.legacy_scenario) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange)
 
-`m.legacy_setup_rescue` · Source pp. 442, 444
-
 <a id="m.legacy_pre_battle"></a>
 
 #### Prepare a historical campaign battle
+
+`m.legacy_pre_battle` · Source p. 443
 
 **When** — Before each battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -297,11 +293,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Order historical advances and hiring](09-historical.md#m.legacy_buying_order) · [Select the historical campaign encounter](09-historical.md#m.legacy_scenario)
 
-`m.legacy_pre_battle` · Source pp. 443
-
 <a id="m.legacy_assistance"></a>
 
 #### Request support before the first battle of a historical cycle
+
+`m.legacy_assistance` · Source p. 443
 
 **When** — During preparations for the roster’s first battle in a cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -316,11 +312,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Prepare a historical campaign battle](09-historical.md#m.legacy_pre_battle) · [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.legacy_assistance` · Source pp. 443
-
 <a id="m.legacy_buying_order"></a>
 
 #### Order historical advances and hiring
+
+`m.legacy_buying_order` · Source p. 443
 
 **When** — During the first preparation stage.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -333,19 +329,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — In each purchasing round the higher-rated interested roster finishes before the lower-rated one. When both want advances at equal ratings, the roll-off winner chooses first or second.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The hiring paragraph repeats higher-rating priority but gives no express procedure for equal ratings.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Prepare a historical campaign battle](09-historical.md#m.legacy_pre_battle)
-
-`m.legacy_buying_order` · Source pp. 443
 
 <a id="m.legacy_scenario"></a>
 
 #### Select the historical campaign encounter
+
+`m.legacy_scenario` · Source pp. 337, 443, 444
 
 **When** — After advances and hiring.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -364,11 +358,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Prepare a historical campaign battle](09-historical.md#m.legacy_pre_battle) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.legacy_scenario` · Source pp. 337, 443, 444
-
 <a id="m.legacy_setup_layout"></a>
 
 #### Select the historical board setup procedure
+
+`m.legacy_setup_layout` · Source p. 444
 
 **When** — During board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -381,11 +375,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Board](appendix-a-glossary.md#t.board) · [Place historical enclosed board tiles](09-historical.md#m.legacy_setup_tiles)
 
-`m.legacy_setup_layout` · Source pp. 444
-
 <a id="m.legacy_setup_tiles"></a>
 
 #### Place historical enclosed board tiles
+
+`m.legacy_setup_tiles` · Source p. 444
 
 **When** — During default enclosed board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -400,11 +394,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Walled tile](appendix-a-glossary.md#t.board_tile) · [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout)
 
-`m.legacy_setup_tiles` · Source pp. 444
-
 <a id="m.legacy_setup_container"></a>
 
 #### Place historical board containers
+
+`m.legacy_setup_container` · Source p. 444
 
 **When** — After setting up terrain, on either board format.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -419,11 +413,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Board](appendix-a-glossary.md#t.board) · [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout)
 
-`m.legacy_setup_container` · Source pp. 444
-
 <a id="m.legacy_setup_restricted_card"></a>
 
 #### Apply two historical board-specific card restrictions
+
+`m.legacy_setup_restricted_card` · Source p. 445
 
 **When** — During historical card selection or drawing.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -434,11 +428,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Toggle a door after an opposing action](08-tactical-cards.md#m.card_remote_door) · [Add a spare narrow passage](08-tactical-cards.md#m.card_new_connector)
 
-`m.legacy_setup_restricted_card` · Source pp. 445
-
 <a id="m.legacy_choose_crew"></a>
 
 #### Secretly choose a historical crew within its cap
+
+`m.legacy_choose_crew` · Source p. 446
 
 **When** — At the historical crew selection step, after resolving any random limit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -451,11 +445,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Choose a crew](06-encounters.md#m.crew_choose)
 
-`m.legacy_choose_crew` · Source pp. 446
-
 <a id="m.legacy_setup_deploy"></a>
 
 #### Deploy historical crews and set opening priority
+
+`m.legacy_setup_deploy` · Source p. 446
 
 **When** — At the final preparation step unless the encounter specifies its own deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -470,11 +464,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Prepare a historical campaign battle](09-historical.md#m.legacy_pre_battle) · [Board](appendix-a-glossary.md#t.board)
 
-`m.legacy_setup_deploy` · Source pp. 446
-
 <a id="m.legacy_post_area"></a>
 
 #### Check for special sites when area changes
+
+`m.legacy_post_area` · Source p. 447
 
 **When** — After a reward increases, decreases or transfers area.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -485,19 +479,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — For an increase, roll a die and add the increase. On 7 or higher gain a new special site. For a decrease, subtract the amount lost from one die. On zero or less lose a random owned site. For theft, move the same area amount between rosters and apply the subtraction check to transfer a randomly drawn site from the losing roster to the gaining one.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The theft paragraph refers back to the ordinary area-change instructions. It does not explicitly settle whether those separate checks also apply.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Collect historical area income](09-historical.md#m.legacy_cycle_income)
-
-`m.legacy_post_area` · Source pp. 447
 
 <a id="m.legacy_post_duty"></a>
 
 #### Authorize a historical post-battle duty
+
+`m.legacy_post_duty` · Source pp. 447–448
 
 **When** — After rewards and before roster changes.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -514,11 +506,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Earn income from a post-battle area duty](09-historical.md#m.legacy_post_area_work) · [Resolve a historical rare-equipment search](09-historical.md#m.legacy_post_rare)
 
-`m.legacy_post_duty` · Source pp. 447, 448
-
 <a id="m.legacy_post_area_work"></a>
 
 #### Earn income from a post-battle area duty
+
+`m.legacy_post_area_work` · Source p. 447
 
 **When** — When an eligible officer chooses the area duty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -531,11 +523,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Authorize a historical post-battle duty](09-historical.md#m.legacy_post_duty)
 
-`m.legacy_post_area_work` · Source pp. 447
-
 <a id="m.legacy_post_roster"></a>
 
 #### Sequence a historical roster update
+
+`m.legacy_post_roster` · Source pp. 448, 450
 
 **When** — During the fifth post-battle step.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -546,11 +538,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Close a historical campaign battle](09-historical.md#m.legacy_post_post) · [Resolve a historical rare-equipment search](09-historical.md#m.legacy_post_rare)
 
-`m.legacy_post_roster` · Source pp. 448, 450
-
 <a id="m.legacy_post_hire"></a>
 
 #### Apply the historical hiring composition limits
+
+`m.legacy_post_hire` · Source p. 448
 
 **When** — When hiring members during the market visit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -561,11 +553,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Sequence a historical roster update](09-historical.md#m.legacy_post_roster)
 
-`m.legacy_post_hire` · Source pp. 448
-
 <a id="m.legacy_post_rare"></a>
 
 #### Resolve a historical rare-equipment search
+
+`m.legacy_post_rare` · Source pp. 448–449
 
 **When** — Once at the market visit after eligible officers took trading duties.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -584,11 +576,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Authorize a historical post-battle duty](09-historical.md#m.legacy_post_duty) · [Sequence a historical roster update](09-historical.md#m.legacy_post_roster)
 
-`m.legacy_post_rare` · Source pp. 448, 449
-
 <a id="m.legacy_post_assigned"></a>
 
 #### Keep historical issued equipment with its member
+
+`m.legacy_post_assigned` · Source p. 450
 
 **When** — On assigning or attempting to remove equipment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -599,11 +591,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Sequence a historical roster update](09-historical.md#m.legacy_post_roster)
 
-`m.legacy_post_assigned` · Source pp. 450
-
 <a id="m.legacy_post_report"></a>
 
 #### Report a historical campaign result
+
+`m.legacy_post_report` · Source pp. 434, 450
 
 **When** — After recalculating the rosters. The participants report promptly to the manager.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -614,11 +606,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Sequence a historical roster update](09-historical.md#m.legacy_post_roster) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.legacy_post_report` · Source pp. 434, 450
-
 <a id="m.legacy_final_downtime"></a>
 
 #### Sequence historical between-season updates
+
+`m.legacy_final_downtime` · Source pp. 451–452
 
 **When** — At the end of each roster’s final post-battle sequence, after the regional final for finalists.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -629,11 +621,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_downtime` · Source pp. 451, 452
-
 <a id="m.legacy_final_finalists"></a>
 
 #### Select a region’s two finalists
+
+`m.legacy_final_finalists` · Source p. 451
 
 **When** — After the last cycle, once per region.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -642,19 +634,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — Select the two rosters with highest standing. Compare roster rating to break ties.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source supplies no further procedure when a tie for the last place survives both comparisons.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.legacy_final_finalists` · Source pp. 451
 
 <a id="m.legacy_final_morale"></a>
 
 #### Roll morale during the last historical cycle
+
+`m.legacy_final_morale` · Source p. 451
 
 **When** — At a collective morale test in the final cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -667,11 +657,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_morale` · Source pp. 451
-
 <a id="m.legacy_final_consolidation"></a>
 
 #### Reduce the losing roster’s area
+
+`m.legacy_final_consolidation` · Source p. 451
 
 **When** — At the start of reward collection for a final-cycle loss.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -682,11 +672,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_consolidation` · Source pp. 451
-
 <a id="m.legacy_final_standing"></a>
 
 #### Reward a final-cycle upset
+
+`m.legacy_final_standing` · Source p. 451
 
 **When** — During standing adjustments after a final-cycle battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -697,11 +687,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_standing` · Source pp. 451
-
 <a id="m.legacy_final_prepare"></a>
 
 #### Prepare the regional final
+
+`m.legacy_final_prepare` · Source p. 451
 
 **When** — After choosing the two finalists and before their final battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -712,11 +702,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_prepare` · Source pp. 451
-
 <a id="m.legacy_final_final_morale"></a>
 
 #### Resolve collective morale in a regional final
+
+`m.legacy_final_final_morale` · Source p. 451
 
 **When** — At every collective morale test in the regional final.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -729,11 +719,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_final_morale` · Source pp. 451
-
 <a id="m.legacy_final_title"></a>
 
 #### Award the regional title
+
+`m.legacy_final_title` · Source p. 451
 
 **When** — After the regional final.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -742,19 +732,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Result** — The winner holds the title into the next season. On a draw compare standing, then rating, then area, taking the higher value at the first difference. Complete ordinary post-battle procedures.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No further tiebreaker is supplied if all three values match.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.legacy_final_title` · Source pp. 451
 
 <a id="m.legacy_final_clear_recovery"></a>
 
 #### Clear between-season absences
+
+`m.legacy_final_clear_recovery` · Source p. 451
 
 **When** — At the first between-season update.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -765,11 +753,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_clear_recovery` · Source pp. 451
-
 <a id="m.legacy_final_release"></a>
 
 #### Release between-season captives
+
+`m.legacy_final_release` · Source p. 452
 
 **When** — After clearing recovery marks.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -780,11 +768,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_release` · Source pp. 452
-
 <a id="m.legacy_final_promote"></a>
 
 #### Promote experienced trainees between seasons
+
+`m.legacy_final_promote` · Source p. 452
 
 **When** — After releasing captives.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -795,11 +783,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_final_promote` · Source pp. 452
-
 <a id="m.legacy_next_registration"></a>
 
 #### Register for the next area season
+
+`m.legacy_next_registration` · Source p. 453
 
 **When** — During the between-season break, by the manager’s deadline.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -812,11 +800,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Split off a roster for the next area season](09-historical.md#m.legacy_next_offshoot) · [Continue an existing area roster](09-historical.md#m.legacy_next_continuation)
 
-`m.legacy_next_registration` · Source pp. 453
-
 <a id="m.legacy_next_continuation"></a>
 
 #### Continue an existing area roster
+
+`m.legacy_next_continuation` · Source p. 453
 
 **When** — At registration after the historical season.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -831,11 +819,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Buy back a seasonally retired member](09-historical.md#m.legacy_next_rehire) · [Award the regional title](09-historical.md#m.legacy_final_title)
 
-`m.legacy_next_continuation` · Source pp. 453
-
 <a id="m.legacy_next_rehire"></a>
 
 #### Buy back a seasonally retired member
+
+`m.legacy_next_rehire` · Source p. 453
 
 **When** — At the post-battle market hiring step of the following season.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -848,11 +836,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Continue an existing area roster](09-historical.md#m.legacy_next_continuation)
 
-`m.legacy_next_rehire` · Source pp. 453
-
 <a id="m.legacy_next_offshoot"></a>
 
 #### Split off a roster for the next area season
+
+`m.legacy_next_offshoot` · Source p. 453
 
 **When** — At registration by a returning participant.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -865,11 +853,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Register for the next area season](09-historical.md#m.legacy_next_registration) · [Purchase a historical member improvement](09-historical.md#m.legacy_chosen_upgrade)
 
-`m.legacy_next_offshoot` · Source pp. 453
-
 <a id="m.legacy_next_season_regions"></a>
 
 #### Reassign returning rosters to regions
+
+`m.legacy_next_season_regions` · Source p. 453
 
 **When** — Once registration closes and all rosters have been submitted.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -882,11 +870,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Assign rosters to campaign regions](09-historical.md#m.legacy_region_assignment) · [Award the regional title](09-historical.md#m.legacy_final_title)
 
-`m.legacy_next_season_regions` · Source pp. 453
-
 <a id="m.legacy_next_start"></a>
 
 #### Open the next area season
+
+`m.legacy_next_start` · Source p. 453
 
 **When** — When the manager is satisfied all registered participants are ready.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -897,11 +885,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Reassign returning rosters to regions](09-historical.md#m.legacy_next_season_regions)
 
-`m.legacy_next_start` · Source pp. 453
-
 <a id="m.legacy_site_draw"></a>
 
 #### Determine a historical special site
+
+`m.legacy_site_draw` · Source p. 454
 
 **When** — When a roster earns a special site.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -914,11 +902,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Work a hazardous income site](09-historical.md#m.legacy_site_paired_income) · [Resolve a recruitment site](09-historical.md#m.legacy_site_recruit_income) · [Assign up to three income workers](09-historical.md#m.legacy_site_worker_income) · [Arrive through a ground-level access point](09-historical.md#m.legacy_site_ground_arrival) · [Arrive through an elevated access point](09-historical.md#m.legacy_site_raised_arrival) · [Collect income from standing](09-historical.md#m.legacy_site_standing_income) · [Use a custody contact](09-historical.md#m.legacy_site_custody_contact) · [Reduce a medical escort fee](09-historical.md#m.legacy_site_medical_discount) · [Use a site to improve one purchase](09-historical.md#m.legacy_site_search_bonus) · [Risk an income site for a larger return](09-historical.md#m.legacy_site_risk_income) · [Work a site with a persistent recovery risk](09-historical.md#m.legacy_site_persistent_absence)
 
-`m.legacy_site_draw` · Source pp. 454
-
 <a id="m.legacy_site_paired_income"></a>
 
 #### Work a hazardous income site
+
+`m.legacy_site_paired_income` · Source p. 454
 
 **When** — At income collection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -933,11 +921,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_paired_income` · Source pp. 454
-
 <a id="m.legacy_site_recruit_income"></a>
 
 #### Resolve a recruitment site
+
+`m.legacy_site_recruit_income` · Source p. 454
 
 **When** — At income collection, for each such site.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -950,11 +938,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_recruit_income` · Source pp. 454
-
 <a id="m.legacy_site_worker_income"></a>
 
 #### Assign up to three income workers
+
+`m.legacy_site_worker_income` · Source p. 454
 
 **When** — At income collection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -969,11 +957,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_worker_income` · Source pp. 454
-
 <a id="m.legacy_site_ground_arrival"></a>
 
 #### Arrive through a ground-level access point
+
+`m.legacy_site_ground_arrival` · Source p. 454
 
 **When** — Declare at deployment and arrive at the end of round one.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -986,11 +974,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_ground_arrival` · Source pp. 454
-
 <a id="m.legacy_site_raised_arrival"></a>
 
 #### Arrive through an elevated access point
+
+`m.legacy_site_raised_arrival` · Source p. 454
 
 **When** — Declare at deployment and arrive at the end of round one on the open board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1003,11 +991,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_raised_arrival` · Source pp. 454
-
 <a id="m.legacy_site_standing_income"></a>
 
 #### Collect income from standing
+
+`m.legacy_site_standing_income` · Source p. 454
 
 **When** — At income collection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1018,11 +1006,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_standing_income` · Source pp. 454
-
 <a id="m.legacy_site_custody_contact"></a>
 
 #### Use a custody contact
+
+`m.legacy_site_custody_contact` · Source p. 454
 
 **When** — When selling a captive to the regular purchaser or when an own member is sold to that purchaser.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1035,11 +1023,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_custody_contact` · Source pp. 454
-
 <a id="m.legacy_site_medical_discount"></a>
 
 #### Reduce a medical escort fee
+
+`m.legacy_site_medical_discount` · Source p. 454
 
 **When** — When paying for a post-battle medical escort.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1050,11 +1038,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_medical_discount` · Source pp. 454
-
 <a id="m.legacy_site_search_bonus"></a>
 
 #### Use a site to improve one purchase
+
+`m.legacy_site_search_bonus` · Source p. 454
 
 **When** — During the post-battle market visit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1067,11 +1055,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_search_bonus` · Source pp. 454
-
 <a id="m.legacy_site_risk_income"></a>
 
 #### Risk an income site for a larger return
+
+`m.legacy_site_risk_income` · Source p. 454
 
 **When** — At income collection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1086,11 +1074,11 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_risk_income` · Source pp. 454
-
 <a id="m.legacy_site_persistent_absence"></a>
 
 #### Work a site with a persistent recovery risk
+
+`m.legacy_site_persistent_absence` · Source p. 454
 
 **When** — At income collection and whenever the resulting absence would clear.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1105,8 +1093,6 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_site_persistent_absence` · Source pp. 454
-
 **Procedures specified elsewhere**
 
 [Agree on the board format or resolve a disagreement](03-campaigns.md#m.asset_board_choice) · [Allocate campaign inventory to recruits or existing units](02-rosters.md#m.roster_assign_stock) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Apply permanent statistic floors](03-campaigns.md#m.injury_persistent_bounds) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Award return-to-action experience](03-campaigns.md#m.campaign_experience_rally) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Build the tactical deck](06-encounters.md#m.card_deck) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Conduct an asset-campaign market visit](03-campaigns.md#m.asset_market_visit) · [Create the ordinary campaign roster and unit records](03-campaigns.md#m.campaign_founder_records) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability) · [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) · [Draw a crew](06-encounters.md#m.crew_sample) · [Look up chosen advancement cost and value](03-campaigns.md#m.upgrade_price_table) · [Look up the die face in a standard skill group](01-battle.md#m.skill_draw_outcomes) · [Maintain alternative equipment sets for one roster entry](03-campaigns.md#m.asset_parallel_cards) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange) · [Place doors and controls](06-encounters.md#m.tile_place_doors) · [Place obstacles and connecting passages](06-encounters.md#m.tile_place_obstacles) · [Promote a replacement when a commander dies or retires](03-campaigns.md#m.asset_command_succession) · [Purchase list or common equipment](03-campaigns.md#m.market_common_purchase) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Resolve end events and release previously absent members](03-campaigns.md#m.asset_wrap_events) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Sell a reserve item](03-campaigns.md#m.campaign_resale) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Stage equipment earned from scenario rewards](03-campaigns.md#m.asset_reward_equipment) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Validate carried items](02-rosters.md#m.roster_slot_budget)
@@ -1115,15 +1101,17 @@ At the chosen time, multiply the roster’s current area by 10 currency units an
 
 ## Superseded moderator rules
 
-Choose the campaign format before founding rosters. The organizer can convert area gains into currency and share one site per cycle, play a single elimination cycle, contest regions on a map, fight over scattered sites, or divide the rosters between two sides. Apply the selected variant’s changes to the area campaign. [Campaign variants](#m.legacy_variant_governance) (pp. 455–457).
+Choose the campaign format before founding rosters. The organizer can convert area gains into currency and share one site per cycle, play a single elimination cycle, contest regions on a map, fight over scattered sites, or divide the rosters between two sides. Apply the selected variant’s changes to the area campaign. [Campaign variants](#m.legacy_variant_governance) (Source pp. 455–457).
 
-At the start of each cycle the organizer may choose an event or roll two dice in order. For example, a first die of 5 and a second of 5 makes free alternative medical treatment available throughout that cycle. Resolve treatment only when a roster uses an eligible escort, rolling a fresh single die for the patient. [Cycle event table](#m.legacy_event_selection) · [Alternative treatment](#m.legacy_event_55) (pp. 458–461).
+At the start of each cycle the organizer may choose an event or roll two dice in order. For example, a first die of 5 and a second of 5 makes free alternative medical treatment available throughout that cycle. Resolve treatment only when a roster uses an eligible escort, rolling a fresh single die for the patient. [Cycle event table](#m.legacy_event_selection) · [Alternative treatment](#m.legacy_event_55) (Source pp. 458–461).
 
 ### Specification
 
 <a id="m.legacy_variant_governance"></a>
 
 #### Choose historical campaign oversight
+
+`m.legacy_variant_governance` · Source pp. 455, 457
 
 **When** — Before and during the campaign.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1136,11 +1124,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Organize a historical area campaign](09-historical.md#m.legacy_organization) · [Select an optional historical cycle event](09-historical.md#m.legacy_event_selection)
 
-`m.legacy_variant_governance` · Source pp. 455, 457
-
 <a id="m.legacy_variant_shared_site"></a>
 
 #### Replace expanding area with currency and a shared site
+
+`m.legacy_variant_shared_site` · Source p. 455
 
 **When** — At ordinary area gain, market visits and cycle boundaries in the exploration variant.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1153,11 +1141,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Select an optional historical cycle event](09-historical.md#m.legacy_event_selection)
 
-`m.legacy_variant_shared_site` · Source pp. 455
-
 <a id="m.legacy_variant_single_cycle"></a>
 
 #### Run a single elimination cycle
+
+`m.legacy_variant_single_cycle` · Source p. 456
 
 **When** — Throughout the one-cycle elimination variant.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1172,11 +1160,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Schedule historical area seasons](09-historical.md#m.legacy_schedule)
 
-`m.legacy_variant_single_cycle` · Source pp. 456
-
 <a id="m.legacy_variant_initialize_map"></a>
 
 #### Create an area campaign map
+
+`m.legacy_variant_initialize_map` · Source p. 456
 
 **When** — Before the mapped-region variant.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1189,11 +1177,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw)
 
-`m.legacy_variant_initialize_map` · Source pp. 456
-
 <a id="m.legacy_variant_select_region"></a>
 
 #### Select the region under attack
+
+`m.legacy_variant_select_region` · Source p. 456
 
 **When** — During encounter selection in the mapped-region variant.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1204,19 +1192,17 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Result** — For the fixed encounter result the lower-rated side chooses the target region.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The fixed-encounter clause gives no chooser for equal ratings.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select the historical campaign encounter](09-historical.md#m.legacy_scenario) · [Create an area campaign map](09-historical.md#m.legacy_variant_initialize_map)
-
-`m.legacy_variant_select_region` · Source pp. 456
 
 <a id="m.legacy_variant_take_region"></a>
 
 #### Resolve a successful attack on a mapped region
+
+`m.legacy_variant_take_region` · Source p. 456
 
 **When** — After a successful attack in addition to encounter rewards.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1229,11 +1215,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Select the region under attack](09-historical.md#m.legacy_variant_select_region)
 
-`m.legacy_variant_take_region` · Source pp. 456
-
 <a id="m.legacy_variant_scattered"></a>
 
 #### Run a campaign of scattered special sites
+
+`m.legacy_variant_scattered` · Source p. 456
 
 **When** — At founding, site income, post-battle rewards, cycle start and campaign conclusion.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1246,19 +1232,17 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Result** — Rosters have no area value and cannot perform an area-work duty. Each site adds twenty times a die to its normal benefits. A roster without a site earns ten times a die after each game. A roster earning an area increase instead captures its opponent’s site if any. The winner holds the last remaining site.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The capture rule refers to one opposing site and gives no selection procedure if the opponent holds several. The manager may use permanent hazards or selected cycle events.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine a historical special site](09-historical.md#m.legacy_site_draw) · [Earn income from a post-battle area duty](09-historical.md#m.legacy_post_area_work)
-
-`m.legacy_variant_scattered` · Source pp. 456
 
 <a id="m.legacy_variant_factions"></a>
 
 #### Assign two historical campaign sides
+
+`m.legacy_variant_factions` · Source p. 457
 
 **When** — At founding in the two-side elimination variant.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1273,11 +1257,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Open a historical area-campaign roster](09-historical.md#m.legacy_founding) · [Determine a historical special site](09-historical.md#m.legacy_site_draw)
 
-`m.legacy_variant_factions` · Source pp. 457
-
 <a id="m.legacy_variant_restricted_area"></a>
 
 #### Limit area gains and switch a roster’s side
+
+`m.legacy_variant_restricted_area` · Source p. 457
 
 **When** — After an area or site change for a restricted roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1288,11 +1272,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Assign two historical campaign sides](09-historical.md#m.legacy_variant_factions)
 
-`m.legacy_variant_restricted_area` · Source pp. 457
-
 <a id="m.legacy_variant_purge_end"></a>
 
 #### Determine the two-side campaign outcome
+
+`m.legacy_variant_purge_end` · Source p. 457
 
 **When** — When the manager ends the campaign.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1303,11 +1287,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Limit area gains and switch a roster’s side](09-historical.md#m.legacy_variant_restricted_area)
 
-`m.legacy_variant_purge_end` · Source pp. 457
-
 <a id="m.legacy_event_selection"></a>
 
 #### Select an optional historical cycle event
+
+`m.legacy_event_selection` · Source pp. 458–461
 
 **When** — At the beginning of a campaign cycle.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1322,11 +1306,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Change area and regenerate special sites](09-historical.md#m.legacy_event_11) · [Mark hazardous surfaces for a battle](09-historical.md#m.legacy_event_12) · [Apply limited visibility and movement](09-historical.md#m.legacy_event_13) · [Suspend normal market and area benefits](09-historical.md#m.legacy_event_14) · [Assess a cycle levy](09-historical.md#m.legacy_event_15) · [Restrict movement and remove a weapon property](09-historical.md#m.legacy_event_16) · [Switch lighting at a round boundary](09-historical.md#m.legacy_event_21) · [Apply a category-specific shortage](09-historical.md#m.legacy_event_22) · [Restrict trainee recruitment and allow trainee sales](09-historical.md#m.legacy_event_23) · [Check for temporary crew exclusions and bounties](09-historical.md#m.legacy_event_24) · [Activate the isolation hazard throughout the cycle](09-historical.md#m.legacy_event_25) · [Modify supply checks and two supply properties](09-historical.md#m.legacy_event_26) · [Mark a member for a tracker](09-historical.md#m.legacy_event_31) · [Check whether an absence persists](09-historical.md#m.legacy_event_32) · [Discount an unreliable temporary hire](09-historical.md#m.legacy_event_33) · [Offer a line member a paid post-battle duty](09-historical.md#m.legacy_event_34) · [Sell a deceased member at base price](09-historical.md#m.legacy_event_35) · [Increase area gains and discount two recruit ranks](09-historical.md#m.legacy_event_36) · [Check a random crew group for confusion](09-historical.md#m.legacy_event_41) · [Discount a market category](09-historical.md#m.legacy_event_42) · [Grant an income duty and a risky death claim](09-historical.md#m.legacy_event_43) · [Grant recovery support and an optional commander duty](09-historical.md#m.legacy_event_44) · [Improve market availability](09-historical.md#m.legacy_event_45) · [Reward wins against a selected rival affiliation](09-historical.md#m.legacy_event_46) · [Exchange a member’s cycle availability for a site](09-historical.md#m.legacy_event_51) · [Award a market cache for the largest standing increase](09-historical.md#m.legacy_event_52) · [Sell a roster member at full value](09-historical.md#m.legacy_event_53) · [Replace the member with most lasting injuries](09-historical.md#m.legacy_event_54) · [Offer alternative free critical treatment](09-historical.md#m.legacy_event_55) · [Test a volunteer for a cycle award](09-historical.md#m.legacy_event_56) · [Modify composure and nearby group activation](09-historical.md#m.legacy_event_61) · [Test one crew member for a temporary effect](09-historical.md#m.legacy_event_62) · [Investigate the highest-rated roster](09-historical.md#m.legacy_event_63) · [Suspend selected sites and check members for absence](09-historical.md#m.legacy_event_64) · [Supply temporary equipment and improve three supply profiles](09-historical.md#m.legacy_event_65) · [Combine two cycle events](09-historical.md#m.legacy_event_66)
 
-`m.legacy_event_selection` · Source pp. 458, 459, 460, 461
-
 <a id="m.legacy_event_11"></a>
 
 #### Change area and regenerate special sites
+
+`m.legacy_event_11` · Source p. 458
 
 **When** — For each roster at cycle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1339,11 +1323,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Determine a historical special site](09-historical.md#m.legacy_site_draw)
 
-`m.legacy_event_11` · Source pp. 458
-
 <a id="m.legacy_event_12"></a>
 
 #### Mark hazardous surfaces for a battle
+
+`m.legacy_event_12` · Source p. 458
 
 **When** — At the start of each battle, then whenever a member occupies affected ground.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1356,11 +1340,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_12` · Source pp. 458
-
 <a id="m.legacy_event_13"></a>
 
 #### Apply limited visibility and movement
+
+`m.legacy_event_13` · Source p. 458
 
 **When** — At the start of each battle in the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1373,11 +1357,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_13` · Source pp. 458
-
 <a id="m.legacy_event_14"></a>
 
 #### Suspend normal market and area benefits
+
+`m.legacy_event_14` · Source p. 458
 
 **When** — Throughout the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1388,11 +1372,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_14` · Source pp. 458
-
 <a id="m.legacy_event_15"></a>
 
 #### Assess a cycle levy
+
+`m.legacy_event_15` · Source p. 458
 
 **When** — Roll the demand at cycle start and apply the resulting status for the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1407,11 +1391,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_15` · Source pp. 458
-
 <a id="m.legacy_event_16"></a>
 
 #### Restrict movement and remove a weapon property
+
+`m.legacy_event_16` · Source p. 458
 
 **When** — Throughout all battles in the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1422,11 +1406,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_16` · Source pp. 458
-
 <a id="m.legacy_event_21"></a>
 
 #### Switch lighting at a round boundary
+
+`m.legacy_event_21` · Source p. 458
 
 **When** — At the start of every game round in the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1439,11 +1423,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_21` · Source pp. 458
-
 <a id="m.legacy_event_22"></a>
 
 #### Apply a category-specific shortage
+
+`m.legacy_event_22` · Source p. 458
 
 **When** — Roll the affected category for the cycle. Apply it when buying or selling.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1456,11 +1440,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_22` · Source pp. 458
-
 <a id="m.legacy_event_23"></a>
 
 #### Restrict trainee recruitment and allow trainee sales
+
+`m.legacy_event_23` · Source p. 459
 
 **When** — Throughout the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1473,11 +1457,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Resolve a recruitment site](09-historical.md#m.legacy_site_recruit_income)
 
-`m.legacy_event_23` · Source pp. 459
-
 <a id="m.legacy_event_24"></a>
 
 #### Check for temporary crew exclusions and bounties
+
+`m.legacy_event_24` · Source p. 459
 
 **When** — Before choosing crews, roll a die for each roster member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1492,11 +1476,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Override a historical encounter for a captive](09-historical.md#m.legacy_setup_rescue)
 
-`m.legacy_event_24` · Source pp. 459
-
 <a id="m.legacy_event_25"></a>
 
 #### Activate the isolation hazard throughout the cycle
+
+`m.legacy_event_25` · Source p. 459
 
 **When** — Every battle this cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1507,11 +1491,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Resolve an isolated activation](06-encounters.md#m.isolation_event)
 
-`m.legacy_event_25` · Source pp. 459
-
 <a id="m.legacy_event_26"></a>
 
 #### Modify supply checks and two supply properties
+
+`m.legacy_event_26` · Source p. 459
 
 **When** — Throughout the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1524,11 +1508,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_26` · Source pp. 459
-
 <a id="m.legacy_event_31"></a>
 
 #### Mark a member for a tracker
+
+`m.legacy_event_31` · Source p. 459
 
 **When** — Randomly select one member of each roster at cycle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1543,11 +1527,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_31` · Source pp. 459
-
 <a id="m.legacy_event_32"></a>
 
 #### Check whether an absence persists
+
+`m.legacy_event_32` · Source p. 459
 
 **When** — After a member in recovery misses a game.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1560,11 +1544,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_32` · Source pp. 459
-
 <a id="m.legacy_event_33"></a>
 
 #### Discount an unreliable temporary hire
+
+`m.legacy_event_33` · Source p. 459
 
 **When** — When recruiting this basic temporary hire and when its side fails collective morale.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1575,11 +1559,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_33` · Source pp. 459
-
 <a id="m.legacy_event_34"></a>
 
 #### Offer a line member a paid post-battle duty
+
+`m.legacy_event_34` · Source p. 459
 
 **When** — During post-battle duties.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1594,11 +1578,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_34` · Source pp. 459
-
 <a id="m.legacy_event_35"></a>
 
 #### Sell a deceased member at base price
+
+`m.legacy_event_35` · Source p. 459
 
 **When** — Whenever a member dies from immediate death or unsuccessful or unavailable medical treatment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1611,11 +1595,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_35` · Source pp. 459
-
 <a id="m.legacy_event_36"></a>
 
 #### Increase area gains and discount two recruit ranks
+
+`m.legacy_event_36` · Source p. 459
 
 **When** — During the cycle when increasing area or recruiting.   
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1626,11 +1610,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_36` · Source pp. 459
-
 <a id="m.legacy_event_41"></a>
 
 #### Check a random crew group for confusion
+
+`m.legacy_event_41` · Source p. 459
 
 **When** — At the start of each battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1645,11 +1629,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Resolve unstable control](01-battle.md#m.unstable_activation)
 
-`m.legacy_event_41` · Source pp. 459
-
 <a id="m.legacy_event_42"></a>
 
 #### Discount a market category
+
+`m.legacy_event_42` · Source p. 460
 
 **When** — Select a category for the cycle and apply the discount during a market visit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1662,11 +1646,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Apply a category-specific shortage](09-historical.md#m.legacy_event_22)
 
-`m.legacy_event_42` · Source pp. 460
-
 <a id="m.legacy_event_43"></a>
 
 #### Grant an income duty and a risky death claim
+
+`m.legacy_event_43` · Source p. 460
 
 **When** — During post-battle duties, or after a member dies of immediate death or failed or unavailable medical treatment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1681,11 +1665,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_43` · Source pp. 460
-
 <a id="m.legacy_event_44"></a>
 
 #### Grant recovery support and an optional commander duty
+
+`m.legacy_event_44` · Source p. 460
 
 **When** — During this cycle’s recovery checks and post-battle duties.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1700,11 +1684,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Check every recovering member before crew selection](03-campaigns.md#m.support_early_recovery)
 
-`m.legacy_event_44` · Source pp. 460
-
 <a id="m.legacy_event_45"></a>
 
 #### Improve market availability
+
+`m.legacy_event_45` · Source p. 460
 
 **When** — At market visits during the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1715,11 +1699,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_45` · Source pp. 460
-
 <a id="m.legacy_event_46"></a>
 
 #### Reward wins against a selected rival affiliation
+
+`m.legacy_event_46` · Source p. 460
 
 **When** — Randomly select two distinct affiliations present in the campaign. Apply throughout the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1732,11 +1716,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_46` · Source pp. 460
-
 <a id="m.legacy_event_51"></a>
 
 #### Exchange a member’s cycle availability for a site
+
+`m.legacy_event_51` · Source p. 460
 
 **When** — At cycle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1749,11 +1733,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Resolve a recruitment site](09-historical.md#m.legacy_site_recruit_income)
 
-`m.legacy_event_51` · Source pp. 460
-
 <a id="m.legacy_event_52"></a>
 
 #### Award a market cache for the largest standing increase
+
+`m.legacy_event_52` · Source p. 460
 
 **When** — Track standing gains throughout the cycle and resolve at its end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1766,19 +1750,17 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Result** — Compare increases in standing. On a tie, higher rating wins. Give the selected items free without rarity checks.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If rating also ties the source supplies no further tiebreaker.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.legacy_event_52` · Source pp. 460
 
 <a id="m.legacy_event_53"></a>
 
 #### Sell a roster member at full value
+
+`m.legacy_event_53` · Source p. 460
 
 **When** — After any game in the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1791,11 +1773,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_53` · Source pp. 460
-
 <a id="m.legacy_event_54"></a>
 
 #### Replace the member with most lasting injuries
+
+`m.legacy_event_54` · Source p. 460
 
 **When** — When the event takes effect, for each roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1808,11 +1790,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_54` · Source pp. 460
-
 <a id="m.legacy_event_55"></a>
 
 #### Offer alternative free critical treatment
+
+`m.legacy_event_55` · Source p. 461
 
 **When** — During an eligible medical escort.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1827,11 +1809,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_55` · Source pp. 461
-
 <a id="m.legacy_event_56"></a>
 
 #### Test a volunteer for a cycle award
+
+`m.legacy_event_56` · Source p. 461
 
 **When** — At cycle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1846,11 +1828,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_56` · Source pp. 461
-
 <a id="m.legacy_event_61"></a>
 
 #### Modify composure and nearby group activation
+
+`m.legacy_event_61` · Source p. 461
 
 **When** — During every battle in the cycle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1863,11 +1845,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.legacy_event_61` · Source pp. 461
-
 <a id="m.legacy_event_62"></a>
 
 #### Test one crew member for a temporary effect
+
+`m.legacy_event_62` · Source p. 461
 
 **When** — At the start of each battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1880,11 +1862,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Draw the temporary ability from the encounter list](06-encounters.md#m.harvest_power)
 
-`m.legacy_event_62` · Source pp. 461
-
 <a id="m.legacy_event_63"></a>
 
 #### Investigate the highest-rated roster
+
+`m.legacy_event_63` · Source p. 461
 
 **When** — Select the affected roster for the cycle. Resolve benefits at income and duties.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1897,19 +1879,17 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Result** — Use highest rating, breaking ties by higher standing. Halve that roster’s income from special sites and the area-work duty. A reporting commander who passes a reasoning test earns ten times two dice in currency.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Equal rating and standing leave the investigated roster unresolved. No rounding direction is given for odd income.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.legacy_event_63` · Source pp. 461
 
 <a id="m.legacy_event_64"></a>
 
 #### Suspend selected sites and check members for absence
+
+`m.legacy_event_64` · Source p. 461
 
 **When** — At cycle start and throughout its duration.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1922,11 +1902,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Resolve a recruitment site](09-historical.md#m.legacy_site_recruit_income) · [Collect income from standing](09-historical.md#m.legacy_site_standing_income) · [Risk an income site for a larger return](09-historical.md#m.legacy_site_risk_income)
 
-`m.legacy_event_64` · Source pp. 461
-
 <a id="m.legacy_event_65"></a>
 
 #### Supply temporary equipment and improve three supply profiles
+
+`m.legacy_event_65` · Source p. 461
 
 **When** — During the cycle at market visits and when using the listed profiles. Remove temporary purchases at cycle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1937,11 +1917,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Handheld tapered-area profile](01-battle.md#m.profile_catalogue_burning) · [Strength-four tapered-area profile](01-battle.md#m.profile_catalogue_strength_four_template) · [Cumbersome tapered burning profile](01-battle.md#m.profile_catalogue_strong_burning_template)
 
-`m.legacy_event_65` · Source pp. 461
-
 <a id="m.legacy_event_66"></a>
 
 #### Combine two cycle events
+
+`m.legacy_event_66` · Source p. 461
 
 **When** — When this event is generated.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1954,8 +1934,6 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 **Related rules** — [Campaign](appendix-a-glossary.md#t.campaign) · [Select an optional historical cycle event](09-historical.md#m.legacy_event_selection)
 
-`m.legacy_event_66` · Source pp. 461
-
 **Procedures specified elsewhere**
 
 [Mark and clear historical weapon flashes](09-historical.md#m.legacy_dark_flash) · [Test targeting in historical darkness](09-historical.md#m.legacy_dark_sight)
@@ -1966,11 +1944,11 @@ At the start of each cycle the organizer may choose an event or roll two dice in
 
 | Encounter | During play | End and result |
 | --- | --- | --- |
-| [Darkness](#m.legacy_dark_setup), p. 462 | Track who can be targeted in darkness, temporary weapon flashes and the isolated-activation hazard. | Stop when one side has nobody on the board. In independent play the remaining crew wins. |
-| [Captive escape](#m.legacy_captive_setup), pp. 463–464 | Position the captives and sentries, track door access and departures, then admit reserve sentries after the alarm. | Stop when a side has nobody on the board. Two or more escapes win the independent game for the attacker. |
-| [Creature hunt](#m.legacy_hunt_setup), p. 465 | Track marker placement and destruction, emergence of the main target and its final-phase actions. | Stop when the main target dies or one crew has nobody left. In independent play its killer’s side wins. Otherwise draw. |
-| [Wall assault](#m.legacy_wall_layout), pp. 466–467 | Track which attackers cross the wall and which leave at the defending edge. | At round end, stop if a side has nobody left. At least three departures win for the attacker. Crossing the wall also affects campaign standing. |
-| [Board-edge escape](#m.legacy_edge_setup), p. 468 | Check attackers who fail to move closer. An engaged attacker touching the exit edge needs a reflex check to leave. | At round end, stop if a side has nobody left. At least three departures win for the attacker. |
+| [Darkness](#m.legacy_dark_setup), Source p. 462 | Track who can be targeted in darkness, temporary weapon flashes and the isolated-activation hazard. | Stop when one side has nobody on the board. In independent play the remaining crew wins. |
+| [Captive escape](#m.legacy_captive_setup), Source pp. 463–464 | Position the captives and sentries, track door access and departures, then admit reserve sentries after the alarm. | Stop when a side has nobody on the board. Two or more escapes win the independent game for the attacker. |
+| [Creature hunt](#m.legacy_hunt_setup), Source p. 465 | Track marker placement and destruction, emergence of the main target and its final-phase actions. | Stop when the main target dies or one crew has nobody left. In independent play its killer’s side wins. Otherwise draw. |
+| [Wall assault](#m.legacy_wall_layout), Source pp. 466–467 | Track which attackers cross the wall and which leave at the defending edge. | At round end, stop if a side has nobody left. At least three departures win for the attacker. Crossing the wall also affects campaign standing. |
+| [Board-edge escape](#m.legacy_edge_setup), Source p. 468 | Check attackers who fail to move closer. An engaged attacker touching the exit edge needs a reflex check to leave. | At round end, stop if a side has nobody left. At least three departures win for the attacker. |
 
 Each encounter has its own campaign awards. The captive escape gives no amount for a defender’s experience per captive removed. The hunt gives no numerical participation experience. Both omissions are recorded in the settlement entries.
 
@@ -1979,6 +1957,8 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 <a id="m.legacy_dark_setup"></a>
 
 #### Prepare the historical darkness encounter
+
+`m.legacy_dark_setup` · Source p. 462
 
 **When** — At encounter setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1993,11 +1973,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout) · [Deploy historical crews and set opening priority](09-historical.md#m.legacy_setup_deploy) · [Choose a crew](06-encounters.md#m.crew_choose) · [Resolve an isolated activation](06-encounters.md#m.isolation_event)
 
-`m.legacy_dark_setup` · Source pp. 462
-
 <a id="m.legacy_dark_sight"></a>
 
 #### Test targeting in historical darkness
+
+`m.legacy_dark_sight` · Source p. 462
 
 **When** — When declaring a ranged attack or charge.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2012,11 +1992,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout)
 
-`m.legacy_dark_sight` · Source pp. 462
-
 <a id="m.legacy_dark_flash"></a>
 
 #### Mark and clear historical weapon flashes
+
+`m.legacy_dark_flash` · Source p. 462
 
 **When** — On firing and at the end phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2027,11 +2007,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Test targeting in historical darkness](09-historical.md#m.legacy_dark_sight)
 
-`m.legacy_dark_flash` · Source pp. 462
-
 <a id="m.legacy_dark_creature"></a>
 
 #### Conceal optional independent creatures
+
+`m.legacy_dark_creature` · Source p. 462
 
 **When** — At setup and as visibility changes.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2044,11 +2024,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Test targeting in historical darkness](09-historical.md#m.legacy_dark_sight) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.legacy_dark_creature` · Source pp. 462
-
 <a id="m.legacy_dark_result"></a>
 
 #### End the historical darkness encounter
+
+`m.legacy_dark_result` · Source p. 462
 
 **When** — As soon as one side has no members remaining on the board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2059,11 +2039,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.legacy_dark_result` · Source pp. 462
-
 <a id="m.legacy_dark_rewards"></a>
 
 #### Award historical darkness encounter experience and standing
+
+`m.legacy_dark_rewards` · Source p. 462
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2074,11 +2054,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [End the historical darkness encounter](09-historical.md#m.legacy_dark_result)
 
-`m.legacy_dark_rewards` · Source pp. 462
-
 <a id="m.legacy_captive_roles"></a>
 
 #### Assign roles in a historical asymmetric battle
+
+`m.legacy_captive_roles` · Source pp. 463, 466, 468
 
 **When** — Before the escape from custody, wall assault or edge escape.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2091,11 +2071,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Select the historical campaign encounter](09-historical.md#m.legacy_scenario)
 
-`m.legacy_captive_roles` · Source pp. 463, 466, 468
-
 <a id="m.legacy_captive_setup"></a>
 
 #### Prepare the encounter for escaping captives
+
+`m.legacy_captive_setup` · Source p. 463
 
 **When** — Before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2114,11 +2094,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Schedule defending reserves on alarm](06-encounters.md#m.alarm_reserves)
 
-`m.legacy_captive_setup` · Source pp. 463
-
 <a id="m.legacy_captive_deploy"></a>
 
 #### Place captives and sentries
+
+`m.legacy_captive_deploy` · Source p. 463
 
 **When** — At deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2131,11 +2111,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Prepare the encounter for escaping captives](09-historical.md#m.legacy_captive_setup)
 
-`m.legacy_captive_deploy` · Source pp. 463
-
 <a id="m.legacy_captive_locks"></a>
 
 #### Set captive armament and door states
+
+`m.legacy_captive_locks` · Source p. 463
 
 **When** — Before the first activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2146,11 +2126,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Prepare the encounter for escaping captives](09-historical.md#m.legacy_captive_setup)
 
-`m.legacy_captive_locks` · Source pp. 463
-
 <a id="m.legacy_captive_escape"></a>
 
 #### Remove an escaping captive
+
+`m.legacy_captive_escape` · Source p. 463
 
 **When** — During the end phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2163,11 +2143,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [End the historical captive escape](09-historical.md#m.legacy_captive_result)
 
-`m.legacy_captive_escape` · Source pp. 463
-
 <a id="m.legacy_captive_scavenge"></a>
 
 #### Claim a door code or captured weapon
+
+`m.legacy_captive_scavenge` · Source p. 463
 
 **When** — Immediately after a captive removes a defender in close combat.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2180,11 +2160,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Set captive armament and door states](09-historical.md#m.legacy_captive_locks)
 
-`m.legacy_captive_scavenge` · Source pp. 463
-
 <a id="m.legacy_captive_reserves"></a>
 
 #### Bring in the remaining sentries
+
+`m.legacy_captive_reserves` · Source p. 463
 
 **When** — At the start of the end phase in the alarm round and each later round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2197,11 +2177,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Schedule defending reserves on alarm](06-encounters.md#m.alarm_reserves) · [Prepare the encounter for escaping captives](09-historical.md#m.legacy_captive_setup)
 
-`m.legacy_captive_reserves` · Source pp. 463
-
 <a id="m.legacy_captive_result"></a>
 
 #### End the historical captive escape
+
+`m.legacy_captive_result` · Source p. 464
 
 **When** — As soon as one roster has no members left on the board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2212,11 +2192,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Remove an escaping captive](09-historical.md#m.legacy_captive_escape)
 
-`m.legacy_captive_result` · Source pp. 464
-
 <a id="m.legacy_captive_rewards"></a>
 
 #### Award historical captive escape rewards
+
+`m.legacy_captive_rewards` · Source p. 464
 
 **When** — After a campaign encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2227,19 +2207,17 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Result** — Give each unit that took part one experience. Each escaped captive gains two extra experience. Defenders earn experience for each captive they remove. Each roster gains one standing. Attacker gains two extra standing per escape, plus D3 if every captive escapes. If at most one escapes, defender adds D3+1 standing.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The historical paragraph does not specify an amount per defending removal. Keep that part unresolved unless the participants supply a ruling.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [End the historical captive escape](09-historical.md#m.legacy_captive_result)
-
-`m.legacy_captive_rewards` · Source pp. 464
 
 <a id="m.legacy_hunt_setup"></a>
 
 #### Prepare the historical creature hunt
+
+`m.legacy_hunt_setup` · Source p. 465
 
 **When** — During setup and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2252,11 +2230,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout) · [Deploy historical crews and set opening priority](09-historical.md#m.legacy_setup_deploy) · [Apply the primary or optional replacement profile](06-encounters.md#m.hunt_profile) · [Replace the sixth destroyed marker with the primary target](06-encounters.md#m.hunt_emergence) · [Place a proximity marker on a qualifying injury](06-encounters.md#m.hunt_marker_injury) · [Restrict shooting at an encounter marker](06-encounters.md#m.hunt_marker_target) · [Resolve the primary target’s final-phase action](06-encounters.md#m.hunt_behaviour) · [Control an independent target or use multiple roaming targets](06-encounters.md#m.hunt_moderator)
 
-`m.legacy_hunt_setup` · Source pp. 465
-
 <a id="m.legacy_hunt_experience"></a>
 
 #### Award experience for the historical creature hunt
+
+`m.legacy_hunt_experience` · Source p. 465
 
 **When** — After a campaign hunt.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2267,19 +2245,17 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Result** — Award participation experience. Add one if the member destroyed a stationary hazard marker. The member landing the killing blow on the main creature gains D6 experience. In a moderated hunt award D3 experience for removing a creature.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source omits the amount of the participation award. Track known bonuses separately pending a local ruling.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine victory from independent target removals](06-encounters.md#m.hunt_result) · [Pay the side credited with the primary target](06-encounters.md#m.hunt_income) · [Award standing for participation and a primary kill](06-encounters.md#m.hunt_standing)
-
-`m.legacy_hunt_experience` · Source pp. 465
 
 <a id="m.legacy_wall_layout"></a>
 
 #### Build the three zones of the historical wall encounter
+
+`m.legacy_wall_layout` · Source p. 466
 
 **When** — Before crew deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2292,11 +2268,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout) · [Ascend a scenario wall in two activations](01-battle.md#m.scenario_scale_wall) · [Apply wall-top cover and firing-opening restrictions](09-historical.md#m.legacy_wall_defence) · [Assign roles in a historical asymmetric battle](09-historical.md#m.legacy_captive_roles)
 
-`m.legacy_wall_layout` · Source pp. 466
-
 <a id="m.legacy_wall_deploy"></a>
 
 #### Deploy chosen crews across the historical wall
+
+`m.legacy_wall_deploy` · Source p. 466
 
 **When** — After selecting the crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2309,11 +2285,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Build the three zones of the historical wall encounter](09-historical.md#m.legacy_wall_layout) · [Assign roles in a historical asymmetric battle](09-historical.md#m.legacy_captive_roles)
 
-`m.legacy_wall_deploy` · Source pp. 466
-
 <a id="m.legacy_wall_defence"></a>
 
 #### Apply wall-top cover and firing-opening restrictions
+
+`m.legacy_wall_defence` · Source p. 466
 
 **When** — When using the top or a protected opening during the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2326,11 +2302,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Build the three zones of the historical wall encounter](09-historical.md#m.legacy_wall_layout) · [Classify three-dimensional cover](01-battle.md#m.shot_cover) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
 
-`m.legacy_wall_defence` · Source pp. 466
-
 <a id="m.legacy_exit_unit"></a>
 
 #### Set an attacker aside at the defending edge
+
+`m.legacy_exit_unit` · Source pp. 466, 468
 
 **When** — At the beginning of the final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2345,11 +2321,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Test collective morale](01-battle.md#m.side_morale_test) · [Resolve the historical wall and edge escape winner](09-historical.md#m.legacy_exit_result) · [Settle winning-side income and area in the historical wall attack](09-historical.md#m.legacy_wall_income)
 
-`m.legacy_exit_unit` · Source pp. 466, 468
-
 <a id="m.legacy_exit_moderation"></a>
 
 #### Configure optional moderator opposition at the wall or exits
+
+`m.legacy_exit_moderation` · Source pp. 466, 468
 
 **When** — While constructing a moderated encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2362,11 +2338,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Build the three zones of the historical wall encounter](09-historical.md#m.legacy_wall_layout) · [Prepare a historical board-edge escape](09-historical.md#m.legacy_edge_setup) · [Place optional patrols and fixed defences](06-encounters.md#m.harvest_defences) · [Use the guard companion profile](03-campaigns.md#m.companion_profile_guard) · [Switch to ordinary activations](06-encounters.md#m.alarm_transition) · [Schedule defending reserves on alarm](06-encounters.md#m.alarm_reserves)
 
-`m.legacy_exit_moderation` · Source pp. 466, 468
-
 <a id="m.legacy_exit_cards"></a>
 
 #### Select asymmetric hands in the historical edge encounters
+
+`m.legacy_exit_cards` · Source pp. 467–468
 
 **When** — During prebattle card selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2381,11 +2357,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Resolve the historical wall and edge escape winner](09-historical.md#m.legacy_exit_result)
 
-`m.legacy_exit_cards` · Source pp. 467, 468
-
 <a id="m.legacy_exit_result"></a>
 
 #### Resolve the historical wall and edge escape winner
+
+`m.legacy_exit_result` · Source pp. 467–468
 
 **When** — At round end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2396,11 +2372,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Set an attacker aside at the defending edge](09-historical.md#m.legacy_exit_unit)
 
-`m.legacy_exit_result` · Source pp. 467, 468
-
 <a id="m.legacy_wall_income"></a>
 
 #### Settle winning-side income and area in the historical wall attack
+
+`m.legacy_wall_income` · Source p. 467
 
 **When** — After a campaign wall assault.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2413,11 +2389,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Resolve the historical wall and edge escape winner](09-historical.md#m.legacy_exit_result) · [Set an attacker aside at the defending edge](09-historical.md#m.legacy_exit_unit) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.legacy_wall_income` · Source pp. 467
-
 <a id="m.legacy_exit_experience"></a>
 
 #### Settle campaign experience from a historical edge departure
+
+`m.legacy_exit_experience` · Source pp. 467–468
 
 **When** — After the battle when playing a campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2430,11 +2406,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Set an attacker aside at the defending edge](09-historical.md#m.legacy_exit_unit) · [Award participation and escape experience](06-encounters.md#m.crossing_experience)
 
-`m.legacy_exit_experience` · Source pp. 467, 468
-
 <a id="m.legacy_exit_standing"></a>
 
 #### Settle historical wall and escape standing
+
+`m.legacy_exit_standing` · Source pp. 467–468
 
 **When** — During campaign settlement after either encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2447,11 +2423,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Resolve the historical wall and edge escape winner](09-historical.md#m.legacy_exit_result) · [Set an attacker aside at the defending edge](09-historical.md#m.legacy_exit_unit) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.legacy_exit_standing` · Source pp. 467, 468
-
 <a id="m.legacy_edge_setup"></a>
 
 #### Prepare a historical board-edge escape
+
+`m.legacy_edge_setup` · Source p. 468
 
 **When** — Before the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2464,11 +2440,11 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Select the historical board setup procedure](09-historical.md#m.legacy_setup_layout) · [Deploy historical crews and set opening priority](09-historical.md#m.legacy_setup_deploy) · [Choose a crew](06-encounters.md#m.crew_choose) · [Assign roles in a historical asymmetric battle](09-historical.md#m.legacy_captive_roles)
 
-`m.legacy_edge_setup` · Source pp. 468
-
 <a id="m.legacy_exit_pressure"></a>
 
 #### Test an attacker who fails to approach the escape area
+
+`m.legacy_exit_pressure` · Source p. 468
 
 **When** — When each attacking unit ends its activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2481,8 +2457,6 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 **Related rules** — [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby) · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger) · [Measure a distance](01-battle.md#m.distance)
 
-`m.legacy_exit_pressure` · Source pp. 468
-
 **Procedures specified elsewhere**
 
 [Apply the primary or optional replacement profile](06-encounters.md#m.hunt_profile) · [Ascend a scenario wall in two activations](01-battle.md#m.scenario_scale_wall) · [Award standing for participation and a primary kill](06-encounters.md#m.hunt_standing) · [Choose a crew](06-encounters.md#m.crew_choose) · [Control an independent target or use multiple roaming targets](06-encounters.md#m.hunt_moderator) · [Deploy historical crews and set opening priority](09-historical.md#m.legacy_setup_deploy) · [Determine victory from independent target removals](06-encounters.md#m.hunt_result) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Pay the side credited with the primary target](06-encounters.md#m.hunt_income) · [Place a proximity marker on a qualifying injury](06-encounters.md#m.hunt_marker_injury) · [Replace the sixth destroyed marker with the primary target](06-encounters.md#m.hunt_emergence) · [Resolve an isolated activation](06-encounters.md#m.isolation_event) · [Resolve the primary target’s final-phase action](06-encounters.md#m.hunt_behaviour) · [Restrict shooting at an encounter marker](06-encounters.md#m.hunt_marker_target) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion)
@@ -2493,13 +2467,15 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 For a single game, agree on a boxed encounter or roll D6. Find the result in the [six boxed setups](#topic-473 "Book page"), agree on the layout and follow that encounter’s crew, hand and deployment instructions. At the end, the higher points total wins. The victory is major if the winner scores at least twice the lower total. [Encounter selection](#m.legacy_box_encounter "Book page") · [Victory grades](#m.legacy_box_result "Book page") · Source pp. 469–470.
 
-For a linked series, record which members went out of action. Before the next game roll D6 for each of those members except commanders. A 1–2 makes that member unavailable for this game. If the roster falls short of a required crew size, add one tactical card per missing place. For example, fielding five of a required six grants one extra card. Voluntarily choosing five under a cap of six creates no shortage. Discard the remaining hand after the game. The players may keep a series score of one point per minor win and two per major win, and may let each result determine the next encounter. [Next-game availability](#m.legacy_box_absences) · [Series scoring](#m.legacy_box_series) · [Card deck](#m.legacy_box_card_deck) (pp. 470–472).
+For a linked series, record which members went out of action. Before the next game roll D6 for each of those members except commanders. A 1–2 makes that member unavailable for this game. If the roster falls short of a required crew size, add one tactical card per missing place. For example, fielding five of a required six grants one extra card. Voluntarily choosing five under a cap of six creates no shortage. Discard the remaining hand after the game. The players may keep a series score of one point per minor win and two per major win, and may let each result determine the next encounter. [Next-game availability](#m.legacy_box_absences) · [Series scoring](#m.legacy_box_series) · [Card deck](#m.legacy_box_card_deck) (Source pp. 470–472).
 
 ### Specification
 
 <a id="m.legacy_box_encounter"></a>
 
 #### Choose one of six historical boxed encounters
+
+`m.legacy_box_encounter` · Source p. 469
 
 **When** — Before playing a boxed encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2514,11 +2490,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Agree a boxed encounter layout](09-historical.md#m.legacy_box_layout) · [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result)
 
-`m.legacy_box_encounter` · Source pp. 469
-
 <a id="m.legacy_box_prepare_sides"></a>
 
 #### Prepare the boxed encounter sides
+
+`m.legacy_box_prepare_sides` · Source p. 469
 
 **When** — Before playing a boxed encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2531,11 +2507,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Found a boxed roster](09-historical.md#m.legacy_box_found)
 
-`m.legacy_box_prepare_sides` · Source pp. 469
-
 <a id="m.legacy_box_legend"></a>
 
 #### Read the historical enclosed-board feature key
+
+`m.legacy_box_legend` · Source p. 469
 
 **When** — Before playing a boxed encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2546,11 +2522,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Agree a boxed encounter layout](09-historical.md#m.legacy_box_layout) · [Add an optional stationary hazard](06-encounters.md#m.proximity_place)
 
-`m.legacy_box_legend` · Source pp. 469
-
 <a id="m.legacy_box_layout"></a>
 
 #### Agree a boxed encounter layout
+
+`m.legacy_box_layout` · Source p. 470
 
 **When** — Before assembling the encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2567,11 +2543,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.legacy_box_layout` · Source pp. 470
-
 <a id="m.legacy_box_result"></a>
 
 #### Grade a boxed encounter victory
+
+`m.legacy_box_result` · Source p. 470
 
 **When** — Once the encounter ends.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2586,11 +2562,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.legacy_box_result` · Source pp. 470
-
 <a id="m.legacy_box_absences"></a>
 
 #### Determine absences in a linked boxed encounter
+
+`m.legacy_box_absences` · Source p. 470
 
 **When** — At the start of the next linked game.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2603,11 +2579,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Unit](appendix-a-glossary.md#t.unit) · [Replace unavailable crew places with cards](09-historical.md#m.legacy_box_compensation)
 
-`m.legacy_box_absences` · Source pp. 470
-
 <a id="m.legacy_box_compensation"></a>
 
 #### Replace unavailable crew places with cards
+
+`m.legacy_box_compensation` · Source p. 470
 
 **When** — When assembling the required crew for a linked boxed encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2618,11 +2594,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Determine absences in a linked boxed encounter](09-historical.md#m.legacy_box_absences)
 
-`m.legacy_box_compensation` · Source pp. 470
-
 <a id="m.legacy_box_series"></a>
 
 #### Score a linked series of boxed encounters
+
+`m.legacy_box_series` · Source p. 470
 
 **When** — After each encounter when both players elect to track the series.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2635,11 +2611,11 @@ For a linked series, record which members went out of action. Before the next ga
 
 **Related rules** — [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result)
 
-`m.legacy_box_series` · Source pp. 470
-
 <a id="m.legacy_box_card_deck"></a>
 
 #### Prepare and clear a private historical card deck
+
+`m.legacy_box_card_deck` · Source p. 472
 
 **When** — Before drawing a hand and after each card or battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2655,8 +2631,6 @@ For a linked series, record which members went out of action. Before the next ga
 - The general pack supplies duplicate physical copies for two sides. A participant does not carry its hand into the next game.
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate the six historical tactical hands](09-historical.md#m.legacy_box_hands) · [Replace unavailable crew places with cards](09-historical.md#m.legacy_box_compensation)
-
-`m.legacy_box_card_deck` · Source pp. 472
 
 **Procedures specified elsewhere**
 
@@ -2690,13 +2664,15 @@ The layout records give tile faces, rotations and schematic coordinates. Use the
 | 5 | Use sentry cards, patrol movement and detection before the alarm. After the general alarm, bring in reserves and track the guarded objective. | 480–483 |
 | 6 | Deploy attackers in the upper band and defenders in the lower band. Only attackers may open the five containers. At settlement award three points per ammunition cache within 6″ of the scoring side’s edge. | 484–485 |
 
-Either side may use a preset or custom roster. The two historical roster lists specify profiles, prices, equipment restrictions and officer skill choices. [Found a roster](#m.legacy_box_found) (pp. 486–489).
+Either side may use a preset or custom roster. The two historical roster lists specify profiles, prices, equipment restrictions and officer skill choices. [Found a roster](#m.legacy_box_found) (Source pp. 486–489).
 
 ### Specification
 
 <a id="m.legacy_box_crew"></a>
 
 #### Assemble a historical encounter crew
+
+`m.legacy_box_crew` · Source pp. 473, 474, 476, 478, 481, 484
 
 **When** — Before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2720,11 +2696,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Replace unavailable crew places with cards](09-historical.md#m.legacy_box_compensation)
 
-`m.legacy_box_crew` · Source pp. 473, 474, 476, 478, 481, 484
-
 <a id="m.legacy_box_hands"></a>
 
 #### Allocate the six historical tactical hands
+
+`m.legacy_box_hands` · Source pp. 473, 474, 477, 478, 481, 485
 
 **When** — During crew preparation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2735,19 +2711,17 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Result** — In one, both choose up to two, and in three both choose up to one. Each lower-valued side in these encounters may choose one more per full 100 difference. In two the attacker chooses up to two, defender draws two; the lower side can choose or draw each additional card per full 100. In four attacker chooses up to two and defender draws two. In five attacker chooses up to three and defender up to two. In six attacker chooses up to two and defender draws two, plus one for each full 100 advantage in attacking crew value.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No value adjustment is printed in four or five. For one to three the source compares the sides’ unit values without expressly saying starting crew. Supply the chosen valuation basis.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Prepare and clear a private historical card deck](09-historical.md#m.legacy_box_card_deck) · [Apply historical sentry card and objective exceptions](09-historical.md#m.legacy_box_patrol_objective) · [Roster rating](appendix-a-glossary.md#t.roster_value)
-
-`m.legacy_box_hands` · Source pp. 473, 474, 477, 478, 481, 485
 
 <a id="m.legacy_box_deploy"></a>
 
 #### Order the historical setup steps
+
+`m.legacy_box_deploy` · Source pp. 473, 474, 475, 477, 478, 480, 481, 484, 485
 
 **When** — During deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2764,11 +2738,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Read the historical shaded deployment areas](09-historical.md#m.legacy_box_zone) · [Deploy the boxed defending groups and determine priority](09-historical.md#m.legacy_box_ambush_groups) · [Select the remaining outer tiles for deployment](09-historical.md#m.legacy_box_loot_deploy) · [Place the boxed guarded marker and sentries](09-historical.md#m.legacy_box_patrol_deploy) · [Prepare, open and score boxed concealed containers](09-historical.md#m.legacy_box_sealed_cache) · [Side](appendix-a-glossary.md#t.side)
 
-`m.legacy_box_deploy` · Source pp. 473, 474, 475, 477, 478, 480, 481, 484, 485
-
 <a id="m.legacy_box_zone"></a>
 
 #### Read the historical shaded deployment areas
+
+`m.legacy_box_zone` · Source pp. 473, 474, 478, 484
 
 **When** — When validating a proposed position.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2779,19 +2753,17 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Result** — Test each point against its zone rectangles in diagram coordinates. Encounter one uses opposing edge strips; two combines four outside attacker rectangles with a central defender zone; four uses opposite corner tiles; six fixes the attacking upper and defending lower bands.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The map shows colored boundaries. These coordinates are a tracing; measure a physical miniature’s full base when the text requires complete containment.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Order the historical setup steps](09-historical.md#m.legacy_box_deploy) · [Walled tile](appendix-a-glossary.md#t.board_tile)
-
-`m.legacy_box_zone` · Source pp. 473, 474, 478, 484
 
 <a id="m.legacy_box_casualty_points"></a>
 
 #### Score an enemy casualty under boxed encounter rules
+
+`m.legacy_box_casualty_points` · Source pp. 473, 475, 477, 479, 483, 485
 
 **When** — When scoring opposing units removed as casualties.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2806,11 +2778,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending) · [Unit rank](appendix-a-glossary.md#t.unit_rank)
 
-`m.legacy_box_casualty_points` · Source pp. 473, 475, 477, 479, 483, 485
-
 <a id="m.legacy_box_ending"></a>
 
 #### End a boxed encounter after elimination or cohesion failure
+
+`m.legacy_box_ending` · Source pp. 473, 475, 477, 479, 483, 485
 
 **When** — At round end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2823,19 +2795,17 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Result** — If one side has no units left end immediately and grant the other D3 points. Otherwise test after eligible cohesion failure. Either side triggers the delayed test in the first three scenarios, only the attacker in the final three. Reaching four with the cumulative modifier ends the battle without an elimination bonus.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If both sides are simultaneously empty the printed wording gives no unique recipient. Use the first qualifying failure to establish the ongoing sequence.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) · [Round](appendix-a-glossary.md#t.round) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
-
-`m.legacy_box_ending` · Source pp. 473, 475, 477, 479, 483, 485
 
 <a id="m.legacy_box_diagram"></a>
 
 #### Lay out the historical enclosed boards
+
+`m.legacy_box_diagram` · Source pp. 473, 474, 476, 478, 480, 484
 
 **When** — Before choosing or deploying the crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2846,7 +2816,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Result** — Read each tile origin, face and orientation in the listed order. Coordinates start at the upper left and increase right and down, with six two-inch squares in each tile. For a door, x or y indicates its axis and the last number is its width in squares. Place the loose features, objective markers, wall passages and any stationary marker as indicated. Assign zones and edge numbers from the selected map.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Read each zone as (left, top, right, bottom) in squares. A clockwise quarter is a 90-degree turn from that face’s reference orientation. The diagrams give no numerical dimensions for the exact position or angle of loose pieces, irregular floor features or color-band boundaries. Their coordinates are schematic. Wall cells identify approximate solid regions at cell centres; use the printed tile for silhouettes, pool outlines and edge-level placements. Tile face identifiers refer to the ordered printed appearances.
 - Barricade axes are traced clockwise from the horizontal and rounded to five degrees.
@@ -2857,7 +2827,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 473 |
+| Source p. | 473 |
 | tiles | (0, 0), (6, 0), (0, 6), (6, 6) |
 | zones | first = 0, 0, 12, 1 · second = 0, 11, 12, 12 |
 | doors | (3, 1.5, x, 2), (5.5, 4.5, x, 1), (9, 4.5, x, 2), (6.5, 10.5, x, 1) |
@@ -2879,7 +2849,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 474 |
+| Source p. | 474 |
 | tiles | (6, 0), (0, 6), (6, 6), (12, 6), (6, 12) |
 | zones | attacker = (6, 0, 12, 3), (0, 6, 3, 12), (15, 6, 18, 12), (6, 15, 12, 18) · defender = 6, 7.75, 12, 10.25 |
 | doors | (9, 7.5, x, 2), (9, 10.5, x, 2), (15, 7.5, x, 2) |
@@ -2901,7 +2871,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 476 |
+| Source p. | 476 |
 | tiles | (0, 3), (6, 0), (12, 3), (12, 9), (6, 12), (0, 9), (6, 6) |
 | numbered tiles | 1 = 0, 3 · 2 = 6, 0 · 3 = 12, 3 · 4 = 12, 9 · 5 = 6, 12 · 6 = 0, 9 |
 | zones | ∅ |
@@ -2990,7 +2960,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 478 |
+| Source p. | 478 |
 | tiles | (0, 0), (6, 0), (12, 0), (0, 6), (6, 6), (12, 6) |
 | zones | first = 0, 6, 6, 12 · second = 12, 0, 18, 6 |
 | arrival edges | west, north, north, south, south, east |
@@ -3073,7 +3043,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 480 |
+| Source p. | 480 |
 | tiles | (0, 3), (6, 0), (12, 3), (12, 9), (6, 12), (0, 9), (6, 6) |
 | zones | ∅ |
 | doors | (4.5, 6, y, 2), (10.5, 6, y, 2), (3, 10.5, x, 2), (6.5, 10.5, x, 1), (7.5, 12, y, 2), (7.5, 15, y, 2), (16.5, 9.5, y, 1) |
@@ -3169,7 +3139,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 | Field | Value |
 | --- | --- |
-| page | 484 |
+| Source p. | 484 |
 | tiles | (0, 0), (6, 0), (12, 0), (0, 6), (6, 6), (12, 6) |
 | zones | attacker = 0, 0, 18, 2 · defender = 0, 9, 18, 12 |
 | doors | (9, 4.5, x, 2), (15, 4.5, x, 2), (4.5, 6, y, 2), (13.5, 6.5, y, 1) |
@@ -3185,15 +3155,13 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | ∅ |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Read the historical enclosed-board feature key](09-historical.md#m.legacy_box_legend) · [Agree a boxed encounter layout](09-historical.md#m.legacy_box_layout) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Add an optional stationary hazard](06-encounters.md#m.proximity_place)
-
-`m.legacy_box_diagram` · Source pp. 473, 474, 476, 478, 480, 484
 
 <a id="m.legacy_box_scenario_rules"></a>
 
 #### Retrieve the historical encounter procedures
+
+`m.legacy_box_scenario_rules` · Source pp. 473–485
 
 **When** — After selecting one of the six encounters.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3202,7 +3170,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Result** — Return its setup, battle, score and closure rules in the printed scenario order. The common victory-grade rule is applied after adding all points. The two shared activation rules are invoked with the boxed conditions identified by their entries.
 
-**boxed 1**
+##### Historical boxed encounter 1
 
 **setup**
 
@@ -3223,7 +3191,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | end | [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending), [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) |
 
 
-**boxed 2**
+##### Historical boxed encounter 2
 
 **setup**
 
@@ -3245,7 +3213,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | end | [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending), [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) |
 
 
-**boxed 3**
+##### Historical boxed encounter 3
 
 **setup**
 
@@ -3267,7 +3235,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | end | [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending), [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) |
 
 
-**boxed 4**
+##### Historical boxed encounter 4
 
 **setup**
 
@@ -3289,7 +3257,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | end | [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending), [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) |
 
 
-**boxed 5**
+##### Historical boxed encounter 5
 
 **setup**
 
@@ -3322,7 +3290,7 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | end | [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending), [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result) |
 
 
-**boxed 6**
+##### Historical boxed encounter 6
 
 **setup**
 
@@ -3346,11 +3314,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Choose one of six historical boxed encounters](09-historical.md#m.legacy_box_encounter) · [Agree a boxed encounter layout](09-historical.md#m.legacy_box_layout) · [Grade a boxed encounter victory](09-historical.md#m.legacy_box_result)
 
-`m.legacy_box_scenario_rules` · Source pp. 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485
-
 <a id="m.legacy_box_ambush_groups"></a>
 
 #### Deploy the boxed defending groups and determine priority
+
+`m.legacy_box_ambush_groups` · Source pp. 474–475
 
 **When** — While deploying the second encounter and before first-round activations.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3365,15 +3333,15 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Exceptions and limits**
 
-- Page 475 allows deployment throughout the map on six. It does not require the group to stay together or near its first model in this branch.
+- Source p. 475 allows deployment throughout the map on six. It does not require the group to stay together or near its first model in this branch.
 
 **Related rules** — [Read the historical shaded deployment areas](09-historical.md#m.legacy_box_zone) · [Check first-round action capacity](06-encounters.md#m.ambush_limit) · [Unit](appendix-a-glossary.md#t.unit)
-
-`m.legacy_box_ambush_groups` · Source pp. 474, 475
 
 <a id="m.legacy_box_loot_sites"></a>
 
 #### Add four outer objective containers
+
+`m.legacy_box_loot_sites` · Source pp. 476–477
 
 **When** — Before deploying the third encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3388,11 +3356,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Select the remaining outer tiles for deployment](09-historical.md#m.legacy_box_loot_deploy) · [Objective container](appendix-a-glossary.md#t.objective_container)
 
-`m.legacy_box_loot_sites` · Source pp. 476, 477
-
 <a id="m.legacy_box_loot_deploy"></a>
 
 #### Select the remaining outer tiles for deployment
+
+`m.legacy_box_loot_deploy` · Source pp. 476–477
 
 **When** — After four outer containers have been placed, using a fresh roll-off.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3405,11 +3373,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Add four outer objective containers](09-historical.md#m.legacy_box_loot_sites) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.legacy_box_loot_deploy` · Source pp. 476, 477
-
 <a id="m.legacy_box_loot_score"></a>
 
 #### Score extracted-position containers
+
+`m.legacy_box_loot_score` · Source p. 477
 
 **When** — At closure of the third encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3420,11 +3388,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Resolve an isolated activation](06-encounters.md#m.isolation_event) · [Score an enemy casualty under boxed encounter rules](09-historical.md#m.legacy_box_casualty_points) · [Select the remaining outer tiles for deployment](09-historical.md#m.legacy_box_loot_deploy) · [Objective container](appendix-a-glossary.md#t.objective_container)
 
-`m.legacy_box_loot_score` · Source pp. 477
-
 <a id="m.legacy_box_raid_objective"></a>
 
 #### Resolve the three boxed raider objectives
+
+`m.legacy_box_raid_objective` · Source pp. 478–479
 
 **When** — Generate after defensive deployment; apply on relevant casualties and action ends.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3443,11 +3411,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Score an enemy casualty under boxed encounter rules](09-historical.md#m.legacy_box_casualty_points) · [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.legacy_box_raid_objective` · Source pp. 478, 479
-
 <a id="m.legacy_box_raid_wave"></a>
 
 #### Select boxed reserves by individual arrival rolls
+
+`m.legacy_box_raid_wave` · Source pp. 478–479
 
 **When** — Each end phase of the fourth encounter, including the first.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3462,11 +3430,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Activate an arriving boxed defender](09-historical.md#m.legacy_box_raid_entry) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.legacy_box_raid_wave` · Source pp. 478, 479
-
 <a id="m.legacy_box_raid_entry"></a>
 
 #### Activate an arriving boxed defender
+
+`m.legacy_box_raid_entry` · Source p. 479
 
 **When** — On activation of a ready reserve card.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3483,11 +3451,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Select boxed reserves by individual arrival rolls](09-historical.md#m.legacy_box_raid_wave) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.legacy_box_raid_entry` · Source pp. 479
-
 <a id="m.legacy_box_defender_cohesion"></a>
 
 #### Automatically pass two boxed defensive cohesion tests
+
+`m.legacy_box_defender_cohesion` · Source pp. 479, 483, 485
 
 **When** — When a side is required to test collective cohesion.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3498,11 +3466,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [End a boxed encounter after elimination or cohesion failure](09-historical.md#m.legacy_box_ending) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
 
-`m.legacy_box_defender_cohesion` · Source pp. 479, 483, 485
-
 <a id="m.legacy_box_patrol_objective"></a>
 
 #### Apply historical sentry card and objective exceptions
+
+`m.legacy_box_patrol_objective` · Source pp. 481, 483
 
 **When** — At card timing windows or on an attacking objective action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3519,11 +3487,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Allocate the six historical tactical hands](09-historical.md#m.legacy_box_hands) · [Raise, lose or escalate a boxed patrol alert](09-historical.md#m.legacy_box_patrol_alert) · [Double action](appendix-a-glossary.md#t.double_action)
 
-`m.legacy_box_patrol_objective` · Source pp. 481, 483
-
 <a id="m.legacy_box_patrol_deploy"></a>
 
 #### Place the boxed guarded marker and sentries
+
+`m.legacy_box_patrol_deploy` · Source pp. 480–481
 
 **When** — Before the attacker’s first-priority round in encounter five.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3538,11 +3506,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Order the historical setup steps](09-historical.md#m.legacy_box_deploy) · [Cycle the historical sentry deck](09-historical.md#m.legacy_box_patrol_draw) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.legacy_box_patrol_deploy` · Source pp. 480, 481
-
 <a id="m.legacy_box_patrol_draw"></a>
 
 #### Cycle the historical sentry deck
+
+`m.legacy_box_patrol_draw` · Source pp. 481–483
 
 **When** — Until general alarm, during ordinary priority and defending activation opportunities.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3559,11 +3527,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Raise, lose or escalate a boxed patrol alert](09-historical.md#m.legacy_box_patrol_alert) · [Resolve an unalerted boxed patrol move](09-historical.md#m.legacy_box_patrol_step) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.legacy_box_patrol_draw` · Source pp. 481, 482, 483
-
 <a id="m.legacy_box_patrol_step"></a>
 
 #### Resolve an unalerted boxed patrol move
+
+`m.legacy_box_patrol_step` · Source p. 481
 
 **When** — When an unalerted sentry activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3582,11 +3550,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Check all boxed observers using the same range](09-historical.md#m.legacy_box_patrol_sweep) · [Cycle the historical sentry deck](09-historical.md#m.legacy_box_patrol_draw) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.legacy_box_patrol_step` · Source pp. 481
-
 <a id="m.legacy_box_patrol_sweep"></a>
 
 #### Check all boxed observers using the same range
+
+`m.legacy_box_patrol_sweep` · Source pp. 481–482
 
 **When** — After the moving sentry’s movement and before returning its card.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3601,11 +3569,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Raise, lose or escalate a boxed patrol alert](09-historical.md#m.legacy_box_patrol_alert) · [Resolve an unalerted boxed patrol move](09-historical.md#m.legacy_box_patrol_step) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.legacy_box_patrol_sweep` · Source pp. 481, 482
-
 <a id="m.legacy_box_patrol_alert"></a>
 
 #### Raise, lose or escalate a boxed patrol alert
+
+`m.legacy_box_patrol_alert` · Source pp. 482–483
 
 **When** — After a detection, on a sentry’s action or injury, at defender turn start, after an attacker’s shot, and at late-round priority.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3620,11 +3588,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Cycle the historical sentry deck](09-historical.md#m.legacy_box_patrol_draw) · [Check all boxed observers using the same range](09-historical.md#m.legacy_box_patrol_sweep) · [Bring in boxed sentry reserves after general alarm](09-historical.md#m.legacy_box_patrol_wave) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.legacy_box_patrol_alert` · Source pp. 482, 483
-
 <a id="m.legacy_box_patrol_wave"></a>
 
 #### Bring in boxed sentry reserves after general alarm
+
+`m.legacy_box_patrol_wave` · Source pp. 481, 483
 
 **When** — At the start of each round once the general alarm has been raised.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3643,11 +3611,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Raise, lose or escalate a boxed patrol alert](09-historical.md#m.legacy_box_patrol_alert) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.legacy_box_patrol_wave` · Source pp. 481, 483
-
 <a id="m.legacy_box_sealed_cache"></a>
 
 #### Prepare, open and score boxed concealed containers
+
+`m.legacy_box_sealed_cache` · Source pp. 484–485
 
 **When** — During sixth-encounter setup, an opening action or post-battle scoring.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3664,11 +3632,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Score an enemy casualty under boxed encounter rules](09-historical.md#m.legacy_box_casualty_points) · [Lay out the historical enclosed boards](09-historical.md#m.legacy_box_diagram) · [Objective container](appendix-a-glossary.md#t.objective_container)
 
-`m.legacy_box_sealed_cache` · Source pp. 484, 485
-
 <a id="m.legacy_box_found"></a>
 
 #### Found a boxed roster
+
+`m.legacy_box_found` · Source pp. 486–489
 
 **When** — Before a historical boxed game.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3681,11 +3649,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Look up a historical boxed member profile](09-historical.md#m.legacy_box_profiles) · [Price and check historical boxed equipment](09-historical.md#m.legacy_box_equipment) · [Choose a historical boxed officer skill](09-historical.md#m.legacy_box_skill_menu)
 
-`m.legacy_box_found` · Source pp. 486, 487, 488, 489
-
 <a id="m.legacy_box_equipment"></a>
 
 #### Price and check historical boxed equipment
+
+`m.legacy_box_equipment` · Source pp. 486, 488
 
 **When** — When purchasing a member’s equipment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3741,11 +3709,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Apply a temporary target-resistance modifier](01-battle.md#m.equipment_enhance_direct_profile) · [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Penetrating contact profile that restricts reactions](01-battle.md#m.profile_catalogue_contact_penetration_disarm) · [Powered defensive item](01-battle.md#m.profile_catalogue_deflect_power) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Primary and secondary profiles for combined equipment](01-battle.md#m.profile_catalogue_dual) · [Cumbersome two-damage injury-upgrade item](01-battle.md#m.profile_catalogue_large_upgrade) · [Three-inch automatic-wound profile](01-battle.md#m.profile_catalogue_long_auto) · [Long-range repeating profile with six ammunition modes](01-battle.md#m.profile_catalogue_long_burst_options) · [Three primary and five secondary combined-item profiles](01-battle.md#m.profile_catalogue_long_combined_components) · [Readily replenished long-range profile with a penetration upgrade](01-battle.md#m.profile_catalogue_long_easy_supply) · [Eight-mode profile with taper, circle and repeating attacks](01-battle.md#m.profile_catalogue_mixed_area_eight_modes) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Nine-inch short-band displacement profile and alternate supplies](01-battle.md#m.profile_catalogue_nine_inch_displacement) · [Nine projected-area and direct-hit options](01-battle.md#m.profile_catalogue_nine_projected_areas) · [Strength-enhanced powered profile with two damage](01-battle.md#m.profile_catalogue_powered_two_damage_contact) · [Quiet tapered profile with a resistance check](01-battle.md#m.profile_catalogue_quiet_resistance_template) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Short-range extra-damage profile with repeating and burning modes](01-battle.md#m.profile_catalogue_short_critical_modes) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Strength-enhanced displacement item](01-battle.md#m.profile_catalogue_small_push) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Thrown or scenery-contact profile with two damage](01-battle.md#m.profile_catalogue_throw_contact_scenery) · [Thrown three-inch direct-injury profile](01-battle.md#m.profile_catalogue_throw_gas) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement)
 
-`m.legacy_box_equipment` · Source pp. 486, 488
-
 <a id="m.legacy_box_profiles"></a>
 
 #### Look up a historical boxed member profile
+
+`m.legacy_box_profiles` · Source pp. 486, 488
 
 **When** — At founding and whenever a member profile is needed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3762,11 +3730,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Starting unit profiles for ordinary roster D](02-rosters.md#m.roster_standard_d_profiles) · [Starting unit profiles for ordinary roster C](02-rosters.md#m.roster_standard_c_profiles)
 
-`m.legacy_box_profiles` · Source pp. 486, 488
-
 <a id="m.legacy_box_skill_menu"></a>
 
 #### Choose a historical boxed officer skill
+
+`m.legacy_box_skill_menu` · Source pp. 487, 489
 
 **When** — At founding.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3812,11 +3780,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Test a historical charger’s composure](09-historical.md#m.legacy_box_charge_gate) · [Choose suppression after acting](09-historical.md#m.legacy_box_dive) · [Rally nearby panicked allies with separate tests](09-historical.md#m.legacy_box_rally) · [Recover a minor injury before recovery checks](09-historical.md#m.legacy_box_recover) · [Check suppression after a ranged hit](09-historical.md#m.legacy_box_suppression) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Double damage on a qualifying hit](01-battle.md#m.skill_first_critical_hit) · [Increase group activation capacity](01-battle.md#m.skill_group_capacity) · [Change wielding capacity for a cumbersome item](01-battle.md#m.skill_heavy_grip) · [Use any eligible target without a priority check](01-battle.md#m.skill_ignore_target_priority) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Extend a repeated move](01-battle.md#m.skill_second_move) · [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus)
 
-`m.legacy_box_skill_menu` · Source pp. 487, 489
-
 <a id="m.legacy_box_charge_gate"></a>
 
 #### Test a historical charger’s composure
+
+`m.legacy_box_charge_gate` · Source p. 487
 
 **When** — When an enemy declares a charge targeting the bearer, before movement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3829,11 +3797,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure)
 
-`m.legacy_box_charge_gate` · Source pp. 487
-
 <a id="m.legacy_box_suppression"></a>
 
 #### Check suppression after a ranged hit
+
+`m.legacy_box_suppression` · Source p. 487
 
 **When** — When the bearer is hit by a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3846,11 +3814,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure)
 
-`m.legacy_box_suppression` · Source pp. 487
-
 <a id="m.legacy_box_recover"></a>
 
 #### Recover a minor injury before recovery checks
+
+`m.legacy_box_recover` · Source p. 487
 
 **When** — In the recovery phase before recovery tests, when the bearer has a minor injury.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3863,11 +3831,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Unit](appendix-a-glossary.md#t.unit)
 
-`m.legacy_box_recover` · Source pp. 487
-
 <a id="m.legacy_box_rally"></a>
 
 #### Rally nearby panicked allies with separate tests
+
+`m.legacy_box_rally` · Source pp. 487, 489
 
 **When** — When an active commander takes this basic action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3880,11 +3848,11 @@ Either side may use a preset or custom roster. The two historical roster lists s
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure)
 
-`m.legacy_box_rally` · Source pp. 487, 489
-
 <a id="m.legacy_box_dive"></a>
 
 #### Choose suppression after acting
+
+`m.legacy_box_dive` · Source p. 489
 
 **When** — At the end of any action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3896,8 +3864,6 @@ Either side may use a preset or custom roster. The two historical roster lists s
 **Result** — Apply the suppressed condition without spending another action.
 
 **Related rules** — [Unit](appendix-a-glossary.md#t.unit)
-
-`m.legacy_box_dive` · Source pp. 489
 
 **Procedures specified elsewhere**
 

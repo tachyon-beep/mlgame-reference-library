@@ -34,6 +34,8 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 #### Resolve optional campaign assistance
 
+`m.campaign_assistance_roll` · Source pp. 263–265
+
 **When** — At a campaign week’s start or another time approved by the organizer  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -57,11 +59,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Roster rating](appendix-a-glossary.md#t.roster_value) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Apply the founding assistance table](04-moderated-play.md#m.assistance_table_founding) · [Apply the independent assistance table](04-moderated-play.md#m.assistance_table_independent) · [Apply the hybrid assistance table](04-moderated-play.md#m.assistance_table_hybrid) · [Apply the ritual assistance table](04-moderated-play.md#m.assistance_table_ritual)
 
-`m.campaign_assistance_roll` · Source pp. 263, 264, 265
-
 <a id="m.assistance_table_founding"></a>
 
 #### Apply the founding assistance table
+
+`m.assistance_table_founding` · Source pp. 263–264
 
 **When** — At the window specified by the selected assistance result.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -86,11 +88,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Grant an early retry](04-moderated-play.md#m.campaign_assistance_repeat) · [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training)
 
-`m.assistance_table_founding` · Source pp. 263, 264
-
 <a id="m.assistance_table_independent"></a>
 
 #### Apply the independent assistance table
+
+`m.assistance_table_independent` · Source pp. 263–264
 
 **When** — At the window specified by the selected assistance result.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -115,11 +117,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Test the commander to retain a free contractor](04-moderated-play.md#m.assistance_hire_flight) · [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) · [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration)
 
-`m.assistance_table_independent` · Source pp. 263, 264
-
 <a id="m.assistance_table_hybrid"></a>
 
 #### Apply the hybrid assistance table
+
+`m.assistance_table_hybrid` · Source pp. 263, 265
 
 **When** — At the window specified by the selected assistance result.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -137,18 +139,18 @@ The organizer can also build an opposing force for a particular encounter. This 
 | 6–8 | **Replace line.** Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm. | retain old kit = Yes · new fee = 0 · new kit = No · optional extra arm = Yes |
 | 9–10 | **Random skill.** A chosen member gains a random skill from a primary or secondary group. | member count = 1 · groups = primary, secondary |
 | 11–12 | **Power access.** Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group. | eligible = hybrid line, ordinary line, hybrid deputy, trainee · powers = 1 · group = primary |
-| 13+ | **Limited deployment.** For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier. | profile page = 272 · infiltrates = Yes · prebattle roll between = 7, 8 · end round = D3 · maximum battles = 1 |
+| 13+ | **Limited deployment.** For one battle this week include the creature on Source p. 272 with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier. | Profile · Source p. = 272 · infiltrates = Yes · prebattle roll between = 7, 8 · end round = D3 · maximum battles = 1 |
 
 
 *Optional rule.*
 
 **Related rules** — [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Select one of four fixed independent-unit builds](04-moderated-play.md#m.major_fixed_profile)
 
-`m.assistance_table_hybrid` · Source pp. 263, 265
-
 <a id="m.assistance_table_ritual"></a>
 
 #### Apply the ritual assistance table
+
+`m.assistance_table_ritual` · Source pp. 263, 265
 
 **When** — At the window specified by the selected assistance result.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -173,11 +175,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Apply injuries to an entire assistance intake](04-moderated-play.md#m.assistance_extra_recruits) · [Resolve the next-battle removal bonus](04-moderated-play.md#m.assistance_removal_reward)
 
-`m.assistance_table_ritual` · Source pp. 263, 265
-
 <a id="m.campaign_assistance_repeat"></a>
 
 #### Grant an early retry
+
+`m.campaign_assistance_repeat` · Source p. 264
 
 **When** — After resolving optional campaign assistance  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -192,11 +194,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll)
 
-`m.campaign_assistance_repeat` · Source pp. 264
-
 <a id="m.assistance_training"></a>
 
 #### Distribute separate assistance experience rolls
+
+`m.assistance_training` · Source p. 264
 
 **When** — Immediately on a modified assistance total of 11 or 12.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -209,11 +211,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Apply the independent assistance table](04-moderated-play.md#m.assistance_table_independent) · [Apply the founding assistance table](04-moderated-play.md#m.assistance_table_founding)
 
-`m.assistance_training` · Source pp. 264
-
 <a id="m.assistance_hire_flight"></a>
 
 #### Test the commander to retain a free contractor
+
+`m.assistance_hire_flight` · Source p. 264
 
 **When** — In each end phase of the next scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -226,11 +228,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Apply the independent assistance table](04-moderated-play.md#m.assistance_table_independent)
 
-`m.assistance_hire_flight` · Source pp. 264
-
 <a id="m.assistance_extra_recruits"></a>
 
 #### Apply injuries to an entire assistance intake
+
+`m.assistance_extra_recruits` · Source p. 265
 
 **When** — When accepting new recruits from the ritual assistance table.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -243,11 +245,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Apply the ritual assistance table](04-moderated-play.md#m.assistance_table_ritual)
 
-`m.assistance_extra_recruits` · Source pp. 265
-
 <a id="m.assistance_removal_reward"></a>
 
 #### Resolve the next-battle removal bonus
+
+`m.assistance_removal_reward` · Source p. 265
 
 **When** — Each time a friendly member removes an enemy as a casualty in the next battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -260,11 +262,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Apply the ritual assistance table](04-moderated-play.md#m.assistance_table_ritual)
 
-`m.assistance_removal_reward` · Source pp. 265
-
 <a id="m.assistance_moderator_force"></a>
 
 #### Create and activate a moderator-controlled force
+
+`m.assistance_moderator_force` · Source pp. 263, 266
 
 **When** — When preparing a moderated encounter, and during its end phase for creatures and bystanders.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -285,11 +287,11 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Related rules** — [Distribute campaign administration](04-moderated-play.md#m.campaign_shared_accounting) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile)
 
-`m.assistance_moderator_force` · Source pp. 263, 266
-
 <a id="m.campaign_shared_accounting"></a>
 
 #### Distribute campaign administration
+
+`m.campaign_shared_accounting` · Source p. 263
 
 **When** — At campaign setup  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -301,8 +303,6 @@ The organizer can also build an opposing force for a particular encounter. This 
 **Result** — Each participant handles their own pre- and post-battle bookkeeping and tracks assets held.
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Private objective](appendix-a-glossary.md#t.hidden_assignment)
-
-`m.campaign_shared_accounting` · Source pp. 263
 
 **Procedures specified elsewhere**
 
@@ -322,6 +322,8 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 #### Attempt optional independent-unit arrival
 
+`m.complication_arrival` · Source p. 267
+
 **When** — From round two onward, immediately after determining first player  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -337,11 +339,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Scenario](appendix-a-glossary.md#t.scenario) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Board](appendix-a-glossary.md#t.board)
 
-`m.complication_arrival` · Source pp. 267
-
 <a id="m.complication_class"></a>
 
 #### Set the complication’s difficulty and profile family
+
+`m.complication_class` · Source p. 268
 
 **When** — When generating the independent unit  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -360,11 +362,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Roster rating](appendix-a-glossary.md#t.roster_value) · [Profile](appendix-a-glossary.md#t.profile) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Attempt optional independent-unit arrival](04-moderated-play.md#m.complication_arrival) · [Select a grade of independent ability user](04-moderated-play.md#m.major_caster_profile) · [Build a graded custom independent unit](04-moderated-play.md#m.external_build_slots)
 
-`m.complication_class` · Source pp. 268
-
 <a id="m.complication_control"></a>
 
 #### Control an independent unit at round closure
+
+`m.complication_control` · Source p. 268
 
 **When** — At the opening of the end phase before side morale tests  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -377,11 +379,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Activation](appendix-a-glossary.md#t.activation) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
 
-`m.complication_control` · Source pp. 268
-
 <a id="m.complication_rewards"></a>
 
 #### Score an independent-unit encounter
+
+`m.complication_rewards` · Source p. 268
 
 **When** — On an unsaved wound or casualty removal of the complication unit  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -392,11 +394,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Wounding hit](appendix-a-glossary.md#t.wounding_hit) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.complication_rewards` · Source pp. 268
-
 <a id="m.major_caster_profile"></a>
 
 #### Select a grade of independent ability user
+
+`m.major_caster_profile` · Source pp. 51, 71, 75, 76, 86, 88, 90, 91, 92, 269, 415
 
 **When** — At preparation of an independent ability user.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -411,25 +413,22 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 - The highest grade adds the basic fight/shoot gate. The fall skill has two linked mechanical effects but consumes only one skill in the named list. A suppression-resistance skill requires a check; it is not absolute immunity.
 
-**1**
+| Attribute | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | 5 | 6 |
+| Contact accuracy | 4+ | 3+ | 2+ |
+| Ranged accuracy | 4+ | 4+ | 3+ |
+| Strength | 3 | 4 | 5 |
+| Resistance | 3 | 4 | 5 |
+| Wound reserve | 3 | 4 | 5 |
+| Reflex | 4+ | 3+ | 3+ |
+| Attacks | 2 | 3 | 4 |
+| Command | 5+ | 5+ | 5+ |
+| Composure | 5+ | 4+ | 3+ |
+| Resolve | 6+ | 5+ | 4+ |
+| Reasoning | 9+ | 9+ | 9+ |
 
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 3 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 2 |
-| [Command](appendix-a-glossary.md#t.command) | 5 |
-| [Composure](appendix-a-glossary.md#t.composure) | 5 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+**1 profile details**
 
 | Field | Value |
 | --- | --- |
@@ -456,25 +455,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | incoming basic gate | No |
 
 
-**2**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4 |
-| [Strength](appendix-a-glossary.md#t.strength) | 4 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 4 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 4 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 3 |
-| [Command](appendix-a-glossary.md#t.command) | 5 |
-| [Composure](appendix-a-glossary.md#t.composure) | 4 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 5 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+**2 profile details**
 
 | Field | Value |
 | --- | --- |
@@ -501,25 +482,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | incoming basic gate | No |
 
 
-**3**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 2 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 3 |
-| [Strength](appendix-a-glossary.md#t.strength) | 5 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 5 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 5 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 5 |
-| [Composure](appendix-a-glossary.md#t.composure) | 3 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 4 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+**3 profile details**
 
 | Field | Value |
 | --- | --- |
@@ -548,11 +511,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Resolve graded protection and generate additional abilities](04-moderated-play.md#m.external_profile_grade) · [Test before an enemy targets a major opponent](04-moderated-play.md#m.external_resolve_gate) · [Exchange two actions for a random allowance](04-moderated-play.md#m.external_variable_budget) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Test resolve against a condition-causing hit](01-battle.md#m.property_unstable_on_hit) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.major_caster_profile` · Source pp. 51, 71, 75, 76, 86, 88, 90, 91, 92, 269, 415
-
 <a id="m.complication_variable_budget"></a>
 
 #### Randomize a scenario-controlled unit’s action allowance
+
+`m.complication_variable_budget` · Source pp. 268–269
 
 **When** — When the independent unit of profile family one activates  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -567,11 +530,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Set the complication’s difficulty and profile family](04-moderated-play.md#m.complication_class) · [Control an independent unit at round closure](04-moderated-play.md#m.complication_control) · [Activation](appendix-a-glossary.md#t.activation) · [Action](appendix-a-glossary.md#t.action) · [Exchange two actions for a random allowance](04-moderated-play.md#m.external_variable_budget)
 
-`m.complication_variable_budget` · Source pp. 268, 269
-
 <a id="m.external_variable_budget"></a>
 
 #### Exchange two actions for a random allowance
+
+`m.external_variable_budget` · Source pp. 269, 415
 
 **When** — When an independent ability user of any grade activates.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -596,11 +559,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Spend the activation allowance](01-battle.md#m.action_budget) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.external_variable_budget` · Source pp. 269, 415
-
 <a id="m.external_resolve_gate"></a>
 
 #### Test before an enemy targets a major opponent
+
+`m.external_resolve_gate` · Source pp. 7, 269, 413, 414, 415
 
 **When** — Before moving or attacking as part of the declared qualifying action.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -626,11 +589,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Select a grade of independent ability user](04-moderated-play.md#m.major_caster_profile) · [Select one of four fixed independent-unit builds](04-moderated-play.md#m.major_fixed_profile) · [Action](appendix-a-glossary.md#t.action) · [Resolve](appendix-a-glossary.md#t.resolve)
 
-`m.external_resolve_gate` · Source pp. 7, 269, 413, 414, 415
-
 <a id="m.complication_invariant_save"></a>
 
 #### Set a difficulty-dependent save
+
+`m.complication_invariant_save` · Source p. 269
 
 **When** — When an attack allows the independent unit to make its special save  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -641,11 +604,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Set the complication’s difficulty and profile family](04-moderated-play.md#m.complication_class) · [Penetration](appendix-a-glossary.md#t.penetration) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Resolve graded protection and generate additional abilities](04-moderated-play.md#m.external_profile_grade)
 
-`m.complication_invariant_save` · Source pp. 269
-
 <a id="m.external_profile_grade"></a>
 
 #### Resolve graded protection and generate additional abilities
+
+`m.external_profile_grade` · Source pp. 52, 53, 54, 269, 270, 415
 
 **When** — During setup of the independent ability-user profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -656,9 +619,9 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Result** — Grant both common abilities plus the rolled extra entries. The fixed save is 6+, 5+ or 4+ by ascending grade, ignoring armour penetration. The common abilities grant maintained elevation movement and an immediate tapered ranged attack.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The text gives no duplicate reroll instruction. Retain raw repeated rolls for adjudication. The attack here uses penetration −2; it is neither the maintained item-granting version nor an ordinary profile with no penetration. p270 expands the p415 short-form table for this specific unit.
+- The text gives no duplicate reroll instruction. Retain raw repeated rolls for adjudication. The attack here uses penetration −2; it is neither the maintained item-granting version nor an ordinary profile with no penetration. Source p. 270 expands the Source p. 415 short-form table for this specific unit.
 
 | Field | Value |
 | --- | --- |
@@ -683,15 +646,13 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | common | [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation), [Make an immediate tapered attack after a successful cast](04-moderated-play.md#m.major_template_cast) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Temporarily add a condition property to one item](01-battle.md#m.ability_add_burning_trait) · [Require an immediate supply check](01-battle.md#m.ability_force_supply_check) · [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation) · [Increase movement and improve three checks](01-battle.md#m.ability_improve_mobility) · [Force a penalized panic test](01-battle.md#m.ability_induce_panic) · [Limit nearby units to one action](01-battle.md#m.ability_nearby_action_cap) · [Test before an enemy targets a major opponent](04-moderated-play.md#m.external_resolve_gate) · [Exchange two actions for a random allowance](04-moderated-play.md#m.external_variable_budget) · [Select a grade of independent ability user](04-moderated-play.md#m.major_caster_profile) · [Move a visible enemy or obstacle after a successful ability hit](04-moderated-play.md#m.major_displace) · [Make an immediate tapered attack after a successful cast](04-moderated-play.md#m.major_template_cast) · [Penetration](appendix-a-glossary.md#t.penetration)
-
-`m.external_profile_grade` · Source pp. 52, 53, 54, 269, 270, 415
 
 <a id="m.major_template_cast"></a>
 
 #### Make an immediate tapered attack after a successful cast
+
+`m.major_template_cast` · Source pp. 270, 415
 
 **When** — When an independent ability user successfully resolves its common attack power.  
 **Actor** — [Ability user](appendix-a-glossary.md#t.ability_user)
@@ -714,11 +675,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation) · [Place a tapered effect](01-battle.md#m.area_taper_place) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Resolve graded protection and generate additional abilities](04-moderated-play.md#m.external_profile_grade)
 
-`m.major_template_cast` · Source pp. 270, 415
-
 <a id="m.major_displace"></a>
 
 #### Move a visible enemy or obstacle after a successful ability hit
+
+`m.major_displace` · Source pp. 270, 415
 
 **When** — When the caster uses the first additional ability.  
 **Actor** — [Ability user](appendix-a-glossary.md#t.ability_user)
@@ -733,7 +694,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Exceptions and limits**
 
-- p270 says to move the target, so the eligible obstacle can be displaced. It gives no special collision damage or suppression for this profile’s version.
+- Source p. 270 says to move the target, so the eligible obstacle can be displaced. It gives no special collision damage or suppression for this profile’s version.
 
 | Field | Value |
 | --- | --- |
@@ -743,11 +704,11 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Resolve graded protection and generate additional abilities](04-moderated-play.md#m.external_profile_grade) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll)
 
-`m.major_displace` · Source pp. 270, 415
-
 <a id="m.external_build_slots"></a>
 
 #### Build a graded custom independent unit
+
+`m.external_build_slots` · Source pp. 67, 71, 75, 76, 88, 90, 91, 92, 271, 272, 416
 
 **When** — Before play, by participant agreement or moderator construction.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -760,10 +721,10 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Result** — Use the chosen twelve-value profile, selected attack modes, equipment and skills. The five attack entries include two ordinary contact profiles, two extended-reach attacks of different ranges and damage, and a quiet binding template. Equipment provides first-injury buffering, 5+ armour, optical benefits or breathing protection.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The grade sets allowances instead of granting every option. A moderator may design a custom opponent for the encounter. Do not import skill groups or equipment from the other independent builds.
-- The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds.
+- The worked profile on Source p. 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds.
 
 **rating columns**
 
@@ -817,15 +778,13 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | resolve | skill.resolve.1, skill.resolve.2, skill.resolve.3, skill.resolve.4, skill.resolve.5, skill.resolve.6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Bind a recipient after a successful wound check](01-battle.md#m.binding_hit) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Prevent deflection and penalize a restrained reaction](01-battle.md#m.property_entangle_response) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Profile](appendix-a-glossary.md#t.profile) · [Skill modifier](appendix-a-glossary.md#t.skill_modifier) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack)
-
-`m.external_build_slots` · Source pp. 67, 71, 75, 76, 88, 90, 91, 92, 271, 272, 416
 
 <a id="m.major_fixed_profile"></a>
 
 #### Select one of four fixed independent-unit builds
+
+`m.major_fixed_profile` · Source pp. 67, 71, 73, 75, 88, 90, 91, 92, 272, 363, 364, 413, 414
 
 **When** — When introducing a fixed-profile major opponent.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -838,30 +797,27 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 **Result** — The armoured leader brings two companions and uses the extended resolve gate. The historical climbing build has three attack profiles, 4+ armour, full-rate vertical climbing, a suppression-resistance skill and the direct-movement equipment. The evasive build has the injury buffer and optical item plus four skills. The slow primary has a 5+ save, cannot be suppressed or targeted by the finishing action, and uses the narrower charge gate.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- p364 makes companions optional under the encounter replacement profile and lists their separate ratings; p413 requires two for this catalogue build. Its contact strength is the bearer’s current strength on p413. The independent climbing build on p414 is expressly an editorial adaptation from earlier material.
-- The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds.
+- Source p. 364 makes companions optional under the encounter replacement profile and lists their separate ratings; Source p. 413 requires two for this catalogue build. Its contact strength is the bearer’s current strength on Source p. 413. The independent climbing build on Source p. 414 is expressly an editorial adaptation from earlier material.
+- The worked profile on Source p. 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds.
 
-**armoured pair leader**
+| Attribute | Armoured pair leader | Adapted climber | Evasive striker | Suppression immune |
+| --- | --- | --- | --- | --- |
+| Movement (inches) | 6 | 5 | 6 | 3 |
+| Contact accuracy | 3+ | 4+ | 4+ | 5+ |
+| Ranged accuracy | 6+ | 6+ | 6+ | 6+ |
+| Strength | 6 | 5 | 4 | 7 |
+| Resistance | 6 | 5 | 5 | 6 |
+| Wound reserve | 7 | 4 | 4 | 8 |
+| Reflex | 4+ | 4+ | 3+ | 4+ |
+| Attacks | 4 | 3 | 4 | 4 |
+| Command | 6+ | 5+ | 7+ | 9+ |
+| Composure | 2+ | 3+ | 4+ | 2+ |
+| Resolve | 6+ | 5+ | 6+ | 6+ |
+| Reasoning | 12+ | 10+ | 10+ | 12+ |
 
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 6 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 6 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 7 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 6 |
-| [Composure](appendix-a-glossary.md#t.composure) | 2 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 12 |
-
+**Armoured pair leader profile details**
 
 | Field | Value |
 | --- | --- |
@@ -873,25 +829,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | gate | shoot or charge |
 
 
-**adapted climber**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 5 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 5 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 4 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 3 |
-| [Command](appendix-a-glossary.md#t.command) | 5 |
-| [Composure](appendix-a-glossary.md#t.composure) | 3 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 5 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 10 |
-
+**Adapted climber profile details**
 
 | Field | Value |
 | --- | --- |
@@ -914,25 +852,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | editorial alternative | Yes |
 
 
-**evasive striker**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 4 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 5 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 4 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 4 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 10 |
-
+**Evasive striker profile details**
 
 | Field | Value |
 | --- | --- |
@@ -959,25 +879,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | 6 | [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) |
 
 
-**suppression immune**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 3 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 5 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 7 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 6 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 8 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 9 |
-| [Composure](appendix-a-glossary.md#t.composure) | 2 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 12 |
-
+**Suppression immune profile details**
 
 | Field | Value |
 | --- | --- |
@@ -988,11 +890,7 @@ Activate the newcomer at the start of each end phase, before collective morale t
 | immune | suppression, finishing action |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Bind a recipient after a successful wound check](01-battle.md#m.binding_hit) · [Optional editor adaptation for climbing units](07-independent-units.md#m.editorial_climber) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Control a major opponent at the final-phase opening](07-independent-units.md#m.external_hunter) · [Test before an enemy targets a major opponent](04-moderated-play.md#m.external_resolve_gate) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Apply the primary or optional replacement profile](06-encounters.md#m.hunt_profile) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Use direct movement equipment](01-battle.md#m.straight_transit) · [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack)
-
-`m.major_fixed_profile` · Source pp. 67, 71, 73, 75, 88, 90, 91, 92, 272, 363, 364, 413, 414
 
 **Procedures specified elsewhere**
 
@@ -1014,6 +912,8 @@ Revealing an objective can start a task whose reward is settled later. For examp
 <a id="m.campaign_private_draw"></a>
 
 #### Deal private objectives
+
+`m.campaign_private_draw` · Source pp. 273, 282
 
 **When** — During pre-battle preparation  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1116,11 +1016,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Campaign partnership](appendix-a-glossary.md#r.campaign_partnership) · [Complete three consecutive actions with one unit](04-moderated-play.md#m.private_zone_streak) · [Accumulate three objective actions across a side](04-moderated-play.md#m.private_zone_total) · [Test an improved item on a random crew member](04-moderated-play.md#m.private_improved_item) · [Destroy doors or damage a selected terrain feature](04-moderated-play.md#m.private_terrain_damage) · [Reach five opposing casualties](04-moderated-play.md#m.private_five_casualties) · [Place a token on a randomly selected opponent](04-moderated-play.md#m.private_place_token) · [Keep opponents away from a nominated site](04-moderated-play.md#m.private_hold_site) · [End the battle with four units in the enemy zone](04-moderated-play.md#m.private_four_in_zone) · [Remove a senior and leave no opposing seniors on the board](04-moderated-play.md#m.private_remove_seniors) · [Cause qualifying falls and count further enemies](04-moderated-play.md#m.private_caused_falls) · [Remove an enemy with an unarmed attack](04-moderated-play.md#m.private_unarmed_removal) · [Remove all opposing trainees or three lowest-value line members](04-moderated-play.md#m.private_clear_trainees) · [Win within the round limit](04-moderated-play.md#m.private_fast_win) · [Remove a randomly selected opposing unit](04-moderated-play.md#m.private_random_enemy) · [Protect a nominated junior and reward its contribution](04-moderated-play.md#m.private_protect_junior) · [Search distinct sites for a hidden objective](04-moderated-play.md#m.private_hidden_object) · [End a successful contact attack before wounding](04-moderated-play.md#m.private_waive_wounds) · [Cause distinct opponents to panic](04-moderated-play.md#m.private_panic_total) · [Reduce opposing hit penalties during the battle](04-moderated-play.md#m.private_exposed_crew) · [Collect currency through a contact action](04-moderated-play.md#m.private_collect_in_contact) · [Remove an opponent under a falling unit](04-moderated-play.md#m.private_falling_recipient) · [Produce a large injury pool containing a removal face](04-moderated-play.md#m.private_injury_pool) · [Remove an enemy outside all enemy witnesses’ sight](04-moderated-play.md#m.private_unwitnessed_removal) · [Fire five qualifying weapons without wounding](04-moderated-play.md#m.private_unsuccessful_volley) · [Shadow a selected enemy until battle end](04-moderated-play.md#m.private_follow_target) · [Collect income for nonfatal casualties on both sides](04-moderated-play.md#m.private_treatment_income) · [Restrict command support and reward participants on victory](04-moderated-play.md#m.private_limited_command) · [Reduce four ratings on a random crew member](04-moderated-play.md#m.private_injured_start) · [Draw reserves in exchange for risking all experience](04-moderated-play.md#m.private_added_reserves) · [Retry supply checks while taking more ranged damage](04-moderated-play.md#m.private_reserve_supply) · [Worsen composure and reward a win](04-moderated-play.md#m.private_reduced_composure) · [Deploy first and concede the opening priority roll](04-moderated-play.md#m.private_opposing_priority) · [Switch control of the first removed line member](04-moderated-play.md#m.private_reverse_line) · [Award each successful finisher once](04-moderated-play.md#m.private_finish_once) · [Disable group activation for the first senior to activate](04-moderated-play.md#m.private_block_group) · [Enter contact with two models and remove all contacted enemies](04-moderated-play.md#m.private_crowded_contact) · [Reward each rallying unit once](04-moderated-play.md#m.private_rally_once) · [Reward distinct units for surviving applicable hazards](04-moderated-play.md#m.private_hazard_once) · [Ignore minor injuries and take higher persistent results](04-moderated-play.md#m.private_ignore_minor) · [Incapacitate or remove four distinct enemies in one round](04-moderated-play.md#m.private_round_casualties) · [Remove an isolated opponent in contact combat](04-moderated-play.md#m.private_isolated_contact) · [Account for at least half of the opposing crew](04-moderated-play.md#m.private_half_absent) · [Observe a high but failed resolve check](04-moderated-play.md#m.private_failed_resolve) · [Complete checks at three distinct nominated sites](04-moderated-play.md#m.private_three_sites) · [Search an opposing contact casualty with a growing modifier](04-moderated-play.md#m.private_cumulative_search) · [Leave every on-board opponent prone](04-moderated-play.md#m.private_all_prone) · [Record the enemy commander and withdraw the recorder](04-moderated-play.md#m.private_record_and_exit) · [Complete three central actions with the nominated carrier](04-moderated-play.md#m.private_centre_counter) · [Pay an opposing side to withdraw a junior unit](04-moderated-play.md#m.private_induce_exit) · [Withdraw the nominated carrier from the opposing zone](04-moderated-play.md#m.private_courier_round) · [Gather three incapacitated units near a marked point](04-moderated-play.md#m.private_three_incapacitated) · [Lose the nominated unit to a contact weapon](04-moderated-play.md#m.private_selected_casualty)
 
-`m.campaign_private_draw` · Source pp. 273, 282
-
 <a id="m.campaign_private_resolution"></a>
 
 #### Resolve a private objective
+
+`m.campaign_private_resolution` · Source p. 273
 
 **When** — At the objective’s specified reveal point  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1137,11 +1037,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Deal private objectives](04-moderated-play.md#m.campaign_private_draw)
 
-`m.campaign_private_resolution` · Source pp. 273
-
 <a id="m.private_zone_streak"></a>
 
 #### Complete three consecutive actions with one unit
+
+`m.private_zone_streak` · Source p. 274
 
 **When** — Reveal on the first attempt at the objective action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1150,7 +1050,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Record each successful action. When one unit completes three consecutively, gain D3+1 standing.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text does not define whether an unrelated intervening action interrupts the streak. Track consecutive qualifying actions under the agreed reading.
 - The action is recorded on success, but the card supplies no separate success roll.
@@ -1164,15 +1064,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | reward | D3+1 standing |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Activation](appendix-a-glossary.md#t.activation) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.private_zone_streak` · Source pp. 274
 
 <a id="m.private_zone_total"></a>
 
 #### Accumulate three objective actions across a side
+
+`m.private_zone_total` · Source p. 274
 
 **When** — Reveal on the first objective action; evaluate the award at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1181,7 +1079,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Record each successful action. At battle end gain D3 standing if the side has at least three successes, which may come from different units.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card calls for successful attempts but specifies no separate test. The similarly named action in the other assignment deck has different rules.
 
@@ -1194,15 +1092,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | reward | D3 standing |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Action](appendix-a-glossary.md#t.action) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.private_zone_total` · Source pp. 274
 
 <a id="m.private_improved_item"></a>
 
 #### Test an improved item on a random crew member
+
+`m.private_improved_item` · Source p. 274
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1224,11 +1120,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Attack profile](appendix-a-glossary.md#t.attack_profile) · [Damage](appendix-a-glossary.md#t.damage)
 
-`m.private_improved_item` · Source pp. 274
-
 <a id="m.private_terrain_damage"></a>
 
 #### Destroy doors or damage a selected terrain feature
+
+`m.private_terrain_damage` · Source p. 274
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1252,11 +1148,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Set a passage state](01-battle.md#m.door_state) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Board](appendix-a-glossary.md#t.board)
 
-`m.private_terrain_damage` · Source pp. 274
-
 <a id="m.private_five_casualties"></a>
 
 #### Reach five opposing casualties
+
+`m.private_five_casualties` · Source p. 274
 
 **When** — Reveal at battle end if the requirement is met.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1275,11 +1171,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.private_five_casualties` · Source pp. 274
-
 <a id="m.private_place_token"></a>
 
 #### Place a token on a randomly selected opponent
+
+`m.private_place_token` · Source p. 274
 
 **When** — Reveal at battle start and draw one opposing crew member at random.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1288,7 +1184,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Successful placement earns D3 standing. The stated additional D3 standing depends on the opponent’s history at battle end. Check whether that unit avoided both incapacitation and casualty removal throughout the battle.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The action has no explicit test. The word additional suggests an earlier success, but the bonus sentence explicitly tests only the target’s history. If the action never succeeded, its eligibility needs a ruling.
 
@@ -1301,15 +1197,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | supplement | D3 standing |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Action](appendix-a-glossary.md#t.action) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.private_place_token` · Source pp. 274
 
 <a id="m.private_hold_site"></a>
 
 #### Keep opponents away from a nominated site
+
+`m.private_hold_site` · Source p. 275
 
 **When** — Reveal at battle start and check control at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1331,11 +1225,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Board](appendix-a-glossary.md#t.board) · [Position](appendix-a-glossary.md#t.position)
 
-`m.private_hold_site` · Source pp. 275
-
 <a id="m.private_four_in_zone"></a>
 
 #### End the battle with four units in the enemy zone
+
+`m.private_four_in_zone` · Source p. 275
 
 **When** — Reveal at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1354,11 +1248,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Position](appendix-a-glossary.md#t.position) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.private_four_in_zone` · Source pp. 275
-
 <a id="m.private_remove_seniors"></a>
 
 #### Remove a senior and leave no opposing seniors on the board
+
+`m.private_remove_seniors` · Source p. 275
 
 **When** — Reveal when a friendly unit removes an opposing commander or deputy as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1377,11 +1271,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.private_remove_seniors` · Source pp. 275
-
 <a id="m.private_caused_falls"></a>
 
 #### Cause qualifying falls and count further enemies
+
+`m.private_caused_falls` · Source p. 275
 
 **When** — Reveal when a friendly action knocks an enemy into a pit or causes a fall that removes it as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1401,11 +1295,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a fall](01-battle.md#m.fall) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.private_caused_falls` · Source pp. 275
-
 <a id="m.private_unarmed_removal"></a>
 
 #### Remove an enemy with an unarmed attack
+
+`m.private_unarmed_removal` · Source p. 275
 
 **When** — Reveal when the unarmed attack removes its target.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1424,11 +1318,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.private_unarmed_removal` · Source pp. 275
-
 <a id="m.private_clear_trainees"></a>
 
 #### Remove all opposing trainees or three lowest-value line members
+
+`m.private_clear_trainees` · Source p. 275
 
 **When** — Reveal on fulfilling the applicable removal requirement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1437,7 +1331,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — If the opposing crew has trainees, remove every one as a casualty. If it has none, remove the three lowest-valued opposing line members. Completion earns D6 standing.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Record a tie resolution if equal costs straddle third place. A crew with fewer than three line members has no stated reduced requirement.
 
@@ -1449,15 +1343,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | reward | D6 standing |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Trainee](appendix-a-glossary.md#t.trainee) · [Line member](appendix-a-glossary.md#t.line_member) · [Roster rating](appendix-a-glossary.md#t.roster_value)
-
-`m.private_clear_trainees` · Source pp. 275
 
 <a id="m.private_fast_win"></a>
 
 #### Win within the round limit
+
+`m.private_fast_win` · Source p. 275
 
 **When** — Reveal at battle end after a qualifying victory.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1477,11 +1369,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Round](appendix-a-glossary.md#t.round) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.private_fast_win` · Source pp. 275
-
 <a id="m.private_random_enemy"></a>
 
 #### Remove a randomly selected opposing unit
+
+`m.private_random_enemy` · Source p. 276
 
 **When** — Reveal at battle start after enemy crew selection and before any deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1500,11 +1392,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Combine panic checks for an immediate contact finish under the optional ruling](01-battle.md#m.contact_finish_panic)
 
-`m.private_random_enemy` · Source pp. 276
-
 <a id="m.private_protect_junior"></a>
 
 #### Protect a nominated junior and reward its contribution
+
+`m.private_protect_junior` · Source p. 276
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1523,11 +1415,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Trainee](appendix-a-glossary.md#t.trainee) · [Line member](appendix-a-glossary.md#t.line_member) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.private_protect_junior` · Source pp. 276
-
 <a id="m.private_hidden_object"></a>
 
 #### Search distinct sites for a hidden objective
+
+`m.private_hidden_object` · Source p. 276
 
 **When** — Reveal on the first attempt at a two-slot search during the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1551,11 +1443,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Board](appendix-a-glossary.md#t.board) · [Action](appendix-a-glossary.md#t.action)
 
-`m.private_hidden_object` · Source pp. 276
-
 <a id="m.private_waive_wounds"></a>
 
 #### End a successful contact attack before wounding
+
+`m.private_waive_wounds` · Source p. 276
 
 **When** — May reveal after a friendly unit scores a successful contact attack against the enemy commander.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1576,11 +1468,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Commander](appendix-a-glossary.md#t.commander) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.private_waive_wounds` · Source pp. 276
-
 <a id="m.private_panic_total"></a>
 
 #### Cause distinct opponents to panic
+
+`m.private_panic_total` · Source p. 276
 
 **When** — Reveal at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1600,11 +1492,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.private_panic_total` · Source pp. 276
-
 <a id="m.private_exposed_crew"></a>
 
 #### Reduce opposing hit penalties during the battle
+
+`m.private_exposed_crew` · Source p. 276
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1613,7 +1505,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Full cover therefore gives −1 to hit and partial cover gives no penalty. Winning earns 2D6×10 currency. If no friendly unit became a casualty, a win instead earns 3D6×10.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Both printed examples concern cover. The instruction states the hit penalty generally and does not explicitly limit the reduction to cover or say how it combines with other penalties.
 
@@ -1626,15 +1518,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | no casualties | 10*3D6 currency |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Apply numeric damage](01-battle.md#m.impact_damage)
-
-`m.private_exposed_crew` · Source pp. 276
 
 <a id="m.private_collect_in_contact"></a>
 
 #### Collect currency through a contact action
+
+`m.private_collect_in_contact` · Source p. 277
 
 **When** — Reveal the first time a friendly unit performs the one-slot nonrepeatable collection action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1658,11 +1548,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Action](appendix-a-glossary.md#t.action) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.private_collect_in_contact` · Source pp. 277
-
 <a id="m.private_falling_recipient"></a>
 
 #### Remove an opponent under a falling unit
+
+`m.private_falling_recipient` · Source p. 277
 
 **When** — Reveal when a falling unit lands on an enemy and causes that enemy’s removal.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1681,11 +1571,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a fall](01-battle.md#m.fall) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.private_falling_recipient` · Source pp. 277
-
 <a id="m.private_injury_pool"></a>
 
 #### Produce a large injury pool containing a removal face
+
+`m.private_injury_pool` · Source p. 277
 
 **When** — Reveal when a friendly unit’s one attack rolls its injury dice together.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1705,11 +1595,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.private_injury_pool` · Source pp. 277
-
 <a id="m.private_unwitnessed_removal"></a>
 
 #### Remove an enemy outside all enemy witnesses’ sight
+
+`m.private_unwitnessed_removal` · Source p. 277
 
 **When** — Reveal when the cardholder removes an enemy and no enemy witness has sight to either the actor or the target.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1728,11 +1618,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Position](appendix-a-glossary.md#t.position) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.private_unwitnessed_removal` · Source pp. 277
-
 <a id="m.private_unsuccessful_volley"></a>
 
 #### Fire five qualifying weapons without wounding
+
+`m.private_unsuccessful_volley` · Source p. 277
 
 **When** — Reveal at the end of a qualifying round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1741,7 +1631,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Gain 2D6×10 currency.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed wording can be read as no wounds from the qualifying firing, or no wounds caused by the side in the round. Record the wound scope used.
 
@@ -1754,15 +1644,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | reward | 10*2D6 currency |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Roll the supply die](01-battle.md#m.shot_supply) · [Locate a missed circular effect](01-battle.md#m.area_circle_scatter) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply)
-
-`m.private_unsuccessful_volley` · Source pp. 277
 
 <a id="m.private_follow_target"></a>
 
 #### Shadow a selected enemy until battle end
+
+`m.private_follow_target` · Source p. 277
 
 **When** — Reveal at battle start and randomly select an opposing crew member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1782,11 +1670,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Position](appendix-a-glossary.md#t.position) · [Action](appendix-a-glossary.md#t.action) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.private_follow_target` · Source pp. 277
-
 <a id="m.private_treatment_income"></a>
 
 #### Collect income for nonfatal casualties on both sides
+
+`m.private_treatment_income` · Source p. 277
 
 **When** — Reveal at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1795,7 +1683,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — For each qualifying unit gain D3×10 currency. Use D6×10 instead for a qualifying unit with the designated medical-table result.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source gives no numeric mapping for its special medical-result label. Supply that classification explicitly when using the higher per-member award.
 
@@ -1808,15 +1696,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | excluded result | 66 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.private_treatment_income` · Source pp. 277
 
 <a id="m.private_limited_command"></a>
 
 #### Restrict command support and reward participants on victory
+
+`m.private_limited_command` · Source p. 278
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1837,11 +1723,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Pass flight checks by example](01-battle.md#m.flight_command) · [Command](appendix-a-glossary.md#t.command) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.private_limited_command` · Source pp. 278
-
 <a id="m.private_injured_start"></a>
 
 #### Reduce four ratings on a random crew member
+
+`m.private_injured_start` · Source p. 278
 
 **When** — Reveal at battle start and select a random member of the friendly crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1863,11 +1749,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Profile](appendix-a-glossary.md#t.profile) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.private_injured_start` · Source pp. 278
-
 <a id="m.private_added_reserves"></a>
 
 #### Draw reserves in exchange for risking all experience
+
+`m.private_added_reserves` · Source p. 278
 
 **When** — May reveal at the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1878,7 +1764,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Place D3 randomly selected members in the friendly deployment area and add them to the crew for the scenario. If the side loses, none of its units gain any experience for that game.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If the outside-crew pool is smaller than the rolled D3, a shortened draw is not specified.
 
@@ -1890,15 +1776,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | failure | no unit XP for game |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
-
-`m.private_added_reserves` · Source pp. 278
 
 <a id="m.private_reserve_supply"></a>
 
 #### Retry supply checks while taking more ranged damage
+
+`m.private_reserve_supply` · Source p. 278
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1917,11 +1801,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Roll the supply die](01-battle.md#m.shot_supply) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_reserve_supply` · Source pp. 278
-
 <a id="m.private_reduced_composure"></a>
 
 #### Worsen composure and reward a win
+
+`m.private_reduced_composure` · Source p. 278
 
 **When** — Reveal at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1930,7 +1814,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — On a win each friendly member gains D3 extra experience. Replace this by D6 each if the winning side had no casualties.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Use the reward’s stated recipient scope; the card does not expressly resolve whether each unit includes off-crew members.
 
@@ -1944,15 +1828,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | no casualty each | D6 XP |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Composure](appendix-a-glossary.md#t.composure) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
-
-`m.private_reduced_composure` · Source pp. 278
 
 <a id="m.private_opposing_priority"></a>
 
 #### Deploy first and concede the opening priority roll
+
+`m.private_opposing_priority` · Source p. 278
 
 **When** — Reveal before either side deploys.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1972,11 +1854,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_opposing_priority` · Source pp. 278
-
 <a id="m.private_reverse_line"></a>
 
 #### Switch control of the first removed line member
+
+`m.private_reverse_line` · Source p. 279
 
 **When** — Reveal on the first casualty removal of a friendly line member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1997,11 +1879,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Line member](appendix-a-glossary.md#t.line_member) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
 
-`m.private_reverse_line` · Source pp. 279
-
 <a id="m.private_finish_once"></a>
 
 #### Award each successful finisher once
+
+`m.private_finish_once` · Source p. 279
 
 **When** — Reveal on the first successful finishing action by a friendly member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2020,11 +1902,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Combine panic checks for an immediate contact finish under the optional ruling](01-battle.md#m.contact_finish_panic) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_finish_once` · Source pp. 279
-
 <a id="m.private_block_group"></a>
 
 #### Disable group activation for the first senior to activate
+
+`m.private_block_group` · Source p. 279
 
 **When** — Reveal the first time a friendly commander or deputy activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2043,11 +1925,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Nominate a command group](01-battle.md#m.group_nominate) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.private_block_group` · Source pp. 279
-
 <a id="m.private_crowded_contact"></a>
 
 #### Enter contact with two models and remove all contacted enemies
+
+`m.private_crowded_contact` · Source p. 279
 
 **When** — Reveal when a friendly unit moves into base contact with at least two models.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2056,7 +1938,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Give the moving unit D3 experience on reveal. If it then fulfills the removal clause, give it another D3.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - With no contacted enemy, the supplemental qualification is unspecified.
 
@@ -2069,15 +1951,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | supplement | D3 XP |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Position](appendix-a-glossary.md#t.position) · [Activation](appendix-a-glossary.md#t.activation) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.private_crowded_contact` · Source pp. 279
 
 <a id="m.private_rally_once"></a>
 
 #### Reward each rallying unit once
+
+`m.private_rally_once` · Source p. 279
 
 **When** — Reveal when a friendly unit rallies from panic.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2096,11 +1976,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Rally an individual unit](01-battle.md#m.panic_rally) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_rally_once` · Source pp. 279
-
 <a id="m.private_hazard_once"></a>
 
 #### Reward distinct units for surviving applicable hazards
+
+`m.private_hazard_once` · Source p. 279
 
 **When** — Reveal on the first qualifying hazard survived by a friendly unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2119,11 +1999,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a fall](01-battle.md#m.fall) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_hazard_once` · Source pp. 279
-
 <a id="m.private_ignore_minor"></a>
 
 #### Ignore minor injuries and take higher persistent results
+
+`m.private_ignore_minor` · Source p. 279
 
 **When** — Reveal the first time a friendly member suffers a minor injury.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2143,11 +2023,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.private_ignore_minor` · Source pp. 279
-
 <a id="m.private_round_casualties"></a>
 
 #### Incapacitate or remove four distinct enemies in one round
+
+`m.private_round_casualties` · Source p. 280
 
 **When** — Reveal at the end of the qualifying round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2166,11 +2046,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_round_casualties` · Source pp. 280
-
 <a id="m.private_isolated_contact"></a>
 
 #### Remove an isolated opponent in contact combat
+
+`m.private_isolated_contact` · Source p. 280
 
 **When** — Reveal when an enemy is removed by a friendly contact attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2189,11 +2069,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Position](appendix-a-glossary.md#t.position) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_isolated_contact` · Source pp. 280
-
 <a id="m.private_half_absent"></a>
 
 #### Account for at least half of the opposing crew
+
+`m.private_half_absent` · Source p. 280
 
 **When** — Reveal as soon as the threshold is reached.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2212,11 +2092,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_half_absent` · Source pp. 280
-
 <a id="m.private_failed_resolve"></a>
 
 #### Observe a high but failed resolve check
+
+`m.private_failed_resolve` · Source p. 280
 
 **When** — Reveal when an opposing unit fails a resolve check with a result of at least ten.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2235,11 +2115,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve](appendix-a-glossary.md#t.resolve) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_failed_resolve` · Source pp. 280
-
 <a id="m.private_three_sites"></a>
 
 #### Complete checks at three distinct nominated sites
+
+`m.private_three_sites` · Source p. 280
 
 **When** — Reveal at battle start and choose three terrain features or door controls.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2262,11 +2142,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Select three eligible objective sites](01-battle.md#m.setup_objective_sites) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_three_sites` · Source pp. 280
-
 <a id="m.private_cumulative_search"></a>
 
 #### Search an opposing contact casualty with a growing modifier
+
+`m.private_cumulative_search` · Source p. 280
 
 **When** — Reveal at the first enemy removal caused by friendly contact combat or the finishing action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2275,7 +2155,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Roll D6 and add one per qualifying earlier removal. At six or more the side may draw one random tactical card.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If the first check fails, whether to attempt again at later qualifying removals is unspecified. Record the interpretation used.
 
@@ -2289,15 +2169,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | random draw optional | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Combine panic checks for an immediate contact finish under the optional ruling](01-battle.md#m.contact_finish_panic) · [Allocate tactical cards](06-encounters.md#m.card_hand)
-
-`m.private_cumulative_search` · Source pp. 280
 
 <a id="m.private_all_prone"></a>
 
 #### Leave every on-board opponent prone
+
+`m.private_all_prone` · Source p. 281
 
 **When** — Reveal at the end of a round when every enemy unit on the board is prone.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2306,7 +2184,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — Draw one random tactical card.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If no enemy remains on the board, record whether the table allows the empty-set reading.
 
@@ -2318,15 +2196,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | random draws | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Allocate tactical cards](06-encounters.md#m.card_hand)
-
-`m.private_all_prone` · Source pp. 281
 
 <a id="m.private_record_and_exit"></a>
 
 #### Record the enemy commander and withdraw the recorder
+
+`m.private_record_and_exit` · Source p. 281
 
 **When** — The record action is available upon activation within 6 inches of the enemy commander; no separate reveal timing is printed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2337,7 +2213,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — The participant may remove that recorder without casualty and draw one random tactical card.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No card-specific reveal window is specified; record the agreed disclosure timing.
 
@@ -2351,15 +2227,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | random draws | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Activation](appendix-a-glossary.md#t.activation) · [Commander](appendix-a-glossary.md#t.commander) · [Allocate tactical cards](06-encounters.md#m.card_hand)
-
-`m.private_record_and_exit` · Source pp. 281
 
 <a id="m.private_centre_counter"></a>
 
 #### Complete three central actions with the nominated carrier
+
+`m.private_centre_counter` · Source p. 281
 
 **When** — Reveal at battle start and randomly select a friendly crew member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2383,11 +2257,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Resolve a hazard on approach](06-encounters.md#m.container_hazard_proximity) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Five-inch displacement marker profile](01-battle.md#m.profile_catalogue_marker_displacement)
 
-`m.private_centre_counter` · Source pp. 281
-
 <a id="m.private_induce_exit"></a>
 
 #### Pay an opposing side to withdraw a junior unit
+
+`m.private_induce_exit` · Source p. 281
 
 **When** — Reveal the first time a friendly unit performs the specified one-slot nonrepeatable action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2396,7 +2270,7 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Result** — The target tests resolve. A pass has no effect. A failure pays the opposing side D3×10 currency units. Remove a successfully bribed line member without a casualty. Discard the objective and draw a random tactics card on the first successful bribe.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The eligibility sentence includes trainees. The removal sentence names only a line member, leaving the board exit of a successfully bribed trainee unspecified.
 
@@ -2409,15 +2283,13 @@ Revealing an objective can start a task whose reward is settled later. For examp
 | random draws | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve](appendix-a-glossary.md#t.resolve) · [Currency](appendix-a-glossary.md#t.currency) · [Allocate tactical cards](06-encounters.md#m.card_hand)
-
-`m.private_induce_exit` · Source pp. 281
 
 <a id="m.private_courier_round"></a>
 
 #### Withdraw the nominated carrier from the opposing zone
+
+`m.private_courier_round` · Source p. 281
 
 **When** — Reveal at battle start and randomly select one friendly crew member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2438,11 +2310,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_courier_round` · Source pp. 281
-
 <a id="m.private_three_incapacitated"></a>
 
 #### Gather three incapacitated units near a marked point
+
+`m.private_three_incapacitated` · Source p. 281
 
 **When** — Reveal at battle start and select a board point at least 12 inches from the friendly deployment area.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2463,11 +2335,11 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Position](appendix-a-glossary.md#t.position) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_three_incapacitated` · Source pp. 281
-
 <a id="m.private_selected_casualty"></a>
 
 #### Lose the nominated unit to a contact weapon
+
+`m.private_selected_casualty` · Source p. 281
 
 **When** — Reveal at battle start and select a random friendly crew member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2488,21 +2360,21 @@ Revealing an objective can start a task whose reward is settled later. For examp
 
 **Related rules** — [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve a private objective](04-moderated-play.md#m.campaign_private_resolution) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.private_selected_casualty` · Source pp. 281
-
 <a id="topic-282"></a>
 
 ## Commercial alliances and delegated units
 
 Record the partner, its benefits and its obligations when the agreement begins. Whenever the partner’s entry calls for a test, add the number of tests **already made this cycle** to D6. For example, a natural 5 on the third test becomes 7 and breaks the agreement. A total of 5 or 6 suspends the benefits for the next game while obligations continue. [Agreement](#m.campaign_partner_contract) · [Strain test](#m.campaign_partner_test)
 
-Determine whether the selected partner supplies a group before finalizing the crew. A commercial delegation enters as one crew choice with all of its members. Its commander and deputy can lead group activations within the delegation. The side’s own senior units cannot include representatives in their group activations. Pages 283–288 give the partner terms and pages 289–294 give the delegation rules.
+Determine whether the selected partner supplies a group before finalizing the crew. A commercial delegation enters as one crew choice with all of its members. Its commander and deputy can lead group activations within the delegation. The side’s own senior units cannot include representatives in their group activations. Source pp. 283–288 give the partner terms and Source pp. 289–294 give the delegation rules.
 
 ### Specification
 
 <a id="m.campaign_partner_contract"></a>
 
 #### Enter a partnership
+
+`m.campaign_partner_contract` · Source pp. 282, 295
 
 **When** — At campaign start or before a battle  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2521,11 +2393,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Campaign partnership](appendix-a-glossary.md#r.campaign_partnership) · [Deal private objectives](04-moderated-play.md#m.campaign_private_draw) · [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window)
 
-`m.campaign_partner_contract` · Source pp. 282, 295
-
 <a id="m.campaign_partner_test"></a>
 
 #### Resolve partnership strain
+
+`m.campaign_partner_test` · Source p. 282
 
 **When** — When a partner’s benefit or obligation calls for a test  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2538,11 +2410,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Campaign partnership](appendix-a-glossary.md#r.campaign_partnership) · [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window)
 
-`m.campaign_partner_test` · Source pp. 282
-
 <a id="m.partnership_week_window"></a>
 
 #### Apply the alternative partnership test interval
+
+`m.partnership_week_window` · Source pp. 282, 295, 296
 
 **When** — Whenever the secondary-classification partnership requires a test  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2565,11 +2437,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [External partnership](appendix-a-glossary.md#t.partnership) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Side classification](appendix-a-glossary.md#t.alignment_record)
 
-`m.partnership_week_window` · Source pp. 282, 295, 296
-
 <a id="m.commercial_recovery_support"></a>
 
 #### Receive or improve an early-recovery support member
+
+`m.commercial_recovery_support` · Source pp. 247, 283
 
 **When** — While offering 283 applies, then at the end of the pre-battle experience step.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2580,11 +2452,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.commercial_recovery_support` · Source pp. 247, 283
-
 <a id="m.commercial_package_283"></a>
 
 #### Select the commercial recovery support agreement
+
+`m.commercial_package_283` · Source p. 283
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2598,17 +2470,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Receive or improve an early-recovery support member](04-moderated-play.md#m.commercial_recovery_support), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) |
 | max support total | 10 |
-| delegation page | 290 |
+| Delegation · Source p. | 290 |
 | ordinary hires | 0 |
 
 
-**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Receive or improve an early-recovery support member](04-moderated-play.md#m.commercial_recovery_support) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on page 290](04-moderated-play.md#m.commercial_delegation_290)
-
-`m.commercial_package_283` · Source pp. 283
+**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Receive or improve an early-recovery support member](04-moderated-play.md#m.commercial_recovery_support) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on Source p. 290](04-moderated-play.md#m.commercial_delegation_290)
 
 <a id="m.commercial_support"></a>
 
 #### Request or receive a commercial support group
+
+`m.commercial_support` · Source pp. 283–289
 
 **When** — During pre-battle selection.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2621,7 +2493,7 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Result** — A requested group joins on a total at or below its limit. A compulsory group joins at either result; exceeding its limit also tests the agreement. Add the whole supplied group to the crew at no hire cost, including when normal selection is random. Offerings 283–287 use representative groups 290–294 respectively. Offering 288 instead adds D3+2 ordinary temporary hires.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The compulsory clause is printed within the benefit while the defence-selection obligation appears separately. If a warning has suspended all benefits, the source does not explicitly reconcile a forced contingent with that suspension.
 
@@ -2631,15 +2503,13 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | defence scenarios | scenario.container_raid, scenario.guarded_supplies, scenario.moving_cargo, scenario.protected_unit |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Choose a hire and validate its equipment allowance](03-campaigns.md#m.hire_contract_loadout)
-
-`m.commercial_support` · Source pp. 283, 284, 285, 286, 287, 288, 289
 
 <a id="m.commercial_defence_duty"></a>
 
 #### Restrict an allied side’s encounter selection
+
+`m.commercial_defence_duty` · Source pp. 283–288
 
 **When** — During pre-battle encounter selection.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2659,11 +2529,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test)
 
-`m.commercial_defence_duty` · Source pp. 283, 284, 285, 286, 287, 288
-
 <a id="m.commercial_currency_levy"></a>
 
 #### Pay a commercial share from scenario currency
+
+`m.commercial_currency_levy` · Source pp. 283, 284, 287
 
 **When** — During the post-battle sequence.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2678,11 +2548,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.commercial_currency_levy` · Source pp. 283, 284, 287
-
 <a id="m.commercial_supply"></a>
 
 #### Improve the supply property of eligible ranged items
+
+`m.commercial_supply` · Source p. 284
 
 **When** — While offering 284 is active.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2693,11 +2563,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Mid-range profile with repeating and higher-strength modes](01-battle.md#m.profile_catalogue_repeat_or_surge) · [Long repeating profile with an unstable circular alternative](01-battle.md#m.profile_catalogue_repeat_or_area_surge) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply)
 
-`m.commercial_supply` · Source pp. 284
-
 <a id="m.commercial_package_284"></a>
 
 #### Select the commercial supply support agreement
+
+`m.commercial_package_284` · Source p. 284
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2711,17 +2581,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Improve the supply property of eligible ranged items](04-moderated-play.md#m.commercial_supply), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) |
 | max support total | 11 |
-| delegation page | 291 |
+| Delegation · Source p. | 291 |
 | ordinary hires | 0 |
 
 
-**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Improve the supply property of eligible ranged items](04-moderated-play.md#m.commercial_supply) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on page 291](04-moderated-play.md#m.commercial_delegation_291)
-
-`m.commercial_package_284` · Source pp. 284
+**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Improve the supply property of eligible ranged items](04-moderated-play.md#m.commercial_supply) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on Source p. 291](04-moderated-play.md#m.commercial_delegation_291)
 
 <a id="m.commercial_injury_retry"></a>
 
 #### Reroll a lasting injury for an allied unit
+
+`m.commercial_injury_retry` · Source p. 285
 
 **When** — When a roster member would roll a lasting injury under offering 285.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2734,11 +2604,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table)
 
-`m.commercial_injury_retry` · Source pp. 285
-
 <a id="m.commercial_package_285"></a>
 
 #### Select the commercial injury support agreement
+
+`m.commercial_package_285` · Source p. 285
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2752,17 +2622,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Reroll a lasting injury for an allied unit](04-moderated-play.md#m.commercial_injury_retry), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Select a critical casualty before treatment](04-moderated-play.md#m.commercial_critical_levy) |
 | max support total | 9 |
-| delegation page | 292 |
+| Delegation · Source p. | 292 |
 | ordinary hires | 0 |
 
 
-**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Reroll a lasting injury for an allied unit](04-moderated-play.md#m.commercial_injury_retry) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Select a critical casualty before treatment](04-moderated-play.md#m.commercial_critical_levy) · [Field the commercial representative party on page 292](04-moderated-play.md#m.commercial_delegation_292)
-
-`m.commercial_package_285` · Source pp. 285
+**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Reroll a lasting injury for an allied unit](04-moderated-play.md#m.commercial_injury_retry) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Select a critical casualty before treatment](04-moderated-play.md#m.commercial_critical_levy) · [Field the commercial representative party on Source p. 292](04-moderated-play.md#m.commercial_delegation_292)
 
 <a id="m.commercial_critical_levy"></a>
 
 #### Select a critical casualty before treatment
+
+`m.commercial_critical_levy` · Source p. 285
 
 **When** — At the start of post-battle step five, before medical escort.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2777,11 +2647,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Resolve critical care](03-campaigns.md#m.injury_critical_care)
 
-`m.commercial_critical_levy` · Source pp. 285
-
 <a id="m.commercial_primary_skill"></a>
 
 #### Grant a temporary primary skill to one senior member
+
+`m.commercial_primary_skill` · Source p. 286
 
 **When** — During pre-battle preparation.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2794,11 +2664,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.commercial_primary_skill` · Source pp. 286
-
 <a id="m.commercial_package_286"></a>
 
 #### Select the commercial skill training agreement
+
+`m.commercial_package_286` · Source p. 286
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2812,17 +2682,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Grant a temporary primary skill to one senior member](04-moderated-play.md#m.commercial_primary_skill), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Resolve a commercial obligation over captives](04-moderated-play.md#m.commercial_captive_levy) |
 | max support total | 10 |
-| delegation page | 293 |
+| Delegation · Source p. | 293 |
 | ordinary hires | 0 |
 
 
-**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Grant a temporary primary skill to one senior member](04-moderated-play.md#m.commercial_primary_skill) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Resolve a commercial obligation over captives](04-moderated-play.md#m.commercial_captive_levy) · [Field the commercial representative party on page 293](04-moderated-play.md#m.commercial_delegation_293)
-
-`m.commercial_package_286` · Source pp. 286
+**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Grant a temporary primary skill to one senior member](04-moderated-play.md#m.commercial_primary_skill) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Resolve a commercial obligation over captives](04-moderated-play.md#m.commercial_captive_levy) · [Field the commercial representative party on Source p. 293](04-moderated-play.md#m.commercial_delegation_293)
 
 <a id="m.commercial_captive_levy"></a>
 
 #### Resolve a commercial obligation over captives
+
+`m.commercial_captive_levy` · Source p. 286
 
 **When** — During post-battle custody handling.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2839,11 +2709,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale)
 
-`m.commercial_captive_levy` · Source pp. 286
-
 <a id="m.commercial_reward_die"></a>
 
 #### Add a die to a scenario currency reward
+
+`m.commercial_reward_die` · Source p. 287
 
 **When** — When offering 287 earns scenario currency.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2852,19 +2722,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Result** — Include the extra die before applying the ordinary multiplier. The share owed after the battle still uses a separate levy procedure.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed example changes D6 times ten to 2D6 times ten. For a fixed award without a printed die or multiplier the text does not specify how to incorporate the extra die.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Currency](appendix-a-glossary.md#t.currency)
-
-`m.commercial_reward_die` · Source pp. 287
 
 <a id="m.commercial_package_287"></a>
 
 #### Select the commercial currency bonus agreement
+
+`m.commercial_package_287` · Source p. 287
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2878,17 +2746,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Add a die to a scenario currency reward](04-moderated-play.md#m.commercial_reward_die), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) |
 | max support total | 11 |
-| delegation page | 294 |
+| Delegation · Source p. | 294 |
 | ordinary hires | 0 |
 
 
-**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Add a die to a scenario currency reward](04-moderated-play.md#m.commercial_reward_die) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on page 294](04-moderated-play.md#m.commercial_delegation_294)
-
-`m.commercial_package_287` · Source pp. 287
+**Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Add a die to a scenario currency reward](04-moderated-play.md#m.commercial_reward_die) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Pay a commercial share from scenario currency](04-moderated-play.md#m.commercial_currency_levy) · [Field the commercial representative party on Source p. 294](04-moderated-play.md#m.commercial_delegation_294)
 
 <a id="m.commercial_market_discount"></a>
 
 #### Reduce rarity and price for market ranged items
+
+`m.commercial_market_discount` · Source p. 288
 
 **When** — When buying an eligible ranged weapon at the standard market.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2901,11 +2769,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.commercial_market_discount` · Source pp. 288
-
 <a id="m.commercial_package_288"></a>
 
 #### Select the commercial market discount agreement
+
+`m.commercial_package_288` · Source p. 288
 
 **When** — When choosing a commercial partner and throughout its agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2919,17 +2787,17 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | benefits | [Reduce rarity and price for market ranged items](04-moderated-play.md#m.commercial_market_discount), [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) |
 | obligations | [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty), [Transfer equipment carried by a dead member](04-moderated-play.md#m.commercial_dead_equipment) |
 | max support total | 9 |
-| delegation page | — |
+| Delegation · Source p. | — |
 | ordinary hires | D3+2 |
 
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Reduce rarity and price for market ranged items](04-moderated-play.md#m.commercial_market_discount) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Restrict an allied side’s encounter selection](04-moderated-play.md#m.commercial_defence_duty) · [Transfer equipment carried by a dead member](04-moderated-play.md#m.commercial_dead_equipment) · [Choose a hire and validate its equipment allowance](03-campaigns.md#m.hire_contract_loadout)
 
-`m.commercial_package_288` · Source pp. 288
-
 <a id="m.commercial_dead_equipment"></a>
 
 #### Transfer equipment carried by a dead member
+
+`m.commercial_dead_equipment` · Source p. 288
 
 **When** — At the post-battle roster update.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2942,16 +2810,16 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.commercial_dead_equipment` · Source pp. 288
-
 <a id="m.commercial_representatives"></a>
 
 #### Field one complete representative party in one crew slot
 
+`m.commercial_representatives` · Source pp. 20, 49, 289, 290, 291, 292, 293, 294
+
 **When** — At crew selection, during group activation and at a representative casualty.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
-**Applies when** — Use a fixed party from pages 290–294.
+**Applies when** — Use a fixed party from Source pp. 290–294.
 
 **Choice** — Select the entire party or leave it out.
 
@@ -2963,11 +2831,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Nominate a command group](01-battle.md#m.group_nominate) · [Pass flight checks by example](01-battle.md#m.flight_command) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Test collective morale](01-battle.md#m.side_morale_test) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield)
 
-`m.commercial_representatives` · Source pp. 20, 49, 289, 290, 291, 292, 293, 294
-
 <a id="m.commercial_shield"></a>
 
 #### Redirect a representative leader’s ranged hit
+
+`m.commercial_shield` · Source p. 289
 
 **When** — When the head of a representative party takes a ranged hit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2978,11 +2846,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives)
 
-`m.commercial_shield` · Source pp. 289
-
 <a id="m.commercial_rating_option"></a>
 
 #### Apply the optional commercial party crew values
+
+`m.commercial_rating_option` · Source pp. 232, 289
 
 **When** — When calculating a battle’s crew rating.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3002,11 +2870,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Request or receive a commercial support group](04-moderated-play.md#m.commercial_support) · [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration)
 
-`m.commercial_rating_option` · Source pp. 232, 289
-
 <a id="m.commercial_delegation_290"></a>
 
-#### Field the commercial representative party on page 290
+#### Field the commercial representative party on Source p. 290
+
+`m.commercial_delegation_290` · Source pp. 289–290
 
 **When** — When the commercial party joins the crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3019,13 +2887,59 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 - Only one guard. Each officer and the guard have their own equipment and skills.
 
-**members**
+| Attribute | Leader | Deputy | Guard 1 |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 4 |
+| Contact accuracy | 4+ | 5+ | 3+ |
+| Ranged accuracy | 4+ | 4+ | 5+ |
+| Strength | 3 | 2 | 5 |
+| Resistance | 3 | 3 | 5 |
+| Wound reserve | 2 | 1 | 3 |
+| Reflex | 4+ | 4+ | 4+ |
+| Attacks | 1 | 1 | 2 |
+| Command | 7+ | 8+ | 8+ |
+| Composure | 7+ | 8+ | 6+ |
+| Resolve | 6+ | 6+ | 7+ |
+| Reasoning | 6+ | 6+ | 7+ |
 
-| Entry | Ratings | Equipment | Skills | Skill effects | Equipment variants |
-| --- | --- | --- | --- | --- | --- |
-| leader | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 7 · resolve = 6 · reasoning = 6 | [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection), [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury), [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Reduce the first injury roll](01-battle.md#m.injury_buffer), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) | skill.contact.5, skill.command.5 | [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) = standard |
-| deputy | movement allowance = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 8 · resolve = 6 · reasoning = 6 | [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury), [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury), [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) | skill.mobility.3 | [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus · [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury) = direct injury |
-| guard 1 | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 5 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 4 · attack count = 2 · command = 8 · composure = 6 · resolve = 7 · reasoning = 7 | [Companion’s unmodified-strength contact displacement profile](01-battle.md#m.profile_catalogue_companion_contact_displacement), [Apply hazard protection and a breathing equipment combination](01-battle.md#m.protection_hazard_suit), [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) | skill.resolve.1 | [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) | [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) = undersuit |
+**Leader equipment and skills**
+
+**equipment**
+
+| Field | Value |
+| --- | --- |
+| 1 | [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) |
+| 2 | [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) |
+| 3 | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) |
+| 4 | [Reduce the first injury roll](01-battle.md#m.injury_buffer) |
+| 5 | [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) |
+
+
+| Field | Value |
+| --- | --- |
+| skills | skill.contact.5, skill.command.5 |
+| skill effects | [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
+| equipment variants | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) = standard |
+
+
+**Deputy equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury), [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury), [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) |
+| skills | skill.mobility.3 |
+| skill effects | [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) |
+| equipment variants | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus · [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury) = direct injury |
+
+
+**Guard 1 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Companion’s unmodified-strength contact displacement profile](01-battle.md#m.profile_catalogue_companion_contact_displacement), [Apply hazard protection and a breathing equipment combination](01-battle.md#m.protection_hazard_suit), [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) |
+| skills | skill.resolve.1 |
+| skill effects | [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) |
+| equipment variants | [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) = undersuit |
 
 
 | Field | Value |
@@ -3036,11 +2950,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield) · [Increase the allied side’s capture total for surviving representatives](04-moderated-play.md#m.commercial_capture_bonus) · [Sell or ransom a captured unit at full value](04-moderated-play.md#m.commercial_immediate_redemption) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury) · [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Companion’s unmodified-strength contact displacement profile](01-battle.md#m.profile_catalogue_companion_contact_displacement) · [Apply hazard protection and a breathing equipment combination](01-battle.md#m.protection_hazard_suit) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer)
 
-`m.commercial_delegation_290` · Source pp. 289, 290
-
 <a id="m.commercial_capture_bonus"></a>
 
 #### Increase the allied side’s capture total for surviving representatives
+
+`m.commercial_capture_bonus` · Source p. 290
 
 **When** — When checking at battle end whether an opposing unit is captured.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3049,11 +2963,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Check for a captive](03-campaigns.md#m.custody_check) · [Check two-market custody after a sole-side finish](03-campaigns.md#m.market_custody_check)
 
-`m.commercial_capture_bonus` · Source pp. 290
-
 <a id="m.commercial_immediate_redemption"></a>
 
 #### Sell or ransom a captured unit at full value
+
+`m.commercial_immediate_redemption` · Source p. 290
 
 **When** — Immediately after capturing an opposing unit with the party’s benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3064,11 +2978,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.commercial_immediate_redemption` · Source pp. 290
-
 <a id="m.commercial_delegation_291"></a>
 
-#### Field the commercial representative party on page 291
+#### Field the commercial representative party on Source p. 291
+
+`m.commercial_delegation_291` · Source pp. 289, 291
 
 **When** — When the commercial party joins the crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3077,18 +2991,65 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Result** — Field the listed leader, deputy and 2 guards. Use each unit’s complete ratings, equipment, skills and related effects. The leader’s order action may target only another member of this party.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The two guards must select the same option. The equipment paragraph says all three receive the sensory marker although this party has four individuals across three profiles. It does not identify an omitted individual if three persons were intended.
 
-**members**
+| Attribute | Leader | Deputy | Guard 1 | Guard 2 |
+| --- | --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 4 | 4 |
+| Contact accuracy | 3+ | 4+ | 4+ | 4+ |
+| Ranged accuracy | 4+ | 5+ | 5+ | 5+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 1 | 1 | 1 |
+| Reflex | 4+ | 4+ | 4+ | 4+ |
+| Attacks | 1 | 1 | 1 | 1 |
+| Command | 7+ | 7+ | 8+ | 8+ |
+| Composure | 7+ | 8+ | 8+ | 8+ |
+| Resolve | 7+ | 7+ | 7+ | 7+ |
+| Reasoning | 6+ | 7+ | 7+ | 7+ |
 
-| Entry | Ratings | Equipment | Skills | Skill effects | Equipment variants | Equipment options |
-| --- | --- | --- | --- | --- | --- | --- |
-| leader | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 7 · resolve = 7 · reasoning = 6 | [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto), [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply), [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) | skill.concealment.3, skill.command.5 | [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) = burnout field · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard | · |
-| deputy | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 7 · composure = 8 · resolve = 7 · reasoning = 7 | [Strength-four tapered-area profile](01-battle.md#m.profile_catalogue_strength_four_template), [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength), [Resolve a field with a burnout risk](01-battle.md#m.field_burnout), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) | skill.resolve.4 | [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) | [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) = standard · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) = burnout field | · |
-| guard 1 | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 8 · resolve = 7 · reasoning = 7 | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) | skill.mobility.5 | [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard | axe = [Contact profile with increased strength and restricted reactions](01-battle.md#m.profile_catalogue_strength_suppress_reaction) · club = [Two-damage contact profile with a positive armour modifier](01-battle.md#m.profile_catalogue_positive_armour_contact) |
-| guard 2 | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 8 · resolve = 7 · reasoning = 7 | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) | skill.mobility.5 | [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard | axe = [Contact profile with increased strength and restricted reactions](01-battle.md#m.profile_catalogue_strength_suppress_reaction) · club = [Two-damage contact profile with a positive armour modifier](01-battle.md#m.profile_catalogue_positive_armour_contact) |
+**Leader equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto), [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply), [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) |
+| skills | skill.concealment.3, skill.command.5 |
+| skill effects | [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
+| equipment variants | [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) = burnout field · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard |
+
+
+**Deputy equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Strength-four tapered-area profile](01-battle.md#m.profile_catalogue_strength_four_template), [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength), [Resolve a field with a burnout risk](01-battle.md#m.field_burnout), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) |
+| skills | skill.resolve.4 |
+| skill effects | [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) |
+| equipment variants | [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) = standard · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) = burnout field |
+
+
+**Guard 1 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) |
+| skills | skill.mobility.5 |
+| skill effects | [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) |
+| equipment options | axe = [Contact profile with increased strength and restricted reactions](01-battle.md#m.profile_catalogue_strength_suppress_reaction) · club = [Two-damage contact profile with a positive armour modifier](01-battle.md#m.profile_catalogue_positive_armour_contact) |
+| equipment variants | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard |
+
+
+**Guard 2 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) |
+| skills | skill.mobility.5 |
+| skill effects | [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) |
+| equipment options | axe = [Contact profile with increased strength and restricted reactions](01-battle.md#m.profile_catalogue_strength_suppress_reaction) · club = [Two-damage contact profile with a positive armour modifier](01-battle.md#m.profile_catalogue_positive_armour_contact) |
+| equipment variants | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard |
 
 
 | Field | Value |
@@ -3097,15 +3058,13 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | special procedures | [Enable or end the low-light encounter rules](04-moderated-play.md#m.commercial_darkness), [Resolve a marker attack before a representative leaves](04-moderated-play.md#m.commercial_exit_flash) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield) · [Enable or end the low-light encounter rules](04-moderated-play.md#m.commercial_darkness) · [Resolve a marker attack before a representative leaves](04-moderated-play.md#m.commercial_exit_flash) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Strength-four tapered-area profile](01-battle.md#m.profile_catalogue_strength_four_template) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [Contact profile with increased strength and restricted reactions](01-battle.md#m.profile_catalogue_strength_suppress_reaction) · [Two-damage contact profile with a positive armour modifier](01-battle.md#m.profile_catalogue_positive_armour_contact) · [Thrown five-inch sensory-disruption profile](01-battle.md#m.profile_catalogue_throw_flash)
-
-`m.commercial_delegation_291` · Source pp. 289, 291
 
 <a id="m.commercial_darkness"></a>
 
 #### Enable or end the low-light encounter rules
+
+`m.commercial_darkness` · Source p. 291
 
 **When** — After crew selection but before deployment, or during any final phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3116,11 +3075,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Expose the acting unit](06-encounters.md#m.dark_reveal)
 
-`m.commercial_darkness` · Source pp. 291
-
 <a id="m.commercial_exit_flash"></a>
 
 #### Resolve a marker attack before a representative leaves
+
+`m.commercial_exit_flash` · Source p. 291
 
 **When** — Immediately before removing any member of party 291 from play.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3133,11 +3092,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Thrown five-inch sensory-disruption profile](01-battle.md#m.profile_catalogue_throw_flash)
 
-`m.commercial_exit_flash` · Source pp. 291
-
 <a id="m.commercial_delegation_292"></a>
 
-#### Field the commercial representative party on page 292
+#### Field the commercial representative party on Source p. 292
+
+`m.commercial_delegation_292` · Source pp. 289, 292
 
 **When** — When the commercial party joins the crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3150,14 +3109,22 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 - The two guards have matching contact items and ordinary area-protection layers.
 
-**members**
+| Attribute | Leader | Deputy | Guard 1 | Guard 2 |
+| --- | --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 4 | 4 |
+| Contact accuracy | 5+ | 5+ | 3+ | 3+ |
+| Ranged accuracy | 4+ | 4+ | 5+ | 5+ |
+| Strength | 3 | 3 | 4 | 4 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 1 | 1 | 2 | 2 |
+| Reflex | 4+ | 5+ | 4+ | 4+ |
+| Attacks | 1 | 1 | 2 | 2 |
+| Command | 7+ | 7+ | 8+ | 8+ |
+| Composure | 8+ | 8+ | 7+ | 7+ |
+| Resolve | 7+ | 8+ | 8+ | 8+ |
+| Reasoning | 6+ | 7+ | 8+ | 8+ |
 
-**leader**
-
-| Field | Value |
-| --- | --- |
-| ratings | movement allowance = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 7 · composure = 8 · resolve = 7 · reasoning = 6 |
-
+**Leader equipment and skills**
 
 **equipment**
 
@@ -3177,33 +3144,30 @@ Determine whether the selected partner supplies a group before finalizing the cr
 | equipment variants | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) = ordinary |
 
 
-**deputy**
+**Deputy equipment and skills**
 
 | Field | Value |
 | --- | --- |
-| ratings | movement allowance = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 5 · attack count = 1 · command = 7 · composure = 8 · resolve = 8 · reasoning = 7 |
 | equipment | [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury), [Resolve an attached marker’s independent shot at the owner’s target](01-battle.md#m.status_item_marker_shot), [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) |
 | skills | skill.resolve.3 |
 | skill effects | [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) |
 | equipment variants | [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) = ordinary |
 
 
-**guard 1**
+**Guard 1 equipment and skills**
 
 | Field | Value |
 | --- | --- |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 5 · strength = 4 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 8 · composure = 7 · resolve = 8 · reasoning = 8 |
 | equipment | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) |
 | skills | skill.physical.3 |
 | skill effects | [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) |
 | equipment variants | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer |
 
 
-**guard 2**
+**Guard 2 equipment and skills**
 
 | Field | Value |
 | --- | --- |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 5 · strength = 4 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 8 · composure = 7 · resolve = 8 · reasoning = 8 |
 | equipment | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) |
 | skills | skill.physical.3 |
 | skill effects | [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) |
@@ -3218,11 +3182,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield) · [Check critical casualties for conversion and equipment transfer](04-moderated-play.md#m.commercial_critical_conversion) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Add a recovery die for the equipment owner](01-battle.md#m.status_item_marker_recovery) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Resolve an attached marker’s independent shot at the owner’s target](01-battle.md#m.status_item_marker_shot) · [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers)
 
-`m.commercial_delegation_292` · Source pp. 289, 292
-
 <a id="m.commercial_critical_conversion"></a>
 
 #### Check critical casualties for conversion and equipment transfer
+
+`m.commercial_critical_conversion` · Source p. 292
 
 **When** — During post-battle wrap-up.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3235,11 +3199,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.commercial_critical_conversion` · Source pp. 292
-
 <a id="m.commercial_delegation_293"></a>
 
-#### Field the commercial representative party on page 293
+#### Field the commercial representative party on Source p. 293
+
+`m.commercial_delegation_293` · Source pp. 289, 293
 
 **When** — When the commercial party joins the crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3252,14 +3216,60 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 - Choose one extended contact item or the pair of contact items for the leader. Both guards have the same loadout.
 
-**members**
+| Attribute | Leader | Deputy | Guard 1 | Guard 2 |
+| --- | --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 5 | 5 |
+| Contact accuracy | 3+ | 4+ | 4+ | 4+ |
+| Ranged accuracy | 6+ | 5+ | 6+ | 6+ |
+| Strength | 4 | 3 | 3 | 3 |
+| Resistance | 4 | 3 | 3 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 4+ | 4+ | 4+ | 4+ |
+| Attacks | 2 | 1 | 2 | 2 |
+| Command | 7+ | 8+ | 8+ | 8+ |
+| Composure | 6+ | 7+ | 7+ | 7+ |
+| Resolve | 7+ | 7+ | 8+ | 8+ |
+| Reasoning | 9+ | 8+ | 10+ | 10+ |
 
-| Entry | Ratings | Equipment | Skills | Skill effects | Equipment variants | Equipment options |
-| --- | --- | --- | --- | --- | --- | --- |
-| leader | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 6 · strength = 4 · resistance = 4 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 7 · composure = 6 · resolve = 7 · reasoning = 9 | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Reduce the first injury roll](01-battle.md#m.injury_buffer), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) | skill.physical.5, skill.command.5 | [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate), [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = four plus | reach = [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach) · pair = [Three-inch automatic-wound profile](01-battle.md#m.profile_catalogue_long_auto), [Contact accuracy, deflection and reaction restriction](01-battle.md#m.profile_catalogue_boosted_contact_deflect_disarm) |
-| deputy | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 8 · composure = 7 · resolve = 7 · reasoning = 8 | [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto), [Pulling profile with hit continuation](01-battle.md#m.profile_catalogue_pull_through_target), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) | skill.contact.3 | [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer | · |
-| guard 1 | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 2 · command = 8 · composure = 7 · resolve = 8 · reasoning = 10 | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) | skill.contact.6 | [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer | · |
-| guard 2 | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 2 · command = 8 · composure = 7 · resolve = 8 · reasoning = 10 | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) | skill.contact.6 | [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer | · |
+**Leader equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Reduce the first injury roll](01-battle.md#m.injury_buffer), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) |
+| skills | skill.physical.5, skill.command.5 |
+| skill effects | [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate), [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
+| equipment variants | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = four plus |
+| equipment options | reach = [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach) · pair = [Three-inch automatic-wound profile](01-battle.md#m.profile_catalogue_long_auto), [Contact accuracy, deflection and reaction restriction](01-battle.md#m.profile_catalogue_boosted_contact_deflect_disarm) |
+
+
+**Deputy equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto), [Pulling profile with hit continuation](01-battle.md#m.profile_catalogue_pull_through_target), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) |
+| skills | skill.contact.3 |
+| skill effects | [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) |
+| equipment variants | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer |
+
+
+**Guard 1 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) |
+| skills | skill.contact.6 |
+| skill effects | [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) |
+| equipment variants | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer |
+
+
+**Guard 2 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach), [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers), [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) |
+| skills | skill.contact.6 |
+| skill effects | [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) |
+| equipment variants | [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) = ordinary area layer |
 
 
 | Field | Value |
@@ -3270,11 +3280,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield) · [Check one junior member after a qualifying removal](04-moderated-play.md#m.commercial_junior_reward) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Two-handed penetrating reach profile](01-battle.md#m.profile_catalogue_twohand_penetrating_reach) · [Three-inch automatic-wound profile](01-battle.md#m.profile_catalogue_long_auto) · [Contact accuracy, deflection and reaction restriction](01-battle.md#m.profile_catalogue_boosted_contact_deflect_disarm) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Extended automatic-wound profile](01-battle.md#m.profile_catalogue_extended_auto) · [Pulling profile with hit continuation](01-battle.md#m.profile_catalogue_pull_through_target) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact)
 
-`m.commercial_delegation_293` · Source pp. 289, 293
-
 <a id="m.commercial_junior_reward"></a>
 
 #### Check one junior member after a qualifying removal
+
+`m.commercial_junior_reward` · Source p. 293
 
 **When** — During wrap-up.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3287,11 +3297,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Roster](appendix-a-glossary.md#t.roster) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.commercial_junior_reward` · Source pp. 293
-
 <a id="m.commercial_delegation_294"></a>
 
-#### Field the commercial representative party on page 294
+#### Field the commercial representative party on Source p. 294
+
+`m.commercial_delegation_294` · Source pp. 289, 294
 
 **When** — When the commercial party joins the crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3304,14 +3314,70 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 - Each guard chooses its own long-band profile or the solid-and-spread supply profile independently.
 
-**members**
+| Attribute | Leader | Deputy | Guard 1 | Guard 2 |
+| --- | --- | --- | --- | --- |
+| Movement (inches) | 5 | 5 | 5 | 5 |
+| Contact accuracy | 4+ | 4+ | 5+ | 5+ |
+| Ranged accuracy | 4+ | 4+ | 4+ | 4+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 1 | 1 | 1 |
+| Reflex | 3+ | 4+ | 4+ | 4+ |
+| Attacks | 1 | 1 | 1 | 1 |
+| Command | 6+ | 7+ | 8+ | 8+ |
+| Composure | 5+ | 6+ | 6+ | 6+ |
+| Resolve | 7+ | 7+ | 8+ | 8+ |
+| Reasoning | 5+ | 6+ | 7+ | 7+ |
 
-| Entry | Ratings | Equipment | Skills | Skill effects | Equipment variants | Equipment options | Optional modes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| leader | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 1 · command = 6 · composure = 5 · resolve = 7 · reasoning = 5 | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply), [Powered rear-attack item](01-battle.md#m.profile_catalogue_rear_power), [Resolve a displacement field](01-battle.md#m.field_displace), [Resolve an attached marker’s independent shot at the owner’s target](01-battle.md#m.status_item_marker_shot) | skill.concealment.2, skill.command.5 | [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex), [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard | · | · |
-| deputy | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 7 · composure = 6 · resolve = 7 · reasoning = 6 | [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output), [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration), [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets), [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) | skill.concealment.5 | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus | · | · |
-| guard 1 | movement allowance = 5 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 6 · resolve = 8 · reasoning = 7 | [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) | skill.concealment.5 | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) | · | long = [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · spread = [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) | spread = solid, spread · long = standard |
-| guard 2 | movement allowance = 5 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 6 · resolve = 8 · reasoning = 7 | [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) | skill.concealment.5 | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) | · | long = [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · spread = [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) | spread = solid, spread · long = standard |
+**Leader equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply), [Powered rear-attack item](01-battle.md#m.profile_catalogue_rear_power), [Resolve a displacement field](01-battle.md#m.field_displace), [Resolve an attached marker’s independent shot at the owner’s target](01-battle.md#m.status_item_marker_shot) |
+| skills | skill.concealment.2, skill.command.5 |
+| skill effects | [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex), [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
+| equipment variants | [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) = standard |
+
+
+**Deputy equipment and skills**
+
+**equipment**
+
+| Field | Value |
+| --- | --- |
+| 1 | [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) |
+| 2 | [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) |
+| 3 | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) |
+| 4 | [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) |
+
+
+| Field | Value |
+| --- | --- |
+| skills | skill.concealment.5 |
+| skill effects | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) |
+| equipment variants | [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) = five plus |
+
+
+**Guard 1 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) |
+| skills | skill.concealment.5 |
+| skill effects | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) |
+| equipment options | long = [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · spread = [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) |
+| optional modes | spread = solid, spread · long = standard |
+
+
+**Guard 2 equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) |
+| skills | skill.concealment.5 |
+| skill effects | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) |
+| equipment options | long = [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · spread = [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) |
+| optional modes | spread = solid, spread · long = standard |
 
 
 | Field | Value |
@@ -3322,11 +3388,11 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Field one complete representative party in one crew slot](04-moderated-play.md#m.commercial_representatives) · [Redirect a representative leader’s ranged hit](04-moderated-play.md#m.commercial_shield) · [Try to seize the attacking role before encounter selection](04-moderated-play.md#m.commercial_reverse_roles) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Powered rear-attack item](01-battle.md#m.profile_catalogue_rear_power) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Resolve an attached marker’s independent shot at the owner’s target](01-battle.md#m.status_item_marker_shot) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Increase command group size for an equipped officer](01-battle.md#m.equipment_group_command_emblem) · [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply)
 
-`m.commercial_delegation_294` · Source pp. 289, 294
-
 <a id="m.commercial_reverse_roles"></a>
 
 #### Try to seize the attacking role before encounter selection
+
+`m.commercial_reverse_roles` · Source p. 294
 
 **When** — After pre-battle step two and before step three.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3346,8 +3412,6 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 **Related rules** — [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Scenario](appendix-a-glossary.md#t.scenario) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.commercial_reverse_roles` · Source pp. 294
-
 **Procedures specified elsewhere**
 
 [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only)
@@ -3358,13 +3422,15 @@ Determine whether the selected partner supplies a group before finalizing the cr
 
 A class-two side chooses from the six alternative partners. Record the week of each strain test. Each earlier test this week adds one to the next roll, and a table-imposed break lasts until the following week. Ending an agreement early at the side’s initiative instead uses the phase restriction. [Partner eligibility](#m.alternative_partner_offer) · [Week-based test](#m.partnership_week_window)
 
-Use the selected partner’s own entry to determine whether it supplies a group, a single representative or another benefit. Pages 301–304 give profiles and equipment. The optional crew values on page 301 are editorial estimates for groups that want representatives to count towards the rating comparison.
+Use the selected partner’s own entry to determine whether it supplies a group, a single representative or another benefit. Source pp. 301–304 give profiles and equipment. The optional crew values on Source p. 301 are editorial estimates for groups that want representatives to count towards the rating comparison.
 
 ### Specification
 
 <a id="m.alternative_partner_offer"></a>
 
 #### Choose from the six alternative partnerships
+
+`m.alternative_partner_offer` · Source pp. 295–300
 
 **When** — At campaign start or before a battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3377,11 +3443,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [External partnership](appendix-a-glossary.md#t.partnership) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights) · [Enter a partnership](04-moderated-play.md#m.campaign_partner_contract) · [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Deal private objectives](04-moderated-play.md#m.campaign_private_draw)
 
-`m.alternative_partner_offer` · Source pp. 295, 296, 297, 298, 299, 300
-
 <a id="m.alternative_commander_gift"></a>
 
 #### Attach and withdraw a partnership weapon
+
+`m.alternative_commander_gift` · Source p. 297
 
 **When** — On formation and break-up of an importer agreement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3392,13 +3458,13 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Result** — Place the selected item on the commander’s card. Immediately withdraw that same weapon if the partnership breaks.
 
-**Related rules** — [Look up restricted market offers on page 229](03-campaigns.md#m.market_list_229) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Adjust availability under two alternative partnerships](04-moderated-play.md#m.alternative_trade_access)
-
-`m.alternative_commander_gift` · Source pp. 297
+**Related rules** — [Look up restricted market offers on Source p. 229](03-campaigns.md#m.market_list_229) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Adjust availability under two alternative partnerships](04-moderated-play.md#m.alternative_trade_access)
 
 <a id="m.alternative_trade_access"></a>
 
 #### Adjust availability under two alternative partnerships
+
+`m.alternative_trade_access` · Source pp. 297, 299
 
 **When** — When acquiring the relevant restricted-market items or checking the consumables supplier.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3409,11 +3475,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Choose from the six alternative partnerships](04-moderated-play.md#m.alternative_partner_offer) · [Check continued supplier access](01-battle.md#m.consumable_supply_loss)
 
-`m.alternative_trade_access` · Source pp. 297, 299
-
 <a id="m.alternative_contingent"></a>
 
 #### Add free alternative representatives to the crew
+
+`m.alternative_contingent` · Source pp. 297–301
 
 **When** — Before choosing the starting crew.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3428,16 +3494,16 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 | --- | --- |
 | fee | 0 |
 | distributor quantity | D3+2 |
-| compulsory scenario pages | sponsors = 358, 349, 355 · distributors = 347, 352, 360 · ability network = 352 · workshop = 360, 355, 344 · importers if imposed = 360, 355, 344 |
+| Compulsory encounters · Source pp. | sponsors = 358, 349, 355 · distributors = 347, 352, 360 · ability network = 352 · workshop = 360, 355, 344 · importers if imposed = 360, 355, 344 |
 
 
 **Related rules** — [Restrict a partner’s choice of encounter](04-moderated-play.md#m.alternative_mandated_scenario) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Prepare the concealed-unit encounter](06-encounters.md#m.infiltrator_setup) · [Set up the narrow board and small crews](06-encounters.md#m.narrow_approach_setup) · [Prepare an encounter with a protected defender](06-encounters.md#m.protected_setup) · [Field the sponsor’s single representative](04-moderated-play.md#m.delegate_sponsor_envoy) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Configure the dissident representative’s equipment and skills](04-moderated-play.md#m.delegate_dissident_envoy) · [Configure the ability network’s representative](04-moderated-play.md#m.delegate_ability_envoy) · [Optionally include an estimated representative value in crew rating](04-moderated-play.md#m.delegate_optional_valuation)
 
-`m.alternative_contingent` · Source pp. 297, 298, 299, 300, 301
-
 <a id="m.partnership_group_slot"></a>
 
 #### Field a partner group as one crew choice
+
+`m.partnership_group_slot` · Source pp. 297, 298, 302, 303
 
 **When** — During pre-battle crew selection  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3446,28 +3512,26 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Result** — The parties from the importer and workshop partners cost no recruitment fee and count as one crew slot each. If accepted, include all four importer members or all five workshop members even under random crew selection. The importer is required for its partner-imposed encounter; the workshop is required in the three stated encounters or when the roster includes substitute kit. A side can decline a compulsory group by testing the partnership.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - When crew selection includes a carrier of a substitute weapon, the opponent may take a contract hunter without paying its fee. A carrier sold to the regular captive purchaser brings its full value.
-- Page 298 describes a possible excess of two or three units. The explicit page 303 composition gives four additional units when all five members occupy one place.
+- Source p. 298 describes a possible excess of two or three units. The explicit Source p. 303 composition gives four additional units when all five members occupy one place.
 
 | Field | Value |
 | --- | --- |
 | crew slots | 1 |
 | members | workshop = 5 · importers = 4 |
-| compulsory scenario pages | 360, 355, 344 |
+| Compulsory encounters · Source pp. | 360, 355, 344 |
 | compulsory trigger | workshop = listed scenario, roster has substitute weapon · importers = partner imposed scenario |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [External partnership](appendix-a-glossary.md#t.partnership) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Acquire and flag a discounted partner item](04-moderated-play.md#m.partnership_discount_substitute) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Restrict a partner’s choice of encounter](04-moderated-play.md#m.alternative_mandated_scenario) · [Choose attackers and add a commander to the sampled defence](06-encounters.md#m.leader_encounter_crews) · [Prepare an encounter with a protected defender](06-encounters.md#m.protected_setup) · [Place defenders near the centre before placing attackers](06-encounters.md#m.holdout_deploy) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party)
-
-`m.partnership_group_slot` · Source pp. 297, 298, 302, 303
 
 <a id="m.alternative_mandated_scenario"></a>
 
 #### Restrict a partner’s choice of encounter
+
+`m.alternative_mandated_scenario` · Source pp. 297, 299
 
 **When** — Before play when the partnered side may choose the encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3487,11 +3551,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Choose attackers and add a commander to the sampled defence](06-encounters.md#m.leader_encounter_crews) · [Prepare an encounter with a protected defender](06-encounters.md#m.protected_setup) · [Place defenders near the centre before placing attackers](06-encounters.md#m.holdout_deploy) · [Allocate raid cards using the two roster ratings](06-encounters.md#m.raid_roster_cards) · [Deploy from the two empty collection tiles](06-encounters.md#m.collection_deploy) · [Prepare an unobstructed route and deploy both crews](06-encounters.md#m.cargo_setup) · [Prepare two crews for an encounter with bystanders](06-encounters.md#m.crowd_setup) · [Select harvest crews and place deposits](06-encounters.md#m.harvest_setup)
 
-`m.alternative_mandated_scenario` · Source pp. 297, 299
-
 <a id="m.alternative_investigation"></a>
 
 #### Resolve the absence following a delegation appearance
+
+`m.alternative_investigation` · Source p. 297
 
 **When** — During settlement after fielding the importer party.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3504,11 +3568,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.alternative_investigation` · Source pp. 297
-
 <a id="m.alternative_weekly_protection"></a>
 
 #### Shield a nominated side from one classification change
+
+`m.alternative_weekly_protection` · Source p. 297
 
 **When** — At weekly opening and after fielding a sponsor representative.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3521,11 +3585,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Record initial classification and permitted switches](03-campaigns.md#m.enterprise_alignment) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window)
 
-`m.alternative_weekly_protection` · Source pp. 297
-
 <a id="m.partnership_discount_substitute"></a>
 
 #### Acquire and flag a discounted partner item
+
+`m.partnership_discount_substitute` · Source p. 298
 
 **When** — At the secondary market while the corresponding partnership is active  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3544,11 +3608,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Trait](appendix-a-glossary.md#t.trait) · [External partnership](appendix-a-glossary.md#t.partnership) · [Set restricted-item availability](03-campaigns.md#m.market_secondary_restricted)
 
-`m.partnership_discount_substitute` · Source pp. 298
-
 <a id="m.alternative_workshop"></a>
 
 #### Apply workshop privileges and opposing benefits
+
+`m.alternative_workshop` · Source p. 298
 
 **When** — During the agreement, at crew selection and when selling a captive.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3559,11 +3623,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Acquire and flag a discounted partner item](04-moderated-play.md#m.partnership_discount_substitute) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Support member](appendix-a-glossary.md#t.support_member) · [Recruit the supply maintenance member](03-campaigns.md#m.auxiliary_profile_maintenance) · [Scale supply rerolls with available support](03-campaigns.md#m.support_supply_rerolls)
 
-`m.alternative_workshop` · Source pp. 298
-
 <a id="m.alternative_partner_tithe"></a>
 
 #### Pay an alternative partner from reserve
+
+`m.alternative_partner_tithe` · Source p. 299
 
 **When** — During post-battle settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3574,17 +3638,15 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Check** — Roll D3 and multiply by ten.
 
-**Result** — Pay the amount or test the partnership. The dissident agreement explicitly requires a test if payment is unaffordable. The distributor text lets the side test instead of rolling but does not specify how to handle an already rolled share greater than its funds.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Pay the amount or test the partnership. The dissident agreement explicitly requires a test if payment is unaffordable. The distributor text lets the side test instead of rolling but does not specify how to handle an already rolled share greater than its funds.
 
 **Related rules** — [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Currency](appendix-a-glossary.md#t.currency) · [Resolve dissident obligations and victory awards](04-moderated-play.md#m.alternative_opposition)
-
-`m.alternative_partner_tithe` · Source pp. 299
 
 <a id="m.alternative_opposition"></a>
 
 #### Resolve dissident obligations and victory awards
+
+`m.alternative_opposition` · Source p. 299
 
 **When** — When challenged for an asset and when settling a victory.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3597,28 +3659,28 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window)
 
-`m.alternative_opposition` · Source pp. 299
-
 <a id="m.alternative_power_grant"></a>
 
 #### Permanently train one member and settle on dissolution
+
+`m.alternative_power_grant` · Source p. 300
 
 **When** — When the ability-network agreement forms and if the side breaks it.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — The indicated alternative partnership is active.
 
-**Choice** — At founding of the agreement choose a member and generate one random power from the page 80 table. On break-up choose whether to pay the member’s value.
+**Choice** — At founding of the agreement choose a member and generate one random power from the table on Source p. 80. On break-up choose whether to pay the member’s value.
 
 **Result** — The chosen member becomes an unlicensed power user and retains the power permanently. If the former partner does not receive that member’s value, delete the member from the roster.
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Unit](appendix-a-glossary.md#t.unit) · [Draw a temporary ability and test for instability](01-battle.md#m.consumable_draw_ability)
 
-`m.alternative_power_grant` · Source pp. 300
-
 <a id="m.alternative_power_risk"></a>
 
 #### Resolve pre-battle exclusion and post-battle exposure
+
+`m.alternative_power_risk` · Source p. 300
 
 **When** — Before crew selection, and after a battle in which the side used a power.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3637,11 +3699,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table)
 
-`m.alternative_power_risk` · Source pp. 300
-
 <a id="m.delegate_optional_valuation"></a>
 
 #### Optionally include an estimated representative value in crew rating
+
+`m.delegate_optional_valuation` · Source pp. 297–301
 
 **When** — When valuing the starting crew for a battle with alternative partner representatives.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3659,51 +3721,99 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party) · [Field the sponsor’s single representative](04-moderated-play.md#m.delegate_sponsor_envoy) · [Configure the ability network’s representative](04-moderated-play.md#m.delegate_ability_envoy) · [Configure the dissident representative’s equipment and skills](04-moderated-play.md#m.delegate_dissident_envoy) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot)
 
-`m.delegate_optional_valuation` · Source pp. 297, 298, 299, 300, 301
-
 <a id="m.delegate_sponsor_envoy"></a>
 
 #### Field the sponsor’s single representative
+
+`m.delegate_sponsor_envoy` · Source pp. 72, 73, 297, 301
 
 **When** — When the sponsor’s representative is included in the crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Use the supplied twelve ratings, toxin sidearm, toxin sword, four wearable beam items, mesh protection, accuracy field and targeting disguise. The representative has ranged evasion, deferred deployment and contact-hit evasion. Its narrative disguises confer no additional procedure beyond its listed equipment and skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
-| attributes | movement = 5 · contact accuracy = 3 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 4 · attacks = 2 · command = 7 · composure = 5 · resolve = 6 · reasoning = 6 |
 | equipment | toxin sidearm, toxin sword, wearable beam, wearable beam, wearable beam, wearable beam, mesh protection, accuracy field, identity mask |
 | skills | [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty), [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment), [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) |
 
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Protect the bearer while its disguise is active](01-battle.md#m.disguise_device) · [Modify ranged and contact accuracy while a visible field has power](01-battle.md#m.equipment_accuracy_field) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Auxiliary strength-one profile with three-inch reach](01-battle.md#m.profile_catalogue_auxiliary_three_inch_reach) · [Defensive direct-injury contact item](01-battle.md#m.profile_catalogue_defensive_injury) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets)
 
-`m.delegate_sponsor_envoy` · Source pp. 72, 73, 297, 301
-
 <a id="m.delegate_importer_party"></a>
 
 #### Field the importer partner group
+
+`m.delegate_importer_party` · Source pp. 297, 302
 
 **When** — When the partner’s temporary party is included for this battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Include one commander, one deputy and 2 workers as one crew place. Use the three twelve-rating profiles and their skill lists. The commander carries the standard imported sling weapon, toxin knife, woven protection and injury reducer. The deputy has the two-mode scattergun, blade and mesh protection. Each worker takes a blade, fragment protection and its own choice of automatic or light sidearm. Apply the shared command, transfer, morale and persistent-injury rules only to this party. In other respects these are members of the allied side.
 
-| Entry | Commander | Deputy | Worker | Automatic | Light |
-| --- | --- | --- | --- | --- | --- |
-| members | attributes = movement = 4 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attacks = 2 · command = 7 · composure = 6 · resolve = 6 · reasoning = 6 · equipment = imported sling, toxin knife, woven armour, recovery booster · skills = [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | attributes = movement = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 8 · composure = 7 · resolve = 6 · reasoning = 6 · equipment = scattergun kit, fighting blade, mesh protection · skills = [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) | attributes = movement = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 4 · attacks = 2 · command = 8 · composure = 7 · resolve = 7 · reasoning = 7 · equipment = fighting blade, fragment armour · skills = ∅ | · | · |
-| counts | 1 | 1 | 2 | · | · |
-| worker kits | · | · | · | automatic sidearm | light sidearm |
+| Attribute | Commander | Deputy | Worker |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 4 |
+| Contact accuracy | 4+ | 5+ | 3+ |
+| Ranged accuracy | 3+ | 4+ | 4+ |
+| Strength | 3 | 2 | 5 |
+| Resistance | 3 | 3 | 5 |
+| Wound reserve | 2 | 1 | 3 |
+| Reflex | 4+ | 4+ | 4+ |
+| Attacks | 2 | 1 | 2 |
+| Command | 7+ | 8+ | 8+ |
+| Composure | 6+ | 7+ | 7+ |
+| Resolve | 6+ | 6+ | 7+ |
+| Reasoning | 6+ | 6+ | 7+ |
+| Members in crew | 1 | 1 | 2 |
+
+**Commander equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | imported sling, toxin knife, woven armour, recovery booster |
+| skills | [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
+
+
+**Deputy equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | scattergun kit, fighting blade, mesh protection |
+| skills | [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) |
+
+
+**Worker equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | fighting blade, fragment armour |
+| skills | ∅ |
+
+
+| Field | Value |
+| --- | --- |
+| worker kits | automatic = automatic sidearm · light = light sidearm |
 
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Restrict command scope within a partner group](04-moderated-play.md#m.partnership_group_command) · [Trigger group-only morale failure](04-moderated-play.md#m.partnership_group_morale) · [Redirect a ranged hit to a partner escort](04-moderated-play.md#m.partnership_group_transfer) · [Use a fixed no-lasting-penalty outcome for a temporary party casualty](04-moderated-play.md#m.delegate_group_injury) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Short repeating profile with enhanced penetration](01-battle.md#m.profile_catalogue_short_burst_penetration) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Limit deterioration of an ordinary protection threshold](01-battle.md#m.protection_save_floor)
 
-`m.delegate_importer_party` · Source pp. 297, 302
-
 <a id="m.partnership_group_command"></a>
 
 #### Restrict command scope within a partner group
+
+`m.partnership_group_command` · Source pp. 20, 93, 302, 303
 
 **When** — During grouped activation or command-based morale support  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3718,11 +3828,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Activation](appendix-a-glossary.md#t.activation) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Nominate a command group](01-battle.md#m.group_nominate) · [Increase group activation capacity](01-battle.md#m.skill_group_capacity) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party)
 
-`m.partnership_group_command` · Source pp. 20, 93, 302, 303
-
 <a id="m.delegate_group_injury"></a>
 
 #### Use a fixed no-lasting-penalty outcome for a temporary party casualty
+
+`m.delegate_group_injury` · Source pp. 145, 302, 303
 
 **When** — When any member of either temporary alternative partner group becomes a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3737,11 +3847,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party) · [Custody record](appendix-a-glossary.md#t.custody_record) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Restrict command scope within a partner group](04-moderated-play.md#m.partnership_group_command)
 
-`m.delegate_group_injury` · Source pp. 145, 302, 303
-
 <a id="m.partnership_group_transfer"></a>
 
 #### Redirect a ranged hit to a partner escort
+
+`m.partnership_group_transfer` · Source pp. 302–303
 
 **When** — Immediately after the group commander receives a ranged hit  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3752,11 +3862,11 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Hit](appendix-a-glossary.md#t.impact) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Commander](appendix-a-glossary.md#t.commander) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party)
 
-`m.partnership_group_transfer` · Source pp. 302, 303
-
 <a id="m.partnership_group_morale"></a>
 
 #### Trigger group-only morale failure
+
+`m.partnership_group_morale` · Source pp. 302–303
 
 **When** — When both senior members leave play  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3767,37 +3877,73 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Removed](appendix-a-glossary.md#t.removed) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field the importer partner group](04-moderated-play.md#m.delegate_importer_party) · [Field the workshop partner group](04-moderated-play.md#m.delegate_workshop_party)
 
-`m.partnership_group_morale` · Source pp. 302, 303
-
 <a id="m.delegate_workshop_party"></a>
 
 #### Field the workshop partner group
+
+`m.delegate_workshop_party` · Source pp. 298, 303
 
 **When** — When the partner’s temporary party is included for this battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Include one commander, one deputy and 3 workers as one crew place. Use the three twelve-rating profiles and their skill lists. The commander carries a combined automatic and energy sidearm, electrical baton and mesh protection. The deputy has a light sidearm, electrical whip and mesh protection. Each worker individually selects either the salvaged rifle or a salvaged automatic sidearm with a blade. Apply the shared command, transfer, morale and persistent-injury rules only to this party. In other respects these are members of the allied side.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The workshop composition specifies five figures, although page 298’s illustrative explanation of the one-slot rule understates the possible extra headcount. Use the explicit composition and one-slot instruction.
+- The workshop composition specifies five figures, although Source p. 298’s illustrative explanation of the one-slot rule understates the possible extra headcount. Use the explicit composition and one-slot instruction.
 
-| Entry | Commander | Deputy | Worker | Long | Short |
-| --- | --- | --- | --- | --- | --- |
-| members | attributes = movement = 4 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attacks = 2 · command = 8 · composure = 7 · resolve = 6 · reasoning = 6 · equipment = paired auto plasma, electrical baton, mesh protection · skills = [Increase group activation capacity](01-battle.md#m.skill_group_capacity), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) | attributes = movement = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 7 · composure = 6 · resolve = 6 · reasoning = 6 · equipment = light sidearm, electrical whip, mesh protection · skills = [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) | attributes = movement = 4 · contact accuracy = 5 · ranged accuracy = 5 · strength = 3 · resistance = 5 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 8 · composure = 8 · resolve = 8 · reasoning = 8 · equipment = ∅ · skills = ∅ | · | · |
-| counts | 1 | 1 | 3 | · | · |
-| worker kits | · | · | · | salvaged automatic rifle | salvaged auto sidearm, fighting blade |
+| Attribute | Commander | Deputy | Worker |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | 4 | 4 |
+| Contact accuracy | 4+ | 5+ | 5+ |
+| Ranged accuracy | 3+ | 4+ | 5+ |
+| Strength | 3 | 2 | 3 |
+| Resistance | 3 | 3 | 5 |
+| Wound reserve | 2 | 1 | 1 |
+| Reflex | 4+ | 4+ | 4+ |
+| Attacks | 2 | 1 | 1 |
+| Command | 8+ | 7+ | 8+ |
+| Composure | 7+ | 6+ | 8+ |
+| Resolve | 6+ | 6+ | 8+ |
+| Reasoning | 6+ | 6+ | 8+ |
+| Members in crew | 1 | 1 | 3 |
+
+**Commander equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | paired auto plasma, electrical baton, mesh protection |
+| skills | [Increase group activation capacity](01-battle.md#m.skill_group_capacity), [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
+**Deputy equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | light sidearm, electrical whip, mesh protection |
+| skills | [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) |
+
+
+**Worker equipment and skills**
+
+| Field | Value |
+| --- | --- |
+| equipment | ∅ |
+| skills | ∅ |
+
+
+| Field | Value |
+| --- | --- |
+| worker kits | long = salvaged automatic rifle · short = salvaged auto sidearm, fighting blade |
+
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Field a partner group as one crew choice](04-moderated-play.md#m.partnership_group_slot) · [Restrict command scope within a partner group](04-moderated-play.md#m.partnership_group_command) · [Trigger group-only morale failure](04-moderated-play.md#m.partnership_group_morale) · [Redirect a ranged hit to a partner escort](04-moderated-play.md#m.partnership_group_transfer) · [Use a fixed no-lasting-penalty outcome for a temporary party casualty](04-moderated-play.md#m.delegate_group_injury) · [Increase group activation capacity](01-battle.md#m.skill_group_capacity) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Defensive automatic-wound profile](01-battle.md#m.profile_catalogue_deflect_auto) · [Primary and secondary profiles for combined equipment](01-battle.md#m.profile_catalogue_dual) · [Three-inch automatic-wound profile](01-battle.md#m.profile_catalogue_long_auto) · [Repeating long-range profile with reduced supply](01-battle.md#m.profile_catalogue_long_reduced_supply_burst) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Repeating sidearm with reduced supply](01-battle.md#m.profile_catalogue_sidearm_reduced_supply_burst) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets)
-
-`m.delegate_workshop_party` · Source pp. 298, 303
 
 <a id="m.delegate_ability_envoy"></a>
 
 #### Configure the ability network’s representative
+
+`m.delegate_ability_envoy` · Source pp. 51, 52, 53, 54, 300, 304
 
 **When** — When the ability network’s representative is added to a crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3806,9 +3952,20 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Result** — Use the supplied profile and mesh protection. The representative has a charge-deterrent skill and unlicensed ability-user status. The representative may select three distinct abilities from the six listed options: one maintained tapered attack, single-target displacement, radial push, proximity instability, a one-move activation restriction and shared resolve or panic ratings.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 3+ | Command | 8+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 4+ |
+| Wound reserve | 2 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
-| profile | attributes = movement = 4 · contact accuracy = 5 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attacks = 1 · command = 8 · composure = 6 · resolve = 4 · reasoning = 9 · equipment = mesh protection · skills = [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate), [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) |
+| profile | equipment = mesh protection · skills = [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate), [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) |
 | choose | 3 |
 
 
@@ -3831,20 +3988,31 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) · [Award a profile bounty](01-battle.md#m.ability_user_bounty) · [Value a captured ability user](01-battle.md#m.ability_user_sale) · [Gain a temporary template item](01-battle.md#m.ability_template_profile) · [Displace the target of a successful hit](01-battle.md#m.ability_displace_single) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Trigger instability near the user](01-battle.md#m.ability_proximity_instability) · [Limit an opponent’s next activation](01-battle.md#m.single_move_limit) · [Share mental ratings with nearby allies](01-battle.md#m.ability_share_ratings) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets)
 
-`m.delegate_ability_envoy` · Source pp. 51, 52, 53, 54, 300, 304
-
 <a id="m.delegate_dissident_envoy"></a>
 
 #### Configure the dissident representative’s equipment and skills
+
+`m.delegate_dissident_envoy` · Source pp. 83, 90, 299, 304
 
 **When** — When the dissident representative joins the crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Retain four wearable beam items and light rigid protection. The representative may add either complete kit: two improved light sidearms and a toxin sword, or one bolt sidearm and an impact hammer. Independently choose a displacement field or a deflection field. The representative may take two skills from the mobility, contact, concealment or ranged groups.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
-| profile | attributes = movement = 4 · contact accuracy = 3 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 3 · attacks = 2 · command = 7 · composure = 6 · resolve = 6 · reasoning = 6 · equipment = wearable beam, wearable beam, wearable beam, wearable beam, light rigid armour · skills = ∅ |
+| profile | equipment = wearable beam, wearable beam, wearable beam, wearable beam, light rigid armour · skills = ∅ |
 | equipment sets | precision = master light sidearm, master light sidearm, toxin sword · impact = bolt sidearm, impact hammer |
 | field choice | displacement = displacement field · deflection = deflection field |
 | number of skills | 2 |
@@ -3852,8 +4020,6 @@ Use the selected partner’s own entry to determine whether it supplies a group,
 
 
 **Related rules** — [Add free alternative representatives to the crew](04-moderated-play.md#m.alternative_contingent) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Price and use an enhanced weapon](01-battle.md#m.status_item_quality_weapon) · [Attack profile](appendix-a-glossary.md#t.attack_profile) · [Field device](appendix-a-glossary.md#t.field_device) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Auxiliary strength-one profile with three-inch reach](01-battle.md#m.profile_catalogue_auxiliary_three_inch_reach) · [Defensive direct-injury contact item](01-battle.md#m.profile_catalogue_defensive_injury) · [Powered three-damage automatic-wound item](01-battle.md#m.profile_catalogue_heavy_auto) · [Two-damage sidearm and ammunition options](01-battle.md#m.profile_catalogue_high_damage) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets)
-
-`m.delegate_dissident_envoy` · Source pp. 83, 90, 299, 304
 
 **Procedures specified elsewhere**
 
@@ -3872,6 +4038,8 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 <a id="m.field_environment_generate"></a>
 
 #### Select a battlefield environment
+
+`m.field_environment_generate` · Source pp. 305, 306, 325
 
 **When** — After scenario selection and before placing terrain or tiles  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3896,11 +4064,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Battlefield environment](appendix-a-glossary.md#t.environment_mode) · [Scenario](appendix-a-glossary.md#t.scenario) · [Environment active event](appendix-a-glossary.md#r.environment_active_event) · [Cross a board with unsupported ground](04-moderated-play.md#m.field_environment_abyss) · [Apply the industrial setup and rewards](04-moderated-play.md#m.field_environment_industrial) · [Swim from flooded ground to safety](04-moderated-play.md#m.field_environment_sea) · [Apply impairment and injury amplification](04-moderated-play.md#m.field_environment_unstable_mind) · [Expand area markers and weaken structures](04-moderated-play.md#m.field_environment_unstable_structure) · [Apply a dense vegetation environment](04-moderated-play.md#m.field_environment_vegetation)
 
-`m.field_environment_generate` · Source pp. 305, 306, 325
-
 <a id="m.field_environment_industrial"></a>
 
 #### Apply the industrial setup and rewards
+
+`m.field_environment_industrial` · Source p. 305
 
 **When** — When setting up or paying scenario currency in environment 1  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3917,11 +4085,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.field_environment_industrial` · Source pp. 305
-
 <a id="m.field_environment_abyss"></a>
 
 #### Cross a board with unsupported ground
+
+`m.field_environment_abyss` · Source p. 305
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3939,11 +4107,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.field_environment_abyss` · Source pp. 305
-
 <a id="m.field_environment_sea"></a>
 
 #### Swim from flooded ground to safety
+
+`m.field_environment_sea` · Source p. 305
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3961,11 +4129,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.field_environment_sea` · Source pp. 305
-
 <a id="m.field_environment_vegetation"></a>
 
 #### Apply a dense vegetation environment
+
+`m.field_environment_vegetation` · Source p. 306
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3983,11 +4151,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Optionally remove a damaged grove](01-battle.md#m.terrain_grove_clearance) · [Determine range band](01-battle.md#m.shot_range)
 
-`m.field_environment_vegetation` · Source pp. 306
-
 <a id="m.field_environment_unstable_mind"></a>
 
 #### Apply impairment and injury amplification
+
+`m.field_environment_unstable_mind` · Source p. 306
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4005,11 +4173,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.field_environment_unstable_mind` · Source pp. 306
-
 <a id="m.field_environment_unstable_structure"></a>
 
 #### Expand area markers and weaken structures
+
+`m.field_environment_unstable_structure` · Source p. 306
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4027,11 +4195,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.field_environment_unstable_structure` · Source pp. 306
-
 <a id="m.field_event_generate"></a>
 
 #### Generate a temporary battlefield event
+
+`m.field_event_generate` · Source pp. 307, 308, 315
 
 **When** — At the start of round one and whenever a battlefield event is replaced  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4044,9 +4212,9 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Result** — Apply the selected event immediately, including any additions for the current environment. For a dice lookup use the tens die as the row, then the units die as the column. Use the odd/even replacement if the result repeats the previous event.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The prose gives the even-tens event a different name from the table. The table matches the structural collapse entry on page 315. The repeat substitution is specified only for dice generation.
+- The prose gives the even-tens event a different name from the table. The table matches the structural collapse entry on Source p. 315. The repeat substitution is specified only for dice generation.
 
 | Field | Value |
 | --- | --- |
@@ -4071,17 +4239,15 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 | repeat even tens | [Resolve a structural collapse](04-moderated-play.md#m.field_event_collapse) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 *Optional rule.*
 
 **Related rules** — [Environment active event](appendix-a-glossary.md#r.environment_active_event) · [Disable terrain effects and ordinary door controls](04-moderated-play.md#m.field_event_blackout) · [Resolve a structural collapse](04-moderated-play.md#m.field_event_collapse) · [Test for an external ranged attack in the priority phase](04-moderated-play.md#m.field_event_ambushers) · [Search for containers and preserve ammunition](04-moderated-play.md#m.field_event_cache) · [Force attacks or movement from selected upright units](04-moderated-play.md#m.field_event_compulsion) · [Apply surface contamination and its movement penalties](04-moderated-play.md#m.field_event_contamination) · [Convert injured units into independent opponents](04-moderated-play.md#m.field_event_converted_units) · [Relocate a unit that loses its way](04-moderated-play.md#m.field_event_disorientation) · [Intensify panic and remove fleeing auxiliaries](04-moderated-play.md#m.field_event_dread) · [Deploy stationary hazard markers and replace destroyed markers](04-moderated-play.md#m.field_event_fixed_predators) · [Apply isolation attacks and visibility penalties](04-moderated-play.md#m.field_event_isolation) · [Apply range and stray-hit effects through obscuring clouds](04-moderated-play.md#m.field_event_obscuration) · [Resolve a hidden contact hazard and aid deadline](04-moderated-play.md#m.field_event_paralysis) · [Select and apply one rain effect](04-moderated-play.md#m.field_event_rain) · [Place and move independent small animals](04-moderated-play.md#m.field_event_roaming_animals) · [Generate a random area effect after activation](04-moderated-play.md#m.field_event_spores) · [Add overload and contact hazards](04-moderated-play.md#m.field_event_static) · [Resolve a round-end swarm](04-moderated-play.md#m.field_event_swarm) · [Limit movement and ignition in thin air](04-moderated-play.md#m.field_event_thin_air) · [Alter long range fire, scatter and falls in high wind](04-moderated-play.md#m.field_event_wind)
 
-`m.field_event_generate` · Source pp. 307, 308, 315
-
 <a id="m.field_event_discard"></a>
 
 #### Retire and replace an event
+
+`m.field_event_discard` · Source p. 307
 
 **When** — In each round’s end phase  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4100,11 +4266,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Environment active event](appendix-a-glossary.md#r.environment_active_event) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate)
 
-`m.field_event_discard` · Source pp. 307
-
 <a id="m.field_event_collapse"></a>
 
 #### Resolve a structural collapse
+
+`m.field_event_collapse` · Source pp. 307, 315
 
 **When** — When the even-repeat special event is generated  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4121,11 +4287,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Suppressed](appendix-a-glossary.md#t.suppressed) · [Environment active event](appendix-a-glossary.md#r.environment_active_event) · [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_collapse` · Source pp. 307, 315
-
 <a id="m.field_event_campaign_injury"></a>
 
 #### Limit environmental lasting damage
+
+`m.field_event_campaign_injury` · Source p. 307
 
 **When** — When an event or environment removes a unit during campaign play  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4142,11 +4308,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Injury recipient](appendix-a-glossary.md#r.injury_recipient) · [Battlefield environment](appendix-a-glossary.md#t.environment_mode) · [Battlefield event](appendix-a-glossary.md#t.environment_event)
 
-`m.field_event_campaign_injury` · Source pp. 307
-
 <a id="m.field_event_blackout"></a>
 
 #### Disable terrain effects and ordinary door controls
+
+`m.field_event_blackout` · Source p. 308
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4165,11 +4331,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_blackout` · Source pp. 308
-
 <a id="m.field_event_swarm"></a>
 
 #### Resolve a round-end swarm
+
+`m.field_event_swarm` · Source p. 308
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4198,11 +4364,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_swarm` · Source pp. 308
-
 <a id="m.field_event_wind"></a>
 
 #### Alter long range fire, scatter and falls in high wind
+
+`m.field_event_wind` · Source p. 308
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4231,11 +4397,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_wind` · Source pp. 308
-
 <a id="m.field_event_obscuration"></a>
 
 #### Apply range and stray-hit effects through obscuring clouds
+
+`m.field_event_obscuration` · Source p. 309
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4263,11 +4429,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_obscuration` · Source pp. 309
-
 <a id="m.field_event_rain"></a>
 
 #### Select and apply one rain effect
+
+`m.field_event_rain` · Source p. 309
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4295,11 +4461,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_rain` · Source pp. 309
-
 <a id="m.field_event_spores"></a>
 
 #### Generate a random area effect after activation
+
+`m.field_event_spores` · Source p. 309
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4328,11 +4494,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_spores` · Source pp. 309
-
 <a id="m.field_event_converted_units"></a>
 
 #### Convert injured units into independent opponents
+
+`m.field_event_converted_units` · Source p. 310
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4361,11 +4527,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Operate an independent converted unit](04-moderated-play.md#m.field_converted_profile)
 
-`m.field_event_converted_units` · Source pp. 310
-
 <a id="m.field_converted_profile"></a>
 
 #### Operate an independent converted unit
+
+`m.field_converted_profile` · Source p. 310
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4391,11 +4557,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_converted_profile` · Source pp. 310
-
 <a id="m.field_event_thin_air"></a>
 
 #### Limit movement and ignition in thin air
+
+`m.field_event_thin_air` · Source p. 310
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4423,11 +4589,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_thin_air` · Source pp. 310
-
 <a id="m.field_event_paralysis"></a>
 
 #### Resolve a hidden contact hazard and aid deadline
+
+`m.field_event_paralysis` · Source p. 311
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4457,18 +4623,18 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_paralysis` · Source pp. 311
-
 <a id="m.field_event_roaming_animals"></a>
 
 #### Place and move independent small animals
+
+`m.field_event_roaming_animals` · Source p. 311
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Applies when** — The optional battlefield environment module is active.
 
-**Result** — Starting with priority, alternate placing D3+3 animals at least one inch from other units outside both deployment zones. Before the discard test each charges a unit within eight inches, otherwise moves 2D6 in a scatter direction until blocked by impassable terrain; climb and descend freely. After all move add D3 more. Delivery-unit control checks by the page 97 roster take minus three if an animal is within twelve. A companion within six when its owner activates must charge it. In unstable structures area fire adds D3 touching the marker on 4+, placed by the shooter. Industrial activation adds D3 touching the feature alternately. A fall into the sea adds D3 in the sea at least six inches from the fallen unit, placed alternately. These animals move freely through liquid.
+**Result** — Starting with priority, alternate placing D3+3 animals at least one inch from other units outside both deployment zones. Before the discard test each charges a unit within eight inches, otherwise moves 2D6 in a scatter direction until blocked by impassable terrain; climb and descend freely. After all move add D3 more. Delivery-unit control checks by the roster on Source p. 97 take minus three if an animal is within twelve. A companion within six when its owner activates must charge it. In unstable structures area fire adds D3 touching the marker on 4+, placed by the shooter. Industrial activation adds D3 touching the feature alternately. A fall into the sea adds D3 in the sea at least six inches from the fallen unit, placed alternately. These animals move freely through liquid.
 
 **transitions**
 
@@ -4492,11 +4658,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Use the hazard guard companion profile](03-campaigns.md#m.companion_profile_hazard_guard)
 
-`m.field_event_roaming_animals` · Source pp. 311
-
 <a id="m.field_event_fixed_predators"></a>
 
 #### Deploy stationary hazard markers and replace destroyed markers
+
+`m.field_event_fixed_predators` · Source p. 312
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4525,11 +4691,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_fixed_predators` · Source pp. 312
-
 <a id="m.field_event_isolation"></a>
 
 #### Apply isolation attacks and visibility penalties
+
+`m.field_event_isolation` · Source p. 312
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4558,11 +4724,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Resolve an isolated activation](06-encounters.md#m.isolation_event)
 
-`m.field_event_isolation` · Source pp. 312
-
 <a id="m.field_event_contamination"></a>
 
 #### Apply surface contamination and its movement penalties
+
+`m.field_event_contamination` · Source p. 312
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4591,11 +4757,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_contamination` · Source pp. 312
-
 <a id="m.field_event_disorientation"></a>
 
 #### Relocate a unit that loses its way
+
+`m.field_event_disorientation` · Source p. 313
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4624,11 +4790,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_disorientation` · Source pp. 313
-
 <a id="m.field_event_cache"></a>
 
 #### Search for containers and preserve ammunition
+
+`m.field_event_cache` · Source p. 313
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4647,11 +4813,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard) · [Search for a container during a cache event](01-battle.md#m.field_cache_search)
 
-`m.field_event_cache` · Source pp. 313
-
 <a id="m.field_event_static"></a>
 
 #### Add overload and contact hazards
+
+`m.field_event_static` · Source p. 313
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4681,11 +4847,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_static` · Source pp. 313
-
 <a id="m.field_event_dread"></a>
 
 #### Intensify panic and remove fleeing auxiliaries
+
+`m.field_event_dread` · Source p. 314
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4714,11 +4880,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_dread` · Source pp. 314
-
 <a id="m.field_event_compulsion"></a>
 
 #### Force attacks or movement from selected upright units
+
+`m.field_event_compulsion` · Source p. 314
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4748,11 +4914,11 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_compulsion` · Source pp. 314
-
 <a id="m.field_event_ambushers"></a>
 
 #### Test for an external ranged attack in the priority phase
+
+`m.field_event_ambushers` · Source p. 314
 
 **When** — At the listed windows while this environment or event is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4782,8 +4948,6 @@ Record how many full rounds the event has lasted. In each end phase roll D6 agai
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Retire and replace an event](04-moderated-play.md#m.field_event_discard)
 
-`m.field_event_ambushers` · Source pp. 314
-
 <a id="topic-316"></a>
 
 ## Continuous and partially reset campaigns
@@ -4798,6 +4962,8 @@ If using temporary compensation, compare the values specified by the scenario af
 
 #### Repeat a campaign cycle
 
+`m.campaign_repeat_phases` · Source p. 316
+
 **When** — At the close of a cycle  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
@@ -4807,11 +4973,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Campaign](appendix-a-glossary.md#t.campaign) · [Found a successor roster using selected prior members](03-campaigns.md#m.cycle_successor) · [Retire directly or choose the threshold-gated final encounter](04-moderated-play.md#m.cycle_retirement) · [Return format-specific campaign cards](04-moderated-play.md#m.cycle_change_format)
 
-`m.campaign_repeat_phases` · Source pp. 316
-
 <a id="m.campaign_repeat_assets"></a>
 
 #### Refresh held assets
+
+`m.campaign_repeat_assets` · Source pp. 138, 316
 
 **When** — During the break between cycles  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4824,11 +4990,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Repeat a campaign cycle](04-moderated-play.md#m.campaign_repeat_phases) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership)
 
-`m.campaign_repeat_assets` · Source pp. 138, 316
-
 <a id="m.cycle_change_format"></a>
 
 #### Return format-specific campaign cards
+
+`m.cycle_change_format` · Source p. 316
 
 **When** — When one campaign ends and the next campaign uses a different format.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4842,11 +5008,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Repeat a campaign cycle](04-moderated-play.md#m.campaign_repeat_phases) · [Refresh held assets](04-moderated-play.md#m.campaign_repeat_assets) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.cycle_change_format` · Source pp. 316
-
 <a id="m.cycle_gap_budget"></a>
 
 #### Replace scenario gap cards with a temporary benefit budget
+
+`m.cycle_gap_budget` · Source pp. 316–318
 
 **When** — After crew selection and before announcing asset benefits in the pre-battle sequence.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4872,11 +5038,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Spend the temporary budget subject to independent menu limits](04-moderated-play.md#m.cycle_benefit_purchase) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.cycle_gap_budget` · Source pp. 316, 317, 318
-
 <a id="m.cycle_crew_cap"></a>
 
 #### Apply an optional roster-value ceiling to unrestricted chosen crews
+
+`m.cycle_crew_cap` · Source p. 316
 
 **When** — When choosing a crew without a scenario size limit during a continuous campaign.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4885,7 +5051,7 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Result** — Use a limit of 15 counted units for ratings 1,001–2,000, 20 for 2,001–3,000, and 25 for 3,001 or more. Exclude temporary hired specialists and all units provided by the gap-compensation benefit from this maximum; their addition can exceed it.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed table begins at 1,001 and gives no cap for a lower rating. The introductory scope is unrestricted chosen selection. A scenario with its own crew size keeps that requirement.
 
@@ -4894,15 +5060,13 @@ If using temporary compensation, compare the values specified by the scenario af
 | bands | (1001, 2000, 15), (2001, 3000, 20), (3001, —, 25) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Apply one-battle service, deployment and eligibility restrictions](04-moderated-play.md#m.cycle_benefit_service) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.cycle_crew_cap` · Source pp. 316
 
 <a id="m.cycle_successor_awards"></a>
 
 #### Carry the prior winner’s benefits into one successor campaign
+
+`m.cycle_successor_awards` · Source pp. 152, 317
 
 **When** — Upon founding a successor after the previous campaign has concluded and distinctions were awarded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4929,11 +5093,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Found a successor roster using selected prior members](03-campaigns.md#m.cycle_successor) · [Assign the five asset-campaign distinctions](03-campaigns.md#m.cycle_distinctions) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Currency](appendix-a-glossary.md#t.currency) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.cycle_successor_awards` · Source pp. 152, 317
-
 <a id="m.cycle_benefit_purchase"></a>
 
 #### Spend the temporary budget subject to independent menu limits
+
+`m.cycle_benefit_purchase` · Source pp. 317–318
 
 **When** — Once gap-compensation currency has been determined.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4942,9 +5106,9 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Result** — Random tactical draws cost 100 each, maximum five. Chosen tactical cards cost 200 each, maximum two. One random secondary objective costs 100; one chosen secondary objective costs 200. Temporary support has no listed quantity cap. Temporary line units have a cap of three, trainees have no listed quantity cap, and the limits for a unique named-profile hire, an independent contract hunter and generic temporary units are one, one and five respectively. Optional equipment purchases must be for benefit-funded hires. Lose all unspent funds.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 318’s footnote requires normal composition for the trainee row, while the paragraph immediately below expressly exempts those trainees. Report the conflict when the two readings yield different legal purchases. A lack of quantity limit never waives the currency budget.
+- Source p. 318’s footnote requires normal composition for the trainee row, while the paragraph immediately below expressly exempts those trainees. Report the conflict when the two readings yield different legal purchases. A lack of quantity limit never waives the currency budget.
 
 | Field | Value |
 | --- | --- |
@@ -4952,15 +5116,13 @@ If using temporary compensation, compare the values specified by the scenario af
 | variable prices from unit listing | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Replace scenario gap cards with a temporary benefit budget](04-moderated-play.md#m.cycle_gap_budget) · [Apply one-battle service, deployment and eligibility restrictions](04-moderated-play.md#m.cycle_benefit_service) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Trainee](appendix-a-glossary.md#t.trainee) · [Line member](appendix-a-glossary.md#t.line_member) · [Support member](appendix-a-glossary.md#t.support_member) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire)
-
-`m.cycle_benefit_purchase` · Source pp. 317, 318
 
 <a id="m.cycle_benefit_service"></a>
 
 #### Apply one-battle service, deployment and eligibility restrictions
+
+`m.cycle_benefit_service` · Source p. 318
 
 **When** — After buying temporary units with a gap-compensation budget, and until the battle is over.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4980,11 +5142,11 @@ If using temporary compensation, compare the values specified by the scenario af
 
 **Related rules** — [Spend the temporary budget subject to independent menu limits](04-moderated-play.md#m.cycle_benefit_purchase) · [Draw a crew](06-encounters.md#m.crew_sample) · [Apply an optional roster-value ceiling to unrestricted chosen crews](04-moderated-play.md#m.cycle_crew_cap) · [Nominate a command group](01-battle.md#m.group_nominate) · [Test collective morale](01-battle.md#m.side_morale_test) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.cycle_benefit_service` · Source pp. 318
-
 <a id="m.cycle_retirement"></a>
 
 #### Retire directly or choose the threshold-gated final encounter
+
+`m.cycle_retirement` · Source pp. 318, 404, 405
 
 **When** — At any time during a campaign, after its manager has set the optional final-encounter threshold at campaign start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5004,8 +5166,6 @@ If using temporary compensation, compare the values specified by the scenario af
 
 
 **Related rules** — [Build the retirement encounter crews](06-encounters.md#m.exit_setup) · [Assemble the defending side against a retiring roster](06-encounters.md#m.exit_defender_options) · [Close the retirement campaign](06-encounters.md#m.exit_final_result) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-`m.cycle_retirement` · Source pp. 318, 404, 405
 
 **Procedures specified elsewhere**
 

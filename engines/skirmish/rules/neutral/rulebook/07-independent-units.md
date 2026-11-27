@@ -30,6 +30,8 @@ Use unarmed attacks and apply each of the three defensive skills whenever able. 
 
 #### Assign independent bystander activations
 
+`m.civilian_control` · Source p. 406
+
 **When** — At setup and in the final phase of a scenario using neutral bystanders.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -41,11 +43,11 @@ Use unarmed attacks and apply each of the three defensive skills whenever able. 
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Activation](appendix-a-glossary.md#t.activation) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.civilian_control` · Source pp. 406
-
 <a id="m.independent_profile_catalog"></a>
 
 #### Choose the independent profile and apply its own equipment guidance
+
+`m.independent_profile_catalog` · Source pp. 406–407
 
 **When** — Before deploying independent units.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -59,8 +61,6 @@ Use unarmed attacks and apply each of the three defensive skills whenever able. 
 *Optional rule.*
 
 **Related rules** — [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile) · [Assign the protected member its profile and equipment](06-encounters.md#m.protected_profile) · [Deal small crews and count the independent units](06-encounters.md#m.surrounded_setup) · [Select four units on each side and agree on recruit profiles](06-encounters.md#m.recruit_setup) · [Assign independent bystander activations](07-independent-units.md#m.civilian_control) · [Activate independent units in rotation](06-encounters.md#m.external_schedule) · [Resolve compulsory pursuit](06-encounters.md#m.external_pursuit)
-
-`m.independent_profile_catalog` · Source pp. 406, 407
 
 **Procedures specified elsewhere**
 
@@ -89,7 +89,7 @@ Its contact attack reaches from base contact to 6″ with no accuracy adjustment
 | 4–5 | The unit can take one action. |
 | 6 | Activate normally. |
 
-Printed and PDF p. 407.
+Source p. 407.
 
 ### Specification
 
@@ -128,6 +128,8 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 #### Apply a small-unit target profile
 
+`m.small_external_target` · Source pp. 408, 409, 410, 412
+
 **When** — During ranged target and stray-hit resolution.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
@@ -141,11 +143,11 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Resolve an intervening recipient](01-battle.md#m.shot_stray) · [Resolve one protection check](01-battle.md#m.impact_save)
 
-`m.small_external_target` · Source pp. 408, 409, 410, 412
-
 <a id="m.random_contact_move"></a>
 
 #### Move the resilient independent unit
+
+`m.random_contact_move` · Source p. 408
 
 **When** — During activation of a unit with the random-movement profile.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -158,11 +160,11 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Profile](appendix-a-glossary.md#t.profile) · [Action](appendix-a-glossary.md#t.action)
 
-`m.random_contact_move` · Source pp. 408
-
 <a id="m.replacement_injury"></a>
 
 #### Apply the resilient injury override
+
+`m.replacement_injury` · Source pp. 86, 408
 
 **When** — When resolving injury or suppression on the random-movement profile.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -178,11 +180,11 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Move the resilient independent unit](07-independent-units.md#m.random_contact_move) · [Profile](appendix-a-glossary.md#t.profile) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Composure](appendix-a-glossary.md#t.composure) · [Resolve the anti-vegetation profile against two special target types](01-battle.md#m.property_special_target_damage)
 
-`m.replacement_injury` · Source pp. 86, 408
-
 <a id="m.replacement_recovery"></a>
 
 #### Restore the resilient unit
+
+`m.replacement_recovery` · Source p. 408
 
 **When** — At its recovery step.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -193,11 +195,11 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Apply the resilient injury override](07-independent-units.md#m.replacement_injury) · [Round](appendix-a-glossary.md#t.round) · [Recovery attempt](appendix-a-glossary.md#t.recovery_attempt)
 
-`m.replacement_recovery` · Source pp. 408
-
 <a id="m.end_conversion"></a>
 
 #### Replace a defeated enemy
+
+`m.end_conversion` · Source p. 408
 
 **When** — During the final phase.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -208,11 +210,11 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Move the resilient independent unit](07-independent-units.md#m.random_contact_move) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.end_conversion` · Source pp. 408
-
 <a id="m.guardian_block"></a>
 
 #### Protect an attached unit’s owner
+
+`m.guardian_block` · Source p. 409
 
 **When** — When an enemy attempts a finishing action against the owner.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -227,16 +229,16 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Related rules** — [Linked unit](appendix-a-glossary.md#t.linked_companion) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged)
 
-`m.guardian_block` · Source pp. 409
-
 <a id="m.minor_editorial_profile"></a>
 
 #### Select one of five optional editorial minor-unit profiles
 
+`m.minor_editorial_profile` · Source pp. 73, 88, 89, 410, 411, 412
+
 **When** — When the organizer or participants select a legacy-derived minor-unit alternative.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Applies when** — The optional adaptation block beginning on page 410 is enabled.
+**Applies when** — The optional adaptation block beginning on Source p. 410 is enabled.
 
 **Choice** — Choose a profile suitable for this encounter.
 
@@ -248,7 +250,7 @@ The binding climber’s quiet template skips the sentry noise check and lets a h
 
 **Optional minor profiles.** Movement is in inches. Accuracy, reflex, command, composure, resolve and reasoning are success thresholds.
 
-| Page | Profile | Move | Contact | Ranged | Strength | Resistance | Wounds | Reflex | Attacks | Command | Composure | Resolve | Reasoning |
+| Source p. | Profile | Move (inches) | Contact | Ranged | Strength | Resistance | Wounds | Reflex | Attacks | Command | Composure | Resolve | Reasoning |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 410 | Flying casualty modifier | 8 | 3+ | — | 2 | 2 | 1 | 4+ | 1 | 10+ | 8+ | 10+ | 9+ |
 | 410 | Small climber | 5 | 3+ | — | 1 | 3 | 1 | 4+ | 1 | 10+ | 8+ | 10+ | 9+ |
@@ -270,11 +272,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Profile](appendix-a-glossary.md#t.profile) · [Attack profile](appendix-a-glossary.md#t.attack_profile) · [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) · [Optional editor adaptation for flying units](07-independent-units.md#m.editorial_free_flight) · [Optional editor adaptation for climbing units](07-independent-units.md#m.editorial_climber) · [Roll an additional campaign consequence after a casualty](07-independent-units.md#m.editorial_casualty_supplement) · [Test a charge against either protected climbing profile](07-independent-units.md#m.editorial_charge_check) · [Use direct movement equipment](01-battle.md#m.straight_transit) · [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack) · [Bind a recipient after a successful wound check](01-battle.md#m.binding_hit) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Optional editor adaptation for attachment](07-independent-units.md#m.editorial_adhesion) · [Optional editor adaptation for release](07-independent-units.md#m.editorial_detach) · [Allow contact or disengagement before attachment](07-independent-units.md#m.editorial_pre_attachment) · [Replace persistent injury for a casualty caused by the attaching flier](07-independent-units.md#m.editorial_attachment_injury)
 
-`m.minor_editorial_profile` · Source pp. 73, 88, 89, 410, 411, 412
-
 <a id="m.editorial_free_flight"></a>
 
 #### Optional editor adaptation for flying units
+
+`m.editorial_free_flight` · Source pp. 410, 412
 
 **When** — During movement when the participants select one of the adapted flying profiles.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -291,11 +293,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Low obstacle](appendix-a-glossary.md#t.obstacle) · [Position](appendix-a-glossary.md#t.position) · [Measure a distance](01-battle.md#m.distance)
 
-`m.editorial_free_flight` · Source pp. 410, 412
-
 <a id="m.editorial_casualty_supplement"></a>
 
 #### Roll an additional campaign consequence after a casualty
+
+`m.editorial_casualty_supplement` · Source p. 410
 
 **When** — After a unit is removed as a casualty by the first optional flying profile.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -314,11 +316,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Lasting injury result](appendix-a-glossary.md#t.persistent_outcome) · [Select one of five optional editorial minor-unit profiles](07-independent-units.md#m.minor_editorial_profile)
 
-`m.editorial_casualty_supplement` · Source pp. 410
-
 <a id="m.editorial_climber"></a>
 
 #### Optional editor adaptation for climbing units
+
+`m.editorial_climber` · Source pp. 410, 411, 414
 
 **When** — When using an adapted climbing profile on a vertical route.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -335,11 +337,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.editorial_climber` · Source pp. 410, 411, 414
-
 <a id="m.editorial_charge_check"></a>
 
 #### Test a charge against either protected climbing profile
+
+`m.editorial_charge_check` · Source pp. 7, 92, 411
 
 **When** — When an opposing unit declares a charge targeting this optional profile, before moving.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -350,7 +352,7 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Exceptions and limits**
 
-- The optional profile specifies the end of this action. The separate general charge-deterrence skill on page 92 expressly ends the activation and has a different targeting condition.
+- The optional profile specifies the end of this action. The separate general charge-deterrence skill on Source p. 92 expressly ends the activation and has a different targeting condition.
 
 | Field | Value |
 | --- | --- |
@@ -361,11 +363,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Resolve](appendix-a-glossary.md#t.resolve) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Select one of five optional editorial minor-unit profiles](07-independent-units.md#m.minor_editorial_profile)
 
-`m.editorial_charge_check` · Source pp. 7, 92, 411
-
 <a id="m.editorial_adhesion"></a>
 
 #### Optional editor adaptation for attachment
+
+`m.editorial_adhesion` · Source pp. 410, 412
 
 **When** — When replacing ordinary contact combat on the selected adapted profile.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -378,21 +380,19 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Result** — On success the victim becomes prone and unable to move or shoot while attached. Treat it as incapacitated while in contact combat.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text refers to the unit’s reflex without clearly distinguishing the attacker from the target. Several fliers may try against the same victim until one succeeds. Once one attaches, direct further attempts elsewhere.
-
-*Qualified ruling.* See the stated limits and the source pages below.
 
 *Optional rule.*
 
 **Related rules** — [Engagement](appendix-a-glossary.md#t.contact) · [Reflex](appendix-a-glossary.md#t.reflex) · [Prone](appendix-a-glossary.md#t.prone) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.editorial_adhesion` · Source pp. 410, 412
-
 <a id="m.editorial_detach"></a>
 
 #### Optional editor adaptation for release
+
+`m.editorial_detach` · Source pp. 410, 412
 
 **When** — When either the victim or attached unit activates, and again during recovery.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -403,21 +403,19 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Result** — A total at or below effective strength removes the attached unit from play. A higher total leaves it attached and inflicts a strength-4 hit that disallows ordinary armour saves. Reaching zero wound reserve from this attacker causes immediate removal.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A failed recovery-step roll inflicts no hit. The alternative lasting-injury table omits the valid D66 result 36.
-
-*Qualified ruling.* See the stated limits and the source pages below.
 
 *Optional rule.*
 
 **Related rules** — [Optional editor adaptation for attachment](07-independent-units.md#m.editorial_adhesion) · [Strength](appendix-a-glossary.md#t.strength) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Lasting injury result](appendix-a-glossary.md#t.persistent_outcome)
 
-`m.editorial_detach` · Source pp. 410, 412
-
 <a id="m.editorial_pre_attachment"></a>
 
 #### Allow contact or disengagement before attachment
+
+`m.editorial_pre_attachment` · Source p. 412
 
 **When** — When a unit faces an attaching flier that has not secured an attachment.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -435,11 +433,11 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Reaction attack](appendix-a-glossary.md#t.reaction) · [Engagement](appendix-a-glossary.md#t.contact) · [Optional editor adaptation for attachment](07-independent-units.md#m.editorial_adhesion) · [Optional editor adaptation for release](07-independent-units.md#m.editorial_detach) · [Select contact attacks](01-battle.md#m.contact_select)
 
-`m.editorial_pre_attachment` · Source pp. 412
-
 <a id="m.editorial_attachment_injury"></a>
 
 #### Replace persistent injury for a casualty caused by the attaching flier
+
+`m.editorial_attachment_injury` · Source pp. 92, 145, 412
 
 **When** — At persistent injury resolution for this optional profile’s victim.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -448,7 +446,7 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Result** — 11–16 causes campaign recovery and grants charge deterrence, or strengthens the test if already owned. 21–26 causes recovery and permanently improves composure and command by one each. 31–35 uses ordinary recovery-only injury. 41–46 applies the ordinary ranged-accuracy injury, 51–53 the combined reasoning/resolve injury, 54–56 the resistance injury, and 61–66 the ordinary immediate-death outcome.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed table contains no entry for 36. The ordinary outcome table does not fill the gap. Standard penalties and the conditional attacker experience on the death outcome use their normal rules.
 
@@ -457,17 +455,15 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 | table | 11-16 = gain or enhance deterrence and absence · 21-26 = improve command composure and absence · 31-35 = standard 31 · 36 = unassigned · 41-46 = standard 52 · 51-53 = standard 51 · 54-56 = standard 56 · 61-66 = standard 66 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 *Optional rule.*
 
 **Related rules** — [Resolve an enhanced charge-deterrence check](07-independent-units.md#m.editorial_scar_check) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Apply permanent statistic floors](03-campaigns.md#m.injury_persistent_bounds) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Optional editor adaptation for release](07-independent-units.md#m.editorial_detach)
 
-`m.editorial_attachment_injury` · Source pp. 92, 145, 412
-
 <a id="m.editorial_scar_check"></a>
 
 #### Resolve an enhanced charge-deterrence check
+
+`m.editorial_scar_check` · Source pp. 7, 92, 412
 
 **When** — When an enemy must test against a unit that gained the repeated deterrence result.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -492,8 +488,6 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 **Related rules** — [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Replace persistent injury for a casualty caused by the attaching flier](07-independent-units.md#m.editorial_attachment_injury) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve](appendix-a-glossary.md#t.resolve)
 
-`m.editorial_scar_check` · Source pp. 7, 92, 412
-
 **Procedures specified elsewhere**
 
 [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Select one of six ordinary minor independent-unit profiles](06-encounters.md#m.minor_ordinary_profile) · [Use direct movement equipment](01-battle.md#m.straight_transit)
@@ -504,9 +498,9 @@ All five attack entries have no accuracy modifiers. Only the binding template li
 
 Choose the opponent before play. Unless the moderator directs it, resolve its behaviour at the start of each final phase using [the automatic target order](#m.external_hunter).
 
-| Printed/PDF page | Build | How to play it |
+| Source p. | Build | How to play it |
 | --- | --- | --- |
-| 413 | Armoured leader | Bring two companions using the armoured infiltrator row on p. 408. The leader’s contact attack uses current strength, penetration −3 and damage 2. Both shooting and charging it require the attacker to test resolve on the lowest two of 3D6. [Leader](04-moderated-play.md#m.major_fixed_profile) · [Companions](06-encounters.md#m.minor_ordinary_profile) |
+| 413 | Armoured leader | Bring two companions using the armoured infiltrator row on Source p. 408. The leader’s contact attack uses current strength, penetration −3 and damage 2. Both shooting and charging it require the attacker to test resolve on the lowest two of 3D6. [Leader](04-moderated-play.md#m.major_fixed_profile) · [Companions](06-encounters.md#m.minor_ordinary_profile) |
 | 413 | Randomized roster member | Roll once for each of six ratings when added to the roster. Roll movement again for each move or charge. It can only move, charge, fight unarmed or finish an incapacitated opponent. [Rating table](02-rosters.md#m.major_rolled_profile) · [Movement and actions](02-rosters.md#m.major_restricted_action) · [Injury](02-rosters.md#m.major_condition_override) · [Retention after battle](02-rosters.md#m.major_wrap_restraint) |
 | 414 | Fixed alternatives | The adapted climber has a quiet binding template and two contact attacks, 4+ armour and a resolve gate against shooting or charging. The evasive striker may carry the two listed contact items. The slow opponent has a charge-only resolve gate, ignores suppression and resists finishing actions. [Ratings, items and skills](04-moderated-play.md#m.major_fixed_profile) · [Resolve gates](04-moderated-play.md#m.external_resolve_gate) |
 | 415 | Graded ability user | Choose a grade. Its unmodifiable save is 6+, 5+ or 4+ in grade order. All have elevation movement and a burning template attack. Roll a D6 for each additional ability, one, two or three rolls respectively. Each activation the controller can use two actions or choose D3. Only the highest grade requires an ordinary resolve check from an enemy targeting it with a basic fight or shoot action. [Ratings and skills](04-moderated-play.md#m.major_caster_profile) · [Ability table](04-moderated-play.md#m.external_profile_grade) |
@@ -518,6 +512,8 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 #### Control a major opponent at the final-phase opening
 
+`m.external_hunter` · Source pp. 363, 413, 414
+
 **When** — At the start of each final phase.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
@@ -527,15 +523,11 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Result** — Fight contacted units. With no contacts, charge a nearest unit when in range or move toward it. If no enemy is visible use the explicit move toward the closest enemy.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Under moderator control this automatic direction rule does not apply. There is no tie rule for equally near units. If used as a separately generated campaign complication, that module specifies its own controller and activation.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Control an independent unit at round closure](04-moderated-play.md#m.complication_control) · [Resolve the primary target’s final-phase action](06-encounters.md#m.hunt_behaviour) · [Select one of four fixed independent-unit builds](04-moderated-play.md#m.major_fixed_profile) · [Engagement](appendix-a-glossary.md#t.contact) · [Round](appendix-a-glossary.md#t.round)
-
-`m.external_hunter` · Source pp. 363, 413, 414
 
 **Procedures specified elsewhere**
 
@@ -545,9 +537,9 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 ## Controllable devices and infiltrating units
 
-**Device (p. 417).** Start powered down unless the moderator directs otherwise. A unit on either side within 1″ may spend a repeatable action and test reasoning. On success the device immediately becomes ready and joins that side until it powers down in the final phase. It ignores suppression. [Ratings and loadout](06-encounters.md#m.vault_profile) · [Power up](06-encounters.md#m.device_start) · [Shut down](06-encounters.md#m.device_shutdown)
+**Device (Source p. 417).** Start powered down unless the moderator directs otherwise. A unit on either side within 1″ may spend a repeatable action and test reasoning. On success the device immediately becomes ready and joins that side until it powers down in the final phase. It ignores suppression. [Ratings and loadout](06-encounters.md#m.vault_profile) · [Power up](06-encounters.md#m.device_start) · [Shut down](06-encounters.md#m.device_shutdown)
 
-**Concealed infiltrator (pp. 417–418).** When a weapon with a numerical damage rating hits and causes a wound, the wounded unit’s owner rolls a D6. On 5+, replace that unit with the infiltrator without recording incapacitation or casualty removal for the host. The current priority holder controls the infiltrator, which counts as friendly to neither side. On reveal, that participant rolls one D6 for the directive. [Ratings, attacks and equipment](06-encounters.md#m.infiltrator_profile) · [Recovery](#m.infiltrator_recovery)
+**Concealed infiltrator (Source pp. 417–418).** When a weapon with a numerical damage rating hits and causes a wound, the wounded unit’s owner rolls a D6. On 5+, replace that unit with the infiltrator without recording incapacitation or casualty removal for the host. The current priority holder controls the infiltrator, which counts as friendly to neither side. On reveal, that participant rolls one D6 for the directive. [Ratings, attacks and equipment](06-encounters.md#m.infiltrator_profile) · [Recovery](#m.infiltrator_recovery)
 
 | D6 | Directive |
 | --- | --- |
@@ -561,6 +553,8 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 #### Set the independent device’s initial power state
 
+`m.device_reference_initial` · Source p. 417
+
 **When** — Before using the general device entry in a battle.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
@@ -568,7 +562,7 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Result** — Use the twelve device ratings, protection, ranged and contact item profiles and suppression immunity in the shared device profile. Start powered down unless the moderator chooses otherwise. During play use ordinary activation and final-phase shutdown.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Starting active by moderator choice is distinct from being activated by a successful operator check. The general entry does not assign a starting controller or readiness marker to an initially active device. The separate defended-door scenario has a more specific referee-controlled alternative.
 
@@ -578,15 +572,13 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 | moderator override | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Apply the device ratings, loadout and suppression immunity](06-encounters.md#m.vault_profile) · [Take temporary control of an inactive device](06-encounters.md#m.device_start) · [Release the default device](06-encounters.md#m.device_shutdown) · [Device control](appendix-a-glossary.md#r.device_control) · [Controllable device](appendix-a-glossary.md#t.activatable_device) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-`m.device_reference_initial` · Source pp. 417
 
 <a id="m.infiltrator_module_entry"></a>
 
 #### Enable the optional concealed-unit reference
+
+`m.infiltrator_module_entry` · Source pp. 417–418
 
 **When** — Before using the concealed infiltrator outside its dedicated encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -608,11 +600,11 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Related rules** — [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal) · [Instantiate the revealed independent unit](06-encounters.md#m.infiltrator_profile) · [Override infiltrator injury and recovery](07-independent-units.md#m.infiltrator_recovery) · [Assign the infiltrator’s objective](06-encounters.md#m.infiltrator_directive) · [Execute an attack directive](06-encounters.md#m.infiltrator_attack) · [Execute an exit directive](06-encounters.md#m.infiltrator_extract) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.infiltrator_module_entry` · Source pp. 417, 418
-
 <a id="m.infiltrator_injury_pool"></a>
 
 #### Apply a mixed injury pool to the revealed unit
+
+`m.infiltrator_injury_pool` · Source pp. 47, 48, 417
 
 **When** — When one or more injury faces are resolved on the independent infiltrator.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -621,7 +613,7 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Result** — Resolve all minor faces and convert all direct injury-die removals to incapacitation. An incapacitated unit at zero resistance stays on the board, cannot recover, may still crawl and is vulnerable to a legal finishing action. Use actual remaining resistance for this zero check. A reference-profile recovery check at positive resistance disregards previous minor injuries for its threshold.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed zero-resistance sentence describes crawling, recovery and a finishing action without setting a new posture for an upright unit reduced to zero solely by minor-injury faces. Preserve the unresolved transition instead of silently applying an ordinary automatic removal.
 - The ordinary injury-face override does not grant general immunity to distinct rules that remove a unit directly.
@@ -634,15 +626,13 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 | recovery impossible at | 0 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Override infiltrator injury and recovery](07-independent-units.md#m.infiltrator_recovery) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Move while prone](01-battle.md#m.prone_crawl) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Resistance](appendix-a-glossary.md#t.resistance) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
-
-`m.infiltrator_injury_pool` · Source pp. 47, 48, 417
 
 <a id="m.infiltrator_recovery"></a>
 
 #### Override infiltrator injury and recovery
+
+`m.infiltrator_recovery` · Source p. 417
 
 **When** — When resolving injury or final-phase recovery of the revealed infiltrator.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -659,11 +649,11 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Related rules** — [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal) · [Apply the selected recovery face](01-battle.md#m.recovery_outcome) · [Move while prone](01-battle.md#m.prone_crawl) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.infiltrator_recovery` · Source pp. 417
-
 <a id="m.infiltrator_shot_permission"></a>
 
 #### Check an assigned target against ordinary shot priority
+
+`m.infiltrator_shot_permission` · Source pp. 7, 43, 418
 
 **When** — After the directive assigns the next ranged action to a target.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -676,7 +666,7 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 
 **Result** — When the check succeeds use the assigned target. If it fails, retain ordinary priority for the nearest eligible target that the directive allows. Equal-distance nearest targets do not require a distance-bypass test solely for being tied.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Sequential distribution spreads actions nearest-first as evenly as possible; it does not waive the composure check. Under the commander-only directive a closer unit outside the directive can still affect ordinary target priority. If the check fails and no ordinary fallback satisfies the directive, the page gives no new choice.
 
@@ -687,11 +677,7 @@ Choose the opponent before play. Unless the moderator directs it, resolve its be
 | die sides | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Execute an attack directive](06-encounters.md#m.infiltrator_attack) · [Assign the infiltrator’s objective](06-encounters.md#m.infiltrator_directive) · [Execute an exit directive](06-encounters.md#m.infiltrator_extract) · [Select the target by priority](01-battle.md#m.shot_priority) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Determine visibility](01-battle.md#m.shot_sight) · [Composure](appendix-a-glossary.md#t.composure)
-
-`m.infiltrator_shot_permission` · Source pp. 7, 43, 418
 
 **Procedures specified elsewhere**
 

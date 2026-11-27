@@ -11,7 +11,7 @@ h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-
 @page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
 @page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
-@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+@media print{.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
 .series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
 @media print{:root{background:white}}
 
@@ -21,7 +21,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 @media print{
   .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
   .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
-  .print-topics .folio{min-width:4ch}
+  .print-topics li>a{min-width:0}
+  .print-topics .folio{flex:none;white-space:nowrap}
   caption{break-after:avoid}
 }
 
@@ -29,6 +30,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 .reference-table caption{color:var(--green);font-size:.98em}
 .fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
 .fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.fields col:first-child{width:28%}
+.reference-table .table-context th{width:auto;text-align:left;border-bottom:0;background:white;color:var(--green)}
 .roles th:first-child{width:34%}.roles th:last-child{width:19%}
 .faces th:first-child{width:12%}.faces th:last-child{width:18%}
 .cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
@@ -56,14 +59,64 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 @media print{[id="01-battle--play-one-round"]{break-before:page}}
 
 .deployment svg{width:78mm;font-size:2.2px}
-@media print{.glossary-entry,.replay-step{break-inside:avoid}}
+@media print{.glossary-entry,.replay-step,.boundary-examples{break-inside:avoid}}
 .deck-lookup,.glossary-finder{table-layout:fixed}
 .deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
 .glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
 @media print{.faces{break-inside:avoid}}
 
 @media print{[id="appendix-d-example--fixed-replay"]{break-before:page}.play-step{break-inside:avoid}.play-step .print-topics ul{margin-block:.4em .8em}}
-</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html">Contents</a> <a href="appendix-b-lookups.html">Previous</a> <a href="appendix-d-example.html">Next</a></div></nav><main><article id="appendix-c-encounters"><header class="chapter"><div class="number">Appendix C</div><h1>Encounter sequences</h1></header><p>Find the agreed encounter by name. The finder gives Book pages. Complete its numbered setup steps. During play, use each procedure when its trigger occurs. Check the stopping condition at the stated time, then determine the winner and settle any campaign awards.</p>
+
+h4:has(+.identifier){margin-bottom:.25em}
+h4+.identifier{margin-top:0;border-bottom:0;padding-bottom:0}
+@media print{
+  h4+.identifier,.table-intro{break-after:avoid}
+  p:has(>strong:only-child):has(+ul){break-after:avoid}
+}
+
+/* Front matter */
+.cover .series{display:block;font:600 1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:.015em}
+.cover .series strong{margin-right:.25em}
+.titleblock .purpose{max-width:34em;margin-top:1.3em;font:1.1rem/1.45 "Source Serif 4","Liberation Serif",serif}
+.cover .imprint{display:flex;justify-content:flex-start;gap:3em;flex-wrap:wrap;margin-top:0}
+.imprint dt,.directory-heading .column-label{font:600 .86rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.imprint dd{margin:.3em 0 0;font:1rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.book-directory .directory-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+.book-directory h3{margin:.7em 0 .3em}
+.book-directory ul{list-style:none;padding:0;margin:.3em 0 .8em}
+.book-directory li{font:1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;padding:.28em 0}
+#contents .book-directory li a{display:flex;gap:.7em;align-items:baseline}
+#contents .book-directory a:has(.folio)::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.citation{break-inside:avoid}
+@media print{
+  #contents .book-directory li{display:block;font:10.5pt/1.35 "Source Sans 3","Liberation Sans",sans-serif}
+  #contents h2{margin:.2em 0 .5em;font-size:23pt}
+  #contents h2[id$="open-board"]{break-before:page}
+  #contents h2[id$="read-a-rule"]{font-size:17pt;margin-top:.8em}
+  #contents .reference-table{table-layout:fixed}
+  #contents .reference-table th:first-child{width:20%}
+  #contents .reference-table th:last-child{width:29%}
+  .book-directory .folio{font-size:9pt}
+  .cover .series{font-size:12pt}
+  .cover .purpose{font-size:13pt}
+}
+
+.attack-ratings,.attack-properties {font-variant-numeric:tabular-nums}
+.attack-ratings :is(td,th):nth-child(n+5),.attack-ratings :is(td,th):nth-child(2),
+.attack-properties :is(td,th):nth-child(2) {text-align:right}
+@media print {
+  .attack-ratings :is(th,td) {padding-inline:.31em}
+  .attack-properties th:first-child {width:16%}
+  .attack-properties th:nth-child(2) {width:9%}
+}
+
+.deployment-coordinates :is(th,td):not(:first-child) {text-align:right}
+
+@media print, (min-width: 700px) {
+  .deployment-setup {display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; break-inside:avoid}
+  .deployment-setup .table-wrap,.deployment-setup figure {margin:.5em 0}
+}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html#directory">Contents</a> <a href="appendix-b-lookups.html">Previous</a> <a href="appendix-d-example.html">Next</a></div></nav><main><article id="appendix-c-encounters"><header class="chapter"><div class="number">Appendix C</div><h1>Encounter sequences</h1></header><p>Find the agreed encounter by name. The finder gives Book pages. Complete its numbered setup steps. During play, use each procedure when its trigger occurs. Check the stopping condition at the stated time, then determine the winner and settle any campaign awards.</p>
 <nav class="topics" aria-label="Encounters by name"><a href="appendix-c-encounters.html#advance-units">Advance units</a> · <a href="appendix-c-encounters.html#area-clearance">Area clearance</a> · <a href="appendix-c-encounters.html#breach-creation">Breach creation</a> · <a href="appendix-c-encounters.html#bystander-collection">Bystander collection</a> · <a href="appendix-c-encounters.html#captive-release">Captive release</a> · <a href="appendix-c-encounters.html#central-ambush">Central ambush</a> · <a href="appendix-c-encounters.html#central-defence">Central defence</a> · <a href="appendix-c-encounters.html#central-exit">Central exit</a> · <a href="appendix-c-encounters.html#close-engagement">Close engagement</a> · <a href="appendix-c-encounters.html#commander-meeting">Commander meeting</a> · <a href="appendix-c-encounters.html#concealed-unit">Concealed unit</a> · <a href="appendix-c-encounters.html#container-collection">Container collection</a> · <a href="appendix-c-encounters.html#container-raid">Container raid</a> · <a href="appendix-c-encounters.html#corridor-pursuit">Corridor pursuit</a> · <a href="appendix-c-encounters.html#crowded-board">Crowded board</a> · <a href="appendix-c-encounters.html#defended-marker">Defended marker</a> · <a href="appendix-c-encounters.html#deputy-contest">Deputy contest</a> · <a href="appendix-c-encounters.html#designated-commander">Designated commander</a> · <a href="appendix-c-encounters.html#emerging-target">Emerging target</a> · <a href="appendix-c-encounters.html#environment-crossing">Environment crossing</a> · <a href="appendix-c-encounters.html#guarded-supplies">Guarded supplies</a> · <a href="appendix-c-encounters.html#hazard-course">Hazard course</a> · <a href="appendix-c-encounters.html#injured-search">Injured search</a> · <a href="appendix-c-encounters.html#landmark-control">Landmark control</a> · <a href="appendix-c-encounters.html#lowest-cost-crew">Lowest cost crew</a> · <a href="appendix-c-encounters.html#moving-cargo">Moving cargo</a> · <a href="appendix-c-encounters.html#moving-platform">Moving platform</a> · <a href="appendix-c-encounters.html#narrow-approach">Narrow approach</a> · <a href="appendix-c-encounters.html#offering-contest">Offering contest</a> · <a href="appendix-c-encounters.html#open-ambush">Open ambush</a> · <a href="appendix-c-encounters.html#open-presence">Open presence</a> · <a href="appendix-c-encounters.html#opposed-markers">Opposed markers</a> · <a href="appendix-c-encounters.html#protected-unit">Protected unit</a> · <a href="appendix-c-encounters.html#quick-raid">Quick raid</a> · <a href="appendix-c-encounters.html#ranked-departures">Ranked departures</a> · <a href="appendix-c-encounters.html#recruitment-contest">Recruitment contest</a> · <a href="appendix-c-encounters.html#resource-harvest">Resource harvest</a> · <a href="appendix-c-encounters.html#roster-retirement">Roster retirement</a> · <a href="appendix-c-encounters.html#rotating-bridge">Rotating bridge</a> · <a href="appendix-c-encounters.html#spreading-area">Spreading area</a> · <a href="appendix-c-encounters.html#structure-collapse">Structure collapse</a> · <a href="appendix-c-encounters.html#structure-destruction">Structure destruction</a> · <a href="appendix-c-encounters.html#supply-search">Supply search</a> · <a href="appendix-c-encounters.html#surrounded-groups">Surrounded groups</a> · <a href="appendix-c-encounters.html#terminal-evacuation">Terminal evacuation</a> · <a href="appendix-c-encounters.html#three-sites">Three sites</a> · <a href="appendix-c-encounters.html#timed-release">Timed release</a> · <a href="appendix-c-encounters.html#transferred-host">Transferred host</a> · <a href="appendix-c-encounters.html#variable-objective">Variable objective</a> · <a href="appendix-c-encounters.html#vault-entry">Vault entry</a> · <a href="appendix-c-encounters.html#witnessed-removal">Witnessed removal</a></nav>
 <h2 id="ranked-departures">Ranked departures</h2>
 <div class="table-wrap"><table class="reference-table stages"><thead><tr><th scope="col">Stage</th><th scope="col">Ranked departures · Source p. 330</th></tr></thead><tbody><tr><td>Setup 1</td><td><a href="06-encounters.html#m.tile_ranked_setup">Select the board size and matching crews</a></td></tr><tr><td>Setup 2</td><td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> (scenario = ranked departures)</td></tr><tr><td>During play 1</td><td><a href="06-encounters.html#m.tile_score">Score ranked opposing departures</a></td></tr><tr><td>When to stop</td><td>At round end, stop if either side has no units on the board.</td></tr><tr><td>How to decide the winner</td><td>End play. The higher objective total wins, and equal totals yield a draw. <a href="06-encounters.html#m.tile_score_end">Compare points when a side empties</a><br>A separate open-board elimination scenario uses remaining presence for victory.</td></tr><tr><td>What else to record</td><td>Add 3 points for the opposing commander, 2 for a deputy, and 1 for any other unit. Record each departure as flight or a casualty.<br>Campaign awards<br>1. <a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a> (scenario = ranked departures)<br>2. <a href="06-encounters.html#m.tile_ranked_experience">Award experience for participation and command</a><br>3. <a href="06-encounters.html#m.tile_ranked_standing">Combine score, first meeting and morale standing awards</a></td></tr></tbody></table></div>

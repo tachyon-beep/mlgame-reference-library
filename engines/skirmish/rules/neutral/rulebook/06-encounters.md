@@ -18,6 +18,8 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 #### Replace late-phase currency awards
 
+`m.scarcity_reward_override` · Source pp. 325, 329
+
 **When** — At scenario reward resolution  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
@@ -31,11 +33,11 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Related rules** — [Switch to late resource rules](03-campaigns.md#m.scarcity_open_late_phase) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Salvage balance](appendix-a-glossary.md#r.salvage_balance) · [Scenario](appendix-a-glossary.md#t.scenario) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Settle earned scenario rewards for the campaign in play](03-campaigns.md#m.scenario_campaign_settlement)
 
-`m.scarcity_reward_override` · Source pp. 325, 329
-
 <a id="m.tile_place"></a>
 
 #### Assemble the walled board
+
+`m.tile_place` · Source p. 325
 
 **When** — During default tile-based setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -52,11 +54,11 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Related rules** — [Tile adjacent](appendix-a-glossary.md#r.tile_adjacent) · [Scenario](appendix-a-glossary.md#t.scenario) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.tile_place` · Source pp. 325
-
 <a id="m.tile_place_doors"></a>
 
 #### Place doors and controls
+
+`m.tile_place_doors` · Source p. 325
 
 **When** — After laying tiles.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -69,11 +71,11 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Related rules** — [Assemble the walled board](06-encounters.md#m.tile_place) · [Set a passage state](01-battle.md#m.door_state)
 
-`m.tile_place_doors` · Source pp. 325
-
 <a id="m.tile_place_obstacles"></a>
 
 #### Place obstacles and connecting passages
+
+`m.tile_place_obstacles` · Source p. 325
 
 **When** — After tile doors and before containers.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -86,19 +88,17 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Result** — Place the obstacles anywhere on the board, then place any chosen passages.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text does not expressly assign the D6 to the group or to each participant. Record the convention if this affects setup.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place doors and controls](06-encounters.md#m.tile_place_doors) · [Place default containers](06-encounters.md#m.default_containers)
-
-`m.tile_place_obstacles` · Source pp. 325
 
 <a id="m.default_containers"></a>
 
 #### Place default containers
+
+`m.default_containers` · Source pp. 325, 328
 
 **When** — After other board terrain is set up.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -117,11 +117,11 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.default_containers` · Source pp. 325, 328
-
 <a id="m.terrain_open_board"></a>
 
 #### Set up the open board
+
+`m.terrain_open_board` · Source p. 325
 
 **When** — Before deployment on the default open board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -132,19 +132,17 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 
 **Result** — Place structures anywhere on the board, then place small obstacles anywhere on it in a second pass. For each pass begin with the defender, or the roll-off winner when no side defends. Alternate placements. When one participant stops, the other may place one final piece in that pass.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Small obstacles measure at most 2 inches both vertically and across. The printed structure definition requires more than 2 inches in both dimensions and leaves mixed dimensions unspecified.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Battle](appendix-a-glossary.md#t.battle)
-
-`m.terrain_open_board` · Source pp. 325
 
 <a id="m.site_access_controls"></a>
 
 #### Place paired controls for a lockable passage
+
+`m.site_access_controls` · Source pp. 17, 325
 
 **When** — When placing a passage during board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -160,8 +158,6 @@ Use the encounter’s terrain instructions first. For a default walled board, la
 - In an attacker-versus-defender scenario the defending side may operate a locked passage normally. Refer to the passage procedure for opening a lock.
 
 **Related rules** — [Access binding](appendix-a-glossary.md#r.access_binding) · [Access point](appendix-a-glossary.md#t.access_point) · [Place doors and controls](06-encounters.md#m.tile_place_doors) · [Set a passage state](01-battle.md#m.door_state) · [Access a door remotely](01-battle.md#m.door_remote)
-
-`m.site_access_controls` · Source pp. 17, 325
 
 **Procedures specified elsewhere**
 
@@ -179,6 +175,8 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 #### Choose a crew
 
+`m.crew_choose` · Source p. 326
+
 **When** — During starting crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -188,20 +186,18 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Result** — When a number is given, select that many. Without a number, the participant may select up to the entire eligible roster.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A scenario can supply a different selection procedure.
 - If the required count exceeds the number of eligible units, the general entry gives no reduced count. Use an applicable scenario rule or have the participants resolve the shortfall.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Crew slots](appendix-a-glossary.md#r.crew_slots) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Roster membership](appendix-a-glossary.md#r.roster_membership)
-
-`m.crew_choose` · Source pp. 326
 
 <a id="m.crew_sample"></a>
 
 #### Draw a crew
+
+`m.crew_sample` · Source p. 326
 
 **When** — During starting crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -214,20 +210,18 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Result** — The dealt units and configurations form the starting crew.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Exclude units unable to participate before shuffling.
 - If the required count exceeds the number of eligible units, the general entry gives no reduced count. Use an applicable scenario rule or have the participants resolve the shortfall.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Crew slots](appendix-a-glossary.md#r.crew_slots) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set)
-
-`m.crew_sample` · Source pp. 326
 
 <a id="m.card_hand"></a>
 
 #### Allocate tactical cards
+
+`m.card_hand` · Source p. 326
 
 **When** — At scenario setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -242,11 +236,11 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Related rules** — [Build the tactical deck](06-encounters.md#m.card_deck) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Tactical allocation](appendix-a-glossary.md#r.tactical_allocation) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
 
-`m.card_hand` · Source pp. 326
-
 <a id="m.card_deck"></a>
 
 #### Build the tactical deck
+
+`m.card_deck` · Source p. 326
 
 **When** — Before tactical selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -261,11 +255,11 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Tactical allocation](appendix-a-glossary.md#r.tactical_allocation) · [Deck card copy](appendix-a-glossary.md#r.deck_card_copy) · [Tactical deck](appendix-a-glossary.md#t.tactical_deck)
 
-`m.card_deck` · Source pp. 326
-
 <a id="m.compensation_draw"></a>
 
 #### Exchange two regular draws
+
+`m.compensation_draw` · Source pp. 326, 330, 425
 
 **When** — When taking regular tactical draws.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -284,11 +278,11 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roster](appendix-a-glossary.md#t.roster) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Build the separate compensation deck](06-encounters.md#m.compensation_deck_build)
 
-`m.compensation_draw` · Source pp. 326, 330, 425
-
 <a id="m.compensation_deck_build"></a>
 
 #### Build the separate compensation deck
+
+`m.compensation_deck_build` · Source pp. 326, 425
 
 **When** — When preparing the cards for an eligible lower-rated side.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -327,8 +321,6 @@ For a chosen crew, select eligible units and their configurations. For a random 
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Build the tactical deck](06-encounters.md#m.card_deck) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Grant compensation for lost units](08-tactical-cards.md#m.card_outcome_income) · [Reward a designated casualty removed by enemy command](08-tactical-cards.md#m.card_assignee_bounty) · [Increase experience for opposing casualties](08-tactical-cards.md#m.card_bonus_removal_xp) · [Equip a market item with a conditional permanent award](08-tactical-cards.md#m.card_market_loan) · [Reveal temporary skill choices at the first activation](08-tactical-cards.md#m.card_first_training) · [Clear a recovering unit for an optional crew swap](08-tactical-cards.md#m.card_clear_absence) · [Give one opposing unit an initial minor injury](08-tactical-cards.md#m.card_start_injury) · [Award a single payment for an unremoved survivor](08-tactical-cards.md#m.card_survivor_income) · [Gain standing for a designated unit removing enemy command](08-tactical-cards.md#m.card_command_credit) · [Reward a hidden assignee that survives](08-tactical-cards.md#m.card_survivor_xp) · [Waive the fee for one treatment visit](08-tactical-cards.md#m.card_medical_waiver) · [Add a free contract unit before deployment](08-tactical-cards.md#m.card_hire_allowance) · [Deck card copy](appendix-a-glossary.md#r.deck_card_copy) · [Tactical deck](appendix-a-glossary.md#t.tactical_deck)
 
-`m.compensation_deck_build` · Source pp. 326, 425
-
 **Procedures specified elsewhere**
 
 [Add a free contract unit before deployment](08-tactical-cards.md#m.card_hire_allowance) · [Award a single payment for an unremoved survivor](08-tactical-cards.md#m.card_survivor_income) · [Clear a recovering unit for an optional crew swap](08-tactical-cards.md#m.card_clear_absence) · [Equip a market item with a conditional permanent award](08-tactical-cards.md#m.card_market_loan) · [Gain standing for a designated unit removing enemy command](08-tactical-cards.md#m.card_command_credit) · [Give one opposing unit an initial minor injury](08-tactical-cards.md#m.card_start_injury) · [Grant compensation for lost units](08-tactical-cards.md#m.card_outcome_income) · [Increase experience for opposing casualties](08-tactical-cards.md#m.card_bonus_removal_xp) · [Reveal temporary skill choices at the first activation](08-tactical-cards.md#m.card_first_training) · [Reward a designated casualty removed by enemy command](08-tactical-cards.md#m.card_assignee_bounty) · [Reward a hidden assignee that survives](08-tactical-cards.md#m.card_survivor_xp) · [Waive the fee for one treatment visit](08-tactical-cards.md#m.card_medical_waiver)
@@ -345,6 +337,8 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 #### Deploy in opposing tile zones
 
+`m.tile_deploy` · Source p. 327
+
 **When** — When a walled encounter delegates deployment to the standard procedure.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -360,11 +354,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Assemble the walled board](06-encounters.md#m.tile_place) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Measure a distance](01-battle.md#m.distance) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Site a narrow terrain connector](01-battle.md#m.site_connector)
 
-`m.tile_deploy` · Source pp. 327
-
 <a id="m.deploy_halves"></a>
 
 #### Deploy on opposite halves
+
+`m.deploy_halves` · Source p. 327
 
 **When** — At deployment on the default open board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -377,11 +371,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Battle](appendix-a-glossary.md#t.battle)
 
-`m.deploy_halves` · Source pp. 327
-
 <a id="m.reserve_deploy"></a>
 
 #### Bring reserves onto an edge
+
+`m.reserve_deploy` · Source p. 327
 
 **When** — At the end of the final phase on rounds specified by the scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -400,11 +394,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Reserve arrival](appendix-a-glossary.md#r.reserve_arrival) · [Round](appendix-a-glossary.md#t.round) · [Site a narrow terrain connector](01-battle.md#m.site_connector)
 
-`m.reserve_deploy` · Source pp. 327
-
 <a id="m.patrol_pool"></a>
 
 #### Form the patrol pool
+
+`m.patrol_pool` · Source pp. 327, 328, 334, 341, 343
 
 **When** — At setup of a stealth encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -421,11 +415,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Patrol unit](appendix-a-glossary.md#t.patrol_guard) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Draw a crew](06-encounters.md#m.crew_sample)
 
-`m.patrol_pool` · Source pp. 327, 328, 334, 341, 343
-
 <a id="m.patrol_draw"></a>
 
 #### Pick the next patrol unit
+
+`m.patrol_draw` · Source pp. 70, 327, 328
 
 **When** — When the defending side is due an activation while the alarm is inactive.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -443,11 +437,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Form the patrol pool](06-encounters.md#m.patrol_pool) · [Activation](appendix-a-glossary.md#t.activation) · [Mark an enemy with a viewing device](01-battle.md#m.equipment_scan_enemy)
 
-`m.patrol_draw` · Source pp. 70, 327, 328
-
 <a id="m.patrol_move"></a>
 
 #### Determine patrol movement control
+
+`m.patrol_move` · Source p. 327
 
 **When** — At the start of the drawn patrol unit’s activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -464,11 +458,11 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Related rules** — [Pick the next patrol unit](06-encounters.md#m.patrol_draw) · [Set a passage state](01-battle.md#m.door_state) · [Measure a distance](01-battle.md#m.distance) · [Action](appendix-a-glossary.md#t.action)
 
-`m.patrol_move` · Source pp. 327
-
 <a id="m.patrol_detect"></a>
 
 #### Test detection after patrol movement
+
+`m.patrol_detect` · Source pp. 38, 71, 327
 
 **When** — After a patrol unit moves, while the alarm is inactive.  
 **Actor** — [Patrol unit](appendix-a-glossary.md#t.patrol_guard)
@@ -479,20 +473,18 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 
 **Result** — On success, the observing patrol unit detects the target.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The eligibility sentence requires the forward arc, but the 2+ entries explicitly ignore facing. The text does not settle which instruction takes precedence outside the arc.
 - For a target within two inches of the luminous terrain feature, increase the range total by one for that target only. A guard with the detection accessory can check outside its arc, adds one to its detection D6 and still fails on a natural one.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Guard alert](appendix-a-glossary.md#r.guard_alert) · [Determine patrol movement control](06-encounters.md#m.patrol_move) · [Measure a distance](01-battle.md#m.distance) · [Determine visibility](01-battle.md#m.shot_sight) · [Cover grade](appendix-a-glossary.md#t.cover_grade) · [Increase the detection roll near a luminous patch](01-battle.md#m.terrain_spore_detection) · [Patrol detection accessory](appendix-a-glossary.md#t.patrol_sensor)
-
-`m.patrol_detect` · Source pp. 38, 71, 327
 
 <a id="m.patrol_contact"></a>
 
 #### Automatically detect an approaching opponent
+
+`m.patrol_contact` · Source p. 327
 
 **When** — When an attacker moves into engagement with a patrol unit.  
 **Actor** — [Patrol unit](appendix-a-glossary.md#t.patrol_guard)
@@ -502,8 +494,6 @@ Use the encounter’s deployment zones or the defaults for its board format. Kee
 **Result** — Immediately detect the engaging attacker. No distance or detection roll applies.
 
 **Related rules** — [Guard alert](appendix-a-glossary.md#r.guard_alert) · [Test detection after patrol movement](06-encounters.md#m.patrol_detect)
-
-`m.patrol_contact` · Source pp. 327
 
 <a id="topic-328"></a>
 
@@ -517,6 +507,8 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 #### Mark a local alert
 
+`m.patrol_mark` · Source pp. 72, 328
+
 **When** — Immediately after a patrol unit detects an attacker.  
 **Actor** — [Patrol unit](appendix-a-glossary.md#t.patrol_guard)
 
@@ -524,20 +516,18 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Result** — Give the observer a ready marker and withhold its card from the patrol pool. This marks a local alert.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The general alarm checks that marker when the defender is next due to activate. The source gives no extra alarm check merely because the phase is ending.
 - An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Automatically detect an approaching opponent](06-encounters.md#m.patrol_contact) · [Test detection after patrol movement](06-encounters.md#m.patrol_detect) · [Pick the next patrol unit](06-encounters.md#m.patrol_draw) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Protect the bearer while its disguise is active](01-battle.md#m.disguise_device)
-
-`m.patrol_mark` · Source pp. 72, 328
 
 <a id="m.patrol_respond"></a>
 
 #### Resolve the observer’s immediate response
+
+`m.patrol_respond` · Source pp. 72, 328
 
 **When** — When a detecting patrol unit gains its marker.  
 **Actor** — [Patrol unit](appendix-a-glossary.md#t.patrol_guard)
@@ -550,19 +540,17 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Result** — Resolve the chosen response immediately.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Mark a local alert](06-encounters.md#m.patrol_mark) · [Return contact attacks](01-battle.md#m.contact_reaction) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Protect the bearer while its disguise is active](01-battle.md#m.disguise_device)
-
-`m.patrol_respond` · Source pp. 72, 328
 
 <a id="m.alarm_marker"></a>
 
 #### Raise the alarm on a defender activation opportunity
+
+`m.alarm_marker` · Source pp. 72, 328
 
 **When** — When the defending participant is next due to activate.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -571,19 +559,17 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Result** — Raise the general alarm.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Mark a local alert](06-encounters.md#m.patrol_mark) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Protect the bearer while its disguise is active](01-battle.md#m.disguise_device)
-
-`m.alarm_marker` · Source pp. 72, 328
 
 <a id="m.alarm_noise"></a>
 
 #### Check for alarm after a ranged attack
+
+`m.alarm_noise` · Source pp. 88, 328
 
 **When** — Immediately after an attacker resolves a ranged attack during patrol play.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -594,19 +580,17 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Result** — A total of at least 10 raises the general alarm.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A silent profile skips the noise roll on both a hit and a miss. A guard can still detect a unit by the ordinary observation rules. The alarm rule does not specify a numerical substitute for a nonnumeric strength field.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
-
-`m.alarm_noise` · Source pp. 88, 328
 
 <a id="m.alarm_late"></a>
 
 #### Check the attacker’s priority die
+
+`m.alarm_late` · Source p. 328
 
 **When** — During priority determination from round 5 onward.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -619,11 +603,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Determine first side](01-battle.md#m.priority_duel) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Round](appendix-a-glossary.md#t.round)
 
-`m.alarm_late` · Source pp. 328
-
 <a id="m.alarm_transition"></a>
 
 #### Switch to ordinary activations
+
+`m.alarm_transition` · Source p. 328
 
 **When** — As soon as any general alarm trigger succeeds.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -634,11 +618,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Raise the alarm on a defender activation opportunity](06-encounters.md#m.alarm_marker) · [Check for alarm after a ranged attack](06-encounters.md#m.alarm_noise) · [Check the attacker’s priority die](06-encounters.md#m.alarm_late) · [Spend the activation allowance](01-battle.md#m.action_budget)
 
-`m.alarm_transition` · Source pp. 328
-
 <a id="m.home_cohesion"></a>
 
 #### Use the home-side side morale die
+
+`m.home_cohesion` · Source p. 328
 
 **When** — When a side granted home advantage takes a side morale test.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -651,11 +635,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Test collective morale](01-battle.md#m.side_morale_test) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.home_cohesion` · Source pp. 328
-
 <a id="m.home_rally"></a>
 
 #### Improve home-side rallying
+
+`m.home_rally` · Source p. 328
 
 **When** — When a unit attempts to rally.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -666,11 +650,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Rally an individual unit](01-battle.md#m.panic_rally) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.home_rally` · Source pp. 328
-
 <a id="m.dark_conceal"></a>
 
 #### Apply low-light concealment
+
+`m.dark_conceal` · Source pp. 75, 328
 
 **When** — When the agreed darkness module is active.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -685,11 +669,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Low-light concealment](appendix-a-glossary.md#t.concealment_marker) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) · [Unit](appendix-a-glossary.md#t.unit) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.dark_conceal` · Source pp. 75, 328
-
 <a id="m.dark_range"></a>
 
 #### Check low-light target eligibility
+
+`m.dark_range` · Source pp. 62, 75, 328
 
 **When** — Before a ranged attack or charge in darkness.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -706,11 +690,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Measure a distance](01-battle.md#m.distance) · [Determine visibility](01-battle.md#m.shot_sight) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
 
-`m.dark_range` · Source pp. 62, 75, 328
-
 <a id="m.dark_restore"></a>
 
 #### Expire temporary exposure
+
+`m.dark_restore` · Source pp. 75, 86, 328
 
 **When** — During each final phase under the darkness module.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -725,11 +709,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Expose the acting unit](06-encounters.md#m.dark_reveal) · [Apply low-light concealment](06-encounters.md#m.dark_conceal)
 
-`m.dark_restore` · Source pp. 75, 86, 328
-
 <a id="m.dark_reveal"></a>
 
 #### Expose the acting unit
+
+`m.dark_reveal` · Source pp. 88, 328
 
 **When** — When a concealed unit makes an attack in darkness.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -740,11 +724,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.dark_reveal` · Source pp. 88, 328
-
 <a id="m.container_carry"></a>
 
 #### Move with a portable objective
+
+`m.container_carry` · Source pp. 21, 328
 
 **When** — During an upright, unengaged unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -757,11 +741,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Supply cache](appendix-a-glossary.md#t.supply_cache) · [Measure a distance](01-battle.md#m.distance) · [Spend the activation allowance](01-battle.md#m.action_budget)
 
-`m.container_carry` · Source pp. 21, 328
-
 <a id="m.container_open_access"></a>
 
 #### Bypass a container lock
+
+`m.container_open_access` · Source pp. 21, 328, 336
 
 **When** — During an upright, unengaged unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -780,11 +764,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Spend the activation allowance](01-battle.md#m.action_budget) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.container_open_access` · Source pp. 21, 328, 336
-
 <a id="m.container_open_force"></a>
 
 #### Force an objective container
+
+`m.container_open_force` · Source pp. 21, 328, 336
 
 **When** — During an upright, unengaged unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -803,11 +787,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Spend the activation allowance](01-battle.md#m.action_budget) · [Measure a distance](01-battle.md#m.distance)
 
-`m.container_open_force` · Source pp. 21, 328, 336
-
 <a id="m.container_open_result"></a>
 
 #### Determine the open container’s contents
+
+`m.container_open_result` · Source pp. 21, 328, 336
 
 **When** — Immediately after an ordinary container is opened.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -824,11 +808,11 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Related rules** — [Force an objective container](06-encounters.md#m.container_open_force) · [Bypass a container lock](06-encounters.md#m.container_open_access) · [Container hazard](appendix-a-glossary.md#t.container_hazard) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Supply cache](appendix-a-glossary.md#t.supply_cache) · [Draw on a board cache](01-battle.md#m.supply_cache_use)
 
-`m.container_open_result` · Source pp. 21, 328, 336
-
 <a id="m.container_hazard_proximity"></a>
 
 #### Resolve a hazard on approach
+
+`m.container_hazard_proximity` · Source pp. 63, 71, 328, 336
 
 **When** — When a unit of either side comes within 2 inches of a hazard token.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -841,19 +825,17 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 
 **Result** — For a hazard sourced from the ordinary container, use a 5-inch area, strength 3, damage 1, no protection adjustment, and displacement. Resume interrupted movement if it does not trigger. If the resulting hit suppresses or injures the mover, end the move.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The normal container table specifies replacement only. It does not say whether creating the token beside a stationary opener counts as coming within 2 inches. The fixed-contents scenario explicitly triggers its hazardous result immediately.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Container hazard](appendix-a-glossary.md#t.container_hazard) · [Determine the open container’s contents](06-encounters.md#m.container_open_result) · [Reveal predetermined contents](06-encounters.md#m.container_fixed) · [Suppressed](appendix-a-glossary.md#t.suppressed)
-
-`m.container_hazard_proximity` · Source pp. 63, 71, 328, 336
 
 <a id="m.dark_light_area"></a>
 
 #### Place and expire an illumination area
+
+`m.dark_light_area` · Source pp. 86, 328
 
 **When** — On a hit by an illuminating profile, on contact with its circular marker, and while that marker persists.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -865,8 +847,6 @@ A guard that spots an attacker can react immediately. Its ready marker triggers 
 **Result** — Under darkness, reveal units hit by the attack or touched by its circular marker. With both the illumination and circular properties, leave the resolved marker in place. While it remains, units at least touched by it are treated as illuminated for rules that use illumination.
 
 **Related rules** — [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Low-light concealment](appendix-a-glossary.md#t.concealment_marker)
-
-`m.dark_light_area` · Source pp. 86, 328
 
 **Procedures specified elsewhere**
 
@@ -884,6 +864,8 @@ With both participants’ agreement, place a stationary hazard after deployment.
 
 #### Add an optional stationary hazard
 
+`m.proximity_place` · Source pp. 329, 407
+
 **When** — After both crews have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -899,11 +881,11 @@ With both participants’ agreement, place a stationary hazard after deployment.
 
 **Related rules** — [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.proximity_place` · Source pp. 329, 407
-
 <a id="m.proximity_trigger"></a>
 
 #### Test the nearby hazard
+
+`m.proximity_trigger` · Source pp. 329, 407
 
 **When** — At the end of a unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -919,8 +901,6 @@ With both participants’ agreement, place a stationary hazard after deployment.
 - Its attack can displace the target and uses the extended-reach contact rules. Its own resistance is 4 with 3 starting wound reserve points.
 
 **Related rules** — [Add an optional stationary hazard](06-encounters.md#m.proximity_place) · [Profile](appendix-a-glossary.md#t.profile) · [Activation](appendix-a-glossary.md#t.activation) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
-
-`m.proximity_trigger` · Source pp. 329, 407
 
 **Procedures specified elsewhere**
 
@@ -944,6 +924,8 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 #### Score ranked opposing departures
 
+`m.tile_score` · Source p. 330
+
 **When** — When an opposing unit is removed as a casualty or flees in the four- or six-tile points scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
@@ -953,11 +935,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Objective points owner](appendix-a-glossary.md#r.objective_points_owner) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.tile_score` · Source pp. 330
-
 <a id="m.tile_score_end"></a>
 
 #### Compare points when a side empties
+
+`m.tile_score_end` · Source pp. 330, 337
 
 **When** — At each round end in the four- or six-tile points scenario.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -972,11 +954,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Score ranked opposing departures](06-encounters.md#m.tile_score) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Round](appendix-a-glossary.md#t.round)
 
-`m.tile_score_end` · Source pp. 330, 337
-
 <a id="m.tile_ranked_setup"></a>
 
 #### Select the board size and matching crews
+
+`m.tile_ranked_setup` · Source p. 330
 
 **When** — Before deployment in the ranked-departure encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -989,11 +971,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Assemble the walled board](06-encounters.md#m.tile_place) · [Place doors and controls](06-encounters.md#m.tile_place_doors) · [Place obstacles and connecting passages](06-encounters.md#m.tile_place_obstacles) · [Place default containers](06-encounters.md#m.default_containers) · [Choose a crew](06-encounters.md#m.crew_choose) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy)
 
-`m.tile_ranked_setup` · Source pp. 330
-
 <a id="m.tile_ranked_cards"></a>
 
 #### Allocate cards by encounter role and crew value
+
+`m.tile_ranked_cards` · Source pp. 330, 331, 333, 336, 339, 344, 345, 347, 350, 354, 355, 356, 358, 360, 362, 366, 367, 368, 370, 373, 374, 376, 378, 381, 382, 384, 385, 386, 388, 390, 391
 
 **When** — After the two starting crews are known, before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1012,11 +994,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Build the tactical deck](06-encounters.md#m.card_deck) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.tile_ranked_cards` · Source pp. 330, 331, 333, 336, 339, 344, 345, 347, 350, 354, 355, 356, 358, 360, 362, 366, 367, 368, 370, 373, 374, 376, 378, 381, 382, 384, 385, 386, 388, 390, 391
-
 <a id="m.tile_ranked_income"></a>
 
 #### Pay currency by encounter and point rank
+
+`m.tile_ranked_income` · Source pp. 330, 331, 333
 
 **When** — After a covered points encounter in a campaign using currency rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1029,11 +1011,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Compare points when a side empties](06-encounters.md#m.tile_score_end) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.tile_ranked_income` · Source pp. 330, 331, 333
-
 <a id="m.tile_ranked_experience"></a>
 
 #### Award experience for participation and command
+
+`m.tile_ranked_experience` · Source pp. 330, 331, 333
 
 **When** — After a covered points encounter in campaign play.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -1044,11 +1026,11 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.tile_ranked_experience` · Source pp. 330, 331, 333
-
 <a id="m.tile_ranked_standing"></a>
 
 #### Combine score, first meeting and morale standing awards
+
+`m.tile_ranked_standing` · Source pp. 330, 331, 333
 
 **When** — After a covered points encounter in campaign play.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1058,8 +1040,6 @@ Each side chooses six units for a four-tile board or ten for a six-tile board. U
 **Result** — Add two standing for strictly more points than the opponent. Each side adds one on its first battle against this opponent and subtracts one if it failed collective morale. Apply all qualifying adjustments.
 
 **Related rules** — [Test collective morale](01-battle.md#m.side_morale_test) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
-
-`m.tile_ranked_standing` · Source pp. 330, 331, 333
 
 <a id="topic-331"></a>
 
@@ -1081,6 +1061,8 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 #### Assign attacker and defender by play mode
 
+`m.cross_ambush_roles` · Source pp. 10, 331, 333, 334, 336, 338, 339, 341, 343, 344, 350, 355, 356, 360, 361, 367, 368, 373, 374, 376, 378, 383, 385, 386, 388, 390
+
 **When** — When assigning the attacker and defender in a scenario that calls for ordinary role selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -1098,11 +1080,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Side](appendix-a-glossary.md#t.side) · [Campaign](appendix-a-glossary.md#t.campaign) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.cross_ambush_roles` · Source pp. 10, 331, 333, 334, 336, 338, 339, 341, 343, 344, 350, 355, 356, 360, 361, 367, 368, 373, 374, 376, 378, 383, 385, 386, 388, 390
-
 <a id="m.cross_ambush_setup"></a>
 
 #### Set up a five-tile cross and select crews
+
+`m.cross_ambush_setup` · Source pp. 325, 326, 331
 
 **When** — During setup of the five-tile ambush.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1124,11 +1106,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Choose a crew](06-encounters.md#m.crew_choose) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.cross_ambush_setup` · Source pp. 325, 326, 331
-
 <a id="m.cross_ambush_first_group"></a>
 
 #### Place the first group of defenders
+
+`m.cross_ambush_first_group` · Source p. 331
 
 **When** — Before attacker deployment in the five-tile encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1147,11 +1129,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Set up a five-tile cross and select crews](06-encounters.md#m.cross_ambush_setup) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Measure a distance](01-battle.md#m.distance) · [Position](appendix-a-glossary.md#t.position)
 
-`m.cross_ambush_first_group` · Source pp. 331
-
 <a id="m.cross_ambush_outer"></a>
 
 #### Place the ambushing crew
+
+`m.cross_ambush_outer` · Source p. 331
 
 **When** — After the first defending group and before any remaining defending groups.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1169,11 +1151,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Place the first group of defenders](06-encounters.md#m.cross_ambush_first_group) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Measure a distance](01-battle.md#m.distance)
 
-`m.cross_ambush_outer` · Source pp. 331
-
 <a id="m.cross_ambush_later_group"></a>
 
 #### Resolve placement for one remaining defender group
+
+`m.cross_ambush_later_group` · Source p. 331
 
 **When** — After the entire attacking crew has deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1196,11 +1178,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Place the ambushing crew](06-encounters.md#m.cross_ambush_outer) · [Place the first group of defenders](06-encounters.md#m.cross_ambush_first_group) · [Measure a distance](01-battle.md#m.distance) · [Position](appendix-a-glossary.md#t.position)
 
-`m.cross_ambush_later_group` · Source pp. 331
-
 <a id="m.cross_ambush_priority"></a>
 
 #### Set opening priority from dispersed defenders
+
+`m.cross_ambush_priority` · Source pp. 19, 331
 
 **When** — After setup, in place of the ordinary first-round priority contest.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1211,7 +1193,7 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — On a total of at least 7 give priority to the defender. Otherwise give it to the attacker. Use ordinary priority after the first round.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The placement clauses describe position relative to the central defenders but do not give a separate geometric boundary for the term deployment zone. Supply the count from the deployment adjudication.
 
@@ -1222,15 +1204,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | bonus per outside defender | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve placement for one remaining defender group](06-encounters.md#m.cross_ambush_later_group) · [Determine first side](01-battle.md#m.priority_duel) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Round](appendix-a-glossary.md#t.round)
-
-`m.cross_ambush_priority` · Source pp. 19, 331
 
 <a id="m.ambush_limit"></a>
 
 #### Check first-round action capacity
+
+`m.ambush_limit` · Source pp. 331, 339
 
 **When** — When a unit of either side activates in round one of the five-tile or open-board ambush.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -1243,11 +1223,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure) · [Spend the activation allowance](01-battle.md#m.action_budget) · [Grant a first-round activation lead](06-encounters.md#m.ambush_start)
 
-`m.ambush_limit` · Source pp. 331, 339
-
 <a id="m.cross_ambush_points"></a>
 
 #### Score opposing casualties in the central ambush
+
+`m.cross_ambush_points` · Source pp. 20, 330, 331
 
 **When** — When an opposing unit becomes a casualty for the purposes of the five-tile encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1265,11 +1245,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Score ranked opposing departures](06-encounters.md#m.tile_score) · [Resolve individual flight](01-battle.md#m.flight_checks) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.cross_ambush_points` · Source pp. 20, 330, 331
-
 <a id="m.cross_ambush_end"></a>
 
 #### Add the empty-side bonus and compare objective points
+
+`m.cross_ambush_end` · Source pp. 331, 333
 
 **When** — At round end in the central ambush or raider encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -1280,7 +1260,7 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — End the battle and add the bonus to that side’s objective points. The side with more points after the bonus wins. Equal final totals give a draw.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - With both sides empty the battle ends, but the text does not identify a unique recipient for the bonus. Preserve that unresolved allocation.
 
@@ -1290,15 +1270,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | empty side threshold | 0 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Score opposing casualties in the central ambush](06-encounters.md#m.cross_ambush_points) · [End the collection scenario](06-encounters.md#m.container_end) · [Compare points when a side empties](06-encounters.md#m.tile_score_end) · [Round](appendix-a-glossary.md#t.round) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.cross_ambush_end` · Source pp. 331, 333
 
 <a id="m.collection_layout"></a>
 
 #### Build the seven-tile collection board
+
+`m.collection_layout` · Source pp. 325, 332
 
 **When** — During battlefield setup for the collection encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1319,11 +1297,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Walled tile](appendix-a-glossary.md#t.board_tile) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Assemble the walled board](06-encounters.md#m.tile_place)
 
-`m.collection_layout` · Source pp. 325, 332
-
 <a id="m.collection_crew_cap"></a>
 
 #### Determine the chosen crew limit
+
+`m.collection_crew_cap` · Source pp. 326, 332
 
 **When** — Before selecting the collection encounter’s starting crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1334,7 +1312,7 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — Set the maximum to five for totals 2–3, six for 4–5, seven for 6–8, eight for 9–10, and nine for 11–12.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The table gives the limit for a roll. The text does not expressly prescribe a shared roll or separate rolls per participant.
 
@@ -1343,15 +1321,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | bands | (2, 3, 5), (4, 5, 6), (6, 8, 7), (9, 10, 8), (11, 12, 9) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.collection_crew_cap` · Source pp. 326, 332
 
 <a id="m.collection_place_containers"></a>
 
 #### Place collection objectives
+
+`m.collection_place_containers` · Source p. 332
 
 **When** — After laying out the seven tiles and before choosing starting territory.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1372,11 +1348,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Build the seven-tile collection board](06-encounters.md#m.collection_layout) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Measure a distance](01-battle.md#m.distance)
 
-`m.collection_place_containers` · Source pp. 332
-
 <a id="m.collection_deploy"></a>
 
 #### Deploy from the two empty collection tiles
+
+`m.collection_deploy` · Source p. 332
 
 **When** — After the fifth objective container has been placed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1396,11 +1372,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Place collection objectives](06-encounters.md#m.collection_place_containers) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Measure a distance](01-battle.md#m.distance)
 
-`m.collection_deploy` · Source pp. 332
-
 <a id="m.container_score"></a>
 
 #### Score secured containers
+
+`m.container_score` · Source p. 332
 
 **When** — On an enemy casualty and at the end of the seven-tile collection scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1415,11 +1391,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.container_score` · Source pp. 332
-
 <a id="m.isolation_event"></a>
 
 #### Resolve an isolated activation
+
+`m.isolation_event` · Source pp. 332, 407
 
 **When** — When a unit activates in a scenario using isolation hazards.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -1432,11 +1408,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Activation](appendix-a-glossary.md#t.activation) · [Action](appendix-a-glossary.md#t.action) · [Profile](appendix-a-glossary.md#t.profile) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Resolve one protection check](01-battle.md#m.impact_save) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.isolation_event` · Source pp. 332, 407
-
 <a id="m.container_end"></a>
 
 #### End the collection scenario
+
+`m.container_end` · Source p. 332
 
 **When** — At round end in the seven-tile collection scenario.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -1447,19 +1423,17 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — End play and add the bonus to the other side’s points.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source does not allocate the bonus when both sides are empty.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Score secured containers](06-encounters.md#m.container_score) · [Round](appendix-a-glossary.md#t.round)
-
-`m.container_end` · Source pp. 332
 
 <a id="m.container_victory"></a>
 
 #### Compare collections
+
+`m.container_victory` · Source p. 332
 
 **When** — When the seven-tile collection scenario ends.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -1474,11 +1448,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [End the collection scenario](06-encounters.md#m.container_end) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.container_victory` · Source pp. 332
-
 <a id="m.collection_income"></a>
 
 #### Pay for secured containers
+
+`m.collection_income` · Source pp. 325, 329, 332
 
 **When** — At campaign reward settlement after the collection encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1501,18 +1475,18 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Score secured containers](06-encounters.md#m.container_score) · [Compare collections](06-encounters.md#m.container_victory) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.collection_income` · Source pp. 325, 329, 332
-
 <a id="m.collection_experience"></a>
 
 #### Award collection experience
+
+`m.collection_experience` · Source p. 332
 
 **When** — At campaign reward settlement after the collection encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
 
 **Result** — Give each participating unit one experience. The commander on the side with more objective points receives one additional experience, including when absent. No commander gains the point if scores are equal.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source withholds the commander award on a draw without specifying how to treat a drawn container result alongside unequal points. Both readings are recorded.
 
@@ -1522,15 +1496,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | commander point lead award | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Score secured containers](06-encounters.md#m.container_score) · [End the collection scenario](06-encounters.md#m.container_end) · [Compare collections](06-encounters.md#m.container_victory) · [Commander](appendix-a-glossary.md#t.commander) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
-
-`m.collection_experience` · Source pp. 332
 
 <a id="m.collection_standing"></a>
 
 #### Award collection standing
+
+`m.collection_standing` · Source p. 332
 
 **When** — At campaign reward settlement after the collection encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1550,11 +1522,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Compare collections](06-encounters.md#m.container_victory) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
 
-`m.collection_standing` · Source pp. 332
-
 <a id="m.collection_cards"></a>
 
 #### Allocate the collection encounter’s cards
+
+`m.collection_cards` · Source p. 332
 
 **When** — At pre-battle card selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1571,11 +1543,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.collection_cards` · Source pp. 332
-
 <a id="m.tile_raider_setup"></a>
 
 #### Choose and draw crews on a six-tile board
+
+`m.tile_raider_setup` · Source pp. 325, 326, 327, 333
 
 **When** — Before deployment in the six-tile variable-objective encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1598,11 +1570,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Place doors and controls](06-encounters.md#m.tile_place_doors) · [Place obstacles and connecting passages](06-encounters.md#m.tile_place_obstacles) · [Place default containers](06-encounters.md#m.default_containers) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Override defender morale in specified encounters](06-encounters.md#m.defender_withdraw_override) · [Draw recurring defender reserves at the start of closure](06-encounters.md#m.tile_defender_reserves)
 
-`m.tile_raider_setup` · Source pp. 325, 326, 327, 333
-
 <a id="m.tile_raider_casualty_points"></a>
 
 #### Score opposing casualties under the selected objective
+
+`m.tile_raider_casualty_points` · Source pp. 20, 333
 
 **When** — When the opposing side suffers a casualty removal.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1627,11 +1599,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Determine the attacking side’s additional objective](06-encounters.md#m.tile_raider_objective) · [Extract an individually qualified attacker](06-encounters.md#m.tile_raider_qualified_exit) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Resolve individual flight](01-battle.md#m.flight_checks) · [Test collective morale](01-battle.md#m.side_morale_test) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.tile_raider_casualty_points` · Source pp. 20, 333
-
 <a id="m.tile_raider_objective"></a>
 
 #### Determine the attacking side’s additional objective
+
+`m.tile_raider_objective` · Source p. 333
 
 **When** — When determining the attacker’s objective; make any target designation after deployment.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1653,11 +1625,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Score opposing casualties under the selected objective](06-encounters.md#m.tile_raider_casualty_points) · [Extract an individually qualified attacker](06-encounters.md#m.tile_raider_qualified_exit)
 
-`m.tile_raider_objective` · Source pp. 333
-
 <a id="m.tile_raider_qualified_exit"></a>
 
 #### Extract an individually qualified attacker
+
+`m.tile_raider_qualified_exit` · Source p. 333
 
 **When** — At the end of an action in the short-edge objective branch.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -1680,26 +1652,26 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Determine the attacking side’s additional objective](06-encounters.md#m.tile_raider_objective) · [Score opposing casualties under the selected objective](06-encounters.md#m.tile_raider_casualty_points) · [Test collective morale](01-battle.md#m.side_morale_test) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.tile_raider_qualified_exit` · Source pp. 333
-
 <a id="m.defender_withdraw_override"></a>
 
 #### Override defender morale in specified encounters
 
+`m.defender_withdraw_override` · Source pp. 333, 350
+
 **When** — When resolving scenario-specific defender morale  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
-**Applies when** — Use the defender-specific morale rule on p333 or p350.
+**Applies when** — Use the defender-specific morale rule on Source p. 333 or Source p. 350.
 
-**Result** — The p333 defender automatically passes all required tests. The p350 defender takes no tests. Either defender may still voluntarily withdraw.
+**Result** — The Source p. 333 defender automatically passes all required tests. The Source p. 350 defender takes no tests. Either defender may still voluntarily withdraw.
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Flight](appendix-a-glossary.md#t.flight) · [Test collective morale](01-battle.md#m.side_morale_test)
-
-`m.defender_withdraw_override` · Source pp. 333, 350
 
 <a id="m.tile_defender_reentry"></a>
 
 #### Place a defender reserve near an edge
+
+`m.tile_defender_reentry` · Source pp. 327, 333, 334
 
 **When** — When placing a defender drawn by the start-of-closure reserve procedure.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1718,11 +1690,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Draw recurring defender reserves at the start of closure](06-encounters.md#m.tile_defender_reserves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Position](appendix-a-glossary.md#t.position) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.tile_defender_reentry` · Source pp. 327, 333, 334
-
 <a id="m.tile_defender_reserves"></a>
 
 #### Draw recurring defender reserves at the start of closure
+
+`m.tile_defender_reserves` · Source pp. 327, 333, 334
 
 **When** — At the beginning of each final phase in either encounter that specifies this defender arrival.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1745,11 +1717,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Place a defender reserve near an edge](06-encounters.md#m.tile_defender_reentry)
 
-`m.tile_defender_reserves` · Source pp. 327, 333, 334
-
 <a id="m.relic_crews"></a>
 
 #### Choose attackers and sample the defender patrol
+
+`m.relic_crews` · Source pp. 326, 327, 328, 334, 341, 343
 
 **When** — Before deployment in a defended-marker, structure-destruction or captive-release encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1760,7 +1732,7 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — Use those five as the initial patrol. Return withheld members to the remaining eligible cards and reserve the remainder. Enable ordinary patrol detection and alarm play. The defender receives the two home-side test benefits.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed return instruction repeats a phrase. Return each withheld unit once. If fewer than five cards remain available after withholding, the encounter gives no short-draw instruction.
 
@@ -1771,15 +1743,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | home side | defender |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Form the patrol pool](06-encounters.md#m.patrol_pool) · [Switch to ordinary activations](06-encounters.md#m.alarm_transition) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Draw recurring defender reserves at the start of closure](06-encounters.md#m.tile_defender_reserves) · [Place a defender reserve near an edge](06-encounters.md#m.tile_defender_reentry) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
-
-`m.relic_crews` · Source pp. 326, 327, 328, 334, 341, 343
 
 <a id="m.relic_card_gate"></a>
 
 #### Unlock defending tactical cards on alarm
+
+`m.relic_card_gate` · Source pp. 328, 334, 341, 343
 
 **When** — When the defender attempts to play a card during one of the three patrol encounters.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1799,11 +1769,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Allocate the single-marker encounter hand](06-encounters.md#m.relic_cards) · [Switch to ordinary activations](06-encounters.md#m.alarm_transition) · [Alarm state](appendix-a-glossary.md#t.alarm_state) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.relic_card_gate` · Source pp. 328, 334, 341, 343
-
 <a id="m.relic_attacker_deploy"></a>
 
 #### Deploy mutually supported attackers along the edges
+
+`m.relic_attacker_deploy` · Source p. 334
 
 **When** — After defender deployment in the single defended-marker encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1827,11 +1797,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Deploy patrol and defended marker](06-encounters.md#m.relic_defender_deploy) · [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Measure a distance](01-battle.md#m.distance) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.relic_attacker_deploy` · Source pp. 334
-
 <a id="m.relic_defender_deploy"></a>
 
 #### Deploy patrol and defended marker
+
+`m.relic_defender_deploy` · Source pp. 327, 334
 
 **When** — Before any attacker deployment in the single defended-marker encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1842,7 +1812,7 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Result** — The printed limit for the marker is 6 inches, but the measurement reference is described only as the battlefield. Leave its reference unresolved until the participants supply one.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Default prohibitions on placement in wholly sealed areas still apply. No reference to the centre or a particular edge is specified.
 
@@ -1852,15 +1822,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | reference | — |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose attackers and sample the defender patrol](06-encounters.md#m.relic_crews) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Disable an opposing local bonus](06-encounters.md#m.border_objective) · [Measure a distance](01-battle.md#m.distance) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
-
-`m.relic_defender_deploy` · Source pp. 327, 334
 
 <a id="m.relic_cards"></a>
 
 #### Allocate the single-marker encounter hand
+
+`m.relic_cards` · Source pp. 326, 334, 341, 343
 
 **When** — During card selection before one of the three patrol encounters.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1884,11 +1852,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unlock defending tactical cards on alarm](06-encounters.md#m.relic_card_gate) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.relic_cards` · Source pp. 326, 334, 341, 343
-
 <a id="m.relic_layout"></a>
 
 #### Assemble the defended-marker board
+
+`m.relic_layout` · Source pp. 325, 334
 
 **When** — During setup of the single defended-marker encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1906,11 +1874,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Build the seven-tile collection board](06-encounters.md#m.collection_layout) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.relic_layout` · Source pp. 325, 334
-
 <a id="m.border_objective"></a>
 
 #### Disable an opposing local bonus
+
+`m.border_objective` · Source pp. 25, 334, 340
 
 **When** — During activation in an encounter using affiliation objective markers.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -1927,11 +1895,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure) · [Command](appendix-a-glossary.md#t.command) · [Double action](appendix-a-glossary.md#t.double_action) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Marker beneficiaries](appendix-a-glossary.md#r.marker_beneficiaries) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.border_objective` · Source pp. 25, 334, 340
-
 <a id="m.relic_end"></a>
 
 #### Resolve the single defended-marker encounter
+
+`m.relic_end` · Source p. 334
 
 **When** — On voluntary defending withdrawal or at round end if either side has no units on the board.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -1953,11 +1921,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Disable an opposing local bonus](06-encounters.md#m.border_objective) · [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare) · [Test for an empty side](06-encounters.md#m.presence_end) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Commander](appendix-a-glossary.md#t.commander) · [Battle](appendix-a-glossary.md#t.battle) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.relic_end` · Source pp. 334
-
 <a id="m.relic_income"></a>
 
 #### Pay both sides according to defended marker state
+
+`m.relic_income` · Source p. 335
 
 **When** — After this encounter in a campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1979,18 +1947,18 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Resolve the single defended-marker encounter](06-encounters.md#m.relic_end) · [Currency](appendix-a-glossary.md#t.currency) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.relic_income` · Source pp. 335
-
 <a id="m.relic_experience"></a>
 
 #### Credit participation and qualify an unspecified command bonus
+
+`m.relic_experience` · Source pp. 334–335
 
 **When** — After this encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
 
 **Result** — Add one experience if the unit participated. For a draw award neither commander a bonus. Otherwise the text gives one additional experience to the higher point scorer’s commander even if absent, but this encounter supplies no point schedule. Leave that recipient unresolved.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The D3 for disabling a marker is a separate event under the shared marker rule. A battle win alone does not supply the missing point ranking.
 
@@ -2001,15 +1969,13 @@ These enclosed encounters share procedures but use different objectives. Select 
 | points schedule | — |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve the single defended-marker encounter](06-encounters.md#m.relic_end) · [Disable an opposing local bonus](06-encounters.md#m.border_objective) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.relic_experience` · Source pp. 334, 335
 
 <a id="m.relic_standing"></a>
 
 #### Apply defended-marker standing changes
+
+`m.relic_standing` · Source p. 335
 
 **When** — After this encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2025,11 +1991,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Resolve the single defended-marker encounter](06-encounters.md#m.relic_end) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.relic_standing` · Source pp. 335
-
 <a id="m.guarded_setup"></a>
 
 #### Prepare opposed crews on six tiles
+
+`m.guarded_setup` · Source p. 336
 
 **When** — Before battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2044,11 +2010,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles)
 
-`m.guarded_setup` · Source pp. 336
-
 <a id="m.guarded_place"></a>
 
 #### Conceal the contents of five guarded containers
+
+`m.guarded_place` · Source p. 336
 
 **When** — During defender deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2061,11 +2027,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Reveal predetermined contents](06-encounters.md#m.container_fixed) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Objective container](appendix-a-glossary.md#t.objective_container)
 
-`m.guarded_place` · Source pp. 336
-
 <a id="m.container_fixed"></a>
 
 #### Reveal predetermined contents
+
+`m.container_fixed` · Source p. 336
 
 **When** — When the attacker opens a container in the five-container guarded objective scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2078,28 +2044,26 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Determine the open container’s contents](06-encounters.md#m.container_open_result) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Container hazard](appendix-a-glossary.md#t.container_hazard)
 
-`m.container_fixed` · Source pp. 336
-
 <a id="m.guarded_result"></a>
 
 #### Determine control of the guarded supplies
+
+`m.guarded_result` · Source p. 336
 
 **When** — At round end when a side has no units present, or when a side voluntarily fails morale and leaves.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — The five-container guarded encounter is in use.
 
-**Result** — Voluntary withdrawal awards the opponent victory. When the defender withdraws the attacker earns the remaining container rewards without triggering hazards. A defender winning by withdrawal earns the ordinary unopened-container rewards. Otherwise compare opened supply containers with the unopened containers still on the board. The attacker needs strictly more, and the defender wins a tie.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Voluntary withdrawal awards the opponent victory. When the defender withdraws the attacker earns the remaining container rewards without triggering hazards. A defender winning by withdrawal earns the ordinary unopened-container rewards. Otherwise compare opened supply containers with the unopened containers still on the board. The attacker needs strictly more, and the defender wins a tie.
 
 **Related rules** — [Reveal predetermined contents](06-encounters.md#m.container_fixed) · [Pay per supply-bearing container](06-encounters.md#m.guarded_income) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.guarded_result` · Source pp. 336
 
 <a id="m.guarded_income"></a>
 
 #### Pay per supply-bearing container
+
+`m.guarded_income` · Source p. 336
 
 **When** — After this encounter in a campaign with currency rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2112,11 +2076,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Determine control of the guarded supplies](06-encounters.md#m.guarded_result) · [Reveal predetermined contents](06-encounters.md#m.container_fixed) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.guarded_income` · Source pp. 336
-
 <a id="m.guarded_experience"></a>
 
 #### Award experience for the guarded encounter
+
+`m.guarded_experience` · Source p. 336
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -2127,11 +2091,11 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Reveal predetermined contents](06-encounters.md#m.container_fixed)
 
-`m.guarded_experience` · Source pp. 336
-
 <a id="m.guarded_standing"></a>
 
 #### Award standing for opened supplies and the hazard
+
+`m.guarded_standing` · Source p. 336
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2141,8 +2105,6 @@ These enclosed encounters share procedures but use different objectives. Select 
 **Result** — For each supply container opened, add one standing to the attacker and subtract one from the defender. The attacker loses one for opening the hazard. For each side separately, add one for a first meeting and subtract one for failed collective morale.
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Reveal predetermined contents](06-encounters.md#m.container_fixed) · [Test collective morale](01-battle.md#m.side_morale_test)
-
-`m.guarded_standing` · Source pp. 336
 
 **Procedures specified elsewhere**
 
@@ -2168,6 +2130,8 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 #### Set up the board-presence scenario
 
+`m.presence_setup` · Source pp. 325, 326, 327, 337
+
 **When** — Before round one in the two-side board-presence scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -2188,11 +2152,11 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Build the tactical deck](06-encounters.md#m.card_deck) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Place default containers](06-encounters.md#m.default_containers)
 
-`m.presence_setup` · Source pp. 325, 326, 327, 337
-
 <a id="m.presence_points"></a>
 
 #### Credit ranked enemy departures
+
+`m.presence_points` · Source p. 337
 
 **When** — When an opposing unit is removed as a casualty or flees in the board-presence scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2208,11 +2172,11 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 **Related rules** — [Scenario scoring](appendix-a-glossary.md#r.scenario_scoring) · [Unit rank](appendix-a-glossary.md#t.unit_rank) · [Determine the survivor result](06-encounters.md#m.presence_result) · [Presence transition](appendix-a-glossary.md#r.presence_transition)
 
-`m.presence_points` · Source pp. 337
-
 <a id="m.presence_end"></a>
 
 #### Test for an empty side
+
+`m.presence_end` · Source p. 337
 
 **When** — At round end in the board-presence scenario, after end-phase procedures.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -2227,11 +2191,11 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 **Related rules** — [Advance the round](01-battle.md#m.round_order) · [Determine the survivor result](06-encounters.md#m.presence_result) · [Removed](appendix-a-glossary.md#t.removed) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.presence_end` · Source pp. 337
-
 <a id="m.presence_result"></a>
 
 #### Determine the survivor result
+
+`m.presence_result` · Source p. 337
 
 **When** — On termination by the empty-side test.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -2240,11 +2204,11 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 **Related rules** — [Test for an empty side](06-encounters.md#m.presence_end) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Compare points when a side empties](06-encounters.md#m.tile_score_end)
 
-`m.presence_result` · Source pp. 337
-
 <a id="m.presence_income"></a>
 
 #### Pay encounter income
+
+`m.presence_income` · Source pp. 325, 337
 
 **When** — After this scenario in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2255,38 +2219,34 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 
 **Result** — The higher point scorer receives D6 × 10 currency and the loser receives D3 × 5. For a draw the entry gives both sides D6 × 5.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source mixes point-leader and result terminology; when they designate different sides consult the provenance note.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Credit ranked enemy departures](06-encounters.md#m.presence_points) · [Determine the survivor result](06-encounters.md#m.presence_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
-
-`m.presence_income` · Source pp. 325, 337
 
 <a id="m.presence_experience"></a>
 
 #### Award participation and command experience
+
+`m.presence_experience` · Source p. 337
 
 **When** — After this scenario in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Result** — Give each participating unit 1 experience. Give 1 extra to the commander of the higher point scorer, including an absent commander. A draw gives neither commander the extra point.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The entry switches from points to a draw without defining which kind of tie it means if board result and point result differ.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Credit ranked enemy departures](06-encounters.md#m.presence_points) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander)
-
-`m.presence_experience` · Source pp. 337
 
 <a id="m.presence_standing"></a>
 
 #### Update standing after this scenario
+
+`m.presence_standing` · Source p. 337
 
 **When** — After this scenario in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2294,8 +2254,6 @@ Source p. 337 uses both the points leader and the battle result in its award wor
 **Result** — Give the highest scoring side 2 standing. Each side gains 1 for a first battle against this opponent. A side that failed collective morale loses 1.
 
 **Related rules** — [Credit ranked enemy departures](06-encounters.md#m.presence_points) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
-
-`m.presence_standing` · Source pp. 337
 
 <a id="topic-338"></a>
 
@@ -2317,6 +2275,8 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 #### Allocate raid cards using the two roster ratings
 
+`m.raid_roster_cards` · Source pp. 326, 338
+
 **When** — During pre-battle card selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -2337,11 +2297,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Build the tactical deck](06-encounters.md#m.card_deck) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.raid_roster_cards` · Source pp. 326, 338
-
 <a id="m.raid_initial_crews"></a>
 
 #### Select the crews for a four-object raid
+
+`m.raid_initial_crews` · Source pp. 325, 326, 338
 
 **When** — During setup after assigning attacker and defender.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2362,11 +2322,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Place the four raid objects and deploy the crews](06-encounters.md#m.raid_initial_placement) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.raid_initial_crews` · Source pp. 325, 326, 338
-
 <a id="m.raid_initial_placement"></a>
 
 #### Place the four raid objects and deploy the crews
+
+`m.raid_initial_placement` · Source p. 338
 
 **When** — After terrain setup and crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2386,11 +2346,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Select the crews for a four-object raid](06-encounters.md#m.raid_initial_crews) · [Claim designated containers](06-encounters.md#m.raid_claim) · [Leave through the raid edge](06-encounters.md#m.raid_escape) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Position](appendix-a-glossary.md#t.position)
 
-`m.raid_initial_placement` · Source pp. 338
-
 <a id="m.raid_claim"></a>
 
 #### Claim designated containers
+
+`m.raid_claim` · Source p. 338
 
 **When** — At the start of each final phase in the four-container raid.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2407,11 +2367,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Supply cache](appendix-a-glossary.md#t.supply_cache) · [Move with a portable objective](06-encounters.md#m.container_carry)
 
-`m.raid_claim` · Source pp. 338
-
 <a id="m.raid_escape"></a>
 
 #### Leave through the raid edge
+
+`m.raid_escape` · Source p. 338
 
 **When** — At the start of each final phase in the four-container raid.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2428,11 +2388,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Claim designated containers](06-encounters.md#m.raid_claim) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.raid_escape` · Source pp. 338
-
 <a id="m.raid_increasing_reserve"></a>
 
 #### Increase the defending reserve wave each round
+
+`m.raid_increasing_reserve` · Source pp. 327, 338
 
 **When** — At the start of every final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2455,11 +2415,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Select the crews for a four-object raid](06-encounters.md#m.raid_initial_crews) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Round](appendix-a-glossary.md#t.round)
 
-`m.raid_increasing_reserve` · Source pp. 327, 338
-
 <a id="m.raid_result"></a>
 
 #### Resolve the raid and transfer currency
+
+`m.raid_result` · Source p. 338
 
 **When** — On a round ending with either side empty in the four-container raid.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -2474,11 +2434,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Claim designated containers](06-encounters.md#m.raid_claim) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.raid_result` · Source pp. 338
-
 <a id="m.raid_experience"></a>
 
 #### Award participation and objective experience
+
+`m.raid_experience` · Source p. 338
 
 **When** — After this encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -2496,11 +2456,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Claim designated containers](06-encounters.md#m.raid_claim) · [Resolve the raid and transfer currency](06-encounters.md#m.raid_result) · [Commander](appendix-a-glossary.md#t.commander) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.raid_experience` · Source pp. 338
-
 <a id="m.raid_standing"></a>
 
 #### Count claimed and remaining objectives for standing
+
+`m.raid_standing` · Source p. 338
 
 **When** — After this encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2509,7 +2469,7 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — On the four-object board, each side gains one standing for its first meeting with this opponent. The attacker adds one per claimed object and the defender adds one per object left on the board. If the attacker claimed all four, subtract two from the defender. If all four stayed on the board, subtract two from the attacker.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text explicitly excludes later-added containers from attacker claims. It does not specify whether an introduced container still present contributes to defender standing. Keep that adjudication separate when additions exist.
 
@@ -2521,15 +2481,13 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 | opposed sweep penalty | -2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Claim designated containers](06-encounters.md#m.raid_claim) · [Resolve the raid and transfer currency](06-encounters.md#m.raid_result) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
-
-`m.raid_standing` · Source pp. 338
 
 <a id="m.open_ambush_terrain"></a>
 
 #### Reserve the centre of an open board
+
+`m.open_ambush_terrain` · Source pp. 14, 325, 339
 
 **When** — During terrain placement before either crew deploys.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2552,11 +2510,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Place default containers](06-encounters.md#m.default_containers) · [Set up a delayed defensive reserve](06-encounters.md#m.ambush_place) · [Measure a distance](01-battle.md#m.distance)
 
-`m.open_ambush_terrain` · Source pp. 14, 325, 339
-
 <a id="m.open_ambush_crews"></a>
 
 #### Choose the attackers and draw the defenders
+
+`m.open_ambush_crews` · Source pp. 326, 339
 
 **When** — Before allocating cards in the open-board centre encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2567,7 +2525,7 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — Use the chosen attackers and the drawn defenders as the respective starting crews. Apply the ordinary role-dependent hand allocation using starting crew value.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The random selection instructions do not specify a fallback if fewer cards exist than the requested draw.
 
@@ -2578,15 +2536,13 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 | attacker limit | — |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Set up a delayed defensive reserve](06-encounters.md#m.ambush_place) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.open_ambush_crews` · Source pp. 326, 339
 
 <a id="m.ambush_place"></a>
 
 #### Set up a delayed defensive reserve
+
+`m.ambush_place` · Source p. 339
 
 **When** — During deployment of the centre ambush.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2601,11 +2557,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Determine visibility](01-battle.md#m.shot_sight) · [Engagement](appendix-a-glossary.md#t.contact) · [Reserve the centre of an open board](06-encounters.md#m.open_ambush_terrain) · [Choose the attackers and draw the defenders](06-encounters.md#m.open_ambush_crews)
 
-`m.ambush_place` · Source pp. 339
-
 <a id="m.ambush_result"></a>
 
 #### Compare defender losses with extractions
+
+`m.ambush_result` · Source p. 339
 
 **When** — When a round ends with either side empty in the centre ambush.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -2622,11 +2578,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Flight](appendix-a-glossary.md#t.flight) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Removed](appendix-a-glossary.md#t.removed) · [Test collective morale](01-battle.md#m.side_morale_test) · [Extract a defender at a board edge](06-encounters.md#m.open_ambush_escape)
 
-`m.ambush_result` · Source pp. 339
-
 <a id="m.ambush_start"></a>
 
 #### Grant a first-round activation lead
+
+`m.ambush_start` · Source p. 339
 
 **When** — Before the first activation of the centre ambush.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2639,11 +2595,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Determine first side](01-battle.md#m.priority_duel) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.ambush_start` · Source pp. 339
-
 <a id="m.open_ambush_escape"></a>
 
 #### Extract a defender at a board edge
+
+`m.open_ambush_escape` · Source p. 339
 
 **When** — At the start of each final phase in the open-board centre encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -2666,11 +2622,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Compare defender losses with extractions](06-encounters.md#m.ambush_result) · [Test collective morale](01-battle.md#m.side_morale_test) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.open_ambush_escape` · Source pp. 339
-
 <a id="m.open_ambush_experience"></a>
 
 #### Award participation and prevention of extraction
+
+`m.open_ambush_experience` · Source p. 339
 
 **When** — After the open-board centre encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -2689,11 +2645,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Extract a defender at a board edge](06-encounters.md#m.open_ambush_escape) · [Compare defender losses with extractions](06-encounters.md#m.ambush_result) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.open_ambush_experience` · Source pp. 339
-
 <a id="m.open_ambush_standing"></a>
 
 #### Compare losses and extractions for campaign standing
+
+`m.open_ambush_standing` · Source p. 339
 
 **When** — After the open-board centre encounter in campaign play.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2716,11 +2672,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Compare defender losses with extractions](06-encounters.md#m.ambush_result) · [Extract a defender at a board edge](06-encounters.md#m.open_ambush_escape) · [Test collective morale](01-battle.md#m.side_morale_test) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.open_ambush_standing` · Source pp. 339
-
 <a id="m.border_crews"></a>
 
 #### Draw two crews and reserve the remaining units
+
+`m.border_crews` · Source pp. 325, 326, 340
 
 **When** — During setup of the two-marker encounter on the ordinary open board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2729,7 +2685,7 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — Deal the required count from that side’s shuffled eligible unit cards. Set the remaining cards aside for its own reserves.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The general selection rule supplies one randomized configuration per eligible unit. No procedure resolves a required draw larger than the available deck.
 
@@ -2738,15 +2694,13 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 | crew size | D3+3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Set up the open board](06-encounters.md#m.terrain_open_board) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
-
-`m.border_crews` · Source pp. 325, 326, 340
 
 <a id="m.border_opening_cards"></a>
 
 #### Determine the initial tactical draw allowance
+
+`m.border_opening_cards` · Source p. 340
 
 **When** — Before the two-marker battle starts.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2766,11 +2720,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Accumulate a tactical card after the opening round](06-encounters.md#m.border_round_cards)
 
-`m.border_opening_cards` · Source pp. 340
-
 <a id="m.border_round_cards"></a>
 
 #### Accumulate a tactical card after the opening round
+
+`m.border_round_cards` · Source p. 340
 
 **When** — At the start of a round in the two-marker encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2789,11 +2743,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Round](appendix-a-glossary.md#t.round) · [Determine the initial tactical draw allowance](06-encounters.md#m.border_opening_cards)
 
-`m.border_round_cards` · Source pp. 340
-
 <a id="m.border_centre_pair"></a>
 
 #### Place one randomly drawn unit per side near the centre
+
+`m.border_centre_pair` · Source pp. 10, 327, 340
 
 **When** — At the start of two-marker deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2816,11 +2770,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Alternate remaining deployments before placing two markers](06-encounters.md#m.border_deploy_rest)
 
-`m.border_centre_pair` · Source pp. 10, 327, 340
-
 <a id="m.border_deploy_rest"></a>
 
 #### Alternate remaining deployments before placing two markers
+
+`m.border_deploy_rest` · Source pp. 327, 340
 
 **When** — After the two central units have been placed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2842,11 +2796,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Place one randomly drawn unit per side near the centre](06-encounters.md#m.border_centre_pair) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Defended marker](appendix-a-glossary.md#t.defended_marker) · [Disable an opposing local bonus](06-encounters.md#m.border_objective)
 
-`m.border_deploy_rest` · Source pp. 327, 340
-
 <a id="m.border_reserves"></a>
 
 #### Alternate random arrivals in priority order
+
+`m.border_reserves` · Source pp. 327, 340
 
 **When** — At the start of each final phase in the two-marker encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2870,11 +2824,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Priority marker](appendix-a-glossary.md#t.order_marker) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Draw two crews and reserve the remaining units](06-encounters.md#m.border_crews)
 
-`m.border_reserves` · Source pp. 327, 340
-
 <a id="m.border_result"></a>
 
 #### Resolve the two-objective border battle
+
+`m.border_result` · Source p. 340
 
 **When** — At round end in the two-objective border encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -2883,19 +2837,17 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — A side with its own intact marker and at least one unit present that is not incapacitated wins. If both objectives were disabled the result is a draw.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Voluntary withdrawal gives the opponent a win and awards its commander the opposing objective. Other unmatched result combinations are unspecified.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Disable an opposing local bonus](06-encounters.md#m.border_objective) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Commander](appendix-a-glossary.md#t.commander)
-
-`m.border_result` · Source pp. 340
 
 <a id="m.border_income"></a>
 
 #### Calculate two-marker campaign income
+
+`m.border_income` · Source pp. 325, 340
 
 **When** — At campaign reward settlement after the two-marker battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2917,11 +2869,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Defended marker](appendix-a-glossary.md#t.defended_marker) · [Currency](appendix-a-glossary.md#t.currency) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Resolve the two-objective border battle](06-encounters.md#m.border_result)
 
-`m.border_income` · Source pp. 325, 340
-
 <a id="m.border_experience"></a>
 
 #### Award two-marker battle experience
+
+`m.border_experience` · Source p. 340
 
 **When** — At campaign reward settlement after the two-marker battle.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -2942,11 +2894,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Resolve the two-objective border battle](06-encounters.md#m.border_result) · [Disable an opposing local bonus](06-encounters.md#m.border_objective)
 
-`m.border_experience` · Source pp. 340
-
 <a id="m.border_standing"></a>
 
 #### Settle standing from meetings, markers and failed morale
+
+`m.border_standing` · Source p. 340
 
 **When** — At campaign reward settlement after the two-marker battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2965,11 +2917,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test) · [Resolve the two-objective border battle](06-encounters.md#m.border_result) · [Defended marker](appendix-a-glossary.md#t.defended_marker)
 
-`m.border_standing` · Source pp. 340
-
 <a id="m.sabotage_setup"></a>
 
 #### Designate the structure and lay out the board
+
+`m.sabotage_setup` · Source p. 341
 
 **When** — Before board setup in the structure-destruction encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2982,11 +2934,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Set up the open board](06-encounters.md#m.terrain_open_board) · [Damage the fixed raid target](06-encounters.md#m.sabotage_target) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Structure](appendix-a-glossary.md#t.structure)
 
-`m.sabotage_setup` · Source pp. 341
-
 <a id="m.open_patrol_deploy"></a>
 
 #### Deploy patrol first and attackers along the board edges
+
+`m.open_patrol_deploy` · Source pp. 341, 343
 
 **When** — After terrain and crew selection in the open-board destruction or rescue encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2999,11 +2951,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Set up the open board](06-encounters.md#m.terrain_open_board) · [Choose attackers and sample the defender patrol](06-encounters.md#m.relic_crews) · [Allocate the single-marker encounter hand](06-encounters.md#m.relic_cards) · [Unlock defending tactical cards on alarm](06-encounters.md#m.relic_card_gate) · [Assign detained units and patrol](06-encounters.md#m.rescue_setup) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion)
 
-`m.open_patrol_deploy` · Source pp. 341, 343
-
 <a id="m.sabotage_target"></a>
 
 #### Damage the fixed raid target
+
+`m.sabotage_target` · Source p. 341
 
 **When** — When an attacker selects the structure in the destruction encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3016,11 +2968,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Structure](appendix-a-glossary.md#t.structure) · [Resistance](appendix-a-glossary.md#t.resistance) · [Wounding hit](appendix-a-glossary.md#t.wounding_hit) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.sabotage_target` · Source pp. 341
-
 <a id="m.sabotage_escape"></a>
 
 #### Extract after objective destruction
+
+`m.sabotage_escape` · Source p. 341
 
 **When** — At the start of a final phase after the fixed raid target is destroyed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3037,11 +2989,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Damage the fixed raid target](06-encounters.md#m.sabotage_target) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.sabotage_escape` · Source pp. 341
-
 <a id="m.alarm_reserves"></a>
 
 #### Schedule defending reserves on alarm
+
+`m.alarm_reserves` · Source pp. 341, 343
 
 **When** — In the alarm round and every round thereafter in the destruction or rescue encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3058,11 +3010,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Switch to ordinary activations](06-encounters.md#m.alarm_transition) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.alarm_reserves` · Source pp. 341, 343
-
 <a id="m.sabotage_score"></a>
 
 #### Check damage objective and attacker losses
+
+`m.sabotage_score` · Source p. 341
 
 **When** — At round end with at least one side empty in the destruction encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3073,11 +3025,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Damage the fixed raid target](06-encounters.md#m.sabotage_target) · [Extract after objective destruction](06-encounters.md#m.sabotage_escape) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.sabotage_score` · Source pp. 341
-
 <a id="m.sabotage_income"></a>
 
 #### Pay for the structure outcome
+
+`m.sabotage_income` · Source p. 342
 
 **When** — During campaign rewards following the destruction encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3090,11 +3042,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Check damage objective and attacker losses](06-encounters.md#m.sabotage_score) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.sabotage_income` · Source pp. 342
-
 <a id="m.sabotage_experience"></a>
 
 #### Distribute experience for the structure encounter
+
+`m.sabotage_experience` · Source p. 342
 
 **When** — During campaign rewards after the encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3105,11 +3057,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Extract after objective destruction](06-encounters.md#m.sabotage_escape)
 
-`m.sabotage_experience` · Source pp. 342
-
 <a id="m.sabotage_standing"></a>
 
 #### Update standing for the structure encounter
+
+`m.sabotage_standing` · Source p. 342
 
 **When** — During campaign rewards after the encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3120,11 +3072,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
 
-`m.sabotage_standing` · Source pp. 342
-
 <a id="m.rescue_setup"></a>
 
 #### Assign detained units and patrol
+
+`m.rescue_setup` · Source p. 343
 
 **When** — Before deploying a rescue encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3141,11 +3093,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Custody holder](appendix-a-glossary.md#r.custody_holder) · [Form the patrol pool](06-encounters.md#m.patrol_pool) · [Draw a crew](06-encounters.md#m.crew_sample) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.rescue_setup` · Source pp. 343
-
 <a id="m.rescue_assisted"></a>
 
 #### Free an adjacent detainee
+
+`m.rescue_assisted` · Source pp. 25, 343
 
 **When** — During an attacker’s activation in the rescue encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3160,11 +3112,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Assign detained units and patrol](06-encounters.md#m.rescue_setup) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.rescue_assisted` · Source pp. 25, 343
-
 <a id="m.rescue_self"></a>
 
 #### Attempt unaided release
+
+`m.rescue_self` · Source p. 343
 
 **When** — In any final phase of the rescue encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3179,11 +3131,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Assign detained units and patrol](06-encounters.md#m.rescue_setup) · [Strength](appendix-a-glossary.md#t.strength) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.rescue_self` · Source pp. 343
-
 <a id="m.rescue_return"></a>
 
 #### Restore equipment and readiness after release
+
+`m.rescue_return` · Source p. 343
 
 **When** — Immediately upon release in the rescue encounter and at following round start.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3194,11 +3146,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Free an adjacent detainee](06-encounters.md#m.rescue_assisted) · [Attempt unaided release](06-encounters.md#m.rescue_self) · [Readiness](appendix-a-glossary.md#t.readiness) · [Equipment set](appendix-a-glossary.md#t.unit_loadout)
 
-`m.rescue_return` · Source pp. 343
-
 <a id="m.rescue_escape"></a>
 
 #### Extract released units and their rescuers
+
+`m.rescue_escape` · Source p. 343
 
 **When** — At the start of a final phase in the rescue encounter after detainees have been freed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3209,19 +3161,17 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — Record departure and count this unit as removed solely for subsequent side morale tests.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text uses a collective release trigger without saying whether a first release unlocks extraction when multiple detainees remain.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Restore equipment and readiness after release](06-encounters.md#m.rescue_return) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Test collective morale](01-battle.md#m.side_morale_test)
-
-`m.rescue_escape` · Source pp. 343
 
 <a id="m.rescue_result"></a>
 
 #### Compare freed and extracted detainees
+
+`m.rescue_result` · Source p. 343
 
 **When** — When a round ends with at least one side absent in the rescue encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3230,19 +3180,17 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Result** — All freed and extracted gives the attacker victory. None extracted gives the defender victory. Any partial extraction gives a draw.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A defender voluntarily withdrawing gives the attacker automatic victory and frees the captive. The override uses singular wording when a scenario can include several.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign detained units and patrol](06-encounters.md#m.rescue_setup) · [Extract released units and their rescuers](06-encounters.md#m.rescue_escape) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
-
-`m.rescue_result` · Source pp. 343
 
 <a id="m.rescue_experience"></a>
 
 #### Distribute experience for the release encounter
+
+`m.rescue_experience` · Source p. 343
 
 **When** — During campaign rewards after the encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3253,11 +3201,11 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Extract released units and their rescuers](06-encounters.md#m.rescue_escape)
 
-`m.rescue_experience` · Source pp. 343
-
 <a id="m.rescue_standing"></a>
 
 #### Update standing for the release encounter
+
+`m.rescue_standing` · Source p. 343
 
 **When** — During campaign rewards after the encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3267,8 +3215,6 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 **Result** — For each detainee released, add two standing to the attacker and subtract one from the defender. Each side also loses one standing for failing collective morale.
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
-
-`m.rescue_standing` · Source pp. 343
 
 **Procedures specified elsewhere**
 
@@ -3302,6 +3248,8 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 #### Set the participants and special rule for central defence
 
+`m.holdout_configuration` · Source p. 344
+
 **When** — Before a moderated or multiplayer battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -3313,11 +3261,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Schedule successive attacking reserves](06-encounters.md#m.holdout_wave) · [Return an attacking casualty to its reserve pool](06-encounters.md#m.holdout_recycle)
 
-`m.holdout_configuration` · Source pp. 344
-
 <a id="m.holdout_crews"></a>
 
 #### Select attackers and sample the defending crew
+
+`m.holdout_crews` · Source p. 344
 
 **When** — During central defence setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3328,17 +3276,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Roll D3 separately for each side.
 
-**Result** — On the standard board, the attacker chooses D3 + 6 units, keeping the unchosen units as reserves. Draw D3 + 5 eligible defenders. The defender has home advantage. Use the encounter role assignment and asymmetric card hand based on crew values.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — On the standard board, the attacker chooses D3 + 6 units, keeping the unchosen units as reserves. Draw D3 + 5 eligible defenders. The defender has home advantage. Use the encounter role assignment and asymmetric card hand based on crew values.
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
-
-`m.holdout_crews` · Source pp. 344
 
 <a id="m.holdout_deploy"></a>
 
 #### Place defenders near the centre before placing attackers
+
+`m.holdout_deploy` · Source p. 344
 
 **When** — After forming the starting crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3351,28 +3297,26 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Board](appendix-a-glossary.md#t.board) · [Measure a distance](01-battle.md#m.distance)
 
-`m.holdout_deploy` · Source pp. 344
-
 <a id="m.holdout_result"></a>
 
 #### Check board presence and the seventh-round defence
+
+`m.holdout_result` · Source p. 344
 
 **When** — At round end and at the start of round seven.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
 
 **Applies when** — The central defence encounter is in use.
 
-**Result** — End the battle at round end if either side has no units on the board. At the start of round seven, award victory to the defender if at least one defending unit on the board is neither incapacitated nor panicked. Otherwise the attacker wins. The text gives no express procedure for reaching that checkpoint if the attackers alone leave earlier while defenders remain.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — End the battle at round end if either side has no units on the board. At the start of round seven, award victory to the defender if at least one defending unit on the board is neither incapacitated nor panicked. Otherwise the attacker wins. The text gives no express procedure for reaching that checkpoint if the attackers alone leave earlier while defenders remain.
 
 **Related rules** — [Round](appendix-a-glossary.md#t.round) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Panic](appendix-a-glossary.md#t.withdrawal_condition) · [Board](appendix-a-glossary.md#t.board)
-
-`m.holdout_result` · Source pp. 344
 
 <a id="m.holdout_wave"></a>
 
 #### Schedule successive attacking reserves
+
+`m.holdout_wave` · Source p. 344
 
 **When** — During each final phase or at round end, including round one.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3383,17 +3327,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Roll D6 for the number of arriving reserve units.
 
-**Result** — The special rule permits an attacking wave at the end of each round. A second instruction gives the attacker a D6 wave at the beginning of each final phase. Use ordinary random draws and reserve placement. The source does not say whether the instructions describe separate arrivals or one wave at different times.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The special rule permits an attacking wave at the end of each round. A second instruction gives the attacker a D6 wave at the beginning of each final phase. Use ordinary random draws and reserve placement. The source does not say whether the instructions describe separate arrivals or one wave at different times.
 
 **Related rules** — [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Set the participants and special rule for central defence](06-encounters.md#m.holdout_configuration) · [Return an attacking casualty to its reserve pool](06-encounters.md#m.holdout_recycle)
-
-`m.holdout_wave` · Source pp. 344
 
 <a id="m.holdout_recycle"></a>
 
 #### Return an attacking casualty to its reserve pool
+
+`m.holdout_recycle` · Source p. 344
 
 **When** — When an attacking unit suffers casualty removal under the enabled special rule.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3404,11 +3346,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Set the participants and special rule for central defence](06-encounters.md#m.holdout_configuration)
 
-`m.holdout_recycle` · Source pp. 344
-
 <a id="m.holdout_rewards"></a>
 
 #### Pay currency and adjust standing by duration
+
+`m.holdout_rewards` · Source p. 344
 
 **When** — At campaign settlement, based on the round the defenders reached.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3428,11 +3370,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.holdout_rewards` · Source pp. 344
-
 <a id="m.holdout_experience"></a>
 
 #### Award participation and surviving-defender experience
+
+`m.holdout_experience` · Source p. 344
 
 **When** — At campaign settlement following central defence.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3445,11 +3387,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Panic](appendix-a-glossary.md#t.withdrawal_condition)
 
-`m.holdout_experience` · Source pp. 344
-
 <a id="m.central_exit_setup"></a>
 
 #### Establish a central exit and draw crews
+
+`m.central_exit_setup` · Source pp. 325, 326, 345
 
 **When** — Before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3462,7 +3404,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Both participants may choose two general cards. The cheaper starting crew may take one extra random card per complete 100 of difference in starting crew value.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The tile variant gives no tile count of its own. Supply the agreed layout when applying the ordinary tile rules.
 
@@ -3474,15 +3416,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | crew value gap per extra draw | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
-
-`m.central_exit_setup` · Source pp. 325, 326, 345
 
 <a id="m.central_exit_container_place"></a>
 
 #### Place spaced objects before crew deployment
+
+`m.central_exit_container_place` · Source pp. 325, 328, 345
 
 **When** — After establishing the exit and before placing either crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3495,7 +3435,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — A proposed position needs at least 8 inches of clearance from each edge and each earlier container, and at least 12 inches from the exit.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The general object rule calls for at least two. The encounter specifies placement order and distances but gives no final count.
 
@@ -3506,15 +3446,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | exit min in | 12 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Place default containers](06-encounters.md#m.default_containers)
-
-`m.central_exit_container_place` · Source pp. 325, 328, 345
 
 <a id="m.central_exit_deploy"></a>
 
 #### Deploy the crews along opposite edges
+
+`m.central_exit_deploy` · Source pp. 10, 345
 
 **When** — After placing the containers.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3534,11 +3472,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Place spaced objects before crew deployment](06-encounters.md#m.central_exit_container_place)
 
-`m.central_exit_deploy` · Source pp. 10, 345
-
 <a id="m.central_exit_result"></a>
 
 #### Resolve contraction, round-end presence and central-exit victory
+
+`m.central_exit_result` · Source p. 345
 
 **When** — At round start on full contraction, at round end on an empty side, or when one side voluntarily abandons the encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3558,11 +3496,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Battle](appendix-a-glossary.md#t.battle) · [Round](appendix-a-glossary.md#t.round) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Leave through the central exit](06-encounters.md#m.central_exit_departure) · [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare)
 
-`m.central_exit_result` · Source pp. 345
-
 <a id="m.central_exit_contraction"></a>
 
 #### Decide whether the board contracts this round
+
+`m.central_exit_contraction` · Source p. 345
 
 **When** — At round start from round three onward.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3573,7 +3511,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — On a successful check apply the contraction rule for the current board format. Continue testing each round until the encounter or board ends.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - In a moderated game the moderator may decide when a contraction occurs instead of rolling. That alternative does not explicitly resolve whether contraction may begin before the normal third-round window.
 
@@ -3583,15 +3521,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | trigger min | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Remove one outside tile on contraction](06-encounters.md#m.central_exit_tile_loss) · [Remove opposing board strips on contraction](06-encounters.md#m.central_exit_strip_loss) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Round](appendix-a-glossary.md#t.round)
-
-`m.central_exit_contraction` · Source pp. 345
 
 <a id="m.central_exit_moderator_entities"></a>
 
 #### Introduce optional independent units near a contraction
+
+`m.central_exit_moderator_entities` · Source pp. 329, 345
 
 **When** — When moderating the central-exit encounter.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -3613,11 +3549,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Test the nearby hazard](06-encounters.md#m.proximity_trigger) · [Add an optional stationary hazard](06-encounters.md#m.proximity_place) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.central_exit_moderator_entities` · Source pp. 329, 345
-
 <a id="m.central_exit_tile_loss"></a>
 
 #### Remove one outside tile on contraction
+
+`m.central_exit_tile_loss` · Source p. 345
 
 **When** — When contraction occurs on the tile board.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3639,11 +3575,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Walled tile](appendix-a-glossary.md#t.board_tile) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Test a unit caught in a vanishing area](06-encounters.md#m.central_exit_displacement) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result)
 
-`m.central_exit_tile_loss` · Source pp. 345
-
 <a id="m.central_exit_strip_loss"></a>
 
 #### Remove opposing board strips on contraction
+
+`m.central_exit_strip_loss` · Source p. 345
 
 **When** — When contraction occurs on an open board.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3666,11 +3602,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Board](appendix-a-glossary.md#t.board) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Test a unit caught in a vanishing area](06-encounters.md#m.central_exit_displacement) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result)
 
-`m.central_exit_strip_loss` · Source pp. 345
-
 <a id="m.central_exit_displacement"></a>
 
 #### Test a unit caught in a vanishing area
+
+`m.central_exit_displacement` · Source pp. 7, 345
 
 **When** — On removal of a tile or an open-board strip.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3681,7 +3617,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — On failure remove the unit as a casualty. On success move it to the nearest tile or area still on the board.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If several positions are equally near the source does not prescribe a tie order. A passed test on the final disappearing board has no surviving destination; the battle ends under the contraction rule.
 
@@ -3690,15 +3626,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | die sides | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Position](appendix-a-glossary.md#t.position) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result)
-
-`m.central_exit_displacement` · Source pp. 7, 345
 
 <a id="m.central_exit_departure"></a>
 
 #### Leave through the central exit
+
+`m.central_exit_departure` · Source p. 345
 
 **When** — At the start of any final phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3716,11 +3650,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Move with a portable objective](06-encounters.md#m.container_carry) · [Test collective morale](01-battle.md#m.side_morale_test) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result)
 
-`m.central_exit_departure` · Source pp. 345
-
 <a id="m.central_exit_income"></a>
 
 #### Pay for containers carried through the centre
+
+`m.central_exit_income` · Source pp. 325, 346
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3739,11 +3673,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Leave through the central exit](06-encounters.md#m.central_exit_departure) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.central_exit_income` · Source pp. 325, 346
-
 <a id="m.central_exit_experience"></a>
 
 #### Award participation, escape and carrying experience
+
+`m.central_exit_experience` · Source p. 346
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3761,11 +3695,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Leave through the central exit](06-encounters.md#m.central_exit_departure)
 
-`m.central_exit_experience` · Source pp. 346
-
 <a id="m.central_exit_standing"></a>
 
 #### Award standing for successful extraction
+
+`m.central_exit_standing` · Source p. 346
 
 **When** — After the central-exit encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3782,11 +3716,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Leave through the central exit](06-encounters.md#m.central_exit_departure) · [Resolve contraction, round-end presence and central-exit victory](06-encounters.md#m.central_exit_result)
 
-`m.central_exit_standing` · Source pp. 346
-
 <a id="m.crowd_setup"></a>
 
 #### Prepare two crews for an encounter with bystanders
+
+`m.crowd_setup` · Source pp. 325, 326, 347
 
 **When** — Before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3797,9 +3731,9 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Use ordinary battlefield setup. Add one optional random tactical draw per full 100 currency by which a starting crew trails its opponent.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The source gives no special terrain arrangement. Its suggested scenery is optional. Pages 326 and 347 give no reduced-deck procedure if there are fewer eligible cards than the draw.
+- The source gives no special terrain arrangement. Its suggested scenery is optional. Source pp. 326 and 347 give no reduced-deck procedure if there are fewer eligible cards than the draw.
 
 | Field | Value |
 | --- | --- |
@@ -3809,15 +3743,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | difference per draw | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Place default containers](06-encounters.md#m.default_containers) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Bystander](appendix-a-glossary.md#t.bystander)
-
-`m.crowd_setup` · Source pp. 325, 326, 347
 
 <a id="m.crowd_deploy_unit"></a>
 
 #### Alternate deployment across the board
+
+`m.crowd_deploy_unit` · Source pp. 10, 347
 
 **When** — Before placing bystanders.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3835,11 +3767,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Prepare two crews for an encounter with bystanders](06-encounters.md#m.crowd_setup) · [Measure a distance](01-battle.md#m.distance) · [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_deploy_unit` · Source pp. 10, 347
-
 <a id="m.crowd_deploy_bystander"></a>
 
 #### Place the encountered population
+
+`m.crowd_deploy_bystander` · Source p. 347
 
 **When** — After both crews have finished deploying.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3850,7 +3782,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — In ordinary play place each bystander at least 6 inches from the board edge. In refereed play the referee may place the same population anywhere on the board.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The ordinary instructions do not identify the first bystander placer. The six-inch separation used for crew deployment does not carry over to the bystanders.
 
@@ -3861,15 +3793,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | ordinary edge min in | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Alternate deployment across the board](06-encounters.md#m.crowd_deploy_unit) · [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Measure a distance](01-battle.md#m.distance) · [Bystander](appendix-a-glossary.md#t.bystander)
-
-`m.crowd_deploy_bystander` · Source pp. 347
 
 <a id="m.crowd_result"></a>
 
 #### End the encounter and test the surviving population
+
+`m.crowd_result` · Source p. 347
 
 **When** — At the end of each round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -3890,11 +3820,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Place the encountered population](06-encounters.md#m.crowd_deploy_bystander) · [Remove a bystander upon loss of its last reserve point](06-encounters.md#m.crowd_damage) · [Resolve a triggered bystander’s response](06-encounters.md#m.crowd_reaction) · [Rally an individual unit](01-battle.md#m.panic_rally) · [Test for an empty side](06-encounters.md#m.presence_end) · [Battle](appendix-a-glossary.md#t.battle) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_result` · Source pp. 347
-
 <a id="m.crowd_reaction"></a>
 
 #### Resolve a triggered bystander’s response
+
+`m.crowd_reaction` · Source p. 347
 
 **When** — After a qualifying action has finished resolving.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -3907,7 +3837,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — On 1–2 take one ranged action with the encounter’s designated sidearm against the nearest unit. On 3–4 do nothing. On 5–6 gain panic, applying the normal panic procedures, including the final-phase composure check to rally.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The nearest target need not have caused the triggering event. The table gives no tiebreak for equally near targets and gives no sidearm statistics in the encounter entry.
 
@@ -3919,15 +3849,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | ranged actions | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Identify bystanders reacting to one resolved action](06-encounters.md#m.crowd_triggers) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger) · [Rally an individual unit](01-battle.md#m.panic_rally) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Reaction attack](appendix-a-glossary.md#t.reaction) · [Bystander](appendix-a-glossary.md#t.bystander)
-
-`m.crowd_reaction` · Source pp. 347
 
 <a id="m.crowd_extra_side"></a>
 
 #### Allow an optional referee-controlled side to enter
+
+`m.crowd_extra_side` · Source pp. 266, 347
 
 **When** — During round three of a refereed encounter.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -3938,7 +3866,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Create the optional side under the referee’s control. The general guidance permits an existing roster template, a standalone-style budget roughly matching the participants or a larger one, and equipment and skills appropriate to the role.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The optional paragraph supplies no exact arrival step, deployment position, activation order or change to the two-side victory conditions.
 
@@ -3947,15 +3875,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | arrival round | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place the encountered population](06-encounters.md#m.crowd_deploy_bystander) · [Roster](appendix-a-glossary.md#t.roster) · [Round](appendix-a-glossary.md#t.round) · [Scenario](appendix-a-glossary.md#t.scenario) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Bystander](appendix-a-glossary.md#t.bystander)
-
-`m.crowd_extra_side` · Source pp. 266, 347
 
 <a id="m.crowd_damage"></a>
 
 #### Remove a bystander upon loss of its last reserve point
+
+`m.crowd_damage` · Source p. 347
 
 **When** — When resolving reserve loss against an on-board bystander.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -3970,11 +3896,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Injury die](appendix-a-glossary.md#t.injury_die) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_damage` · Source pp. 347
-
 <a id="m.crowd_profile"></a>
 
 #### Use the bystander profile in the crowd encounter
+
+`m.crowd_profile` · Source pp. 266, 347, 406
 
 **When** — When creating a bystander in this encounter.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -3985,31 +3911,26 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 - The general reference permits referee-selected inexpensive equipment. The encounter specifies the sidearm for its ranged reaction.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 5 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 5 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 8 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 9 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 1 | Reasoning | 9+ |
+
 
 
 **Related rules** — [Identify bystanders reacting to one resolved action](06-encounters.md#m.crowd_triggers) · [Remove a bystander upon loss of its last reserve point](06-encounters.md#m.crowd_damage) · [Move each bystander in the final phase](06-encounters.md#m.crowd_drift) · [Resolve an intervening recipient](01-battle.md#m.shot_stray) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Determine ordinary upright engagement](01-battle.md#m.standing_contact_state) · [Assign independent bystander activations](07-independent-units.md#m.civilian_control) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Reflex](appendix-a-glossary.md#t.reflex) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Command](appendix-a-glossary.md#t.command) · [Composure](appendix-a-glossary.md#t.composure) · [Resolve](appendix-a-glossary.md#t.resolve) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_profile` · Source pp. 266, 347, 406
-
 <a id="m.crowd_triggers"></a>
 
 #### Identify bystanders reacting to one resolved action
+
+`m.crowd_triggers` · Source p. 347
 
 **When** — After resolving the action and its effects.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -4018,7 +3939,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Trigger a bystander within 12 inches of the ranged action or within 6 inches of any of the other three events. Resolve one reaction separately for each triggered bystander for this action.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A scattered area uses its final location. A single action can meet several trigger conditions for the same bystander. The page gives no explicit repeat or nesting limit if a reaction itself generates another qualifying action.
 
@@ -4027,15 +3948,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | trigger radii in | ranged action = 12 · contact action = 6 · area marker after scatter = 6 · ranged hit on unit or bystander = 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve a triggered bystander’s response](06-encounters.md#m.crowd_reaction) · [Locate a missed circular effect](01-battle.md#m.area_circle_scatter) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Measure a distance](01-battle.md#m.distance) · [Bystander](appendix-a-glossary.md#t.bystander)
-
-`m.crowd_triggers` · Source pp. 347
 
 <a id="m.crowd_drift"></a>
 
 #### Move each bystander in the final phase
+
+`m.crowd_drift` · Source pp. 266, 347
 
 **When** — During the final phase, for bystanders remaining on the board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4058,11 +3977,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile) · [Rally an individual unit](01-battle.md#m.panic_rally) · [Measure a distance](01-battle.md#m.distance) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_drift` · Source pp. 266, 347
-
 <a id="m.crowd_liability"></a>
 
 #### Settle the penalty for one attributable bystander casualty
+
+`m.crowd_liability` · Source p. 348
 
 **When** — After the battle when settling campaign rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4088,11 +4007,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Remove a bystander upon loss of its last reserve point](06-encounters.md#m.crowd_damage) · [Currency](appendix-a-glossary.md#t.currency) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign](appendix-a-glossary.md#t.campaign) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_liability` · Source pp. 348
-
 <a id="m.crowd_experience"></a>
 
 #### Award experience for participation and bystander outcomes
+
+`m.crowd_experience` · Source p. 348
 
 **When** — After the battle in campaign play.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4114,11 +4033,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [End the encounter and test the surviving population](06-encounters.md#m.crowd_result) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Campaign](appendix-a-glossary.md#t.campaign) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_experience` · Source pp. 348
-
 <a id="m.crowd_standing"></a>
 
 #### Award side standing for attendance and a qualifying victory
+
+`m.crowd_standing` · Source p. 348
 
 **When** — After the battle in campaign play.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4140,11 +4059,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [End the encounter and test the surviving population](06-encounters.md#m.crowd_result) · [Settle the penalty for one attributable bystander casualty](06-encounters.md#m.crowd_liability) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign](appendix-a-glossary.md#t.campaign) · [Bystander](appendix-a-glossary.md#t.bystander)
 
-`m.crowd_standing` · Source pp. 348
-
 <a id="m.narrow_approach_setup"></a>
 
 #### Set up the narrow board and small crews
+
+`m.narrow_approach_setup` · Source pp. 326, 349
 
 **When** — Before deploying for the approach encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4165,11 +4084,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.narrow_approach_setup` · Source pp. 326, 349
-
 <a id="m.narrow_approach_deploy"></a>
 
 #### Deploy each crew as a group at a short edge
+
+`m.narrow_approach_deploy` · Source pp. 10, 349
 
 **When** — During narrow-board deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4189,11 +4108,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Position](appendix-a-glossary.md#t.position) · [Determine visibility](01-battle.md#m.shot_sight) · [Trace sight on flat tiles](01-battle.md#m.shot_sight_tile) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.narrow_approach_deploy` · Source pp. 10, 349
-
 <a id="m.narrow_approach_test"></a>
 
 #### Accumulate composure failures by unit and crew
+
+`m.narrow_approach_test` · Source pp. 7, 349
 
 **When** — When a unit activates before either crew triggers the synchronized sequence.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4214,11 +4133,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Composure](appendix-a-glossary.md#t.composure) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Restore all on-board units to readiness](06-encounters.md#m.narrow_approach_trigger) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.narrow_approach_test` · Source pp. 7, 349
-
 <a id="m.narrow_approach_trigger"></a>
 
 #### Restore all on-board units to readiness
+
+`m.narrow_approach_trigger` · Source p. 349
 
 **When** — Immediately on the sixth approach failure by one crew.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -4232,11 +4151,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Restore activation eligibility](01-battle.md#m.ready_board) · [Accumulate composure failures by unit and crew](06-encounters.md#m.narrow_approach_test) · [Test reflex with the currently used item](06-encounters.md#m.narrow_reflex_check) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.narrow_approach_trigger` · Source pp. 349
-
 <a id="m.narrow_approach_move"></a>
 
 #### Restrict approach movement before the trigger
+
+`m.narrow_approach_move` · Source p. 349
 
 **When** — While the initial approach continues during a unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4254,11 +4173,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Move along a path](01-battle.md#m.ordinary_move) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Cover grade](appendix-a-glossary.md#t.cover_grade) · [Accumulate composure failures by unit and crew](06-encounters.md#m.narrow_approach_test)
 
-`m.narrow_approach_move` · Source pp. 349
-
 <a id="m.narrow_reflex_check"></a>
 
 #### Test reflex with the currently used item
+
+`m.narrow_reflex_check` · Source pp. 7, 349
 
 **When** — After all on-board units become ready for the synchronized sequence.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4267,7 +4186,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Record whether the modified roll meets the threshold. The signed-penalty reading applies −2. Literal subtraction of the printed negative number applies +2.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Use the item being used for the test. Carrying an unused item does not change the roll.
 
@@ -4278,15 +4197,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | cumbersome literal subtraction modifier | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Trait](appendix-a-glossary.md#t.trait) · [Resolve the synchronized activation groups](06-encounters.md#m.narrow_activation_order)
-
-`m.narrow_reflex_check` · Source pp. 7, 349
 
 <a id="m.narrow_activation_order"></a>
 
 #### Resolve the synchronized activation groups
+
+`m.narrow_activation_order` · Source p. 349
 
 **When** — Once each on-board unit has tested reflex.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -4308,11 +4225,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Test reflex with the currently used item](06-encounters.md#m.narrow_reflex_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Activation](appendix-a-glossary.md#t.activation) · [Round](appendix-a-glossary.md#t.round)
 
-`m.narrow_activation_order` · Source pp. 349
-
 <a id="m.narrow_moderator_roster"></a>
 
 #### Assign the optional organizer force and nominated units
+
+`m.narrow_moderator_roster` · Source pp. 232, 233, 349
 
 **When** — During setup if the organizer uses the narrow-board variant.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4336,11 +4253,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Choose a hire and validate its equipment allowance](03-campaigns.md#m.hire_contract_loadout)
 
-`m.narrow_moderator_roster` · Source pp. 232, 233, 349
-
 <a id="m.narrow_survivor_result"></a>
 
 #### Check round-end presence in the narrow encounter
+
+`m.narrow_survivor_result` · Source p. 349
 
 **When** — At the end of each round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -4349,7 +4266,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — End the battle when a side is empty. Award victory to the sole side still represented on the board, counting any unit still present.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If no unit remains, no side satisfies the winner condition. No draw is explicitly awarded. The optional multiplayer variant does not say how two-side ending language applies when several sides remain after an elimination.
 
@@ -4359,15 +4276,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | winner | sole present side |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test for an empty side](06-encounters.md#m.presence_end) · [Battle](appendix-a-glossary.md#t.battle) · [Assign the optional organizer force and nominated units](06-encounters.md#m.narrow_moderator_roster)
-
-`m.narrow_survivor_result` · Source pp. 349
 
 <a id="m.narrow_income"></a>
 
 #### Pay the winning side for enemy casualties
+
+`m.narrow_income` · Source pp. 325, 349
 
 **When** — During campaign reward settlement after the narrow-board encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4389,11 +4304,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Check round-end presence in the narrow encounter](06-encounters.md#m.narrow_survivor_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.narrow_income` · Source pp. 325, 349
-
 <a id="m.narrow_experience"></a>
 
 #### Reward participation and an unbroken approach record
+
+`m.narrow_experience` · Source p. 349
 
 **When** — During campaign experience settlement after the narrow-board encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4412,11 +4327,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Accumulate composure failures by unit and crew](06-encounters.md#m.narrow_approach_test)
 
-`m.narrow_experience` · Source pp. 349
-
 <a id="m.narrow_standing"></a>
 
 #### Reward participation and the second side’s remaining composure margin
+
+`m.narrow_standing` · Source p. 349
 
 **When** — At campaign standing settlement after the narrow-board encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4427,7 +4342,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Each participating side gains 1 standing. Add the calculated margin to the second side only, independently of victory.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The optional multiplayer setup gives no ordering rule for multiple non-triggering crews.
 
@@ -4438,15 +4353,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | subtract own failures | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Accumulate composure failures by unit and crew](06-encounters.md#m.narrow_approach_test) · [Assign the optional organizer force and nominated units](06-encounters.md#m.narrow_moderator_roster)
-
-`m.narrow_standing` · Source pp. 349
 
 <a id="m.cargo_setup"></a>
 
 #### Prepare an unobstructed route and deploy both crews
+
+`m.cargo_setup` · Source p. 350
 
 **When** — Before the first round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4459,11 +4372,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Choose a crew](06-encounters.md#m.crew_choose) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Override defender morale in specified encounters](06-encounters.md#m.defender_withdraw_override) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport)
 
-`m.cargo_setup` · Source pp. 350
-
 <a id="m.cargo_result"></a>
 
 #### Resolve the moving transport encounter
+
+`m.cargo_result` · Source pp. 350–351
 
 **When** — Immediately upon reaching the far edge, on voluntary withdrawal with flight, or at round end with a side empty.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -4478,11 +4391,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Move the cargo transport before priority](06-encounters.md#m.cargo_move) · [Take cargo from a moving objective](06-encounters.md#m.scenario_collect_transport_cargo) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport) · [Cargo carriage](appendix-a-glossary.md#r.cargo_carriage) · [Cargo marker](appendix-a-glossary.md#t.cargo_marker)
 
-`m.cargo_result` · Source pp. 350, 351
-
 <a id="m.cargo_options"></a>
 
 #### Select moderator and mounted-item permissions
+
+`m.cargo_options` · Source p. 350
 
 **When** — When enabling encounter options and when a rider shoots.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4495,11 +4408,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Move the cargo transport before priority](06-encounters.md#m.cargo_move) · [Get onto or leave a scenario transport](06-encounters.md#m.scenario_board_transport) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport)
 
-`m.cargo_options` · Source pp. 350
-
 <a id="m.cargo_move"></a>
 
 #### Move the cargo transport before priority
+
+`m.cargo_move` · Source p. 350
 
 **When** — At the beginning of each round before any priority roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4512,11 +4425,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Get onto or leave a scenario transport](06-encounters.md#m.scenario_board_transport) · [Measure a distance](01-battle.md#m.distance) · [Partial cover](appendix-a-glossary.md#t.partial_cover) · [Structure](appendix-a-glossary.md#t.structure) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport)
 
-`m.cargo_move` · Source pp. 350
-
 <a id="m.scenario_board_transport"></a>
 
 #### Get onto or leave a scenario transport
+
+`m.scenario_board_transport` · Source pp. 25, 350
 
 **When** — During an activation in a scenario that enables boarding a vehicle.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4531,11 +4444,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Partial cover](appendix-a-glossary.md#t.partial_cover) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport)
 
-`m.scenario_board_transport` · Source pp. 25, 350
-
 <a id="m.scenario_collect_transport_cargo"></a>
 
 #### Take cargo from a moving objective
+
+`m.scenario_collect_transport_cargo` · Source pp. 25, 350
 
 **When** — During an attacking unit’s activation in the moving-cargo encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4548,11 +4461,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Upright and free](appendix-a-glossary.md#t.upright_free) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport) · [Cargo carriage](appendix-a-glossary.md#r.cargo_carriage) · [Cargo marker](appendix-a-glossary.md#t.cargo_marker)
 
-`m.scenario_collect_transport_cargo` · Source pp. 25, 350
-
 <a id="m.cargo_income"></a>
 
 #### Pay for cargo carried at battle end
+
+`m.cargo_income` · Source p. 351
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4565,11 +4478,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Flight](appendix-a-glossary.md#t.flight) · [Take cargo from a moving objective](06-encounters.md#m.scenario_collect_transport_cargo) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport) · [Cargo carriage](appendix-a-glossary.md#r.cargo_carriage) · [Cargo marker](appendix-a-glossary.md#t.cargo_marker)
 
-`m.cargo_income` · Source pp. 351
-
 <a id="m.cargo_experience"></a>
 
 #### Award campaign experience for cargo and interception
+
+`m.cargo_experience` · Source p. 351
 
 **When** — During campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4580,11 +4493,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Take cargo from a moving objective](06-encounters.md#m.scenario_collect_transport_cargo) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport) · [Cargo carriage](appendix-a-glossary.md#r.cargo_carriage) · [Cargo marker](appendix-a-glossary.md#t.cargo_marker)
 
-`m.cargo_experience` · Source pp. 351
-
 <a id="m.cargo_standing"></a>
 
 #### Reward cargo milestones for each participating side
+
+`m.cargo_standing` · Source p. 351
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4597,11 +4510,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve the moving transport encounter](06-encounters.md#m.cargo_result) · [Cargo transport](appendix-a-glossary.md#t.cargo_transport)
 
-`m.cargo_standing` · Source pp. 351
-
 <a id="m.harvest_setup"></a>
 
 #### Select harvest crews and place deposits
+
+`m.harvest_setup` · Source pp. 352–353
 
 **When** — Before deploying both sides on the ordinary board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4616,11 +4529,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Collect a resource from a deposit](06-encounters.md#m.scenario_harvest_deposit) · [Check whether a tactical card works](06-encounters.md#m.harvest_card) · [Harvest deposit](appendix-a-glossary.md#t.harvest_deposit)
 
-`m.harvest_setup` · Source pp. 352, 353
-
 <a id="m.scenario_harvest_deposit"></a>
 
 #### Collect a resource from a deposit
+
+`m.scenario_harvest_deposit` · Source pp. 25, 352
 
 **When** — During an activation in the resource-harvest encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4635,11 +4548,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Upright and free](appendix-a-glossary.md#t.upright_free) · [Double action](appendix-a-glossary.md#t.double_action) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Resolve exposure after a harvest attempt](06-encounters.md#m.scenario_harvest_exposure) · [Harvest source](appendix-a-glossary.md#r.harvest_source) · [Harvest deposit](appendix-a-glossary.md#t.harvest_deposit) · [Harvested resource](appendix-a-glossary.md#t.harvest_resource)
 
-`m.scenario_harvest_deposit` · Source pp. 25, 352
-
 <a id="m.harvest_resistance"></a>
 
 #### Test exposure after attempting a harvest
+
+`m.harvest_resistance` · Source pp. 7, 352
 
 **When** — After each harvest attempt, including a failed attempt.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4650,17 +4563,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Test resistance on D6. The specified breathing equipment adds two.
 
-**Result** — Apply the exposure table when the check fails or the unit elects exposure. The encounter does not identify whether the equipment modifies the rating or the die. A positive die modifier makes an at-most check harder, whereas a positive rating modifier makes it easier.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Apply the exposure table when the check fails or the unit elects exposure. The encounter does not identify whether the equipment modifies the rating or the die. A positive die modifier makes an at-most check harder, whereas a positive rating modifier makes it easier.
 
 **Related rules** — [Resolve exposure after a harvest attempt](06-encounters.md#m.scenario_harvest_exposure) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resistance](appendix-a-glossary.md#t.resistance)
-
-`m.harvest_resistance` · Source pp. 7, 352
 
 <a id="m.scenario_harvest_exposure"></a>
 
 #### Resolve exposure after a harvest attempt
+
+`m.scenario_harvest_exposure` · Source p. 352
 
 **When** — Immediately after any attempt at harvesting in the resource-harvest encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4677,11 +4588,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Resistance](appendix-a-glossary.md#t.resistance) · [Ability user](appendix-a-glossary.md#t.ability_user) · [Ability effect](appendix-a-glossary.md#t.ability_effect) · [Activation](appendix-a-glossary.md#t.activation) · [Test exposure after attempting a harvest](06-encounters.md#m.harvest_resistance) · [Draw the temporary ability from the encounter list](06-encounters.md#m.harvest_power)
 
-`m.scenario_harvest_exposure` · Source pp. 352
-
 <a id="m.harvest_card"></a>
 
 #### Check whether a tactical card works
+
+`m.harvest_card` · Source p. 352
 
 **When** — Whenever a player plays a tactical card.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4690,17 +4601,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Roll D6.
 
-**Result** — From four upward resolve the card normally. On a lower result discard the card without applying it and draw one random replacement from the same deck.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — From four upward resolve the card normally. On a lower result discard the card without applying it and draw one random replacement from the same deck.
 
 **Related rules** — [Build the tactical deck](06-encounters.md#m.card_deck) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
-
-`m.harvest_card` · Source pp. 352
 
 <a id="m.harvest_power"></a>
 
 #### Draw the temporary ability from the encounter list
+
+`m.harvest_power` · Source p. 352
 
 **When** — When an exposure result awards a random ability.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4725,11 +4634,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Resolve exposure after a harvest attempt](06-encounters.md#m.scenario_harvest_exposure) · [Resolve the encounter displacement ability](06-encounters.md#m.harvest_displace) · [Give a carried ranged item the burning property](01-battle.md#m.harvest_ranged_condition) · [Limit nearby activations for the rest of this round](01-battle.md#m.harvest_action_cap) · [Require an immediate supply check](01-battle.md#m.ability_force_supply_check) · [Force a penalized panic test](01-battle.md#m.ability_induce_panic) · [Increase movement and improve three checks](01-battle.md#m.ability_improve_mobility)
 
-`m.harvest_power` · Source pp. 352
-
 <a id="m.harvest_displace"></a>
 
 #### Resolve the encounter displacement ability
+
+`m.harvest_displace` · Source p. 352
 
 **When** — Upon resolving a once-per-activation ability.  
 **Actor** — [Ability user](appendix-a-glossary.md#t.ability_user)
@@ -4740,17 +4649,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Make a ranged attack.
 
-**Result** — A hit lets the user shift an enemy D3 inches in a direction of its choice. Obstacles can be selected, but the effect only describes moving an enemy.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — A hit lets the user shift an enemy D3 inches in a direction of its choice. Obstacles can be selected, but the effect only describes moving an enemy.
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Displace the target of a successful hit](01-battle.md#m.ability_displace_single)
-
-`m.harvest_displace` · Source pp. 352
 
 <a id="m.harvest_defences"></a>
 
 #### Place optional patrols and fixed defences
+
+`m.harvest_defences` · Source pp. 61, 353
 
 **When** — During moderated setup.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4768,11 +4675,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Select harvest crews and place deposits](06-encounters.md#m.harvest_setup) · [Form the patrol pool](06-encounters.md#m.patrol_pool) · [Interrupt a declared enemy action with one shot](01-battle.md#m.skill_interrupt_visible_action) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) · [Resistance](appendix-a-glossary.md#t.resistance) · [Harvest deposit](appendix-a-glossary.md#t.harvest_deposit)
 
-`m.harvest_defences` · Source pp. 61, 353
-
 <a id="m.harvest_result"></a>
 
 #### Compare retained harvest markers at battle end
+
+`m.harvest_result` · Source p. 353
 
 **When** — At round end with either side empty, or upon voluntary withdrawal with flight.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -4787,11 +4694,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Collect a resource from a deposit](06-encounters.md#m.scenario_harvest_deposit) · [Test collective morale](01-battle.md#m.side_morale_test) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Harvested resource](appendix-a-glossary.md#t.harvest_resource)
 
-`m.harvest_result` · Source pp. 353
-
 <a id="m.harvest_store"></a>
 
 #### Sell or store retained resources
+
+`m.harvest_store` · Source p. 353
 
 **When** — During campaign rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4806,11 +4713,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Currency](appendix-a-glossary.md#t.currency) · [Spend a retained resource bag during an activation](06-encounters.md#m.harvest_consume) · [Harvested resource](appendix-a-glossary.md#t.harvest_resource)
 
-`m.harvest_store` · Source pp. 353
-
 <a id="m.harvest_consume"></a>
 
 #### Spend a retained resource bag during an activation
+
+`m.harvest_consume` · Source p. 353
 
 **When** — During any activation after the unit has received the bag.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4825,11 +4732,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Resolve exposure after a harvest attempt](06-encounters.md#m.scenario_harvest_exposure) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Sell or store retained resources](06-encounters.md#m.harvest_store) · [Harvested resource](appendix-a-glossary.md#t.harvest_resource)
 
-`m.harvest_consume` · Source pp. 353
-
 <a id="m.harvest_experience"></a>
 
 #### Award participation, resource and ability experience
+
+`m.harvest_experience` · Source p. 353
 
 **When** — During campaign settlement and on the first successful ability use.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4840,11 +4747,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Draw the temporary ability from the encounter list](06-encounters.md#m.harvest_power)
 
-`m.harvest_experience` · Source pp. 353
-
 <a id="m.harvest_standing"></a>
 
 #### Award standing for participation and harvest yield
+
+`m.harvest_standing` · Source p. 353
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4855,11 +4762,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Collect a resource from a deposit](06-encounters.md#m.scenario_harvest_deposit) · [Harvested resource](appendix-a-glossary.md#t.harvest_resource)
 
-`m.harvest_standing` · Source pp. 353
-
 <a id="m.vault_setup"></a>
 
 #### Prepare the board and choose the two crews
+
+`m.vault_setup` · Source pp. 325, 326, 327, 354
 
 **When** — Before deploying the device or the crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4870,7 +4777,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Use ordinary setup and deployment for the selected board type. The side with the lower starting crew value may draw one extra random card per full 100 currency difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Neither the encounter nor the ordinary chosen-crew text specifies how to fill a crew if the eligible roster is smaller than the roll.
 
@@ -4882,15 +4789,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | value difference per extra | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Place default containers](06-encounters.md#m.default_containers) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves)
-
-`m.vault_setup` · Source pp. 325, 326, 327, 354
 
 <a id="m.vault_enter"></a>
 
 #### Move a crew unit through the opened objective door
+
+`m.vault_enter` · Source p. 354
 
 **When** — When a unit of either side moves off the battlefield through the device-opened route.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4912,11 +4817,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Open the extraction route](06-encounters.md#m.device_door) · [Release the default device](06-encounters.md#m.device_shutdown) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Test the terminal condition and compare entries](06-encounters.md#m.vault_end)
 
-`m.vault_enter` · Source pp. 354
-
 <a id="m.vault_markers"></a>
 
 #### Place the controlled device and the entry door
+
+`m.vault_markers` · Source p. 354
 
 **When** — After board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4925,7 +4830,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Place the entry door on that edge as close to its midpoint as placement permits. Place the device marker at the board centre.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source supplies no fallback if no edge qualifies or a door cannot be placed on the selected edge.
 
@@ -4935,15 +4840,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | edge selection | random among eligible |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Prepare the board and choose the two crews](06-encounters.md#m.vault_setup) · [Open the extraction route](06-encounters.md#m.device_door) · [Controllable device](appendix-a-glossary.md#t.activatable_device) · [Door](appendix-a-glossary.md#t.passage) · [Position](appendix-a-glossary.md#t.position)
-
-`m.vault_markers` · Source pp. 354
 
 <a id="m.vault_profile"></a>
 
 #### Apply the device ratings, loadout and suppression immunity
+
+`m.vault_profile` · Source pp. 59, 64, 66, 87, 88, 89, 354, 417
 
 **When** — When setting up this auxiliary or applying effects to it.  
 **Actor** — [Controllable device](appendix-a-glossary.md#t.activatable_device)
@@ -4952,23 +4855,16 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Use the default ratings and equipment parameters below. The device cannot gain suppression. Its ordinary protection succeeds on 4+ before modifiers. At short range its ranged item can remove a unit when reserve reaches zero. The item cannot reload once depleted. Its contact item uses both hands.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 4 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 5 |
-| [Strength](appendix-a-glossary.md#t.strength) | 5 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 5 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 5 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 6 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 3 |
-| [Command](appendix-a-glossary.md#t.command) | 12 |
-| [Composure](appendix-a-glossary.md#t.composure) | 2 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 10 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 6+ |
+| Contact accuracy | 4+ | Attacks | 3 |
+| Ranged accuracy | 5+ | Command | 12+ |
+| Strength | 5 | Composure | 2+ |
+| Resistance | 5 | Resolve | 6+ |
+| Wound reserve | 5 | Reasoning | 10+ |
 
 | Field | Value |
 | --- | --- |
@@ -4978,11 +4874,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Take temporary control of an inactive device](06-encounters.md#m.device_start) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Resolve one protection check](01-battle.md#m.impact_save) · [Convert injury dice to automatic removals at zero reserve](01-battle.md#m.profile_zero_reserve_casualty) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Reflex](appendix-a-glossary.md#t.reflex) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Command](appendix-a-glossary.md#t.command) · [Composure](appendix-a-glossary.md#t.composure) · [Resolve](appendix-a-glossary.md#t.resolve) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
-`m.vault_profile` · Source pp. 59, 64, 66, 87, 88, 89, 354, 417
-
 <a id="m.device_start"></a>
 
 #### Take temporary control of an inactive device
+
+`m.device_start` · Source pp. 26, 354, 417
 
 **When** — Set the initial state at battle start. An operator may attempt activation during its own activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5001,11 +4897,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Device control](appendix-a-glossary.md#r.device_control) · [Activation](appendix-a-glossary.md#t.activation) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Release the default device](06-encounters.md#m.device_shutdown)
 
-`m.device_start` · Source pp. 26, 354, 417
-
 <a id="m.device_shutdown"></a>
 
 #### Release the default device
+
+`m.device_shutdown` · Source pp. 354, 417
 
 **When** — In the final phase of the round.  
 **Actor** — [Controllable device](appendix-a-glossary.md#t.activatable_device)
@@ -5016,11 +4912,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Device control](appendix-a-glossary.md#r.device_control) · [Round](appendix-a-glossary.md#t.round)
 
-`m.device_shutdown` · Source pp. 354, 417
-
 <a id="m.device_door"></a>
 
 #### Open the extraction route
+
+`m.device_door` · Source pp. 26, 354
 
 **When** — When the controlled device activates in the vault-entry scenario.  
 **Actor** — [Controllable device](appendix-a-glossary.md#t.activatable_device)
@@ -5037,11 +4933,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Take temporary control of an inactive device](06-encounters.md#m.device_start) · [Scenario](appendix-a-glossary.md#t.scenario) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.device_door` · Source pp. 26, 354
-
 <a id="m.vault_end"></a>
 
 #### Test the terminal condition and compare entries
+
+`m.vault_end` · Source p. 354
 
 **When** — At round end, or when one side voluntarily fails side morale and flees.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -5050,9 +4946,9 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — End when one side has no units left under the scenario’s end test. The side with more entries wins, and equal entries including zero give a draw. A side whose opponent voluntarily withdraws wins immediately regardless of entries.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 354 describes units inside the area as off-board but includes them in the empty-board sentence. If treating them as absent versus present changes whether the encounter ends, the timing remains unresolved unless participants supply an interpretation.
+- Source p. 354 describes units inside the area as off-board but includes them in the empty-board sentence. If treating them as absent versus present changes whether the encounter ends, the timing remains unresolved unless participants supply an interpretation.
 - During temporary control the device acts as a member of the controlling side, but the text does not say explicitly whether an auxiliary counts as that side’s unit for the end test. Supply the applicable counted crew state.
 
 | Field | Value |
@@ -5062,15 +4958,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | voluntary withdrawal | opponent wins |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Move a crew unit through the opened objective door](06-encounters.md#m.vault_enter) · [Take temporary control of an inactive device](06-encounters.md#m.device_start) · [Battle](appendix-a-glossary.md#t.battle) · [Flight](appendix-a-glossary.md#t.flight) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.vault_end` · Source pp. 354
 
 <a id="m.vault_income"></a>
 
 #### Pay for entries and eligible survivors after opponent withdrawal
+
+`m.vault_income` · Source p. 354
 
 **When** — When settling entry rewards or the voluntary-withdrawal award.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5092,11 +4986,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Move a crew unit through the opened objective door](06-encounters.md#m.vault_enter) · [Test the terminal condition and compare entries](06-encounters.md#m.vault_end) · [Currency](appendix-a-glossary.md#t.currency) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.vault_income` · Source pp. 354
-
 <a id="m.vault_experience"></a>
 
 #### Award crew and device-removal experience
+
+`m.vault_experience` · Source p. 354
 
 **When** — When settling campaign experience after the encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5105,7 +4999,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Gain one experience for participating and one more for having entered the objective area. A unit credited with removing a device earns a further D3 experience in refereed play.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The referee may introduce multiple devices. The experience clause does not state whether one unit removing multiple devices takes D3 once or once per device. Both bonus counts are preserved when they differ.
 
@@ -5116,15 +5010,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | refereed removal die sides | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Move a crew unit through the opened objective door](06-encounters.md#m.vault_enter) · [Apply the device ratings, loadout and suppression immunity](06-encounters.md#m.vault_profile) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.vault_experience` · Source pp. 354
 
 <a id="m.vault_standing"></a>
 
 #### Award attendance and a strict entry lead
+
+`m.vault_standing` · Source p. 354
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5145,11 +5037,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Move a crew unit through the opened objective door](06-encounters.md#m.vault_enter) · [Test the terminal condition and compare entries](06-encounters.md#m.vault_end) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.vault_standing` · Source pp. 354
-
 <a id="m.protected_setup"></a>
 
 #### Prepare an encounter with a protected defender
+
+`m.protected_setup` · Source pp. 325, 326, 327, 355
 
 **When** — Before selecting crews and deploying.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5162,7 +5054,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — The attacker may choose two cards and the defender draws two at random. The lower-value crew may also draw one random card per full 100 difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No value is supplied for the additional protected unit. Use the supplied starting crew totals. No encounter-specific tile count is given.
 
@@ -5173,15 +5065,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | extra card interval | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves)
-
-`m.protected_setup` · Source pp. 325, 326, 327, 355
 
 <a id="m.protected_crews"></a>
 
 #### Select unequal crews and add one protected member
+
+`m.protected_crews` · Source pp. 326, 355
 
 **When** — During crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5208,11 +5098,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Assign the protected member its profile and equipment](06-encounters.md#m.protected_profile)
 
-`m.protected_crews` · Source pp. 326, 355
-
 <a id="m.protected_result"></a>
 
 #### End play on extraction, loss or an empty side
+
+`m.protected_result` · Source p. 355
 
 **When** — Immediately on extraction or casualty removal of the protected unit, on voluntary defending withdrawal and flight, or at round end.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -5229,11 +5119,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Attempt an increasingly likely extraction](06-encounters.md#m.protected_extract) · [Select unequal crews and add one protected member](06-encounters.md#m.protected_crews) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.protected_result` · Source pp. 355
-
 <a id="m.protected_profile"></a>
 
 #### Assign the protected member its profile and equipment
+
+`m.protected_profile` · Source pp. 55, 67, 68, 87, 88, 355
 
 **When** — For the duration of the encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5249,23 +5139,16 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 - The displacement device uses the usual field rules, including the unsupported-strength exclusion and its movement and landing consequences.
 - The one-handed item provides at most one contact attack. Its range accuracy bonus applies only to ranged attacks.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 4 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 5 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 2 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 6 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 7 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 7 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
@@ -5276,11 +5159,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Profile](appendix-a-glossary.md#t.profile) · [Choose alternate field protection](01-battle.md#m.field_select) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Test displacement hazards](01-battle.md#m.field_landing) · [Determine range band](01-battle.md#m.shot_range) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Select contact attacks](01-battle.md#m.contact_select)
 
-`m.protected_profile` · Source pp. 55, 67, 68, 87, 88, 355
-
 <a id="m.protected_extract"></a>
 
 #### Attempt an increasingly likely extraction
+
+`m.protected_extract` · Source pp. 10, 355
 
 **When** — In a final phase after the protected unit has reached the required edge.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5304,11 +5187,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [End play on extraction, loss or an empty side](06-encounters.md#m.protected_result) · [Assign the protected member its profile and equipment](06-encounters.md#m.protected_profile)
 
-`m.protected_extract` · Source pp. 10, 355
-
 <a id="m.protected_moderator"></a>
 
 #### Choose a moderator-controlled protection team
+
+`m.protected_moderator` · Source pp. 266, 355
 
 **When** — During preparation of the optional moderated encounter.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -5317,11 +5200,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Choice** — The moderator controls the protected member. Create an organised escort using the general moderated roster guidance, or choose a small group of elite hired guards.
 
-**Result** — For the organised option, p266 suggests an existing roster, an independent-play budget comparable to the opposition or higher for greater difficulty, equipment from appropriate lists and suitable skills. Use the attached guards to protect the objective unit.
+**Result** — For the organised option, Source p. 266 suggests an existing roster, an independent-play budget comparable to the opposition or higher for greater difficulty, equipment from appropriate lists and suitable skills. Use the attached guards to protect the objective unit.
 
 **Exceptions and limits**
 
-- The elite alternative has no fixed team size, ratings or budget on p355.
+- The elite alternative has no fixed team size, ratings or budget on Source p. 355.
 
 | Field | Value |
 | --- | --- |
@@ -5330,11 +5213,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Assign the protected member its profile and equipment](06-encounters.md#m.protected_profile)
 
-`m.protected_moderator` · Source pp. 266, 355
-
 <a id="m.protected_reserves"></a>
 
 #### Draw one attacking reserve from the second round onward
+
+`m.protected_reserves` · Source pp. 327, 355
 
 **When** — At the end of each final phase from the second round.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5357,11 +5240,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Select unequal crews and add one protected member](06-encounters.md#m.protected_crews)
 
-`m.protected_reserves` · Source pp. 327, 355
-
 <a id="m.protected_income"></a>
 
 #### Award currency for causing the protected objective outcome
+
+`m.protected_income` · Source pp. 325, 355
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5384,11 +5267,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [End play on extraction, loss or an empty side](06-encounters.md#m.protected_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.protected_income` · Source pp. 325, 355
-
 <a id="m.protected_experience"></a>
 
 #### Credit participation and the individual causing removal
+
+`m.protected_experience` · Source p. 355
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5411,11 +5294,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [End play on extraction, loss or an empty side](06-encounters.md#m.protected_result) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.protected_experience` · Source pp. 355
-
 <a id="m.protected_standing"></a>
 
 #### Adjust standing for the objective and failed side morale
+
+`m.protected_standing` · Source p. 355
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5438,11 +5321,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [End play on extraction, loss or an empty side](06-encounters.md#m.protected_result) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
 
-`m.protected_standing` · Source pp. 355
-
 <a id="m.injured_search_cards"></a>
 
 #### Assign tactical choices and draws in the recovery encounter
+
+`m.injured_search_cards` · Source p. 356
 
 **When** — Before the injured-unit recovery battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5462,11 +5345,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
 
-`m.injured_search_cards` · Source pp. 356
-
 <a id="m.injured_search_setup"></a>
 
 #### Assign roles and prepare the recovery encounter board
+
+`m.injured_search_setup` · Source pp. 10, 325, 327, 356
 
 **When** — At setup of the injured-unit recovery encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5477,11 +5360,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Place the injured objective and suspend ordinary recovery](06-encounters.md#m.injured_search_state)
 
-`m.injured_search_setup` · Source pp. 10, 325, 327, 356
-
 <a id="m.injured_search_crews"></a>
 
 #### Draw the injured member before the rest of the crews
+
+`m.injured_search_crews` · Source pp. 326, 356
 
 **When** — Before deploying sides in the recovery encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5498,11 +5381,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Line member](appendix-a-glossary.md#t.line_member) · [Trainee](appendix-a-glossary.md#t.trainee) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.injured_search_crews` · Source pp. 326, 356
-
 <a id="m.injured_search_state"></a>
 
 #### Place the injured objective and suspend ordinary recovery
+
+`m.injured_search_state` · Source pp. 21, 22, 356
 
 **When** — At deployment and throughout the recovery encounter while the objective remains present.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5521,11 +5404,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Move while prone](01-battle.md#m.prone_crawl) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Roll for end-of-round recovery](01-battle.md#m.recovery_roll) · [Position](appendix-a-glossary.md#t.position)
 
-`m.injured_search_state` · Source pp. 21, 22, 356
-
 <a id="m.injured_search_carry"></a>
 
 #### Move a friendly unit together with the injured objective
+
+`m.injured_search_carry` · Source p. 356
 
 **When** — On activation of an ally of the injured unit.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5548,11 +5431,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Double action](appendix-a-glossary.md#t.double_action) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Place the injured objective and suspend ordinary recovery](06-encounters.md#m.injured_search_state)
 
-`m.injured_search_carry` · Source pp. 356
-
 <a id="m.injured_search_exit"></a>
 
 #### Allow the injured objective to leave at its own activation
+
+`m.injured_search_exit` · Source pp. 356–357
 
 **When** — At the start of the injured unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5563,7 +5446,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — If elected, mark the unit escaped and end the battle.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The description also mentions the unit being carried off the board. It gives no separate permission window or edge test for crossing during the carrier’s own move.
 
@@ -5572,15 +5455,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | exit distance in | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Move a friendly unit together with the injured objective](06-encounters.md#m.injured_search_carry) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [End the recovery encounter on objective removal, escape or absence](06-encounters.md#m.injured_search_result)
-
-`m.injured_search_exit` · Source pp. 356, 357
 
 <a id="m.injured_search_profile"></a>
 
 #### Use the standard independent unit profile
+
+`m.injured_search_profile` · Source p. 356
 
 **When** — When creating standard external units for the recovery encounter.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -5591,19 +5472,29 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 - An organizer may introduce independent units with another supplied profile.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 6+ | Command | 9+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 1 | Reasoning | 11+ |
+
 | Field | Value |
 | --- | --- |
-| profile | movement allowance = 6 · contact accuracy = 5 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attack count = 1 · command = 9 · composure = 7 · resolve = 9 · reasoning = 11 |
 | contact item | unarmed |
 
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Profile](appendix-a-glossary.md#t.profile) · [Select contact attacks](01-battle.md#m.contact_select) · [Apply optional organizer control, hidden markers or defending roster](06-encounters.md#m.injured_search_organizer)
 
-`m.injured_search_profile` · Source pp. 356
-
 <a id="m.injured_search_place"></a>
 
 #### Place independent units after both crews
+
+`m.injured_search_place` · Source p. 356
 
 **When** — After both sides and the injured objective are deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5624,11 +5515,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Use the standard independent unit profile](06-encounters.md#m.injured_search_profile) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Position](appendix-a-glossary.md#t.position) · [Apply optional organizer control, hidden markers or defending roster](06-encounters.md#m.injured_search_organizer)
 
-`m.injured_search_place` · Source pp. 356
-
 <a id="m.injured_search_moves"></a>
 
 #### Alternate control of independent-unit movement
+
+`m.injured_search_moves` · Source p. 356
 
 **When** — During each final phase of the recovery encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5649,11 +5540,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Resolve an independent unit’s contact and retreat](06-encounters.md#m.injured_search_contact) · [Apply optional organizer control, hidden markers or defending roster](06-encounters.md#m.injured_search_organizer)
 
-`m.injured_search_moves` · Source pp. 356
-
 <a id="m.injured_search_contact"></a>
 
 #### Resolve an independent unit’s contact and retreat
+
+`m.injured_search_contact` · Source p. 356
 
 **When** — When an external unit ends its movement touching a unit.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -5670,11 +5561,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Engagement](appendix-a-glossary.md#t.contact) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Reaction attack](appendix-a-glossary.md#t.reaction) · [Select contact attacks](01-battle.md#m.contact_select) · [Use the standard independent unit profile](06-encounters.md#m.injured_search_profile)
 
-`m.injured_search_contact` · Source pp. 356
-
 <a id="m.injured_search_reserve_position"></a>
 
 #### Place each arrival clear of attacking units
+
+`m.injured_search_reserve_position` · Source p. 356
 
 **When** — As a reserve arrives in the recovery encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5698,11 +5589,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Draw reserves for both sides starting in round two](06-encounters.md#m.injured_search_reserves) · [Position](appendix-a-glossary.md#t.position) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy)
 
-`m.injured_search_reserve_position` · Source pp. 356
-
 <a id="m.injured_search_reserves"></a>
 
 #### Draw reserves for both sides starting in round two
+
+`m.injured_search_reserves` · Source p. 356
 
 **When** — In each final phase from round two onward.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5719,18 +5610,18 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Draw the injured member before the rest of the crews](06-encounters.md#m.injured_search_crews) · [Place each arrival clear of attacking units](06-encounters.md#m.injured_search_reserve_position) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.injured_search_reserves` · Source pp. 356
-
 <a id="m.injured_search_organizer"></a>
 
 #### Apply optional organizer control, hidden markers or defending roster
+
+`m.injured_search_organizer` · Source pp. 125, 356
 
 **When** — At setup and on approaches to concealed independent units in an organized recovery encounter.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
 **Applies when** — The participants use the organizer variant.
 
-**Choice** — The organizer may control the external units or supply alternatives, place them anywhere on the board, and conceal their identities behind position tokens. Alternatively the organizer may play the defender and optionally use the roster pattern referenced on page 125.
+**Choice** — The organizer may control the external units or supply alternatives, place them anywhere on the board, and conceal their identities behind position tokens. Alternatively the organizer may play the defender and optionally use the roster pattern referenced on Source p. 125.
 
 **Result** — For concealed units keep the position public and reveal the identity when the unit comes within 3 inches of a unit. Ordinary control, placement and profiles apply where their options are unused.
 
@@ -5741,11 +5632,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Roster](appendix-a-glossary.md#t.roster) · [Allow a moderator to control scenario elements](05-standalone.md#m.event_moderated_play) · [Place independent units after both crews](06-encounters.md#m.injured_search_place)
 
-`m.injured_search_organizer` · Source pp. 125, 356
-
 <a id="m.minor_ordinary_profile"></a>
 
 #### Select one of six ordinary minor independent-unit profiles
+
+`m.minor_ordinary_profile` · Source pp. 45, 64, 85, 86, 88, 91, 92, 356, 408, 409
 
 **When** — When an encounter calls for a minor independent unit or another permitted substitute.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5754,36 +5645,86 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Use the selected row’s twelve ratings, listed attack options, protection and listed abilities. The unarmed row uses ordinary unarmed attacks. The concealed-deployment row has 4+ normal protection and uses the exposed-target accuracy skill. The converter may attack unarmed or use a club profile, including an item used as a club. The evasive row has an intrinsic 4+ save immune to penetration. The second armoured row has 5+ normal protection. The guardian can accompany a bystander as that unit’s linked companion.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- A null ranged rating denotes the printed dash. Fixed strength and user strength are kept distinct. The concealed-deployment row’s attack uses engagement range and lists only the extra-damage trait; its trait cell does not explicitly list the qualifying contact property. The generic row also has the small-target rule here, beyond its profile on page 356.
+- A null ranged rating denotes the printed dash. Fixed strength and user strength are kept distinct. The concealed-deployment row’s attack uses engagement range and lists only the extra-damage trait; its trait cell does not explicitly list the qualifying contact property. The generic row also has the small-target rule here, beyond its profile on Source p. 356.
 
-**profiles**
+| Source p. | Profile | Move (inches) | Contact | Ranged | Strength | Resistance | Wounds | Reflex | Attacks | Command | Composure | Resolve | Reasoning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 408 | Generic unarmed | 6 | 5+ | 6+ | 3 | 3 | 1 | 3+ | 1 | 9+ | 7+ | 9+ | 11+ |
+| 408 | Armoured infiltrator | 4 | 4+ | 6+ | 3 | 4 | 2 | 3+ | 3 | 5+ | 7+ | 9+ | 11+ |
+| 408 | Resilient converter | 2D6 | 5+ | 6+ | 3 | 3 | 1 | 6+ | 1 | 12+ | 4+ | 6+ | 12+ |
+| 409 | Evasive contact | 6 | 4+ | — | 3 | 3 | 1 | 3+ | 1 | 10+ | 8+ | 10+ | 9+ |
+| 409 | Armoured contact | 4 | 3+ | — | 4 | 4 | 2 | 6+ | 2 | 8+ | 6+ | 7+ | 11+ |
+| 409 | Linked guardian | 5 | 3+ | — | 3 | 3 | 2 | 6+ | 2 | 8+ | 6+ | 7+ | 11+ |
 
-| Entry | Ratings | Attack options | Rules | Protection threshold | Protection ignores penetration |
-| --- | --- | --- | --- | --- | --- |
-| generic unarmed | movement allowance = 6 · contact accuracy = 5 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attack count = 1 · command = 9 · composure = 7 · resolve = 9 · reasoning = 11 | unarmed = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 0 · damage = 1 · supply threshold = — · traits = ∅ | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) | — | No |
-| armoured infiltrator | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 6 · strength = 3 · resistance = 4 · reserve points = 2 · reflex = 3 · attack count = 3 · command = 5 · composure = 7 · resolve = 9 · reasoning = 11 | fixed contact = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = 3 · penetration = 0 · damage = 1 · supply threshold = — · traits = six wound damage | [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment), [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) | 4 | No |
-| resilient converter | movement allowance = 2D6 · contact accuracy = 5 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 6 · attack count = 1 · command = 12 · composure = 4 · resolve = 6 · reasoning = 12 | impact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 1 · damage = 2 · supply threshold = — · traits = contact · unarmed = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 0 · damage = 1 · supply threshold = — · traits = ∅ | [Move the resilient independent unit](07-independent-units.md#m.random_contact_move), [Apply the resilient injury override](07-independent-units.md#m.replacement_injury), [Restore the resilient unit](07-independent-units.md#m.replacement_recovery), [Replace a defeated enemy](07-independent-units.md#m.end_conversion) | — | No |
-| evasive contact | movement allowance = 6 · contact accuracy = 4 · ranged accuracy = — · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attack count = 1 · command = 10 · composure = 8 · resolve = 10 · reasoning = 9 | fixed contact = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = 3 · penetration = 0 · damage = 1 · supply threshold = — · traits = contact, outside arc strength | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) | 4 | Yes |
-| armoured contact | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = — · strength = 4 · resistance = 4 · reserve points = 2 · reflex = 6 · attack count = 2 · command = 8 · composure = 6 · resolve = 7 · reasoning = 11 | contact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = -1 · damage = 1 · supply threshold = — · traits = contact, six wound damage | ∅ | 5 | No |
-| linked guardian | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = — · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 6 · attack count = 2 · command = 8 · composure = 6 · resolve = 7 · reasoning = 11 | contact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = -2 · damage = 1 · supply threshold = — · traits = unarmed reactions on six, contact | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target), [Protect an attached unit’s owner](07-independent-units.md#m.guardian_block), [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) | — | No |
-
+**Generic unarmed · attacks and protection**
 
 | Field | Value |
 | --- | --- |
-| source order | 408 = generic unarmed, armoured infiltrator, resilient converter · 409 = evasive contact, armoured contact, linked guardian |
+| attack options | unarmed = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 0 · damage = 1 · supply threshold = — · traits = ∅ |
+| rules | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) |
+| protection threshold | — |
+| protection ignores penetration | No |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
+**Armoured infiltrator · attacks and protection**
+
+| Field | Value |
+| --- | --- |
+| attack options | fixed contact = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = 3 · penetration = 0 · damage = 1 · supply threshold = — · traits = six wound damage |
+| rules | [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment), [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) |
+| protection threshold | 4 |
+| protection ignores penetration | No |
+
+
+**Resilient converter · attacks and protection**
+
+| Field | Value |
+| --- | --- |
+| attack options | impact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 1 · damage = 2 · supply threshold = — · traits = contact · unarmed = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = 0 · damage = 1 · supply threshold = — · traits = ∅ |
+| rules | [Move the resilient independent unit](07-independent-units.md#m.random_contact_move), [Apply the resilient injury override](07-independent-units.md#m.replacement_injury), [Restore the resilient unit](07-independent-units.md#m.replacement_recovery), [Replace a defeated enemy](07-independent-units.md#m.end_conversion) |
+| protection threshold | — |
+| protection ignores penetration | No |
+
+
+**Evasive contact · attacks and protection**
+
+| Field | Value |
+| --- | --- |
+| attack options | fixed contact = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = 3 · penetration = 0 · damage = 1 · supply threshold = — · traits = contact, outside arc strength |
+| rules | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) |
+| protection threshold | 4 |
+| protection ignores penetration | Yes |
+
+
+**Armoured contact · attacks and protection**
+
+| Field | Value |
+| --- | --- |
+| attack options | contact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = -1 · damage = 1 · supply threshold = — · traits = contact, six wound damage |
+| rules | ∅ |
+| protection threshold | 5 |
+| protection ignores penetration | No |
+
+
+**Linked guardian · attacks and protection**
+
+| Field | Value |
+| --- | --- |
+| attack options | contact item = short range = — · long range = engagement · short accuracy = — · long accuracy = — · strength = user · penetration = -2 · damage = 1 · supply threshold = — · traits = unarmed reactions on six, contact |
+| rules | [Apply a small-unit target profile](07-independent-units.md#m.small_external_target), [Protect an attached unit’s owner](07-independent-units.md#m.guardian_block), [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) |
+| protection threshold | — |
+| protection ignores penetration | No |
+
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Profile](appendix-a-glossary.md#t.profile) · [Attack profile](appendix-a-glossary.md#t.attack_profile) · [Linked unit](appendix-a-glossary.md#t.linked_companion) · [Use the standard independent unit profile](06-encounters.md#m.injured_search_profile) · [Select contact attacks](01-battle.md#m.contact_select) · [Apply a small-unit target profile](07-independent-units.md#m.small_external_target) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Adjust attack strength from outside a target’s forward arc](01-battle.md#m.property_rear_strength) · [Limit a recipient’s reaction equipment](01-battle.md#m.reaction_equipment_trait) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Protect an attached unit’s owner](07-independent-units.md#m.guardian_block) · [Move the resilient independent unit](07-independent-units.md#m.random_contact_move) · [Apply the resilient injury override](07-independent-units.md#m.replacement_injury) · [Restore the resilient unit](07-independent-units.md#m.replacement_recovery) · [Replace a defeated enemy](07-independent-units.md#m.end_conversion) · [Resolve the anti-vegetation profile against two special target types](01-battle.md#m.property_special_target_damage)
-
-`m.minor_ordinary_profile` · Source pp. 45, 64, 85, 86, 88, 91, 92, 356, 408, 409
 
 <a id="m.injured_search_result"></a>
 
 #### End the recovery encounter on objective removal, escape or absence
+
+`m.injured_search_result` · Source p. 357
 
 **When** — At objective removal or escape, or at the end of a round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -5798,11 +5739,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Casualty removal](appendix-a-glossary.md#t.casualty) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Allow the injured objective to leave at its own activation](06-encounters.md#m.injured_search_exit) · [Test for an empty side](06-encounters.md#m.presence_end)
 
-`m.injured_search_result` · Source pp. 357
-
 <a id="m.injured_search_experience"></a>
 
 #### Award participation and the individual removal bonus
+
+`m.injured_search_experience` · Source p. 357
 
 **When** — During campaign experience settlement after the recovery encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5817,11 +5758,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [End the recovery encounter on objective removal, escape or absence](06-encounters.md#m.injured_search_result)
 
-`m.injured_search_experience` · Source pp. 357
-
 <a id="m.injured_search_standing"></a>
 
 #### Settle standing for retrieval, credited removal and morale
+
+`m.injured_search_standing` · Source p. 357
 
 **When** — During campaign standing settlement after the recovery encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5843,11 +5784,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test) · [End the recovery encounter on objective removal, escape or absence](06-encounters.md#m.injured_search_result)
 
-`m.injured_search_standing` · Source pp. 357
-
 <a id="m.infiltrator_setup"></a>
 
 #### Prepare the concealed-unit encounter
+
+`m.infiltrator_setup` · Source pp. 325, 326, 327, 358
 
 **When** — Before deploying for the concealed-unit encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5866,11 +5807,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal)
 
-`m.infiltrator_setup` · Source pp. 325, 326, 327, 358
-
 <a id="m.infiltrator_reveal"></a>
 
 #### Reveal a hidden independent unit
+
+`m.infiltrator_reveal` · Source pp. 358, 417
 
 **When** — When a unit suffers a wound from an item hit whose damage entry is other than a dash, before the concealed unit appears.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5887,25 +5828,31 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Apply numeric damage](01-battle.md#m.impact_damage) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Removed](appendix-a-glossary.md#t.removed)
 
-`m.infiltrator_reveal` · Source pp. 358, 417
-
 <a id="m.infiltrator_profile"></a>
 
 #### Instantiate the revealed independent unit
+
+`m.infiltrator_profile` · Source pp. 66, 68, 91, 95, 358, 417
 
 **When** — When a host is replaced with the independent unit.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
 **Result** — Use the listed twelve ratings, two accuracy-enhanced sidearms, a ranged item with expendable special ammunition, an area item and a penetrating item. Equip a displacement field and rigid protection. Apply the repeatable shot, paired sidearms and unarmed defence skills.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 358 leaves the grade of rigid protection unnamed. The detailed profile on page 417 specifies the lighter version with a 4+ ordinary save and supplies the numerical ranged profiles. The short-range sidearm bonus in that table already includes the attachment.
+- Source p. 358 leaves the grade of rigid protection unnamed. The detailed profile on Source p. 417 specifies the lighter version with a 4+ ordinary save and supplies the numerical ranged profiles. The short-range sidearm bonus in that table already includes the attachment.
 
-| Field | Value |
-| --- | --- |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 2 · strength = 4 · resistance = 5 · reserve points = 3 · reflex = 4 · attack count = 3 · command = 8 · composure = 3 · resolve = 5 · reasoning = 8 |
+**Unit profile**
 
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 2+ | Command | 8+ |
+| Strength | 4 | Composure | 3+ |
+| Resistance | 5 | Resolve | 5+ |
+| Wound reserve | 3 | Reasoning | 8+ |
 
 **ranged items from entity reference**
 
@@ -5923,20 +5870,18 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | encounter grade | unspecified |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Profile](appendix-a-glossary.md#t.profile) · [Attack profile](appendix-a-glossary.md#t.attack_profile) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Change the shot action class](01-battle.md#m.skill_repeat_shot) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Remove a failed special supply profile](01-battle.md#m.profile_expendable_stock) · [Resolve marker recipients](01-battle.md#m.area_recipients)
-
-`m.infiltrator_profile` · Source pp. 66, 68, 91, 95, 358, 417
 
 <a id="m.infiltrator_encounter_injury"></a>
 
 #### Use the encounter version of independent-unit injury and recovery
 
+`m.infiltrator_encounter_injury` · Source pp. 7, 358, 417
+
 **When** — When the revealed unit takes injury, faces a finishing action or reaches final-phase recovery in this encounter.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-**Applies when** — Use the encounter text on page 358.
+**Applies when** — Use the encounter text on Source p. 358.
 
 **Check** — While incapacitated and above zero resistance, roll a D6 against current resistance instead of rolling an injury die. A result at or below that value succeeds.
 
@@ -5944,7 +5889,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Exceptions and limits**
 
-- The independent profile on page 417 explicitly ignores prior minor injuries for the recovery roll. This encounter text omits that exception. Both versions use the actual zero-resistance limit.
+- The independent profile on Source p. 417 explicitly ignores prior minor injuries for the recovery roll. This encounter text omits that exception. Both versions use the actual zero-resistance limit.
 
 | Field | Value |
 | --- | --- |
@@ -5955,11 +5900,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Override infiltrator injury and recovery](07-independent-units.md#m.infiltrator_recovery) · [Move while prone](01-battle.md#m.prone_crawl) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Resistance](appendix-a-glossary.md#t.resistance)
 
-`m.infiltrator_encounter_injury` · Source pp. 7, 358, 417
-
 <a id="m.infiltrator_result"></a>
 
 #### End the concealed-unit battle and identify the destroyer
+
+`m.infiltrator_result` · Source pp. 358–359
 
 **When** — At the end of each round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -5968,7 +5913,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Either event ends the battle. Award victory to the participant who destroyed the independent unit. If neither participant destroyed it, record a draw.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A hidden unit that has never appeared has not been removed. Departure under the exit directive alone supplies no destroyer. The organizer alternative can reveal three units, but the source gives no replacement ending or victory rule for several removals or competing destroyers.
 
@@ -5978,15 +5923,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | winner | credited destroyer |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal) · [Execute an exit directive](06-encounters.md#m.infiltrator_extract) · [Create the optional concealed-host force](06-encounters.md#m.infiltrator_organizer_force) · [Round](appendix-a-glossary.md#t.round)
-
-`m.infiltrator_result` · Source pp. 358, 359
 
 <a id="m.infiltrator_directive"></a>
 
 #### Assign the infiltrator’s objective
+
+`m.infiltrator_directive` · Source pp. 358, 417, 418
 
 **When** — When the infiltrator first appears.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6003,11 +5946,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal) · [Priority marker](appendix-a-glossary.md#t.order_marker) · [Commander](appendix-a-glossary.md#t.commander) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.infiltrator_directive` · Source pp. 358, 417, 418
-
 <a id="m.infiltrator_attack"></a>
 
 #### Execute an attack directive
+
+`m.infiltrator_attack` · Source pp. 358, 418
 
 **When** — During an infiltrator activation under the general or commander-only directive.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -6024,11 +5967,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Assign the infiltrator’s objective](06-encounters.md#m.infiltrator_directive) · [Select the target by priority](01-battle.md#m.shot_priority) · [Engagement](appendix-a-glossary.md#t.contact) · [Commander](appendix-a-glossary.md#t.commander)
 
-`m.infiltrator_attack` · Source pp. 358, 418
-
 <a id="m.infiltrator_extract"></a>
 
 #### Execute an exit directive
+
+`m.infiltrator_extract` · Source pp. 358, 418
 
 **When** — When revealed with the exit directive and during each later activation.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -6045,11 +5988,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Assign the infiltrator’s objective](06-encounters.md#m.infiltrator_directive) · [Execute an attack directive](06-encounters.md#m.infiltrator_attack) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.infiltrator_extract` · Source pp. 358, 418
-
 <a id="m.infiltrator_organizer_force"></a>
 
 #### Create the optional concealed-host force
+
+`m.infiltrator_organizer_force` · Source p. 359
 
 **When** — During setup when an organizer runs the multi-host alternative.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6068,11 +6011,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Bystander](appendix-a-glossary.md#t.bystander) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Replace a removed host with another independent unit](06-encounters.md#m.infiltrator_host_reveal) · [Check attack permission at host activation](06-encounters.md#m.infiltrator_host_actions)
 
-`m.infiltrator_organizer_force` · Source pp. 359
-
 <a id="m.infiltrator_host_reveal"></a>
 
 #### Replace a removed host with another independent unit
+
+`m.infiltrator_host_reveal` · Source pp. 358–359
 
 **When** — When a host becomes a casualty in the organizer alternative.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6095,11 +6038,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal) · [Assign the infiltrator’s objective](06-encounters.md#m.infiltrator_directive) · [Create the optional concealed-host force](06-encounters.md#m.infiltrator_organizer_force) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.infiltrator_host_reveal` · Source pp. 358, 359
-
 <a id="m.infiltrator_host_actions"></a>
 
 #### Check attack permission at host activation
+
+`m.infiltrator_host_actions` · Source p. 359
 
 **When** — At the beginning of a host’s activation in the organizer alternative.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6115,11 +6058,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Replace a removed host with another independent unit](06-encounters.md#m.infiltrator_host_reveal) · [Action](appendix-a-glossary.md#t.action) · [Activation](appendix-a-glossary.md#t.activation) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.infiltrator_host_actions` · Source pp. 359
-
 <a id="m.infiltrator_income"></a>
 
 #### Pay currency to the side delivering the finishing action
+
+`m.infiltrator_income` · Source pp. 325, 359
 
 **When** — During campaign settlement after the concealed-unit battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6141,11 +6084,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [End the concealed-unit battle and identify the destroyer](06-encounters.md#m.infiltrator_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.infiltrator_income` · Source pp. 325, 359
-
 <a id="m.infiltrator_experience"></a>
 
 #### Award experience for participation and wounding the independent unit
+
+`m.infiltrator_experience` · Source p. 359
 
 **When** — During campaign experience settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6162,11 +6105,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Wounding hit](appendix-a-glossary.md#t.wounding_hit) · [Reveal a hidden independent unit](06-encounters.md#m.infiltrator_reveal)
 
-`m.infiltrator_experience` · Source pp. 359
-
 <a id="m.infiltrator_standing"></a>
 
 #### Settle finishing-action standing and morale losses
+
+`m.infiltrator_standing` · Source p. 359
 
 **When** — During campaign standing settlement after the concealed-unit battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6183,11 +6126,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.infiltrator_standing` · Source pp. 359
-
 <a id="m.leader_encounter_crews"></a>
 
 #### Choose attackers and add a commander to the sampled defence
+
+`m.leader_encounter_crews` · Source p. 360
 
 **When** — Before deployment on the ordinary board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6198,17 +6141,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Roll D3 + 5 per side. Draw the indicated number of other defenders randomly.
 
-**Result** — Include the defending commander in addition to the sampled units. Set aside the remaining defenders as reserves. Apply ordinary role assignment and give the sides the asymmetric crew-value card allocation.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Include the defending commander in addition to the sampled units. Set aside the remaining defenders as reserves. Apply ordinary role assignment and give the sides the asymmetric crew-value card allocation.
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Commander](appendix-a-glossary.md#t.commander)
-
-`m.leader_encounter_crews` · Source pp. 360
 
 <a id="m.leader_encounter_placement"></a>
 
 #### Place the commander and supporting units
+
+`m.leader_encounter_placement` · Source p. 360
 
 **When** — During deployment, defender first.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6223,11 +6164,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose attackers and add a commander to the sampled defence](06-encounters.md#m.leader_encounter_crews) · [Measure a distance](01-battle.md#m.distance)
 
-`m.leader_encounter_placement` · Source pp. 360
-
 <a id="m.leader_encounter_opening"></a>
 
 #### Assign opening priority and restrict defending actions
+
+`m.leader_encounter_opening` · Source p. 360
 
 **When** — At opening priority and throughout the first round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -6238,11 +6179,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Determine first side](01-battle.md#m.priority_duel) · [Spend the activation allowance](01-battle.md#m.action_budget)
 
-`m.leader_encounter_opening` · Source pp. 360
-
 <a id="m.leader_encounter_arrivals"></a>
 
 #### Schedule the single reserve from round two
+
+`m.leader_encounter_arrivals` · Source p. 360
 
 **When** — In the final phase of round two and every round thereafter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6251,17 +6192,15 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Check** — Randomly draw one reserve.
 
-**Result** — The arrival clause names the attacking side. Setup only forms a defending reserve, and the surrounding account describes defenders arriving. Record which reading applies before choosing the deck. Use ordinary reserve placement.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The arrival clause names the attacking side. Setup only forms a defending reserve, and the surrounding account describes defenders arriving. Record which reading applies before choosing the deck. Use ordinary reserve placement.
 
 **Related rules** — [Choose attackers and add a commander to the sampled defence](06-encounters.md#m.leader_encounter_crews) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy)
-
-`m.leader_encounter_arrivals` · Source pp. 360
 
 <a id="m.leader_encounter_ending"></a>
 
 #### Check the commander’s condition at battle end
+
+`m.leader_encounter_ending` · Source p. 360
 
 **When** — At round end when either side has no units present.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -6272,11 +6211,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Round](appendix-a-glossary.md#t.round)
 
-`m.leader_encounter_ending` · Source pp. 360
-
 <a id="m.leader_encounter_experience"></a>
 
 #### Award experience for participation and commander wounds
+
+`m.leader_encounter_experience` · Source p. 360
 
 **When** — During campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6289,11 +6228,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.leader_encounter_experience` · Source pp. 360
-
 <a id="m.leader_encounter_standing"></a>
 
 #### Apply commander-based standing awards
+
+`m.leader_encounter_standing` · Source p. 360
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6306,11 +6245,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.leader_encounter_standing` · Source pp. 360
-
 <a id="m.leader_encounter_moderator"></a>
 
 #### Allow a moderator-built attacking crew
+
+`m.leader_encounter_moderator` · Source p. 360
 
 **When** — During setup of the moderated version.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6323,11 +6262,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose attackers and add a commander to the sampled defence](06-encounters.md#m.leader_encounter_crews) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.leader_encounter_moderator` · Source pp. 360
-
 <a id="m.course_deployment"></a>
 
 #### Place the attackers first and assign opening priority
+
+`m.course_deployment` · Source pp. 361–362
 
 **When** — At the start of the encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6336,7 +6275,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Give the attacker priority in round one. Off-board defenders take no part until they enter. Ordinary later-round priority resumes.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The initial placement sentence refers to the crew collectively and does not explicitly clarify a split between initially placed and hidden defenders. Later redeployment is explicitly by individual.
 
@@ -6346,15 +6285,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | attacker priority round | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assemble the five-tile course](06-encounters.md#m.course_board) · [Choose one crew and draw the other for the course](06-encounters.md#m.course_crews) · [Choose the defender’s off-board or activation option](06-encounters.md#m.course_hidden_turn) · [Determine first side](01-battle.md#m.priority_duel) · [Measure a distance](01-battle.md#m.distance)
-
-`m.course_deployment` · Source pp. 361, 362
 
 <a id="m.course_hidden_turn"></a>
 
 #### Choose the defender’s off-board or activation option
+
+`m.course_hidden_turn` · Source p. 361
 
 **When** — Each time the defending participant receives an activation opportunity.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6377,11 +6314,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Place the attackers first and assign opening priority](06-encounters.md#m.course_deployment) · [Restore activation eligibility](01-battle.md#m.ready_board) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Readiness](appendix-a-glossary.md#t.readiness) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.course_hidden_turn` · Source pp. 361
-
 <a id="m.course_withdraw_gate"></a>
 
 #### Open a loss-dependent withdrawal window
+
+`m.course_withdraw_gate` · Source p. 361
 
 **When** — At the start of each round in the five-tile course encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6394,11 +6331,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Removed](appendix-a-glossary.md#t.removed) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.course_withdraw_gate` · Source pp. 361
-
 <a id="m.course_crews"></a>
 
 #### Choose one crew and draw the other for the course
+
+`m.course_crews` · Source pp. 326, 361, 362
 
 **When** — During encounter selection and crew preparation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6409,7 +6346,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Use the normal chosen and random methods, including their respective rules for alternative unit configurations. Allow the lower-value starting crew one additional random tactical draw per full 100 currency difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source gives no reduced-deck or reduced-roster instruction if there are fewer eligible units than the number specified.
 
@@ -6422,15 +6359,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | bonus card value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.course_crews` · Source pp. 326, 361, 362
 
 <a id="m.course_board"></a>
 
 #### Assemble the five-tile course
+
+`m.course_board` · Source pp. 32, 35, 40, 41, 42, 362
 
 **When** — Before deploying either crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6454,11 +6389,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Apply a heated pit’s fall and sight modifiers](01-battle.md#m.terrain_furnace_crossing) · [Resolve suction and entry into a turbine](01-battle.md#m.terrain_turbine_pull) · [Redirect a scattering area marker toward a turbine](01-battle.md#m.terrain_turbine_scatter) · [Apply darkness to a designated area](01-battle.md#m.terrain_local_darkness) · [Cross an open pit](01-battle.md#m.cross_pit) · [Apply a reinforced access profile](01-battle.md#m.restricted_access) · [Set a passage state](01-battle.md#m.door_state) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Place the attackers first and assign opening priority](06-encounters.md#m.course_deployment)
 
-`m.course_board` · Source pp. 32, 35, 40, 41, 42, 362
-
 <a id="m.course_end"></a>
 
 #### End the course and award the objective result
+
+`m.course_end` · Source pp. 361–362
 
 **When** — Immediately upon opening the objective container, or at a round start.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -6480,11 +6415,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Assemble the five-tile course](06-encounters.md#m.course_board) · [Choose the defender’s off-board or activation option](06-encounters.md#m.course_hidden_turn) · [Open a loss-dependent withdrawal window](06-encounters.md#m.course_withdraw_gate) · [Bypass a container lock](06-encounters.md#m.container_open_access) · [Force an objective container](06-encounters.md#m.container_open_force) · [Close a declared withdrawal](03-campaigns.md#m.withdraw_close) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.course_end` · Source pp. 361, 362
-
 <a id="m.course_income"></a>
 
 #### Pay ranked opposing casualties and optionally sell the prize
+
+`m.course_income` · Source p. 362
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6495,7 +6430,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Each side receives 10 currency per opposing line member or trainee removed, 20 per opposing deputy and 40 for the opposing commander. Add sale proceeds only for the attacker that elects to sell.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The table names four ranks and supplies no payout for other classifications. No future use for a retained prize is specified.
 
@@ -6507,15 +6442,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | sale multiplier | 20 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [End the course and award the objective result](06-encounters.md#m.course_end) · [Line member](appendix-a-glossary.md#t.line_member) · [Trainee](appendix-a-glossary.md#t.trainee) · [Deputy](appendix-a-glossary.md#t.deputy) · [Commander](appendix-a-glossary.md#t.commander) · [Currency](appendix-a-glossary.md#t.currency) · [Campaign](appendix-a-glossary.md#t.campaign)
-
-`m.course_income` · Source pp. 362
 
 <a id="m.course_experience"></a>
 
 #### Award role-specific course experience
+
+`m.course_experience` · Source pp. 361–362
 
 **When** — After the battle in campaign play.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6537,11 +6470,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Choose the defender’s off-board or activation option](06-encounters.md#m.course_hidden_turn) · [Assemble the five-tile course](06-encounters.md#m.course_board) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.course_experience` · Source pp. 361, 362
-
 <a id="m.course_standing"></a>
 
 #### Award course participation and victory standing
+
+`m.course_standing` · Source p. 362
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6557,11 +6490,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [End the course and award the objective result](06-encounters.md#m.course_end) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.course_standing` · Source pp. 362
-
 <a id="m.hunt_setup"></a>
 
 #### Draw crews and select compensation cards
+
+`m.hunt_setup` · Source pp. 325, 326, 327, 363
 
 **When** — During preparation for the independent-target encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6574,7 +6507,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Allow one extra selected card for each complete 100 of difference in favour of the opposing side.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The page gives no count for a tiled board and leaves the comparison population less specific than encounters that explicitly use starting-crew values. Supply the agreed layout and actual compared totals.
 
@@ -6586,15 +6519,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | extra chosen interval | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Build the tactical deck](06-encounters.md#m.card_deck)
-
-`m.hunt_setup` · Source pp. 325, 326, 327, 363
 
 <a id="m.hunt_marker_injury"></a>
 
 #### Place a proximity marker on a qualifying injury
+
+`m.hunt_marker_injury` · Source pp. 329, 363
 
 **When** — Immediately when a unit suffers a minor injury or becomes severely incapacitated.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6618,11 +6549,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Add an optional stationary hazard](06-encounters.md#m.proximity_place) · [Test the nearby hazard](06-encounters.md#m.proximity_trigger) · [Restrict shooting at an encounter marker](06-encounters.md#m.hunt_marker_target)
 
-`m.hunt_marker_injury` · Source pp. 329, 363
-
 <a id="m.hunt_marker_target"></a>
 
 #### Restrict shooting at an encounter marker
+
+`m.hunt_marker_target` · Source pp. 329, 363
 
 **When** — When choosing a marker as an attack target.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6644,11 +6575,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Add an optional stationary hazard](06-encounters.md#m.proximity_place) · [Test the nearby hazard](06-encounters.md#m.proximity_trigger) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker)
 
-`m.hunt_marker_target` · Source pp. 329, 363
-
 <a id="m.hunt_emergence"></a>
 
 #### Replace the sixth destroyed marker with the primary target
+
+`m.hunt_emergence` · Source p. 363
 
 **When** — Whenever a proximity marker is destroyed.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -6670,46 +6601,43 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Apply the primary or optional replacement profile](06-encounters.md#m.hunt_profile) · [Add an optional stationary hazard](06-encounters.md#m.proximity_place)
 
-`m.hunt_emergence` · Source pp. 363
-
 <a id="m.hunt_profile"></a>
 
 #### Apply the primary or optional replacement profile
+
+`m.hunt_profile` · Source pp. 88, 92, 363, 364
 
 **When** — When introducing a target or optional companion.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
 
 **Applies when** — Use the parameter set corresponding to the unit in play.
 
-**Choice** — The p364 alternative substitutes a different primary. It may have accompanying smaller units.
+**Choice** — The Source p. 364 alternative substitutes a different primary. It may have accompanying smaller units.
 
 **Check** — Use the listed profile for each attack and defence.
 
 **Result** — The ordinary primary has a 5+ save, cannot become suppressed and cannot be removed by the finishing action. Its attacks use strength seven, penetration −3 and damage two. The replacement primary and optional companion have contact-range attacks, stronger saves, and separate skill lists. The companion adds one damage on a natural six to wound.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Both alternative profiles have a skill for deferred initial deployment, which applies only if they would otherwise deploy at the start. The replacement primary also has the pre-recovery skill. The companion instead penalises ranged hits when exposed. The alternative page gives neither companion count nor a separate procedure for introduction, timing or victory attribution. Only the ordinary profile explicitly states the two immunities.
 
-**primary**
+| Attribute | Primary | Replacement | Companion |
+| --- | --- | --- | --- |
+| Movement (inches) | 3 | 6 | 4 |
+| Contact accuracy | 5+ | 3+ | 4+ |
+| Ranged accuracy | 6+ | 6+ | 6+ |
+| Strength | 7 | 6 | 3 |
+| Resistance | 6 | 6 | 4 |
+| Wound reserve | 8 | 7 | 2 |
+| Reflex | 4+ | 4+ | 3+ |
+| Attacks | 4 | 4 | 3 |
+| Command | 9+ | 6+ | 5+ |
+| Composure | 2+ | 2+ | 7+ |
+| Resolve | 6+ | 6+ | 9+ |
+| Reasoning | 12+ | 12+ | 11+ |
 
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 3 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 5 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 7 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 6 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 8 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 9 |
-| [Composure](appendix-a-glossary.md#t.composure) | 2 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 12 |
-
+**Primary profile details**
 
 | Field | Value |
 | --- | --- |
@@ -6720,25 +6648,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | explicit immunities | suppression, finishing action |
 
 
-**replacement**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 6 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 6 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 7 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 4 |
-| [Command](appendix-a-glossary.md#t.command) | 6 |
-| [Composure](appendix-a-glossary.md#t.composure) | 2 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 12 |
-
+**Replacement profile details**
 
 | Field | Value |
 | --- | --- |
@@ -6749,25 +6659,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | explicit immunities | ∅ |
 
 
-**companion**
-
-**ratings**
-
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 4 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 4 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 2 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 3 |
-| [Command](appendix-a-glossary.md#t.command) | 5 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 9 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 11 |
-
+**Companion profile details**
 
 | Field | Value |
 | --- | --- |
@@ -6778,15 +6670,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | explicit immunities | ∅ |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Profile](appendix-a-glossary.md#t.profile) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage)
-
-`m.hunt_profile` · Source pp. 88, 92, 363, 364
 
 <a id="m.hunt_behaviour"></a>
 
 #### Resolve the primary target’s final-phase action
+
+`m.hunt_behaviour` · Source p. 363
 
 **When** — At the start of each final phase after the primary has emerged.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -6797,19 +6687,17 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Fight the units in contact. Without contact, charge the nearest unit if in range or otherwise move toward it.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source provides no priority between equally near units. It specifies neither one additional full attack pool per contact nor a special method to allocate attacks among contacts.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Apply the primary or optional replacement profile](06-encounters.md#m.hunt_profile) · [Replace the sixth destroyed marker with the primary target](06-encounters.md#m.hunt_emergence) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Close into contact](01-battle.md#m.charge_in)
-
-`m.hunt_behaviour` · Source pp. 363
 
 <a id="m.hunt_moderator"></a>
 
 #### Control an independent target or use multiple roaming targets
+
+`m.hunt_moderator` · Source p. 363
 
 **When** — At setup, then at applicable round and final-phase windows.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6828,11 +6716,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Resolve the primary target’s final-phase action](06-encounters.md#m.hunt_behaviour) · [Determine victory from independent target removals](06-encounters.md#m.hunt_result)
 
-`m.hunt_moderator` · Source pp. 363
-
 <a id="m.hunt_result"></a>
 
 #### Determine victory from independent target removals
+
+`m.hunt_result` · Source p. 363
 
 **When** — When the primary dies or either side has no units on the board. In the multiple-target option score when the encounter ends.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -6843,19 +6731,17 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Ordinary play ends immediately on either trigger. A credited primary kill wins. If neither side killed it, draw. In the alternative, the side credited with more independent removals wins.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No round-end delay applies to an empty side in ordinary play. The multiple-target paragraph supplies no replacement end trigger for the single-primary death and no method for equal counts.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Replace the sixth destroyed marker with the primary target](06-encounters.md#m.hunt_emergence) · [Control an independent target or use multiple roaming targets](06-encounters.md#m.hunt_moderator) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.hunt_result` · Source pp. 363
 
 <a id="m.hunt_income"></a>
 
 #### Pay the side credited with the primary target
+
+`m.hunt_income` · Source pp. 325, 329, 363
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6879,11 +6765,11 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Determine victory from independent target removals](06-encounters.md#m.hunt_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.hunt_income` · Source pp. 325, 329, 363
-
 <a id="m.hunt_experience"></a>
 
 #### Award participation, marker and target experience
+
+`m.hunt_experience` · Source p. 363
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6894,7 +6780,7 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 **Result** — Add one for participation and one if the individual destroyed a proximity marker. Add each applicable rolled award.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The marker clause states a qualification, not an award for each marker. The moderated clause gives D3 to a unit credited with removing a target but does not specify whether it repeats for multiple removals. The implementation evaluates that qualification once per unit; pass the kill and moderated flags independently when both apply.
 
@@ -6906,15 +6792,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 | moderated removal die | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker) · [Replace the sixth destroyed marker with the primary target](06-encounters.md#m.hunt_emergence) · [Determine victory from independent target removals](06-encounters.md#m.hunt_result)
-
-`m.hunt_experience` · Source pp. 363
 
 <a id="m.hunt_standing"></a>
 
 #### Award standing for participation and a primary kill
+
+`m.hunt_standing` · Source p. 363
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6937,8 +6821,6 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Determine victory from independent target removals](06-encounters.md#m.hunt_result) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
-
-`m.hunt_standing` · Source pp. 363
 
 **Procedures specified elsewhere**
 
@@ -6964,6 +6846,8 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 #### Adapt the board to an optional environment
 
+`m.hostile_layout_option` · Source p. 365
+
 **When** — When setting up an encounter in the environmental series.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -6975,11 +6859,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Battlefield environment](appendix-a-glossary.md#t.environment_mode) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.hostile_layout_option` · Source pp. 365
-
 <a id="m.crossing_setup"></a>
 
 #### Set up a crossing with four extractable containers
+
+`m.crossing_setup` · Source pp. 305, 307, 325, 326, 327, 366
 
 **When** — Before deployment in the opposite-edge crossing encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -6988,17 +6872,15 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Choice** — Use ordinary board setup, crew selection and deployment. In moderated play the moderator may choose the environment and select later events.
 
-**Result** — Use ten chosen units per side, two chosen cards per side and optional random cards for full 100-unit starting-crew value differences. After placing terrain, alternate placing four containers at least eight inches from every edge. The crossing asks for an environment and describes table or card generation, but points to the event table on page 307; ordinary environment generation is on page 305. Set up the board for the selected environment.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Use ten chosen units per side, two chosen cards per side and optional random cards for full 100-unit starting-crew value differences. After placing terrain, alternate placing four containers at least eight inches from every edge. The crossing asks for an environment and describes table or card generation, but points to the event table on Source p. 307; ordinary environment generation is on Source p. 305. Set up the board for the selected environment.
 
 **Related rules** — [Adapt the board to an optional environment](06-encounters.md#m.hostile_layout_option) · [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Choose a crew](06-encounters.md#m.crew_choose) · [Extract a unit and adjacent container](06-encounters.md#m.edge_extract)
-
-`m.crossing_setup` · Source pp. 305, 307, 325, 326, 327, 366
 
 <a id="m.edge_extract"></a>
 
 #### Extract a unit and adjacent container
+
+`m.edge_extract` · Source p. 366
 
 **When** — During the final phase of the hostile-environment crossing scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7011,11 +6893,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.edge_extract` · Source pp. 366
-
 <a id="m.event_expiry_override"></a>
 
 #### Expire the environmental event
+
+`m.event_expiry_override` · Source p. 366
 
 **When** — After an event has applied for one round in the hostile-environment crossing scenario.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -7026,11 +6908,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Round](appendix-a-glossary.md#t.round)
 
-`m.event_expiry_override` · Source pp. 366
-
 <a id="m.edge_extract_result"></a>
 
 #### Compare escapes
+
+`m.edge_extract_result` · Source p. 366
 
 **When** — At round end in the hostile-environment crossing scenario.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -7045,11 +6927,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Extract a unit and adjacent container](06-encounters.md#m.edge_extract) · [Round](appendix-a-glossary.md#t.round)
 
-`m.edge_extract_result` · Source pp. 366
-
 <a id="m.crossing_income"></a>
 
 #### Pay for containers taken off the board
+
+`m.crossing_income` · Source p. 366
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7062,11 +6944,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Extract a unit and adjacent container](06-encounters.md#m.edge_extract) · [Compare escapes](06-encounters.md#m.edge_extract_result) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.crossing_income` · Source pp. 366
-
 <a id="m.crossing_experience"></a>
 
 #### Award participation and escape experience
+
+`m.crossing_experience` · Source p. 366
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7077,11 +6959,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Compare escapes](06-encounters.md#m.edge_extract_result) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.crossing_experience` · Source pp. 366
-
 <a id="m.crossing_standing"></a>
 
 #### Award standing for extracting at least half a crew
+
+`m.crossing_standing` · Source p. 366
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7094,11 +6976,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Compare escapes](06-encounters.md#m.edge_extract_result) · [Extract a unit and adjacent container](06-encounters.md#m.edge_extract) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.crossing_standing` · Source pp. 366
-
 <a id="m.three_site_cards"></a>
 
 #### Allow chosen tactical cards plus a crew-value adjustment
+
+`m.three_site_cards` · Source p. 367
 
 **When** — During pre-battle tactical card selection for the three-site encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7117,11 +6999,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
 
-`m.three_site_cards` · Source pp. 367
-
 <a id="m.three_site_setup"></a>
 
 #### Assign the three-site encounter roles and board
+
+`m.three_site_setup` · Source pp. 10, 266, 325, 327, 367
 
 **When** — At setup of the three-site encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7141,11 +7023,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Allow an optional referee-controlled side to enter](06-encounters.md#m.crowd_extra_side) · [Arm a marked raid objective](06-encounters.md#m.scenario_arm_timer)
 
-`m.three_site_setup` · Source pp. 10, 266, 325, 327, 367
-
 <a id="m.three_site_crews"></a>
 
 #### Select the attacking crew and sample the defending crew
+
+`m.three_site_crews` · Source pp. 326, 367
 
 **When** — Before deployment in the three-site encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7168,11 +7050,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Bring in defending reserves from round two](06-encounters.md#m.three_site_reserves)
 
-`m.three_site_crews` · Source pp. 326, 367
-
 <a id="m.scenario_arm_timer"></a>
 
 #### Arm a marked raid objective
+
+`m.scenario_arm_timer` · Source pp. 25, 367
 
 **When** — After both crews deploy, designate the sites. A unit may arm a site during its activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7185,11 +7067,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Double action](appendix-a-glossary.md#t.double_action) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.scenario_arm_timer` · Source pp. 25, 367
-
 <a id="m.scenario_raid_timer_check"></a>
 
 #### Advance or trigger an armed raid marker
+
+`m.scenario_raid_timer_check` · Source pp. 25, 63, 71, 367
 
 **When** — During the final phase of the marked-site raid.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7206,11 +7088,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Area marker](appendix-a-glossary.md#t.area_marker) · [Hit](appendix-a-glossary.md#t.impact) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Resolve marker recipients](01-battle.md#m.area_recipients) · [Apply numeric damage](01-battle.md#m.impact_damage)
 
-`m.scenario_raid_timer_check` · Source pp. 25, 63, 71, 367
-
 <a id="m.scenario_disarm_timer"></a>
 
 #### Deactivate an armed raid objective
+
+`m.scenario_disarm_timer` · Source pp. 25, 367
 
 **When** — During a defending unit’s activation in the marked-site raid.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7225,11 +7107,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Double action](appendix-a-glossary.md#t.double_action) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.scenario_disarm_timer` · Source pp. 25, 367
-
 <a id="m.three_site_terrain"></a>
 
 #### Lower the activation threshold of working terrain
+
+`m.three_site_terrain` · Source pp. 34, 367
 
 **When** — When a qualifying terrain feature is checked for activation in the three-site encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -7248,11 +7130,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Activate a smoke-emitting fixture](01-battle.md#m.terrain_smoke_vent) · [Limit ordinary movement near an active vent](01-battle.md#m.terrain_smoke_vent_move) · [Modify burning hits near an active vent](01-battle.md#m.terrain_smoke_vent_hits)
 
-`m.three_site_terrain` · Source pp. 34, 367
-
 <a id="m.three_site_reserves"></a>
 
 #### Bring in defending reserves from round two
+
+`m.three_site_reserves` · Source pp. 327, 367
 
 **When** — At the end of the final phase of round two and each later round.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7272,11 +7154,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Select the attacking crew and sample the defending crew](06-encounters.md#m.three_site_crews)
 
-`m.three_site_reserves` · Source pp. 327, 367
-
 <a id="m.three_site_result"></a>
 
 #### Resolve the three-site victory condition
+
+`m.three_site_result` · Source p. 367
 
 **When** — Whenever all three sites have triggered, or at round end.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -7292,11 +7174,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Advance or trigger an armed raid marker](06-encounters.md#m.scenario_raid_timer_check) · [Deactivate an armed raid objective](06-encounters.md#m.scenario_disarm_timer) · [Test for an empty side](06-encounters.md#m.presence_end) · [Battle](appendix-a-glossary.md#t.battle)
 
-`m.three_site_result` · Source pp. 367
-
 <a id="m.three_site_income"></a>
 
 #### Pay the successful defender
+
+`m.three_site_income` · Source pp. 325, 367
 
 **When** — During campaign settlement after the three-site encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7318,11 +7200,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Resolve the three-site victory condition](06-encounters.md#m.three_site_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.three_site_income` · Source pp. 325, 367
-
 <a id="m.three_site_experience"></a>
 
 #### Credit participation in the three-site encounter
+
+`m.three_site_experience` · Source p. 367
 
 **When** — At campaign experience settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7342,11 +7224,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Arm a marked raid objective](06-encounters.md#m.scenario_arm_timer) · [Deactivate an armed raid objective](06-encounters.md#m.scenario_disarm_timer)
 
-`m.three_site_experience` · Source pp. 367
-
 <a id="m.three_site_standing"></a>
 
 #### Settle standing according to the number of triggered sites
+
+`m.three_site_standing` · Source p. 367
 
 **When** — During campaign standing settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7363,11 +7245,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve the three-site victory condition](06-encounters.md#m.three_site_result) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.three_site_standing` · Source pp. 367
-
 <a id="m.platform_board"></a>
 
 #### Place a central platform and four surrounding objectives
+
+`m.platform_board` · Source p. 368
 
 **When** — After assigning roles and before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7387,11 +7269,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Move with a portable objective](06-encounters.md#m.container_carry) · [Measure a distance](01-battle.md#m.distance)
 
-`m.platform_board` · Source pp. 368
-
 <a id="m.platform_crews"></a>
 
 #### Choose two ten-unit crews and allocate cards
+
+`m.platform_crews` · Source pp. 326, 368
 
 **When** — During pre-battle setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7402,9 +7284,9 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Result** — The cheaper starting crew may draw one additional random card per full 100 currency difference. Campaign and independent play use the usual selector or roll-off role assignment.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Pages 326 and 368 do not specify how to fill a crew if fewer than ten eligible units are available.
+- Source pp. 326 and 368 do not specify how to fill a crew if fewer than ten eligible units are available.
 
 | Field | Value |
 | --- | --- |
@@ -7413,15 +7295,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Place a central platform and four surrounding objectives](06-encounters.md#m.platform_board) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.platform_crews` · Source pp. 326, 368
 
 <a id="m.platform_deployment"></a>
 
 #### Place the defenders on the platform and attackers at a distance
+
+`m.platform_deployment` · Source p. 368
 
 **When** — During initial deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7441,11 +7321,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Place a central platform and four surrounding objectives](06-encounters.md#m.platform_board) · [Replace the surroundings after a platform move](06-encounters.md#m.platform_rebuild) · [Measure a distance](01-battle.md#m.distance) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.platform_deployment` · Source pp. 368
-
 <a id="m.platform_transition"></a>
 
 #### Test whether the platform changes levels
+
+`m.platform_transition` · Source pp. 305, 307, 308, 315, 368
 
 **When** — During each final phase or immediately when a qualifying structural collapse is generated.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7467,11 +7347,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Replace the surroundings after a platform move](06-encounters.md#m.platform_rebuild) · [Select a battlefield environment](04-moderated-play.md#m.field_environment_generate) · [Disable terrain effects and ordinary door controls](04-moderated-play.md#m.field_event_blackout) · [Resolve a structural collapse](04-moderated-play.md#m.field_event_collapse) · [Generate a temporary battlefield event](04-moderated-play.md#m.field_event_generate) · [Round](appendix-a-glossary.md#t.round)
 
-`m.platform_transition` · Source pp. 305, 307, 308, 315, 368
-
 <a id="m.platform_rebuild"></a>
 
 #### Replace the surroundings after a platform move
+
+`m.platform_rebuild` · Source pp. 20, 368
 
 **When** — Immediately whenever the platform moves.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7482,7 +7362,7 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Result** — Remove the old surrounding tiles and terrain. A unit in the surroundings leaves the board and loses all conditions without becoming a casualty. Units on the platform remain there with their state intact. Leave off-platform defenders out of play. Redeploy attackers except those still on the platform or removed as casualties.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - An ordinary morale-flight removal precludes further participation by its separate rule. Removing conditions during a transition does not erase injuries, casualties or other state outside the condition list.
 - Four new objectives are added after each transition. Preserve objectives aboard the retained platform. The paragraph gives no separate disposition for an old marker outside the platform.
@@ -7495,15 +7375,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | stationary aboard units | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test whether the platform changes levels](06-encounters.md#m.platform_transition) · [Place a central platform and four surrounding objectives](06-encounters.md#m.platform_board) · [Resolve individual flight](01-battle.md#m.flight_checks) · [Condition](appendix-a-glossary.md#t.condition) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Measure a distance](01-battle.md#m.distance)
-
-`m.platform_rebuild` · Source pp. 20, 368
 
 <a id="m.platform_referee"></a>
 
 #### Choose referee control of attackers or successive environments
+
+`m.platform_referee` · Source p. 368
 
 **When** — When setting up a refereed game or preparing its stages.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7525,18 +7403,18 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Place a central platform and four surrounding objectives](06-encounters.md#m.platform_board) · [Choose two ten-unit crews and allocate cards](06-encounters.md#m.platform_crews) · [Test whether the platform changes levels](06-encounters.md#m.platform_transition) · [Battlefield environment](appendix-a-glossary.md#t.environment_mode) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.platform_referee` · Source pp. 368
-
 <a id="m.platform_end"></a>
 
 #### End on defender absence or the ninth completed round
+
+`m.platform_end` · Source p. 368
 
 **When** — When the defending side has no units on the board, or when round nine finishes.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
 
 **Result** — End immediately when there is no defender on the board, including after off-platform removal. Also end after nine full rounds. The attacker wins for absence of defenders at a round end. The defender wins for completing all nine rounds.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - At the ninth round end with no defenders, both victory clauses apply and no precedence is given. An immediate finish for an empty defending side before round end has no explicit victory award at that instant.
 
@@ -7546,15 +7424,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | defender presence threshold | 0 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Replace the surroundings after a platform move](06-encounters.md#m.platform_rebuild) · [Battle](appendix-a-glossary.md#t.battle) · [Round](appendix-a-glossary.md#t.round) · [Side](appendix-a-glossary.md#t.side)
-
-`m.platform_end` · Source pp. 368
 
 <a id="m.platform_income"></a>
 
 #### Pay the winning defender for objectives aboard
+
+`m.platform_income` · Source p. 368
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7573,11 +7449,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [End on defender absence or the ninth completed round](06-encounters.md#m.platform_end) · [Replace the surroundings after a platform move](06-encounters.md#m.platform_rebuild) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.platform_income` · Source pp. 368
-
 <a id="m.platform_experience"></a>
 
 #### Award platform experience by role and timing
+
+`m.platform_experience` · Source p. 368
 
 **When** — When the platform moves and at campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7597,11 +7473,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Test whether the platform changes levels](06-encounters.md#m.platform_transition) · [Replace the surroundings after a platform move](06-encounters.md#m.platform_rebuild) · [End on defender absence or the ninth completed round](06-encounters.md#m.platform_end) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.platform_experience` · Source pp. 368
-
 <a id="m.platform_standing"></a>
 
 #### Award standing according to the ending round
+
+`m.platform_standing` · Source p. 368
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7622,11 +7498,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [End on defender absence or the ninth completed round](06-encounters.md#m.platform_end) · [Round](appendix-a-glossary.md#t.round) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.platform_standing` · Source pp. 368
-
 <a id="m.spreading_area_setup"></a>
 
 #### Prepare the spreading-area encounter and starting crews
+
+`m.spreading_area_setup` · Source pp. 325, 326, 327, 369
 
 **When** — Before play.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7639,7 +7515,7 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Result** — Each participant may take two random cards, plus one optional random card for each complete 100 by which the other starting crew exceeds theirs. At the beginning of play add a marker at the board centre, using the most central tile for tiled play.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No initial tile count or method of breaking a tie between central tiles is specified. The opening hand is described as random even though taking it is elective.
 
@@ -7651,15 +7527,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | initial markers | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Build the tactical deck](06-encounters.md#m.card_deck)
-
-`m.spreading_area_setup` · Source pp. 325, 326, 327, 369
 
 <a id="m.spreading_area_coverage"></a>
 
 #### Identify the area affected by a marker
+
+`m.spreading_area_coverage` · Source p. 369
 
 **When** — When determining whether a unit or location is in the spreading area.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -7681,11 +7555,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Area marker](appendix-a-glossary.md#t.area_marker) · [Prepare the spreading-area encounter and starting crews](06-encounters.md#m.spreading_area_setup) · [Test the persistent condition at activation boundaries](06-encounters.md#m.spreading_area_exposure) · [Roll once for each existing area marker](06-encounters.md#m.spreading_area_spread)
 
-`m.spreading_area_coverage` · Source pp. 369
-
 <a id="m.spreading_area_exposure"></a>
 
 #### Test the persistent condition at activation boundaries
+
+`m.spreading_area_exposure` · Source pp. 16, 85, 369
 
 **When** — At the start or the end of an activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7708,11 +7582,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Identify the area affected by a marker](06-encounters.md#m.spreading_area_coverage) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Resolve compulsory movement while burning](01-battle.md#m.burn_condition_activation) · [Test to clear the burning marker](01-battle.md#m.burn_condition_clear) · [Limit Move actions and remove severely incapacitated units](06-encounters.md#m.spreading_area_restriction)
 
-`m.spreading_area_exposure` · Source pp. 16, 85, 369
-
 <a id="m.spreading_area_sight"></a>
 
 #### Limit sight through the affected area
+
+`m.spreading_area_sight` · Source p. 369
 
 **When** — When tracing a sight line through affected terrain.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7723,7 +7597,7 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Result** — Lines wholly inside the affected area cannot extend beyond six inches. Lines that do not traverse it have no additional limit here.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - For mixed lines, the text does not establish whether the limit measures the whole line or its length through affected terrain. Both readings block a line with over six affected inches and allow one of at most six inches in total, subject to ordinary sight.
 
@@ -7732,15 +7606,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | maximum inches | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine visibility](01-battle.md#m.shot_sight) · [Trace sight on flat tiles](01-battle.md#m.shot_sight_tile) · [Identify the area affected by a marker](06-encounters.md#m.spreading_area_coverage)
-
-`m.spreading_area_sight` · Source pp. 369
 
 <a id="m.spreading_area_restriction"></a>
 
 #### Limit Move actions and remove severely incapacitated units
+
+`m.spreading_area_restriction` · Source p. 369
 
 **When** — While the unit is inside an affected area.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7762,11 +7634,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Action](appendix-a-glossary.md#t.action) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Identify the area affected by a marker](06-encounters.md#m.spreading_area_coverage) · [Resolve each injury face](01-battle.md#m.injury_outcome)
 
-`m.spreading_area_restriction` · Source pp. 369
-
 <a id="m.spreading_area_spread"></a>
 
 #### Roll once for each existing area marker
+
+`m.spreading_area_spread` · Source p. 369
 
 **When** — During each final phase after its start-of-phase end condition.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7790,11 +7662,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Resolve two timing windows and compare remaining sides](06-encounters.md#m.spreading_area_result) · [Place a new marker in the indicated direction](06-encounters.md#m.spreading_area_placement) · [Area marker](appendix-a-glossary.md#t.area_marker)
 
-`m.spreading_area_spread` · Source pp. 369
-
 <a id="m.spreading_area_placement"></a>
 
 #### Place a new marker in the indicated direction
+
+`m.spreading_area_placement` · Source pp. 10, 369
 
 **When** — For each successful spread roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7805,7 +7677,7 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Result** — Place a new marker on the selected tile or at the measured open-board position. If the intended position would leave the board, place the marker touching the edge.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - There is no instruction to redirect a result just because its area overlaps an earlier one. The text supplies no tile tie-breaker or tile assignment for a direction that leaves the tiled board without another tile.
 
@@ -7814,15 +7686,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | open separation inches | 12 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roll once for each existing area marker](06-encounters.md#m.spreading_area_spread) · [Identify the area affected by a marker](06-encounters.md#m.spreading_area_coverage) · [Area marker](appendix-a-glossary.md#t.area_marker)
-
-`m.spreading_area_placement` · Source pp. 10, 369
 
 <a id="m.spreading_area_moderator"></a>
 
 #### Replace area markers with destructible hazard terrain
+
+`m.spreading_area_moderator` · Source pp. 38, 39, 356, 369
 
 **When** — During preparation and whenever a new site is placed in the moderated variant.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7833,11 +7703,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Check** — For the optional units, roll D6 for each new piece and deploy that many within six inches of it.
 
-**Result** — The terrain uses its selected p38–39 hazard profile and can be removed with the p39 destruction procedure. The added units use the p356 unarmed profile and attack the participants’ units.
+**Result** — The terrain uses its selected Source pp. 38–39 hazard profile and can be removed with the Source p. 39 destruction procedure. The added units use the Source p. 356 unarmed profile and attack the participants’ units.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Use the p369 placement count and radius instead of the p356 starting population and setup exclusions. The encounter does not supply a separate quantitative containment victory or campaign payout against the moderator.
+- Use the Source p. 369 placement count and radius instead of the Source p. 356 starting population and setup exclusions. The encounter does not supply a separate quantitative containment victory or campaign payout against the moderator.
 
 | Field | Value |
 | --- | --- |
@@ -7845,15 +7715,13 @@ Environmental encounters make the board itself part of the objective. Establish 
 | optional unit radius inches | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roll once for each existing area marker](06-encounters.md#m.spreading_area_spread) · [Place a new marker in the indicated direction](06-encounters.md#m.spreading_area_placement) · [Optionally remove a damaged grove](01-battle.md#m.terrain_grove_clearance) · [Resolve a movement-triggered snaring hit](01-battle.md#m.terrain_snare_contact) · [Resolve a stationary grove’s end-phase volley](01-battle.md#m.terrain_grove_ranged_burst) · [Use the standard independent unit profile](06-encounters.md#m.injured_search_profile)
-
-`m.spreading_area_moderator` · Source pp. 38, 39, 356, 369
 
 <a id="m.spreading_area_result"></a>
 
 #### Resolve two timing windows and compare remaining sides
+
+`m.spreading_area_result` · Source p. 369
 
 **When** — At final-phase start and at each round end.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -7875,11 +7743,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Roll once for each existing area marker](06-encounters.md#m.spreading_area_spread) · [Side](appendix-a-glossary.md#t.side) · [Round](appendix-a-glossary.md#t.round)
 
-`m.spreading_area_result` · Source pp. 369
-
 <a id="m.spreading_area_experience"></a>
 
 #### Award participation experience
+
+`m.spreading_area_experience` · Source pp. 369, 382, 401
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7899,11 +7767,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Resolve two timing windows and compare remaining sides](06-encounters.md#m.spreading_area_result)
 
-`m.spreading_area_experience` · Source pp. 369, 382, 401
-
 <a id="m.spreading_area_standing"></a>
 
 #### Apply sole-side standing and morale adjustments
+
+`m.spreading_area_standing` · Source p. 369
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7926,11 +7794,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Resolve two timing windows and compare remaining sides](06-encounters.md#m.spreading_area_result) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change)
 
-`m.spreading_area_standing` · Source pp. 369
-
 <a id="m.bridge_setup"></a>
 
 #### Set the crews on opposite banks
+
+`m.bridge_setup` · Source p. 370
 
 **When** — During board and crew setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7943,11 +7811,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Adapt the board to an optional environment](06-encounters.md#m.hostile_layout_option) · [Choose a crew](06-encounters.md#m.crew_choose) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Cross the scenario river on floating terrain](06-encounters.md#m.scenario_debris_crossing) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves)
 
-`m.bridge_setup` · Source pp. 370
-
 <a id="m.scenario_debris_crossing"></a>
 
 #### Cross the scenario river on floating terrain
+
+`m.scenario_debris_crossing` · Source pp. 26, 370
 
 **When** — During activation in the bridge encounter. Test balance at its end and on a prone-status change.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7960,11 +7828,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Double action](appendix-a-glossary.md#t.double_action) · [Strength](appendix-a-glossary.md#t.strength) · [Reflex](appendix-a-glossary.md#t.reflex) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.scenario_debris_crossing` · Source pp. 26, 370
-
 <a id="m.bridge_moderated"></a>
 
 #### Enable a defended crossing and pay for exits
+
+`m.bridge_moderated` · Source p. 370
 
 **When** — When arranging a moderated crossing against one or more players.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7979,11 +7847,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Set the crews on opposite banks](06-encounters.md#m.bridge_setup) · [Award experience for crossing the river](06-encounters.md#m.bridge_experience) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.bridge_moderated` · Source pp. 370
-
 <a id="m.bridge_pivot"></a>
 
 #### Rotate the bridge in the final phase
+
+`m.bridge_pivot` · Source p. 370
 
 **When** — Once in the final phase of round three and each subsequent round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -7996,11 +7864,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Set the crews on opposite banks](06-encounters.md#m.bridge_setup) · [Test units near an end of the rotating bridge](06-encounters.md#m.bridge_end_fall) · [Suspend ordinary flight checks on a disconnected bridge](06-encounters.md#m.bridge_flight)
 
-`m.bridge_pivot` · Source pp. 370
-
 <a id="m.bridge_end_fall"></a>
 
 #### Test units near an end of the rotating bridge
+
+`m.bridge_end_fall` · Source p. 370
 
 **When** — Immediately when the bridge pivots.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8015,11 +7883,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Rotate the bridge in the final phase](06-encounters.md#m.bridge_pivot) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Prone](appendix-a-glossary.md#t.prone) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.bridge_end_fall` · Source pp. 370
-
 <a id="m.bridge_flight"></a>
 
 #### Suspend ordinary flight checks on a disconnected bridge
+
+`m.bridge_flight` · Source p. 370
 
 **When** — When collective morale has failed and individual flight checks apply.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8030,11 +7898,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Rotate the bridge in the final phase](06-encounters.md#m.bridge_pivot) · [Resolve individual flight](01-battle.md#m.flight_checks) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
 
-`m.bridge_flight` · Source pp. 370
-
 <a id="m.bridge_result"></a>
 
 #### Resolve bridge control or loss of board presence
+
+`m.bridge_result` · Source pp. 370–371
 
 **When** — At round end for absence and after the third round is complete for bridge control.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -8045,11 +7913,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Set the crews on opposite banks](06-encounters.md#m.bridge_setup) · [Round](appendix-a-glossary.md#t.round) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Measure a distance](01-battle.md#m.distance)
 
-`m.bridge_result` · Source pp. 370, 371
-
 <a id="m.bridge_income"></a>
 
 #### Pay the side controlling the bridge
+
+`m.bridge_income` · Source p. 371
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8062,11 +7930,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Resolve bridge control or loss of board presence](06-encounters.md#m.bridge_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.bridge_income` · Source pp. 371
-
 <a id="m.bridge_experience"></a>
 
 #### Award experience for crossing the river
+
+`m.bridge_experience` · Source p. 371
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8079,11 +7947,11 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 **Related rules** — [Resolve bridge control or loss of board presence](06-encounters.md#m.bridge_result) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.bridge_experience` · Source pp. 371
-
 <a id="m.bridge_standing"></a>
 
 #### Award standing for participation and bridge victory
+
+`m.bridge_standing` · Source p. 371
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8095,8 +7963,6 @@ Environmental encounters make the board itself part of the objective. Establish 
 **Result** — Give each participating side one standing and add the die for the winning side. A draw preserves the participation gain.
 
 **Related rules** — [Resolve bridge control or loss of board presence](06-encounters.md#m.bridge_result) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.bridge_standing` · Source pp. 371
 
 **Procedures specified elsewhere**
 
@@ -8129,6 +7995,8 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 #### Choose or roll a campaign-series encounter
 
+`m.campaign_encounter_select` · Source p. 372
+
 **When** — When determining the encounter, after establishing the applicable selection permissions.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -8142,7 +8010,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **rows**
 
-| Entry | Code | Encounter | First page | Multiplayer |
+| Entry | Code | Encounter | First · Source p. | Multiplayer |
 | --- | --- | --- | --- | --- |
 | 1 | 11 | witnessed removal | 373 | No |
 | 2 | 12 | quick raid | 374 | No |
@@ -8166,11 +8034,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Campaign](appendix-a-glossary.md#t.campaign) · [Participant](appendix-a-glossary.md#t.participant)
 
-`m.campaign_encounter_select` · Source pp. 372
-
 <a id="m.witness_result"></a>
 
 #### Compare points after board presence drops to one side
+
+`m.witness_result` · Source pp. 373–374
 
 **When** — When only one side has any units on the battlefield.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -8179,19 +8047,17 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Higher objective score wins, even if the scoring side has no units left. For a tie in the associated campaign the side whose affiliation has the current advantage wins. Otherwise record a draw. Both sides disappearing together would leave no sole side to trigger the stated ending.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - When both tied sides qualify through the same advantaged affiliation, the text gives no unique winner.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Score a witnessed opposing removal](06-encounters.md#m.witness_score) · [Score casualty removals for the defender](06-encounters.md#m.witness_defender_score) · [Credit an eligible defender leaving at the opposing edge](06-encounters.md#m.witness_escape) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.witness_result` · Source pp. 373, 374
 
 <a id="m.witness_deploy"></a>
 
 #### Place commanders before the remainder of both crews
+
+`m.witness_deploy` · Source p. 373
 
 **When** — During ordinary board setup and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8200,17 +8066,15 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Choice** — Determine roles by the usual campaign or independent-play procedure. Use priority to order commander placement, then alternate the remaining units.
 
-**Result** — Place both commanders within six inches of the centre. Each other unit must be at least twelve inches from the nearest commander and at least six inches from every previously placed unit. Both sides receive the symmetric crew-value card allowance. The special deployment does not designate a defender zone even though escape refers to an edge opposite it.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Place both commanders within six inches of the centre. Each other unit must be at least twelve inches from the nearest commander and at least six inches from every previously placed unit. Both sides receive the symmetric crew-value card allowance. The special deployment does not designate a defender zone even though escape refers to an edge opposite it.
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Schedule recurring attacking reserves](06-encounters.md#m.asymmetric_reserve) · [Credit an eligible defender leaving at the opposing edge](06-encounters.md#m.witness_escape)
-
-`m.witness_deploy` · Source pp. 373
 
 <a id="m.asymmetric_reserve"></a>
 
 #### Schedule recurring attacking reserves
+
+`m.asymmetric_reserve` · Source p. 373
 
 **When** — During setup and at round end in the witnessed-removal scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8223,11 +8087,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample)
 
-`m.asymmetric_reserve` · Source pp. 373
-
 <a id="m.witness_score"></a>
 
 #### Score a witnessed opposing removal
+
+`m.witness_score` · Source p. 373
 
 **When** — When a defending unit is removed as a casualty in the witnessed-removal scenario.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8240,11 +8104,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Objective points](appendix-a-glossary.md#t.mission_score) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.witness_score` · Source pp. 373
-
 <a id="m.witness_escape"></a>
 
 #### Credit an eligible defender leaving at the opposing edge
+
+`m.witness_escape` · Source p. 373
 
 **When** — During the final phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8257,28 +8121,26 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Place commanders before the remainder of both crews](06-encounters.md#m.witness_deploy) · [Test collective morale](01-battle.md#m.side_morale_test) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.witness_escape` · Source pp. 373
-
 <a id="m.witness_defender_score"></a>
 
 #### Score casualty removals for the defender
+
+`m.witness_defender_score` · Source p. 373
 
 **When** — When a unit becomes a casualty in the witnessed-removal encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — The witnessed-removal encounter applies.
 
-**Result** — Alongside its escape points the defender scores one per casualty. The text gives no side restriction. An attacking casualty qualifies under either reading. For a defending casualty the opposing-side reading gives no point and the literal unrestricted reading gives one.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Alongside its escape points the defender scores one per casualty. The text gives no side restriction. An attacking casualty qualifies under either reading. For a defending casualty the opposing-side reading gives no point and the literal unrestricted reading gives one.
 
 **Related rules** — [Score a witnessed opposing removal](06-encounters.md#m.witness_score) · [Credit an eligible defender leaving at the opposing edge](06-encounters.md#m.witness_escape) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.witness_defender_score` · Source pp. 373
 
 <a id="m.witness_resources"></a>
 
 #### Pay resources for casualties according to the campaign phase
+
+`m.witness_resources` · Source pp. 373, 375
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8291,11 +8153,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override)
 
-`m.witness_resources` · Source pp. 373, 375
-
 <a id="m.witness_experience"></a>
 
 #### Award participant and defender-escape experience
+
+`m.witness_experience` · Source p. 373
 
 **When** — At campaign settlement in any applicable phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8306,11 +8168,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Credit an eligible defender leaving at the opposing edge](06-encounters.md#m.witness_escape)
 
-`m.witness_experience` · Source pp. 373
-
 <a id="m.witness_standing"></a>
 
 #### Award victory standing and apply the morale penalty
+
+`m.witness_standing` · Source pp. 373, 375, 377, 379, 381, 382, 384, 385, 389, 390, 391, 397, 399, 401
 
 **When** — At campaign settlement in any applicable phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8323,11 +8185,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Compare points after board presence drops to one side](06-encounters.md#m.witness_result) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.witness_standing` · Source pp. 373, 375, 377, 379, 381, 382, 384, 385, 389, 390, 391, 397, 399, 401
-
 <a id="m.centre_spot_setup"></a>
 
 #### Assign roles, select the board and allocate tactical cards
+
+`m.centre_spot_setup` · Source pp. 10, 325, 374
 
 **When** — Before the centre-spotting encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8346,11 +8208,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Deploy defenders centrally and attackers outside their exclusion distance](06-encounters.md#m.centre_spot_deploy) · [Award objective points for an opposing casualty](06-encounters.md#m.centre_spot_points) · [Compare points after board presence drops to one side](06-encounters.md#m.witness_result)
 
-`m.centre_spot_setup` · Source pp. 10, 325, 374
-
 <a id="m.centre_spot_crews"></a>
 
 #### Choose attackers and draw defenders for the centre-spotting encounter
+
+`m.centre_spot_crews` · Source pp. 326, 374
 
 **When** — During starting crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8373,11 +8235,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample)
 
-`m.centre_spot_crews` · Source pp. 326, 374
-
 <a id="m.centre_spot_deploy"></a>
 
 #### Deploy defenders centrally and attackers outside their exclusion distance
+
+`m.centre_spot_deploy` · Source p. 374
 
 **When** — During setup, before opening sight checks.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8394,11 +8256,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Test each eligible defender for one opening action](06-encounters.md#m.centre_spot_check)
 
-`m.centre_spot_deploy` · Source pp. 374
-
 <a id="m.centre_spot_points"></a>
 
 #### Award objective points for an opposing casualty
+
+`m.centre_spot_points` · Source p. 374
 
 **When** — When the opposing side suffers a casualty removal in the centre-spotting encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8419,11 +8281,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Objective points](appendix-a-glossary.md#t.mission_score) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Commander](appendix-a-glossary.md#t.commander) · [Attempt an unseen attacking-unit exit](06-encounters.md#m.centre_spot_exit) · [Compare points after board presence drops to one side](06-encounters.md#m.witness_result)
 
-`m.centre_spot_points` · Source pp. 374
-
 <a id="m.centre_spot_check"></a>
 
 #### Test each eligible defender for one opening action
+
+`m.centre_spot_check` · Source pp. 7, 374
 
 **When** — After both crews have been deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8436,7 +8298,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — On reaching the reasoning threshold, allow the optional action. A failed check gives no action. Mark the observer tested regardless of result.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Multiple visible attackers still give only one check for this defender. When several are visible the page does not specify which supplies distance and cover. A participant-supplied observed target establishes the modifiers.
 
@@ -8449,15 +8311,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | maximum bonus actions | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Reasoning](appendix-a-glossary.md#t.reasoning) · [Cover grade](appendix-a-glossary.md#t.cover_grade) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Determine visibility](01-battle.md#m.shot_sight) · [Trace sight on flat tiles](01-battle.md#m.shot_sight_tile) · [Move along a path](01-battle.md#m.ordinary_move) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
-
-`m.centre_spot_check` · Source pp. 7, 374
 
 <a id="m.centre_spot_exit"></a>
 
 #### Attempt an unseen attacking-unit exit
+
+`m.centre_spot_exit` · Source pp. 7, 15, 16, 374
 
 **When** — During an attacking unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8483,11 +8343,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Double action](appendix-a-glossary.md#t.double_action) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Test collective morale](01-battle.md#m.side_morale_test) · [Determine visibility](01-battle.md#m.shot_sight)
 
-`m.centre_spot_exit` · Source pp. 7, 15, 16, 374
-
 <a id="m.centre_spot_experience"></a>
 
 #### Award participation and the defending unit’s commander-removal bonus
+
+`m.centre_spot_experience` · Source p. 375
 
 **When** — At campaign settlement after the centre-spotting encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8508,11 +8368,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander) · [Award objective points for an opposing casualty](06-encounters.md#m.centre_spot_points) · [Pay resources for casualties according to the campaign phase](06-encounters.md#m.witness_resources) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing)
 
-`m.centre_spot_experience` · Source pp. 375
-
 <a id="m.quarter_search_result"></a>
 
 #### Compare objective points when the search encounter ends
+
+`m.quarter_search_result` · Source p. 376
 
 **When** — As soon as all four objectives have been destroyed or recovered, or exactly one side has any units on the board.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -8536,11 +8396,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Recover a searched objective in the defending zone](06-encounters.md#m.quarter_search_recover) · [Destroy a contacted objective with assistance](06-encounters.md#m.quarter_search_destroy) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.quarter_search_result` · Source pp. 376
-
 <a id="m.quarter_search_setup"></a>
 
 #### Prepare four hidden objectives and unequal crews
+
+`m.quarter_search_setup` · Source pp. 325, 326, 327, 376
 
 **When** — During setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8553,7 +8413,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Each side may select two cards and the lower-value crew may draw one extra at random per complete 100 of value difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The encounter supplies no required total tile count or procedure for a roster too small to meet the stated crew draw.
 
@@ -8568,15 +8428,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | value gap | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Objective container](appendix-a-glossary.md#t.objective_container)
-
-`m.quarter_search_setup` · Source pp. 325, 326, 327, 376
 
 <a id="m.quarter_search_declare"></a>
 
 #### Commit units to area searches in place of activation
+
+`m.quarter_search_declare` · Source p. 376
 
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8598,11 +8456,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Upright and free](appendix-a-glossary.md#t.upright_free) · [Activation](appendix-a-glossary.md#t.activation) · [Resolve searchers by area and priority](06-encounters.md#m.quarter_search_reveal) · [Prepare four hidden objectives and unequal crews](06-encounters.md#m.quarter_search_setup)
 
-`m.quarter_search_declare` · Source pp. 376
-
 <a id="m.quarter_search_reveal"></a>
 
 #### Resolve searchers by area and priority
+
+`m.quarter_search_reveal` · Source p. 376
 
 **When** — In the final phase after units committed to searches.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8615,7 +8473,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Place one container next to the successful searcher. Failed searches leave the objective hidden; another side with searchers there can try if the first side fails. Once the area has yielded its one container, further searches cannot reveal a second.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No placement tie-break is given for simultaneous successes by same-side searchers. If an outside effect moved a declared searcher into a different area, the paragraph does not explicitly address reassignment; resolve that unit’s area eligibility before rolling.
 
@@ -8626,15 +8484,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | maximum objectives per area | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Commit units to area searches in place of activation](06-encounters.md#m.quarter_search_declare) · [Objective container](appendix-a-glossary.md#t.objective_container) · [Upright and free](appendix-a-glossary.md#t.upright_free)
-
-`m.quarter_search_reveal` · Source pp. 376
 
 <a id="m.quarter_search_recover"></a>
 
 #### Recover a searched objective in the defending zone
+
+`m.quarter_search_recover` · Source pp. 21, 328, 376
 
 **When** — In the final phase after a defending unit moved the container into its own deployment zone.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8645,7 +8501,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Remove that objective once and add two points to the defender. The four search objectives also use ordinary container interaction and carriage rules.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Discovery alone is worth no points. The scenario does not state how to score or recover an objective after an ordinary container-opening result has replaced it with another object.
 
@@ -8654,15 +8510,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | defender points | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve searchers by area and priority](06-encounters.md#m.quarter_search_reveal) · [Move with a portable objective](06-encounters.md#m.container_carry) · [Bypass a container lock](06-encounters.md#m.container_open_access) · [Determine the open container’s contents](06-encounters.md#m.container_open_result) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.quarter_search_recover` · Source pp. 21, 328, 376
 
 <a id="m.quarter_search_destroy"></a>
 
 #### Destroy a contacted objective with assistance
+
+`m.quarter_search_destroy` · Source pp. 7, 376
 
 **When** — During the attacking unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8675,7 +8529,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — On success destroy the objective and score one attacking point. Failure leaves it in place and still consumes the action.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Apply the distance bonus to the roll. No line-of-sight or posture restriction on the nearby friendly units is printed. The text does not expressly say whether the acting unit counts itself; supply the qualifying friendly units after resolving that convention. Ordinary container conversion has no bespoke scoring rule.
 
@@ -8687,15 +8541,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | attacker points | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve searchers by area and priority](06-encounters.md#m.quarter_search_reveal) · [Double action](appendix-a-glossary.md#t.double_action) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.quarter_search_destroy` · Source pp. 7, 376
 
 <a id="m.quarter_search_reserves"></a>
 
 #### Draw one defending reserve each round from round two
+
+`m.quarter_search_reserves` · Source pp. 327, 376, 383
 
 **When** — At the end of the final phase starting with round two.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8718,11 +8570,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Prepare four hidden objectives and unequal crews](06-encounters.md#m.quarter_search_setup) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.quarter_search_reserves` · Source pp. 327, 376, 383
-
 <a id="m.quarter_search_resources"></a>
 
 #### Pay for objective outcomes according to campaign phase
+
+`m.quarter_search_resources` · Source pp. 325, 329, 377
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8733,7 +8585,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Each side gains ten times its own dice sum in currency. In the late phase give each side one ration per opposing casualty it caused. Award one salvage roll per objective destroyed and two to the defender per objective recovered.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The late-phase table lists these objective-specific salvage awards and no victory-only award. The general late-phase campaign passage also mentions victory and claimed containers, but gives no stacking instruction for this encounter’s bespoke table. Output the specific table separately without adding a duplicate payment.
 
@@ -8747,15 +8599,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | late salvage per recovered | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Compare objective points when the search encounter ends](06-encounters.md#m.quarter_search_result) · [Destroy a contacted objective with assistance](06-encounters.md#m.quarter_search_destroy) · [Recover a searched objective in the defending zone](06-encounters.md#m.quarter_search_recover) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply)
-
-`m.quarter_search_resources` · Source pp. 325, 329, 377
 
 <a id="m.quarter_search_experience"></a>
 
 #### Award participation and personal objective experience
+
+`m.quarter_search_experience` · Source p. 377
 
 **When** — After the encounter in any applicable campaign phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8779,11 +8629,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Destroy a contacted objective with assistance](06-encounters.md#m.quarter_search_destroy) · [Recover a searched objective in the defending zone](06-encounters.md#m.quarter_search_recover) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.quarter_search_experience` · Source pp. 377
-
 <a id="m.guided_end"></a>
 
 #### End on marker depletion or a sole remaining side
+
+`m.guided_end` · Source p. 378
 
 **When** — Immediately when all bystander markers have left the board or only one player side has units on it.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -8792,7 +8642,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — The higher score wins. For tied points in the changing-resource campaign, the side aligned with the current weekly advantage wins. Other ties are draws.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - With no crew units on either side, the sole-side condition does not apply, although removing all markers still ends the battle. If both tied sides share the advantaged affiliation the text provides no unique winner.
 
@@ -8803,15 +8653,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | extraction points | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve a listed impact on a bystander marker](06-encounters.md#m.guided_impact) · [Remove a guided marker for defender points](06-encounters.md#m.guided_extraction) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.guided_end` · Source pp. 378
 
 <a id="m.guided_setup"></a>
 
 #### Draw two small crews and set aside the other units
+
+`m.guided_setup` · Source pp. 325, 326, 327, 378
 
 **When** — Before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8822,7 +8670,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Use ordinary board setup and deployment for the board style. The drawn units form the starting crew. Retain the other eligible units for random reinforcement. A side may draw one extra random tactical card per full 100 currency by which its starting crew trails the opponent.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Neither the encounter nor the referenced random selection method states what to do with a deck smaller than the rolled count.
 
@@ -8834,15 +8682,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | bonus value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Draw one reinforcement for each side from round two](06-encounters.md#m.guided_reserves)
-
-`m.guided_setup` · Source pp. 325, 326, 327, 378
 
 <a id="m.guided_roles"></a>
 
 #### Assign roles with a roster-category override
+
+`m.guided_roles` · Source pp. 10, 378, 383, 390
 
 **When** — Before setting up the encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8860,11 +8706,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Roster](appendix-a-glossary.md#t.roster) · [Side](appendix-a-glossary.md#t.side) · [Participant](appendix-a-glossary.md#t.participant)
 
-`m.guided_roles` · Source pp. 10, 378, 383, 390
-
 <a id="m.guided_placement"></a>
 
 #### Place twelve profileless bystander markers
+
+`m.guided_placement` · Source p. 378
 
 **When** — After both crews deploy.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8886,11 +8732,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Draw two small crews and set aside the other units](06-encounters.md#m.guided_setup) · [Resolve a listed impact on a bystander marker](06-encounters.md#m.guided_impact) · [Move isolated bystander markers in the final phase](06-encounters.md#m.guided_drift) · [Measure a distance](01-battle.md#m.distance) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
 
-`m.guided_placement` · Source pp. 378
-
 <a id="m.guided_impact"></a>
 
 #### Resolve a listed impact on a bystander marker
+
+`m.guided_impact` · Source p. 378
 
 **When** — When a circular area or template touches the marker, or a ranged or contact attack hits it.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -8899,7 +8745,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — A circular area touch, template touch or ranged hit removes the marker on 5+. A contact hit removes it on 3+. On a failed contact removal move it the second die’s distance directly away from the actor. Other failures leave it unaffected. Each removal credited to the attacker adds one attacker point.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Only a removal caused by the attacking side can earn attacker credit. The credit clause immediately follows the contact paragraph and refers to the foregoing method. Whether it also covers the earlier ranged and area paragraphs is unresolved.
 - The paragraph does not specify extra checks for the same marker when one effect matches more than one listed trigger.
@@ -8912,15 +8758,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | attacker point | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place twelve profileless bystander markers](06-encounters.md#m.guided_placement) · [End on marker depletion or a sole remaining side](06-encounters.md#m.guided_end) · [Area marker](appendix-a-glossary.md#t.area_marker) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.guided_impact` · Source pp. 378
 
 <a id="m.guided_drift"></a>
 
 #### Move isolated bystander markers in the final phase
+
+`m.guided_drift` · Source p. 378
 
 **When** — Each final phase.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -8939,11 +8783,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Place twelve profileless bystander markers](06-encounters.md#m.guided_placement) · [Remove a guided marker for defender points](06-encounters.md#m.guided_extraction) · [Measure a distance](01-battle.md#m.distance) · [Position](appendix-a-glossary.md#t.position)
 
-`m.guided_drift` · Source pp. 378
-
 <a id="m.guided_action"></a>
 
 #### Draw nearby markers toward a defending unit
+
+`m.guided_action` · Source pp. 7, 378
 
 **When** — During an eligible defending unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -8954,7 +8798,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Each marker within 8 inches moves immediately directly toward the acting defender by its indicated roll. A failed check produces no marker movement.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source does not explicitly say whether to roll one distance shared by the group or a separate distance for each affected marker. Both input forms are represented. The special stopping boundaries from final-phase drift are not specified for this action.
 
@@ -8966,15 +8810,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | distance die sides | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place twelve profileless bystander markers](06-encounters.md#m.guided_placement) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Command](appendix-a-glossary.md#t.command) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Measure a distance](01-battle.md#m.distance)
-
-`m.guided_action` · Source pp. 7, 378
 
 <a id="m.guided_extraction"></a>
 
 #### Remove a guided marker for defender points
+
+`m.guided_extraction` · Source p. 378
 
 **When** — During the final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8995,11 +8837,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Draw nearby markers toward a defending unit](06-encounters.md#m.guided_action) · [Move isolated bystander markers in the final phase](06-encounters.md#m.guided_drift) · [End on marker depletion or a sole remaining side](06-encounters.md#m.guided_end) · [Objective points](appendix-a-glossary.md#t.mission_score)
 
-`m.guided_extraction` · Source pp. 378
-
 <a id="m.guided_reserves"></a>
 
 #### Draw one reinforcement for each side from round two
+
+`m.guided_reserves` · Source pp. 327, 378
 
 **When** — At the end of round two’s final phase and at the same point in later rounds.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9016,11 +8858,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Draw two small crews and set aside the other units](06-encounters.md#m.guided_setup) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Round](appendix-a-glossary.md#t.round)
 
-`m.guided_reserves` · Source pp. 327, 378
-
 <a id="m.guided_resources"></a>
 
 #### Settle marker-related currency, rations and salvage
+
+`m.guided_resources` · Source pp. 325, 329, 379
 
 **When** — When recording campaign rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9033,7 +8875,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Exceptions and limits**
 
-- Page 379 repeats the currency clause under the series heading without a phase label. The general late-phase instruction explicitly replaces currency awards. No extra generic winner salvage roll is added on top of the scenario’s winner award.
+- Source p. 379 repeats the currency clause under the series heading without a phase label. The general late-phase instruction explicitly replaces currency awards. No extra generic winner salvage roll is added on top of the scenario’s winner award.
 
 | Field | Value |
 | --- | --- |
@@ -9048,11 +8890,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [End on marker depletion or a sole remaining side](06-encounters.md#m.guided_end) · [Resolve a listed impact on a bystander marker](06-encounters.md#m.guided_impact) · [Remove a guided marker for defender points](06-encounters.md#m.guided_extraction) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.guided_resources` · Source pp. 325, 329, 379
-
 <a id="m.guided_experience"></a>
 
 #### Award participation experience in either campaign mode
+
+`m.guided_experience` · Source pp. 379, 401
 
 **When** — At settlement in all applicable phases.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9068,11 +8910,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [End on marker depletion or a sole remaining side](06-encounters.md#m.guided_end) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.guided_experience` · Source pp. 379, 401
-
 <a id="m.recruit_setup"></a>
 
 #### Select four units on each side and agree on recruit profiles
+
+`m.recruit_setup` · Source pp. 380–381
 
 **When** — Before placing recruits.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9083,31 +8925,26 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Supply twelve recruits. The suggested common profile is given in the parameters. Allocate both card hands using the symmetric crew-value procedure.
 
-**suggested profile**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 8 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 7 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Profile](appendix-a-glossary.md#t.profile) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
 
-`m.recruit_setup` · Source pp. 380, 381
-
 <a id="m.recruit_placement"></a>
 
 #### Alternate twelve recruit placements
+
+`m.recruit_placement` · Source p. 380
 
 **When** — After both crews deploy.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9116,17 +8953,15 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Choice** — The side with priority places first. Alternate sides until all twelve recruits are on the board.
 
-**Result** — The printed connective permits a spot more than twelve inches from the edge or within three inches of another unit. Reading the second distance as another exclusion instead requires both an edge distance over twelve and a unit distance over three. Retain the selected reading when testing all placements.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The printed connective permits a spot more than twelve inches from the edge or within three inches of another unit. Reading the second distance as another exclusion instead requires both an edge distance over twelve and a unit distance over three. Retain the selected reading when testing all placements.
 
 **Related rules** — [Bystander](appendix-a-glossary.md#t.bystander) · [Position](appendix-a-glossary.md#t.position) · [Select four units on each side and agree on recruit profiles](06-encounters.md#m.recruit_setup)
-
-`m.recruit_placement` · Source pp. 380
 
 <a id="m.scenario_convert_bystander"></a>
 
 #### Recruit or turn an unaffiliated scenario unit
+
+`m.scenario_convert_bystander` · Source pp. 25, 380
 
 **When** — During an activation in the side-recruitment encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9145,11 +8980,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Command](appendix-a-glossary.md#t.command) · [Resolve](appendix-a-glossary.md#t.resolve) · [Readiness](appendix-a-glossary.md#t.readiness) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
 
-`m.scenario_convert_bystander` · Source pp. 25, 380
-
 <a id="m.recruit_result"></a>
 
 #### Decide the recruitment contest by remaining presence
+
+`m.recruit_result` · Source p. 381
 
 **When** — Check board presence during the encounter.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9160,11 +8995,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Recruit or turn an unaffiliated scenario unit](06-encounters.md#m.scenario_convert_bystander) · [Side](appendix-a-glossary.md#t.side)
 
-`m.recruit_result` · Source pp. 381
-
 <a id="m.recruit_resources"></a>
 
 #### Settle recruit control or late-phase casualties
+
+`m.recruit_resources` · Source p. 381
 
 **When** — At settlement.   
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9177,11 +9012,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement)
 
-`m.recruit_resources` · Source pp. 381
-
 <a id="m.recruit_experience"></a>
 
 #### Award experience for turning an opposing recruit
+
+`m.recruit_experience` · Source p. 381
 
 **When** — At settlement in campaign play.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9192,28 +9027,26 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Recruit or turn an unaffiliated scenario unit](06-encounters.md#m.scenario_convert_bystander) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.recruit_experience` · Source pp. 381
-
 <a id="m.supply_search_result"></a>
 
 #### Compare search points when sites or opposing presence run out
+
+`m.supply_search_result` · Source p. 382
 
 **When** — When no sites remain or exactly one side retains board presence.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
 
 **Applies when** — The supply search encounter is in use.
 
-**Result** — Higher accumulated loot wins regardless of remaining presence. For a tie in the associated campaign the uniquely advantaged affiliation wins. Otherwise draw. Both sides vanishing while sites remain leaves the stated trigger unresolved. Two tied sides sharing the advantaged affiliation also lack a unique winner.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Higher accumulated loot wins regardless of remaining presence. For a tie in the associated campaign the uniquely advantaged affiliation wins. Otherwise draw. Both sides vanishing while sites remain leaves the stated trigger unresolved. Two tied sides sharing the advantaged affiliation also lack a unique winner.
 
 **Related rules** — [Search a site once and remove it](06-encounters.md#m.supply_search_action) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.supply_search_result` · Source pp. 382
 
 <a id="m.supply_search_setup"></a>
 
 #### Choose variable crews and count search objects
+
+`m.supply_search_setup` · Source p. 382
 
 **When** — During standard board setup and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9228,11 +9061,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards)
 
-`m.supply_search_setup` · Source pp. 382
-
 <a id="m.supply_search_placement"></a>
 
 #### Alternate legal search-site placements
+
+`m.supply_search_placement` · Source p. 382
 
 **When** — After determining the number of search sites.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9245,11 +9078,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Choose variable crews and count search objects](06-encounters.md#m.supply_search_setup) · [Position](appendix-a-glossary.md#t.position)
 
-`m.supply_search_placement` · Source pp. 382
-
 <a id="m.supply_search_action"></a>
 
 #### Search a site once and remove it
+
+`m.supply_search_action` · Source pp. 63, 382
 
 **When** — During an activation within one inch of a remaining search site.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9264,11 +9097,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Double action](appendix-a-glossary.md#t.double_action) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Exhaust a one-use attack item after use](01-battle.md#m.profile_single_use)
 
-`m.supply_search_action` · Source pp. 63, 382
-
 <a id="m.supply_search_settlement"></a>
 
 #### Pay search points in currency or salvage entitlements
+
+`m.supply_search_settlement` · Source p. 382
 
 **When** — After the encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9281,11 +9114,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Ration](appendix-a-glossary.md#t.weekly_supply) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement) · [Currency](appendix-a-glossary.md#t.currency) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing)
 
-`m.supply_search_settlement` · Source pp. 382
-
 <a id="m.timed_release_setup"></a>
 
 #### Prepare the timed release encounter
+
+`m.timed_release_setup` · Source pp. 10, 325, 383, 384
 
 **When** — Before deploying either crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9304,11 +9137,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign roles with a roster-category override](06-encounters.md#m.guided_roles) · [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Place the detainee before the crews and initialize the clock](06-encounters.md#m.timed_release_deploy)
 
-`m.timed_release_setup` · Source pp. 10, 325, 383, 384
-
 <a id="m.timed_release_crews"></a>
 
 #### Select rescue crews and set aside the defending reserves
+
+`m.timed_release_crews` · Source pp. 326, 327, 383
 
 **When** — During timed release crew selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9329,11 +9162,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Draw one defending reserve each round from round two](06-encounters.md#m.quarter_search_reserves) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy)
 
-`m.timed_release_crews` · Source pp. 326, 327, 383
-
 <a id="m.timed_release_deploy"></a>
 
 #### Place the detainee before the crews and initialize the clock
+
+`m.timed_release_deploy` · Source p. 383
 
 **When** — At timed release deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9351,11 +9184,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Pause or decrement the detainee clock](06-encounters.md#m.timed_release_clock)
 
-`m.timed_release_deploy` · Source pp. 383
-
 <a id="m.timed_release_clock"></a>
 
 #### Pause or decrement the detainee clock
+
+`m.timed_release_clock` · Source pp. 15, 16, 72, 383
 
 **When** — During each final phase while the detainee remains held and the counter is positive.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9364,7 +9197,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — If no pause applies, subtract one for a nearby upright unengaged defender within 3 inches and test the defender-casualty and commander-loss clauses. At zero or below initiate a terminal test. No listed condition means no decrement.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed casualty bullet joins two sentences: at least one defending casualty this round, and loss of the defending commander. It does not state whether these produce two decrements or one per printed bullet when both apply. Only the first sentence explicitly says this round.
 
@@ -9376,15 +9209,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | minimum trigger | 0 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Upright and free](appendix-a-glossary.md#t.upright_free) · [Commander](appendix-a-glossary.md#t.commander) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Determine visibility](01-battle.md#m.shot_sight) · [Trace sight on flat tiles](01-battle.md#m.shot_sight_tile) · [Resolve the expired counter and growing test pool](06-encounters.md#m.timed_release_terminal) · [Release the detainee at the start of an adjacent activation](06-encounters.md#m.timed_release_free)
-
-`m.timed_release_clock` · Source pp. 15, 16, 72, 383
 
 <a id="m.timed_release_terminal"></a>
 
 #### Resolve the expired counter and growing test pool
+
+`m.timed_release_terminal` · Source pp. 47, 383
 
 **When** — When the counter would reach zero or lower, then in each following final phase while still held.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9393,7 +9224,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Any result other than minor injury removes the detainee and gives the clock its successful result. If all dice show minor injury, leave the detainee on the board and repeat in the following final phase. Freeing the detainee ends the clock rules.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - An initial minor injury uses one die, then the first repeat uses two. The page does not state whether a newly present clock-pause condition defers a repeat test after the counter has already expired.
 
@@ -9404,15 +9235,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | surviving d6 faces | 1, 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Pause or decrement the detainee clock](06-encounters.md#m.timed_release_clock) · [Release the detainee at the start of an adjacent activation](06-encounters.md#m.timed_release_free) · [Resolve the timed release ending](06-encounters.md#m.timed_release_result)
-
-`m.timed_release_terminal` · Source pp. 47, 383
 
 <a id="m.timed_release_free"></a>
 
 #### Release the detainee at the start of an adjacent activation
+
+`m.timed_release_free` · Source p. 383
 
 **When** — During the activation of an attacking unit that began within 1 inch of the held detainee.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9437,11 +9266,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Double action](appendix-a-glossary.md#t.double_action) · [Line member](appendix-a-glossary.md#t.line_member) · [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Move the ordinary released detainee toward an edge](06-encounters.md#m.timed_release_flight) · [Apply the optional captured-roster recovery variant](06-encounters.md#m.timed_release_roster) · [Pause or decrement the detainee clock](06-encounters.md#m.timed_release_clock)
 
-`m.timed_release_free` · Source pp. 383
-
 <a id="m.timed_release_flight"></a>
 
 #### Move the ordinary released detainee toward an edge
+
+`m.timed_release_flight` · Source p. 383
 
 **When** — In each final phase after ordinary release.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9467,11 +9296,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Line member](appendix-a-glossary.md#t.line_member) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Position](appendix-a-glossary.md#t.position) · [Release the detainee at the start of an adjacent activation](06-encounters.md#m.timed_release_free)
 
-`m.timed_release_flight` · Source pp. 383
-
 <a id="m.timed_release_roster"></a>
 
 #### Apply the optional captured-roster recovery variant
+
+`m.timed_release_roster` · Source pp. 146, 149, 343, 383
 
 **When** — When the attacker selects the encounter in place of an ordinary recovery mission, then at settlement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9482,7 +9311,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — When freed, restore the member under its own roster record with immediate readiness and no automatic flight. If the attacker fails to save that captive, remove it from the attacking roster as a disposed or transferred captive.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The page does not define a full saved predicate after release for a captive who rejoins the crew and remains on the board or leaves by another route. Use the established rescue outcome for those cases. The text does not award a sale payment here.
 
@@ -9492,15 +9321,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | unsaved | remove roster member |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Roster](appendix-a-glossary.md#t.roster) · [Release the detainee at the start of an adjacent activation](06-encounters.md#m.timed_release_free) · [Resolve the timed release ending](06-encounters.md#m.timed_release_result)
-
-`m.timed_release_roster` · Source pp. 146, 149, 343, 383
 
 <a id="m.timed_release_result"></a>
 
 #### Resolve the timed release ending
+
+`m.timed_release_result` · Source p. 384
 
 **When** — Immediately on removal of the detainee or when only one side retains on-board units.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9509,7 +9336,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Clock removal gives victory to the defender. Escape gives victory to the attacker. If the detainee remains present and play ends, award victory in the changing-resource campaign to the side with the current affiliation advantage. Otherwise record a draw.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A different removal of an already freed detainee ends the battle but supplies neither the clock-removal nor escape result. If both sides disappear together while the detainee remains, no sole side satisfies the written end trigger.
 
@@ -9520,15 +9347,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | other removal | draw |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Pause or decrement the detainee clock](06-encounters.md#m.timed_release_clock) · [Resolve the expired counter and growing test pool](06-encounters.md#m.timed_release_terminal) · [Move the ordinary released detainee toward an edge](06-encounters.md#m.timed_release_flight) · [Weekly advantage](appendix-a-glossary.md#t.campaign_influence) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage)
-
-`m.timed_release_result` · Source pp. 384
 
 <a id="m.timed_release_resources"></a>
 
 #### Pay custody-outcome currency or late-phase supplies
+
+`m.timed_release_resources` · Source pp. 325, 384
 
 **When** — During settlement after the timed release encounter.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9551,11 +9376,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Apply the optional captured-roster recovery variant](06-encounters.md#m.timed_release_roster) · [Resolve the timed release ending](06-encounters.md#m.timed_release_result)
 
-`m.timed_release_resources` · Source pp. 325, 384
-
 <a id="m.timed_release_experience"></a>
 
 #### Credit participation and personal release
+
+`m.timed_release_experience` · Source p. 384
 
 **When** — At campaign reward settlement in all listed phases.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9570,11 +9395,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Release the detainee at the start of an adjacent activation](06-encounters.md#m.timed_release_free) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing)
 
-`m.timed_release_experience` · Source pp. 384
-
 <a id="m.landmark_contest_setup"></a>
 
 #### Choose crews and deploy the attacker first
+
+`m.landmark_contest_setup` · Source pp. 325, 326, 327, 385
 
 **When** — During preparation and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9600,11 +9425,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Place three defendable control sites](06-encounters.md#m.landmark_contest_place)
 
-`m.landmark_contest_setup` · Source pp. 325, 326, 327, 385
-
 <a id="m.landmark_contest_place"></a>
 
 #### Place three defendable control sites
+
+`m.landmark_contest_place` · Source p. 385
 
 **When** — During battlefield setup.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9630,11 +9455,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Capture a site permanently by local numerical superiority](06-encounters.md#m.landmark_contest_capture)
 
-`m.landmark_contest_place` · Source pp. 385
-
 <a id="m.landmark_contest_capture"></a>
 
 #### Capture a site permanently by local numerical superiority
+
+`m.landmark_contest_capture` · Source p. 385
 
 **When** — In the final phase, separately for each site.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9657,11 +9482,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Place three defendable control sites](06-encounters.md#m.landmark_contest_place) · [Award experience for participation and contributing to a capture](06-encounters.md#m.landmark_contest_experience) · [End play by site capture, round limit or board presence](06-encounters.md#m.landmark_contest_result)
 
-`m.landmark_contest_capture` · Source pp. 385
-
 <a id="m.landmark_contest_result"></a>
 
 #### End play by site capture, round limit or board presence
+
+`m.landmark_contest_result` · Source p. 385
 
 **When** — At round end or at the start of a round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9684,11 +9509,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Capture a site permanently by local numerical superiority](06-encounters.md#m.landmark_contest_capture) · [Round](appendix-a-glossary.md#t.round) · [Side](appendix-a-glossary.md#t.side)
 
-`m.landmark_contest_result` · Source pp. 385
-
 <a id="m.landmark_contest_resources"></a>
 
 #### Settle resources for site control by campaign phase
+
+`m.landmark_contest_resources` · Source p. 385
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9714,11 +9539,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [End play by site capture, round limit or board presence](06-encounters.md#m.landmark_contest_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.landmark_contest_resources` · Source pp. 385
-
 <a id="m.landmark_contest_experience"></a>
 
 #### Award experience for participation and contributing to a capture
+
+`m.landmark_contest_experience` · Source p. 385
 
 **When** — After the battle in any campaign phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9739,11 +9564,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Capture a site permanently by local numerical superiority](06-encounters.md#m.landmark_contest_capture) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.landmark_contest_experience` · Source pp. 385
-
 <a id="m.rolling_board_setup"></a>
 
 #### Prepare a traversable six-tile pursuit board
+
+`m.rolling_board_setup` · Source pp. 326, 386
 
 **When** — During crew selection, battlefield preparation and initial deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9771,11 +9596,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Enter attackers in staged waves and allow recycling](06-encounters.md#m.rolling_board_wave) · [Replace the rear tile row when defenders approach the front](06-encounters.md#m.rolling_board_advance)
 
-`m.rolling_board_setup` · Source pp. 326, 386
-
 <a id="m.rolling_board_advance"></a>
 
 #### Replace the rear tile row when defenders approach the front
+
+`m.rolling_board_advance` · Source pp. 48, 145, 386
 
 **When** — In the final phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9802,11 +9627,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Prepare a traversable six-tile pursuit board](06-encounters.md#m.rolling_board_setup) · [Enter attackers in staged waves and allow recycling](06-encounters.md#m.rolling_board_wave) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Place doors and controls](06-encounters.md#m.tile_place_doors)
 
-`m.rolling_board_advance` · Source pp. 48, 145, 386
-
 <a id="m.rolling_board_arrival"></a>
 
 #### Place arriving attackers against a legal board edge
+
+`m.rolling_board_arrival` · Source p. 386
 
 **When** — For each attacker entering a wave.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9817,7 +9642,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Place each unit at a permitted position subject to ordinary placement legality.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The eight-inch requirement applies to the alternative edge and does not restrict the defender-edge option. The text calls this the defender’s edge without explicitly redefining it after a board shift; use the agreed edge designation for the current layout.
 
@@ -9826,15 +9651,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | alternative edge friendly inches | 8 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Enter attackers in staged waves and allow recycling](06-encounters.md#m.rolling_board_wave) · [Prepare a traversable six-tile pursuit board](06-encounters.md#m.rolling_board_setup) · [Replace the rear tile row when defenders approach the front](06-encounters.md#m.rolling_board_advance)
-
-`m.rolling_board_arrival` · Source pp. 386
 
 <a id="m.rolling_board_wave"></a>
 
 #### Enter attackers in staged waves and allow recycling
+
+`m.rolling_board_wave` · Source p. 386
 
 **When** — At round start from round two.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9847,7 +9670,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Place the wave according to the entry location rule. Second-round arrivals are explicitly made ready and can activate normally.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The later clause does not expressly require random selection or separately award readiness. It stops when available members are deployed. A short deck for the compulsory initial draw is not addressed.
 
@@ -9858,15 +9681,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | later size die sides | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Prepare a traversable six-tile pursuit board](06-encounters.md#m.rolling_board_setup) · [Place arriving attackers against a legal board edge](06-encounters.md#m.rolling_board_arrival) · [Replace the rear tile row when defenders approach the front](06-encounters.md#m.rolling_board_advance) · [Activation](appendix-a-glossary.md#t.activation)
-
-`m.rolling_board_wave` · Source pp. 386
 
 <a id="m.rolling_board_result"></a>
 
 #### Resolve the round cap and sole-side ending in a delayed-entry encounter
+
+`m.rolling_board_result` · Source p. 386
 
 **When** — At round start and at the end of round nine.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -9877,7 +9698,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — When play ends the attacker wins if only attacking units occupied the board at any round end. Otherwise the defender wins.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Initially only the defender is on the board. A literal opening check ends the encounter before the compulsory second-round wave. Deferring the sole-side test until the first wave is an adjudication that permits the pursuit to begin. When testing at round two also distinguish before and after entry. The text provides no timing priority that resolves the conflict.
 
@@ -9887,15 +9708,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | first attackers round | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Enter attackers in staged waves and allow recycling](06-encounters.md#m.rolling_board_wave) · [Prepare a traversable six-tile pursuit board](06-encounters.md#m.rolling_board_setup) · [Round](appendix-a-glossary.md#t.round) · [Side](appendix-a-glossary.md#t.side)
-
-`m.rolling_board_result` · Source pp. 386
 
 <a id="m.rolling_board_experience"></a>
 
 #### Award participation and role-specific individual bonuses
+
+`m.rolling_board_experience` · Source p. 387
 
 **When** — After the pursuit in all campaign modes.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -9917,11 +9736,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Resolve the round cap and sole-side ending in a delayed-entry encounter](06-encounters.md#m.rolling_board_result) · [Replace the rear tile row when defenders approach the front](06-encounters.md#m.rolling_board_advance) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.rolling_board_experience` · Source pp. 387
-
 <a id="m.rolling_board_standing"></a>
 
 #### Award pursuit standing to the victorious side
+
+`m.rolling_board_standing` · Source p. 387
 
 **When** — After the pursuit in all campaign modes.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9943,11 +9762,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Resolve the round cap and sole-side ending in a delayed-entry encounter](06-encounters.md#m.rolling_board_result) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.rolling_board_standing` · Source pp. 387
-
 <a id="m.rolling_board_resources"></a>
 
 #### Award late-phase rations and optional victory salvage
+
+`m.rolling_board_resources` · Source p. 387
 
 **When** — After the pursuit in the late changing-resource phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -9968,11 +9787,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Replace the rear tile row when defenders approach the front](06-encounters.md#m.rolling_board_advance) · [Resolve the round cap and sole-side ending in a delayed-entry encounter](06-encounters.md#m.rolling_board_result) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.rolling_board_resources` · Source pp. 387
-
 <a id="m.counter_setup"></a>
 
 #### Select asymmetric ten-unit crews
+
+`m.counter_setup` · Source pp. 325, 326, 388
 
 **When** — During setup in the escalating-counter encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9983,7 +9802,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Use ordinary board setup. The side with the cheaper starting crew may draw an extra random card for every full 100 currency of difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The normal crew procedures and encounter do not specify what to do if a side has fewer than ten eligible units.
 
@@ -9994,15 +9813,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | crew value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assign the designated roster to defence](06-encounters.md#m.counter_roles)
-
-`m.counter_setup` · Source pp. 325, 326, 388
 
 <a id="m.counter_roles"></a>
 
 #### Assign the designated roster to defence
+
+`m.counter_roles` · Source pp. 10, 388
 
 **When** — Before preparation in the escalating-counter encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10020,11 +9837,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign roles with a roster-category override](06-encounters.md#m.guided_roles) · [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles) · [Roster](appendix-a-glossary.md#t.roster) · [Side](appendix-a-glossary.md#t.side)
 
-`m.counter_roles` · Source pp. 10, 388
-
 <a id="m.counter_deployment"></a>
 
 #### Deploy defenders centrally and attackers along edges
+
+`m.counter_deployment` · Source p. 388
 
 **When** — After selecting both crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10041,11 +9858,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Select asymmetric ten-unit crews](06-encounters.md#m.counter_setup) · [Measure a distance](01-battle.md#m.distance) · [Position](appendix-a-glossary.md#t.position)
 
-`m.counter_deployment` · Source pp. 388
-
 <a id="m.counter_designation"></a>
 
 #### Designate a defending unit to generate progress
+
+`m.counter_designation` · Source pp. 15, 388
 
 **When** — After defensive deployment, or at the start of the round following loss of the designated unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10065,11 +9882,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Advance the counter and resolve a cumulative event table](06-encounters.md#m.counter_table) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.counter_designation` · Source pp. 15, 388
-
 <a id="m.counter_table"></a>
 
 #### Advance the counter and resolve a cumulative event table
+
+`m.counter_table` · Source pp. 15, 22, 388
 
 **When** — In each final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10078,7 +9895,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — At totals up to 3 apply no extra effect. From 4 give instability to all on-board units except the designee. From 7 impose −2 on every resolve and composure check and prohibit group activations. From 10 choose a random on-board unit for an immediate host effect. From 13 resolve checks and injuries for all attackers and end the battle. Apply every threshold reached on the current roll.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Existing counters still produce a roll when no new counter can be placed. The source makes the current table cumulative but does not specify the duration of a previously generated global penalty or group restriction after a later lower roll.
 
@@ -10090,15 +9907,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | resolve composure roll adjustment | -2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Designate a defending unit to generate progress](06-encounters.md#m.counter_designation) · [Select the unit receiving the host effect](06-encounters.md#m.counter_host) · [Resolve terminal checks for all attackers](06-encounters.md#m.counter_terminal_check) · [Resolve unstable control](01-battle.md#m.unstable_activation) · [Nominate a command group](01-battle.md#m.group_nominate) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Composure](appendix-a-glossary.md#t.composure) · [Resolve](appendix-a-glossary.md#t.resolve)
-
-`m.counter_table` · Source pp. 15, 22, 388
 
 <a id="m.counter_host"></a>
 
 #### Select the unit receiving the host effect
+
+`m.counter_host` · Source pp. 388, 396
 
 **When** — When the cumulative table reaches a total of at least 10.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10107,7 +9922,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Immediately apply the manifested host state. Its profile and departure mechanics come from the referenced encounter. This selection does not require a hidden host or a later manifestation roll.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The designee is exempt from the instability row only and remains eligible here. The source gives no explicit resolution for selecting an already occupied host on a later table roll.
 
@@ -10117,15 +9932,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | threshold | 10 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Advance the counter and resolve a cumulative event table](06-encounters.md#m.counter_table) · [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Unit](appendix-a-glossary.md#t.unit)
-
-`m.counter_host` · Source pp. 388, 396
 
 <a id="m.counter_terminal_check"></a>
 
 #### Resolve terminal checks for all attackers
+
+`m.counter_terminal_check` · Source pp. 7, 47, 48, 388
 
 **When** — On a cumulative table total of 13 or more, before ending the encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10143,11 +9956,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Advance the counter and resolve a cumulative event table](06-encounters.md#m.counter_table) · [Award the counter finish or sole presence at round start](06-encounters.md#m.counter_end) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Resolve](appendix-a-glossary.md#t.resolve)
 
-`m.counter_terminal_check` · Source pp. 7, 47, 48, 388
-
 <a id="m.counter_end"></a>
 
 #### Award the counter finish or sole presence at round start
+
+`m.counter_end` · Source p. 388
 
 **When** — After the terminal table result or at the start of any round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -10162,11 +9975,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Advance the counter and resolve a cumulative event table](06-encounters.md#m.counter_table) · [Resolve terminal checks for all attackers](06-encounters.md#m.counter_terminal_check) · [Battle](appendix-a-glossary.md#t.battle) · [Round](appendix-a-glossary.md#t.round)
 
-`m.counter_end` · Source pp. 388
-
 <a id="m.counter_compulsory_experience"></a>
 
 #### Award participation, survival and special-removal experience
+
+`m.counter_compulsory_experience` · Source pp. 389, 391
 
 **When** — After either encounter in any campaign phase.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10175,7 +9988,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Award one experience for participation and another for being on the board at battle end. In the counter encounter a unit that destroys an occupying entity gains D3 additional experience. In the compulsory-movement encounter a unit that removes an enemy with a contact item gains one additional experience.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A friendly casualty under compulsory movement does not qualify. The awards describe qualifying units rather than explicitly granting an amount per removal. If a unit qualifies more than once, the repetition rule is unresolved.
 
@@ -10187,15 +10000,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | enemy contact removal bonus | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Award the counter finish or sole presence at round start](06-encounters.md#m.counter_end) · [Award sole board presence at round start](06-encounters.md#m.compulsory_end) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.counter_compulsory_experience` · Source pp. 389, 391
 
 <a id="m.counter_compulsory_resources"></a>
 
 #### Settle late-phase rations and salvage
+
+`m.counter_compulsory_resources` · Source pp. 389, 391
 
 **When** — After either encounter in a campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10212,11 +10023,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.counter_compulsory_resources` · Source pp. 389, 391
-
 <a id="m.offering_setup"></a>
 
 #### Select a fixed attack crew and reserve the remaining defenders
+
+`m.offering_setup` · Source p. 390
 
 **When** — During ordinary board setup and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10231,11 +10042,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Assign roles with a roster-category override](06-encounters.md#m.guided_roles) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.offering_setup` · Source pp. 390
-
 <a id="m.scenario_retain_casualty"></a>
 
 #### Leave a removed unit available as an objective
+
+`m.scenario_retain_casualty` · Source pp. 25, 390
 
 **When** — Upon a unit’s casualty removal in the casualty-collection scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10244,11 +10055,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Casualty removal](appendix-a-glossary.md#t.casualty) · [Readiness](appendix-a-glossary.md#t.readiness) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Retained objective](appendix-a-glossary.md#r.retained_objective) · [Retained casualty](appendix-a-glossary.md#t.retained_casualty)
 
-`m.scenario_retain_casualty` · Source pp. 25, 390
-
 <a id="m.scenario_drag_casualty"></a>
 
 #### Move a retained casualty with the acting unit
+
+`m.scenario_drag_casualty` · Source pp. 25, 390
 
 **When** — During an activation in the casualty-collection scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10265,11 +10076,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Casualty removal](appendix-a-glossary.md#t.casualty) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Double action](appendix-a-glossary.md#t.double_action) · [Retained objective](appendix-a-glossary.md#r.retained_objective) · [Retained casualty](appendix-a-glossary.md#t.retained_casualty)
 
-`m.scenario_drag_casualty` · Source pp. 25, 390
-
 <a id="m.scenario_score_casualty"></a>
 
 #### Score from contact with a retained casualty
+
+`m.scenario_score_casualty` · Source pp. 25, 390
 
 **When** — During an attacking unit’s activation in the casualty-collection scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10282,11 +10093,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Double action](appendix-a-glossary.md#t.double_action) · [Objective points](appendix-a-glossary.md#t.mission_score) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Resistance](appendix-a-glossary.md#t.resistance) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Retained objective](appendix-a-glossary.md#r.retained_objective) · [Retained casualty](appendix-a-glossary.md#t.retained_casualty)
 
-`m.scenario_score_casualty` · Source pp. 25, 390
-
 <a id="m.offering_reserve"></a>
 
 #### Bring in a random defender from round two onward
+
+`m.offering_reserve` · Source pp. 327, 390
 
 **When** — In the final phase of round two and each later round.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10297,28 +10108,26 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Select a fixed attack crew and reserve the remaining defenders](06-encounters.md#m.offering_setup)
 
-`m.offering_reserve` · Source pp. 327, 390
-
 <a id="m.offering_result"></a>
 
 #### Separate the round boundary that ends play from the boundary that awards victory
+
+`m.offering_result` · Source p. 390
 
 **When** — Check presence at each round start and check the time limit at the end of round nine.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
 
 **Applies when** — The offering contest applies.
 
-**Result** — End on reaching the time limit or when exactly one side has units present at a round start. The attacker wins with five or more tokens at settlement or if a round has ended with only attacking units left. Otherwise the defender wins. Record an attacker-only round end so its result survives the change of round.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — End on reaching the time limit or when exactly one side has units present at a round start. The attacker wins with five or more tokens at settlement or if a round has ended with only attacking units left. Otherwise the defender wins. Record an attacker-only round end so its result survives the change of round.
 
 **Related rules** — [Score from contact with a retained casualty](06-encounters.md#m.scenario_score_casualty) · [Leave a removed unit available as an objective](06-encounters.md#m.scenario_retain_casualty) · [Objective points](appendix-a-glossary.md#t.mission_score)
-
-`m.offering_result` · Source pp. 390
 
 <a id="m.offering_experience"></a>
 
 #### Credit participation and successful token generation
+
+`m.offering_experience` · Source p. 390
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10329,11 +10138,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Score from contact with a retained casualty](06-encounters.md#m.scenario_score_casualty) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.offering_experience` · Source pp. 390
-
 <a id="m.offering_resources"></a>
 
 #### Settle late-phase casualty rations and optional victory salvage
+
+`m.offering_resources` · Source pp. 390, 395, 397, 399, 400, 401, 403
 
 **When** — During late-phase settlement in the associated campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10344,11 +10153,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement)
 
-`m.offering_resources` · Source pp. 390, 395, 397, 399, 400, 401, 403
-
 <a id="m.compulsory_setup"></a>
 
 #### Draw crews for the compulsory-movement encounter
+
+`m.compulsory_setup` · Source pp. 325, 326, 327, 391
 
 **When** — During normal setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10359,7 +10168,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Use ordinary setup and deployment for the chosen type of board. The cheaper starting crew may draw one additional random tactical card for every full 100 currency difference.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text gives no reduced-deck rule for an eligible roster that is smaller than the rolled crew size.
 
@@ -10371,15 +10180,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | bonus value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Allocate cards by encounter role and crew value](06-encounters.md#m.tile_ranked_cards) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board)
-
-`m.compulsory_setup` · Source pp. 325, 326, 327, 391
 
 <a id="m.compulsory_ranged"></a>
 
 #### Apply the ranged penalty and check a declared ranged action
+
+`m.compulsory_ranged` · Source pp. 7, 391
 
 **When** — For a ranged hit check or just after a ranged attack action is declared.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10400,11 +10207,11 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Resolve](appendix-a-glossary.md#t.resolve) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.compulsory_ranged` · Source pp. 7, 391
-
 <a id="m.compulsory_activation"></a>
 
 #### Check compulsory movement at unit activation
+
+`m.compulsory_activation` · Source pp. 47, 48, 391
 
 **When** — Whenever a unit activates.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10415,7 +10222,7 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 **Result** — Below 10 continue normally. At 14 or more charge and attack the closest other unit, whether friendly or opposing. If no unit is within charge range, roll one injury die for the activating unit and apply it.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - At 14+ apply the specific all-sides target rule. The source does not choose among equally near candidates or reconcile an unreachable nearest unit with someone farther who is reachable. At 10–13 it gives no replacement if there is no enemy.
 
@@ -10429,15 +10236,13 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 | no charge injury dice | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Close into contact](01-battle.md#m.charge_in) · [Measure a distance](01-battle.md#m.distance) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Strength](appendix-a-glossary.md#t.strength) · [Activation](appendix-a-glossary.md#t.activation)
-
-`m.compulsory_activation` · Source pp. 47, 48, 391
 
 <a id="m.compulsory_end"></a>
 
 #### Award sole board presence at round start
+
+`m.compulsory_end` · Source p. 391
 
 **When** — At the start of each round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -10450,8 +10255,6 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 
 **Related rules** — [Award the counter finish or sole presence at round start](06-encounters.md#m.counter_end) · [Round](appendix-a-glossary.md#t.round) · [Battle](appendix-a-glossary.md#t.battle)
-
-`m.compulsory_end` · Source pp. 391
 
 **Procedures specified elsewhere**
 
@@ -10474,6 +10277,8 @@ With more than two participants, identify the sides involved in each choice or c
 
 #### Start with one commander ready per crew
 
+`m.conference_setup` · Source p. 392
+
 **When** — During standard board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -10487,11 +10292,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Alert nearby inactive units](06-encounters.md#m.parley_alert) · [Commander](appendix-a-glossary.md#t.commander) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.conference_setup` · Source pp. 392
-
 <a id="m.conference_deploy"></a>
 
 #### Deploy all commanders before other meeting participants
+
+`m.conference_deploy` · Source p. 392
 
 **When** — Before the meeting begins.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10504,11 +10309,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Start with one commander ready per crew](06-encounters.md#m.conference_setup) · [Position](appendix-a-glossary.md#t.position)
 
-`m.conference_deploy` · Source pp. 392
-
 <a id="m.parley_alert"></a>
 
 #### Alert nearby inactive units
+
+`m.parley_alert` · Source p. 392
 
 **When** — When a shooting action occurs in the negotiation scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10527,11 +10332,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Activation](appendix-a-glossary.md#t.activation) · [Readiness](appendix-a-glossary.md#t.readiness) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.parley_alert` · Source pp. 392
-
 <a id="m.parley_reposition"></a>
 
 #### Move an unaware unit
+
+`m.parley_reposition` · Source p. 392
 
 **When** — During the final phase of the negotiation scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10544,11 +10349,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Alert nearby inactive units](06-encounters.md#m.parley_alert) · [Round](appendix-a-glossary.md#t.round)
 
-`m.parley_reposition` · Source pp. 392
-
 <a id="m.multiplayer_moderator"></a>
 
 #### Select encounter-specific moderator interventions
+
+`m.multiplayer_moderator` · Source pp. 392–393
 
 **When** — During setup or at the indicated later opportunity.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -10563,28 +10368,26 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Board](appendix-a-glossary.md#t.board) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.multiplayer_moderator` · Source pp. 392, 393
-
 <a id="m.conference_result"></a>
 
 #### Test sole board presence and the remaining commander
+
+`m.conference_result` · Source p. 392
 
 **When** — At the end of a round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
 
 **Applies when** — Use the multiplayer commander meeting.
 
-**Result** — If exactly one side still has units, end immediately. That side wins only if its commander is on the board and is not incapacitated. Otherwise everyone draws. The ending clause omits a simultaneous empty board.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — If exactly one side still has units, end immediately. That side wins only if its commander is on the board and is not incapacitated. Otherwise everyone draws. The ending clause omits a simultaneous empty board.
 
 **Related rules** — [Commander](appendix-a-glossary.md#t.commander) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Battle](appendix-a-glossary.md#t.battle)
-
-`m.conference_result` · Source pp. 392
 
 <a id="m.conference_experience"></a>
 
 #### Pay participation, casualty and last-commander experience
+
+`m.conference_experience` · Source p. 392
 
 **When** — After a campaign meeting.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10597,11 +10400,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Commander](appendix-a-glossary.md#t.commander)
 
-`m.conference_experience` · Source pp. 392
-
 <a id="m.conference_standing"></a>
 
 #### Award attendance and commander-related standing
+
+`m.conference_standing` · Source p. 392
 
 **When** — After a campaign meeting.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10612,11 +10415,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Commander](appendix-a-glossary.md#t.commander)
 
-`m.conference_standing` · Source pp. 392
-
 <a id="m.arena_setup"></a>
 
 #### Field one deputy from each side
+
+`m.arena_setup` · Source p. 393
 
 **When** — During ordinary board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10631,11 +10434,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Deputy](appendix-a-glossary.md#t.deputy) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Board](appendix-a-glossary.md#t.board) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.arena_setup` · Source pp. 393
-
 <a id="m.arena_result"></a>
 
 #### End immediately for one remaining deputy or later for none
+
+`m.arena_result` · Source p. 393
 
 **When** — Check board presence during play and at the round boundary.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -10646,11 +10449,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Casualty removal](appendix-a-glossary.md#t.casualty) · [Deputy](appendix-a-glossary.md#t.deputy) · [Battle](appendix-a-glossary.md#t.battle)
 
-`m.arena_result` · Source pp. 393
-
 <a id="m.arena_injury"></a>
 
 #### Replace two injury-die outcomes in the deputy contest
+
+`m.arena_injury` · Source p. 393
 
 **When** — When interpreting injury dice, before applying their effects.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10661,11 +10464,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Injury die](appendix-a-glossary.md#t.injury_die) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.arena_injury` · Source pp. 393
-
 <a id="m.arena_item"></a>
 
 #### Lift equipment restrictions in three round bands
+
+`m.arena_item` · Source p. 393
 
 **When** — Before using an item during the contest.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10676,11 +10479,11 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Related rules** — [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Item category](appendix-a-glossary.md#t.item_category) · [Round](appendix-a-glossary.md#t.round)
 
-`m.arena_item` · Source pp. 393
-
 <a id="m.arena_awards"></a>
 
 #### Settle currency, experience and standing for the deputy contest
+
+`m.arena_awards` · Source p. 393
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10689,13 +10492,9 @@ With more than two participants, identify the sides involved in each choice or c
 
 **Check** — The winner receives five times D6 per opposing participant and an additional D3 experience.
 
-**Result** — Each participant gains one experience, plus one per enemy personally removed. Attending sides gain one standing, survival to round six adds two, and victory adds four. The text does not specify whether to share or repeat the D6 across opponents.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Each participant gains one experience, plus one per enemy personally removed. Attending sides gain one standing, survival to round six adds two, and victory adds four. The text does not specify whether to share or repeat the D6 across opponents.
 
 **Related rules** — [End immediately for one remaining deputy or later for none](06-encounters.md#m.arena_result) · [Currency](appendix-a-glossary.md#t.currency) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.arena_awards` · Source pp. 393
 
 <a id="topic-394"></a>
 
@@ -10718,6 +10517,8 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 #### Adjust multiplayer setup for unequal roster strength
 
+`m.multiparticipant_setup_option` · Source p. 394
+
 **When** — While organizing a multiplayer encounter.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
@@ -10731,11 +10532,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.multiparticipant_setup_option` · Source pp. 394
-
 <a id="m.surrounded_setup"></a>
 
 #### Deal small crews and count the independent units
+
+`m.surrounded_setup` · Source p. 395
 
 **When** — During ordinary board setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10748,31 +10549,26 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Start with three independent pursuit units per ordinary unit. Use the profile parameters and the unarmed attack profile. Whenever able, pursuit units must apply the three listed skills. Treat them as units for other rules.
 
-**profile**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 5 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 4 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 9 |
-| [Composure](appendix-a-glossary.md#t.composure) | 4 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 10 |
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 9+ |
+| Strength | 3 | Composure | 4+ |
+| Resistance | 4 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 10+ |
+
 
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Activate independent units in rotation](06-encounters.md#m.external_schedule) · [Resolve compulsory pursuit](06-encounters.md#m.external_pursuit) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.surrounded_setup` · Source pp. 395
-
 <a id="m.surrounded_placement"></a>
 
 #### Use centre and edge placement bands in sequence
+
+`m.surrounded_placement` · Source p. 395
 
 **When** — First deploy crews, then deploy the independent units.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10785,11 +10581,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Deal small crews and count the independent units](06-encounters.md#m.surrounded_setup) · [Add a fresh group before independent activations](06-encounters.md#m.surrounded_arrivals) · [Position](appendix-a-glossary.md#t.position)
 
-`m.surrounded_placement` · Source pp. 395
-
 <a id="m.external_schedule"></a>
 
 #### Activate independent units in rotation
+
+`m.external_schedule` · Source pp. 395, 406
 
 **When** — In the final phase of a scenario using compulsory pursuit units.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10804,11 +10600,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Activation](appendix-a-glossary.md#t.activation) · [Round](appendix-a-glossary.md#t.round)
 
-`m.external_schedule` · Source pp. 395, 406
-
 <a id="m.external_pursuit"></a>
 
 #### Resolve compulsory pursuit
+
+`m.external_pursuit` · Source pp. 395, 406
 
 **When** — When controlling a compulsory pursuit unit.  
 **Actor** — [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit)
@@ -10819,11 +10615,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Activate independent units in rotation](06-encounters.md#m.external_schedule) · [Unit](appendix-a-glossary.md#t.unit) · [Action](appendix-a-glossary.md#t.action)
 
-`m.external_pursuit` · Source pp. 395, 406
-
 <a id="m.external_end"></a>
 
 #### End the timed survival scenario
+
+`m.external_end` · Source p. 395
 
 **When** — At start of each round or at end of round 9.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -10832,19 +10628,17 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — End at round start if exactly one side still has units present. Otherwise end after round 9. A sole remaining side wins. Otherwise compare the numbers of pursuit units each side removed as casualties.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The page supplies no further tiebreaker for equal removal counts.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Activate independent units in rotation](06-encounters.md#m.external_schedule) · [Scenario](appendix-a-glossary.md#t.scenario) · [Round](appendix-a-glossary.md#t.round)
-
-`m.external_end` · Source pp. 395
 
 <a id="m.surrounded_arrivals"></a>
 
 #### Add a fresh group before independent activations
+
+`m.surrounded_arrivals` · Source p. 395
 
 **When** — At the beginning of each final phase, before activating pursuit units.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10859,11 +10653,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Use centre and edge placement bands in sequence](06-encounters.md#m.surrounded_placement) · [Activate independent units in rotation](06-encounters.md#m.external_schedule) · [End the timed survival scenario](06-encounters.md#m.external_end)
 
-`m.surrounded_arrivals` · Source pp. 395
-
 <a id="m.surrounded_cards"></a>
 
 #### Assign lowest-value draws and identify the referenced defender
+
+`m.surrounded_cards` · Source p. 395
 
 **When** — Before play.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10872,17 +10666,15 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Choice** — Each participant tied for lowest total crew value may draw one additional random card. The defender may choose two cards.
 
-**Result** — The encounter specifies no defender assignment. If the table has not identified a defender, resolve the low-value allowance and leave the two chosen cards unassigned.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The encounter specifies no defender assignment. If the table has not identified a defender, resolve the low-value allowance and leave the two chosen cards unassigned.
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.surrounded_cards` · Source pp. 395
 
 <a id="m.surrounded_experience"></a>
 
 #### Pay additional experience to units still present
+
+`m.surrounded_experience` · Source p. 395
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -10895,11 +10687,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [End the timed survival scenario](06-encounters.md#m.external_end)
 
-`m.surrounded_experience` · Source pp. 395
-
 <a id="m.surrounded_standing"></a>
 
 #### Award standing separately to each side still present
+
+`m.surrounded_standing` · Source p. 396
 
 **When** — During campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10912,11 +10704,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [End the timed survival scenario](06-encounters.md#m.external_end)
 
-`m.surrounded_standing` · Source pp. 396
-
 <a id="m.transfer_encounter_cards"></a>
 
 #### Assign selected cards and the lowest-rating bonus
+
+`m.transfer_encounter_cards` · Source p. 396
 
 **When** — During tactical card selection in the host-transfer encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10935,11 +10727,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Deal the host-transfer crews and prepare the board](06-encounters.md#m.transfer_encounter_setup)
 
-`m.transfer_encounter_cards` · Source pp. 396
-
 <a id="m.transfer_encounter_setup"></a>
 
 #### Deal the host-transfer crews and prepare the board
+
+`m.transfer_encounter_setup` · Source pp. 325, 326, 327, 396
 
 **When** — At host-transfer encounter setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10948,24 +10740,22 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Use the normal board setup for the chosen format. Determine the initial hidden host before normal deployment.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 396 refers to the ordinary deployment procedure. The zones in that reference describe two opposing sides; it does not assign additional zones to a third or later participant.
+- Source p. 396 refers to the ordinary deployment procedure. The zones in that reference describe two opposing sides; it does not assign additional zones to a third or later participant.
 
 | Field | Value |
 | --- | --- |
 | random crew size per participant | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Draw a crew](06-encounters.md#m.crew_sample) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Privately identify the initial host](06-encounters.md#m.transfer_initial_host)
-
-`m.transfer_encounter_setup` · Source pp. 325, 326, 327, 396
 
 <a id="m.transfer_initial_host"></a>
 
 #### Privately identify the initial host
+
+`m.transfer_initial_host` · Source pp. 10, 396
 
 **When** — At the start of the battle, before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10983,11 +10773,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Reveal or transfer the host effect at a final phase](06-encounters.md#m.transfer_first_manifestation) · [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Current host](appendix-a-glossary.md#r.current_host) · [Host effect](appendix-a-glossary.md#t.host_effect)
 
-`m.transfer_initial_host` · Source pp. 10, 396
-
 <a id="m.transfer_first_manifestation"></a>
 
 #### Reveal or transfer the host effect at a final phase
+
+`m.transfer_first_manifestation` · Source p. 396
 
 **When** — During every final phase while the occupied unit still harbours the entity.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11008,11 +10798,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Privately identify the initial host](06-encounters.md#m.transfer_initial_host) · [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Resolve unstable control](01-battle.md#m.unstable_activation) · [Current host](appendix-a-glossary.md#r.current_host) · [Host effect](appendix-a-glossary.md#t.host_effect)
 
-`m.transfer_first_manifestation` · Source pp. 396
-
 <a id="m.manifested_host_exit"></a>
 
 #### Transfer or remove an occupying entity
+
+`m.manifested_host_exit` · Source p. 396
 
 **When** — At final phase or when the occupied unit is incapacitated or removed by a qualifying attack.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11021,7 +10811,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — On transfer choose the nearest other standing unit, and apply instability to the former host. Break an equal distance between two standing candidates with D6.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source does not supply a destination when there is no other standing unit or a procedure for more than two equally nearest candidates.
 
@@ -11032,15 +10822,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | nearest tie die sides | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Resolve unstable control](01-battle.md#m.unstable_activation) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Condition](appendix-a-glossary.md#t.condition) · [Current host](appendix-a-glossary.md#r.current_host) · [Host effect](appendix-a-glossary.md#t.host_effect)
-
-`m.manifested_host_exit` · Source pp. 396
 
 <a id="m.manifested_host_profile"></a>
 
 #### Apply the transferable host profile
+
+`m.manifested_host_profile` · Source p. 396
 
 **When** — While the entity occupies a unit.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11058,11 +10846,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt) · [Resolve a control failure or surge](01-battle.md#m.ability_risk) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Strength](appendix-a-glossary.md#t.strength) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Resolve](appendix-a-glossary.md#t.resolve) · [Composure](appendix-a-glossary.md#t.composure) · [Burning condition](appendix-a-glossary.md#t.burning_condition) · [Current host](appendix-a-glossary.md#r.current_host) · [Host effect](appendix-a-glossary.md#t.host_effect)
 
-`m.manifested_host_profile` · Source pp. 396
-
 <a id="m.transfer_participant_score"></a>
 
 #### Credit the controlling participant for enemy removals and credit removal of the entity
+
+`m.transfer_participant_score` · Source p. 396
 
 **When** — When a participant removes an enemy unit as a casualty or successfully removes the entity.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11083,11 +10871,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Objective points](appendix-a-glossary.md#t.mission_score) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Reveal or transfer the host effect at a final phase](06-encounters.md#m.transfer_first_manifestation)
 
-`m.transfer_participant_score` · Source pp. 396
-
 <a id="m.transfer_result"></a>
 
 #### Close the battle and break point ties by board presence
+
+`m.transfer_result` · Source pp. 396–397
 
 **When** — Immediately on the qualifying entity-removal ending, or at round end on side depletion.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11096,7 +10884,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Award victory to the highest scorer or, among equal highest scorers, to the one with more units still present. Removal of the entity ends the battle independently of remaining unit counts.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No further resolution is specified for equal remaining counts among tied scoring leaders. The round-end clause uses two-side wording in a multiplayer encounter. The immediate ending says the removal procedure was performed, while a failed test causes a transfer; it does not expressly say whether such an unsuccessful attempt ends play.
 
@@ -11106,15 +10894,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | tiebreak | remaining units among tied sides |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Objective points](appendix-a-glossary.md#t.mission_score) · [Credit the controlling participant for enemy removals and credit removal of the entity](06-encounters.md#m.transfer_participant_score) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit)
-
-`m.transfer_result` · Source pp. 396, 397
 
 <a id="m.transfer_experience"></a>
 
 #### Pay individual host-encounter experience
+
+`m.transfer_experience` · Source p. 397
 
 **When** — During campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11136,11 +10922,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Close the battle and break point ties by board presence](06-encounters.md#m.transfer_result) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Settle late-phase casualty rations and optional victory salvage](06-encounters.md#m.offering_resources) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing)
 
-`m.transfer_experience` · Source pp. 397
-
 <a id="m.temporary_arms_setup"></a>
 
 #### Set up the board and draw cards for low-rated crews
+
+`m.temporary_arms_setup` · Source pp. 325, 327, 394, 398
 
 **When** — In pre-battle setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11151,9 +10937,9 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Compare the sum for each selected crew as a separate side, including all sides in a multiplayer game.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The extra draw is a single card, independent of the size of the gap. If all ratings tie, every side qualifies. Ordinary deployment on p327 principally describes two sides; p398 supplies no separate placement geometry for extra sides. The p394 moderator guidance permits balancing arrangements.
+- The extra draw is a single card, independent of the size of the gap. If all ratings tie, every side qualifies. Ordinary deployment on Source p. 327 principally describes two sides; Source p. 398 supplies no separate placement geometry for extra sides. The Source p. 394 moderator guidance permits balancing arrangements.
 
 | Field | Value |
 | --- | --- |
@@ -11161,15 +10947,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | extra random per lowest | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Build the tactical deck](06-encounters.md#m.card_deck) · [Select the three least expensive eligible units](06-encounters.md#m.temporary_arms_crew)
-
-`m.temporary_arms_setup` · Source pp. 325, 327, 394, 398
 
 <a id="m.temporary_arms_crew"></a>
 
 #### Select the three least expensive eligible units
+
+`m.temporary_arms_crew` · Source pp. 326, 398
 
 **When** — When selecting the starting crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11193,11 +10977,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Store normal equipment and temporarily grant three skills](06-encounters.md#m.temporary_arms_kit)
 
-`m.temporary_arms_crew` · Source pp. 326, 398
-
 <a id="m.temporary_arms_kit"></a>
 
 #### Store normal equipment and temporarily grant three skills
+
+`m.temporary_arms_kit` · Source pp. 91, 92, 398
 
 **When** — Before the battle and for its duration.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11208,7 +10992,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Exceptions and limits**
 
-- The temporary grants do not duplicate an existing skill. p91 grants two extra resistance only against unarmed enemy contact attacks. p92 handles a one-damage injury roll separately, and the recovery preparation depends on whether the unit already has minor injuries.
+- The temporary grants do not duplicate an existing skill. Source p. 91 grants two extra resistance only against unarmed enemy contact attacks. Source p. 92 handles a one-damage injury roll separately, and the recovery preparation depends on whether the unit already has minor injuries.
 
 | Field | Value |
 | --- | --- |
@@ -11217,11 +11001,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Roster](appendix-a-glossary.md#t.roster) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.temporary_arms_kit` · Source pp. 91, 92, 398
-
 <a id="m.temporary_arms_sites"></a>
 
 #### Alternate placement of two equipment sites per participant
+
+`m.temporary_arms_sites` · Source p. 398
 
 **When** — After crew deployment and before round one.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11234,7 +11018,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Add a marker or container representing one random retrieval, with the same restrictions for each participant’s second placement.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Only the first participant is named for ordering. For more than two participants supply the subsequent turn order used at the table. Distances exactly ten and four fail the respective exclusions.
 
@@ -11245,15 +11029,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | other site exclusion inches | 4 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Objective container](appendix-a-glossary.md#t.objective_container) · [Use a once-per-activation action to collect an item](06-encounters.md#m.temporary_arms_pickup)
-
-`m.temporary_arms_sites` · Source pp. 398
 
 <a id="m.temporary_arms_pickup"></a>
 
 #### Use a once-per-activation action to collect an item
+
+`m.temporary_arms_pickup` · Source p. 398
 
 **When** — During an eligible unit’s activation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11277,11 +11059,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Determine a retrieved item and its allowed profiles](06-encounters.md#m.temporary_arms_table) · [Leave a recorded item where its carrier is removed](06-encounters.md#m.temporary_arms_drop) · [Action](appendix-a-glossary.md#t.action) · [Objective container](appendix-a-glossary.md#t.objective_container)
 
-`m.temporary_arms_pickup` · Source pp. 398
-
 <a id="m.temporary_arms_drop"></a>
 
 #### Leave a recorded item where its carrier is removed
+
+`m.temporary_arms_drop` · Source p. 398
 
 **When** — When a carrier becomes a casualty.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11290,19 +11072,17 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Record its item and place a marker at the carrier’s casualty position so another unit can pick up the same item. Preserve the recorded item data and existing supply state.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A carrier without a retrieved item leaves no equipment marker. The text describes a single carried weapon and does not prescribe the arrangement of drops if a unit has acquired several. The source’s suggestion of using physical models does not alter the rules.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Use a once-per-activation action to collect an item](06-encounters.md#m.temporary_arms_pickup) · [Apply automatic supply failure after using retrieved equipment](06-encounters.md#m.temporary_arms_supply) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.temporary_arms_drop` · Source pp. 398
 
 <a id="m.temporary_arms_supply"></a>
 
 #### Apply automatic supply failure after using retrieved equipment
+
+`m.temporary_arms_supply` · Source pp. 9, 20, 44, 398
 
 **When** — After the retrieved item has been used.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11311,7 +11091,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Record a failed supply check after use without regard to the supply die, including when it did not show an alert. For an item with a supply characteristic use the normal depletion and reload procedures.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The clause includes every scavenged item by wording. Table totals eight through twelve are contact-only items with no supply value. How to reload or otherwise continue using these after the stated failure is not explained. Total five provides one item with two modes; ordinary shared-supply rules remain relevant.
 
@@ -11320,15 +11100,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | contact only totals | 8, 9, 10, 11, 12 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine a retrieved item and its allowed profiles](06-encounters.md#m.temporary_arms_table) · [Test item supply](01-battle.md#m.supply_check) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Roll the supply die](01-battle.md#m.shot_supply)
-
-`m.temporary_arms_supply` · Source pp. 9, 20, 44, 398
 
 <a id="m.temporary_arms_result"></a>
 
 #### Determine the last side present or apply campaign affiliation
+
+`m.temporary_arms_result` · Source pp. 398–399
 
 **When** — At the end of a round, then when scoring the concluded battle.  
 **Actor** — [Scenario](appendix-a-glossary.md#t.scenario)
@@ -11339,19 +11117,17 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Award the sole remaining side victory. If play ended by some other means with multiple sides still present, the changing-resource campaign uses current affiliation advantage; otherwise the result is a draw. With no remaining side, draw if play has otherwise concluded.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The victory fallback does not introduce a second automatic ending. The rule names a single advantaged winner and gives no procedure for multiple qualifying sides or a uniquely advantaged side already eliminated.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Round](appendix-a-glossary.md#t.round) · [Side](appendix-a-glossary.md#t.side)
-
-`m.temporary_arms_result` · Source pp. 398, 399
 
 <a id="m.temporary_arms_table"></a>
 
 #### Determine a retrieved item and its allowed profiles
+
+`m.temporary_arms_table` · Source pp. 55, 56, 57, 58, 59, 61, 64, 65, 398
 
 **When** — When first collecting an unopened equipment site.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11368,7 +11144,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **table by total**
 
-| Entry | Profile page | Profiles |
+| Entry | Profile · Source p. | Profiles |
 | --- | --- | --- |
 | 2 | 61 | (range inches = 20, 40 · accuracy modifiers = 0, -1 · strength = 4 · penetration = -1 · damage = 1 · supply target = 4 · traits = [Determine variable hit count](01-battle.md#m.shot_variable_hits), [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · max variable hit dice = 2) |
 | 3 | 59 | (range = taper · accuracy modifiers = —, — · strength = 4 · penetration = -1 · damage = 1 · supply target = 5 · traits = [Place a tapered effect](01-battle.md#m.area_taper_place), [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply)) |
@@ -11385,11 +11161,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Reroll a successful opposing contact hit](01-battle.md#m.contact_deflection_trait) · [Select contact attacks](01-battle.md#m.contact_select) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · [Restrict deflection and increase damage on a hit roll of six](01-battle.md#m.profile_powered_contact_hit) · [Generate a random number of wound checks from a hit](01-battle.md#m.profile_random_wound_count) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Limit a recipient’s reaction equipment](01-battle.md#m.reaction_equipment_trait) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Apply automatic supply failure after using retrieved equipment](06-encounters.md#m.temporary_arms_supply) · [Use a once-per-activation action to collect an item](06-encounters.md#m.temporary_arms_pickup)
 
-`m.temporary_arms_table` · Source pp. 55, 56, 57, 58, 59, 61, 64, 65, 398
-
 <a id="m.temporary_arms_sale"></a>
 
 #### Sell the temporary items as one campaign reward
+
+`m.temporary_arms_sale` · Source p. 399
 
 **When** — After the battle when settling eligible campaign currency.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -11414,11 +11190,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Store normal equipment and temporarily grant three skills](06-encounters.md#m.temporary_arms_kit) · [Settle late-phase casualty rations and optional victory salvage](06-encounters.md#m.offering_resources) · [Currency](appendix-a-glossary.md#t.currency) · [Determine the last side present or apply campaign affiliation](06-encounters.md#m.temporary_arms_result)
 
-`m.temporary_arms_sale` · Source pp. 399
-
 <a id="m.temporary_arms_experience"></a>
 
 #### Award experience for participation and end presence
+
+`m.temporary_arms_experience` · Source p. 399
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11439,11 +11215,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Determine the last side present or apply campaign affiliation](06-encounters.md#m.temporary_arms_result) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing)
 
-`m.temporary_arms_experience` · Source pp. 399
-
 <a id="m.collapse_setup"></a>
 
 #### Place the shared structure and select six per side
+
+`m.collapse_setup` · Source p. 400
 
 **When** — During ordinary board setup and deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11456,11 +11232,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Attack the central structure](06-encounters.md#m.structure_damage) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Central objective structure](appendix-a-glossary.md#t.mission_structure)
 
-`m.collapse_setup` · Source pp. 400
-
 <a id="m.structure_damage"></a>
 
 #### Attack the central structure
+
+`m.structure_damage` · Source p. 400
 
 **When** — When selecting a target in the expanding-collapse scenario.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11475,11 +11251,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Central objective structure](appendix-a-glossary.md#t.mission_structure) · [Objective damage credit](appendix-a-glossary.md#r.objective_damage_credit) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Resistance](appendix-a-glossary.md#t.resistance)
 
-`m.structure_damage` · Source pp. 400
-
 <a id="m.collapse_expand"></a>
 
 #### Advance the impassable area
+
+`m.collapse_expand` · Source p. 400
 
 **When** — In each final phase after the structure is destroyed.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11496,11 +11272,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Attack the central structure](06-encounters.md#m.structure_damage) · [Round](appendix-a-glossary.md#t.round) · [Injury die](appendix-a-glossary.md#t.injury_die)
 
-`m.collapse_expand` · Source pp. 400
-
 <a id="m.collapse_escape"></a>
 
 #### Allow edge escape after structural destruction
+
+`m.collapse_escape` · Source p. 400
 
 **When** — Once the central structure has been destroyed.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11513,11 +11289,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Advance the impassable area](06-encounters.md#m.collapse_expand) · [Compare escape counts and damage](06-encounters.md#m.collapse_victory) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.collapse_escape` · Source pp. 400
-
 <a id="m.structure_shock"></a>
 
 #### Test all units after structural damage
+
+`m.structure_shock` · Source p. 400
 
 **When** — Each time the central structure suffers damage.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11534,11 +11310,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Attack the central structure](06-encounters.md#m.structure_damage) · [Profile](appendix-a-glossary.md#t.profile) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.structure_shock` · Source pp. 400
-
 <a id="m.collapse_end"></a>
 
 #### Stop the collapse scenario
+
+`m.collapse_end` · Source p. 400
 
 **When** — On full terrain loss or at a round boundary.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11549,11 +11325,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Advance the impassable area](06-encounters.md#m.collapse_expand) · [Round](appendix-a-glossary.md#t.round)
 
-`m.collapse_end` · Source pp. 400
-
 <a id="m.collapse_victory"></a>
 
 #### Compare escape counts and damage
+
+`m.collapse_victory` · Source p. 400
 
 **When** — When the expanding-collapse scenario ends.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11568,11 +11344,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Stop the collapse scenario](06-encounters.md#m.collapse_end) · [Objective damage credit](appendix-a-glossary.md#r.objective_damage_credit)
 
-`m.collapse_victory` · Source pp. 400
-
 <a id="m.collapse_experience"></a>
 
 #### Award individual damage and escape experience
+
+`m.collapse_experience` · Source p. 400
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11583,11 +11359,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Attack the central structure](06-encounters.md#m.structure_damage) · [Allow edge escape after structural destruction](06-encounters.md#m.collapse_escape) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.collapse_experience` · Source pp. 400
-
 <a id="m.collapse_standing"></a>
 
 #### Combine victory, escape and morale standing changes
+
+`m.collapse_standing` · Source p. 400
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -11600,11 +11376,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Compare escape counts and damage](06-encounters.md#m.collapse_victory) · [Allow edge escape after structural destruction](06-encounters.md#m.collapse_escape) · [Test collective morale](01-battle.md#m.side_morale_test) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.collapse_standing` · Source pp. 400
-
 <a id="m.single_scout_cards"></a>
 
 #### Allocate scout encounter cards by lowest crew rating
+
+`m.single_scout_cards` · Source p. 401
 
 **When** — After selecting the starting crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11621,11 +11397,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Choose one eligible scout and hold the rest in reserve](06-encounters.md#m.single_scout_setup) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.single_scout_cards` · Source pp. 401
-
 <a id="m.single_scout_setup"></a>
 
 #### Choose one eligible scout and hold the rest in reserve
+
+`m.single_scout_setup` · Source pp. 325, 326, 401
 
 **When** — Before the multiplayer scout encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11642,11 +11418,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Place and optionally activate a scout](06-encounters.md#m.single_scout_entry)
 
-`m.single_scout_setup` · Source pp. 325, 326, 401
-
 <a id="m.single_scout_entry"></a>
 
 #### Place and optionally activate a scout
+
+`m.single_scout_entry` · Source p. 401
 
 **When** — In the first turn after play has begun.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11667,11 +11443,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Choose one eligible scout and hold the rest in reserve](06-encounters.md#m.single_scout_setup) · [Determine visibility](01-battle.md#m.shot_sight) · [Restore activation eligibility](01-battle.md#m.ready_board) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.single_scout_entry` · Source pp. 401
-
 <a id="m.single_scout_reserve"></a>
 
 #### Bring a reinforcement to a concealed friendly position
+
+`m.single_scout_reserve` · Source pp. 327, 401
 
 **When** — At final-phase end in round two and every later round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11680,7 +11456,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Deploy within 2 inches of a friendly unit and outside every enemy’s line of sight. A side without a friendly on-board anchor or an available concealed position cannot deploy the drawn unit.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text does not say whether an undeployable draw is returned to the reserve deck or lost. Use its explicit ban on visible locations to resolve the following sentence’s double negative. The encounter replaces the ordinary reserve location with its friendly-anchor placement.
 
@@ -11691,15 +11467,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | friend radius in | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose one eligible scout and hold the rest in reserve](06-encounters.md#m.single_scout_setup) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy) · [Determine visibility](01-battle.md#m.shot_sight) · [Measure a distance](01-battle.md#m.distance)
-
-`m.single_scout_reserve` · Source pp. 327, 401
 
 <a id="m.single_scout_end"></a>
 
 #### Finish the tenth round or stop for sole presence and compare sides
+
+`m.single_scout_end` · Source p. 401
 
 **When** — At the end of each round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11708,7 +11482,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — At round end with exactly one side present, or at the end of round ten regardless of presence, end the battle. The highest primary count wins, subject to the stated tiebreak.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A target incapacitated and later removed is one enemy unit for that side’s secondary count. If the tied sides still match, the text supplies no further tiebreak. All sides absent before round ten fails the sole-side test.
 - During campaign settlement use the shared participation award, winning D3 standing and failed-morale penalty. In the late scarcity phase use the shared enemy-casualty ration and optional winner salvage rewards.
@@ -11719,15 +11493,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | early remaining sides | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Bring a reinforcement to a concealed friendly position](06-encounters.md#m.single_scout_reserve) · [Award participation experience in either campaign mode](06-encounters.md#m.guided_experience) · [Award victory standing and apply the morale penalty](06-encounters.md#m.witness_standing) · [Settle late-phase casualty rations and optional victory salvage](06-encounters.md#m.offering_resources) · [Battle](appendix-a-glossary.md#t.battle) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.single_scout_end` · Source pp. 401
 
 <a id="m.final_transport_setup"></a>
 
 #### Prepare crews, board and cards for the departing transport
+
+`m.final_transport_setup` · Source pp. 325, 326, 327, 402
 
 **When** — During pre-battle setup.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11738,7 +11510,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — The lower starting crew value allows one additional random card for every full 100 currency difference from the opposing crew. Use the own-side deck and its normal selected configurations.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - This multiplayer scenario refers to one opponent without picking a benchmark for three or more unequal values. Retain the ambiguity unless the participants specify opposing comparison values. Ordinary deployment uses opposing regions and provides no additional multiplayer partition here.
 
@@ -11749,15 +11521,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | crew value step | 100 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.final_transport_setup` · Source pp. 325, 326, 327, 402
 
 <a id="m.final_transport_round"></a>
 
 #### Apply cumulative round hazards and temporary bonuses
+
+`m.final_transport_round` · Source pp. 7, 22, 402
 
 **When** — At the beginning of every round.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11779,18 +11549,18 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve unstable control](01-battle.md#m.unstable_activation) · [Apply the fixed host effect around a casualty](06-encounters.md#m.final_transport_burst) · [Resolve](appendix-a-glossary.md#t.resolve) · [Strength](appendix-a-glossary.md#t.strength) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Reflex](appendix-a-glossary.md#t.reflex) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Resistance](appendix-a-glossary.md#t.resistance)
 
-`m.final_transport_round` · Source pp. 7, 22, 402
-
 <a id="m.final_transport_burst"></a>
 
 #### Apply the fixed host effect around a casualty
+
+`m.final_transport_burst` · Source pp. 396, 402
 
 **When** — From round seven when an on-board unit becomes a casualty.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
 
 **Result** — Before removing the casualty, centre a five-inch circular marker on it. Apply the manifested host effect to every unit whose base the marker touches. The encounter-specific host remains fixed to that unit.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source does not resolve what happens if a touched unit is already occupied. Preserve the pre-removal placement sequence.
 
@@ -11801,15 +11571,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | host transfer | No |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Apply cumulative round hazards and temporary bonuses](06-encounters.md#m.final_transport_round) · [Keep each host effect fixed until removed](06-encounters.md#m.final_transport_host) · [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Area marker](appendix-a-glossary.md#t.area_marker) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.final_transport_burst` · Source pp. 396, 402
 
 <a id="m.final_transport_host"></a>
 
 #### Keep each host effect fixed until removed
+
+`m.final_transport_host` · Source pp. 396, 402
 
 **When** — While a host effect from the transport encounter exists.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11830,11 +11598,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Apply the transferable host profile](06-encounters.md#m.manifested_host_profile) · [Transfer or remove an occupying entity](06-encounters.md#m.manifested_host_exit) · [Apply the fixed host effect around a casualty](06-encounters.md#m.final_transport_burst) · [Award transport arrival and entity-removal experience](06-encounters.md#m.final_transport_experience) · [Current host](appendix-a-glossary.md#r.current_host) · [Host effect](appendix-a-glossary.md#t.host_effect)
 
-`m.final_transport_host` · Source pp. 396, 402
-
 <a id="m.final_transport_arrive"></a>
 
 #### Test for arrival and position the transport entrance
+
+`m.final_transport_arrive` · Source p. 402
 
 **When** — In the final phase of round three and each later round until arrival.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11843,7 +11611,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Use a marker or representative model for the same entrance. Adjust it to avoid touching impassable terrain. Its final position governs boarding and disembarking.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source specifies clearance but no particular direction or distance for a necessary final adjustment.
 
@@ -11854,15 +11622,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | scatter in | 12 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Embark or disembark a unit in contact with the entrance](06-encounters.md#m.final_transport_transfer) · [Measure a distance](01-battle.md#m.distance) · [Extraction transport](appendix-a-glossary.md#t.extraction_transport) · [Position](appendix-a-glossary.md#t.position)
-
-`m.final_transport_arrive` · Source pp. 402
 
 <a id="m.final_transport_transfer"></a>
 
 #### Embark or disembark a unit in contact with the entrance
+
+`m.final_transport_transfer` · Source p. 402
 
 **When** — At the end of a unit’s movement for embarkation or the start of a round for disembarkation.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11878,11 +11644,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Test for arrival and position the transport entrance](06-encounters.md#m.final_transport_arrive) · [Determine who controls the departure choice](06-encounters.md#m.final_transport_control) · [Extraction transport](appendix-a-glossary.md#t.extraction_transport) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.final_transport_transfer` · Source pp. 402
-
 <a id="m.final_transport_depart"></a>
 
 #### Attempt launch with one passenger
+
+`m.final_transport_depart` · Source pp. 7, 402
 
 **When** — During the final phase after settling control.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11900,11 +11666,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Determine who controls the departure choice](06-encounters.md#m.final_transport_control) · [End for departure or one side left on the board](06-encounters.md#m.final_transport_end) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
-`m.final_transport_depart` · Source pp. 7, 402
-
 <a id="m.final_transport_control"></a>
 
 #### Determine who controls the departure choice
+
+`m.final_transport_control` · Source p. 402
 
 **When** — In a final phase when at least one unit is embarked.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11921,11 +11687,11 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Related rules** — [Embark or disembark a unit in contact with the entrance](06-encounters.md#m.final_transport_transfer) · [Attempt launch with one passenger](06-encounters.md#m.final_transport_depart) · [Participant](appendix-a-glossary.md#t.participant) · [Extraction transport](appendix-a-glossary.md#t.extraction_transport)
 
-`m.final_transport_control` · Source pp. 402
-
 <a id="m.final_transport_end"></a>
 
 #### End for departure or one side left on the board
+
+`m.final_transport_end` · Source pp. 402–403
 
 **When** — Immediately upon departure, or at round start with only one side represented on the battlefield.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -11934,7 +11700,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — The highest passenger count wins, subject to the stated tiebreak. Embarked units are absent from the battlefield. Ending on round-start sole presence satisfies the termination rule even before the transport leaves.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The victory paragraph phrases the comparison at departure and gives no distinct winner for the pre-departure ending. It gives no further resolution after tied on-board survivor counts.
 
@@ -11944,15 +11710,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | tie metric | units surviving on board |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Attempt launch with one passenger](06-encounters.md#m.final_transport_depart) · [Embark or disembark a unit in contact with the entrance](06-encounters.md#m.final_transport_transfer) · [Battle](appendix-a-glossary.md#t.battle) · [Settle late-phase casualty rations and optional victory salvage](06-encounters.md#m.offering_resources)
-
-`m.final_transport_end` · Source pp. 402, 403
 
 <a id="m.final_transport_experience"></a>
 
 #### Award transport arrival and entity-removal experience
+
+`m.final_transport_experience` · Source p. 403
 
 **When** — At campaign settlement.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -11961,7 +11725,7 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 **Result** — Add the applicable dice to that unit’s experience. A unit can collect both awards. No general participation experience is listed. The transport criterion measures reaching it rather than remaining aboard at the end.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source awards D3 to a unit that destroys an entity and does not explicitly resolve repeated entity removals by the same unit.
 
@@ -11971,15 +11735,13 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 | removal die sides | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Keep each host effect fixed until removed](06-encounters.md#m.final_transport_host) · [Embark or disembark a unit in contact with the entrance](06-encounters.md#m.final_transport_transfer) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
-
-`m.final_transport_experience` · Source pp. 403
 
 <a id="m.final_transport_standing"></a>
 
 #### Award standing for victory and transport presence
+
+`m.final_transport_standing` · Source p. 403
 
 **When** — At campaign settlement.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -11999,8 +11761,6 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 
 **Related rules** — [End for departure or one side left on the board](06-encounters.md#m.final_transport_end) · [Settle late-phase casualty rations and optional victory salvage](06-encounters.md#m.offering_resources) · [Extraction transport](appendix-a-glossary.md#t.extraction_transport) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.final_transport_standing` · Source pp. 403
 
 **Procedures specified elsewhere**
 
@@ -12022,6 +11782,8 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 #### Build an enclosed transport area across a twelve-inch approach
 
+`m.exit_layout` · Source p. 404
+
 **When** — On an open board before deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
@@ -12033,11 +11795,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Set and operate the transport gates](06-encounters.md#m.exit_gates) · [Board](appendix-a-glossary.md#t.board) · [Extraction transport](appendix-a-glossary.md#t.extraction_transport)
 
-`m.exit_layout` · Source pp. 404
-
 <a id="m.exit_setup"></a>
 
 #### Build the retirement encounter crews
+
+`m.exit_setup` · Source p. 404
 
 **When** — At setup of the final campaign-exit encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12054,11 +11816,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Support member](appendix-a-glossary.md#t.support_member) · [Draw a crew](06-encounters.md#m.crew_sample) · [Bring reserves onto an edge](06-encounters.md#m.reserve_deploy)
 
-`m.exit_setup` · Source pp. 404
-
 <a id="m.exit_deployment"></a>
 
 #### Place defending observers before the retiring crew
+
+`m.exit_deployment` · Source p. 404
 
 **When** — After choosing crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12071,11 +11833,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Build the retirement encounter crews](06-encounters.md#m.exit_setup) · [Build an enclosed transport area across a twelve-inch approach](06-encounters.md#m.exit_layout) · [Tactical card](appendix-a-glossary.md#t.tactical_card)
 
-`m.exit_deployment` · Source pp. 404
-
 <a id="m.exit_gates"></a>
 
 #### Set and operate the transport gates
+
+`m.exit_gates` · Source p. 404
 
 **When** — During transport board setup and when attackers use a control.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12094,11 +11856,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Extraction transport](appendix-a-glossary.md#t.extraction_transport) · [Access point](appendix-a-glossary.md#t.access_point) · [Access a door remotely](01-battle.md#m.door_remote) · [Force a locked passage](01-battle.md#m.door_force) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
-`m.exit_gates` · Source pp. 404
-
 <a id="m.exit_final_result"></a>
 
 #### Close the retirement campaign
+
+`m.exit_final_result` · Source pp. 404–405
 
 **When** — Immediately on departure, or at round end if either side has no units left on the board.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -12113,11 +11875,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Advance the closure deadline](06-encounters.md#m.exit_deadline) · [Attempt launch authorization](06-encounters.md#m.exit_start_transport) · [Test collective morale](01-battle.md#m.side_morale_test) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.exit_final_result` · Source pp. 404, 405
-
 <a id="m.exit_arrivals"></a>
 
 #### Bring defender reserves on from round three
+
+`m.exit_arrivals` · Source pp. 327, 404
 
 **When** — At the end of the final phase of round three and each subsequent round while defenders remain in reserve.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -12130,11 +11892,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Build the retirement encounter crews](06-encounters.md#m.exit_setup) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool)
 
-`m.exit_arrivals` · Source pp. 327, 404
-
 <a id="m.exit_board"></a>
 
 #### Add a unit to the transport manifest
+
+`m.exit_board` · Source p. 405
 
 **When** — At the start of a final phase in the retirement encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12147,11 +11909,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Transport manifest](appendix-a-glossary.md#r.transport_manifest) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit)
 
-`m.exit_board` · Source pp. 405
-
 <a id="m.exit_start_transport"></a>
 
 #### Attempt launch authorization
+
+`m.exit_start_transport` · Source p. 405
 
 **When** — At the start of a round in the retirement encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12166,11 +11928,11 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Related rules** — [Transport manifest](appendix-a-glossary.md#r.transport_manifest) · [Add a unit to the transport manifest](06-encounters.md#m.exit_board) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.exit_start_transport` · Source pp. 405
-
 <a id="m.exit_deadline"></a>
 
 #### Advance the closure deadline
+
+`m.exit_deadline` · Source p. 405
 
 **When** — In each final phase from the first boarding onward, including that same round.  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -12179,19 +11941,17 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 
 **Result** — Add one closure token. On the third, prohibit launch and redeploy all boarded attackers within 2 inches of the transport.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A scheduled launch and the third token can be due in the same final phase. The source gives no priority between them.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Add a unit to the transport manifest](06-encounters.md#m.exit_board) · [Attempt launch authorization](06-encounters.md#m.exit_start_transport) · [Transport manifest](appendix-a-glossary.md#r.transport_manifest)
-
-`m.exit_deadline` · Source pp. 405
 
 <a id="m.exit_defender_options"></a>
 
 #### Assemble the defending side against a retiring roster
+
+`m.exit_defender_options` · Source pp. 404–405
 
 **When** — Before selecting the defending crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -12203,5 +11963,3 @@ A departing roster faces a final encounter with its own exit and deadline. Track
 **Result** — The retiring roster attacks regardless of how many defenders take part. The single-roster option can be assembled by the moderator or the defending players. The defender automatically succeeds at collective morale tests.
 
 **Related rules** — [Build the retirement encounter crews](06-encounters.md#m.exit_setup) · [Close the retirement campaign](06-encounters.md#m.exit_final_result) · [Test collective morale](01-battle.md#m.side_morale_test) · [Roster](appendix-a-glossary.md#t.roster)
-
-`m.exit_defender_options` · Source pp. 404, 405

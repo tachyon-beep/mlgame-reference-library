@@ -87,9 +87,25 @@ def render(output_directory):
     def display(c):
         return ("Appendix " if c in "ABCD" else "Chapter ") + c + " · " + chapters[c][1]
 
+    # Inherited page references in the compilation prose describe source pages.
+    # Book destinations are separately marked and resolved by the PDF publisher.
+    source_locator = re.compile(
+        r"(?<![\w.])(?<!Book )(?<!Source )(pages? +|pp?\.? *)(\d+(?:[–-]\d+)?)(?!\w|\.\w)", re.I,
+    )
+
+    def qualify_source_locator(match):
+        plural = match[1].lower().strip(" .") in {"pages", "pp"} or not match[2].isdigit()
+        return ("Source pp. " if plural else "Source p. ") + match[2]
+
     def write_chapter(c, s):
+        prose = source_locator.sub(qualify_source_locator, s.rstrip())
+        # Retain ordinary word order in locators such as "the page 80 table".
+        prose = re.sub(
+            r"\b([Tt]he|following) Source p\. (\d+) (creature|table|roster|illustration|profile|procedure|platform)\b",
+            r"\1 \3 on Source p. \2", prose,
+        )
         (output_directory / chapter_filename(c)).write_text(
-            "# " + display(c) + "\n\n[Contents](README.md)\n\n" + s.rstrip() + "\n"
+            f"# {display(c)}\n\n[Contents](README.md)\n\n{prose}\n"
         )
 
     ranges = read_csv("coverage")
@@ -155,6 +171,24 @@ def render(output_directory):
             .replace("\n", " ")
         )
 
+    source_fields = {
+        "page": "Source p.",
+        "first_page": "First · Source p.",
+        "profile_page": "Profile · Source p.",
+        "companion_profile_page": "Companion profile · Source p.",
+        "delegation_page": "Delegation · Source p.",
+        "class_one_delegation_page": "Class one delegation · Source p.",
+        "compulsory_scenario_pages": "Compulsory encounters · Source pp.",
+        "category_order_by_first_roster_page": "Category order by first roster · Source pp.",
+        "fixed_first_roster_page": "Fixed first roster · Source p.",
+        "fixed_fifth_roster_page": "Fixed fifth roster · Source p.",
+        "free_choice_template_page": "Free choice template · Source p.",
+        "eligible_lists_by_founding_profile_page": "Eligible lists by founding profile · Source pp.",
+    }
+
+    def field_label(key):
+        return source_fields[key] if key in source_fields else inline(key)
+
     def inline(v):
         if v is None:
             return "—"
@@ -172,7 +206,7 @@ def render(output_directory):
             )
         if isinstance(v, dict):
             return (
-                " · ".join(f"{inline(k)} = {inline(val)}" for k, val in v.items())
+                " · ".join(f"{field_label(k)} = {inline(val)}" for k, val in v.items())
                 or "∅"
             )
         if isinstance(v, list):
@@ -211,7 +245,7 @@ def render(output_directory):
                 len(inline(z.get(k))) < 470 for z in v.values() for k in keys
             ):
                 return table(
-                    ["Entry"] + [title(k) for k in keys],
+                    ["Entry"] + [source_fields.get(k, title(k)) for k in keys],
                     [
                         [inline(k)]
                         + [inline(z.get(h)) if h in z else "·" for h in keys]
@@ -229,13 +263,87 @@ def render(output_directory):
         for k, x in v.items():
             if isinstance(x, (dict, list)) and len(inline(x)) > 430:
                 flush()
-                lines.extend(["**" + inline(k) + "**", detail(x)])
+                lines.extend(["**" + field_label(k) + "**", detail(x)])
             else:
-                simple.append([inline(k), inline(x)])
+                simple.append([field_label(k), inline(x)])
         flush()
         return "\n\n".join(lines)
 
+    rating_fields = {
+        "movement_allowance": "Movement (inches)", "contact_accuracy": "Contact accuracy",
+        "ranged_accuracy": "Ranged accuracy", "strength": "Strength", "resistance": "Resistance",
+        "reserve_points": "Wound reserve", "reflex": "Reflex", "attack_count": "Attacks",
+        "command": "Command", "composure": "Composure", "resolve": "Resolve", "reasoning": "Reasoning",
+    }
+    target_ratings = {"contact_accuracy", "ranged_accuracy", "reflex", "command", "composure",
+                      "resolve", "reasoning"}
+    rating_aliases = {"movement": "movement_allowance", "attacks": "attack_count"}
+
+    def profile_values(ratings):
+        values = {rating_aliases.get(k, k).removeprefix("t."): v for k, v in ratings.items()}
+        if values.keys() != rating_fields.keys():
+            raise ValueError(f"Unexpected unit profile fields: {list(values)}")
+        return [inline(values[k]) + ("+" if k in target_ratings and values[k] is not None else "")
+                for k in rating_fields]
+
+    def single_profile(ratings):
+        values = profile_values(ratings)
+        attributes = list(rating_fields.values())
+        # Read down each attribute/value pair to follow the standard profile order.
+        rows = [[attributes[i], values[i], attributes[i + 6], values[i + 6]] for i in range(6)]
+        return "**Unit profile**\n\n" + table(
+            ["Attribute", "Rating", "Attribute (continued)", "Rating"], rows).rstrip()
+
+    def grouped_profiles(members, detail_label, counts=None):
+        rating_key = "ratings" if "ratings" in next(iter(members.values())) else "attributes"
+        values = [profile_values(member[rating_key]) for member in members.values()]
+        rows = [[label, *numbers] for label, *numbers in zip(rating_fields.values(), *values, strict=True)]
+        if counts is not None:
+            rows.append(["Members in crew", *(inline(counts[role]) for role in members)])
+        groups = [table(["Attribute", *map(title, members)], rows).rstrip()]
+        for role, member in members.items():
+            fields = {k: v for k, v in member.items() if k != rating_key}
+            groups += ["**" + title(role) + " " + detail_label + "**", detail(fields)]
+        return "\n\n".join(groups)
+
+    def attack_profiles(rule_id, modes):
+        fields = {"source_row", "short_range_inches", "long_range_inches", "short_hit_modifier",
+                  "long_hit_modifier", "strength", "penetration", "damage", "ammo_target", "properties"}
+        extra_labels = {"rapid_fire_dice": "Variable-hit dice", "area_diameter_inches": "Diameter (inches)",
+                        "source_table": "Source table", "source_table_row": "Table row",
+                        "unresolved_property_count": "Unresolved properties"}
+        extras = [k for k in extra_labels if any(k in mode for mode in modes.values())]
+        ratings, effects = [], []
+        for mode, row in modes.items():
+            if not fields <= row.keys() or row.keys() - fields - extra_labels.keys():
+                raise ValueError(f"Unmapped attack profile fields in {mode}: {row.keys()}")
+            identity = [title(mode), str(row["source_row"])]
+            bands = []
+            for band in ("short", "long"):
+                limit = row[f"{band}_range_inches"]
+                if isinstance(limit, dict):
+                    distance = f'{limit["user_strength_multiplier"]} × strength'
+                else:
+                    distance = inline(limit) + ("″" if type(limit) is int else "")
+                bands.append(f'{distance} ({row[f"{band}_hit_modifier"]:+})')
+            strength = row["strength"]
+            if isinstance(strength, dict):
+                modifier = strength["user_modifier"]
+                strength = f"Bearer {modifier:+}" if modifier else "Bearer"
+            save = row["penetration"]
+            supply = row["ammo_target"]
+            ratings.append([*identity, *bands, inline(strength), f"{save:+}" if save > 0 else str(save),
+                            inline(row["damage"]), f"{supply}+" if type(supply) is int else inline(supply)])
+            effects.append([*identity, inline(row["properties"]),
+                            *(inline(row[k]) if k in row else "·" for k in extras)])
+        caption = f'**{source_citation(rules_by_id[rule_id]["pages"])}**\n\n'
+        return (caption + table(["Mode", "Source row", "Short (hit)", "Long (hit)", "Strength", "Save modifier", "Damage", "Supply"],
+                      ratings) + "\n" + caption +
+                table(["Mode", "Source row", "Properties and rulings", *(extra_labels[k] for k in extras)], effects))
+
     def parameter_table(key, parameters, editorial):
+        if key.startswith("m.profile_catalogue_"):
+            return attack_profiles(key, parameters)
         if re.fullmatch(r"m\.roster_standard_[a-f]_profiles", key):
             roles = ["commander", "deputy", "line member", "trainee"]
             ratings = {
@@ -268,6 +376,12 @@ def render(output_directory):
                 table(["Attribute", *map(title, roles)], rows).rstrip(),
                 table(["Role at founding", "Included protection", "Founding choices and limits"], kit),
             ])
+        if key == "m.legacy_box_scenario_rules":
+            sections = []
+            for name, sequence in parameters.items():
+                number = name.removeprefix("boxed_")
+                sections.extend([f"##### Historical boxed encounter {number}", detail(sequence)])
+            return "\n\n".join(sections)
         if key == "m.legacy_box_diagram":
             sections = []
             for name, layout in parameters["layouts"].items():
@@ -316,62 +430,58 @@ def render(output_directory):
                     for group, hand in hands.items()
                 ],
             ).rstrip()
-        if key == "m.minor_editorial_profile":
-            names = iter(editorial["profile_names"])
-            columns = [
-                "Move",
-                "Contact",
-                "Ranged",
-                "Strength",
-                "Resistance",
-                "Wounds",
-                "Reflex",
-                "Attacks",
-                "Command",
-                "Composure",
-                "Resolve",
-                "Reasoning",
-            ]
-            fields = [
-                "movement_allowance",
-                "contact_accuracy",
-                "ranged_accuracy",
-                "strength",
-                "resistance",
-                "reserve_points",
-                "reflex",
-                "attack_count",
-                "command",
-                "composure",
-                "resolve",
-                "reasoning",
-            ]
+        if key in {"m.minor_editorial_profile", "m.minor_ordinary_profile"}:
+            profiles = parameters["profiles"]
+            names = iter(editorial.get("profile_names", ()))
+            columns = ["Move (inches)", "Contact", "Ranged", "Strength", "Resistance", "Wounds",
+                       "Reflex", "Attacks", "Command", "Composure", "Resolve", "Reasoning"]
             rows = []
             for page, entries in parameters["source_order"].items():
                 for entry in entries:
-                    ratings = parameters["profiles"][entry]["ratings"]
-                    values = [
-                        inline(ratings[field])
-                        + (
-                            "+"
-                            if i in (1, 2, 6, 8, 9, 10, 11)
-                            and ratings[field] is not None
-                            else ""
-                        )
-                        for i, field in enumerate(fields)
-                    ]
-                    rows.append([page, next(names), *values])
-            return "\n\n".join(
-                [
-                    editorial["profile_intro"],
-                    table(["Page", "Profile", *columns], rows).rstrip(),
-                    *editorial["profile_use"],
-                ]
-            )
+                    label = next(names) if "profile_names" in editorial else title(entry)
+                    rows.append([page, label, *profile_values(profiles[entry]["ratings"])])
+            matrix = table(["Source p.", "Profile", *columns], rows).rstrip()
+            if "profile_use" in editorial:
+                return "\n\n".join([editorial["profile_intro"], matrix, *editorial["profile_use"]])
+            sections = [matrix]
+            for entry, profile in profiles.items():
+                rest = {k: v for k, v in profile.items() if k != "ratings"}
+                sections += ["**" + title(entry) + " · attacks and protection**", detail(rest)]
+            return "\n\n".join(sections)
+        members = parameters.get("members")
+        if isinstance(members, dict) and members and all(
+            isinstance(member, dict) and ("ratings" in member or "attributes" in member)
+            for member in members.values()
+        ):
+            remaining = {k: v for k, v in parameters.items() if k not in {"members", "counts"}}
+            matrix = grouped_profiles(members, "equipment and skills", parameters.get("counts"))
+            return matrix + ("\n\n" + detail(remaining) if remaining else "")
+        if parameters and all(isinstance(v, dict) and "ratings" in v for v in parameters.values()):
+            return grouped_profiles(parameters, "profile details")
+        # The same unit profile occurs in contract hires, auxiliaries, envoys and an encounter.
+        for field in ("attributes", "ratings", "profile", "suggested_profile"):
+            profile = parameters.get(field)
+            if not isinstance(profile, dict):
+                continue
+            if "contact_accuracy" in profile or "t.contact_accuracy" in profile:
+                remaining = {k: v for k, v in parameters.items() if k != field}
+                return single_profile(profile) + "\n\n" + detail(remaining)
+            if field == "profile" and "attributes" in profile:
+                remaining = dict(parameters)
+                remaining[field] = {k: v for k, v in profile.items() if k != "attributes"}
+                return single_profile(profile["attributes"]) + "\n\n" + detail(remaining)
         return detail(parameters)
 
     def pages(ps):
         return ", ".join(str(p) for p in ps)
+
+    def source_citation(page_numbers):
+        if len(page_numbers) == 1:
+            return f"Source p. {page_numbers[0]}"
+        first, last = page_numbers[0], page_numbers[-1]
+        if page_numbers == list(range(first, last + 1)):
+            return f"Source pp. {first}–{last}"
+        return "Source pp. " + pages(page_numbers)
 
     def links(v):
         return " · ".join(ref(k) for k in v)
@@ -526,9 +636,11 @@ def render(output_directory):
                 r = rules_by_id[k]
                 primary.add(k)
                 extras = edition["rule_notes"].get(k, {})
+                qualified = audits[k]["mechanical"] == "source_ambiguity"
                 parts += [
                     anchor(k),
                     "#### " + r["label"],
+                    f"`{k}` · {source_citation(r['pages'])}",
                     *([card_source(cards_by_rule[k])] if c == "VIII" else []),
                     *extras.get("introduction", ()),
                     f"**When** — {r['timing']}  \n**Actor** — {ref(r['actor'])}",
@@ -545,10 +657,12 @@ def render(output_directory):
                     ("effect", "Result"),
                 ]:
                     if r.get(key):
-                        parts += ["**" + lab + "** — " + r[key]]
+                        label = "Result · qualified ruling" if key == "effect" and qualified and not r["exceptions"] else lab
+                        parts += ["**" + label + "** — " + r[key]]
                 if r["exceptions"]:
+                    heading = "Qualified ruling · exceptions and limits" if qualified else "Exceptions and limits"
                     parts += [
-                        "**Exceptions and limits**\n\n"
+                        f"**{heading}**\n\n"
                         + "\n".join("- " + s for s in r["exceptions"])
                     ]
                 if k in notes:
@@ -565,15 +679,10 @@ def render(output_directory):
                         + chapter_filename("B")
                         + "#skills)."
                     ]
-                if audits[k]["mechanical"] == "source_ambiguity":
-                    parts += [
-                        "*Qualified ruling.* See the stated limits and the source pages below."
-                    ]
                 if r["context"].startswith("optional_"):
                     parts += ["*Optional rule.*"]
                 if r["refs"]:
                     parts += ["**Related rules** — " + links(r["refs"])]
-                parts += [f"`{k}` · Source pp. " + pages(r["pages"])]
             shared = sorted(
                 {
                     k
@@ -615,8 +724,7 @@ def render(output_directory):
         return f'[{labels[entry_id]}](#{entry_id} "Book page")'
 
     def glossary_citation(entry):
-        prefix = "Source p. " if len(entry["pages"]) == 1 else "Source pp. "
-        return f"`{entry['id']}` · " + prefix + pages(entry["pages"])
+        return f"`{entry['id']}` · " + source_citation(entry["pages"])
 
     first_terms = first_entries_by_letter(term_entries)
     first_relationships = first_entries_by_letter(relationship_entries)
@@ -693,14 +801,18 @@ def render(output_directory):
         "**Command group access**",
         table(["Unit role", "General access", "Conflicting roster entry", "Source pp."], access_rows),
         "For either conflicting roster entry, agree which access tier applies and record it before selecting a skill. "
-        "The extended groups are " + " and ".join(ss["extended_groups"]) + ". Source pp. " + pages(ss["lookup_pages"]) + ".",
+        "The extended groups are " + " and ".join(ss["extended_groups"]) + ". " + source_citation(ss["lookup_pages"]) + ".",
         "Read all effects for the selected face as one skill. "
         + book_ref("m.skill_draw_outcomes", "Die-face procedure")
         + '. For physical card copies, turn to [Card decks](#card-decks "Book page").',
     ]
-    parts.append(" · ".join(
-        f'[{title(group)}](#{group.replace("_", "-")} "Book page")' for group in ss["groups"]
-    ))
+    def lookup_navigation(label, names):
+        links = " · ".join(
+            f'<a href="#{name.replace("_", "-")}">{escape(title(name))}</a>' for name in names
+        )
+        return f'<nav class="topics" aria-label="{label}">{links}</nav>'
+
+    parts.append(lookup_navigation("Skill groups", ss["groups"]))
     for name, entries in ss["groups"].items():
         rows = []
         for entry in entries:
@@ -721,10 +833,7 @@ def render(output_directory):
         "Match the source page and row to identify the copy. A dash means the card list gives no board restriction. "
         "Follow the effect for its eligibility and timing, or "
         '[find a card by play window](08-tactical-cards.md#topic-card-windows "Book page").',
-        " · ".join(
-            f'[{title(deck)}](#{deck.replace("_", "-")} "Book page")'
-            for deck in sorted(deck_order, key=lambda name: (name != "general", name))
-        ),
+        lookup_navigation("Card decks", sorted(deck_order, key=lambda name: (name != "general", name))),
     ]
     for deck in deck_order:
         rows = []
@@ -814,11 +923,7 @@ def render(output_directory):
         )
 
     def add_exceptions(procedure, rule):
-        notes = [
-            re.sub(r"\bPage (\d+)", r"Source p. \1", note)
-            for note in rules_by_id[rule]["exceptions"]
-        ]
-        return "<br>".join([procedure, *notes])
+        return "<br>".join([procedure, *rules_by_id[rule]["exceptions"]])
 
     for r in sc:
         name = encounter_names[r["id"]]
@@ -853,13 +958,7 @@ def render(output_directory):
             if stop == "m.presence_end":
                 records.insert(1, "If the points leader differs from the battle winner, record which side receives the higher income and the command experience bonus.")
             rows.append(["What else to record", "<br>".join(records)])
-        source = r["pages"]
-        if len(source) == 1:
-            citation = f"Source p. {source[0]}"
-        elif source == list(range(source[0], source[-1] + 1)):
-            citation = f"Source pp. {source[0]}–{source[-1]}"
-        else:
-            citation = "Source pp. " + pages(source)
+        citation = source_citation(r["pages"])
         parts += [
             "## " + name,
             table(["Stage", f"{name} · {citation}"], rows),
@@ -888,7 +987,7 @@ def render(output_directory):
         + setup["status"],
         "**Shared unit profile**",
         table(["Rating", "Value"], [
-            [ref(k), f"{value} inches" if k == "t.movement_allowance" else
+            [book_ref(k), f"{value} inches" if k == "t.movement_allowance" else
              str(value) + ("+" if k in targets else "")]
             for k, value in setup["unit_profile"].items()
         ]),
@@ -902,7 +1001,7 @@ def render(output_directory):
             f"{book_ref(rule)} (`{copy}`)" for rule, copy in
             zip(setup["cards_per_side"], setup["chosen_card_copies"], strict=True)
         ),
-        "Source pp. " + pages(setup["pages"]) + ".",
+        source_citation(setup["pages"]) + ".",
         anchor("deployment"), "## Deploy the crews",
         "Measure from the lower-left corner of the plan. The x-coordinate increases to the right and y increases upward.",
         "**Board**",
@@ -910,11 +1009,17 @@ def render(output_directory):
             ["Board dimensions", f"{board['width_in']} × {board['depth_in']} inches"],
             ["Dividing line", f"x = {board['divider_x_in']} inches"],
             ["Base diameter", f"{board['base_diameter_in']} inch"],
-            ["Base centres · x (inches)", inline(board["base_center_x_in"])],
-            ["Base centres · y (inches), in unit-number order", inline(board["base_center_y_in_for_unit_numbers"])],
             ["Facing at deployment", inline(board["facing"])],
-            ["Objective centres · (x, y) in inches", inline(board["objective_container_centers_in"])],
         ]),
+        "**Base centres from the lower-left corner, in inches**",
+        table(["Unit pair", "Side A · x", "Side B · x", "Shared y"], [
+            [f"A{number} and B{number}", str(board["base_center_x_in"]["A"]),
+             str(board["base_center_x_in"]["B"]), str(y)]
+            for number, y in zip(setup["unit_numbers"], board["base_center_y_in_for_unit_numbers"], strict=True)
+        ]),
+        "**Objective centres from the same corner, in inches**",
+        table(["Objective", "x", "y"], [[str(i), str(x), str(y)]
+              for i, (x, y) in enumerate(board["objective_container_centers_in"], 1)]),
         board["geometry"],
         anchor("fixed-replay"), "## Replay the fixed battle",
         "Use the stated decisions and dice in order. Check the board against the recorded result after each step.",
@@ -938,10 +1043,10 @@ def render(output_directory):
             parts += ["**Fixed rolls**", table(
                 ["Roll", "Result"], [[names.get(k, title(k)), inline(v)] for k,v in dice.items()])]
         parts.append("**Board check.** " + r["expected"])
-    parts += ["## Boundary examples"]
+    parts += ['<section class="boundary-examples">', "## Boundary examples"]
     for r in b["boundary_checks"]:
         parts += [r["given"] + " " + r["expected"] + " " + rulings(r["refs"])]
-    parts += [anchor("play-sequence"), "## Play sequence",
+    parts += ["</section>", anchor("play-sequence"), "## Play sequence",
               "Use these steps in order for a fresh game. The numbers beside the rulings give their Book pages."]
     for i, r in enumerate(b["procedure"], 1):
         links = " · ".join(

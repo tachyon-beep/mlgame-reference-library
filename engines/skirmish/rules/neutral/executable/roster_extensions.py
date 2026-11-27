@@ -179,6 +179,7 @@ def founders(*, affiliation, mode, funds, purchases, exchanged_starting_gear=Non
         if not ratio["permitted"] or (mode == "campaign" and not deputy_cap("ordinary", True, deputies)["permitted"]):
             return {"permitted": False, "funds": funds}
     item_costs = []
+    auxiliary_counts = {}
     carried_slots = {}
     carrying_harness_sets = set()
     exclusive_hosts = set()
@@ -269,6 +270,11 @@ def founders(*, affiliation, mode, funds, purchases, exchanged_starting_gear=Non
         if members is not None:
             loadout = item.get("loadout_id") if owner in COMMAND else None
             key = (carrier, loadout)
+            if equipment_rule == "m.profile_catalogue_auxiliary_three_inch_reach":
+                slots = 0
+                auxiliary_counts[key] = auxiliary_counts.get(key, 0) + quantity
+                if auxiliary_counts[key] > 10:
+                    return denied
             carried_slots[key] = carried_slots.get(key, 0) + quantity * _count(0 if slots is None else slots)
             if equipment_rule == "m.equipment_increase_carry_capacity":
                 carrying_harness_sets.add(key)

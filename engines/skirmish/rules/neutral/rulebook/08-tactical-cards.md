@@ -374,6 +374,8 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard 
 
 #### Deplete the equipment used
 
+`m.card_empty_weapon` · Source p. 419
+
 General · Source p. 419, row 1
 
 **When** — Immediately after an opposing unit completes an attack using a ranged item.  
@@ -385,11 +387,11 @@ General · Source p. 419, row 1
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unit](appendix-a-glossary.md#t.unit) · [Depleted item](appendix-a-glossary.md#t.depleted) · [Test item supply](01-battle.md#m.supply_check)
 
-`m.card_empty_weapon` · Source pp. 419
-
 <a id="m.card_command_composure_aura"></a>
 
 #### Support nearby allies’ composure
+
+`m.card_command_composure_aura` · Source p. 419
 
 General · Source p. 419, row 2
 
@@ -402,11 +404,11 @@ General · Source p. 419, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_command_composure_aura` · Source pp. 419
-
 <a id="m.card_extra_action"></a>
 
 #### Grant a temporary extra action
+
+`m.card_extra_action` · Source p. 419
 
 General · Source p. 419, row 3
 
@@ -419,11 +421,11 @@ General · Source p. 419, row 3
 
 **Related rules** — [Action](appendix-a-glossary.md#t.action) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.card_extra_action` · Source pp. 419
-
 <a id="m.card_readiness_transfer"></a>
 
 #### Transfer unused readiness
+
+`m.card_readiness_transfer` · Source p. 419
 
 General · Source p. 419, row 4
 
@@ -438,11 +440,11 @@ General · Source p. 419, row 4
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Activation](appendix-a-glossary.md#t.activation) · [Round](appendix-a-glossary.md#t.round)
 
-`m.card_readiness_transfer` · Source pp. 419
-
 <a id="m.card_panic_attack"></a>
 
 #### Force a withdrawing unit to attack
+
+`m.card_panic_attack` · Source p. 419
 
 General · Source p. 419, row 5
 
@@ -455,11 +457,11 @@ General · Source p. 419, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Panic](appendix-a-glossary.md#t.withdrawal_condition) · [Engagement](appendix-a-glossary.md#t.contact) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
 
-`m.card_panic_attack` · Source pp. 419
-
 <a id="m.card_marker_lure"></a>
 
 #### Place a stationary hazard and move away
+
+`m.card_marker_lure` · Source p. 419
 
 General · Source p. 419, row 6
 
@@ -474,11 +476,11 @@ General · Source p. 419, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test the nearby hazard](06-encounters.md#m.proximity_trigger) · [Position](appendix-a-glossary.md#t.position) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_marker_lure` · Source pp. 419
-
 <a id="m.card_marker_immunity"></a>
 
 #### Ignore proximity-trigger risk during one activation
+
+`m.card_marker_immunity` · Source p. 419
 
 General · Source p. 419, row 7
 
@@ -489,11 +491,11 @@ General · Source p. 419, row 7
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test the nearby hazard](06-encounters.md#m.proximity_trigger) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_marker_immunity` · Source pp. 419
-
 <a id="m.card_darkness_range"></a>
 
 #### Apply round-long ranged penalties by distance
+
+`m.card_darkness_range` · Source p. 419
 
 General · Source p. 419, row 8
 
@@ -504,11 +506,11 @@ General · Source p. 419, row 8
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Round](appendix-a-glossary.md#t.round) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Burning condition](appendix-a-glossary.md#t.burning_condition) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles)
 
-`m.card_darkness_range` · Source pp. 419
-
 <a id="m.card_once_to_repeat"></a>
 
 #### Make a once-per-activation action repeatable
+
+`m.card_once_to_repeat` · Source p. 419
 
 General · Source p. 419, row 9
 
@@ -521,11 +523,11 @@ General · Source p. 419, row 9
 
 **Related rules** — [Action](appendix-a-glossary.md#t.action) · [Allocate tactical cards](06-encounters.md#m.card_hand)
 
-`m.card_once_to_repeat` · Source pp. 419
-
 <a id="m.card_retaliation"></a>
 
 #### Mark the enemy responsible for a casualty
+
+`m.card_retaliation` · Source p. 419
 
 General · Source p. 419, row 10
 
@@ -538,11 +540,11 @@ General · Source p. 419, row 10
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_retaliation` · Source pp. 419
-
 <a id="m.card_door_shot"></a>
 
 #### Offer an immediate shot after a door action
+
+`m.card_door_shot` · Source p. 419
 
 General · Source p. 419, row 11
 
@@ -553,11 +555,11 @@ General · Source p. 419, row 11
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_door_shot` · Source pp. 419
-
 <a id="m.card_multishot_hits"></a>
 
 #### Increase each multi-hit die result
+
+`m.card_multishot_hits` · Source p. 419
 
 General · Source p. 419, row 12
 
@@ -568,11 +570,11 @@ General · Source p. 419, row 12
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Supply die](appendix-a-glossary.md#t.supply_die) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_multishot_hits` · Source pp. 419
-
 <a id="m.card_composure_round"></a>
 
 #### Pass composure checks through round end
+
+`m.card_composure_round` · Source p. 419
 
 General · Source p. 419, row 13
 
@@ -583,11 +585,11 @@ General · Source p. 419, row 13
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Composure](appendix-a-glossary.md#t.composure) · [Round](appendix-a-glossary.md#t.round)
 
-`m.card_composure_round` · Source pp. 419
-
 <a id="m.card_contact_followup"></a>
 
 #### Follow a contact casualty with movement and another attack
+
+`m.card_contact_followup` · Source p. 419
 
 General · Source p. 419, row 14
 
@@ -600,11 +602,11 @@ General · Source p. 419, row 14
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_contact_followup` · Source pp. 419
-
 <a id="m.card_commander_doubt"></a>
 
 #### Reduce an opposing commander’s composure
+
+`m.card_commander_doubt` · Source p. 419
 
 General · Source p. 419, row 15
 
@@ -615,11 +617,11 @@ General · Source p. 419, row 15
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_commander_doubt` · Source pp. 419
-
 <a id="m.card_contact_surge"></a>
 
 #### Gain extra contact attacks at risk of minor injury
+
+`m.card_contact_surge` · Source p. 419
 
 General · Source p. 419, row 16
 
@@ -632,11 +634,11 @@ General · Source p. 419, row 16
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.card_contact_surge` · Source pp. 419
-
 <a id="m.card_reaction_bonus"></a>
 
 #### Improve reaction attacks and bypass a disengagement check
+
+`m.card_reaction_bonus` · Source p. 419
 
 General · Source p. 419, row 17
 
@@ -647,11 +649,11 @@ General · Source p. 419, row 17
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Reaction attack](appendix-a-glossary.md#t.reaction) · [Reflex](appendix-a-glossary.md#t.reflex)
 
-`m.card_reaction_bonus` · Source pp. 419
-
 <a id="m.card_prior_shot"></a>
 
 #### Automatically hit a previously targeted unit
+
+`m.card_prior_shot` · Source p. 420
 
 General · Source p. 420, row 1
 
@@ -664,11 +666,11 @@ General · Source p. 420, row 1
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_prior_shot` · Source pp. 420
-
 <a id="m.card_supply_restriction"></a>
 
 #### Make an opposing item harder to resupply
+
+`m.card_supply_restriction` · Source p. 420
 
 General · Source p. 420, row 2
 
@@ -681,11 +683,11 @@ General · Source p. 420, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Depleted item](appendix-a-glossary.md#t.depleted) · [Equipment set](appendix-a-glossary.md#t.unit_loadout)
 
-`m.card_supply_restriction` · Source pp. 420
-
 <a id="m.card_pit_under_unit"></a>
 
 #### Open a persistent pit under an activating opponent
+
+`m.card_pit_under_unit` · Source p. 420
 
 General · Source p. 420, row 3
 
@@ -698,11 +700,11 @@ General · Source p. 420, row 3
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Reflex](appendix-a-glossary.md#t.reflex) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.card_pit_under_unit` · Source pp. 420
-
 <a id="m.card_seal_access"></a>
 
 #### Seal a closed door for one round
+
+`m.card_seal_access` · Source p. 420
 
 General · walled board · Source p. 420, row 4
 
@@ -715,11 +717,11 @@ General · walled board · Source p. 420, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Access point](appendix-a-glossary.md#t.access_point) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Set a passage state](01-battle.md#m.door_state)
 
-`m.card_seal_access` · Source pp. 420
-
 <a id="m.card_doorway_test"></a>
 
 #### Test an operating unit against door closure
+
+`m.card_doorway_test` · Source p. 420
 
 General · walled board · Source p. 420, row 5
 
@@ -730,11 +732,11 @@ General · walled board · Source p. 420, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.card_doorway_test` · Source pp. 420
-
 <a id="m.card_automatic_morale"></a>
 
 #### Pass the current side morale test
+
+`m.card_automatic_morale` · Source p. 420
 
 General · Source p. 420, row 6
 
@@ -745,11 +747,11 @@ General · Source p. 420, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Side morale failure](appendix-a-glossary.md#t.side_morale)
 
-`m.card_automatic_morale` · Source pp. 420
-
 <a id="m.card_exhausted_activation"></a>
 
 #### Activate without readiness and then suppress the unit
+
+`m.card_exhausted_activation` · Source p. 420
 
 General · Source p. 420, row 7
 
@@ -758,17 +760,15 @@ General · Source p. 420, row 7
 
 **Choice** — Choose one of its units.
 
-**Result** — Activate the unit as if ready. Apply suppression at the end of the action. The source uses the singular action after granting an activation, leaving the exact point ambiguous for multiple actions.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Activate the unit as if ready. Apply suppression at the end of the action. The source uses the singular action after granting an activation, leaving the exact point ambiguous for multiple actions.
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Readiness](appendix-a-glossary.md#t.readiness) · [Activation](appendix-a-glossary.md#t.activation) · [Suppressed](appendix-a-glossary.md#t.suppressed)
-
-`m.card_exhausted_activation` · Source pp. 420
 
 <a id="m.card_shadow_penalty"></a>
 
 #### Reduce enemy speed and ranged accuracy for a round
+
+`m.card_shadow_penalty` · Source p. 420
 
 General · Source p. 420, row 8
 
@@ -783,11 +783,11 @@ General · Source p. 420, row 8
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.card_shadow_penalty` · Source pp. 420
-
 <a id="m.card_distract"></a>
 
 #### Limit an opposing activation on a failed resolve check
+
+`m.card_distract` · Source p. 420
 
 General · Source p. 420, row 9
 
@@ -800,11 +800,11 @@ General · Source p. 420, row 9
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve](appendix-a-glossary.md#t.resolve) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_distract` · Source pp. 420
-
 <a id="m.card_free_move"></a>
 
 #### Grant one free move in addition to ordinary actions
+
+`m.card_free_move` · Source p. 420
 
 General · Source p. 420, row 10
 
@@ -815,11 +815,11 @@ General · Source p. 420, row 10
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Action](appendix-a-glossary.md#t.action) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action)
 
-`m.card_free_move` · Source pp. 420
-
 <a id="m.card_paired_shots"></a>
 
 #### Resolve two full ranged attacks against one target
+
+`m.card_paired_shots` · Source p. 420
 
 General · Source p. 420, row 11
 
@@ -832,11 +832,11 @@ General · Source p. 420, row 11
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_paired_shots` · Source pp. 420
-
 <a id="m.card_double_then_move"></a>
 
 #### Fire twice with one item and then reposition
+
+`m.card_double_then_move` · Source p. 420
 
 General · Source p. 420, row 12
 
@@ -851,11 +851,11 @@ General · Source p. 420, row 12
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_double_then_move` · Source pp. 420
-
 <a id="m.card_close_ducts"></a>
 
 #### Temporarily remove all board ducts from play
+
+`m.card_close_ducts` · Source p. 420
 
 General · walled board · Source p. 420, row 13
 
@@ -866,11 +866,11 @@ General · walled board · Source p. 420, row 13
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Walled tile](appendix-a-glossary.md#t.board_tile) · [Round](appendix-a-glossary.md#t.round)
 
-`m.card_close_ducts` · Source pp. 420
-
 <a id="m.card_escape_reactions"></a>
 
 #### Retreat without a reflex test or opposing reactions
+
+`m.card_escape_reactions` · Source p. 420
 
 General · Source p. 420, row 14
 
@@ -883,11 +883,11 @@ General · Source p. 420, row 14
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Reflex](appendix-a-glossary.md#t.reflex) · [Reaction attack](appendix-a-glossary.md#t.reaction) · [Engagement](appendix-a-glossary.md#t.contact)
 
-`m.card_escape_reactions` · Source pp. 420
-
 <a id="m.card_casualty_aura"></a>
 
 #### Penalize nearby enemy panic checks
+
+`m.card_casualty_aura` · Source p. 420
 
 General · Source p. 420, row 15
 
@@ -898,11 +898,11 @@ General · Source p. 420, row 15
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_casualty_aura` · Source pp. 420
-
 <a id="m.card_disciplined_supply"></a>
 
 #### Require a successful ranged hit before a supply check
+
+`m.card_disciplined_supply` · Source p. 420
 
 General · Source p. 420, row 16
 
@@ -913,11 +913,11 @@ General · Source p. 420, row 16
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Supply die](appendix-a-glossary.md#t.supply_die) · [Supply check](appendix-a-glossary.md#t.supply_check)
 
-`m.card_disciplined_supply` · Source pp. 420
-
 <a id="m.card_initial_moves"></a>
 
 #### Offer up to three free pre-battle moves
+
+`m.card_initial_moves` · Source p. 420
 
 General · Source p. 420, row 17
 
@@ -930,11 +930,11 @@ General · Source p. 420, row 17
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Action](appendix-a-glossary.md#t.action) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance)
 
-`m.card_initial_moves` · Source pp. 420
-
 <a id="m.card_contact_assist"></a>
 
 #### Allow one otherwise engaged helper
+
+`m.card_contact_assist` · Source p. 421
 
 General · Source p. 421, row 1
 
@@ -947,11 +947,11 @@ General · Source p. 421, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Resolve a contact hit](01-battle.md#m.contact_hit)
 
-`m.card_contact_assist` · Source pp. 421
-
 <a id="m.card_triple_scatter"></a>
 
 #### Replace a circular throw with three scattered attacks
+
+`m.card_triple_scatter` · Source p. 421
 
 General · Source p. 421, row 2
 
@@ -970,11 +970,11 @@ General · Source p. 421, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Locate a missed circular effect](01-battle.md#m.area_circle_scatter) · [Roll the supply die](01-battle.md#m.shot_supply) · [Depleted item](appendix-a-glossary.md#t.depleted)
 
-`m.card_triple_scatter` · Source pp. 421
-
 <a id="m.card_group_three"></a>
 
 #### Activate up to three units as a group
+
+`m.card_group_three` · Source p. 421
 
 General · Source p. 421, row 3
 
@@ -992,11 +992,11 @@ General · Source p. 421, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Nominate a command group](01-battle.md#m.group_nominate) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_group_three` · Source pp. 421
-
 <a id="m.card_charge_interrupt"></a>
 
 #### Interrupt an enemy charge with a contact action
+
+`m.card_charge_interrupt` · Source p. 421
 
 General · Source p. 421, row 4
 
@@ -1014,11 +1014,11 @@ General · Source p. 421, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Once-per-activation action](appendix-a-glossary.md#t.once_action)
 
-`m.card_charge_interrupt` · Source pp. 421
-
 <a id="m.card_opposing_composure_aura"></a>
 
 #### Penalize other units near a designated opposing commander
+
+`m.card_opposing_composure_aura` · Source p. 421
 
 General · Source p. 421, row 5
 
@@ -1037,11 +1037,11 @@ General · Source p. 421, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Composure](appendix-a-glossary.md#t.composure) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.card_opposing_composure_aura` · Source pp. 421
-
 <a id="m.card_all_around_vision"></a>
 
 #### Give a unit full-circle vision
+
+`m.card_all_around_vision` · Source p. 421
 
 General · Source p. 421, row 6
 
@@ -1059,11 +1059,11 @@ General · Source p. 421, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine visibility](01-battle.md#m.shot_sight) · [Forward arc](appendix-a-glossary.md#t.facing_arc)
 
-`m.card_all_around_vision` · Source pp. 421
-
 <a id="m.card_contact_rating"></a>
 
 #### Raise attack count for one contact action
+
+`m.card_contact_rating` · Source p. 421
 
 General · Source p. 421, row 7
 
@@ -1081,11 +1081,11 @@ General · Source p. 421, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Allocate attack dice](01-battle.md#m.contact_dice) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Once-per-activation action](appendix-a-glossary.md#t.once_action)
 
-`m.card_contact_rating` · Source pp. 421
-
 <a id="m.card_new_connector"></a>
 
 #### Add a spare narrow passage
+
+`m.card_new_connector` · Source p. 421
 
 General · walled board · Source p. 421, row 8
 
@@ -1098,11 +1098,11 @@ General · walled board · Source p. 421, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Site a narrow terrain connector](01-battle.md#m.site_connector) · [Door](appendix-a-glossary.md#t.passage)
 
-`m.card_new_connector` · Source pp. 421
-
 <a id="m.card_crew_exclusion"></a>
 
 #### Exclude and replace an opposing crew selection
+
+`m.card_crew_exclusion` · Source p. 421
 
 General · Source p. 421, row 9
 
@@ -1111,7 +1111,7 @@ General · Source p. 421, row 9
 
 **Result** — Exclude the designated opposing unit for this battle. Its owner must immediately discard that selection and choose or draw a replacement using the same method previously used.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed card entry does not identify how its target is nominated. Preserve this missing input.
 
@@ -1120,15 +1120,13 @@ General · Source p. 421, row 9
 | use same selection method | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.card_crew_exclusion` · Source pp. 421
 
 <a id="m.card_board_tremor"></a>
 
 #### Test upright units and change board features
+
+`m.card_board_tremor` · Source p. 421
 
 General · Source p. 421, row 10
 
@@ -1141,7 +1139,7 @@ General · Source p. 421, row 10
 
 **Result** — Suppress each unit that fails. Place the rolled containers, then add that many connectors or remove that many ladders according to the second roll.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card does not specify what to do if fewer ladders or spare connectors are available than the roll.
 
@@ -1152,15 +1150,13 @@ General · Source p. 421, row 10
 | terrain die sides | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Site a narrow terrain connector](01-battle.md#m.site_connector) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Objective container](appendix-a-glossary.md#t.objective_container)
-
-`m.card_board_tremor` · Source pp. 421
 
 <a id="m.card_expand_area"></a>
 
 #### Enlarge one fragmentation-item area
+
+`m.card_expand_area` · Source p. 421
 
 General · Source p. 421, row 11
 
@@ -1177,11 +1173,11 @@ General · Source p. 421, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Area marker](appendix-a-glossary.md#t.area_marker)
 
-`m.card_expand_area` · Source pp. 421
-
 <a id="m.card_casualty_attack"></a>
 
 #### Make a final attack before removal
+
+`m.card_casualty_attack` · Source p. 421
 
 General · Source p. 421, row 12
 
@@ -1192,7 +1188,7 @@ General · Source p. 421, row 12
 
 **Result** — Use a contact attack if engaged and a ranged attack otherwise. If it has a thrown circular-area item and centres its marker on itself, do not scatter. Remove the unit immediately after resolving the attack.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The term active can mean the formal upright-free state, which would exclude the same row’s engaged branch. Supply trigger eligibility under the chosen reading.
 
@@ -1201,15 +1197,13 @@ General · Source p. 421, row 12
 | extra attacks | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Locate a missed circular effect](01-battle.md#m.area_circle_scatter) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.card_casualty_attack` · Source pp. 421
 
 <a id="m.card_depleted_shot"></a>
 
 #### Take one automatic hit with a depleted ranged item
+
+`m.card_depleted_shot` · Source p. 421
 
 General · Source p. 421, row 13
 
@@ -1229,11 +1223,11 @@ General · Source p. 421, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Roll the supply die](01-battle.md#m.shot_supply) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Depleted item](appendix-a-glossary.md#t.depleted)
 
-`m.card_depleted_shot` · Source pp. 421
-
 <a id="m.card_long_throw"></a>
 
 #### Increase strength only for long throw range
+
+`m.card_long_throw` · Source p. 421
 
 General · Source p. 421, row 14
 
@@ -1249,11 +1243,11 @@ General · Source p. 421, row 14
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a limited throwing profile](01-battle.md#m.profile_throw_range) · [Strength](appendix-a-glossary.md#t.strength)
 
-`m.card_long_throw` · Source pp. 421
-
 <a id="m.card_sentry_turn"></a>
 
 #### Cancel detection readiness and choose sentry facing
+
+`m.card_sentry_turn` · Source p. 421
 
 General · Source p. 421, row 15
 
@@ -1271,11 +1265,11 @@ General · Source p. 421, row 15
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test detection after patrol movement](06-encounters.md#m.patrol_detect) · [Mark a local alert](06-encounters.md#m.patrol_mark) · [Readiness](appendix-a-glossary.md#t.readiness) · [Forward arc](appendix-a-glossary.md#t.facing_arc)
 
-`m.card_sentry_turn` · Source pp. 421
-
 <a id="m.card_repeat_penalty"></a>
 
 #### Permit repeated shots with reduced ranged accuracy
+
+`m.card_repeat_penalty` · Source p. 421
 
 General · Source p. 421, row 16
 
@@ -1291,11 +1285,11 @@ General · Source p. 421, row 16
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.card_repeat_penalty` · Source pp. 421
-
 <a id="m.card_attach_throw"></a>
 
 #### Attach a temporary concussive thrown profile
+
+`m.card_attach_throw` · Source pp. 63, 421
 
 General · Source p. 421, row 17
 
@@ -1317,11 +1311,11 @@ General · Source p. 421, row 17
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a limited throwing profile](01-battle.md#m.profile_throw_range) · [Test item supply](01-battle.md#m.supply_check) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_attach_throw` · Source pp. 63, 421
-
 <a id="m.card_paid_reload"></a>
 
 #### Reload one item by spending an action
+
+`m.card_paid_reload` · Source p. 421
 
 General · Source p. 421, row 18
 
@@ -1339,11 +1333,11 @@ General · Source p. 421, row 18
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Depleted item](appendix-a-glossary.md#t.depleted) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_paid_reload` · Source pp. 421
-
 <a id="m.card_protection_retry"></a>
 
 #### Repeat a failed armour check
+
+`m.card_protection_retry` · Source p. 422
 
 General · Source p. 422, row 1
 
@@ -1358,11 +1352,11 @@ General · Source p. 422, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Replace a permitted roll](01-battle.md#m.reroll) · [Resolve one protection check](01-battle.md#m.impact_save) · [Penetration](appendix-a-glossary.md#t.penetration)
 
-`m.card_protection_retry` · Source pp. 422
-
 <a id="m.card_repeat_pool"></a>
 
 #### Reroll every die of the previous roll
+
+`m.card_repeat_pool` · Source p. 422
 
 General · Source p. 422, row 2
 
@@ -1381,11 +1375,11 @@ General · Source p. 422, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Replace a permitted roll](01-battle.md#m.reroll) · [Injury die](appendix-a-glossary.md#t.injury_die)
 
-`m.card_repeat_pool` · Source pp. 422
-
 <a id="m.card_enemy_supply_checks"></a>
 
 #### Test every ranged item on one opposing unit
+
+`m.card_enemy_supply_checks` · Source p. 422
 
 General · Source p. 422, row 3
 
@@ -1403,11 +1397,11 @@ General · Source p. 422, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test item supply](01-battle.md#m.supply_check) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_enemy_supply_checks` · Source pp. 422
-
 <a id="m.card_temporary_armour"></a>
 
 #### Attach an armour bonus until an unmodified one
+
+`m.card_temporary_armour` · Source p. 422
 
 General · Source p. 422, row 4
 
@@ -1427,11 +1421,11 @@ General · Source p. 422, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve one protection check](01-battle.md#m.impact_save) · [Protection item](appendix-a-glossary.md#t.protection_item)
 
-`m.card_temporary_armour` · Source pp. 422
-
 <a id="m.card_new_barricades"></a>
 
 #### Place obstacles near friendly units
+
+`m.card_new_barricades` · Source p. 422
 
 General · Source p. 422, row 5
 
@@ -1452,11 +1446,11 @@ General · Source p. 422, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Measure a distance](01-battle.md#m.distance) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.card_new_barricades` · Source pp. 422
-
 <a id="m.card_open_uncontrolled_doors"></a>
 
 #### Set all terminal-free doors to the same state
+
+`m.card_open_uncontrolled_doors` · Source p. 422
 
 General · walled board · Source p. 422, row 6
 
@@ -1474,11 +1468,11 @@ General · walled board · Source p. 422, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Set a passage state](01-battle.md#m.door_state) · [Door](appendix-a-glossary.md#t.passage)
 
-`m.card_open_uncontrolled_doors` · Source pp. 422
-
 <a id="m.card_ignore_priority"></a>
 
 #### Target any eligible enemy without a priority check
+
+`m.card_ignore_priority` · Source p. 422
 
 General · Source p. 422, row 8
 
@@ -1496,11 +1490,11 @@ General · Source p. 422, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Select the target by priority](01-battle.md#m.shot_priority) · [Determine visibility](01-battle.md#m.shot_sight)
 
-`m.card_ignore_priority` · Source pp. 422
-
 <a id="m.card_opening_shots"></a>
 
 #### Take up to three free standard shots after deployment
+
+`m.card_opening_shots` · Source p. 422
 
 General · Source p. 422, row 9
 
@@ -1518,11 +1512,11 @@ General · Source p. 422, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Once-per-activation action](appendix-a-glossary.md#t.once_action)
 
-`m.card_opening_shots` · Source pp. 422
-
 <a id="m.card_contact_sidearm"></a>
 
 #### Treat a selected ranged item as a sidearm in contact
+
+`m.card_contact_sidearm` · Source p. 422
 
 General · Source p. 422, row 10
 
@@ -1540,11 +1534,11 @@ General · Source p. 422, row 10
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Select contact attacks](01-battle.md#m.contact_select) · [Close into contact](01-battle.md#m.charge_in) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_contact_sidearm` · Source pp. 422
-
 <a id="m.card_prepriority_moves"></a>
 
 #### Move up to two units before the priority roll
+
+`m.card_prepriority_moves` · Source p. 422
 
 General · Source p. 422, row 11
 
@@ -1562,11 +1556,11 @@ General · Source p. 422, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine first side](01-battle.md#m.priority_duel) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance)
 
-`m.card_prepriority_moves` · Source pp. 422
-
 <a id="m.card_prepared_supplies"></a>
 
 #### Improve supply properties before deployment
+
+`m.card_prepared_supplies` · Source p. 422
 
 General · Source p. 422, row 12
 
@@ -1585,11 +1579,11 @@ General · Source p. 422, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Equipment set](appendix-a-glossary.md#t.unit_loadout)
 
-`m.card_prepared_supplies` · Source pp. 422
-
 <a id="m.card_temporary_speed"></a>
 
 #### Increase movement while an attached card lasts
+
+`m.card_temporary_speed` · Source p. 422
 
 General · Source p. 422, row 13
 
@@ -1610,11 +1604,11 @@ General · Source p. 422, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance)
 
-`m.card_temporary_speed` · Source pp. 422
-
 <a id="m.card_same_item_pair"></a>
 
 #### Use the same item for two ranged actions
+
+`m.card_same_item_pair` · Source p. 422
 
 General · Source p. 422, row 14
 
@@ -1633,11 +1627,11 @@ General · Source p. 422, row 14
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Test item supply](01-battle.md#m.supply_check) · [Depleted item](appendix-a-glossary.md#t.depleted)
 
-`m.card_same_item_pair` · Source pp. 422
-
 <a id="m.card_single_restore"></a>
 
 #### Restore one reserve point or one minor injury
+
+`m.card_single_restore` · Source p. 422
 
 General · Source p. 422, row 15
 
@@ -1655,11 +1649,11 @@ General · Source p. 422, row 15
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.card_single_restore` · Source pp. 422
-
 <a id="m.card_interrupt_shot"></a>
 
 #### Shoot an activating enemy before its first action
+
+`m.card_interrupt_shot` · Source p. 422
 
 General · Source p. 422, row 16
 
@@ -1677,11 +1671,11 @@ General · Source p. 422, row 16
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine visibility](01-battle.md#m.shot_sight) · [Determine range band](01-battle.md#m.shot_range) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
 
-`m.card_interrupt_shot` · Source pp. 422
-
 <a id="m.card_maximum_charge"></a>
 
 #### Use the maximum charge-distance die result
+
+`m.card_maximum_charge` · Source p. 422
 
 General · Source p. 422, row 17
 
@@ -1697,11 +1691,11 @@ General · Source p. 422, row 17
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance)
 
-`m.card_maximum_charge` · Source pp. 422
-
 <a id="m.card_full_restore"></a>
 
 #### Restore all lost reserve points
+
+`m.card_full_restore` · Source p. 422
 
 General · Source p. 422, row 18
 
@@ -1719,11 +1713,11 @@ General · Source p. 422, row 18
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_full_restore` · Source pp. 422
-
 <a id="m.card_end_phase_reload"></a>
 
 #### Give any selected friendly units an ordinary reload
+
+`m.card_end_phase_reload` · Source p. 422
 
 General · Source p. 422, row 19
 
@@ -1741,11 +1735,11 @@ General · Source p. 422, row 19
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Test item supply](01-battle.md#m.supply_check) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action)
 
-`m.card_end_phase_reload` · Source pp. 422
-
 <a id="m.card_miss_redirect"></a>
 
 #### Retarget a failed accuracy check
+
+`m.card_miss_redirect` · Source p. 423
 
 General · Source p. 423, row 1
 
@@ -1762,11 +1756,11 @@ General · Source p. 423, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Roll the supply die](01-battle.md#m.shot_supply) · [Area marker](appendix-a-glossary.md#t.area_marker)
 
-`m.card_miss_redirect` · Source pp. 423
-
 <a id="m.card_remote_door"></a>
 
 #### Toggle a door after an opposing action
+
+`m.card_remote_door` · Source p. 423
 
 General · walled board · Source p. 423, row 2
 
@@ -1779,11 +1773,11 @@ General · walled board · Source p. 423, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Walled tile](appendix-a-glossary.md#t.board_tile)
 
-`m.card_remote_door` · Source pp. 423
-
 <a id="m.card_line_group"></a>
 
 #### Give a ready line member a limited group activation
+
+`m.card_line_group` · Source p. 423
 
 General · Source p. 423, row 3
 
@@ -1796,11 +1790,11 @@ General · Source p. 423, row 3
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Line member](appendix-a-glossary.md#t.line_member) · [Readiness](appendix-a-glossary.md#t.readiness) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.card_line_group` · Source pp. 423
-
 <a id="m.card_nearby_intercept"></a>
 
 #### Substitute a nearby friendly recipient for a ranged hit
+
+`m.card_nearby_intercept` · Source p. 423
 
 General · Source p. 423, row 4
 
@@ -1813,11 +1807,11 @@ General · Source p. 423, row 4
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_nearby_intercept` · Source pp. 423
-
 <a id="m.card_add_supply_cache"></a>
 
 #### Place a supply cache anywhere on the board
+
+`m.card_add_supply_cache` · Source p. 423
 
 General · Source p. 423, row 5
 
@@ -1830,11 +1824,11 @@ General · Source p. 423, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Supply cache](appendix-a-glossary.md#t.supply_cache) · [Position](appendix-a-glossary.md#t.position)
 
-`m.card_add_supply_cache` · Source pp. 423
-
 <a id="m.card_immediate_priority"></a>
 
 #### Take priority before the ordinary roll
+
+`m.card_immediate_priority` · Source p. 423
 
 General · Source p. 423, row 6
 
@@ -1845,11 +1839,11 @@ General · Source p. 423, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Round](appendix-a-glossary.md#t.round) · [Participant](appendix-a-glossary.md#t.participant)
 
-`m.card_immediate_priority` · Source pp. 423
-
 <a id="m.card_temporary_infiltration"></a>
 
 #### Grant one starting unit deferred deployment
+
+`m.card_temporary_infiltration` · Source p. 423
 
 General · Source p. 423, row 7
 
@@ -1862,11 +1856,11 @@ General · Source p. 423, row 7
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.card_temporary_infiltration` · Source pp. 423
-
 <a id="m.card_arc_save"></a>
 
 #### Improve saves within an assigned defender’s forward arc
+
+`m.card_arc_save` · Source pp. 47, 423
 
 General · Source p. 423, row 8
 
@@ -1883,11 +1877,11 @@ General · Source p. 423, row 8
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Forward arc](appendix-a-glossary.md#t.facing_arc) · [Protection item](appendix-a-glossary.md#t.protection_item) · [Engagement](appendix-a-glossary.md#t.contact) · [Resolve one protection check](01-battle.md#m.impact_save)
 
-`m.card_arc_save` · Source pp. 47, 423
-
 <a id="m.card_duct_discount"></a>
 
 #### Reduce the action cost of duct passage
+
+`m.card_duct_discount` · Source p. 423
 
 General · Source p. 423, row 9
 
@@ -1898,11 +1892,11 @@ General · Source p. 423, row 9
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Double action](appendix-a-glossary.md#t.double_action)
 
-`m.card_duct_discount` · Source pp. 423
-
 <a id="m.card_answer_shot"></a>
 
 #### Offer a ready unit an immediate answering shot
+
+`m.card_answer_shot` · Source p. 423
 
 General · Source p. 423, row 10
 
@@ -1913,11 +1907,11 @@ General · Source p. 423, row 10
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Readiness](appendix-a-glossary.md#t.readiness) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_answer_shot` · Source pp. 423
-
 <a id="m.card_retry_recovery"></a>
 
 #### Reroll one recovery die
+
+`m.card_retry_recovery` · Source p. 423
 
 General · Source p. 423, row 11
 
@@ -1928,11 +1922,11 @@ General · Source p. 423, row 11
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Recovery attempt](appendix-a-glossary.md#t.recovery_attempt) · [Injury die](appendix-a-glossary.md#t.injury_die)
 
-`m.card_retry_recovery` · Source pp. 423
-
 <a id="m.card_crew_impairment"></a>
 
 #### Alter four characteristics of an opposing crew member
+
+`m.card_crew_impairment` · Source p. 423
 
 General · Source p. 423, row 12
 
@@ -1945,11 +1939,11 @@ General · Source p. 423, row 12
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_crew_impairment` · Source pp. 423
-
 <a id="m.card_ignition_aura"></a>
 
 #### Test for ignition near a burning unit
+
+`m.card_ignition_aura` · Source p. 423
 
 General · Source p. 423, row 13
 
@@ -1960,11 +1954,11 @@ General · Source p. 423, row 13
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Burning condition](appendix-a-glossary.md#t.burning_condition) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_ignition_aura` · Source pp. 423
-
 <a id="m.card_round_morale"></a>
 
 #### Replace the collective morale test with a pass
+
+`m.card_round_morale` · Source p. 423
 
 General · Source p. 423, row 14
 
@@ -1975,11 +1969,11 @@ General · Source p. 423, row 14
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test) · [Round](appendix-a-glossary.md#t.round)
 
-`m.card_round_morale` · Source pp. 423
-
 <a id="m.card_repeat_contact"></a>
 
 #### Make contact attack actions repeatable for the side
+
+`m.card_repeat_contact` · Source p. 423
 
 General · Source p. 423, row 15
 
@@ -1990,11 +1984,11 @@ General · Source p. 423, row 15
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action)
 
-`m.card_repeat_contact` · Source pp. 423
-
 <a id="m.card_mass_rally"></a>
 
 #### Offer the usual rally checks immediately
+
+`m.card_mass_rally` · Source p. 423
 
 General · Source p. 423, row 16
 
@@ -2005,11 +1999,11 @@ General · Source p. 423, row 16
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Panic](appendix-a-glossary.md#t.withdrawal_condition) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_mass_rally` · Source pp. 423
-
 <a id="m.card_deny_reactions"></a>
 
 #### Block reactions against an engaged attacking unit
+
+`m.card_deny_reactions` · Source p. 423
 
 General · Source p. 423, row 17
 
@@ -2020,11 +2014,11 @@ General · Source p. 423, row 17
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged) · [Reaction attack](appendix-a-glossary.md#t.reaction)
 
-`m.card_deny_reactions` · Source pp. 423
-
 <a id="m.card_remove_barriers"></a>
 
 #### Remove a rolled number of barriers from the board
+
+`m.card_remove_barriers` · Source p. 423
 
 General · Source p. 423, row 18
 
@@ -2039,11 +2033,11 @@ General · Source p. 423, row 18
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Low obstacle](appendix-a-glossary.md#t.obstacle) · [Board](appendix-a-glossary.md#t.board)
 
-`m.card_remove_barriers` · Source pp. 423
-
 <a id="m.card_suppress_miss"></a>
 
 #### Suppress the target of a missed ranged attack
+
+`m.card_suppress_miss` · Source p. 423
 
 General · Source p. 423, row 19
 
@@ -2054,11 +2048,11 @@ General · Source p. 423, row 19
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_suppress_miss` · Source pp. 423
-
 <a id="m.card_return_fire"></a>
 
 #### Shoot back at the unit responsible for a friendly casualty
+
+`m.card_return_fire` · Source p. 423
 
 General · Source p. 423, row 20
 
@@ -2069,11 +2063,11 @@ General · Source p. 423, row 20
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_return_fire` · Source pp. 423
-
 <a id="m.card_optional_redraw"></a>
 
 #### Redraw selected members of a randomly chosen crew
+
+`m.card_optional_redraw` · Source p. 423
 
 General · Source p. 423, row 21
 
@@ -2086,11 +2080,11 @@ General · Source p. 423, row 21
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Draw a crew](06-encounters.md#m.crew_sample)
 
-`m.card_optional_redraw` · Source pp. 423
-
 <a id="m.card_priority_override"></a>
 
 #### Take first turn before priority dice
+
+`m.card_priority_override` · Source p. 424
 
 General · Source p. 424, row 1
 
@@ -2103,11 +2097,11 @@ General · Source p. 424, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine first side](01-battle.md#m.priority_duel) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Priority marker](appendix-a-glossary.md#t.order_marker)
 
-`m.card_priority_override` · Source pp. 424
-
 <a id="m.card_control_test"></a>
 
 #### Choose a trigger result or pass an access check
+
+`m.card_control_test` · Source p. 424
 
 General · Source p. 424, row 2
 
@@ -2118,11 +2112,11 @@ General · Source p. 424, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Access point](appendix-a-glossary.md#t.access_point) · [Proximity hazard](appendix-a-glossary.md#t.proximity_marker)
 
-`m.card_control_test` · Source pp. 424
-
 <a id="m.card_surround_check"></a>
 
 #### Test nearby opponents for suppression
+
+`m.card_surround_check` · Source p. 424
 
 General · Source p. 424, row 3
 
@@ -2133,11 +2127,11 @@ General · Source p. 424, row 3
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Composure](appendix-a-glossary.md#t.composure) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_surround_check` · Source pp. 424
-
 <a id="m.card_double_charge"></a>
 
 #### Double a charge movement allowance
+
+`m.card_double_charge` · Source p. 424
 
 General · Source p. 424, row 4
 
@@ -2148,11 +2142,11 @@ General · Source p. 424, row 4
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Double action](appendix-a-glossary.md#t.double_action)
 
-`m.card_double_charge` · Source pp. 424
-
 <a id="m.card_random_duct"></a>
 
 #### Reroute a unit traversing a duct
+
+`m.card_random_duct` · Source p. 424
 
 General · Source p. 424, row 5
 
@@ -2163,11 +2157,11 @@ General · Source p. 424, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Position](appendix-a-glossary.md#t.position)
 
-`m.card_random_duct` · Source pp. 424
-
 <a id="m.card_console_burst"></a>
 
 #### Centre an impact area on a console user
+
+`m.card_console_burst` · Source p. 424
 
 General · Source p. 424, row 6
 
@@ -2178,11 +2172,11 @@ General · Source p. 424, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Area marker](appendix-a-glossary.md#t.area_marker) · [Access point](appendix-a-glossary.md#t.access_point) · [Damage](appendix-a-glossary.md#t.damage)
 
-`m.card_console_burst` · Source pp. 424
-
 <a id="m.card_spare_sidearm"></a>
 
 #### Add a spare sidearm for one battle
+
+`m.card_spare_sidearm` · Source pp. 55, 398, 424
 
 General · Source p. 424, row 7
 
@@ -2193,11 +2187,11 @@ General · Source p. 424, row 7
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine a retrieved item and its allowed profiles](06-encounters.md#m.temporary_arms_table) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_spare_sidearm` · Source pp. 55, 398, 424
-
 <a id="m.card_energy_instability"></a>
 
 #### Add instability to one attacking item family
+
+`m.card_energy_instability` · Source p. 424
 
 General · Source p. 424, row 8
 
@@ -2208,28 +2202,26 @@ General · Source p. 424, row 8
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Trait](appendix-a-glossary.md#t.trait)
 
-`m.card_energy_instability` · Source pp. 424
-
 <a id="m.card_door_pressure"></a>
 
 #### Pull nearby units toward an opening door
+
+`m.card_door_pressure` · Source p. 424
 
 General · walled board · Source p. 424, row 9
 
 **When** — When a door opens on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Result** — Every model within twelve inches immediately moves D6 inches toward that doorway. The passage does not specify whether to share a distance roll between multiple models.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Every model within twelve inches immediately moves D6 inches toward that doorway. The passage does not specify whether to share a distance roll between multiple models.
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Door](appendix-a-glossary.md#t.passage) · [Position](appendix-a-glossary.md#t.position)
-
-`m.card_door_pressure` · Source pp. 424
 
 <a id="m.card_aggressive_extra"></a>
 
 #### Grant an action conditional on attacking
+
+`m.card_aggressive_extra` · Source p. 424
 
 General · Source p. 424, row 10
 
@@ -2240,11 +2232,11 @@ General · Source p. 424, row 10
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Activation](appendix-a-glossary.md#t.activation) · [Action](appendix-a-glossary.md#t.action) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_aggressive_extra` · Source pp. 424
-
 <a id="m.card_ignore_minor"></a>
 
 #### Cancel one minor injury
+
+`m.card_ignore_minor` · Source p. 424
 
 General · Source p. 424, row 11
 
@@ -2255,11 +2247,11 @@ General · Source p. 424, row 11
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Injury die](appendix-a-glossary.md#t.injury_die)
 
-`m.card_ignore_minor` · Source pp. 424
-
 <a id="m.card_range_intercept"></a>
 
 #### Substitute a target in the attacker’s range and sight
+
+`m.card_range_intercept` · Source p. 424
 
 General · Source p. 424, row 12
 
@@ -2270,11 +2262,11 @@ General · Source p. 424, row 12
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_range_intercept` · Source pp. 424
-
 <a id="m.card_single_challenge"></a>
 
 #### Restrict attacks to a nominated opponent
+
+`m.card_single_challenge` · Source p. 424
 
 General · Source p. 424, row 13
 
@@ -2285,11 +2277,11 @@ General · Source p. 424, row 13
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Forward arc](appendix-a-glossary.md#t.facing_arc) · [Wounding hit](appendix-a-glossary.md#t.wounding_hit) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_single_challenge` · Source pp. 424
-
 <a id="m.card_last_strike"></a>
 
 #### Make one contact attack before casualty removal
+
+`m.card_last_strike` · Source p. 424
 
 General · Source p. 424, row 14
 
@@ -2299,8 +2291,6 @@ General · Source p. 424, row 14
 **Result** — It may make a single contact attack against the enemy responsible, then complete its removal.
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.card_last_strike` · Source pp. 424
 
 **Procedures specified elsewhere**
 
@@ -2320,6 +2310,8 @@ Shuffle all 13 copies listed on Source p. 425. Rows 12 and 13 each grant a tempo
 
 #### Reward a designated casualty removed by enemy command
 
+`m.card_assignee_bounty` · Source p. 425
+
 Compensation · Source p. 425, row 1
 
 **When** — Secretly assign the card to one friendly unit during preparation step seven.  
@@ -2333,11 +2325,11 @@ Compensation · Source p. 425, row 1
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.card_assignee_bounty` · Source pp. 425
-
 <a id="m.card_bonus_removal_xp"></a>
 
 #### Increase experience for opposing casualties
+
+`m.card_bonus_removal_xp` · Source p. 425
 
 Compensation · Source p. 425, row 2
 
@@ -2350,11 +2342,11 @@ Compensation · Source p. 425, row 2
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.card_bonus_removal_xp` · Source pp. 425
-
 <a id="m.card_market_loan"></a>
 
 #### Equip a market item with a conditional permanent award
+
+`m.card_market_loan` · Source p. 425
 
 Compensation · Source p. 425, row 3
 
@@ -2369,11 +2361,11 @@ Compensation · Source p. 425, row 3
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Market entry](appendix-a-glossary.md#t.market_offer) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.card_market_loan` · Source pp. 425
-
 <a id="m.card_first_training"></a>
 
 #### Reveal temporary skill choices at the first activation
+
+`m.card_first_training` · Source p. 425
 
 Compensation · Source p. 425, row 4
 
@@ -2386,11 +2378,11 @@ Compensation · Source p. 425, row 4
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Skill modifier](appendix-a-glossary.md#t.skill_modifier) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_first_training` · Source pp. 425
-
 <a id="m.card_clear_absence"></a>
 
 #### Clear a recovering unit for an optional crew swap
+
+`m.card_clear_absence` · Source p. 425
 
 Compensation · Source p. 425, row 5
 
@@ -2403,11 +2395,11 @@ Compensation · Source p. 425, row 5
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.card_clear_absence` · Source pp. 425
-
 <a id="m.card_start_injury"></a>
 
 #### Give one opposing unit an initial minor injury
+
+`m.card_start_injury` · Source p. 425
 
 Compensation · Source p. 425, row 6
 
@@ -2420,11 +2412,11 @@ Compensation · Source p. 425, row 6
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Unit](appendix-a-glossary.md#t.unit) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.card_start_injury` · Source pp. 425
-
 <a id="m.card_outcome_income"></a>
 
 #### Grant compensation for lost units
+
+`m.card_outcome_income` · Source p. 425
 
 Compensation · Source p. 425, row 7
 
@@ -2439,11 +2431,11 @@ Compensation · Source p. 425, row 7
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Unit](appendix-a-glossary.md#t.unit) · [Roster](appendix-a-glossary.md#t.roster) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.card_outcome_income` · Source pp. 425
-
 <a id="m.card_survivor_income"></a>
 
 #### Award a single payment for an unremoved survivor
+
+`m.card_survivor_income` · Source p. 425
 
 Compensation · Source p. 425, row 8
 
@@ -2456,11 +2448,11 @@ Compensation · Source p. 425, row 8
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Currency](appendix-a-glossary.md#t.currency) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_survivor_income` · Source pp. 425
-
 <a id="m.card_command_credit"></a>
 
 #### Gain standing for a designated unit removing enemy command
+
+`m.card_command_credit` · Source p. 425
 
 Compensation · Source p. 425, row 9
 
@@ -2473,11 +2465,11 @@ Compensation · Source p. 425, row 9
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.card_command_credit` · Source pp. 425
-
 <a id="m.card_survivor_xp"></a>
 
 #### Reward a hidden assignee that survives
+
+`m.card_survivor_xp` · Source p. 425
 
 Compensation · Source p. 425, row 10
 
@@ -2490,11 +2482,11 @@ Compensation · Source p. 425, row 10
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_survivor_xp` · Source pp. 425
-
 <a id="m.card_medical_waiver"></a>
 
 #### Waive the fee for one treatment visit
+
+`m.card_medical_waiver` · Source p. 425
 
 Compensation · Source p. 425, row 11
 
@@ -2507,11 +2499,11 @@ Compensation · Source p. 425, row 11
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Currency](appendix-a-glossary.md#t.currency) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.card_medical_waiver` · Source pp. 425
-
 <a id="m.card_hire_allowance"></a>
 
 #### Add a free contract unit before deployment
+
+`m.card_hire_allowance` · Source p. 425
 
 Compensation · Source p. 425, rows 12, 13
 
@@ -2523,8 +2515,6 @@ Compensation · Source p. 425, rows 12, 13
 **Result** — Pay no hiring fee. Add the unit to the crew before deployment. If a suitable model is unavailable, discard this card and draw a replacement. Each of the deck’s two copies permits its own hire.
 
 **Related rules** — [Exchange two regular draws](06-encounters.md#m.compensation_draw) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Build the separate compensation deck](06-encounters.md#m.compensation_deck_build)
-
-`m.card_hire_allowance` · Source pp. 425
 
 **Procedures specified elsewhere**
 
@@ -2548,6 +2538,8 @@ For example, roster 101 has 13 entries on Source p. 430. On an open board includ
 
 #### Use normal accuracy in two restricted shooting situations
 
+`m.card_restricted_accuracy` · Source pp. 22, 426
+
 Roster 097 · Source p. 426, row 1
 
 **When** — At battle start after both sides have deployed.  
@@ -2555,19 +2547,17 @@ Roster 097 · Source p. 426, row 1
 
 **Result** — For the rest of the battle, the side may use each unit’s ordinary ranged accuracy for blind shooting or a shot through a duct connection.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card says to use the normal characteristic. The ordinary blind-shot entry expresses a penalty on the hit roll; the card does not expressly reconcile these wordings. It does not waive unrelated hit modifiers.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
-
-`m.card_restricted_accuracy` · Source pp. 22, 426
 
 <a id="m.card_crew_expansion"></a>
 
 #### Draw extra units after deployment
+
+`m.card_crew_expansion` · Source p. 426
 
 Roster 097 · Source p. 426, row 2
 
@@ -2580,19 +2570,17 @@ Roster 097 · Source p. 426, row 2
 
 **Result** — Add the drawn units even if this exceeds the encounter crew cap.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card gives no placement method or rule for an insufficient pool.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Draw a crew](06-encounters.md#m.crew_sample) · [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.card_crew_expansion` · Source pp. 426
 
 <a id="m.card_phase_morale_pass"></a>
 
 #### Pass this final phase’s required side morale test
+
+`m.card_phase_morale_pass` · Source p. 426
 
 Roster 097 · Source p. 426, row 3
 
@@ -2607,11 +2595,11 @@ Roster 097 · Source p. 426, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.card_phase_morale_pass` · Source pp. 426
-
 <a id="m.card_commander_composure"></a>
 
 #### Support commander composure and test allies after removal
+
+`m.card_commander_composure` · Source pp. 7, 426
 
 Roster 097 · Source p. 426, row 4
 
@@ -2628,11 +2616,11 @@ Roster 097 · Source p. 426, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Composure](appendix-a-glossary.md#t.composure) · [Make a compulsory cover move](01-battle.md#m.panic_move)
 
-`m.card_commander_composure` · Source pp. 7, 426
-
 <a id="m.card_exposure_site"></a>
 
 #### Expose units entering a designated area
+
+`m.card_exposure_site` · Source pp. 85, 426
 
 Roster 097 · Source p. 426, row 5
 
@@ -2645,19 +2633,17 @@ Roster 097 · Source p. 426, row 5
 
 **Result** — On four or more apply the ordinary burning condition. Both sides are affected.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text uses turn for duration and triggering starts, without mapping it to a round or individual activation. Preserve that window as declared.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
-
-`m.card_exposure_site` · Source pp. 85, 426
 
 <a id="m.card_failed_check_charge"></a>
 
 #### Replace a failed composure check with a charge or suppression
+
+`m.card_failed_check_charge` · Source p. 426
 
 Roster 097 · Source p. 426, row 6
 
@@ -2674,11 +2660,11 @@ Roster 097 · Source p. 426, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Composure](appendix-a-glossary.md#t.composure) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_failed_check_charge` · Source pp. 426
-
 <a id="m.card_act_while_burning"></a>
 
 #### Allow friendly units to act normally while burning
+
+`m.card_act_while_burning` · Source p. 426
 
 Roster 097 · Source p. 426, row 7
 
@@ -2693,11 +2679,11 @@ Roster 097 · Source p. 426, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve compulsory movement while burning](01-battle.md#m.burn_condition_activation) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
 
-`m.card_act_while_burning` · Source pp. 426
-
 <a id="m.card_casualty_rank_bonus"></a>
 
 #### Increase a senior unit’s strength and attacks for friendly casualties
+
+`m.card_casualty_rank_bonus` · Source p. 426
 
 Roster 097 · Source p. 426, row 8
 
@@ -2716,11 +2702,11 @@ Roster 097 · Source p. 426, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Strength](appendix-a-glossary.md#t.strength) · [Attack count](appendix-a-glossary.md#t.attack_count)
 
-`m.card_casualty_rank_bonus` · Source pp. 426
-
 <a id="m.card_ranged_burning"></a>
 
 #### Grant burning to friendly ranged items
+
+`m.card_ranged_burning` · Source p. 426
 
 Roster 097 · Source p. 426, row 9
 
@@ -2735,11 +2721,11 @@ Roster 097 · Source p. 426, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_ranged_burning` · Source pp. 426
-
 <a id="m.card_worst_recovery"></a>
 
 #### Make incapacitated enemies take the worse of two recovery outcomes
+
+`m.card_worst_recovery` · Source pp. 47, 48, 49, 426
 
 Roster 097 · Source p. 426, row 10
 
@@ -2750,19 +2736,17 @@ Roster 097 · Source p. 426, row 10
 
 **Result** — Resolve the worse outcome for that enemy.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The interaction with separately added or discarded recovery dice is not specified. When different faces both remove the patient, the procedure exposes tied casualty outcomes.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply the selected recovery face](01-battle.md#m.recovery_outcome) · [Roll for end-of-round recovery](01-battle.md#m.recovery_roll)
-
-`m.card_worst_recovery` · Source pp. 47, 48, 49, 426
 
 <a id="m.card_casualty_area_hit"></a>
 
 #### Apply a circular hit around a friendly casualty
+
+`m.card_casualty_area_hit` · Source pp. 63, 426
 
 Roster 097 · Source p. 426, row 11
 
@@ -2777,11 +2761,11 @@ Roster 097 · Source p. 426, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.card_casualty_area_hit` · Source pp. 63, 426
-
 <a id="m.card_forced_advance_and_retry"></a>
 
 #### Repeat successful wounds against allies and require a forward activation
+
+`m.card_forced_advance_and_retry` · Source p. 426
 
 Roster 097 · Source p. 426, row 12
 
@@ -2798,11 +2782,11 @@ Roster 097 · Source p. 426, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Close into contact](01-battle.md#m.charge_in) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_forced_advance_and_retry` · Source pp. 426
-
 <a id="m.card_visible_command"></a>
 
 #### Use sight to extend command support and forgo cover
+
+`m.card_visible_command` · Source pp. 49, 426
 
 Roster 097 · Source p. 426, row 13
 
@@ -2819,8 +2803,6 @@ Roster 097 · Source p. 426, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Pass flight checks by example](01-battle.md#m.flight_command) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
-`m.card_visible_command` · Source pp. 49, 426
-
 <a id="cards-roster-122"></a>
 
 ### Roster 122
@@ -2828,6 +2810,8 @@ Roster 097 · Source p. 426, row 13
 <a id="m.card_contact_advancement"></a>
 
 #### Improve contact accuracy after a qualifying contact casualty
+
+`m.card_contact_advancement` · Source pp. 6, 427
 
 Roster 122 · Source p. 427, row 1
 
@@ -2844,11 +2828,11 @@ Roster 122 · Source p. 427, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Resolve a contact hit](01-battle.md#m.contact_hit)
 
-`m.card_contact_advancement` · Source pp. 6, 427
-
 <a id="m.card_ranged_hit_free_move"></a>
 
 #### Replace suppression from a ranged hit with an optional move
+
+`m.card_ranged_hit_free_move` · Source p. 427
 
 Roster 122 · Source p. 427, row 2
 
@@ -2865,11 +2849,11 @@ Roster 122 · Source p. 427, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.card_ranged_hit_free_move` · Source pp. 427
-
 <a id="m.card_finisher_restoration"></a>
 
 #### Remove minor injuries after a finishing action
+
+`m.card_finisher_restoration` · Source p. 427
 
 Roster 122 · Source p. 427, row 3
 
@@ -2886,11 +2870,11 @@ Roster 122 · Source p. 427, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Wound reserve](appendix-a-glossary.md#t.reserve_points)
 
-`m.card_finisher_restoration` · Source pp. 427
-
 <a id="m.card_remove_enemy_readiness"></a>
 
 #### Consume an enemy readiness marker and force a panic-style move
+
+`m.card_remove_enemy_readiness` · Source pp. 7, 427
 
 Roster 122 · Source p. 427, row 4
 
@@ -2909,11 +2893,11 @@ Roster 122 · Source p. 427, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Make a compulsory cover move](01-battle.md#m.panic_move) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.card_remove_enemy_readiness` · Source pp. 7, 427
-
 <a id="m.card_contact_critical_damage"></a>
 
 #### Increase damage on qualifying contact wound rolls
+
+`m.card_contact_critical_damage` · Source pp. 88, 427
 
 Roster 122 · Source p. 427, row 5
 
@@ -2928,11 +2912,11 @@ Roster 122 · Source p. 427, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage)
 
-`m.card_contact_critical_damage` · Source pp. 88, 427
-
 <a id="m.card_nearby_casualty_fight"></a>
 
 #### Let a nearby engaged ally fight after a friendly casualty
+
+`m.card_nearby_casualty_fight` · Source p. 427
 
 Roster 122 · Source p. 427, row 6
 
@@ -2949,11 +2933,11 @@ Roster 122 · Source p. 427, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.card_nearby_casualty_fight` · Source pp. 427
-
 <a id="m.card_basic_charge_cost"></a>
 
 #### Allow a once-per-activation charge with a contact accuracy penalty
+
+`m.card_basic_charge_cost` · Source pp. 6, 427
 
 Roster 122 · Source p. 427, row 7
 
@@ -2968,11 +2952,11 @@ Roster 122 · Source p. 427, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_basic_charge_cost` · Source pp. 6, 427
-
 <a id="m.card_engagement_attack_bonus"></a>
 
 #### Add one attack per engaged enemy
+
+`m.card_engagement_attack_bonus` · Source p. 427
 
 Roster 122 · Source p. 427, row 8
 
@@ -2989,8 +2973,6 @@ Roster 122 · Source p. 427, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged)
 
-`m.card_engagement_attack_bonus` · Source pp. 427
-
 <a id="cards-roster-099"></a>
 
 ### Roster 099
@@ -2998,6 +2980,8 @@ Roster 122 · Source p. 427, row 8
 <a id="m.card_outside_arc_ranged_bonus"></a>
 
 #### Increase a ranged hit roll from outside the target’s forward arc
+
+`m.card_outside_arc_ranged_bonus` · Source p. 428
 
 Roster 099 · Source p. 428, row 1
 
@@ -3012,11 +2996,11 @@ Roster 099 · Source p. 428, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.card_outside_arc_ranged_bonus` · Source pp. 428
-
 <a id="m.card_stop_shot"></a>
 
 #### Interrupt an opposing ranged attack with a reasoning check
+
+`m.card_stop_shot` · Source pp. 7, 428
 
 Roster 099 · Source p. 428, row 2
 
@@ -3033,11 +3017,11 @@ Roster 099 · Source p. 428, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
-`m.card_stop_shot` · Source pp. 7, 428
-
 <a id="m.card_round_darkness"></a>
 
 #### Apply the low-light rules until the opponent restores visibility
+
+`m.card_round_darkness` · Source p. 428
 
 Roster 099 · Source p. 428, row 3
 
@@ -3054,11 +3038,11 @@ Roster 099 · Source p. 428, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Expose the acting unit](06-encounters.md#m.dark_reveal)
 
-`m.card_round_darkness` · Source pp. 428
-
 <a id="m.card_opposing_commander_penalty"></a>
 
 #### Penalize an opposing commander’s composure
+
+`m.card_opposing_commander_penalty` · Source p. 428
 
 Roster 099 · Source p. 428, row 4
 
@@ -3073,11 +3057,11 @@ Roster 099 · Source p. 428, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Composure](appendix-a-glossary.md#t.composure) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.card_opposing_commander_penalty` · Source pp. 428
-
 <a id="m.card_temporary_optics"></a>
 
 #### Grant optical equipment or a restricted cover exception
+
+`m.card_temporary_optics` · Source pp. 75, 428
 
 Roster 099 · Source p. 428, row 5
 
@@ -3092,11 +3076,11 @@ Roster 099 · Source p. 428, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Upright and free](appendix-a-glossary.md#t.upright_free)
 
-`m.card_temporary_optics` · Source pp. 75, 428
-
 <a id="m.card_swap_two_units"></a>
 
 #### Exchange two eligible friendly units’ positions
+
+`m.card_swap_two_units` · Source p. 428
 
 Roster 099 · Source p. 428, row 6
 
@@ -3113,11 +3097,11 @@ Roster 099 · Source p. 428, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unit](appendix-a-glossary.md#t.unit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Engagement](appendix-a-glossary.md#t.contact)
 
-`m.card_swap_two_units` · Source pp. 428
-
 <a id="m.card_temporary_untargetable"></a>
 
 #### Protect one friendly unit until it attacks an enemy
+
+`m.card_temporary_untargetable` · Source p. 428
 
 Roster 099 · Source p. 428, row 7
 
@@ -3134,11 +3118,11 @@ Roster 099 · Source p. 428, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine visibility](01-battle.md#m.shot_sight) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_temporary_untargetable` · Source pp. 428
-
 <a id="m.card_temporary_ranged_evasion"></a>
 
 #### Attach a temporary penalty against incoming ranged attacks
+
+`m.card_temporary_ranged_evasion` · Source p. 428
 
 Roster 099 · Source p. 428, row 8
 
@@ -3155,11 +3139,11 @@ Roster 099 · Source p. 428, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_temporary_ranged_evasion` · Source pp. 428
-
 <a id="m.card_alter_obstacles"></a>
 
 #### Move, add or remove obstacles after deployment
+
+`m.card_alter_obstacles` · Source p. 428
 
 Roster 099 · Source p. 428, row 9
 
@@ -3178,11 +3162,11 @@ Roster 099 · Source p. 428, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.card_alter_obstacles` · Source pp. 428
-
 <a id="m.card_grant_group_deployment"></a>
 
 #### Grant deferred deployment to several chosen crew members
+
+`m.card_grant_group_deployment` · Source pp. 92, 428
 
 Roster 099 · Source p. 428, row 10
 
@@ -3195,19 +3179,17 @@ Roster 099 · Source p. 428, row 10
 
 **Result** — Give the chosen units the deferred deployment skill for this battle.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card gives no alternative if the crew contains fewer units than the roll. Use the referenced skill’s original deployment eligibility and placement constraints.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.card_grant_group_deployment` · Source pp. 92, 428
 
 <a id="m.card_redirect_enemy_move"></a>
 
 #### Redirect an opposing repeatable movement action
+
+`m.card_redirect_enemy_move` · Source p. 428
 
 Roster 099 · Source p. 428, row 11
 
@@ -3226,11 +3208,11 @@ Roster 099 · Source p. 428, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Action](appendix-a-glossary.md#t.action) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
-`m.card_redirect_enemy_move` · Source pp. 428
-
 <a id="m.card_expand_random_cap"></a>
 
 #### Increase the size of a random starting crew
+
+`m.card_expand_random_cap` · Source pp. 326, 428
 
 Roster 099 · Source p. 428, row 12
 
@@ -3249,11 +3231,11 @@ Roster 099 · Source p. 428, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.card_expand_random_cap` · Source pp. 326, 428
-
 <a id="m.card_end_on_failed_morale"></a>
 
 #### Remove the entire side immediately after failed morale
+
+`m.card_end_on_failed_morale` · Source p. 428
 
 Roster 099 · Source p. 428, row 13
 
@@ -3268,8 +3250,6 @@ Roster 099 · Source p. 428, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test) · [Battle](appendix-a-glossary.md#t.battle) · [Engagement](appendix-a-glossary.md#t.contact)
 
-`m.card_end_on_failed_morale` · Source pp. 428
-
 <a id="cards-roster-113"></a>
 
 ### Roster 113
@@ -3277,6 +3257,8 @@ Roster 099 · Source p. 428, row 13
 <a id="m.card_designated_sidearm"></a>
 
 #### Attach a repeatable shot with the specified sidearm
+
+`m.card_designated_sidearm` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 1
 
@@ -3287,7 +3269,7 @@ Roster 113 · affiliation key A · Source p. 429, row 1
 
 **Result** — While attached, the bearer may spend one repeatable action to shoot its designated standard sidearm. It can combine that action with the ordinary once-per-activation shot using a different ranged item, or use the sidearm action instead. Discard the attachment on a supply symbol on the firing die.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The card neither supplies the sidearm nor grants a free action. The firing-die sentence does not restrict the symbol explicitly to a particular item.
 
@@ -3297,15 +3279,13 @@ Roster 113 · affiliation key A · Source p. 429, row 1
 | ordinary other shot cost | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roll the supply die](01-battle.md#m.shot_supply) · [Activation](appendix-a-glossary.md#t.activation)
-
-`m.card_designated_sidearm` · Source pp. 429
 
 <a id="m.card_bonus_contact_die"></a>
 
 #### Add a separately resolved contact attack
+
+`m.card_bonus_contact_die` · Source p. 429
 
 Roster 113 · Source p. 429, row 2
 
@@ -3322,11 +3302,11 @@ Roster 113 · Source p. 429, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Allocate attack dice](01-battle.md#m.contact_dice) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Damage](appendix-a-glossary.md#t.damage) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.card_bonus_contact_die` · Source pp. 429
-
 <a id="m.card_force_passage_round"></a>
 
 #### Automatically force passages for one round
+
+`m.card_force_passage_round` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 3
 
@@ -3343,11 +3323,11 @@ Roster 113 · affiliation key A · Source p. 429, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Force a locked passage](01-battle.md#m.door_force)
 
-`m.card_force_passage_round` · Source pp. 429
-
 <a id="m.card_contact_reflex_property"></a>
 
 #### Grant the reflex-reduction property to friendly contact items
+
+`m.card_contact_reflex_property` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 4
 
@@ -3364,11 +3344,11 @@ Roster 113 · affiliation key A · Source p. 429, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Worsen the reflex threshold for this round](01-battle.md#m.temporary_reflex_reduction)
 
-`m.card_contact_reflex_property` · Source pp. 429
-
 <a id="m.card_enemy_climb_return"></a>
 
 #### Test an opposing unit after a climb
+
+`m.card_enemy_climb_return` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 5
 
@@ -3386,11 +3366,11 @@ Roster 113 · affiliation key A · Source p. 429, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Resolve a fall](01-battle.md#m.fall)
 
-`m.card_enemy_climb_return` · Source pp. 429
-
 <a id="m.card_convert_failed_save"></a>
 
 #### Convert a failed save on a six
+
+`m.card_convert_failed_save` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 6
 
@@ -3409,11 +3389,11 @@ Roster 113 · affiliation key A · Source p. 429, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve one protection check](01-battle.md#m.impact_save)
 
-`m.card_convert_failed_save` · Source pp. 429
-
 <a id="m.card_branch_deployment"></a>
 
 #### Grant deferred deployment to one eligible branch unit
+
+`m.card_branch_deployment` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 7
 
@@ -3437,11 +3417,11 @@ Roster 113 · affiliation key A · Source p. 429, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.card_branch_deployment` · Source pp. 429
-
 <a id="m.card_relocate_enemy"></a>
 
 #### Redeploy a member of the enemy starting crew
+
+`m.card_relocate_enemy` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 8
 
@@ -3460,11 +3440,11 @@ Roster 113 · affiliation key A · Source p. 429, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.card_relocate_enemy` · Source pp. 429
-
 <a id="m.card_deployment_panic_immunity"></a>
 
 #### Prevent one selected unit from acquiring panic
+
+`m.card_deployment_panic_immunity` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 9
 
@@ -3483,11 +3463,11 @@ Roster 113 · affiliation key A · Source p. 429, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger)
 
-`m.card_deployment_panic_immunity` · Source pp. 429
-
 <a id="m.card_lock_uncontrolled_passages"></a>
 
 #### Close or lock doors without terminals
+
+`m.card_lock_uncontrolled_passages` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 10
 
@@ -3496,7 +3476,7 @@ Roster 113 · affiliation key A · Source p. 429, row 10
 
 **Result** — Close each open door lacking a terminal. Lock every closed door lacking a terminal. An affected locked door can be opened only by attacking it or by the action to force it.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Doors with terminals retain their states. For a door that began open, record whether the locking clause uses initial states or the states after closing.
 
@@ -3506,15 +3486,13 @@ Roster 113 · affiliation key A · Source p. 429, row 10
 | permitted locked opening | attack, force door |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Set a passage state](01-battle.md#m.door_state) · [Force a locked passage](01-battle.md#m.door_force)
-
-`m.card_lock_uncontrolled_passages` · Source pp. 429
 
 <a id="m.card_distribute_charge_gate"></a>
 
 #### Give selected units the charge-deterrent skill
+
+`m.card_distribute_charge_gate` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 11
 
@@ -3536,11 +3514,11 @@ Roster 113 · affiliation key A · Source p. 429, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate)
 
-`m.card_distribute_charge_gate` · Source pp. 429
-
 <a id="m.card_restraint_income"></a>
 
 #### Gain reserve currency after a finishing or restraint action
+
+`m.card_restraint_income` · Source p. 429
 
 Roster 113 · affiliation key A · Source p. 429, row 12
 
@@ -3559,8 +3537,6 @@ Roster 113 · affiliation key A · Source p. 429, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Record a restraint in place of a finishing action](01-battle.md#m.skill_record_restraint) · [Combine panic checks for an immediate contact finish under the optional ruling](01-battle.md#m.contact_finish_panic)
 
-`m.card_restraint_income` · Source pp. 429
-
 <a id="cards-roster-101"></a>
 
 ### Roster 101
@@ -3568,6 +3544,8 @@ Roster 113 · affiliation key A · Source p. 429, row 12
 <a id="m.card_gas_roll_bonus"></a>
 
 #### Improve a direct-injury susceptibility roll
+
+`m.card_gas_roll_bonus` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 1
 
@@ -3585,11 +3563,11 @@ Roster 101 · affiliation key B · Source p. 430, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a direct injury profile](01-battle.md#m.profile_direct_condition) · [Resistance](appendix-a-glossary.md#t.resistance)
 
-`m.card_gas_roll_bonus` · Source pp. 430
-
 <a id="m.card_intercept_charge"></a>
 
 #### Move an ally between charge movement and attacks
+
+`m.card_intercept_charge` · Source p. 430
 
 Roster 101 · Source p. 430, row 2
 
@@ -3604,8 +3582,6 @@ Roster 101 · Source p. 430, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Return contact attacks](01-battle.md#m.contact_reaction) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.card_intercept_charge` · Source pp. 430
-
 #### Five-inch direct-injury marker
 
 Roster 101 · Source p. 430, row 3
@@ -3616,6 +3592,8 @@ Assign this card at setup. Use the [carrier’s placement action](01-battle.md#m
 
 #### Penalize a nearby opponent’s test to flee
 
+`m.card_proximate_flight_penalty` · Source p. 430
+
 Roster 101 · affiliation key B · Source p. 430, row 4
 
 **When** — At round start after the opposing side has failed collective morale.  
@@ -3623,7 +3601,7 @@ Roster 101 · affiliation key B · Source p. 430, row 4
 
 **Result** — Subtract 2 from an opposing unit’s test to see whether it flees when it is within 3 inches of a unit on the cardholder’s side.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed check label is the one for nearby-casualty panic, while the stated purpose is flight after collective morale failure. No expiry is specified.
 
@@ -3633,15 +3611,13 @@ Roster 101 · affiliation key B · Source p. 430, row 4
 | roll modifier | -2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve individual flight](01-battle.md#m.flight_checks) · [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby) · [Test collective morale](01-battle.md#m.side_morale_test)
-
-`m.card_proximate_flight_penalty` · Source pp. 430
 
 <a id="m.card_proximate_incapacitated_removal"></a>
 
 #### Remove incapacitated opponents next to upright free units
+
+`m.card_proximate_incapacitated_removal` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 5
 
@@ -3657,11 +3633,11 @@ Roster 101 · affiliation key B · Source p. 430, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_proximate_incapacitated_removal` · Source pp. 430
-
 <a id="m.card_contact_witness_radius"></a>
 
 #### Expand panic checks after a contact casualty
+
+`m.card_contact_witness_radius` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 6
 
@@ -3679,11 +3655,11 @@ Roster 101 · affiliation key B · Source p. 430, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
 
-`m.card_contact_witness_radius` · Source pp. 430
-
 <a id="m.card_double_assist_bonus"></a>
 
 #### Increase friendly assists to two
+
+`m.card_double_assist_bonus` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 7
 
@@ -3701,11 +3677,11 @@ Roster 101 · affiliation key B · Source p. 430, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit)
 
-`m.card_double_assist_bonus` · Source pp. 430
-
 <a id="m.card_morale_and_rally_window"></a>
 
 #### Worsen opposing collective morale and prevent rally
+
+`m.card_morale_and_rally_window` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 8
 
@@ -3722,11 +3698,11 @@ Roster 101 · affiliation key B · Source p. 430, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test) · [Rally an individual unit](01-battle.md#m.panic_rally)
 
-`m.card_morale_and_rally_window` · Source pp. 430
-
 <a id="m.card_opening_half_move"></a>
 
 #### Move up to half the crew before round one
+
+`m.card_opening_half_move` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 9
 
@@ -3746,11 +3722,11 @@ Roster 101 · affiliation key B · Source p. 430, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position)
 
-`m.card_opening_half_move` · Source pp. 430
-
 <a id="m.card_shared_move_distance"></a>
 
 #### Offer every friendly unit the same rolled move
+
+`m.card_shared_move_distance` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 10
 
@@ -3769,11 +3745,11 @@ Roster 101 · affiliation key B · Source p. 430, row 10
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Activation](appendix-a-glossary.md#t.activation) · [Position](appendix-a-glossary.md#t.position)
 
-`m.card_shared_move_distance` · Source pp. 430
-
 <a id="m.card_open_board_fall"></a>
 
 #### Ignore the hit and suppression from a fall
+
+`m.card_open_board_fall` · Source p. 430
 
 Roster 101 · open board · affiliation key B · Source p. 430, row 11
 
@@ -3790,11 +3766,11 @@ Roster 101 · open board · affiliation key B · Source p. 430, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a fall](01-battle.md#m.fall) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_open_board_fall` · Source pp. 430
-
 <a id="m.card_walled_terrain_passage"></a>
 
 #### Cross pits and ducts as clear terrain
+
+`m.card_walled_terrain_passage` · Source p. 430
 
 Roster 101 · walled board · affiliation key B · Source p. 430, row 12
 
@@ -3811,11 +3787,11 @@ Roster 101 · walled board · affiliation key B · Source p. 430, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Board](appendix-a-glossary.md#t.board) · [Position](appendix-a-glossary.md#t.position)
 
-`m.card_walled_terrain_passage` · Source pp. 430
-
 <a id="m.card_contact_deflection_penetration"></a>
 
 #### Give contact items deflection and improve penetration
+
+`m.card_contact_deflection_penetration` · Source p. 430
 
 Roster 101 · affiliation key B · Source p. 430, row 13
 
@@ -3832,8 +3808,6 @@ Roster 101 · affiliation key B · Source p. 430, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Resolve one protection check](01-battle.md#m.impact_save)
 
-`m.card_contact_deflection_penetration` · Source pp. 430
-
 <a id="cards-roster-132"></a>
 
 ### Roster 132
@@ -3841,6 +3815,8 @@ Roster 101 · affiliation key B · Source p. 430, row 13
 <a id="m.card_expand_zone"></a>
 
 #### Expand one deployment area
+
+`m.card_expand_zone` · Source p. 431
 
 Roster 132 · Source p. 431, row 1
 
@@ -3853,8 +3829,6 @@ Roster 132 · Source p. 431, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position) · [Board](appendix-a-glossary.md#t.board)
 
-`m.card_expand_zone` · Source pp. 431
-
 <a id="cards-roster-103"></a>
 
 ### Roster 103
@@ -3862,6 +3836,8 @@ Roster 132 · Source p. 431, row 1
 <a id="m.card_unarmed_profile"></a>
 
 #### Improve unarmed strength and penetration while attached
+
+`m.card_unarmed_profile` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 2
 
@@ -3879,11 +3855,11 @@ Roster 103 · affiliation key D · Source p. 431, row 2
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.card_unarmed_profile` · Source pp. 431
-
 <a id="m.card_disable_contact_item"></a>
 
 #### Disable a qualifying opposing contact item
+
+`m.card_disable_contact_item` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 3
 
@@ -3902,11 +3878,11 @@ Roster 103 · affiliation key D · Source p. 431, row 3
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Restrict deflection and increase damage on a hit roll of six](01-battle.md#m.profile_powered_contact_hit)
 
-`m.card_disable_contact_item` · Source pp. 431
-
 <a id="m.card_enhanced_charge_profile"></a>
 
 #### Improve movement and attack count during one charge
+
+`m.card_enhanced_charge_profile` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 4
 
@@ -3924,11 +3900,11 @@ Roster 103 · affiliation key D · Source p. 431, row 4
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait)
 
-`m.card_enhanced_charge_profile` · Source pp. 431
-
 <a id="m.card_cancel_burning_hit"></a>
 
 #### Prevent damage and suppression from a burning-property hit
+
+`m.card_cancel_burning_hit` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 5
 
@@ -3945,11 +3921,11 @@ Roster 103 · affiliation key D · Source p. 431, row 5
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Apply numeric damage](01-battle.md#m.impact_damage)
 
-`m.card_cancel_burning_hit` · Source pp. 431
-
 <a id="m.card_stand_then_recover"></a>
 
 #### Stand suppressed units and immediately test recovery
+
+`m.card_stand_then_recover` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 6
 
@@ -3966,11 +3942,11 @@ Roster 103 · affiliation key D · Source p. 431, row 6
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roll for end-of-round recovery](01-battle.md#m.recovery_roll) · [Apply the selected recovery face](01-battle.md#m.recovery_outcome)
 
-`m.card_stand_then_recover` · Source pp. 431
-
 <a id="m.card_cap_incoming_damage"></a>
 
 #### Limit incoming damage and stand after resolution
+
+`m.card_cap_incoming_damage` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 7
 
@@ -3987,11 +3963,11 @@ Roster 103 · affiliation key D · Source p. 431, row 7
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_cap_incoming_damage` · Source pp. 431
-
 <a id="m.card_automatic_contact_wounds"></a>
 
 #### Automatically pass wound rolls following contact hits
+
+`m.card_automatic_contact_wounds` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 8
 
@@ -4007,11 +3983,11 @@ Roster 103 · affiliation key D · Source p. 431, row 8
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.card_automatic_contact_wounds` · Source pp. 431
-
 <a id="m.card_defer_casualty_removal"></a>
 
 #### Delay removal until a subsequent wound or completed turn
+
+`m.card_defer_casualty_removal` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 9
 
@@ -4027,11 +4003,11 @@ Roster 103 · affiliation key D · Source p. 431, row 9
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Activation](appendix-a-glossary.md#t.activation) · [Resolve one protection check](01-battle.md#m.impact_save)
 
-`m.card_defer_casualty_removal` · Source pp. 431
-
 <a id="m.card_remove_existing_minor"></a>
 
 #### Remove one recorded minor injury
+
+`m.card_remove_existing_minor` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 10
 
@@ -4049,11 +4025,11 @@ Roster 103 · affiliation key D · Source p. 431, row 10
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve each injury face](01-battle.md#m.injury_outcome)
 
-`m.card_remove_existing_minor` · Source pp. 431
-
 <a id="m.card_full_physical_ratings"></a>
 
 #### Use full physical ratings and ignore two direct-injury traits
+
+`m.card_full_physical_ratings` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 11
 
@@ -4073,11 +4049,11 @@ Roster 103 · affiliation key D · Source p. 431, row 11
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a direct injury profile](01-battle.md#m.profile_direct_condition) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance)
 
-`m.card_full_physical_ratings` · Source pp. 431
-
 <a id="m.card_single_slot_charge"></a>
 
 #### Count a charge as an ordinary one-slot action
+
+`m.card_single_slot_charge` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 12
 
@@ -4095,11 +4071,11 @@ Roster 103 · affiliation key D · Source p. 431, row 12
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.card_single_slot_charge` · Source pp. 431
-
 <a id="m.card_unstable_three_rating_boost"></a>
 
 #### Attach a three-rating boost with a final-phase roll
+
+`m.card_unstable_three_rating_boost` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 13
 
@@ -4121,11 +4097,11 @@ Roster 103 · affiliation key D · Source p. 431, row 13
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Resolve each injury face](01-battle.md#m.injury_outcome)
 
-`m.card_unstable_three_rating_boost` · Source pp. 431
-
 <a id="m.card_stop_attack_before_injury"></a>
 
 #### Stop all remaining attack effects before injury
+
+`m.card_stop_attack_before_injury` · Source p. 431
 
 Roster 103 · affiliation key D · Source p. 431, row 14
 
@@ -4142,8 +4118,6 @@ Roster 103 · affiliation key D · Source p. 431, row 14
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_stop_attack_before_injury` · Source pp. 431
-
 <a id="cards-roster-125"></a>
 
 ### Roster 125
@@ -4151,6 +4125,8 @@ Roster 103 · affiliation key D · Source p. 431, row 14
 <a id="m.card_temporary_commander_substitute"></a>
 
 #### Temporarily replace an incapacitated or removed commander
+
+`m.card_temporary_commander_substitute` · Source p. 431
 
 Roster 125 · affiliation key E · Source p. 431, row 15
 
@@ -4170,8 +4146,6 @@ Roster 125 · affiliation key E · Source p. 431, row 15
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve](appendix-a-glossary.md#t.resolve) · [Roll six independent permanent characteristics](02-rosters.md#m.major_rolled_profile) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check)
 
-`m.card_temporary_commander_substitute` · Source pp. 431
-
 <a id="cards-roster-105"></a>
 
 ### Roster 105
@@ -4179,6 +4153,8 @@ Roster 125 · affiliation key E · Source p. 431, row 15
 <a id="m.card_temporary_command"></a>
 
 #### Temporarily grant group activation authority
+
+`m.card_temporary_command` · Source p. 432
 
 Roster 105 · Source p. 432, row 1
 
@@ -4193,11 +4169,11 @@ Roster 105 · Source p. 432, row 1
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Nominate a command group](01-battle.md#m.group_nominate) · [Trainee](appendix-a-glossary.md#t.trainee) · [Line member](appendix-a-glossary.md#t.line_member) · [Readiness](appendix-a-glossary.md#t.readiness)
 
-`m.card_temporary_command` · Source pp. 432
-
 <a id="m.card_unarmed_minor"></a>
 
 #### Resolve unarmed hits as direct minor injuries
+
+`m.card_unarmed_minor` · Source p. 432
 
 Roster 105 · Source p. 432, row 2
 
@@ -4208,11 +4184,11 @@ Roster 105 · Source p. 432, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Protection item](appendix-a-glossary.md#t.protection_item)
 
-`m.card_unarmed_minor` · Source pp. 432
-
 <a id="m.card_aid_attack"></a>
 
 #### Offer an extra attack near an incapacitated ally
+
+`m.card_aid_attack` · Source p. 432
 
 Roster 105 · Source p. 432, row 3
 
@@ -4223,28 +4199,26 @@ Roster 105 · Source p. 432, row 3
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Engagement](appendix-a-glossary.md#t.contact) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_aid_attack` · Source pp. 432
-
 <a id="m.card_prone_support"></a>
 
 #### Allow incapacitated units to influence contact attacks
+
+`m.card_prone_support` · Source p. 432
 
 Roster 105 · Source p. 432, row 4
 
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Result** — Friendly incapacitated units can assist or interfere in contact as if standing. The duration clause says this turn while the play window says round start; the source does not specify an activation boundary for that turn.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Friendly incapacitated units can assist or interfere in contact as if standing. The duration clause says this turn while the play window says round start; the source does not specify an activation boundary for that turn.
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Engagement](appendix-a-glossary.md#t.contact)
-
-`m.card_prone_support` · Source pp. 432
 
 <a id="m.card_scatter_item"></a>
 
 #### Equip a temporary short-range scatter item
+
+`m.card_scatter_item` · Source pp. 58, 106, 432
 
 Roster 105 · Source p. 432, row 5
 
@@ -4255,11 +4229,11 @@ Roster 105 · Source p. 432, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Supply check](appendix-a-glossary.md#t.supply_check)
 
-`m.card_scatter_item` · Source pp. 58, 106, 432
-
 <a id="m.card_cover_flight"></a>
 
 #### Force enemy movement without applying the broken condition
+
+`m.card_cover_flight` · Source p. 432
 
 Roster 105 · Source p. 432, row 6
 
@@ -4272,11 +4246,11 @@ Roster 105 · Source p. 432, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Panic](appendix-a-glossary.md#t.withdrawal_condition) · [Composure](appendix-a-glossary.md#t.composure)
 
-`m.card_cover_flight` · Source pp. 432
-
 <a id="m.card_last_activation"></a>
 
 #### Give an incapacitated unit one final activation
+
+`m.card_last_activation` · Source p. 432
 
 Roster 105 · Source p. 432, row 7
 
@@ -4287,11 +4261,11 @@ Roster 105 · Source p. 432, row 7
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Activation](appendix-a-glossary.md#t.activation) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.card_last_activation` · Source pp. 432
-
 <a id="m.card_command_recovery"></a>
 
 #### Rally allies and offer nearby units a stand
+
+`m.card_command_recovery` · Source p. 432
 
 Roster 105 · Source p. 432, row 8
 
@@ -4302,11 +4276,11 @@ Roster 105 · Source p. 432, row 8
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Panic](appendix-a-glossary.md#t.withdrawal_condition)
 
-`m.card_command_recovery` · Source pp. 432
-
 <a id="m.card_neighbor_composure"></a>
 
 #### Pass composure near another friendly unit
+
+`m.card_neighbor_composure` · Source p. 432
 
 Roster 105 · Source p. 432, row 9
 
@@ -4317,8 +4291,6 @@ Roster 105 · Source p. 432, row 9
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Composure](appendix-a-glossary.md#t.composure) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_neighbor_composure` · Source pp. 432
-
 <a id="cards-roster-107"></a>
 
 ### Roster 107
@@ -4326,6 +4298,8 @@ Roster 105 · Source p. 432, row 9
 <a id="m.card_replace_recovery"></a>
 
 #### Substitute a fixed recovery outcome
+
+`m.card_replace_recovery` · Source pp. 47, 49, 433
 
 Roster 107 · Source p. 433, row 1
 
@@ -4342,11 +4316,11 @@ Roster 107 · Source p. 433, row 1
 
 **Related rules** — [Round](appendix-a-glossary.md#t.round) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unit](appendix-a-glossary.md#t.unit) · [Apply the selected recovery face](01-battle.md#m.recovery_outcome) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
-`m.card_replace_recovery` · Source pp. 47, 49, 433
-
 <a id="m.card_chemical_resistance"></a>
 
 #### Increase resistance against two attack traits
+
+`m.card_chemical_resistance` · Source p. 433
 
 Roster 107 · Source p. 433, row 2
 
@@ -4357,11 +4331,11 @@ Roster 107 · Source p. 433, row 2
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resistance](appendix-a-glossary.md#t.resistance) · [Trait](appendix-a-glossary.md#t.trait)
 
-`m.card_chemical_resistance` · Source pp. 433
-
 <a id="m.card_extended_rally"></a>
 
 #### Extend command-based rally and example ranges
+
+`m.card_extended_rally` · Source p. 433
 
 Roster 107 · Source p. 433, row 3
 
@@ -4372,11 +4346,11 @@ Roster 107 · Source p. 433, row 3
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Panic](appendix-a-glossary.md#t.withdrawal_condition)
 
-`m.card_extended_rally` · Source pp. 433
-
 <a id="m.card_prepared_reasoning"></a>
 
 #### Give one unit automatic reasoning success
+
+`m.card_prepared_reasoning` · Source p. 433
 
 Roster 107 · Source p. 433, row 4
 
@@ -4389,11 +4363,11 @@ Roster 107 · Source p. 433, row 4
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_prepared_reasoning` · Source pp. 433
-
 <a id="m.card_obscured_shot"></a>
 
 #### Allow shots through passable sight-blocking terrain
+
+`m.card_obscured_shot` · Source p. 433
 
 Roster 107 · Source p. 433, row 5
 
@@ -4404,11 +4378,11 @@ Roster 107 · Source p. 433, row 5
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Protection item](appendix-a-glossary.md#t.protection_item)
 
-`m.card_obscured_shot` · Source pp. 433
-
 <a id="m.card_extend_item"></a>
 
 #### Extend range and strength at the cost of reloadability
+
+`m.card_extend_item` · Source p. 433
 
 Roster 107 · Source p. 433, row 6
 
@@ -4421,11 +4395,11 @@ Roster 107 · Source p. 433, row 6
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Strength](appendix-a-glossary.md#t.strength) · [Depleted item](appendix-a-glossary.md#t.depleted)
 
-`m.card_extend_item` · Source pp. 433
-
 <a id="m.card_extra_supply_dice"></a>
 
 #### Trade lasting supply for two extra multi-hit dice
+
+`m.card_extra_supply_dice` · Source p. 433
 
 Roster 107 · Source p. 433, row 7
 
@@ -4438,11 +4412,11 @@ Roster 107 · Source p. 433, row 7
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Supply die](appendix-a-glossary.md#t.supply_die) · [Depleted item](appendix-a-glossary.md#t.depleted) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.card_extra_supply_dice` · Source pp. 433
-
 <a id="m.card_assist_recovery"></a>
 
 #### Add a die to assisted recovery
+
+`m.card_assist_recovery` · Source p. 433
 
 Roster 107 · Source p. 433, row 8
 
@@ -4457,11 +4431,11 @@ Roster 107 · Source p. 433, row 8
 
 **Related rules** — [Round](appendix-a-glossary.md#t.round) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unit](appendix-a-glossary.md#t.unit) · [Assist a nearby recovery](01-battle.md#m.recovery_assist)
 
-`m.card_assist_recovery` · Source pp. 433
-
 <a id="m.card_ignore_ranged_penetration"></a>
 
 #### Ignore penetration on ranged armour saves
+
+`m.card_ignore_ranged_penetration` · Source p. 433
 
 Roster 107 · Source p. 433, row 9
 
@@ -4472,11 +4446,11 @@ Roster 107 · Source p. 433, row 9
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Protection item](appendix-a-glossary.md#t.protection_item) · [Penetration](appendix-a-glossary.md#t.penetration) · [Declared ranged attack](appendix-a-glossary.md#t.shot)
 
-`m.card_ignore_ranged_penetration` · Source pp. 433
-
 <a id="m.card_energy_strength"></a>
 
 #### Increase the strength of one selected ranged item
+
+`m.card_energy_strength` · Source p. 433
 
 Roster 107 · Source p. 433, row 10
 
@@ -4487,11 +4461,11 @@ Roster 107 · Source p. 433, row 10
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Ranged item](appendix-a-glossary.md#t.ranged_item) · [Strength](appendix-a-glossary.md#t.strength)
 
-`m.card_energy_strength` · Source pp. 433
-
 <a id="m.card_contact_strength"></a>
 
 #### Increase the strength of one selected contact item
+
+`m.card_contact_strength` · Source p. 433
 
 Roster 107 · Source p. 433, row 11
 
@@ -4502,11 +4476,11 @@ Roster 107 · Source p. 433, row 11
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Engagement](appendix-a-glossary.md#t.contact) · [Strength](appendix-a-glossary.md#t.strength)
 
-`m.card_contact_strength` · Source pp. 433
-
 <a id="m.card_free_shot"></a>
 
 #### Offer a free standard shooting action
+
+`m.card_free_shot` · Source p. 433
 
 Roster 107 · Source p. 433, row 12
 
@@ -4517,11 +4491,11 @@ Roster 107 · Source p. 433, row 12
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Action](appendix-a-glossary.md#t.action)
 
-`m.card_free_shot` · Source pp. 433
-
 <a id="m.card_supply_bonus"></a>
 
 #### Improve supply checks for an entire side
+
+`m.card_supply_bonus` · Source p. 433
 
 Roster 107 · Source p. 433, row 13
 
@@ -4532,8 +4506,6 @@ Roster 107 · Source p. 433, row 13
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Supply check](appendix-a-glossary.md#t.supply_check) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.card_supply_bonus` · Source pp. 433
-
 <a id="cards-roster-109"></a>
 
 ### Roster 109
@@ -4541,6 +4513,8 @@ Roster 107 · Source p. 433, row 13
 <a id="m.card_half_command_cost"></a>
 
 #### Collect half of a removed opposing command unit’s cost
+
+`m.card_half_command_cost` · Source p. 433
 
 Roster 109 · Source p. 433, row 14
 
@@ -4550,8 +4524,6 @@ Roster 109 · Source p. 433, row 14
 **Result** — Immediately add half that unit’s cost in currency to the friendly reserve, rounding a fractional currency unit up.
 
 **Related rules** — [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Currency](appendix-a-glossary.md#t.currency) · [Casualty removal](appendix-a-glossary.md#t.casualty)
-
-`m.card_half_command_cost` · Source pp. 433
 
 **Procedures specified elsewhere**
 

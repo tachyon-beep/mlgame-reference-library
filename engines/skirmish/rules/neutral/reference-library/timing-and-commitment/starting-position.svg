@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 176" role="img" aria-labelledby="title desc">
+  <title id="title">Starting position at the west escape edge</title>
+  <desc id="desc">North is up. Both carriers are at east 9, their containers at east 10. The defender is at east 12, halfway between the lanes. The coordinate table gives the exact centres.</desc>
+  <g fill="none" stroke="#b4bcb6" stroke-dasharray="4 4">
+    <path d="M57 40h285M57 136h285"/>
+  </g>
+  <path d="M57 16v142" stroke="#305448" stroke-width="3"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#202823">
+    <text x="43" y="88" text-anchor="middle" transform="rotate(-90 43 88)">West escape edge</text>
+    <text x="164" y="25" text-anchor="middle">North carrier</text>
+    <text x="164" y="161" text-anchor="middle">South carrier</text>
+    <text x="192" y="44">North container</text><text x="192" y="141">South container</text>
+    <text x="216" y="93">Defender</text>
+  </g>
+  <g fill="#305448" stroke="#202823"><circle cx="165" cy="40" r="6"/><circle cx="165" cy="136" r="6"/></g>
+  <g fill="#fff" stroke="#202823" stroke-width="1.6"><circle cx="177" cy="40" r="6"/><circle cx="177" cy="136" r="6"/></g>
+  <circle cx="201" cy="88" r="6" fill="#fff" stroke="#202823" stroke-width="1.6"/>
+  <path d="m198 85 6 6m0-6-6 6" stroke="#202823"/>
+</svg>

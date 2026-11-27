@@ -33,6 +33,22 @@ jobs:
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: python print_book.py
+      - run: python print_book.py --verify-proof "skirmish/ML Game - Skirmish.pdf"
+      - run: python print_book.py --volume timing-and-commitment
+      - run: python print_book.py --verify-proof "timing-and-commitment/ML Game - Timing and Commitment.pdf"
+      - run: python print_book.py --volume sample-factions
+      - run: python print_book.py --verify-proof "sample-factions/ML Game - Sample Factions.pdf"
+      - run: python -m unittest discover -s rules/neutral/reference-library -p test_team_catalogue.py
+        working-directory: .
+      - name: Build and verify the reader distribution
+        run: |
+          python bundle_library.py "$RUNNER_TEMP/reference-library.zip"
+          python -m zipfile -e "$RUNNER_TEMP/reference-library.zip" "$RUNNER_TEMP/playable-reference-library"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playable-reference-library-${{ github.sha }}
+          path: ${{ runner.temp }}/playable-reference-library/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: skirmish-reference-${{ github.sha }}

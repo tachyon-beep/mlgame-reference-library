@@ -11,7 +11,7 @@ h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-
 @page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
 @page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
-@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+@media print{.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
 .series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
 @media print{:root{background:white}}
 
@@ -21,7 +21,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 @media print{
   .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
   .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
-  .print-topics .folio{min-width:4ch}
+  .print-topics li>a{min-width:0}
+  .print-topics .folio{flex:none;white-space:nowrap}
   caption{break-after:avoid}
 }
 
@@ -29,6 +30,8 @@ caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
 .reference-table caption{color:var(--green);font-size:.98em}
 .fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
 .fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.fields col:first-child{width:28%}
+.reference-table .table-context th{width:auto;text-align:left;border-bottom:0;background:white;color:var(--green)}
 .roles th:first-child{width:34%}.roles th:last-child{width:19%}
 .faces th:first-child{width:12%}.faces th:last-child{width:18%}
 .cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
@@ -56,14 +59,64 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 @media print{[id="01-battle--play-one-round"]{break-before:page}}
 
 .deployment svg{width:78mm;font-size:2.2px}
-@media print{.glossary-entry,.replay-step{break-inside:avoid}}
+@media print{.glossary-entry,.replay-step,.boundary-examples{break-inside:avoid}}
 .deck-lookup,.glossary-finder{table-layout:fixed}
 .deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
 .glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
 @media print{.faces{break-inside:avoid}}
 
 @media print{[id="appendix-d-example--fixed-replay"]{break-before:page}.play-step{break-inside:avoid}.play-step .print-topics ul{margin-block:.4em .8em}}
-</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html">Contents</a> <a href="10-edition.html">Previous</a> <a href="appendix-b-lookups.html">Next</a></div></nav><main><article id="appendix-a-glossary"><header class="chapter"><div class="number">Appendix A</div><h1>Glossary and relationships</h1></header><p>Use <strong>Terms</strong> to look up a definition. Use <strong>Relationships</strong> to see who or what takes part and how many can fill each role.</p>
+
+h4:has(+.identifier){margin-bottom:.25em}
+h4+.identifier{margin-top:0;border-bottom:0;padding-bottom:0}
+@media print{
+  h4+.identifier,.table-intro{break-after:avoid}
+  p:has(>strong:only-child):has(+ul){break-after:avoid}
+}
+
+/* Front matter */
+.cover .series{display:block;font:600 1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:.015em}
+.cover .series strong{margin-right:.25em}
+.titleblock .purpose{max-width:34em;margin-top:1.3em;font:1.1rem/1.45 "Source Serif 4","Liberation Serif",serif}
+.cover .imprint{display:flex;justify-content:flex-start;gap:3em;flex-wrap:wrap;margin-top:0}
+.imprint dt,.directory-heading .column-label{font:600 .86rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.imprint dd{margin:.3em 0 0;font:1rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.book-directory .directory-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+.book-directory h3{margin:.7em 0 .3em}
+.book-directory ul{list-style:none;padding:0;margin:.3em 0 .8em}
+.book-directory li{font:1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;padding:.28em 0}
+#contents .book-directory li a{display:flex;gap:.7em;align-items:baseline}
+#contents .book-directory a:has(.folio)::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.citation{break-inside:avoid}
+@media print{
+  #contents .book-directory li{display:block;font:10.5pt/1.35 "Source Sans 3","Liberation Sans",sans-serif}
+  #contents h2{margin:.2em 0 .5em;font-size:23pt}
+  #contents h2[id$="open-board"]{break-before:page}
+  #contents h2[id$="read-a-rule"]{font-size:17pt;margin-top:.8em}
+  #contents .reference-table{table-layout:fixed}
+  #contents .reference-table th:first-child{width:20%}
+  #contents .reference-table th:last-child{width:29%}
+  .book-directory .folio{font-size:9pt}
+  .cover .series{font-size:12pt}
+  .cover .purpose{font-size:13pt}
+}
+
+.attack-ratings,.attack-properties {font-variant-numeric:tabular-nums}
+.attack-ratings :is(td,th):nth-child(n+5),.attack-ratings :is(td,th):nth-child(2),
+.attack-properties :is(td,th):nth-child(2) {text-align:right}
+@media print {
+  .attack-ratings :is(th,td) {padding-inline:.31em}
+  .attack-properties th:first-child {width:16%}
+  .attack-properties th:nth-child(2) {width:9%}
+}
+
+.deployment-coordinates :is(th,td):not(:first-child) {text-align:right}
+
+@media print, (min-width: 700px) {
+  .deployment-setup {display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; break-inside:avoid}
+  .deployment-setup .table-wrap,.deployment-setup figure {margin:.5em 0}
+}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html#directory">Contents</a> <a href="10-edition.html">Previous</a> <a href="appendix-b-lookups.html">Next</a></div></nav><main><article id="appendix-a-glossary"><header class="chapter"><div class="number">Appendix A</div><h1>Glossary and relationships</h1></header><p>Use <strong>Terms</strong> to look up a definition. Use <strong>Relationships</strong> to see who or what takes part and how many can fill each role.</p>
 <h2>Find an entry</h2>
 <p>Choose the first letter of the entry’s name. Each column points to the first entry under that letter. A dash means the list has no entry there.</p>
 <div class="table-wrap"><table class="reference-table glossary-finder"><thead><tr><th scope="col">Initial</th><th scope="col">Terms</th><th scope="col">Relationships</th></tr></thead><tbody><tr><td>A</td><td><a href="appendix-a-glossary.html#t.ability_effect">Ability effect</a></td><td><a href="appendix-a-glossary.html#r.access_binding">Access binding</a></td></tr><tr><td>B</td><td><a href="appendix-a-glossary.html#t.battle">Battle</a></td><td><a href="appendix-a-glossary.html#r.battle_rounds">Battle rounds</a></td></tr><tr><td>C</td><td><a href="appendix-a-glossary.html#t.campaign">Campaign</a></td><td><a href="appendix-a-glossary.html#r.cache_placement">Cache placement</a></td></tr><tr><td>D</td><td><a href="appendix-a-glossary.html#t.damage">Damage</a></td><td><a href="appendix-a-glossary.html#r.deck_card_copy">Deck card copy</a></td></tr><tr><td>E</td><td><a href="appendix-a-glossary.html#t.contact">Engagement</a></td><td><a href="appendix-a-glossary.html#r.environment_active_event">Environment active event</a></td></tr><tr><td>F</td><td><a href="appendix-a-glossary.html#t.field_device">Field device</a></td><td>—</td></tr><tr><td>G</td><td>—</td><td><a href="appendix-a-glossary.html#r.guard_alert">Guard alert</a></td></tr><tr><td>H</td><td><a href="appendix-a-glossary.html#t.harvest_deposit">Harvest deposit</a></td><td><a href="appendix-a-glossary.html#r.harvest_source">Harvest source</a></td></tr><tr><td>I</td><td><a href="appendix-a-glossary.html#t.incapacitated">Incapacitated</a></td><td><a href="appendix-a-glossary.html#r.impact_recipient">Impact recipient</a></td></tr><tr><td>L</td><td><a href="appendix-a-glossary.html#t.persistent_outcome">Lasting injury result</a></td><td>—</td></tr><tr><td>M</td><td><a href="appendix-a-glossary.html#t.market_offer">Market entry</a></td><td><a href="appendix-a-glossary.html#r.marker_beneficiaries">Marker beneficiaries</a></td></tr><tr><td>O</td><td><a href="appendix-a-glossary.html#t.objective_container">Objective container</a></td><td><a href="appendix-a-glossary.html#r.objective_damage_credit">Objective damage credit</a></td></tr><tr><td>P</td><td><a href="appendix-a-glossary.html#t.withdrawal_condition">Panic</a></td><td><a href="appendix-a-glossary.html#r.panic_neighbours">Panic neighbours</a></td></tr><tr><td>R</td><td><a href="appendix-a-glossary.html#t.range_band">Range band</a></td><td><a href="appendix-a-glossary.html#r.recovery_roles">Recovery roles</a></td></tr><tr><td>S</td><td><a href="appendix-a-glossary.html#t.salvage_entitlement">Salvage roll</a></td><td><a href="appendix-a-glossary.html#r.salvage_balance">Salvage balance</a></td></tr><tr><td>T</td><td><a href="appendix-a-glossary.html#t.tactical_card">Tactical card</a></td><td><a href="appendix-a-glossary.html#r.tactical_allocation">Tactical allocation</a></td></tr><tr><td>U</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td><a href="appendix-a-glossary.html#r.unit_loadout_membership">Unit loadout membership</a></td></tr><tr><td>V</td><td>—</td><td><a href="appendix-a-glossary.html#r.view_cover">View cover</a></td></tr><tr><td>W</td><td><a href="appendix-a-glossary.html#t.board_tile">Walled tile</a></td><td>—</td></tr></tbody></table></div>
@@ -91,17 +144,17 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.slot">Action slot</h3>
 <p>One unit of the ordinary two-slot activation allowance. An explicitly free action leaves the remaining allowance available.</p>
-<p class="identifier"><code>t.slot</code> · Source pp. 20, 21</p>
+<p class="identifier"><code>t.slot</code> · Source pp. 20–21</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.activation">Activation</h3>
 <p>One unit's opportunity to act when selected, including any compulsory behavior.</p>
-<p class="identifier"><code>t.activation</code> · Source pp. 19, 20</p>
+<p class="identifier"><code>t.activation</code> · Source pp. 19–20</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.alarm_state">Alarm state</h3>
 <p>A battle-level switch between the patrol procedure and ordinary activations.</p>
-<p class="identifier"><code>t.alarm_state</code> · Source pp. 327, 328</p>
+<p class="identifier"><code>t.alarm_state</code> · Source pp. 327–328</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.area_marker">Area marker</h3>
@@ -141,7 +194,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.environment_mode">Battlefield environment</h3>
 <p>A selected battlefield configuration that changes setup, terrain, and sometimes event effects.</p>
-<p class="identifier"><code>t.environment_mode</code> · Source pp. 305, 306, 307</p>
+<p class="identifier"><code>t.environment_mode</code> · Source pp. 305–307</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.environment_event">Battlefield event</h3>
@@ -211,7 +264,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.command">Command</h3>
 <p>A two-die target for a unit’s ability to give or follow instructions.</p>
-<p class="identifier"><code>t.command</code> · Source pp. 6, 7</p>
+<p class="identifier"><code>t.command</code> · Source pp. 6–7</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.commander">Commander</h3>
@@ -231,7 +284,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.condition">Condition</h3>
 <p>A marker-based effect on a unit or item. Several conditions can coexist with one posture.</p>
-<p class="identifier"><code>t.condition</code> · Source pp. 15, 16</p>
+<p class="identifier"><code>t.condition</code> · Source pp. 15–16</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.consumable_charge">Consumable charge</h3>
@@ -261,7 +314,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.cover_grade">Cover grade</h3>
 <p>The open, in partial cover or in full cover result for a particular observer and target. Geometry and board representation determine the result.</p>
-<p class="identifier"><code>t.cover_grade</code> · Source pp. 11, 12, 13</p>
+<p class="identifier"><code>t.cover_grade</code> · Source pp. 11–13</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.currency">Currency</h3>
@@ -281,7 +334,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.shot">Declared ranged attack</h3>
 <p>An event linking an attacker, the selected item profile and the intended recipient. Declaring an attempt and scoring an impact are separate events.</p>
-<p class="identifier"><code>t.shot</code> · Source pp. 43, 44</p>
+<p class="identifier"><code>t.shot</code> · Source pp. 43–44</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.defended_marker">Defended marker</h3>
@@ -341,7 +394,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.extraction_transport">Extraction transport</h3>
 <p>An exit objective with a boarded-unit list, a launch state and a timed closure track.</p>
-<p class="identifier"><code>t.extraction_transport</code> · Source pp. 404, 405</p>
+<p class="identifier"><code>t.extraction_transport</code> · Source pp. 404–405</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.field_device">Field device</h3>
@@ -361,7 +414,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.full_cover">Full cover</h3>
 <p>In three dimensions, at least half the target is obscured. Flat-tile cover uses its own half-base boundary.</p>
-<p class="identifier"><code>t.full_cover</code> · Source pp. 12, 13</p>
+<p class="identifier"><code>t.full_cover</code> · Source pp. 12–13</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.harvest_deposit">Harvest deposit</h3>
@@ -471,7 +524,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.partial_cover">Partial cover</h3>
 <p>In three dimensions, some but less than half of the target is obscured; the flat-tile test instead uses visible base geometry.</p>
-<p class="identifier"><code>t.partial_cover</code> · Source pp. 12, 13</p>
+<p class="identifier"><code>t.partial_cover</code> · Source pp. 12–13</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.participant">Participant</h3>
@@ -486,7 +539,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.patrol_guard">Patrol unit</h3>
 <p>A defender initially drawn for patrol activations under a scenario’s stealth procedure.</p>
-<p class="identifier"><code>t.patrol_guard</code> · Source pp. 327, 328</p>
+<p class="identifier"><code>t.patrol_guard</code> · Source pp. 327–328</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.penetration">Penetration</h3>
@@ -496,7 +549,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.unit_upgrade">Persistent improvement</h3>
 <p>An acquired change to statistics, role or skills, with a specified effect on unit value.</p>
-<p class="identifier"><code>t.unit_upgrade</code> · Source pp. 143, 144</p>
+<p class="identifier"><code>t.unit_upgrade</code> · Source pp. 143–144</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.position">Position</h3>
@@ -676,7 +729,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.specialist">Specialist</h3>
 <p>A line member eligible for chosen improvements under the asset-control campaign.</p>
-<p class="identifier"><code>t.specialist</code> · Source pp. 143, 144</p>
+<p class="identifier"><code>t.specialist</code> · Source pp. 143–144</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.standing_score">Standing score</h3>
@@ -686,7 +739,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.starting_crew">Starting crew</h3>
 <p>Eligible roster members selected to take part from deployment. Some scenarios add units later.</p>
-<p class="identifier"><code>t.starting_crew</code> · Source pp. 326, 327</p>
+<p class="identifier"><code>t.starting_crew</code> · Source pp. 326–327</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.strength">Strength</h3>
@@ -766,7 +819,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <section class="glossary-entry">
 <h3 id="t.classification_series">Two-market campaign</h3>
 <p>A campaign mode in which a side classification restricts its markets, partners and hires.</p>
-<p class="identifier"><code>t.classification_series</code> · Source pp. 162, 163</p>
+<p class="identifier"><code>t.classification_series</code> · Source pp. 162–163</p>
 </section>
 <section class="glossary-entry">
 <h3 id="t.unit">Unit</h3>
@@ -831,13 +884,13 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.area_recipients">Area recipients</h3>
 <p>For each placed marker, identify its origin and every eligible covered base before resolving the hits.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>originating unit</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>marker</td><td><a href="appendix-a-glossary.html#t.area_marker">Area marker</a></td><td>Exactly 1</td></tr><tr><td>recipient</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>0 or more</td></tr></tbody></table></div>
-<p class="identifier"><code>r.area_recipients</code> · Source pp. 43, 44</p>
+<p class="identifier"><code>r.area_recipients</code> · Source pp. 43–44</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.asset_series_control">Asset series control</h3>
 <p>An asset-control campaign tracks the contested holdings in play.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>mode</td><td><a href="appendix-a-glossary.html#t.territory_series">Asset-control campaign</a></td><td>Exactly 1</td></tr><tr><td>asset</td><td><a href="appendix-a-glossary.html#t.holding">Controlled asset</a></td><td>1 or more</td></tr></tbody></table></div>
-<p class="identifier"><code>r.asset_series_control</code> · Source pp. 137, 138</p>
+<p class="identifier"><code>r.asset_series_control</code> · Source pp. 137–138</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.battle_rounds">Battle rounds</h3>
@@ -873,7 +926,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.cargo_carriage">Cargo carriage</h3>
 <p>Each awarded cargo marker belongs to one carrier. A carrier may accumulate multiple markers and loses all of them on casualty removal.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>carrier</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>marker</td><td><a href="appendix-a-glossary.html#t.cargo_marker">Cargo marker</a></td><td>0 or more</td></tr></tbody></table></div>
-<p class="identifier"><code>r.cargo_carriage</code> · Source pp. 350, 351</p>
+<p class="identifier"><code>r.cargo_carriage</code> · Source pp. 350–351</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.command_group">Command group</h3>
@@ -951,7 +1004,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.guard_alert">Guard alert</h3>
 <p>Detection pairs a particular patrol unit with an opposing unit while the encounter is still using patrol rules.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>observer</td><td><a href="appendix-a-glossary.html#t.patrol_guard">Patrol unit</a></td><td>Exactly 1</td></tr><tr><td>detected</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>battle alarm</td><td><a href="appendix-a-glossary.html#t.alarm_state">Alarm state</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.guard_alert</code> · Source pp. 327, 328</p>
+<p class="identifier"><code>r.guard_alert</code> · Source pp. 327–328</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.harvest_source">Harvest source</h3>
@@ -963,13 +1016,13 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.hired_unit_service">Hired unit service</h3>
 <p>A temporary hire serves one employing side during its service and has its own unit profile.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>employing side</td><td><a href="appendix-a-glossary.html#t.side">Side</a></td><td>Exactly 1</td></tr><tr><td>contracted member</td><td><a href="appendix-a-glossary.html#t.temporary_hire">Temporary hire</a></td><td>Exactly 1</td></tr><tr><td>member profile</td><td><a href="appendix-a-glossary.html#t.profile">Profile</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.hired_unit_service</code> · Source pp. 232, 233</p>
+<p class="identifier"><code>r.hired_unit_service</code> · Source pp. 232–233</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.holding_bonus_link">Holding bonus link</h3>
 <p>An enterprise lists qualifying targets. Control of a target activates that directed link for its owner. Some targets allow any exclusive partnership to fill one link slot.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>benefited asset</td><td><a href="appendix-a-glossary.html#t.enterprise">Enterprise</a></td><td>Exactly 1</td></tr><tr><td>listed link target</td><td><a href="appendix-a-glossary.html#t.enterprise">Enterprise</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.holding_bonus_link</code> · Source pp. 187, 188, 189, 190, 191, 192, 193, 194</p>
+<p class="identifier"><code>r.holding_bonus_link</code> · Source pp. 187–194</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.holding_ownership">Holding ownership</h3>
@@ -1035,7 +1088,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.posture_options">Posture options</h3>
 <p>For a deployed ordinary unit exactly one of these four posture roles applies. Additional conditions may coexist with it.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>subject</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>upright free</td><td><a href="appendix-a-glossary.html#t.upright_free">Upright and free</a></td><td>0 or 1</td></tr><tr><td>upright engaged</td><td><a href="appendix-a-glossary.html#t.upright_engaged">Upright and engaged</a></td><td>0 or 1</td></tr><tr><td>suppressed</td><td><a href="appendix-a-glossary.html#t.suppressed">Suppressed</a></td><td>0 or 1</td></tr><tr><td>incapacitated</td><td><a href="appendix-a-glossary.html#t.incapacitated">Incapacitated</a></td><td>0 or 1</td></tr><tr><td>additional condition</td><td><a href="appendix-a-glossary.html#t.condition">Condition</a></td><td>0 or more</td></tr></tbody></table></div>
-<p class="identifier"><code>r.posture_options</code> · Source pp. 15, 16</p>
+<p class="identifier"><code>r.posture_options</code> · Source pp. 15–16</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.presence_transition">Presence transition</h3>
@@ -1119,7 +1172,7 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.shot_participants">Shot participants</h3>
 <p>A selected unit directs one ordinary single-target attempt at an opposing unit using one available profile of one item.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>attempt</td><td><a href="appendix-a-glossary.html#t.shot">Declared ranged attack</a></td><td>Exactly 1</td></tr><tr><td>attacker</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>declared target</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>item</td><td><a href="appendix-a-glossary.html#t.ranged_item">Ranged item</a></td><td>Exactly 1</td></tr><tr><td>selected profile</td><td><a href="appendix-a-glossary.html#t.attack_profile">Attack profile</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.shot_participants</code> · Source pp. 43, 44</p>
+<p class="identifier"><code>r.shot_participants</code> · Source pp. 43–44</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.starting_baseline">Starting baseline</h3>
@@ -1155,19 +1208,19 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.transport_manifest">Transport manifest</h3>
 <p>The retirement encounter tracks each attacker who boarded this transport separately from the crew still on the field.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>transport</td><td><a href="appendix-a-glossary.html#t.extraction_transport">Extraction transport</a></td><td>Exactly 1</td></tr><tr><td>boarded attacker</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>0 or more</td></tr><tr><td>retiring side</td><td><a href="appendix-a-glossary.html#t.side">Side</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.transport_manifest</code> · Source pp. 404, 405</p>
+<p class="identifier"><code>r.transport_manifest</code> · Source pp. 404–405</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.turn_owner">Turn owner</h3>
 <p>Ordinary activation consumes the selected unit’s readiness.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>active unit</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>turn</td><td><a href="appendix-a-glossary.html#t.activation">Activation</a></td><td>Exactly 1</td></tr><tr><td>consumed marker</td><td><a href="appendix-a-glossary.html#t.readiness">Readiness</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.turn_owner</code> · Source pp. 19, 20</p>
+<p class="identifier"><code>r.turn_owner</code> · Source pp. 19–20</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.two_market_side">Two market side</h3>
 <p>Each side in the two-market campaign has one current classification.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>owner</td><td><a href="appendix-a-glossary.html#t.side">Side</a></td><td>Exactly 1</td></tr><tr><td>classification</td><td><a href="appendix-a-glossary.html#t.alignment_record">Side classification</a></td><td>Exactly 1</td></tr><tr><td>mode</td><td><a href="appendix-a-glossary.html#t.classification_series">Two-market campaign</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.two_market_side</code> · Source pp. 162, 163</p>
+<p class="identifier"><code>r.two_market_side</code> · Source pp. 162–163</p>
 </section>
 <section class="glossary-entry">
 <h3 id="r.unit_loadout_membership">Unit loadout membership</h3>
@@ -1191,5 +1244,5 @@ h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
 <h3 id="r.view_cover">View cover</h3>
 <p>Cover is assessed from an observer toward one target. The reverse pairing requires its own assessment.</p>
 <div class="table-wrap"><table class="reference-table roles"><thead><tr><th scope="col">Role</th><th scope="col">Participant or object</th><th scope="col">Per instance</th></tr></thead><tbody><tr><td>observer</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>subject</td><td><a href="appendix-a-glossary.html#t.unit">Unit</a></td><td>Exactly 1</td></tr><tr><td>grade</td><td><a href="appendix-a-glossary.html#t.cover_grade">Cover grade</a></td><td>Exactly 1</td></tr></tbody></table></div>
-<p class="identifier"><code>r.view_cover</code> · Source pp. 11, 12, 13</p>
+<p class="identifier"><code>r.view_cover</code> · Source pp. 11–13</p>
 </section></article></main></body></html>

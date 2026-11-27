@@ -18,8 +18,24 @@ def folio_link(link, only_number=False):
     return f'<a href="#{target}">{content}</a>'
 
 
-def format_table(match, combined=False):
-    caption, body = match.groups()
+def format_tables(body, combined, chapter):
+    """Associate each general-purpose specification table with its enclosing ruling."""
+    owner = ""
+    pattern = (r"<h(?P<level>[2-5])\b[^>]*>(?P<heading>.*?)</h(?P=level)>"
+               r"|(?:<p><strong>(?P<caption>[^<>]+)</strong></p>\s*)?<table>(?P<table>.*?)</table>")
+
+    def render(match):
+        nonlocal owner
+        if match["heading"] is not None:
+            if chapter and match["heading"] != "Specification":
+                owner = re.sub("<[^>]+>", "", match["heading"])
+            return match[0]
+        return format_table(match["caption"], match["table"], combined, owner)
+
+    return re.sub(pattern, render, body, flags=re.S)
+
+
+def format_table(caption, body, combined, owner):
     headers = re.findall(r"<th>(.*?)</th>", body, re.S)
     rows = [re.findall(r"<td>(.*?)</td>", row, re.S)
             for row in re.findall(r"<tr>(.*?)</tr>", body.split("</thead>", 1)[1], re.S)]
@@ -57,30 +73,66 @@ def format_table(match, combined=False):
                 row[2] = re.sub(r'<a href="[^"]+">Stand up</a>', lambda m: folio_link(m[0]), row[2])
     if headers[:2] == ["D6", "Starting crews"]:
         schema = "boxed-setups"
-    if headers[:2] == ["Attribute", "Commander"]:
+    if headers[:2] in (["Unit pair", "Side A · x"], ["Objective", "x"]):
+        schema = "deployment-coordinates"
+    if headers[:2] == ["Replay", "First activation"]:
+        schema = "replay-traces"
+    if headers[:3] == ["Replay", "Handoff", "Defender policy"]:
+        schema = "replay-counts"
+    if headers[:2] == ["Mode", "Source row"]:
+        schema = "attack-ratings" if "Supply" in headers else "attack-properties"
+    if headers[:3] == ["Item and mode", "Short", "Long"]:
+        schema = "equipment-modes"
+    if headers[0] == "Issued item":
+        schema = "issued-equipment"
+    if headers[0] == "Attribute":
         schema = "rank-profiles"
+    if combined:
+        for row in rows:
+            printed = set(re.findall(r'data-folio="([^"]+)"', " ".join(row)))
+            for i, cell in enumerate(row):
+                row[i] = re.sub(r'<a href="#([^"]+)">([^<]+)</a>',
+                                lambda m: m[0] if m[1] in printed else folio_link(m[0]), cell)
     budgets = [column_budget([header, *(row[i] for row in rows)])
                for i, header in enumerate(headers)]
-    # Keep compact dice matrices together. Divide crowded matrices into bands,
-    # keeping both page and profile where the page alone cannot identify a row.
-    keys = [0, 1] if headers[:2] == ["Page", "Profile"] else [0]
+    # A local row number cannot identify an item on another page.
+    keys = [0]
+    if headers[:2] == ["Source p.", "Profile"]:
+        keys.append(1)
+    elif headers[0] == "Entry":
+        for item in ("Item", "Item id"):
+            if item in headers:
+                keys.append(headers.index(item))
+                break
     bands = []
     band = keys.copy()
-    for col in range(len(keys), len(headers)):
-        if len(band) > len(keys) and sum(budgets[i] for i in [*band, col]) > 94 and len(headers) >= 5 and schema != "boxed-setups":
+    for col in range(len(headers)):
+        if col in keys:
+            continue
+        if len(band) > len(keys) and sum(budgets[i] for i in [*band, col]) > 94 and len(headers) >= 5 and schema not in {"boxed-setups", "rank-profiles", "issued-equipment", "equipment-modes", "attack-ratings", "attack-properties", "replay-traces", "replay-counts"}:
             bands.append(band)
             band = keys.copy()
         band.append(col)
     bands.append(band)
+    if len(bands) == 1:
+        bands[0] = list(range(len(headers)))
 
     def panel(columns, records, number):
         label = caption
         if len(bands) > 1:
-            label = ((caption + " · ") if caption else "") + f"Columns {number} of {len(bands)}"
+            label = ((caption + " · ") if caption else "") + f"Column group {number} of {len(bands)}"
+        contextual = combined and owner and (headers[0] in {"Field", "Entry", "Source p."} or len(bands) > 1
+                                              or schema in {"attack-ratings", "attack-properties"})
         parts = [f'<div class="table-wrap"><table class="reference-table {schema}">']
-        if label:
-            parts.append(f"<caption>{label}</caption>")
-        parts.append("<thead><tr>" + "".join(f'<th scope="col">{headers[i]}</th>' for i in columns) + "</tr></thead><tbody>")
+        if contextual:
+            label = owner + (" · " + label if label and label != owner else "")
+            parts.append("<colgroup>" + "<col>" * len(columns) + "</colgroup><thead>")
+            parts.append(f'<tr class="table-context"><th scope="colgroup" colspan="{len(columns)}">{label}</th></tr>')
+        else:
+            if label:
+                parts.append(f"<caption>{label}</caption>")
+            parts.append("<thead>")
+        parts.append("<tr>" + "".join(f'<th scope="col">{headers[i]}</th>' for i in columns) + "</tr></thead><tbody>")
         for row in records:
             parts.append("<tr>" + "".join(f"<td>{row[i]}</td>" for i in columns) + "</tr>")
         parts.append("</tbody></table></div>")

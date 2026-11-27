@@ -15,15 +15,17 @@
 
 ## Territory campaign setup, scheduling and records
 
-Found each roster with 1,000 currency and give it a protected home. Set dates for three weeks of open claims, one week of downtime and three weeks of contests. For three to eight participants generate three pool holdings per participant. First reserve one enhanced holding for each represented affiliation, even when several rosters share it. Fill the rest by drawing without replacement. Four participants representing three affiliations therefore need three reserved holdings and nine further draws (pp. 137–141).
+Found each roster with 1,000 currency and give it a protected home. Set dates for three weeks of open claims, one week of downtime and three weeks of contests. For three to eight participants generate three pool holdings per participant. First reserve one enhanced holding for each represented affiliation, even when several rosters share it. Fill the rest by drawing without replacement. Four participants representing three affiliations therefore need three reserved holdings and nine further draws (Source pp. 137–141).
 
-In the opening phase, challenge for an unclaimed holding. In the final phase, challenge for an opponent’s holding or agree to stake an unclaimed one. Exclude every protected home. At the break, settle recovery, release captives, promote eligible trainees and spend the recruitment grant before playing any optional side battle. Report the result and changes in control, removals, wealth and standing after each battle (pp. 141–142).
+In the opening phase, challenge for an unclaimed holding. In the final phase, challenge for an opponent’s holding or agree to stake an unclaimed one. Exclude every protected home. At the break, settle recovery, release captives, promote eligible trainees and spend the recruitment grant before playing any optional side battle. Report the result and changes in control, removals, wealth and standing after each battle (Source pp. 141–142).
 
 ### Specification
 
 <a id="m.campaign_stake_eligibility"></a>
 
 #### Choose a stake in the active campaign phase
+
+`m.campaign_stake_eligibility` · Source pp. 137, 141, 142, 147, 161
 
 **When** — While a challenge is issued and accepted, before the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -48,11 +50,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Reveal an unknown stake](03-campaigns.md#m.campaign_hidden_assets) · [Protect the home asset](03-campaigns.md#m.holding_protected) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series)
 
-`m.campaign_stake_eligibility` · Source pp. 137, 141, 142, 147, 161
-
 <a id="m.campaign_register_participants"></a>
 
 #### Register the participants and open the asset-control campaign
+
+`m.campaign_register_participants` · Source pp. 137, 138, 152
 
 **When** — Before the first campaign battle.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -75,11 +77,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Generate the ordinary campaign holding pool](03-campaigns.md#m.campaign_holding_pool) · [Protect the home asset](03-campaigns.md#m.holding_protected) · [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Assign the five asset-campaign distinctions](03-campaigns.md#m.cycle_distinctions) · [Run an optional battle after applying break effects](03-campaigns.md#m.campaign_downtime_battle)
 
-`m.campaign_register_participants` · Source pp. 137, 138, 152
-
 <a id="m.campaign_result_ledger"></a>
 
 #### Report campaign results and maintain the holdings ledger
+
+`m.campaign_result_ledger` · Source pp. 137, 140, 142, 151, 152
 
 **When** — After each asset-control battle and again when the campaign closes.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -101,11 +103,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Assign the five asset-campaign distinctions](03-campaigns.md#m.cycle_distinctions) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership)
 
-`m.campaign_result_ledger` · Source pp. 137, 140, 142, 151, 152
-
 <a id="m.campaign_pool_affiliation"></a>
 
 #### Assign a roster’s category for campaign setup
+
+`m.campaign_pool_affiliation` · Source pp. 96, 110, 114, 118, 129, 132, 133, 137
 
 **When** — When founding a side for the asset-control campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -114,29 +116,27 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Choice** — The flexible template chooses its campaign category at the start.
 
-**Result** — Ordinary templates retain their founding category. The independent template listed on page 129 uses category one and the independent template on page 132 uses category five. The flexible template chooses one of the six for campaign setup. For its enhanced ownership benefits, use the current commander’s origin category, if any.
+**Result** — Ordinary templates retain their founding category. The independent template listed on Source p. 129 uses category one and the independent template on Source p. 132 uses category five. The flexible template chooses one of the six for campaign setup. For its enhanced ownership benefits, use the current commander’s origin category, if any.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- A flexible-template commander without an origin grants no enhancement. Page 137 allows a setup choice and page 110 gives a commander-specific condition for claiming enhancements. They can identify different categories. Other templates require their own rules. The special template on page 114 has separate rules for its home, claims and awards.
+- A flexible-template commander without an origin grants no enhancement. Source p. 137 allows a setup choice and Source p. 110 gives a commander-specific condition for claiming enhancements. They can identify different categories. Other templates require their own rules. The special template on Source p. 114 has separate rules for its home, claims and awards.
 
 | Field | Value |
 | --- | --- |
-| category order by first roster page | 97, 99, 101, 103, 105, 107 |
-| fixed first roster page | 129 |
-| fixed fifth roster page | 132 |
-| free choice template page | 110 |
+| Category order by first roster · Source pp. | 97, 99, 101, 103, 105, 107 |
+| Fixed first roster · Source p. | 129 |
+| Fixed fifth roster · Source p. | 132 |
+| Free choice template · Source p. | 110 |
 
-
-*Qualified ruling.* See the stated limits and the source pages below.
 
 **Related rules** — [Roster template](appendix-a-glossary.md#t.founding_list) · [Generate the ordinary campaign holding pool](03-campaigns.md#m.campaign_holding_pool) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Replace settlement awards with a single native line recruit](02-rosters.md#m.contact_roster_territory)
-
-`m.campaign_pool_affiliation` · Source pp. 96, 110, 114, 118, 129, 132, 133, 137
 
 <a id="m.campaign_phase_clock"></a>
 
 #### Schedule the contest
+
+`m.campaign_phase_clock` · Source pp. 138, 141
 
 **When** — At campaign setup  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -151,11 +151,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.campaign_phase_clock` · Source pp. 138, 141
-
 <a id="m.campaign_holding_pool"></a>
 
 #### Generate the ordinary campaign holding pool
+
+`m.campaign_holding_pool` · Source pp. 138, 139, 141
 
 **When** — At campaign setup after the number of committed players and their categories are known.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -179,11 +179,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Assign a roster’s category for campaign setup](03-campaigns.md#m.campaign_pool_affiliation) · [Translate standard cards to distinct campaign holdings](03-campaigns.md#m.campaign_holding_card_key) · [Reveal an unknown stake](03-campaigns.md#m.campaign_hidden_assets) · [Asset series control](appendix-a-glossary.md#r.asset_series_control)
 
-`m.campaign_holding_pool` · Source pp. 138, 139, 141
-
 <a id="m.campaign_holding_card_key"></a>
 
 #### Translate standard cards to distinct campaign holdings
+
+`m.campaign_holding_card_key` · Source pp. 138, 139, 155, 156, 157, 158, 159, 160, 161
 
 **When** — When substituting an ordinary deck for dedicated holding cards.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -245,11 +245,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Generate the ordinary campaign holding pool](03-campaigns.md#m.campaign_holding_pool) · [Protect the home asset](03-campaigns.md#m.holding_protected) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect salvage with a chance of one battle absence](03-campaigns.md#m.territory_salvage_absence) · [Collect income from roster deletions](03-campaigns.md#m.territory_removal_income) · [Collect scaled donations](03-campaigns.md#m.territory_variable_donations) · [Trade a composure retry for reduced hit accuracy](03-campaigns.md#m.territory_composure_reroll) · [Draw a suit for income and optionally exclude an enemy](03-campaigns.md#m.territory_suit_income) · [Set crew members aside for a first-round group arrival](03-campaigns.md#m.territory_delayed_deployment) · [Treat specified supplies as ordinary market goods](03-campaigns.md#m.territory_chemical_market) · [Reroll or remove a lasting injury](03-campaigns.md#m.territory_injury_care) · [Increase a distribution payment when a related holding is present](03-campaigns.md#m.territory_linked_distribution) · [Collect production income and enable an extra recruit roll](03-campaigns.md#m.territory_secondary_recruit) · [Recruit two equipped contract units before battle](03-campaigns.md#m.territory_contract_pair) · [Double a linked production multiplier](03-campaigns.md#m.territory_linked_production) · [Generate additional income from assigned captives](03-campaigns.md#m.territory_captive_work) · [Bring a reserve group through one of two edge entrances](03-campaigns.md#m.territory_edge_entry) · [Buy or grant opening priority](03-campaigns.md#m.territory_priority_trade) · [Bargain for a single discounted item](03-campaigns.md#m.territory_discount_market) · [Temporarily switch off battlefield lighting](03-campaigns.md#m.territory_power_control) · [Grant a common trait selection to owned attack items](03-campaigns.md#m.territory_item_traits) · [Collect salvage using attached guides](03-campaigns.md#m.territory_guided_salvage) · [Collect home income and test for a new recruit](03-campaigns.md#m.territory_protected_home) · [Recruit a medical support member](03-campaigns.md#m.territory_medical_support) · [Grant incendiary thrown items and reroll supply checks](03-campaigns.md#m.territory_ignition_supply) · [Change the stake or substitute an ambush when challenged](03-campaigns.md#m.territory_stake_override) · [Grant temporary gas-effect thrown items](03-campaigns.md#m.territory_gas_supply) · [Recruit a supply support member](03-campaigns.md#m.territory_supply_support) · [Choose a salvage risk before the income roll](03-campaigns.md#m.territory_risky_salvage) · [Territory](appendix-a-glossary.md#t.territory)
 
-`m.campaign_holding_card_key` · Source pp. 138, 139, 155, 156, 157, 158, 159, 160, 161
-
 <a id="m.campaign_founder_records"></a>
 
 #### Create the ordinary campaign roster and unit records
+
+`m.campaign_founder_records` · Source pp. 137, 140, 143
 
 **When** — At founding and when persistent unit details change.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -272,11 +272,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Campaign unit balance](appendix-a-glossary.md#r.campaign_unit_balance) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Roster membership](appendix-a-glossary.md#r.roster_membership)
 
-`m.campaign_founder_records` · Source pp. 137, 140, 143
-
 <a id="m.asset_parallel_cards"></a>
 
 #### Maintain alternative equipment sets for one roster entry
+
+`m.asset_parallel_cards` · Source pp. 140, 151
 
 **When** — Whenever a commander or deputy creates an additional equipment card.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -297,11 +297,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade)
 
-`m.asset_parallel_cards` · Source pp. 140, 151
-
 <a id="m.campaign_rating_wealth"></a>
 
 #### Compute roster rating and campaign wealth
+
+`m.campaign_rating_wealth` · Source pp. 140, 142, 151, 166, 168, 178
 
 **When** — When establishing or updating asset-control or two-market roster values.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -310,9 +310,9 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Result** — The founding calculation includes the costs of all alternate equipment sets. The post-battle calculation records each member once using its highest-valued configuration. Calculate both totals when they differ and select the applicable reading. Wealth combines recorded member values with reserve currency and spare equipment.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- A physical item shared between cards represents one purchase. Ratings omit currency and equipment still in reserve. Page 142 abbreviates wealth tracking, while page 140 explicitly includes reserve equipment.
+- A physical item shared between cards represents one purchase. Ratings omit currency and equipment still in reserve. Source p. 142 abbreviates wealth tracking, while Source p. 140 explicitly includes reserve equipment.
 
 | Field | Value |
 | --- | --- |
@@ -320,15 +320,13 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 | wealth terms | recorded member values, reserve currency, reserve item values |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order)
-
-`m.campaign_rating_wealth` · Source pp. 140, 142, 151, 166, 168, 178
 
 <a id="m.campaign_standing_change"></a>
 
 #### Resolve standing changes
+
+`m.campaign_standing_change` · Source pp. 140, 149, 209
 
 **When** — When applying scenario rewards  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -339,11 +337,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series)
 
-`m.campaign_standing_change` · Source pp. 140, 149, 209
-
 <a id="m.campaign_preassigned_variant"></a>
 
 #### Preassign holdings
+
+`m.campaign_preassigned_variant` · Source p. 141
 
 **When** — At variant setup  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -356,11 +354,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.campaign_preassigned_variant` · Source pp. 141
-
 <a id="m.campaign_hidden_assets"></a>
 
 #### Reveal an unknown stake
+
+`m.campaign_hidden_assets` · Source p. 141
 
 **When** — On choosing a stake  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -371,11 +369,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.campaign_hidden_assets` · Source pp. 141
-
 <a id="m.campaign_contested_stake"></a>
 
 #### Assign a contested asset
+
+`m.campaign_contested_stake` · Source pp. 141, 147, 149
 
 **When** — On resolving a challenge for an eligible holding  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -390,11 +388,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Asset series control](appendix-a-glossary.md#r.asset_series_control)
 
-`m.campaign_contested_stake` · Source pp. 141, 147, 149
-
 <a id="m.campaign_downtime_battle"></a>
 
 #### Run an optional battle after applying break effects
+
+`m.campaign_downtime_battle` · Source pp. 141, 142, 168, 200
 
 **When** — During the one-week campaign break.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -418,11 +416,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Settle recovery, captivity, promotion and recruitment during the break](03-campaigns.md#m.campaign_downtime_sequence) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Scenario](appendix-a-glossary.md#t.scenario) · [Schedule the contest](03-campaigns.md#m.campaign_phase_clock)
 
-`m.campaign_downtime_battle` · Source pp. 141, 142, 168, 200
-
 <a id="m.campaign_downtime_sequence"></a>
 
 #### Settle recovery, captivity, promotion and recruitment during the break
+
+`m.campaign_downtime_sequence` · Source pp. 141–142
 
 **When** — After settling the last opening-phase battle for this side.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -447,11 +445,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Release captives during downtime](03-campaigns.md#m.custody_break_release) · [Promote an experienced trainee](03-campaigns.md#m.campaign_certify_trainee) · [Spend the recruitment grant](03-campaigns.md#m.campaign_downtime_grant) · [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Campaign unit balance](appendix-a-glossary.md#r.campaign_unit_balance)
 
-`m.campaign_downtime_sequence` · Source pp. 141, 142
-
 <a id="m.custody_break_release"></a>
 
 #### Release captives during downtime
+
+`m.custody_break_release` · Source pp. 141, 200
 
 **When** — In the campaign downtime sequence  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -462,11 +460,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series)
 
-`m.custody_break_release` · Source pp. 141, 200
-
 <a id="m.campaign_certify_trainee"></a>
 
 #### Promote an experienced trainee
+
+`m.campaign_certify_trainee` · Source pp. 141, 167, 200
 
 **When** — During the asset-control downtime sequence  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -477,11 +475,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Schedule the contest](03-campaigns.md#m.campaign_phase_clock)
 
-`m.campaign_certify_trainee` · Source pp. 141, 167, 200
-
 <a id="m.campaign_downtime_grant"></a>
 
 #### Spend the recruitment grant
+
+`m.campaign_downtime_grant` · Source pp. 141, 167
 
 **When** — At the last post-battle sequence before downtime  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -494,11 +492,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Schedule the contest](03-campaigns.md#m.campaign_phase_clock)
 
-`m.campaign_downtime_grant` · Source pp. 141, 167
-
 <a id="m.campaign_experience_direct"></a>
 
 #### Award direct-removal experience
+
+`m.campaign_experience_direct` · Source pp. 142, 168, 203
 
 **When** — When a unit’s action removes opponents from the battle  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -513,11 +511,11 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series)
 
-`m.campaign_experience_direct` · Source pp. 142, 168, 203
-
 <a id="m.campaign_experience_rally"></a>
 
 #### Award return-to-action experience
+
+`m.campaign_experience_rally` · Source pp. 142, 168, 203
 
 **When** — After a successful rally  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -528,8 +526,6 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 **Related rules** — [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series)
 
-`m.campaign_experience_rally` · Source pp. 142, 168, 203
-
 **Procedures specified elsewhere**
 
 [Allocate founding funds](02-rosters.md#m.roster_budget) · [Assign the five asset-campaign distinctions](03-campaigns.md#m.cycle_distinctions) · [Bargain for a single discounted item](03-campaigns.md#m.territory_discount_market) · [Bring a reserve group through one of two edge entrances](03-campaigns.md#m.territory_edge_entry) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Buy or grant opening priority](03-campaigns.md#m.territory_priority_trade) · [Change the stake or substitute an ambush when challenged](03-campaigns.md#m.territory_stake_override) · [Choose a salvage risk before the income roll](03-campaigns.md#m.territory_risky_salvage) · [Collect home income and test for a new recruit](03-campaigns.md#m.territory_protected_home) · [Collect income from roster deletions](03-campaigns.md#m.territory_removal_income) · [Collect production income and enable an extra recruit roll](03-campaigns.md#m.territory_secondary_recruit) · [Collect salvage using attached guides](03-campaigns.md#m.territory_guided_salvage) · [Collect salvage with a chance of one battle absence](03-campaigns.md#m.territory_salvage_absence) · [Collect scaled donations](03-campaigns.md#m.territory_variable_donations) · [Double a linked production multiplier](03-campaigns.md#m.territory_linked_production) · [Draw a suit for income and optionally exclude an enemy](03-campaigns.md#m.territory_suit_income) · [End a finite asset campaign at its final scheduled contest deadline](03-campaigns.md#m.asset_scheduled_end) · [Generate additional income from assigned captives](03-campaigns.md#m.territory_captive_work) · [Grant a common trait selection to owned attack items](03-campaigns.md#m.territory_item_traits) · [Grant incendiary thrown items and reroll supply checks](03-campaigns.md#m.territory_ignition_supply) · [Grant temporary gas-effect thrown items](03-campaigns.md#m.territory_gas_supply) · [Increase a distribution payment when a related holding is present](03-campaigns.md#m.territory_linked_distribution) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Protect the home asset](03-campaigns.md#m.holding_protected) · [Recruit a medical support member](03-campaigns.md#m.territory_medical_support) · [Recruit a supply support member](03-campaigns.md#m.territory_supply_support) · [Recruit two equipped contract units before battle](03-campaigns.md#m.territory_contract_pair) · [Reroll or remove a lasting injury](03-campaigns.md#m.territory_injury_care) · [Set crew members aside for a first-round group arrival](03-campaigns.md#m.territory_delayed_deployment) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Temporarily switch off battlefield lighting](03-campaigns.md#m.territory_power_control) · [Trade a composure retry for reduced hit accuracy](03-campaigns.md#m.territory_composure_reroll) · [Treat specified supplies as ordinary market goods](03-campaigns.md#m.territory_chemical_market)
@@ -538,15 +534,17 @@ In the opening phase, challenge for an unclaimed holding. In the final phase, ch
 
 ## Progression, lasting injury and capture
 
-Before battle, an ordinary line member on six or more experience rolls 2D6 for an improvement and spends six. For example, a member on eight who rolls 7 chooses movement or reflex, adds ten to its value and retains two experience. A specialist instead buys an eligible improvement from the cost table. On a repeat purchase of the same characteristic, add two experience for each previous purchase of it, except for trainees. Apply the profile limit before recording the change (pp. 143–144).
+Before battle, an ordinary line member on six or more experience rolls 2D6 for an improvement and spends six. For example, a member on eight who rolls 7 chooses movement or reflex, adds ten to its value and retains two experience. A specialist instead buys an eligible improvement from the cost table. On a repeat purchase of the same characteristic, add two experience for each previous purchase of it, except for trainees. Apply the profile limit before recording the change (Source pp. 143–144).
 
-At wrap-up, resolve members who ended incapacitated before testing custody. If exactly one side remains, add all opposing removals to 2D6 and add one if the side includes a specialist contractor. At 13+ randomly draw one eligible removed opponent, excluding critical injury and immediate death. Count those two outcomes toward the total even though their cards cannot be drawn. Record the captive on both rosters until released (pp. 145–146).
+At wrap-up, resolve members who ended incapacitated before testing custody. If exactly one side remains, add all opposing removals to 2D6 and add one if the side includes a specialist contractor. At 13+ randomly draw one eligible removed opponent, excluding critical injury and immediate death. Count those two outcomes toward the total even though their cards cannot be drawn. Record the captive on both rosters until released (Source pp. 145–146).
 
 ### Specification
 
 <a id="m.campaign_upgrade"></a>
 
 #### Buy a chosen improvement
+
+`m.campaign_upgrade` · Source pp. 143–144
 
 **When** — During pre-battle advancement  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -563,11 +561,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Campaign unit balance](appendix-a-glossary.md#r.campaign_unit_balance) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Look up chosen advancement cost and value](03-campaigns.md#m.upgrade_price_table) · [Apply an explicit line-member purchase permission](03-campaigns.md#m.qualified_line_purchase) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw)
 
-`m.campaign_upgrade` · Source pp. 143, 144
-
 <a id="m.qualified_line_purchase"></a>
 
 #### Apply an explicit line-member purchase permission
+
+`m.qualified_line_purchase` · Source pp. 143, 168, 169, 204
 
 **When** — During pre-battle advancement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -584,11 +582,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Purchase a chosen improvement under the reset-based campaign rules](03-campaigns.md#m.market_chosen_upgrade) · [Resolve automatic line-member progress](03-campaigns.md#m.campaign_line_upgrade) · [Set the line member’s remaining experience](03-campaigns.md#m.line_upgrade_reset) · [Line member](appendix-a-glossary.md#t.line_member) · [Specialist](appendix-a-glossary.md#t.specialist)
 
-`m.qualified_line_purchase` · Source pp. 143, 168, 169, 204
-
 <a id="m.upgrade_price_table"></a>
 
 #### Look up chosen advancement cost and value
+
+`m.upgrade_price_table` · Source pp. 143, 144, 168, 169, 170, 203, 204, 205
 
 **When** — When an eligible unit spends experience on an improvement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -621,11 +619,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Purchase a chosen improvement under the reset-based campaign rules](03-campaigns.md#m.market_chosen_upgrade)
 
-`m.upgrade_price_table` · Source pp. 143, 144, 168, 169, 170, 203, 204, 205
-
 <a id="m.campaign_line_upgrade"></a>
 
 #### Resolve automatic line-member progress
+
+`m.campaign_line_upgrade` · Source pp. 143–144
 
 **When** — During pre-battle advancement  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -644,11 +642,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Campaign unit balance](appendix-a-glossary.md#r.campaign_unit_balance) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) · [Set the line member’s remaining experience](03-campaigns.md#m.line_upgrade_reset) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access)
 
-`m.campaign_line_upgrade` · Source pp. 143, 144
-
 <a id="m.specialist_access"></a>
 
 #### Retain line membership after specialist promotion
+
+`m.specialist_access` · Source pp. 143, 169, 204
 
 **When** — After a line member gains specialist status.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -659,11 +657,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Purchase a chosen improvement under the reset-based campaign rules](03-campaigns.md#m.market_chosen_upgrade) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Line member](appendix-a-glossary.md#t.line_member) · [Specialist](appendix-a-glossary.md#t.specialist)
 
-`m.specialist_access` · Source pp. 143, 169, 204
-
 <a id="m.campaign_stat_caps"></a>
 
 #### Bound permanent improvements
+
+`m.campaign_stat_caps` · Source pp. 144, 170, 205
 
 **When** — Before a permanent statistic improvement  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -678,11 +676,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Profile](appendix-a-glossary.md#t.profile) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Unit rating vector](appendix-a-glossary.md#r.unit_rating_vector)
 
-`m.campaign_stat_caps` · Source pp. 144, 170, 205
-
 <a id="m.campaign_absence_duration"></a>
 
 #### Mark and clear injury absence
+
+`m.campaign_absence_duration` · Source pp. 145, 149, 171, 206
 
 **When** — On receiving a lasting injury that requires time away  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -697,11 +695,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Two-market campaign](appendix-a-glossary.md#t.classification_series)
 
-`m.campaign_absence_duration` · Source pp. 145, 149, 171, 206
-
 <a id="m.injury_persistent_bounds"></a>
 
 #### Apply permanent statistic floors
+
+`m.injury_persistent_bounds` · Source p. 145
 
 **When** — When a lasting result worsens a statistic  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -716,11 +714,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Injury recipient](appendix-a-glossary.md#r.injury_recipient) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Profile](appendix-a-glossary.md#t.profile) · [Apply the injury floors without loss of unit value](03-campaigns.md#m.market_injury_floors)
 
-`m.injury_persistent_bounds` · Source pp. 145
-
 <a id="m.injury_wrap_check"></a>
 
 #### Resolve units incapacitated at battle end
+
+`m.injury_wrap_check` · Source pp. 145, 171, 206
 
 **When** — At post-battle wrap-up  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -733,11 +731,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order)
 
-`m.injury_wrap_check` · Source pp. 145, 171, 206
-
 <a id="m.custody_check"></a>
 
 #### Check for a captive
+
+`m.custody_check` · Source p. 146
 
 **When** — After wrap-up injury checks  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -754,11 +752,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Check two-market custody after a sole-side finish](03-campaigns.md#m.market_custody_check)
 
-`m.custody_check` · Source pp. 146
-
 <a id="m.custody_unavailability"></a>
 
 #### Suspend a captured unit
+
+`m.custody_unavailability` · Source pp. 146, 172, 207
 
 **When** — While recorded in custody  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -769,11 +767,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty)
 
-`m.custody_unavailability` · Source pp. 146, 172, 207
-
 <a id="m.withdraw_elect_failure"></a>
 
 #### Elect to fail a required side morale test
+
+`m.withdraw_elect_failure` · Source pp. 146, 172, 207
 
 **When** — When the side must take a morale test in the applicable campaign  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -786,11 +784,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Side morale failure](appendix-a-glossary.md#t.side_morale) · [Test collective morale](01-battle.md#m.side_morale_test) · [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series)
 
-`m.withdraw_elect_failure` · Source pp. 146, 172, 207
-
 <a id="m.withdraw_contact"></a>
 
 #### Resolve withdrawal from engagement
+
+`m.withdraw_contact` · Source pp. 7, 146, 172, 207
 
 **When** — When a side declares whole-side withdrawal  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -803,11 +801,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare) · [Close a declared withdrawal](03-campaigns.md#m.withdraw_close) · [Flight](appendix-a-glossary.md#t.flight) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Reflex](appendix-a-glossary.md#t.reflex)
 
-`m.withdraw_contact` · Source pp. 7, 146, 172, 207
-
 <a id="m.withdraw_declare"></a>
 
 #### Declare a whole-side withdrawal
+
+`m.withdraw_declare` · Source pp. 20, 146, 172, 207
 
 **When** — As any action phase opens  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -820,11 +818,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Elect to fail a required side morale test](03-campaigns.md#m.withdraw_elect_failure) · [Resolve withdrawal from engagement](03-campaigns.md#m.withdraw_contact) · [Flight](appendix-a-glossary.md#t.flight) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Suppressed](appendix-a-glossary.md#t.suppressed) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.withdraw_declare` · Source pp. 20, 146, 172, 207
-
 <a id="m.withdraw_close"></a>
 
 #### Close a declared withdrawal
+
+`m.withdraw_close` · Source pp. 146, 172, 207
 
 **When** — After resolving flight on a whole-side withdrawal declaration  
 **Actor** — [Battle](appendix-a-glossary.md#t.battle)
@@ -835,11 +833,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare) · [Resolve withdrawal from engagement](03-campaigns.md#m.withdraw_contact) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Lasting injury result](appendix-a-glossary.md#t.persistent_outcome) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check)
 
-`m.withdraw_close` · Source pp. 146, 172, 207
-
 <a id="m.custody_rescue"></a>
 
 #### Issue a recovery challenge
+
+`m.custody_rescue` · Source pp. 146, 148, 172, 174
 
 **When** — When the owner initiates a recovery challenge against the holder in the two-market campaign, or when the sides next face each other in either campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -856,11 +854,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Scenario](appendix-a-glossary.md#t.scenario) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Resolve two-market options for a held unit](03-campaigns.md#m.market_custody_disposition)
 
-`m.custody_rescue` · Source pp. 146, 148, 172, 174
-
 <a id="m.custody_sale"></a>
 
 #### Redeem a captive after rescue opportunity
+
+`m.custody_sale` · Source pp. 146, 149
 
 **When** — During a post-battle duty  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -877,11 +875,11 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty)
 
-`m.custody_sale` · Source pp. 146, 149
-
 <a id="m.custody_exchange"></a>
 
 #### Negotiate immediate return
+
+`m.custody_exchange` · Source pp. 146, 163, 172
 
 **When** — At any time in either the asset-control or the two-market campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -898,8 +896,6 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 - For two-market trades, a classification-one holder may trade captives with another classification-one side and may not trade a captive back to a classification-two owner. A classification-two holder can trade with either class. The receiving side must be eligible for the transfer.
 
 **Related rules** — [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Resolve two-market options for a held unit](03-campaigns.md#m.market_custody_disposition) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights)
-
-`m.custody_exchange` · Source pp. 146, 163, 172
 
 **Procedures specified elsewhere**
 
@@ -920,7 +916,7 @@ Both participants follow these eight steps together. [Territory pre-battle seque
 7. **Prepare tactical cards.** Use the encounter’s hand size and its draw or selection method.
 8. **Deploy.** Place crews as the encounter directs, using the ordinary format rules where needed.
 
-After play, settle wrap-up, control of the stake, encounter rewards and holding income, in that order. The winner can collect income from the newly acquired holding. Then carry out individual duties, update the roster and report the battle. At the final deadline compare battles played, holdings, wealth, standing and enemy removals independently (pp. 149–152).
+After play, settle wrap-up, control of the stake, encounter rewards and holding income, in that order. The winner can collect income from the newly acquired holding. Then carry out individual duties, update the roster and report the battle. At the final deadline compare battles played, holdings, wealth, standing and enemy removals independently (Source pp. 149–152).
 
 ### Specification
 
@@ -928,12 +924,14 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 #### Run the eight pre-battle steps in order
 
+`m.asset_pre_sequence` · Source pp. 147–148
+
 **When** — Before an asset-control campaign battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Both participants must be present. The challenger names a phase-eligible stake. Acceptance requires the players to agree when to meet. Refusal or enforced nonattendance resolves the stake under the linked forfeit rule. Resolve the challenge and eligible stake, buy unit improvements then temporary hires, select the scenario, construct its board, choose its starting crews, announce holding benefits, prepare the tactical hands and deploy. Follow scenario-specific board and deployment instructions; otherwise use the normal rules for the selected format. The scenario supplies the crew method and size and the number and selection method for tactical cards.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Use the eight individually numbered steps. The abbreviated count in the introduction disagrees with both the list and the detailed procedures. An agreed rescue uses the captive as its stake.
 
@@ -943,15 +941,13 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 | both present | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Choose a stake in the active campaign phase](03-campaigns.md#m.campaign_stake_eligibility) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Order improvements and temporary hires](03-campaigns.md#m.asset_buying_priority) · [Select an encounter by holdings and a two-die table](03-campaigns.md#m.asset_scenario_table) · [Set up the open board](06-encounters.md#m.terrain_open_board) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Declare holdings that affect this battle](03-campaigns.md#m.asset_announce_benefits) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy)
-
-`m.asset_pre_sequence` · Source pp. 147, 148
 
 <a id="m.campaign_wrap_order"></a>
 
 #### Resolve post-battle accounting
+
+`m.campaign_wrap_order` · Source pp. 147, 149, 150, 151
 
 **When** — When an asset-control battle ends  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -962,11 +958,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Resolve end events and release previously absent members](03-campaigns.md#m.asset_wrap_events) · [Stage equipment earned from scenario rewards](03-campaigns.md#m.asset_reward_equipment) · [Resolve the five roster-update stages in order](03-campaigns.md#m.asset_roster_sequence) · [Report campaign results and maintain the holdings ledger](03-campaigns.md#m.campaign_result_ledger)
 
-`m.campaign_wrap_order` · Source pp. 147, 149, 150, 151
-
 <a id="m.asset_buying_priority"></a>
 
 #### Order improvements and temporary hires
+
+`m.asset_buying_priority` · Source pp. 10, 143, 147, 208
 
 **When** — In step two, before scenario selection.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -977,7 +973,7 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Result** — Finish spending unit experience on improvements before either player spends currency on temporary hires. Within each stage, the player with the lower roster rating acts first when both wish to buy. An uninterested player takes no turn in that stage.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - For equal-rating hires the source refers back to the earlier rule without specifying whether an existing order is carried forward or a fresh roll-off is required. Record the method used.
 
@@ -987,15 +983,13 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 | priority | lower roster rating |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Currency](appendix-a-glossary.md#t.currency) · [Roster rating](appendix-a-glossary.md#t.roster_value)
-
-`m.asset_buying_priority` · Source pp. 10, 143, 147, 208
 
 <a id="m.asset_editorial_rating"></a>
 
 #### Optionally refresh rating after improvements and hires
+
+`m.asset_editorial_rating` · Source p. 147
 
 **When** — At the end of the second pre-battle step.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1010,11 +1004,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Order improvements and temporary hires](03-campaigns.md#m.asset_buying_priority) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating) · [Roster rating](appendix-a-glossary.md#t.roster_value)
 
-`m.asset_editorial_rating` · Source pp. 147
-
 <a id="m.asset_scenario_table"></a>
 
 #### Select an encounter by holdings and a two-die table
+
+`m.asset_scenario_table` · Source pp. 10, 147, 330, 333, 334, 337, 340, 341
 
 **When** — During the third pre-battle step when no override supplies a scenario.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1033,11 +1027,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Agree on the board format or resolve a disagreement](03-campaigns.md#m.asset_board_choice) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Replace a challenge stake or select an ambush](03-campaigns.md#m.territory_challenge_override) · [Alternate remaining deployments before placing two markers](06-encounters.md#m.border_deploy_rest) · [Choose and draw crews on a six-tile board](06-encounters.md#m.tile_raider_setup) · [Set up the board-presence scenario](06-encounters.md#m.presence_setup) · [Select the board size and matching crews](06-encounters.md#m.tile_ranked_setup) · [Designate the structure and lay out the board](06-encounters.md#m.sabotage_setup) · [Assemble the defended-marker board](06-encounters.md#m.relic_layout)
 
-`m.asset_scenario_table` · Source pp. 10, 147, 330, 333, 334, 337, 340, 341
-
 <a id="m.asset_board_choice"></a>
 
 #### Agree on the board format or resolve a disagreement
+
+`m.asset_board_choice` · Source pp. 10, 147
 
 **When** — After the scenario table is consulted.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1051,18 +1045,18 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Select an encounter by holdings and a two-die table](03-campaigns.md#m.asset_scenario_table) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Assemble the walled board](06-encounters.md#m.tile_place) · [Set up the open board](06-encounters.md#m.terrain_open_board)
 
-`m.asset_board_choice` · Source pp. 10, 147
-
 <a id="m.asset_scenario_roles"></a>
 
 #### Assign attacking and defending sides by campaign phase
+
+`m.asset_scenario_roles` · Source pp. 10, 147, 161, 333
 
 **When** — When the selected encounter requires asymmetric roles.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — In the claim phase the participant who chose the encounter assigns both roles. If no participant chose, the roll-off winner assigns them. In the contest phase the challenger attacks. A respondent exercising the qualified ambush benefit attacks instead. Use home-side morale advantages only when granted by the scenario.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Some encounter sheets give their own campaign role assignment. If that instruction disagrees with this campaign procedure, record the conflicting assignments and the precedence used.
 
@@ -1072,15 +1066,13 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 | contest attacker | challenger |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Replace a challenge stake or select an ambush](03-campaigns.md#m.territory_challenge_override) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Assign attacker and defender by play mode](06-encounters.md#m.cross_ambush_roles)
-
-`m.asset_scenario_roles` · Source pp. 10, 147, 161, 333
 
 <a id="m.asset_announce_benefits"></a>
 
 #### Declare holdings that affect this battle
+
+`m.asset_announce_benefits` · Source p. 148
 
 **When** — After starting crews have been selected and before tactical hands are prepared.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1095,11 +1087,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Run the eight pre-battle steps in order](03-campaigns.md#m.asset_pre_sequence) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Battle](appendix-a-glossary.md#t.battle)
 
-`m.asset_announce_benefits` · Source pp. 148
-
 <a id="m.asset_wrap_events"></a>
 
 #### Resolve end events and release previously absent members
+
+`m.asset_wrap_events` · Source pp. 145, 146, 149, 171, 209
 
 **When** — At the first post-battle step, before transferring the stake.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1114,11 +1106,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Check for a captive](03-campaigns.md#m.custody_check) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty)
 
-`m.asset_wrap_events` · Source pp. 145, 146, 149, 171, 209
-
 <a id="m.asset_reward_equipment"></a>
 
 #### Stage equipment earned from scenario rewards
+
+`m.asset_reward_equipment` · Source pp. 149, 151
 
 **When** — When collecting the stated scenario rewards before holding income.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1133,11 +1125,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Settle earned scenario rewards for the campaign in play](03-campaigns.md#m.scenario_campaign_settlement) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.asset_reward_equipment` · Source pp. 149, 151
-
 <a id="m.scenario_campaign_settlement"></a>
 
 #### Settle earned scenario rewards for the campaign in play
+
+`m.scenario_campaign_settlement` · Source pp. 149, 325, 329
 
 **When** — At battle end, when the campaign resolves the scenario rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1154,11 +1146,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Roster](appendix-a-glossary.md#t.roster) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order)
 
-`m.scenario_campaign_settlement` · Source pp. 149, 325, 329
-
 <a id="m.campaign_holding_income"></a>
 
 #### Pay controlled income
+
+`m.campaign_holding_income` · Source p. 149
 
 **When** — At post-battle income collection  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1173,11 +1165,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order)
 
-`m.campaign_holding_income` · Source pp. 149
-
 <a id="m.campaign_post_duty"></a>
 
 #### Assign post-battle duties
+
+`m.campaign_post_duty` · Source pp. 149, 209
 
 **When** — At the post-battle duty step  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1194,11 +1186,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability) · [Override captive sale and treatment prices](02-rosters.md#m.roster_custody_price_override)
 
-`m.campaign_post_duty` · Source pp. 149, 209
-
 <a id="m.injury_critical_care"></a>
 
 #### Resolve critical care
+
+`m.injury_critical_care` · Source pp. 145, 149, 171, 176, 201, 209, 210
 
 **When** — During an available post-battle duty  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1217,11 +1209,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.injury_critical_care` · Source pp. 145, 149, 171, 176, 201, 209, 210
-
 <a id="m.asset_roster_sequence"></a>
 
 #### Resolve the five roster-update stages in order
+
+`m.asset_roster_sequence` · Source pp. 150–151
 
 **When** — At the sixth post-battle step.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1235,11 +1227,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Promote a replacement when a commander dies or retires](03-campaigns.md#m.asset_command_succession) · [Conduct an asset-campaign market visit](03-campaigns.md#m.asset_market_visit) · [Collect qualifying noncash holding grants](03-campaigns.md#m.asset_noncash_benefits) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating)
 
-`m.asset_roster_sequence` · Source pp. 150, 151
-
 <a id="m.injury_inventory_recovery"></a>
 
 #### Recover a removed member’s equipment
+
+`m.injury_inventory_recovery` · Source pp. 150, 210
 
 **When** — During roster cleanup  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1250,11 +1242,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Resolve critical care](03-campaigns.md#m.injury_critical_care)
 
-`m.injury_inventory_recovery` · Source pp. 150, 210
-
 <a id="m.asset_command_succession"></a>
 
 #### Promote a replacement when a commander dies or retires
+
+`m.asset_command_succession` · Source pp. 7, 150, 176, 210
 
 **When** — After deleting a dead or voluntarily retired commander.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1263,7 +1255,7 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Result** — First consider deputies. If none remain, pool specialists and trainees together. If neither exists, consider line members. Within the highest eligible tier select the best command rating. Break rating ties by advancements, then let the controller choose among any still tied. Change the selected member’s rank and future equipment and skill access to commander. Keep the existing characteristics.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text gives no procedure when all three tiers are empty. The direction of the advancement comparison is an interpretation.
 
@@ -1274,15 +1266,13 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 | advancement order | most, fewest |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Resolve the five roster-update stages in order](03-campaigns.md#m.asset_roster_sequence) · [Command](appendix-a-glossary.md#t.command) · [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Roster](appendix-a-glossary.md#t.roster)
-
-`m.asset_command_succession` · Source pp. 7, 150, 176, 210
 
 <a id="m.asset_market_visit"></a>
 
 #### Conduct an asset-campaign market visit
+
+`m.asset_market_visit` · Source p. 150
 
 **When** — During the market stage of the roster update.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1301,11 +1291,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Purchase list or common equipment](03-campaigns.md#m.market_common_purchase) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability) · [Sell a reserve item](03-campaigns.md#m.campaign_resale) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Validate core membership](02-rosters.md#m.roster_line_ratio) · [Limit senior recruits](02-rosters.md#m.roster_deputies) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Resolve the five roster-update stages in order](03-campaigns.md#m.asset_roster_sequence)
 
-`m.asset_market_visit` · Source pp. 150
-
 <a id="m.campaign_resale"></a>
 
 #### Sell a reserve item
+
+`m.campaign_resale` · Source p. 150
 
 **When** — When visiting the market  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1324,11 +1314,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.campaign_resale` · Source pp. 150
-
 <a id="m.market_common_purchase"></a>
 
 #### Purchase list or common equipment
+
+`m.market_common_purchase` · Source pp. 150, 177
 
 **When** — In the post-battle market step  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1343,11 +1333,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability) · [Apply market permissions](02-rosters.md#m.campaign_market_access)
 
-`m.market_common_purchase` · Source pp. 150, 177
-
 <a id="m.campaign_availability"></a>
 
 #### Determine rare purchase ceiling
+
+`m.campaign_availability` · Source p. 150
 
 **When** — Once per visit during the asset-control market step  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1360,11 +1350,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Standing score](appendix-a-glossary.md#t.standing_score) · [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty)
 
-`m.campaign_availability` · Source pp. 150
-
 <a id="m.asset_noncash_benefits"></a>
 
 #### Collect qualifying noncash holding grants
+
+`m.asset_noncash_benefits` · Source pp. 150–151
 
 **When** — After the market visit, before distributing equipment.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1378,11 +1368,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Pay controlled income](03-campaigns.md#m.campaign_holding_income) · [Resolve the five roster-update stages in order](03-campaigns.md#m.asset_roster_sequence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.asset_noncash_benefits` · Source pp. 150, 151
-
 <a id="m.market_template_precedence"></a>
 
 #### Resolve competing item listings
+
+`m.market_template_precedence` · Source pp. 151, 211, 225
 
 **When** — When buying or valuing an item listed by both a founding list and market  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1393,11 +1383,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Equipment set](appendix-a-glossary.md#t.unit_loadout)
 
-`m.market_template_precedence` · Source pp. 151, 211, 225
-
 <a id="m.roster_alternate_set"></a>
 
 #### Select a configuration for battle
+
+`m.roster_alternate_set` · Source pp. 151, 211
 
 **When** — Before drawing a random crew  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1414,20 +1404,20 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Unit loadout membership](appendix-a-glossary.md#r.unit_loadout_membership) · [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample)
 
-`m.roster_alternate_set` · Source pp. 151, 211
-
 <a id="m.asset_freeze_rating"></a>
 
 #### Retain the prior rating until the final roster-update stage
+
+`m.asset_freeze_rating` · Source pp. 140, 150, 151
 
 **When** — During post-battle accounting up to and including the final roster-update stage.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Result** — Use the previous rating in every post-battle procedure until the last roster-update stage. Then recalculate from the current members’ values and record the new rating. A unit with multiple cards has the highest single card value on its roster entry.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 140 also describes including the costs of all alternative weapon sets in the side’s rating. Record the valuation interpretation if the two descriptions produce different totals.
+- Source p. 140 also describes including the costs of all alternative weapon sets in the side’s rating. Record the valuation interpretation if the two descriptions produce different totals.
 
 | Field | Value |
 | --- | --- |
@@ -1435,15 +1425,13 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 | postbattle step | 6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Maintain alternative equipment sets for one roster entry](03-campaigns.md#m.asset_parallel_cards) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Resolve the five roster-update stages in order](03-campaigns.md#m.asset_roster_sequence) · [Report campaign results and maintain the holdings ledger](03-campaigns.md#m.campaign_result_ledger) · [Roster rating](appendix-a-glossary.md#t.roster_value)
-
-`m.asset_freeze_rating` · Source pp. 140, 150, 151
 
 <a id="m.asset_scheduled_end"></a>
 
 #### End a finite asset campaign at its final scheduled contest deadline
+
+`m.asset_scheduled_end` · Source pp. 138, 141, 152
 
 **When** — When the time allocated to the final contest phase runs out.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1463,11 +1451,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Assign the five asset-campaign distinctions](03-campaigns.md#m.cycle_distinctions) · [Found a successor roster using selected prior members](03-campaigns.md#m.cycle_successor) · [Repeat a campaign cycle](04-moderated-play.md#m.campaign_repeat_phases)
 
-`m.asset_scheduled_end` · Source pp. 138, 141, 152
-
 <a id="m.cycle_distinctions"></a>
 
 #### Assign the five asset-campaign distinctions
+
+`m.cycle_distinctions` · Source pp. 152, 317
 
 **When** — When the asset campaign finishes and its results have been collected.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -1484,11 +1472,11 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Schedule the contest](03-campaigns.md#m.campaign_phase_clock) · [Carry the prior winner’s benefits into one successor campaign](04-moderated-play.md#m.cycle_successor_awards) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.cycle_distinctions` · Source pp. 152, 317
-
 <a id="m.cycle_successor"></a>
 
 #### Found a successor roster using selected prior members
+
+`m.cycle_successor` · Source pp. 152, 317
 
 **When** — After a completed campaign when the player elects to form a successor.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1509,8 +1497,6 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Validate core membership](02-rosters.md#m.roster_line_ratio) · [Limit senior recruits](02-rosters.md#m.roster_deputies) · [Carry the prior winner’s benefits into one successor campaign](04-moderated-play.md#m.cycle_successor_awards) · [Persistent improvement](appendix-a-glossary.md#t.unit_upgrade) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.cycle_successor` · Source pp. 152, 317
-
 **Procedures specified elsewhere**
 
 [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Build the tactical deck](06-encounters.md#m.card_deck) · [Choose a crew](06-encounters.md#m.crew_choose) · [Choose a stake in the active campaign phase](03-campaigns.md#m.campaign_stake_eligibility) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Draw a crew](06-encounters.md#m.crew_sample) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Maintain alternative equipment sets for one roster entry](03-campaigns.md#m.asset_parallel_cards) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Replace a challenge stake or select an ambush](03-campaigns.md#m.territory_challenge_override) · [Report campaign results and maintain the holdings ledger](03-campaigns.md#m.campaign_result_ledger) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Validate carried items](02-rosters.md#m.roster_slot_budget) · [Validate core membership](02-rosters.md#m.roster_line_ratio)
@@ -1519,15 +1505,17 @@ After play, settle wrap-up, control of the stake, encounter rewards and holding 
 
 ## Territory generation and benefits
 
-Apply benefits by category while the side controls the holding. If the owner qualifies for enhanced income, that entry replaces the ordinary income. Keep the ordinary recruit, equipment, standing and special entries unless the enhancement changes those categories too. An enhancement in a new category adds a benefit. Generated income and granted equipment have separate collection windows (p. 153).
+Apply benefits by category while the side controls the holding. If the owner qualifies for enhanced income, that entry replaces the ordinary income. Keep the ordinary recruit, equipment, standing and special entries unless the enhancement changes those categories too. An enhancement in a new category adds a benefit. Generated income and granted equipment have separate collection windows (Source p. 153).
 
-For example, each side’s protected home adds one standing while held and pays D6 × 10 at income collection. Use its separate recruitment roll after each battle. Another holding can change that roll. Check the individual holding entry for prerequisites, choice of beneficiary, frequency and what changes on loss of control (pp. 153–161).
+For example, each side’s protected home adds one standing while held and pays D6 × 10 at income collection. Use its separate recruitment roll after each battle. Another holding can change that roll. Check the individual holding entry for prerequisites, choice of beneficiary, frequency and what changes on loss of control (Source pp. 153–161).
 
 ### Specification
 
 <a id="m.holding_protected"></a>
 
 #### Protect the home asset
+
+`m.holding_protected` · Source p. 153
 
 **When** — When assigning a stake in the asset-control campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1536,11 +1524,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange)
 
-`m.holding_protected` · Source pp. 153
-
 <a id="m.holding_personalize"></a>
 
 #### Override holding benefits by category
+
+`m.holding_personalize` · Source p. 153
 
 **When** — When determining which benefits a controlled holding grants.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1551,11 +1539,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Pay controlled income](03-campaigns.md#m.campaign_holding_income) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Asset-control campaign](appendix-a-glossary.md#t.territory_series) · [Roster template](appendix-a-glossary.md#t.founding_list)
 
-`m.holding_personalize` · Source pp. 153
-
 <a id="m.territory_yield"></a>
 
 #### Resolve ordinary holding income using its active schedule
+
+`m.territory_yield` · Source pp. 153, 155, 157, 158, 159, 160, 161
 
 **When** — When collecting income after a battle, including the battle in which control was gained.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1568,11 +1556,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Currency](appendix-a-glossary.md#t.currency) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.territory_yield` · Source pp. 153, 155, 157, 158, 159, 160, 161
-
 <a id="m.holding_recruit"></a>
 
 #### Receive a holding recruit
+
+`m.holding_recruit` · Source pp. 153, 187
 
 **When** — When a controlled holding grants a recruit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1587,11 +1575,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Support member](appendix-a-glossary.md#t.support_member) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Validate core membership](02-rosters.md#m.roster_line_ratio)
 
-`m.holding_recruit` · Source pp. 153, 187
-
 <a id="m.holding_item"></a>
 
 #### Assign a holding-granted item
+
+`m.holding_item` · Source pp. 153, 187
 
 **When** — During post-battle duties after capturing a holding that grants equipment.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1600,11 +1588,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Resolve post-battle accounting](03-campaigns.md#m.campaign_wrap_order) · [Territory](appendix-a-glossary.md#t.territory) · [Enterprise](appendix-a-glossary.md#t.enterprise)
 
-`m.holding_item` · Source pp. 153, 187
-
 <a id="m.territory_optional_features"></a>
 
 #### Associate optional terrain hazards with the contested holding
+
+`m.territory_optional_features` · Source p. 154
 
 **When** — While choosing terrain for a battle over the selected holding.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1630,11 +1618,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Cross an open pit](01-battle.md#m.cross_pit) · [Apply darkness to a designated area](01-battle.md#m.terrain_local_darkness) · [Test an incapacitated unit in water](01-battle.md#m.water_casualty) · [Activate a compactor from outside its hazard area](01-battle.md#m.terrain_compactor_cycle) · [Resolve suction and entry into a turbine](01-battle.md#m.terrain_turbine_pull) · [Resolve exposure beside a spore patch](01-battle.md#m.terrain_spore_exposure) · [Apply a heated pit’s fall and sight modifiers](01-battle.md#m.terrain_furnace_crossing) · [Temporarily disable paired generators](01-battle.md#m.terrain_generator_switch) · [Activate a charging platform](01-battle.md#m.terrain_platform_charge) · [Resolve movement into a burned storage footprint](01-battle.md#m.terrain_fuel_storage_afterburn) · [Escape a trapping vat or a compaction pit](01-battle.md#m.terrain_trap_pit_escape) · [Redirect a scattering area marker toward a turbine](01-battle.md#m.terrain_turbine_scatter) · [Increase the detection roll near a luminous patch](01-battle.md#m.terrain_spore_detection) · [Test a hit against a fuel-storage feature](01-battle.md#m.terrain_fuel_storage_breach) · [Credit salvage when a unit climbs out of a vat](01-battle.md#m.terrain_vat_salvage)
 
-`m.territory_optional_features` · Source pp. 154
-
 <a id="m.territory_grant_traits"></a>
 
 #### Apply the same optional trait package to selected items
+
+`m.territory_grant_traits` · Source p. 155
 
 **When** — While the trait-grant holding is controlled.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1643,17 +1631,15 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Choice** — Choose any number of existing or later purchased attack items. Select ignition, radiation, seismic impact or shock. In enhanced use select two distinct options.
 
-**Result** — Every selected item gains the same choice or pair plus instability, with no purchase price. Remove these additions when control ends.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Every selected item gains the same choice or pair plus instability, with no purchase price. Remove these additions when control ends.
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Trait](appendix-a-glossary.md#t.trait) · [Equipment set](appendix-a-glossary.md#t.unit_loadout)
-
-`m.territory_grant_traits` · Source pp. 155
 
 <a id="m.territory_item_traits"></a>
 
 #### Grant a common trait selection to owned attack items
+
+`m.territory_item_traits` · Source p. 155
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1671,11 +1657,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Apply the same optional trait package to selected items](03-campaigns.md#m.territory_grant_traits)
 
-`m.territory_item_traits` · Source pp. 155
-
 <a id="m.territory_variable_donations"></a>
 
 #### Collect scaled donations
+
+`m.territory_variable_donations` · Source p. 155
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1693,11 +1679,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_variable_donations` · Source pp. 155
-
 <a id="m.holding_risky_income"></a>
 
 #### Choose income risk
+
+`m.holding_risky_income` · Source p. 155
 
 **When** — At income collection from the holding with a variable risk pool  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1712,11 +1698,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
 
-`m.holding_risky_income` · Source pp. 155
-
 <a id="m.territory_risky_salvage"></a>
 
 #### Choose a salvage risk before the income roll
+
+`m.territory_risky_salvage` · Source p. 155
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1734,11 +1720,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Choose income risk](03-campaigns.md#m.holding_risky_income)
 
-`m.territory_risky_salvage` · Source pp. 155
-
 <a id="m.territory_removal_income"></a>
 
 #### Collect income from roster deletions
+
+`m.territory_removal_income` · Source p. 155
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1756,11 +1742,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_removal_income` · Source pp. 155
-
 <a id="m.territory_composure_reroll"></a>
 
 #### Trade a composure retry for reduced hit accuracy
+
+`m.territory_composure_reroll` · Source p. 156
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1778,11 +1764,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Mark a unit that retries a failed composure check](03-campaigns.md#m.territory_composure_retry) · [Impose an encounter-long penalty through a controlled asset](01-battle.md#m.holding_impose_impairment)
 
-`m.territory_composure_reroll` · Source pp. 156
-
 <a id="m.territory_composure_retry"></a>
 
 #### Mark a unit that retries a failed composure check
+
+`m.territory_composure_retry` · Source p. 156
 
 **When** — Immediately following a failed composure check.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1795,11 +1781,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Composure](appendix-a-glossary.md#t.composure) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.territory_composure_retry` · Source pp. 156
-
 <a id="m.territory_contract_pair"></a>
 
 #### Recruit two equipped contract units before battle
+
+`m.territory_contract_pair` · Source p. 156
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1817,11 +1803,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit)
 
-`m.territory_contract_pair` · Source pp. 156
-
 <a id="m.holding_card_income"></a>
 
 #### Resolve suit-dependent income
+
+`m.holding_card_income` · Source p. 156
 
 **When** — When collecting income from the card-based holding  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1836,11 +1822,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Currency](appendix-a-glossary.md#t.currency) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.holding_card_income` · Source pp. 156
-
 <a id="m.territory_exclude_enemy"></a>
 
 #### Exclude a single opposing unit before play
+
+`m.territory_exclude_enemy` · Source p. 156
 
 **When** — At battle start with enhanced access to the suit-income holding.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1853,11 +1839,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.territory_exclude_enemy` · Source pp. 156
-
 <a id="m.territory_suit_income"></a>
 
 #### Draw a suit for income and optionally exclude an enemy
+
+`m.territory_suit_income` · Source p. 156
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1875,11 +1861,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve suit-dependent income](03-campaigns.md#m.holding_card_income) · [Exclude a single opposing unit before play](03-campaigns.md#m.territory_exclude_enemy)
 
-`m.territory_suit_income` · Source pp. 156
-
 <a id="m.territory_blackout"></a>
 
 #### Start darkness and check for power restoration
+
+`m.territory_blackout` · Source pp. 157, 328
 
 **When** — At the beginning of the priority phase before rolling, and at the start of each final phase before collective morale tests.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1894,11 +1880,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Round](appendix-a-glossary.md#t.round) · [Battlefield environment](appendix-a-glossary.md#t.environment_mode)
 
-`m.territory_blackout` · Source pp. 157, 328
-
 <a id="m.territory_power_control"></a>
 
 #### Temporarily switch off battlefield lighting
+
+`m.territory_power_control` · Source p. 157
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1916,11 +1902,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Start darkness and check for power restoration](03-campaigns.md#m.territory_blackout)
 
-`m.territory_power_control` · Source pp. 157
-
 <a id="m.territory_assign_captives"></a>
 
 #### Keep assigned captives with a work site when control changes
+
+`m.territory_assign_captives` · Source p. 157
 
 **When** — When the holding owner chooses captive labour in place of selling captives.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1933,11 +1919,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Custody record](appendix-a-glossary.md#t.custody_record) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_assign_captives` · Source pp. 157
-
 <a id="m.territory_captive_work"></a>
 
 #### Generate additional income from assigned captives
+
+`m.territory_captive_work` · Source p. 157
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1955,11 +1941,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield) · [Keep assigned captives with a work site when control changes](03-campaigns.md#m.territory_assign_captives)
 
-`m.territory_captive_work` · Source pp. 157
-
 <a id="m.territory_linked_distribution"></a>
 
 #### Increase a distribution payment when a related holding is present
+
+`m.territory_linked_distribution` · Source p. 157
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -1977,11 +1963,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_linked_distribution` · Source pp. 157
-
 <a id="m.territory_arrival_point"></a>
 
 #### Deploy reserved crew members around a nominated ground point
+
+`m.territory_arrival_point` · Source p. 158
 
 **When** — Before ordinary deployment and at the end of the first round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -1994,11 +1980,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Position](appendix-a-glossary.md#t.position) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.territory_arrival_point` · Source pp. 158
-
 <a id="m.territory_delayed_deployment"></a>
 
 #### Set crew members aside for a first-round group arrival
+
+`m.territory_delayed_deployment` · Source p. 158
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2016,11 +2002,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Deploy reserved crew members around a nominated ground point](03-campaigns.md#m.territory_arrival_point)
 
-`m.territory_delayed_deployment` · Source pp. 158
-
 <a id="m.territory_guided_salvage"></a>
 
 #### Collect salvage using attached guides
+
+`m.territory_guided_salvage` · Source p. 158
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2038,11 +2024,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_guided_salvage` · Source pp. 158
-
 <a id="m.territory_ignition_supply"></a>
 
 #### Grant incendiary thrown items and reroll supply checks
+
+`m.territory_ignition_supply` · Source p. 158
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2060,11 +2046,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Assign a holding-granted item](03-campaigns.md#m.holding_item) · [Offer a supply reroll on an ignition item](03-campaigns.md#m.territory_supply_retry)
 
-`m.territory_ignition_supply` · Source pp. 158
-
 <a id="m.territory_supply_retry"></a>
 
 #### Offer a supply reroll on an ignition item
+
+`m.territory_supply_retry` · Source p. 158
 
 **When** — When any roster member takes a supply check for a burning-trait item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2075,11 +2061,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Supply check](appendix-a-glossary.md#t.supply_check) · [Trait](appendix-a-glossary.md#t.trait)
 
-`m.territory_supply_retry` · Source pp. 158
-
 <a id="m.territory_salvage_absence"></a>
 
 #### Collect salvage with a chance of one battle absence
+
+`m.territory_salvage_absence` · Source p. 158
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2097,11 +2083,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_salvage_absence` · Source pp. 158
-
 <a id="m.territory_medical_support"></a>
 
 #### Recruit a medical support member
+
+`m.territory_medical_support` · Source p. 158
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2119,11 +2105,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit)
 
-`m.territory_medical_support` · Source pp. 158
-
 <a id="m.territory_protected_home"></a>
 
 #### Collect home income and test for a new recruit
+
+`m.territory_protected_home` · Source p. 159
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2141,11 +2127,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield) · [Test for one free roster member after a battle](03-campaigns.md#m.territory_recruit_roll) · [Protect the home asset](03-campaigns.md#m.holding_protected)
 
-`m.territory_protected_home` · Source pp. 159
-
 <a id="m.territory_recruit_roll"></a>
 
 #### Test for one free roster member after a battle
+
+`m.territory_recruit_roll` · Source p. 159
 
 **When** — After each battle if the holding grants a recruit roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2160,11 +2146,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit) · [Trainee](appendix-a-glossary.md#t.trainee) · [Line member](appendix-a-glossary.md#t.line_member)
 
-`m.territory_recruit_roll` · Source pp. 159
-
 <a id="m.territory_secondary_recruit"></a>
 
 #### Collect production income and enable an extra recruit roll
+
+`m.territory_secondary_recruit` · Source p. 159
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2182,11 +2168,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield) · [Test for one free roster member after a battle](03-campaigns.md#m.territory_recruit_roll)
 
-`m.territory_secondary_recruit` · Source pp. 159
-
 <a id="m.territory_gas_supply"></a>
 
 #### Grant temporary gas-effect thrown items
+
+`m.territory_gas_supply` · Source p. 159
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2204,11 +2190,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Assign a holding-granted item](03-campaigns.md#m.holding_item)
 
-`m.territory_gas_supply` · Source pp. 159
-
 <a id="m.territory_linked_production"></a>
 
 #### Double a linked production multiplier
+
+`m.territory_linked_production` · Source p. 159
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2226,11 +2212,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield)
 
-`m.territory_linked_production` · Source pp. 159
-
 <a id="m.territory_chemical_market"></a>
 
 #### Treat specified supplies as ordinary market goods
+
+`m.territory_chemical_market` · Source pp. 159–160
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2248,11 +2234,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Set market availability and enhanced purchase price](03-campaigns.md#m.territory_chemical_price)
 
-`m.territory_chemical_market` · Source pp. 159, 160
-
 <a id="m.territory_chemical_price"></a>
 
 #### Set market availability and enhanced purchase price
+
+`m.territory_chemical_price` · Source pp. 159–160
 
 **When** — When determining availability and price for a purchase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2265,11 +2251,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Market entry](appendix-a-glossary.md#t.market_offer) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.territory_chemical_price` · Source pp. 159, 160
-
 <a id="m.territory_injury_care"></a>
 
 #### Reroll or remove a lasting injury
+
+`m.territory_injury_care` · Source p. 160
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2287,11 +2273,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Select a single injury-care intervention](03-campaigns.md#m.territory_injury_choice)
 
-`m.territory_injury_care` · Source pp. 160
-
 <a id="m.territory_injury_choice"></a>
 
 #### Select a single injury-care intervention
+
+`m.territory_injury_choice` · Source p. 160
 
 **When** — During post-battle resolution.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2304,11 +2290,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Lasting injury result](appendix-a-glossary.md#t.persistent_outcome) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
 
-`m.territory_injury_choice` · Source pp. 160
-
 <a id="m.territory_bargain"></a>
 
 #### Acquire a discounted item through one command action
+
+`m.territory_bargain` · Source p. 160
 
 **When** — During post-battle actions.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2323,11 +2309,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Market entry](appendix-a-glossary.md#t.market_offer) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.territory_bargain` · Source pp. 160
-
 <a id="m.territory_discount_market"></a>
 
 #### Bargain for a single discounted item
+
+`m.territory_discount_market` · Source p. 160
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2345,11 +2331,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield) · [Acquire a discounted item through one command action](03-campaigns.md#m.territory_bargain)
 
-`m.territory_discount_market` · Source pp. 160
-
 <a id="m.territory_priority_payment"></a>
 
 #### Settle a paid opening priority benefit
+
+`m.territory_priority_payment` · Source p. 160
 
 **When** — Before a battle involving the enhanced holder or a paying campaign side.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2362,11 +2348,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Currency](appendix-a-glossary.md#t.currency) · [Round](appendix-a-glossary.md#t.round)
 
-`m.territory_priority_payment` · Source pp. 160
-
 <a id="m.territory_priority_trade"></a>
 
 #### Buy or grant opening priority
+
+`m.territory_priority_trade` · Source p. 160
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2384,11 +2370,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Resolve ordinary holding income using its active schedule](03-campaigns.md#m.territory_yield) · [Settle a paid opening priority benefit](03-campaigns.md#m.territory_priority_payment)
 
-`m.territory_priority_trade` · Source pp. 160
-
 <a id="m.territory_edge_entry"></a>
 
 #### Bring a reserve group through one of two edge entrances
+
+`m.territory_edge_entry` · Source p. 161
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2406,11 +2392,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Place entrances and roll for grouped reserves](03-campaigns.md#m.territory_edge_reserve)
 
-`m.territory_edge_entry` · Source pp. 161
-
 <a id="m.territory_edge_reserve"></a>
 
 #### Place entrances and roll for grouped reserves
+
+`m.territory_edge_reserve` · Source p. 161
 
 **When** — Set groups aside before deployment. Test in each priority phase until they arrive.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2421,17 +2407,15 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Check** — Roll D6; four or better brings the group on this turn.
 
-**Result** — The group may activate together and must enter through one of the entrances. A crew member that never arrives does not participate. The enhanced text requires declaring group membership before battle but does not give subgroup capacities or whether separate arrival rolls are required.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The group may activate together and must enter through one of the entrances. A crew member that never arrives does not participate. The enhanced text requires declaring group membership before battle but does not give subgroup capacities or whether separate arrival rolls are required.
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Reserve pool](appendix-a-glossary.md#t.reserve_pool) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Round](appendix-a-glossary.md#t.round)
-
-`m.territory_edge_reserve` · Source pp. 161
 
 <a id="m.territory_challenge_override"></a>
 
 #### Replace a challenge stake or select an ambush
+
+`m.territory_challenge_override` · Source p. 161
 
 **When** — When the holder receives a challenge.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2446,11 +2430,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Commander](appendix-a-glossary.md#t.commander) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.territory_challenge_override` · Source pp. 161
-
 <a id="m.territory_stake_override"></a>
 
 #### Change the stake or substitute an ambush when challenged
+
+`m.territory_stake_override` · Source p. 161
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2468,11 +2452,11 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Replace a challenge stake or select an ambush](03-campaigns.md#m.territory_challenge_override)
 
-`m.territory_stake_override` · Source pp. 161
-
 <a id="m.territory_supply_support"></a>
 
 #### Recruit a supply support member
+
+`m.territory_supply_support` · Source p. 161
 
 **When** — Apply each benefit in its own window while the side holds this asset.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2490,8 +2474,6 @@ For example, each side’s protected home adds one standing while held and pays 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Override holding benefits by category](03-campaigns.md#m.holding_personalize) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit)
 
-`m.territory_supply_support` · Source pp. 161
-
 **Procedures specified elsewhere**
 
 [Assign a contested asset](03-campaigns.md#m.campaign_contested_stake) · [Impose an encounter-long penalty through a controlled asset](01-battle.md#m.holding_impose_impairment) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange)
@@ -2500,15 +2482,17 @@ For example, each side’s protected home adds one standing while held and pays 
 
 ## Alignment campaign foundation and cycles
 
-Found each roster with 1,000 currency, record its classification and deal it two enterprises. For an ordinary deck, shuffle all clubs and hearts and reserve the undealt cards for expansion. Deal each enterprise as a distinct stake. The opening phase lasts up to three campaign weeks and can finish early when the pool empties. Discard unclaimed enterprises when expansion ends. The timetable places one week of downtime before a final contest of at least three weeks (pp. 162–168).
+Found each roster with 1,000 currency, record its classification and deal it two enterprises. For an ordinary deck, shuffle all clubs and hearts and reserve the undealt cards for expansion. Deal each enterprise as a distinct stake. The opening phase lasts up to three campaign weeks and can finish early when the pool empties. Discard unclaimed enterprises when expansion ends. The timetable places one week of downtime before a final contest of at least three weeks (Source pp. 162–168).
 
-Classification controls ordinary market access, alliances and what a side can do with a captive. When a side changes class, deduct three standing, remove its old class benefits and determine its new benefits from the reduced score. Check restrictions on changing class for the chosen roster (pp. 163–168, 179).
+Classification controls ordinary market access, alliances and what a side can do with a captive. When a side changes class, deduct three standing, remove its old class benefits and determine its new benefits from the reduced score. Check restrictions on changing class for the chosen roster (Source pp. 163–168, 179).
 
 ### Specification
 
 <a id="m.enterprise_initial_deal"></a>
 
 #### Distribute two enterprises per side from the opening deck
+
+`m.enterprise_initial_deal` · Source pp. 162, 165
 
 **When** — At setup after fixing dates and founding all rosters.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -2521,11 +2505,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Side](appendix-a-glossary.md#t.side) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.enterprise_initial_deal` · Source pp. 162, 165
-
 <a id="m.enterprise_stake_result"></a>
 
 #### Award contested enterprise control after the result
+
+`m.enterprise_stake_result` · Source pp. 162, 167, 168
 
 **When** — After a contested battle.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -2536,11 +2520,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Reserve an unclaimed stake, issue another challenge or decline](03-campaigns.md#m.enterprise_challenge) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership)
 
-`m.enterprise_stake_result` · Source pp. 162, 167, 168
-
 <a id="m.enterprise_result_report"></a>
 
 #### Maintain the enterprise-campaign results ledger
+
+`m.enterprise_result_report` · Source pp. 162, 164, 166, 168
 
 **When** — At founding and after each battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2553,11 +2537,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Side classification](appendix-a-glossary.md#t.alignment_record)
 
-`m.enterprise_result_report` · Source pp. 162, 164, 166, 168
-
 <a id="m.enterprise_alignment"></a>
 
 #### Record initial classification and permitted switches
+
+`m.enterprise_alignment` · Source pp. 162, 163, 166
 
 **When** — At campaign founding and before any proposed change.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2566,15 +2550,15 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Choice** — Declare one of the classifications allowed by the roster template. Enter it alongside the standing score.
 
-**Result** — The six standard rosters and the hybrid roster on page 132 may start on either side and may switch. The rosters on pages 122 and 125 must start and stay in class two. The configurable roster on page 109 starts in class one and may switch. The patrol roster on page 113 must start and stay in class one.
+**Result** — The six standard rosters and the hybrid roster on Source p. 132 may start on either side and may switch. The rosters on Source pp. 122 and 125 must start and stay in class two. The configurable roster on Source p. 109 starts in class one and may switch. The patrol roster on Source p. 113 must start and stay in class one.
 
 **Related rules** — [Side classification](appendix-a-glossary.md#t.alignment_record) · [Change side classification](03-campaigns.md#m.campaign_class_switch)
-
-`m.enterprise_alignment` · Source pp. 162, 163, 166
 
 <a id="m.enterprise_roster_records"></a>
 
 #### Initialize a two-market campaign roster and member cards
+
+`m.enterprise_roster_records` · Source pp. 162, 163, 166
 
 **When** — At campaign founding.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2587,11 +2571,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Record initial classification and permitted switches](03-campaigns.md#m.enterprise_alignment) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.enterprise_roster_records` · Source pp. 162, 163, 166
-
 <a id="m.enterprise_hire_class"></a>
 
 #### Enforce classification when recruiting and fielding members
+
+`m.enterprise_hire_class` · Source p. 163
 
 **When** — When hiring or fielding units.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2604,11 +2588,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Side classification](appendix-a-glossary.md#t.alignment_record) · [Support member](appendix-a-glossary.md#t.support_member) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire)
 
-`m.enterprise_hire_class` · Source pp. 163
-
 <a id="m.enterprise_class_rights"></a>
 
 #### Apply class-specific market, alliance and custody rights
+
+`m.enterprise_class_rights` · Source pp. 163, 172, 179
 
 **When** — While a side has the indicated classification.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2619,11 +2603,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Apply market permissions](02-rosters.md#m.campaign_market_access) · [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Redeem an opposing unit’s value](03-campaigns.md#m.market_class_bounty) · [External partnership](appendix-a-glossary.md#t.partnership) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.enterprise_class_rights` · Source pp. 163, 172, 179
-
 <a id="m.market_custody_disposition"></a>
 
 #### Resolve two-market options for a held unit
+
+`m.market_custody_disposition` · Source pp. 163, 172, 176, 179
 
 **When** — After an owner declines a rescue or a rescue attempt fails; redemption or disposal occurs in that battle’s post-battle sequence.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2634,20 +2618,18 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Result** — A classification-one holder may redeem a classification-two captive. A classification-two holder may dispose of or, where it has a sacrifice rule, sacrifice a captive of either class. A third party that can trade with the holder can receive custody by agreement after a failed rescue. A transfer to another holder keeps the unit unavailable to its owner.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The summary also allows a third-party trade after a declined rescue. The detailed transfer paragraph specifies a failed attempt. Record the chosen reading when there was only a decline. An eligible owner return by agreement remains available at any time. If still held, the owner may elect rescue at the next meeting.
 - For two-market trades, a classification-one holder may trade captives with another classification-one side and may not trade a captive back to a classification-two owner. A classification-two holder can trade with either class. The receiving side must be eligible for the transfer.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Redeem an opposing unit’s value](03-campaigns.md#m.market_class_bounty) · [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights)
-
-`m.market_custody_disposition` · Source pp. 163, 172, 176, 179
 
 <a id="m.campaign_class_switch"></a>
 
 #### Change side classification
+
+`m.campaign_class_switch` · Source pp. 163, 179
 
 **When** — Between battles or when an incompatible objective is exposed  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2664,11 +2646,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Two market side](appendix-a-glossary.md#r.two_market_side) · [Resolve partnership strain](04-moderated-play.md#m.campaign_partner_test) · [Support member](appendix-a-glossary.md#t.support_member) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Recompute benefits on switching](03-campaigns.md#m.market_class_reset)
 
-`m.campaign_class_switch` · Source pp. 163, 179
-
 <a id="m.mission_conflict"></a>
 
 #### Test a conflicting objective claim
+
+`m.mission_conflict` · Source pp. 163, 174, 175, 181
 
 **When** — At the second post-battle step of the two-market campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2688,11 +2670,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Change side classification](03-campaigns.md#m.campaign_class_switch) · [Recompute benefits on switching](03-campaigns.md#m.market_class_reset) · [Side classification](appendix-a-glossary.md#t.alignment_record)
 
-`m.mission_conflict` · Source pp. 163, 174, 175, 181
-
 <a id="m.market_class_reset"></a>
 
 #### Recompute benefits on switching
+
+`m.market_class_reset` · Source pp. 163, 179
 
 **When** — Immediately on changing classification  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2703,11 +2685,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Change side classification](03-campaigns.md#m.campaign_class_switch) · [Two market side](appendix-a-glossary.md#r.two_market_side) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.market_class_reset` · Source pp. 163, 179
-
 <a id="m.enterprise_combined_stakes"></a>
 
 #### Choose a stake in an optionally combined campaign
+
+`m.enterprise_combined_stakes` · Source pp. 162, 164, 167, 168
 
 **When** — When setting up the campaign and when issuing or accepting a challenge.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -2720,28 +2702,26 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Reserve an unclaimed stake, issue another challenge or decline](03-campaigns.md#m.enterprise_challenge) · [Territory](appendix-a-glossary.md#t.territory) · [Enterprise](appendix-a-glossary.md#t.enterprise)
 
-`m.enterprise_combined_stakes` · Source pp. 162, 164, 167, 168
-
 <a id="m.enterprise_phase_transition"></a>
 
 #### Advance enterprise phases and discard unclaimed stakes
+
+`m.enterprise_phase_transition` · Source pp. 165, 167, 168
 
 **When** — At a campaign-week boundary, or when the final unclaimed enterprise is taken during expansion.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
 **Applies when** — The two-market campaign is in use.
 
-**Result** — Schedule six active campaign weeks around one downtime week. A campaign week need not equal seven days; agree on its real duration and announce the dates. Expansion can end immediately on exhausting the pool and cannot exceed three campaign weeks. At its deadline remove remaining unclaimed enterprises. After one downtime week move to the contest phase for at least three campaign weeks. Use the campaign’s chosen ending date.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Schedule six active campaign weeks around one downtime week. A campaign week need not equal seven days; agree on its real duration and announce the dates. Expansion can end immediately on exhausting the pool and cannot exceed three campaign weeks. At its deadline remove remaining unclaimed enterprises. After one downtime week move to the contest phase for at least three campaign weeks. Use the campaign’s chosen ending date.
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-`m.enterprise_phase_transition` · Source pp. 165, 167, 168
 
 <a id="m.enterprise_end_date"></a>
 
 #### Close the finite two-market campaign and optionally extend its phases
+
+`m.enterprise_end_date` · Source pp. 165, 167, 180
 
 **When** — When the allotted time for the final active phase runs out.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2750,7 +2730,7 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Result** — Close the campaign at the chosen deadline. Determine personal distinctions from the final results before totaling the classifications. To extend this format beyond its ordinary seven campaign weeks the organizers and participants may increase phase lengths.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The closing paragraph uses a phase name from the asset-control campaign. Use the two-market campaign’s scheduled final contest. The separate successor option uses a normally funded fresh roster with the indicated returning members.
 
@@ -2760,15 +2740,13 @@ Classification controls ordinary market access, alliances and what a side can do
 | ordinary phase lengths | 3, 1, 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Advance enterprise phases and discard unclaimed stakes](03-campaigns.md#m.enterprise_phase_transition) · [Assign five individual distinctions and tally the classifications](03-campaigns.md#m.enterprise_final_awards) · [Found a successor roster using selected prior members](03-campaigns.md#m.cycle_successor)
-
-`m.enterprise_end_date` · Source pp. 165, 167, 180
 
 <a id="m.enterprise_challenge"></a>
 
 #### Reserve an unclaimed stake, issue another challenge or decline
+
+`m.enterprise_challenge` · Source pp. 167–168
 
 **When** — During the active campaign weeks.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2781,11 +2759,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Choose a stake in an optionally combined campaign](03-campaigns.md#m.enterprise_combined_stakes) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.enterprise_challenge` · Source pp. 167, 168
-
 <a id="m.enterprise_break_window"></a>
 
 #### Resolve the phase-name conflict at downtime
+
+`m.enterprise_break_window` · Source pp. 167–168
 
 **When** — During campaign downtime after the preceding battle’s settlement.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -2794,17 +2772,15 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Choice** — Record whether the campaign follows the printed phase sequence or the contradictory timing sentence.
 
-**Result** — The phase sequence puts downtime after expansion, before the contest phase. The specific effects paragraph instead names the end of the contest phase. At the chosen window clear recovery, promote trainees with at least five advancements without changing value or characteristics, then spend a nonbankable 250 recruitment grant with optional reserve top-up. Optional moderator-run side battles follow these effects, yield experience and lasting injuries, and ordinarily give no income, standing or holdings. The moderator chooses a special reward for the victors.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — The phase sequence puts downtime after expansion, before the contest phase. The specific effects paragraph instead names the end of the contest phase. At the chosen window clear recovery, promote trainees with at least five advancements without changing value or characteristics, then spend a nonbankable 250 recruitment grant with optional reserve top-up. Optional moderator-run side battles follow these effects, yield experience and lasting injuries, and ordinarily give no income, standing or holdings. The moderator chooses a special reward for the victors.
 
 **Related rules** — [Promote an experienced trainee](03-campaigns.md#m.campaign_certify_trainee) · [Spend the recruitment grant](03-campaigns.md#m.campaign_downtime_grant) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-`m.enterprise_break_window` · Source pp. 167, 168
 
 <a id="m.enterprise_battle_report"></a>
 
 #### Report ordinary removals and separately tally opposing-class commanders
+
+`m.enterprise_battle_report` · Source pp. 168, 178, 180
 
 **When** — After completing the roster update, at step eight.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2815,11 +2791,11 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Maintain the enterprise-campaign results ledger](03-campaigns.md#m.enterprise_result_report) · [Assign five individual distinctions and tally the classifications](03-campaigns.md#m.enterprise_final_awards) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.enterprise_battle_report` · Source pp. 168, 178, 180
-
 <a id="m.market_chosen_upgrade"></a>
 
 #### Purchase a chosen improvement under the reset-based campaign rules
+
+`m.market_chosen_upgrade` · Source pp. 94, 168, 169, 170, 204
 
 **When** — At pre-battle advancement in the two-market or faction-conflict campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2839,8 +2815,6 @@ Classification controls ordinary market access, alliances and what a side can do
 
 **Related rules** — [Apply an explicit line-member purchase permission](03-campaigns.md#m.qualified_line_purchase) · [Look up chosen advancement cost and value](03-campaigns.md#m.upgrade_price_table) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Campaign unit balance](appendix-a-glossary.md#r.campaign_unit_balance) · [Two-market campaign](appendix-a-glossary.md#t.classification_series)
 
-`m.market_chosen_upgrade` · Source pp. 94, 168, 169, 170, 204
-
 **Procedures specified elsewhere**
 
 [Allocate founding funds](02-rosters.md#m.roster_budget) · [Apply an explicit line-member purchase permission](03-campaigns.md#m.qualified_line_purchase) · [Assign five individual distinctions and tally the classifications](03-campaigns.md#m.enterprise_final_awards) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Award return-to-action experience](03-campaigns.md#m.campaign_experience_rally) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Promote an experienced trainee](03-campaigns.md#m.campaign_certify_trainee) · [Resolve who may declare a side-objective claim](03-campaigns.md#m.enterprise_objective_claim) · [Run an optional battle after applying break effects](03-campaigns.md#m.campaign_downtime_battle) · [Spend the recruitment grant](03-campaigns.md#m.campaign_downtime_grant) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability)
@@ -2849,15 +2823,17 @@ Classification controls ordinary market access, alliances and what a side can do
 
 ## Alignment campaign advancement, injury and capture
 
-Use the advancement table for the member’s role. An ordinary line member who qualifies on six experience rolls 2D6 and resets the whole balance to zero. A member on eight therefore keeps zero in this campaign. Record injury effects separately from roster value. The floor can prevent further deterioration of a characteristic (pp. 169–171).
+Use the advancement table for the member’s role. An ordinary line member who qualifies on six experience rolls 2D6 and resets the whole balance to zero. A member on eight therefore keeps zero in this campaign. Record injury effects separately from roster value. The floor can prevent further deterioration of a characteristic (Source pp. 169–171).
 
-If only one side remains after wrap-up, add opposing removals and one per specialist contractor to 2D6. Custody succeeds on 11+. Draw from eligible opposing casualties after removing the critical-injury and immediate-death cards. Record the captor and offer the applicable rescue opportunity before a final disposition. Classification determines the available claims and trades (p. 172).
+If only one side remains after wrap-up, add opposing removals and one per specialist contractor to 2D6. Custody succeeds on 11+. Draw from eligible opposing casualties after removing the critical-injury and immediate-death cards. Record the captor and offer the applicable rescue opportunity before a final disposition. Classification determines the available claims and trades (Source p. 172).
 
 ### Specification
 
 <a id="m.line_upgrade_reset"></a>
 
 #### Set the line member’s remaining experience
+
+`m.line_upgrade_reset` · Source pp. 169, 170, 204, 205
 
 **When** — On reaching six experience in either the two-market or changing-resource campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2874,11 +2850,11 @@ If only one side remains after wrap-up, add opposing removals and one per specia
 
 **Related rules** — [Resolve automatic line-member progress](03-campaigns.md#m.campaign_line_upgrade) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access)
 
-`m.line_upgrade_reset` · Source pp. 169, 170, 204, 205
-
 <a id="m.market_injury_floors"></a>
 
 #### Apply the injury floors without loss of unit value
+
+`m.market_injury_floors` · Source pp. 171, 206
 
 **When** — Immediately after a lasting injury gives a permanent rating penalty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2893,11 +2869,11 @@ If only one side remains after wrap-up, add opposing removals and one per specia
 
 **Related rules** — [Apply permanent statistic floors](03-campaigns.md#m.injury_persistent_bounds) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Attack count](appendix-a-glossary.md#t.attack_count)
 
-`m.market_injury_floors` · Source pp. 171, 206
-
 <a id="m.market_custody_check"></a>
 
 #### Check two-market custody after a sole-side finish
+
+`m.market_custody_check` · Source p. 172
 
 **When** — At battle end after wrap-up casualties are known.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2914,11 +2890,11 @@ If only one side remains after wrap-up, add opposing removals and one per specia
 
 **Related rules** — [Check for a captive](03-campaigns.md#m.custody_check) · [Resolve binding at battle end](01-battle.md#m.binding_wrap) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Custody parties](appendix-a-glossary.md#r.custody_parties)
 
-`m.market_custody_check` · Source pp. 172
-
 <a id="m.market_class_bounty"></a>
 
 #### Redeem an opposing unit’s value
+
+`m.market_class_bounty` · Source pp. 10, 172, 176, 179
 
 **When** — During the corresponding post-battle duty  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -2934,8 +2910,6 @@ If only one side remains after wrap-up, add opposing removals and one per specia
 - For a captive, the owner must first have had the chance to rescue. Apply only the largest eligible increase.
 
 **Related rules** — [Two market side](appendix-a-glossary.md#r.two_market_side) · [Custody parties](appendix-a-glossary.md#r.custody_parties) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve two-market options for a held unit](03-campaigns.md#m.market_custody_disposition)
-
-`m.market_class_bounty` · Source pp. 10, 172, 176, 179
 
 **Procedures specified elsewhere**
 
@@ -2959,13 +2933,15 @@ Both participants follow these nine steps together. [Enterprise pre-battle seque
 
 During play, claim an objective when its condition is met. A binding claim can trigger a classification check at settlement even if the claimant loses the encounter. [Resolve an objective claim](#m.enterprise_objective_claim "Book page")
 
-Resolve wrap-up, classification checks, enterprise control, encounter rewards, enterprise income, individual duties, roster updates and reporting in that order. Recalculate standing benefits as thresholds change. For example, falling from ten standing to nine removes the ten-point class benefit while leaving the five-point benefit available (pp. 175–180).
+Resolve wrap-up, classification checks, enterprise control, encounter rewards, enterprise income, individual duties, roster updates and reporting in that order. Recalculate standing benefits as thresholds change. For example, falling from ten standing to nine removes the ten-point class benefit while leaving the five-point benefit available (Source pp. 175–180).
 
 ### Specification
 
 <a id="m.enterprise_pre_sequence"></a>
 
 #### Run the nine pre-battle steps for an enterprise stake
+
+`m.enterprise_pre_sequence` · Source pp. 167, 173, 174
 
 **When** — Before an enterprise campaign battle, while both participants are present.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -2985,11 +2961,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Reserve an unclaimed stake, issue another challenge or decline](03-campaigns.md#m.enterprise_challenge) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Order improvements and temporary hires](03-campaigns.md#m.asset_buying_priority) · [Optionally refresh rating after improvements and hires](03-campaigns.md#m.asset_editorial_rating) · [Purchase a chosen improvement under the reset-based campaign rules](03-campaigns.md#m.market_chosen_upgrade) · [Roll for the two-market encounter](03-campaigns.md#m.enterprise_encounter_table) · [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Declare ownership and standing benefits for this battle](03-campaigns.md#m.enterprise_announce_benefits) · [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy on opposite halves](06-encounters.md#m.deploy_halves) · [Deploy in opposing tile zones](06-encounters.md#m.tile_deploy)
 
-`m.enterprise_pre_sequence` · Source pp. 167, 173, 174
-
 <a id="m.enterprise_encounter_table"></a>
 
 #### Roll for the two-market encounter
+
+`m.enterprise_encounter_table` · Source pp. 173, 331, 333, 336, 338, 339, 340
 
 **When** — During the third pre-battle step when no exception determines the encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3012,11 +2988,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Agree on the board format or resolve a disagreement](03-campaigns.md#m.asset_board_choice) · [Assign attacking and defending sides by campaign phase](03-campaigns.md#m.asset_scenario_roles) · [Replace a challenge stake or select an ambush](03-campaigns.md#m.territory_challenge_override) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Use the home-side side morale die](06-encounters.md#m.home_cohesion) · [Improve home-side rallying](06-encounters.md#m.home_rally) · [Select the crews for a four-object raid](06-encounters.md#m.raid_initial_crews) · [Set up a five-tile cross and select crews](06-encounters.md#m.cross_ambush_setup) · [Grant a first-round activation lead](06-encounters.md#m.ambush_start) · [Choose and draw crews on a six-tile board](06-encounters.md#m.tile_raider_setup) · [Draw two crews and reserve the remaining units](06-encounters.md#m.border_crews) · [Prepare opposed crews on six tiles](06-encounters.md#m.guarded_setup)
 
-`m.enterprise_encounter_table` · Source pp. 173, 331, 333, 336, 338, 339, 340
-
 <a id="m.enterprise_objective_claim"></a>
 
 #### Resolve who may declare a side-objective claim
+
+`m.enterprise_objective_claim` · Source pp. 174, 181
 
 **When** — At any point during the battle when an objective card’s criteria have been met.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3025,7 +3001,7 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Declare the claim by taking the card and identifying it as claimed. A claim is binding. For a qualifying claim by the other participant, apply the agreed source reading before assigning the reward.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The two passages disagree about a claim by the participant who did not draw the card.
 
@@ -3034,15 +3010,13 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 | claim readings | either participant, drawer only |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Participant](appendix-a-glossary.md#t.participant)
-
-`m.enterprise_objective_claim` · Source pp. 174, 181
 
 <a id="m.mission_deal"></a>
 
 #### Deal classified side objectives
+
+`m.mission_deal` · Source pp. 174, 175, 181
 
 **When** — At the fourth pre-battle step in the two-market campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3051,20 +3025,18 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Each participant draws three side-objective cards, reads the cards under the selected visibility interpretation, then leaves them face down beside the board. Apply board-setup effects at the board step. During the battle claim only when the relevant card condition is met. A declared claim cannot be withdrawn.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 174 directs both participants to read each card, while page 181 describes reading their own cards. Keep the chosen visibility interpretation explicit. Page 174 permits either participant to claim, while page 181 expressly names the drawer.
+- Source p. 174 directs both participants to read each card, while Source p. 181 describes reading their own cards. Keep the chosen visibility interpretation explicit. Source p. 174 permits either participant to claim, while Source p. 181 expressly names the drawer.
 - Using other private-objective systems alongside these cards is discouraged.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict)
-
-`m.mission_deal` · Source pp. 174, 175, 181
 
 <a id="m.enterprise_announce_benefits"></a>
 
 #### Declare ownership and standing benefits for this battle
+
+`m.enterprise_announce_benefits` · Source p. 174
 
 **When** — After selecting crews and before preparing tactical cards.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3075,11 +3047,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Determine cumulative benefits at all six standing bands](03-campaigns.md#m.enterprise_standing_benefits) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Run the nine pre-battle steps for an enterprise stake](03-campaigns.md#m.enterprise_pre_sequence)
 
-`m.enterprise_announce_benefits` · Source pp. 174
-
 <a id="m.enterprise_post_sequence"></a>
 
 #### Run the eight two-market post-battle steps
+
+`m.enterprise_post_sequence` · Source pp. 175–178
 
 **When** — After a battle in the two-market campaign, with both participants present.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3095,11 +3067,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Resolve end events and use the two-market custody check](03-campaigns.md#m.enterprise_wrap_events) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result) · [Collect encounter rewards before enterprise income](03-campaigns.md#m.enterprise_scenario_rewards) · [Collect income from all currently controlled enterprises](03-campaigns.md#m.enterprise_income) · [Assign one eligible post-battle duty per senior member](03-campaigns.md#m.enterprise_duty_access) · [Run the five roster-update substeps in the two-market campaign](03-campaigns.md#m.enterprise_roster_sequence) · [Report ordinary removals and separately tally opposing-class commanders](03-campaigns.md#m.enterprise_battle_report)
 
-`m.enterprise_post_sequence` · Source pp. 175, 176, 177, 178
-
 <a id="m.enterprise_wrap_events"></a>
 
 #### Resolve end events and use the two-market custody check
+
+`m.enterprise_wrap_events` · Source pp. 171, 172, 175
 
 **When** — At post-battle step one.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3110,11 +3082,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Check two-market custody after a sole-side finish](03-campaigns.md#m.market_custody_check) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Assign one eligible post-battle duty per senior member](03-campaigns.md#m.enterprise_duty_access)
 
-`m.enterprise_wrap_events` · Source pp. 171, 172, 175
-
 <a id="m.enterprise_scenario_rewards"></a>
 
 #### Collect encounter rewards before enterprise income
+
+`m.enterprise_scenario_rewards` · Source pp. 166, 175, 176, 177
 
 **When** — At post-battle step four.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3123,7 +3095,7 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Apply the encounter’s performance-dependent rewards. Put gained equipment in reserve and apply standing gains before losses, respecting the floor of one. Distribute the equipment during the roster-update distribution stage.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The rewards paragraph points to step six. The explicit ordered roster sequence instead assigns equipment distribution to step seven, substep D.
 
@@ -3134,15 +3106,13 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 | detailed distribution step | 7D |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Run the five roster-update substeps in the two-market campaign](03-campaigns.md#m.enterprise_roster_sequence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item)
-
-`m.enterprise_scenario_rewards` · Source pp. 166, 175, 176, 177
 
 <a id="m.enterprise_income"></a>
 
 #### Collect income from all currently controlled enterprises
+
+`m.enterprise_income` · Source p. 175
 
 **When** — At post-battle step five, after settling the stake and receiving encounter rewards.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3153,11 +3123,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result)
 
-`m.enterprise_income` · Source pp. 175
-
 <a id="m.enterprise_duty_access"></a>
 
 #### Assign one eligible post-battle duty per senior member
+
+`m.enterprise_duty_access` · Source pp. 175–176
 
 **When** — At post-battle step six.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3177,11 +3147,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Redeem an opposing unit’s value](03-campaigns.md#m.market_class_bounty) · [Resolve two-market options for a held unit](03-campaigns.md#m.market_custody_disposition) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.enterprise_duty_access` · Source pp. 175, 176
-
 <a id="m.market_two_channel_rare"></a>
 
 #### Set rare availability for two markets
+
+`m.market_two_channel_rare` · Source pp. 175–177
 
 **When** — Once during the post-battle market visit  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3192,19 +3162,17 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Items with rarity at most the modified total may be bought at the visited market and added to reserve.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The general duty description on page 175 also says secondary-market duty aids rare and restricted goods. The specific rare-item formula on page 177 counts regular duties.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+- The general duty description on Source p. 175 also says secondary-market duty aids rare and restricted goods. The specific rare-item formula on Source p. 177 counts regular duties.
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability) · [Two market side](appendix-a-glossary.md#r.two_market_side)
-
-`m.market_two_channel_rare` · Source pp. 175, 176, 177
 
 <a id="m.market_cross_access"></a>
 
 #### Check access to the other market
+
+`m.market_cross_access` · Source pp. 163, 175, 176
 
 **When** — When declaring market duty  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -3217,11 +3185,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Apply market permissions](02-rosters.md#m.campaign_market_access) · [Two market side](appendix-a-glossary.md#r.two_market_side) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty)
 
-`m.market_cross_access` · Source pp. 163, 175, 176
-
 <a id="m.enterprise_roster_sequence"></a>
 
 #### Run the five roster-update substeps in the two-market campaign
+
+`m.enterprise_roster_sequence` · Source pp. 166, 176, 177, 178
 
 **When** — At post-battle step seven, after duties and before reporting.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3230,24 +3198,22 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Remove dead or retiring members and settle succession, visit the markets, receive enterprise-granted recruits or equipment, distribute eligible equipment, then recalculate the roster rating. Use the earlier rating until this last substep. Record one member with multiple configurations at its highest single card value.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 166’s total rating instruction and page 178’s per-member recorded cost can yield different totals across alternate sets. Record the selected accounting interpretation.
+- Source p. 166’s total rating instruction and Source p. 178’s per-member recorded cost can yield different totals across alternate sets. Record the selected accounting interpretation.
 
 | Field | Value |
 | --- | --- |
 | order | remove or retire, market, noncash benefits, allocate equipment, update rating |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Promote a replacement when a commander dies or retires](03-campaigns.md#m.asset_command_succession) · [Visit both markets during a two-market roster update](03-campaigns.md#m.enterprise_market_visit) · [Collect qualifying noncash holding grants](03-campaigns.md#m.asset_noncash_benefits) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Validate carried items](02-rosters.md#m.roster_slot_budget) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Maintain alternative equipment sets for one roster entry](03-campaigns.md#m.asset_parallel_cards) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating)
-
-`m.enterprise_roster_sequence` · Source pp. 166, 176, 177, 178
 
 <a id="m.enterprise_market_visit"></a>
 
 #### Visit both markets during a two-market roster update
+
+`m.enterprise_market_visit` · Source pp. 175–177
 
 **When** — During substep B of the post-battle roster update.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3270,11 +3236,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Set rare availability for two markets](03-campaigns.md#m.market_two_channel_rare) · [Set restricted-item availability](03-campaigns.md#m.market_secondary_restricted) · [Purchase list or common equipment](03-campaigns.md#m.market_common_purchase) · [Sell a reserve item](03-campaigns.md#m.campaign_resale) · [Validate core membership](02-rosters.md#m.roster_line_ratio) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class)
 
-`m.enterprise_market_visit` · Source pp. 175, 176, 177
-
 <a id="m.market_secondary_restricted"></a>
 
 #### Set restricted-item availability
+
+`m.market_secondary_restricted` · Source p. 177
 
 **When** — Once during the secondary-market visit  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3287,11 +3253,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Two market side](appendix-a-glossary.md#r.two_market_side)
 
-`m.market_secondary_restricted` · Source pp. 177
-
 <a id="m.enterprise_standing_benefits"></a>
 
 #### Determine cumulative benefits at all six standing bands
+
+`m.enterprise_standing_benefits` · Source pp. 163, 179, 245, 246, 247
 
 **When** — Whenever standing or classification changes, and at the pre-battle hiring stage.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3315,11 +3281,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Apply classification purchase discounts](03-campaigns.md#m.market_standing_discount) · [Redeem an opposing unit’s value](03-campaigns.md#m.market_class_bounty) · [Recompute benefits on switching](03-campaigns.md#m.market_class_reset) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights)
 
-`m.enterprise_standing_benefits` · Source pp. 163, 179, 245, 246, 247
-
 <a id="m.market_standing_discount"></a>
 
 #### Apply classification purchase discounts
+
+`m.market_standing_discount` · Source p. 179
 
 **When** — When buying at the secondary market  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3334,11 +3300,11 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Related rules** — [Two market side](appendix-a-glossary.md#r.two_market_side) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Market entry](appendix-a-glossary.md#t.market_offer)
 
-`m.market_standing_discount` · Source pp. 179
-
 <a id="m.enterprise_final_awards"></a>
 
 #### Assign five individual distinctions and tally the classifications
+
+`m.enterprise_final_awards` · Source pp. 168, 180
 
 **When** — After the scheduled final phase, once all battle reports are complete.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3347,7 +3313,7 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 **Result** — Compare five measures independently. Award each to its sole highest side. A tied measure earns no distinction, and one side may earn several. Each earned distinction adds one point to its winner’s classification. The classification with more points prevails.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source has no classification tie-break. Retain equal scores and leave the classification winner unresolved.
 
@@ -3357,11 +3323,7 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 | points per award | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Maintain the enterprise-campaign results ledger](03-campaigns.md#m.enterprise_result_report) · [Report ordinary removals and separately tally opposing-class commanders](03-campaigns.md#m.enterprise_battle_report) · [Close the finite two-market campaign and optionally extend its phases](03-campaigns.md#m.enterprise_end_date) · [Standing score](appendix-a-glossary.md#t.standing_score)
-
-`m.enterprise_final_awards` · Source pp. 168, 180
 
 **Procedures specified elsewhere**
 
@@ -3371,15 +3333,17 @@ Resolve wrap-up, classification checks, enterprise control, encounter rewards, e
 
 ## Secondary missions and controlled enterprises
 
-Use diamonds and spades for the 26 secondary objectives. Clubs and hearts identify the 26 enterprises. Each objective specifies a trigger, reward, classification and number of dice for a conflicting claim. A claim is irreversible. For each claimed objective from the other class, roll its conflict dice in settlement. A class-one side adds one die per participating unit carrying an illegal item. Any 1 fails the check (pp. 175, 181–186).
+Use diamonds and spades for the 26 secondary objectives. Clubs and hearts identify the 26 enterprises. Each objective specifies a trigger, reward, classification and number of dice for a conflicting claim. A claim is irreversible. For each claimed objective from the other class, roll its conflict dice in settlement. A class-one side adds one die per participating unit carrying an illegal item. Any 1 fails the check (Source pp. 175, 181–186).
 
-Record an enterprise’s controlling side and the other enterprises it currently controls. Count the links required by that enterprise’s entry when determining the active benefit. Check each income, recruitment, equipment and special entry separately. Two entries on p. 194 omit the link threshold for enhanced service. Their individual rules retain that uncertainty (pp. 187–194).
+Record an enterprise’s controlling side and the other enterprises it currently controls. Count the links required by that enterprise’s entry when determining the active benefit. Check each income, recruitment, equipment and special entry separately. Two entries on Source p. 194 omit the link threshold for enhanced service. Their individual rules retain that uncertainty (Source pp. 187–194).
 
 ### Specification
 
 <a id="m.mission_deck_key"></a>
 
 #### Map an ordinary playing-card deck to classed assignments
+
+`m.mission_deck_key` · Source pp. 181–186
 
 **When** — When preparing assignments for a two-market battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3422,11 +3386,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Count repeated actions in an enemy zone](01-battle.md#m.mission_visit_counter) · [Place a delayed hazard in the opposing start zone](03-campaigns.md#m.mission_zone_hazard) · [Complete a carrier-specific objective at the board centre](01-battle.md#m.mission_centre_charge) · [Remove the opposing command group](03-campaigns.md#m.mission_remove_seniors) · [Clear the opponent’s deployment zone](03-campaigns.md#m.mission_empty_enemy_zone) · [Claim a contact objective in place of attacking](01-battle.md#m.mission_contact_collection) · [Temporarily transfer a random crew member to the opponent](03-campaigns.md#m.mission_crew_reversal) · [Restrict an opposing senior unit’s activation](03-campaigns.md#m.mission_isolated_senior) · [Ignore minor injuries after declaration](03-campaigns.md#m.mission_ignore_minor_injury) · [Return a deceased roster member](03-campaigns.md#m.mission_return_member) · [Apply three temporary ability doses and gain stock](03-campaigns.md#m.mission_crew_doses) · [Accumulate successful site interactions](01-battle.md#m.site_interact) · [Record a claim beside a disabled opponent](01-battle.md#m.mission_place_evidence) · [Offer an externally funded concession](03-campaigns.md#m.mission_sponsored_concession) · [Count contact-trait casualties](03-campaigns.md#m.mission_contact_removals) · [Keep an eligible feature clear of enemies](03-campaigns.md#m.mission_clear_feature) · [Count six opposing casualties from attacks](03-campaigns.md#m.mission_six_removals) · [Occupy the opposing deployment zone](03-campaigns.md#m.mission_zone_presence) · [Earn standing for opposing senior casualties](03-campaigns.md#m.mission_rank_reward) · [Follow a designated opponent](01-battle.md#m.mission_shadow_target) · [Record an opposing commander and extract the recorder](01-battle.md#m.mission_record_commander) · [Exit a designated crew member from the opposing zone](03-campaigns.md#m.mission_courier_exit) · [Claim currency for opposing casualties](03-campaigns.md#m.mission_casualty_currency) · [Recover a temporarily transferred opposing unit](03-campaigns.md#m.mission_extract_reversal)
 
-`m.mission_deck_key` · Source pp. 181, 182, 183, 184, 185, 186
-
 <a id="m.mission_zone_hazard"></a>
 
 #### Place a delayed hazard in the opposing start zone
+
+`m.mission_zone_hazard` · Source p. 182
 
 **When** — When a crew member reaches the opposing deployment zone and acts.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3443,16 +3407,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 3 · classification = 2 · conflict d6 = 2 · page = 182) |
+| assignment cards | (suit = diamonds · rank = 3 · classification = 2 · conflict d6 = 2 · Source p. = 182) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Apply a delayed marker hit on movement](03-campaigns.md#m.mission_zone_hazard_hit) · [Once-per-activation action](appendix-a-glossary.md#t.once_action)
 
-`m.mission_zone_hazard` · Source pp. 182
-
 <a id="m.mission_zone_hazard_hit"></a>
 
 #### Apply a delayed marker hit on movement
+
+`m.mission_zone_hazard_hit` · Source p. 182
 
 **When** — When a unit moves during a round later than marker placement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3463,11 +3427,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Place a delayed hazard in the opposing start zone](03-campaigns.md#m.mission_zone_hazard) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
-`m.mission_zone_hazard_hit` · Source pp. 182
-
 <a id="m.mission_remove_seniors"></a>
 
 #### Remove the opposing command group
+
+`m.mission_remove_seniors` · Source pp. 182, 186
 
 **When** — Evaluate at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3482,16 +3446,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 5 · classification = 2 · conflict d6 = 2 · page = 182), (suit = spades · rank = 9 · classification = 1 · conflict d6 = 4 · page = 186) |
+| assignment cards | (suit = diamonds · rank = 5 · classification = 2 · conflict d6 = 2 · Source p. = 182), (suit = spades · rank = 9 · classification = 1 · conflict d6 = 4 · Source p. = 186) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.mission_remove_seniors` · Source pp. 182, 186
-
 <a id="m.mission_empty_enemy_zone"></a>
 
 #### Clear the opponent’s deployment zone
+
+`m.mission_empty_enemy_zone` · Source p. 183
 
 **When** — At battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3502,16 +3466,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 6 · classification = 2 · conflict d6 = 2 · page = 183) |
+| assignment cards | (suit = diamonds · rank = 6 · classification = 2 · conflict d6 = 2 · Source p. = 183) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.mission_empty_enemy_zone` · Source pp. 183
-
 <a id="m.mission_crew_reversal"></a>
 
 #### Temporarily transfer a random crew member to the opponent
+
+`m.mission_crew_reversal` · Source p. 183
 
 **When** — At the start of round three after priority and before readiness.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3528,16 +3492,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 8 · classification = 2 · conflict d6 = 2 · page = 183) |
+| assignment cards | (suit = diamonds · rank = 8 · classification = 2 · conflict d6 = 2 · Source p. = 183) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.mission_crew_reversal` · Source pp. 183
-
 <a id="m.mission_isolated_senior"></a>
 
 #### Restrict an opposing senior unit’s activation
+
+`m.mission_isolated_senior` · Source p. 183
 
 **When** — Select an opposing commander or deputy taking part in the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3546,24 +3510,22 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Result** — The chosen opposing unit loses the ability to initiate group activations for the rest of the battle. The holder may claim three standing at battle end if that unit personally caused at least three enemy casualty removals and was never itself removed as a casualty. Give the chosen unit the skill that requires an enemy to check resolve before charging it.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The printed condition does not expressly identify whose enemies count. Supply the personal casualty count for the reading in use. A flight exit is not by itself a casualty.
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 9 · classification = 2 · conflict d6 = 2 · page = 183) |
+| assignment cards | (suit = diamonds · rank = 9 · classification = 2 · conflict d6 = 2 · Source p. = 183) |
 
-
-*Qualified ruling.* See the stated limits and the source pages below.
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
-
-`m.mission_isolated_senior` · Source pp. 183
 
 <a id="m.mission_ignore_minor_injury"></a>
 
 #### Ignore minor injuries after declaration
+
+`m.mission_ignore_minor_injury` · Source p. 183
 
 **When** — During the readiness step of any priority phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3574,16 +3536,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 10 · classification = 2 · conflict d6 = 3 · page = 183) |
+| assignment cards | (suit = diamonds · rank = 10 · classification = 2 · conflict d6 = 3 · Source p. = 183) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.mission_ignore_minor_injury` · Source pp. 183
-
 <a id="m.mission_return_member"></a>
 
 #### Return a deceased roster member
+
+`m.mission_return_member` · Source p. 184
 
 **When** — Declare during wrap-up. Resolve the reward in post-battle step six.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3594,16 +3556,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 11 · classification = 2 · conflict d6 = 4 · page = 184) |
+| assignment cards | (suit = diamonds · rank = 11 · classification = 2 · conflict d6 = 4 · Source p. = 184) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resistance](appendix-a-glossary.md#t.resistance) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.mission_return_member` · Source pp. 184
-
 <a id="m.mission_crew_doses"></a>
 
 #### Apply three temporary ability doses and gain stock
+
+`m.mission_crew_doses` · Source pp. 80, 184
 
 **When** — Declare during any readiness step. Add stock in the second post-battle step.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3620,16 +3582,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = diamonds · rank = 12 · classification = 2 · conflict d6 = 2 · page = 184) |
+| assignment cards | (suit = diamonds · rank = 12 · classification = 2 · conflict d6 = 2 · Source p. = 184) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Draw a temporary ability and test for instability](01-battle.md#m.consumable_draw_ability) · [Resolve the permanent effects of the temporary-ability charge](01-battle.md#m.consumable_ability_aftermath)
 
-`m.mission_crew_doses` · Source pp. 80, 184
-
 <a id="m.mission_sponsored_concession"></a>
 
 #### Offer an externally funded concession
+
+`m.mission_sponsored_concession` · Source p. 184
 
 **When** — During any readiness step.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3640,16 +3602,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 2 · classification = 1 · conflict d6 = 1 · page = 184) |
+| assignment cards | (suit = spades · rank = 2 · classification = 1 · conflict d6 = 1 · Source p. = 184) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Currency](appendix-a-glossary.md#t.currency) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.mission_sponsored_concession` · Source pp. 184
-
 <a id="m.mission_contact_removals"></a>
 
 #### Count contact-trait casualties
+
+`m.mission_contact_removals` · Source p. 185
 
 **When** — During the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3660,16 +3622,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 3 · classification = 1 · conflict d6 = 2 · page = 185) |
+| assignment cards | (suit = spades · rank = 3 · classification = 1 · conflict d6 = 2 · Source p. = 185) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
 
-`m.mission_contact_removals` · Source pp. 185
-
 <a id="m.mission_clear_feature"></a>
 
 #### Keep an eligible feature clear of enemies
+
+`m.mission_clear_feature` · Source p. 185
 
 **When** — Nominate a terrain feature, then assess control at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3682,16 +3644,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 4 · classification = 1 · conflict d6 = 2 · page = 185) |
+| assignment cards | (suit = spades · rank = 4 · classification = 1 · conflict d6 = 2 · Source p. = 185) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.mission_clear_feature` · Source pp. 185
-
 <a id="m.mission_six_removals"></a>
 
 #### Count six opposing casualties from attacks
+
+`m.mission_six_removals` · Source p. 185
 
 **When** — During the battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3702,16 +3664,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 5 · classification = 1 · conflict d6 = 2 · page = 185) |
+| assignment cards | (suit = spades · rank = 5 · classification = 1 · conflict d6 = 2 · Source p. = 185) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll)
 
-`m.mission_six_removals` · Source pp. 185
-
 <a id="m.mission_zone_presence"></a>
 
 #### Occupy the opposing deployment zone
+
+`m.mission_zone_presence` · Source p. 185
 
 **When** — At battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3722,16 +3684,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 6 · classification = 1 · conflict d6 = 2 · page = 185) |
+| assignment cards | (suit = spades · rank = 6 · classification = 1 · conflict d6 = 2 · Source p. = 185) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.mission_zone_presence` · Source pp. 185
-
 <a id="m.mission_rank_reward"></a>
 
 #### Earn standing for opposing senior casualties
+
+`m.mission_rank_reward` · Source p. 185
 
 **When** — At battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3742,16 +3704,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 7 · classification = 1 · conflict d6 = 2 · page = 185) |
+| assignment cards | (suit = spades · rank = 7 · classification = 1 · conflict d6 = 2 · Source p. = 185) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.mission_rank_reward` · Source pp. 185
-
 <a id="m.mission_courier_exit"></a>
 
 #### Exit a designated crew member from the opposing zone
+
+`m.mission_courier_exit` · Source p. 186
 
 **When** — Choose one member of your crew, then assess at the end of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3762,16 +3724,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 11 · classification = 1 · conflict d6 = 1 · page = 186) |
+| assignment cards | (suit = spades · rank = 11 · classification = 1 · conflict d6 = 1 · Source p. = 186) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Scenario exit](appendix-a-glossary.md#t.battlefield_exit) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.mission_courier_exit` · Source pp. 186
-
 <a id="m.mission_casualty_currency"></a>
 
 #### Claim currency for opposing casualties
+
+`m.mission_casualty_currency` · Source p. 186
 
 **When** — At post-battle wrap-up.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3786,16 +3748,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 12 · classification = 1 · conflict d6 = 4 · page = 186) |
+| assignment cards | (suit = spades · rank = 12 · classification = 1 · conflict d6 = 4 · Source p. = 186) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Currency](appendix-a-glossary.md#t.currency) · [Two-market campaign](appendix-a-glossary.md#t.classification_series)
 
-`m.mission_casualty_currency` · Source pp. 186
-
 <a id="m.mission_extract_reversal"></a>
 
 #### Recover a temporarily transferred opposing unit
+
+`m.mission_extract_reversal` · Source p. 186
 
 **When** — When resolving the assignment’s selection, and again at battle end.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -3810,16 +3772,16 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 | Field | Value |
 | --- | --- |
-| assignment cards | (suit = spades · rank = 13 · classification = 1 · conflict d6 = 3 · page = 186) |
+| assignment cards | (suit = spades · rank = 13 · classification = 1 · conflict d6 = 3 · Source p. = 186) |
 
 
 **Related rules** — [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
 
-`m.mission_extract_reversal` · Source pp. 186
-
 <a id="m.enterprise_link_effects"></a>
 
 #### Select active enterprise benefits
+
+`m.enterprise_link_effects` · Source pp. 187–194
 
 **When** — During control of an enterprise.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3830,11 +3792,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit) · [Holding bonus link](appendix-a-glossary.md#r.holding_bonus_link) · [Enterprise](appendix-a-glossary.md#t.enterprise)
 
-`m.enterprise_link_effects` · Source pp. 187, 188, 189, 190, 191, 192, 193, 194
-
 <a id="m.enterprise_link_income"></a>
 
 #### Collect the applicable enterprise income
+
+`m.enterprise_link_income` · Source pp. 187–194
 
 **When** — In post-battle income, starting with the battle that awarded control.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3847,11 +3809,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Pay controlled income](03-campaigns.md#m.campaign_holding_income)
 
-`m.enterprise_link_income` · Source pp. 187, 188, 189, 190, 191, 192, 193, 194
-
 <a id="m.enterprise_card_h1"></a>
 
 #### Chemical supplies
+
+`m.enterprise_card_h1` · Source pp. 187–188
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3873,11 +3835,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Outside distribution](03-campaigns.md#m.enterprise_card_h2) · [Dose production](03-campaigns.md#m.enterprise_card_h3)
 
-`m.enterprise_card_h1` · Source pp. 187, 188
-
 <a id="m.linked_income"></a>
 
 #### Resolve linked holdings income
+
+`m.linked_income` · Source pp. 187–188
 
 **When** — At income collection in the two-market campaign.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3890,11 +3852,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Holding bonus link](appendix-a-glossary.md#r.holding_bonus_link)
 
-`m.linked_income` · Source pp. 187, 188
-
 <a id="m.enterprise_card_h2"></a>
 
 #### Outside distribution
+
+`m.enterprise_card_h2` · Source pp. 187–188
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3916,11 +3878,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Dose production](03-campaigns.md#m.enterprise_card_h3) · [Specialist imports](03-campaigns.md#m.enterprise_card_h4)
 
-`m.enterprise_card_h2` · Source pp. 187, 188
-
 <a id="m.enterprise_card_h3"></a>
 
 #### Dose production
+
+`m.enterprise_card_h3` · Source pp. 187–188
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3942,11 +3904,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Outside distribution](03-campaigns.md#m.enterprise_card_h2) · [Transport corridor](03-campaigns.md#m.enterprise_card_c9)
 
-`m.enterprise_card_h3` · Source pp. 187, 188
-
 <a id="m.enterprise_card_h4"></a>
 
 #### Specialist imports
+
+`m.enterprise_card_h4` · Source pp. 187–188
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3968,11 +3930,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Outside distribution](03-campaigns.md#m.enterprise_card_h2) · [Victory patron](03-campaigns.md#m.enterprise_card_c6)
 
-`m.enterprise_card_h4` · Source pp. 187, 188
-
 <a id="m.enterprise_card_h5"></a>
 
 #### Contract exchange
+
+`m.enterprise_card_h5` · Source pp. 187, 189
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -3994,11 +3956,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Advance information](03-campaigns.md#m.enterprise_card_h7) · [Exclusive partnership with delegation 292](03-campaigns.md#m.enterprise_card_h8)
 
-`m.enterprise_card_h5` · Source pp. 187, 189
-
 <a id="m.enterprise_card_h6"></a>
 
 #### Companion imports
+
+`m.enterprise_card_h6` · Source pp. 187, 189
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4020,11 +3982,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Outside distribution](03-campaigns.md#m.enterprise_card_h2) · [Training arena](03-campaigns.md#m.enterprise_card_c5)
 
-`m.enterprise_card_h6` · Source pp. 187, 189
-
 <a id="m.enterprise_card_h7"></a>
 
 #### Advance information
+
+`m.enterprise_card_h7` · Source pp. 187, 189
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4046,18 +4008,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Contract exchange](03-campaigns.md#m.enterprise_card_h5) · [Initiative advisers](03-campaigns.md#m.enterprise_card_c13)
 
-`m.enterprise_card_h7` · Source pp. 187, 189
-
 <a id="m.enterprise_card_h8"></a>
 
 #### Exclusive partnership with delegation 292
+
+`m.enterprise_card_h8` · Source pp. 187, 189
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on page 292. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
+**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on Source p. 292. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
 
 | Field | Value |
 | --- | --- |
@@ -4065,7 +4027,7 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | rank | 8 |
 | links | ∅ |
 | income d6 by link count | 1, 1, 1 |
-| base | exclusive group = partnership · class one delegation page = 292 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
+| base | exclusive group = partnership · Class one delegation · Source p. = 292 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
 | one link | ∅ |
 | two links | ∅ |
 | add pip per other | Yes |
@@ -4073,18 +4035,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income)
 
-`m.enterprise_card_h8` · Source pp. 187, 189
-
 <a id="m.enterprise_card_h9"></a>
 
 #### Exclusive partnership with delegation 293
+
+`m.enterprise_card_h9` · Source pp. 187, 190
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on page 293. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
+**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on Source p. 293. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
 
 | Field | Value |
 | --- | --- |
@@ -4092,7 +4054,7 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | rank | 9 |
 | links | ∅ |
 | income d6 by link count | 1, 1, 1 |
-| base | exclusive group = partnership · class one delegation page = 293 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
+| base | exclusive group = partnership · Class one delegation · Source p. = 293 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
 | one link | ∅ |
 | two links | ∅ |
 | add pip per other | Yes |
@@ -4100,18 +4062,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income)
 
-`m.enterprise_card_h9` · Source pp. 187, 190
-
 <a id="m.enterprise_card_h10"></a>
 
 #### Exclusive partnership with delegation 291
+
+`m.enterprise_card_h10` · Source pp. 187, 190
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on page 291. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
+**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on Source p. 291. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
 
 | Field | Value |
 | --- | --- |
@@ -4119,7 +4081,7 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | rank | 10 |
 | links | ∅ |
 | income d6 by link count | 1, 1, 1 |
-| base | exclusive group = partnership · class one delegation page = 291 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
+| base | exclusive group = partnership · Class one delegation · Source p. = 291 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
 | one link | ∅ |
 | two links | ∅ |
 | add pip per other | Yes |
@@ -4127,18 +4089,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income)
 
-`m.enterprise_card_h10` · Source pp. 187, 190
-
 <a id="m.enterprise_card_h11"></a>
 
 #### Exclusive partnership with delegation 294
+
+`m.enterprise_card_h11` · Source pp. 187, 190
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on page 294. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
+**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on Source p. 294. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
 
 | Field | Value |
 | --- | --- |
@@ -4146,7 +4108,7 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | rank | 11 |
 | links | ∅ |
 | income d6 by link count | 1, 1, 1 |
-| base | exclusive group = partnership · class one delegation page = 294 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
+| base | exclusive group = partnership · Class one delegation · Source p. = 294 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
 | one link | ∅ |
 | two links | ∅ |
 | add pip per other | Yes |
@@ -4154,18 +4116,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income)
 
-`m.enterprise_card_h11` · Source pp. 187, 190
-
 <a id="m.enterprise_card_h12"></a>
 
 #### Exclusive partnership with delegation 290
+
+`m.enterprise_card_h12` · Source pp. 187, 190
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on page 290. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
+**Result** — Control excludes all other partnership enterprises. Class one forms the associated alliance automatically and may always include the delegation on Source p. 290. Alternatively it may take one specialist contractor and up to two basic contractors free with equipment before battle. Class two has the contractor option. Add one pip to the income roll per other controlled enterprise before multiplying by ten.
 
 | Field | Value |
 | --- | --- |
@@ -4173,7 +4135,7 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | rank | 12 |
 | links | ∅ |
 | income d6 by link count | 1, 1, 1 |
-| base | exclusive group = partnership · class one delegation page = 290 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
+| base | exclusive group = partnership · Class one delegation · Source p. = 290 · contract specialist = 1 · basic contract max = 2 · equipment included = Yes |
 | one link | ∅ |
 | two links | ∅ |
 | add pip per other | Yes |
@@ -4181,11 +4143,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income)
 
-`m.enterprise_card_h12` · Source pp. 187, 190
-
 <a id="m.enterprise_card_h13"></a>
 
 #### Specialist auction
+
+`m.enterprise_card_h13` · Source pp. 187, 191
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4208,11 +4170,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Technical suppliers](03-campaigns.md#m.enterprise_card_c3) · [Specialist imports](03-campaigns.md#m.enterprise_card_h4)
 
-`m.enterprise_card_h13` · Source pp. 187, 191
-
 <a id="m.enterprise_card_c1"></a>
 
 #### Class-dependent bounty office
+
+`m.enterprise_card_c1` · Source pp. 187, 191
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4239,11 +4201,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Incendiary supply network](03-campaigns.md#m.enterprise_card_c2) · [Exclusive partnership with delegation 293](03-campaigns.md#m.enterprise_card_h9)
 
-`m.enterprise_card_c1` · Source pp. 187, 191
-
 <a id="m.enterprise_card_c2"></a>
 
 #### Incendiary supply network
+
+`m.enterprise_card_c2` · Source pp. 187, 191
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4267,11 +4229,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Exclusive partnership with delegation 291](03-campaigns.md#m.enterprise_card_h10) · [Class-dependent bounty office](03-campaigns.md#m.enterprise_card_c1)
 
-`m.enterprise_card_c2` · Source pp. 187, 191
-
 <a id="m.enterprise_card_c3"></a>
 
 #### Technical suppliers
+
+`m.enterprise_card_c3` · Source pp. 187, 192
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4293,11 +4255,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Specialist auction](03-campaigns.md#m.enterprise_card_h13) · [Exclusive partnership with delegation 291](03-campaigns.md#m.enterprise_card_h10)
 
-`m.enterprise_card_c3` · Source pp. 187, 192
-
 <a id="m.enterprise_card_c4"></a>
 
 #### Card income and debt collection
+
+`m.enterprise_card_c4` · Source pp. 187, 192
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4319,11 +4281,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Training arena](03-campaigns.md#m.enterprise_card_c5) · [Advance information](03-campaigns.md#m.enterprise_card_h7) · [Determine income from a nominated suit](03-campaigns.md#m.enterprise_suit_draw)
 
-`m.enterprise_card_c4` · Source pp. 187, 192
-
 <a id="m.enterprise_suit_draw"></a>
 
 #### Determine income from a nominated suit
+
+`m.enterprise_suit_draw` · Source p. 192
 
 **When** — During post-battle income.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4332,17 +4294,15 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Choice** — Choose a suit before drawing at random.
 
-**Result** — For the nominated suit multiply rank by ten. For the other suit of the same colour multiply it by five. Otherwise collect nothing. The three face ranks are eleven through thirteen. If an ace has monetary effect, supply the agreed value.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — For the nominated suit multiply rank by ten. For the other suit of the same colour multiply it by five. Otherwise collect nothing. The three face ranks are eleven through thirteen. If an ace has monetary effect, supply the agreed value.
 
 **Related rules** — [Card income and debt collection](03-campaigns.md#m.enterprise_card_c4)
-
-`m.enterprise_suit_draw` · Source pp. 192
 
 <a id="m.enterprise_card_c5"></a>
 
 #### Training arena
+
+`m.enterprise_card_c5` · Source pp. 187, 192
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4364,11 +4324,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Exclusive partnership with delegation 293](03-campaigns.md#m.enterprise_card_h9) · [Companion imports](03-campaigns.md#m.enterprise_card_h6) · [Resolve a training arena duty](03-campaigns.md#m.enterprise_arena_check)
 
-`m.enterprise_card_c5` · Source pp. 187, 192
-
 <a id="m.enterprise_arena_check"></a>
 
 #### Resolve a training arena duty
+
+`m.enterprise_arena_check` · Source p. 192
 
 **When** — During post-battle duties.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -4383,11 +4343,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
 
-`m.enterprise_arena_check` · Source pp. 192
-
 <a id="m.enterprise_card_c6"></a>
 
 #### Victory patron
+
+`m.enterprise_card_c6` · Source pp. 187, 192
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4410,11 +4370,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Technical suppliers](03-campaigns.md#m.enterprise_card_c3) · [Training arena](03-campaigns.md#m.enterprise_card_c5)
 
-`m.enterprise_card_c6` · Source pp. 187, 192
-
 <a id="m.enterprise_card_c7"></a>
 
 #### Ammunition suppliers
+
+`m.enterprise_card_c7` · Source pp. 187, 193
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4436,11 +4396,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Technical suppliers](03-campaigns.md#m.enterprise_card_c3) · [Training arena](03-campaigns.md#m.enterprise_card_c5)
 
-`m.enterprise_card_c7` · Source pp. 187, 193
-
 <a id="m.enterprise_card_c8"></a>
 
 #### Resident protection
+
+`m.enterprise_card_c8` · Source pp. 187, 193
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4462,11 +4422,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Exclusive partnership with delegation 292](03-campaigns.md#m.enterprise_card_h8) · [Exclusive partnership with delegation 293](03-campaigns.md#m.enterprise_card_h9) · [Exclusive partnership with delegation 291](03-campaigns.md#m.enterprise_card_h10) · [Exclusive partnership with delegation 294](03-campaigns.md#m.enterprise_card_h11) · [Exclusive partnership with delegation 290](03-campaigns.md#m.enterprise_card_h12) · [Ammunition suppliers](03-campaigns.md#m.enterprise_card_c7)
 
-`m.enterprise_card_c8` · Source pp. 187, 193
-
 <a id="m.enterprise_card_c9"></a>
 
 #### Transport corridor
+
+`m.enterprise_card_c9` · Source pp. 187, 193
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4488,11 +4448,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Exclusive partnership with delegation 294](03-campaigns.md#m.enterprise_card_h11) · [Specialist imports](03-campaigns.md#m.enterprise_card_h4)
 
-`m.enterprise_card_c9` · Source pp. 187, 193
-
 <a id="m.enterprise_card_c10"></a>
 
 #### Power-dose distribution
+
+`m.enterprise_card_c10` · Source pp. 187, 193
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4514,11 +4474,11 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Initiative advisers](03-campaigns.md#m.enterprise_card_c13) · [Advance information](03-campaigns.md#m.enterprise_card_h7)
 
-`m.enterprise_card_c10` · Source pp. 187, 193
-
 <a id="m.enterprise_card_c11"></a>
 
 #### Production diversion
+
+`m.enterprise_card_c11` · Source pp. 187, 194
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4540,18 +4500,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Transport corridor](03-campaigns.md#m.enterprise_card_c9) · [Exclusive partnership with delegation 292](03-campaigns.md#m.enterprise_card_h8) · [Exclusive partnership with delegation 293](03-campaigns.md#m.enterprise_card_h9) · [Exclusive partnership with delegation 291](03-campaigns.md#m.enterprise_card_h10) · [Exclusive partnership with delegation 294](03-campaigns.md#m.enterprise_card_h11) · [Exclusive partnership with delegation 290](03-campaigns.md#m.enterprise_card_h12)
 
-`m.enterprise_card_c11` · Source pp. 187, 194
-
 <a id="m.enterprise_card_c12"></a>
 
 #### Fatal injury intervention
+
+`m.enterprise_card_c12` · Source pp. 187, 194
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — Once per battle replace one critical or lethal lasting injury with recovery. One link grants income. The enhanced service allows any side to pay the holder the dead member’s original equipped value plus 100 for a restoration attempt. Its paragraph omits the number of links required.
+**Result · qualified ruling** — Once per battle replace one critical or lethal lasting injury with recovery. One link grants income. The enhanced service allows any side to pay the holder the dead member’s original equipped value plus 100 for a restoration attempt. Its paragraph omits the number of links required.
 
 | Field | Value |
 | --- | --- |
@@ -4565,15 +4525,13 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | unspecified threshold | paid restoration = [Attempt paid restoration](03-campaigns.md#m.enterprise_restore_member) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Exclusive partnership with delegation 292](03-campaigns.md#m.enterprise_card_h8) · [Initiative advisers](03-campaigns.md#m.enterprise_card_c13) · [Attempt paid restoration](03-campaigns.md#m.enterprise_restore_member)
-
-`m.enterprise_card_c12` · Source pp. 187, 194
 
 <a id="m.enterprise_restore_member"></a>
 
 #### Attempt paid restoration
+
+`m.enterprise_restore_member` · Source p. 194
 
 **When** — When the enhanced restoration service is available.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4588,18 +4546,18 @@ Record an enterprise’s controlling side and the other enterprises it currently
 
 **Related rules** — [Fatal injury intervention](03-campaigns.md#m.enterprise_card_c12)
 
-`m.enterprise_restore_member` · Source pp. 194
-
 <a id="m.enterprise_card_c13"></a>
 
 #### Initiative advisers
+
+`m.enterprise_card_c13` · Source pp. 187, 194
 
 **When** — While controlling the enterprise, at the window for each benefit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
 
 **Applies when** — A side controls the indicated enterprise in the two-market campaign.
 
-**Result** — The holder may reroll its priority dice. One link grants income. An enhanced benefit gives the commander and every deputy a 4+ save unaffected by penetration. The paragraph conditions it on control but does not give a required number of links.
+**Result · qualified ruling** — The holder may reroll its priority dice. One link grants income. An enhanced benefit gives the commander and every deputy a 4+ save unaffected by penetration. The paragraph conditions it on control but does not give a required number of links.
 
 | Field | Value |
 | --- | --- |
@@ -4613,29 +4571,27 @@ Record an enterprise’s controlling side and the other enterprises it currently
 | unspecified threshold | officer save = 4 · ignore penetration = Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Distribute two enterprises per side from the opening deck](03-campaigns.md#m.enterprise_initial_deal) · [Select active enterprise benefits](03-campaigns.md#m.enterprise_link_effects) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Collect the applicable enterprise income](03-campaigns.md#m.enterprise_link_income) · [Power-dose distribution](03-campaigns.md#m.enterprise_card_c10) · [Fatal injury intervention](03-campaigns.md#m.enterprise_card_c12)
-
-`m.enterprise_card_c13` · Source pp. 187, 194
 
 **Procedures specified elsewhere**
 
-[Accumulate successful site interactions](01-battle.md#m.site_interact) · [Assign a holding-granted item](03-campaigns.md#m.holding_item) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result) · [Claim a contact objective in place of attacking](01-battle.md#m.mission_contact_collection) · [Complete a carrier-specific objective at the board centre](01-battle.md#m.mission_centre_charge) · [Count repeated actions in an enemy zone](01-battle.md#m.mission_visit_counter) · [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Field the commercial representative party on page 290](04-moderated-play.md#m.commercial_delegation_290) · [Field the commercial representative party on page 291](04-moderated-play.md#m.commercial_delegation_291) · [Field the commercial representative party on page 292](04-moderated-play.md#m.commercial_delegation_292) · [Field the commercial representative party on page 293](04-moderated-play.md#m.commercial_delegation_293) · [Field the commercial representative party on page 294](04-moderated-play.md#m.commercial_delegation_294) · [Follow a designated opponent](01-battle.md#m.mission_shadow_target) · [Look up the die face in a standard skill group](01-battle.md#m.skill_draw_outcomes) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit) · [Record a claim beside a disabled opponent](01-battle.md#m.mission_place_evidence) · [Record an opposing commander and extract the recorder](01-battle.md#m.mission_record_commander) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resolve who may declare a side-objective claim](03-campaigns.md#m.enterprise_objective_claim) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Use the capture bird companion profile](03-campaigns.md#m.companion_profile_capture_bird) · [Use the power linked feline companion profile](03-campaigns.md#m.companion_profile_power_linked_feline) · [Use the prestige companion profile](03-campaigns.md#m.companion_profile_prestige)
+[Accumulate successful site interactions](01-battle.md#m.site_interact) · [Assign a holding-granted item](03-campaigns.md#m.holding_item) · [Award contested enterprise control after the result](03-campaigns.md#m.enterprise_stake_result) · [Claim a contact objective in place of attacking](01-battle.md#m.mission_contact_collection) · [Complete a carrier-specific objective at the board centre](01-battle.md#m.mission_centre_charge) · [Count repeated actions in an enemy zone](01-battle.md#m.mission_visit_counter) · [Deal classified side objectives](03-campaigns.md#m.mission_deal) · [Field the commercial representative party on Source p. 290](04-moderated-play.md#m.commercial_delegation_290) · [Field the commercial representative party on Source p. 291](04-moderated-play.md#m.commercial_delegation_291) · [Field the commercial representative party on Source p. 292](04-moderated-play.md#m.commercial_delegation_292) · [Field the commercial representative party on Source p. 293](04-moderated-play.md#m.commercial_delegation_293) · [Field the commercial representative party on Source p. 294](04-moderated-play.md#m.commercial_delegation_294) · [Follow a designated opponent](01-battle.md#m.mission_shadow_target) · [Look up the die face in a standard skill group](01-battle.md#m.skill_draw_outcomes) · [Negotiate immediate return](03-campaigns.md#m.custody_exchange) · [Receive a holding recruit](03-campaigns.md#m.holding_recruit) · [Record a claim beside a disabled opponent](01-battle.md#m.mission_place_evidence) · [Record an opposing commander and extract the recorder](01-battle.md#m.mission_record_commander) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resolve who may declare a side-objective claim](03-campaigns.md#m.enterprise_objective_claim) · [Test a conflicting objective claim](03-campaigns.md#m.mission_conflict) · [Use the capture bird companion profile](03-campaigns.md#m.companion_profile_capture_bird) · [Use the power linked feline companion profile](03-campaigns.md#m.companion_profile_power_linked_feline) · [Use the prestige companion profile](03-campaigns.md#m.companion_profile_prestige)
 
 <a id="topic-195"></a>
 
 ## Faction conflict campaign setup and phases
 
-Set three early weeks, one break and three late weeks. Record permanent allegiance at founding and separately record the side each roster represents in each battle. Count victories for the battle allegiance when determining next week’s advantage. A tied week preserves the existing advantage. Allegiance one starts the opening phase with advantage and allegiance two starts the late phase with it (pp. 195–201).
+Set three early weeks, one break and three late weeks. Record permanent allegiance at founding and separately record the side each roster represents in each battle. Count victories for the battle allegiance when determining next week’s advantage. A tied week preserves the existing advantage. Allegiance one starts the opening phase with advantage and allegiance two starts the late phase with it (Source pp. 195–201).
 
-During the break, recover members, return captives, promote eligible trainees and spend the recruitment allowance. At the start of the late phase ruin the remaining intact holdings. Ordinary purchases and regular hiring close, salvage becomes available, food matters at crew selection, and critical care costs D3 rations. Use the injury-alteration rules for the listed results (pp. 200–203).
+During the break, recover members, return captives, promote eligible trainees and spend the recruitment allowance. At the start of the late phase ruin the remaining intact holdings. Ordinary purchases and regular hiring close, salvage becomes available, food matters at crew selection, and critical care costs D3 rations. Use the injury-alteration rules for the listed results (Source pp. 200–203).
 
 ### Specification
 
 <a id="m.conflict_register"></a>
 
 #### Register participants and publish the campaign calendar
+
+`m.conflict_register` · Source pp. 195–197
 
 **When** — At campaign setup.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4652,11 +4608,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Create the changing-resource roster and persistent unit records](03-campaigns.md#m.conflict_found) · [Report a faction-conflict battle](03-campaigns.md#m.conflict_report) · [Compare six independent end-of-series scores](03-campaigns.md#m.scarcity_final_awards) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.conflict_register` · Source pp. 195, 196, 197
-
 <a id="m.scarcity_holding_schedule"></a>
 
 #### Select the applicable weekly holding package
+
+`m.scarcity_holding_schedule` · Source pp. 196, 213, 222
 
 **When** — At the beginning of a campaign week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -4673,11 +4629,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Run scarcity phases in reverse](03-campaigns.md#m.scarcity_reverse_sequence) · [Standing and currency holding](03-campaigns.md#m.scarcity_holding_11) · [Own-list discount holding](03-campaigns.md#m.scarcity_holding_14) · [Weekly protection holding](03-campaigns.md#m.scarcity_holding_21) · [Equipment allowance holding](03-campaigns.md#m.scarcity_holding_24) · [Equipped line-recruit holding](03-campaigns.md#m.scarcity_holding_31) · [Weekly experience holding](03-campaigns.md#m.scarcity_holding_34) · [Equipped trainee holding](03-campaigns.md#m.scarcity_holding_41) · [Recruit and high-income holding](03-campaigns.md#m.scarcity_holding_44) · [Temporary contact-item holding](03-campaigns.md#m.scarcity_holding_51) · [Early return and high-income holding](03-campaigns.md#m.scarcity_holding_54) · [Encounter-role holding](03-campaigns.md#m.scarcity_holding_61) · [High-price discount holding](03-campaigns.md#m.scarcity_holding_64) · [Single-roster exclusive home](03-campaigns.md#m.scarcity_holding_h1) · [Two-roster exclusive home](03-campaigns.md#m.scarcity_holding_h2)
 
-`m.scarcity_holding_schedule` · Source pp. 196, 213, 222
-
 <a id="m.scarcity_final_awards"></a>
 
 #### Compare six independent end-of-series scores
+
+`m.scarcity_final_awards` · Source pp. 196, 211, 212
 
 **When** — At the end of the changing-resource campaign. Review the required counters at setup.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4686,7 +4642,7 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — Recognize the participant leading each category. Count scenario wins for allegiance two and for allegiance one separately, accumulated ration portions, final roster size, final standing and fewest deaths among the participant’s own members. Track victories by the allegiance for which each victory was scored.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A side may lead multiple categories. The list supplies no rule for a tied category. Preserve the joint leaders for an organizer decision.
 
@@ -4696,15 +4652,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | minimize | unit deaths |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Weekly advantage](appendix-a-glossary.md#t.campaign_influence) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Roster](appendix-a-glossary.md#t.roster) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage)
-
-`m.scarcity_final_awards` · Source pp. 196, 211, 212
 
 <a id="m.scarcity_phase_schedule"></a>
 
 #### Schedule changing resource access
+
+`m.scarcity_phase_schedule` · Source pp. 196, 198, 200, 201
 
 **When** — At campaign setup  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4719,11 +4673,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Register participants and publish the campaign calendar](03-campaigns.md#m.conflict_register) · [Settle the break and spend its expanded allowance](03-campaigns.md#m.conflict_break) · [Switch to late resource rules](03-campaigns.md#m.scarcity_open_late_phase) · [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access)
 
-`m.scarcity_phase_schedule` · Source pp. 196, 198, 200, 201
-
 <a id="m.conflict_found"></a>
 
 #### Create the changing-resource roster and persistent unit records
+
+`m.conflict_found` · Source pp. 196, 197, 211, 212
 
 **When** — Before the first campaign week.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4745,20 +4699,20 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Create the ordinary campaign roster and unit records](03-campaigns.md#m.campaign_founder_records) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Compute roster rating and campaign wealth](03-campaigns.md#m.campaign_rating_wealth) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Allocate the protected home and two random holdings](03-campaigns.md#m.scarcity_start_holdings) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series)
 
-`m.conflict_found` · Source pp. 196, 197, 211, 212
-
 <a id="m.conflict_alignment"></a>
 
 #### Select the starting allegiance permitted by the roster template
+
+`m.conflict_alignment` · Source pp. 113, 122, 125, 132, 197
 
 **When** — When founding the campaign roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Choice** — Choose among the template’s allowed starting allegiances.
 
-**Result** — Templates indexed by pages 113 and 132 must start with allegiance one. Templates indexed by pages 122 and 125 must start with allegiance two. Other templates may start with either allegiance or remain unaligned. Record the selected allegiance on the roster. The scenario may assign a different role for an individual battle between otherwise same-side participants.
+**Result** — Templates indexed by Source pp. 113 and 132 must start with allegiance one. Templates indexed by Source pp. 122 and 125 must start with allegiance two. Other templates may start with either allegiance or remain unaligned. Record the selected allegiance on the roster. The scenario may assign a different role for an individual battle between otherwise same-side participants.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - No fixed commitment week is specified for an initially unaligned roster. A scenario’s temporary assignment is separate from a permanent allegiance.
 
@@ -4769,15 +4723,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | other options | one, two, unaligned |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Register participants and publish the campaign calendar](03-campaigns.md#m.conflict_register) · [Optionally change permanent allegiance once](03-campaigns.md#m.conflict_switch) · [Assign opposed battle allegiances](03-campaigns.md#m.conflict_battle_roles) · [Add the allegiance-specific extra crew member](03-campaigns.md#m.conflict_extra_crew) · [Side classification](appendix-a-glossary.md#t.alignment_record)
-
-`m.conflict_alignment` · Source pp. 113, 122, 125, 132, 197
 
 <a id="m.conflict_switch"></a>
 
 #### Optionally change permanent allegiance once
+
+`m.conflict_switch` · Source pp. 197, 198, 202
 
 **When** — During the campaign if the manager enables permanent changes.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4786,7 +4738,7 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Exceptions and limits**
 
-- The switch paragraph does not expressly resolve priority between the optional change and the mandatory starting affiliations stated on page 197.
+- The switch paragraph does not expressly resolve priority between the optional change and the mandatory starting affiliations stated on Source p. 197.
 
 | Field | Value |
 | --- | --- |
@@ -4796,11 +4748,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Side classification](appendix-a-glossary.md#t.alignment_record)
 
-`m.conflict_switch` · Source pp. 197, 198, 202
-
 <a id="m.conflict_reward_reroll"></a>
 
 #### Reroll dice used for scenario currency
+
+`m.conflict_reward_reroll` · Source pp. 10, 198
 
 **When** — When an allegiance-one roster determines currency received from an encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4809,7 +4761,7 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — The player may reroll dice used to determine the amount of the scenario currency award. Use replacement results and apply the scenario’s original arithmetic. This permission concerns scenario currency rather than all holding income.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If all component dice are required to be rerolled for a summed roll under the general rule, supply replacements for the full group.
 
@@ -4819,15 +4771,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | max rerolls per die | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve a roll-off](01-battle.md#m.rolloff) · [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Currency](appendix-a-glossary.md#t.currency)
-
-`m.conflict_reward_reroll` · Source pp. 10, 198
 
 <a id="m.conflict_extra_crew"></a>
 
 #### Add the allegiance-specific extra crew member
+
+`m.conflict_extra_crew` · Source p. 198
 
 **When** — During crew selection for an encounter with attacker and defender roles.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4843,11 +4793,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Choose a crew](06-encounters.md#m.crew_choose) · [Draw a crew](06-encounters.md#m.crew_sample) · [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.conflict_extra_crew` · Source pp. 198
-
 <a id="m.conflict_resource_bonus"></a>
 
 #### Increase a qualifying scenario resource award
+
+`m.conflict_resource_bonus` · Source p. 198
 
 **When** — When a scenario grants the corresponding resource.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4862,11 +4812,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Replace late-phase currency awards](06-encounters.md#m.scarcity_reward_override) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.conflict_resource_bonus` · Source pp. 198
-
 <a id="m.conflict_commander_experience"></a>
 
 #### Grant the surviving unaligned commander extra experience
+
+`m.conflict_commander_experience` · Source p. 198
 
 **When** — After a battle in which the unaligned roster’s commander participated.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4883,11 +4833,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Commander](appendix-a-glossary.md#t.commander) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.conflict_commander_experience` · Source pp. 198
-
 <a id="m.scarcity_early_decay"></a>
 
 #### Deteriorate a controlled holding
+
+`m.scarcity_early_decay` · Source pp. 198, 213
 
 **When** — At the end of an early campaign week  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4898,19 +4848,17 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — Each participant chooses one of their holdings to deteriorate. A deteriorated holding uses its alternate schedule for the rest of this campaign.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 198 says the second allegiance gains advantage, whereas page 199 distinguishes gaining from retaining it. When it retains an existing advantage, record whether deterioration also applies. If the roster has no intact holding, no further state transition can occur.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+- Source p. 198 says the second allegiance gains advantage, whereas Source p. 199 distinguishes gaining from retaining it. When it retains an existing advantage, record whether deterioration also applies. If the roster has no intact holding, no further state transition can occur.
 
 **Related rules** — [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield)
-
-`m.scarcity_early_decay` · Source pp. 198, 213
 
 <a id="m.scarcity_weekly_advantage"></a>
 
 #### Determine next week’s advantage
+
+`m.scarcity_weekly_advantage` · Source pp. 198, 199, 201
 
 **When** — At the end of an active campaign week  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -4925,11 +4873,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Weekly advantage](appendix-a-glossary.md#t.campaign_influence) · [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule)
 
-`m.scarcity_weekly_advantage` · Source pp. 198, 199, 201
-
 <a id="m.scarcity_battle_modifier"></a>
 
 #### Generate a battle-specific modifier
+
+`m.scarcity_battle_modifier` · Source pp. 199, 208
 
 **When** — During pre-battle preparation  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -4973,18 +4921,18 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Resolve the extra victory reward](03-campaigns.md#m.scarcity_bonus_reward) · [Grant extra experience for the specified attack method](03-campaigns.md#m.conflict_attack_bonus) · [Apply a random crew penalty after selection](03-campaigns.md#m.conflict_crew_hunger) · [Gain currency and conditional rations for permanent deaths](03-campaigns.md#m.conflict_death_yield) · [Select two eligible casualties for a successful capture](03-campaigns.md#m.conflict_double_capture) · [Increase end casualties and alteration risk](03-campaigns.md#m.conflict_injury_risk) · [Halve the post-battle hire price for line members](03-campaigns.md#m.conflict_line_discount) · [Check resolve before the ordinary rally test](03-campaigns.md#m.conflict_panic_conversion) · [Add experience for removing an opposing senior member](03-campaigns.md#m.conflict_rank_bonus) · [Reduce or waive the care fee for this battle](03-campaigns.md#m.conflict_reduced_care) · [Increase item prices or reduce salvage opportunities](03-campaigns.md#m.conflict_resupply_shortage)
 
-`m.scarcity_battle_modifier` · Source pp. 199, 208
-
 <a id="m.conflict_resupply_shortage"></a>
 
 #### Increase item prices or reduce salvage opportunities
+
+`m.conflict_resupply_shortage` · Source pp. 199, 201
 
 **When** — During the post-battle accounting associated with allegiance-two advantage result one.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Add ten currency to the purchase price of every item obtained through ordinary re-equipping. In the late regime both players reduce their number of salvage rolls by one.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - When no roll is available, record the shortfall. The source supplies no future-debt procedure.
 
@@ -4996,15 +4944,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | late rolls delta | -1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement)
-
-`m.conflict_resupply_shortage` · Source pp. 199, 201
 
 <a id="m.conflict_panic_conversion"></a>
 
 #### Check resolve before the ordinary rally test
+
+`m.conflict_panic_conversion` · Source p. 199
 
 **When** — Before a panicked unit tests to rally in the end phase under allegiance-two advantage result two.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5022,11 +4968,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Rally an individual unit](01-battle.md#m.panic_rally) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Resolve](appendix-a-glossary.md#t.resolve)
 
-`m.conflict_panic_conversion` · Source pp. 199
-
 <a id="m.conflict_injury_risk"></a>
 
 #### Increase end casualties and alteration risk
+
+`m.conflict_injury_risk` · Source pp. 199, 202
 
 **When** — When checking still-incapacitated units at battle end or eligible persistent injuries under allegiance-two advantage result three.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5044,11 +4990,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier)
 
-`m.conflict_injury_risk` · Source pp. 199, 202
-
 <a id="m.conflict_death_yield"></a>
 
 #### Gain currency and conditional rations for permanent deaths
+
+`m.conflict_death_yield` · Source p. 199
 
 **When** — At the end of the encounter using allegiance-two advantage result four.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5066,11 +5012,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Ration](appendix-a-glossary.md#t.weekly_supply) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.conflict_death_yield` · Source pp. 199
-
 <a id="m.conflict_attack_bonus"></a>
 
 #### Grant extra experience for the specified attack method
+
+`m.conflict_attack_bonus` · Source pp. 199, 203
 
 **When** — When a unit directly removes an enemy during this battle.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5085,18 +5031,18 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.conflict_attack_bonus` · Source pp. 199, 203
-
 <a id="m.conflict_crew_hunger"></a>
 
 #### Apply a random crew penalty after selection
+
+`m.conflict_crew_hunger` · Source pp. 199, 202
 
 **When** — After crews have been selected for allegiance-two advantage result six.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Each player randomly selects one member of its crew. Reduce that member’s strength by one for the battle. With hunger active, replace that penalty: roll D3 for the player, randomly select that many members and give each the persistent hungry condition.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - When the requested random draw exceeds the crew size, the printed rule gives no replacement or cap.
 
@@ -5109,15 +5055,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | late quantity die | 3 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Apply the hunger strength penalty](03-campaigns.md#m.hunger_strength) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.conflict_crew_hunger` · Source pp. 199, 202
 
 <a id="m.scarcity_bonus_reward"></a>
 
 #### Resolve the extra victory reward
+
+`m.scarcity_bonus_reward` · Source p. 199
 
 **When** — At scenario reward resolution  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5130,11 +5074,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Salvage balance](appendix-a-glossary.md#r.salvage_balance) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_bonus_reward` · Source pp. 199
-
 <a id="m.conflict_rank_bonus"></a>
 
 #### Add experience for removing an opposing senior member
+
+`m.conflict_rank_bonus` · Source p. 199
 
 **When** — During a battle using allegiance-one advantage result two.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5151,11 +5095,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.conflict_rank_bonus` · Source pp. 199
-
 <a id="m.conflict_double_capture"></a>
 
 #### Select two eligible casualties for a successful capture
+
+`m.conflict_double_capture` · Source pp. 199, 207
 
 **When** — At the battle’s end when allegiance-one advantage result three is active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5175,11 +5119,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Check for a captive](03-campaigns.md#m.custody_check) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.conflict_double_capture` · Source pp. 199, 207
-
 <a id="m.conflict_reduced_care"></a>
 
 #### Reduce or waive the care fee for this battle
+
+`m.conflict_reduced_care` · Source pp. 199, 201
 
 **When** — When paying for care connected with allegiance-one advantage result five.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5201,11 +5145,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Switch to late resource rules](03-campaigns.md#m.scarcity_open_late_phase) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.conflict_reduced_care` · Source pp. 199, 201
-
 <a id="m.conflict_line_discount"></a>
 
 #### Halve the post-battle hire price for line members
+
+`m.conflict_line_discount` · Source p. 199
 
 **When** — During the post-battle hiring step after allegiance-one advantage result six.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5222,11 +5166,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access) · [Line member](appendix-a-glossary.md#t.line_member)
 
-`m.conflict_line_discount` · Source pp. 199
-
 <a id="m.conflict_break"></a>
 
 #### Settle the break and spend its expanded allowance
+
+`m.conflict_break` · Source pp. 141, 142, 200
 
 **When** — At the end of each roster’s last early-phase post-battle sequence.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5242,11 +5186,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Settle recovery, captivity, promotion and recruitment during the break](03-campaigns.md#m.campaign_downtime_sequence) · [Release captives during downtime](03-campaigns.md#m.custody_break_release) · [Promote an experienced trainee](03-campaigns.md#m.campaign_certify_trainee) · [Spend the recruitment grant](03-campaigns.md#m.campaign_downtime_grant) · [Run an optional battle after applying break effects](03-campaigns.md#m.campaign_downtime_battle) · [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule)
 
-`m.conflict_break` · Source pp. 141, 142, 200
-
 <a id="m.conflict_late_access"></a>
 
 #### Close standard resupply and replace late-phase resource costs
+
+`m.conflict_late_access` · Source pp. 201, 207, 209
 
 **When** — Throughout the late resource regime.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5255,7 +5199,7 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Exceptions and limits**
 
-- A listed currency price does not restore permission for ordinary resupply. The rescue opportunity remains a prerequisite for captive conversion. The named post-battle duty on page 209 gives two rations or two salvage opportunities; do not combine its payout with this one-ration conversion.
+- A listed currency price does not restore permission for ordinary resupply. The rescue opportunity remains a prerequisite for captive conversion. The named post-battle duty on Source p. 209 gives two rations or two salvage opportunities; do not combine its payout with this one-ration conversion.
 
 | Field | Value |
 | --- | --- |
@@ -5266,11 +5210,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Switch to late resource rules](03-campaigns.md#m.scarcity_open_late_phase) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table) · [Convert an eligible roster member or captive to supplies](03-campaigns.md#m.conflict_ration_conversion) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.conflict_late_access` · Source pp. 201, 207, 209
-
 <a id="m.scarcity_open_late_phase"></a>
 
 #### Switch to late resource rules
+
+`m.scarcity_open_late_phase` · Source pp. 201, 213
 
 **When** — At the beginning of the late campaign phase  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -5285,11 +5229,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Salvage roll](appendix-a-glossary.md#t.salvage_entitlement) · [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table)
 
-`m.scarcity_open_late_phase` · Source pp. 201, 213
-
 <a id="m.scarcity_bank_salvage"></a>
 
 #### Bank and redeem salvage rolls
+
+`m.scarcity_bank_salvage` · Source pp. 201, 209
 
 **When** — On earning a salvage opportunity and during post-battle resupply  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5300,19 +5244,17 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — Record earned opportunities on the roster. At resupply, the participant may redeem a chosen number up to the stored balance, including zero. Deduct one for each result generated.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Page 209 separately offers an eligible commander or deputy a late-phase duty that uses one entitlement. The text does not reconcile the two timing descriptions.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+- Source p. 209 separately offers an eligible commander or deputy a late-phase duty that uses one entitlement. The text does not reconcile the two timing descriptions.
 
 **Related rules** — [Salvage balance](appendix-a-glossary.md#r.salvage_balance) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table)
-
-`m.scarcity_bank_salvage` · Source pp. 201, 209
 
 <a id="m.scarcity_salvage_table"></a>
 
 #### Resolve one salvage opportunity
+
+`m.scarcity_salvage_table` · Source p. 201
 
 **When** — When spending one salvage entitlement  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5323,19 +5265,17 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — On 2–3 give a random roster member a lasting injury roll. On 4–5 add template items worth 3D6 currency to reserve and make the same injury roll. On 6–7 choose one template item costing at most D6 times 10. On 8–9 add template items worth D6 times 10 to reserve. On 10–11 add a line member with free template equipment worth up to 2D6 times 10. On 12 roll D6: 1–5 gives a line member, 6 a deputy, with 4D6 times 10 in template equipment.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The 4–5 and 8–9 entries give a rolled value of equipment without defining what to do if no set of template prices totals exactly that amount. If spending less than that value, record whether the roll is being treated as a ceiling.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Salvage balance](appendix-a-glossary.md#r.salvage_balance) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Campaign inventory](appendix-a-glossary.md#r.campaign_inventory) · [Injury recipient](appendix-a-glossary.md#r.injury_recipient) · [Modify a salvage outcome roll](01-battle.md#m.skill_salvage_result_adjustment) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll)
-
-`m.scarcity_salvage_table` · Source pp. 201
 
 <a id="m.campaign_ration"></a>
 
 #### Allocate supplies before selection
+
+`m.campaign_ration` · Source p. 202
 
 **When** — Before selecting the crew  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5352,11 +5292,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Ration](appendix-a-glossary.md#t.weekly_supply) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series)
 
-`m.campaign_ration` · Source pp. 202
-
 <a id="m.conflict_ration_conversion"></a>
 
 #### Convert an eligible roster member or captive to supplies
+
+`m.conflict_ration_conversion` · Source pp. 201, 202, 207, 209
 
 **When** — When obtaining rations under the hunger rules.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5365,7 +5305,7 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Exceptions and limits**
 
-- If the named late-phase duty on page 209 is used, its alternative award is two rations or two salvage opportunities per captive. A single removal cannot provide both payments.
+- If the named late-phase duty on Source p. 209 is used, its alternative award is two rations or two salvage opportunities per captive. A single removal cannot provide both payments.
 
 | Field | Value |
 | --- | --- |
@@ -5375,11 +5315,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access) · [Exchange eligible captives for phase-specific resources](03-campaigns.md#m.conflict_captive_duty) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.conflict_ration_conversion` · Source pp. 201, 202, 207, 209
-
 <a id="m.hunger_strength"></a>
 
 #### Apply the hunger strength penalty
+
+`m.hunger_strength` · Source p. 202
 
 **When** — When resolving a strength check or determining attack strength.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5390,11 +5330,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Strength](appendix-a-glossary.md#t.strength) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.hunger_strength` · Source pp. 202
-
 <a id="m.hunger_compulsion"></a>
 
 #### Test for compelled approach
+
+`m.hunger_compulsion` · Source p. 202
 
 **When** — When a hungry unit activates.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5405,26 +5345,24 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Result** — On failure the active unit must charge the incapacitated unit and use the hunger-clearing action. If it cannot reach the intended unit, spend the activation getting as close to it as possible.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The downed unit may belong to either side. When multiple units qualify, the source gives no target-selection priority. Record the intended target.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Clear hunger through an interaction](01-battle.md#m.hunger_relief) · [Close into contact](01-battle.md#m.charge_in) · [Resolve](appendix-a-glossary.md#t.resolve) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
-
-`m.hunger_compulsion` · Source pp. 202
 
 <a id="m.conflict_altered_injury"></a>
 
 #### Replace specified persistent injuries with distinct profile changes
 
+`m.conflict_altered_injury` · Source pp. 128, 199, 202, 203, 206
+
 **When** — When any persistent injury is gained while altered injuries are active.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Result** — Apply D66 results 11, 12–26, 31–45 and 61–66 normally. For 46 or 51–56 roll D6 and add one each if the source unit has allegiance two, allegiance two has weekly advantage, and the recipient is hungry. On 6 or more replace the entire injury with the corresponding profile change. Otherwise resolve ordinary injury. A duplicate may be replaced with another distinct change. When the number of changes reaches resistance, transform and remove the original roster member. A template from page 122, page 125 or a roster using the associated corruption option may instead replace the removed member with the separate transformation profile.
+**Result** — Apply D66 results 11, 12–26, 31–45 and 61–66 normally. For 46 or 51–56 roll D6 and add one each if the source unit has allegiance two, allegiance two has weekly advantage, and the recipient is hungry. On 6 or more replace the entire injury with the corresponding profile change. Otherwise resolve ordinary injury. A duplicate may be replaced with another distinct change. When the number of changes reaches resistance, transform and remove the original roster member. A template from Source p. 122, Source p. 125 or a roster using the associated corruption option may instead replace the removed member with the separate transformation profile.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The text gives no further distinct choice if all seven alterations are already present. The no-duplicate constraint remains binding.
 
@@ -5453,15 +5391,13 @@ During the break, recover members, return captives, promote eligible trainees an
 | replacement value | 130 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Increase end casualties and alteration risk](03-campaigns.md#m.conflict_injury_risk) · [Give altered members activation precedence and senior-removal experience](03-campaigns.md#m.conflict_priority_change) · [Restrict the first action on a failed reasoning check](03-campaigns.md#m.conflict_first_action) · [Bar group activation and grant sentry sensing](03-campaigns.md#m.conflict_sensor_change) · [Grant an inseparable contact profile and penalize cumbersome attacks](03-campaigns.md#m.conflict_item_change) · [Reduce movement and roll three dice for charge distance](03-campaigns.md#m.conflict_charge_change) · [Apply a long-range hit penalty and remove armour access](03-campaigns.md#m.conflict_protection_change) · [Clear one light injury and restrict recovery aids](03-campaigns.md#m.conflict_recovery_change) · [Optionally change permanent allegiance once](03-campaigns.md#m.conflict_switch) · [Replace a transformed unit and free its original roster slot](02-rosters.md#m.ritual_roster_replacement) · [Roll six independent permanent characteristics](02-rosters.md#m.major_rolled_profile) · [Resistance](appendix-a-glossary.md#t.resistance)
-
-`m.conflict_altered_injury` · Source pp. 128, 199, 202, 203, 206
 
 <a id="m.conflict_priority_change"></a>
 
 #### Give altered members activation precedence and senior-removal experience
+
+`m.conflict_priority_change` · Source p. 203
 
 **When** — At friendly activation selection or when the affected unit removes an enemy senior member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5476,11 +5412,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.conflict_priority_change` · Source pp. 203
-
 <a id="m.conflict_first_action"></a>
 
 #### Restrict the first action on a failed reasoning check
+
+`m.conflict_first_action` · Source p. 203
 
 **When** — When the affected member activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5497,11 +5433,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Spend the activation allowance](01-battle.md#m.action_budget) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
-`m.conflict_first_action` · Source pp. 203
-
 <a id="m.conflict_sensor_change"></a>
 
 #### Bar group activation and grant sentry sensing
+
+`m.conflict_sensor_change` · Source pp. 71, 203
 
 **When** — Whenever group activation is proposed or the altered unit acts as a sentry.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5517,11 +5453,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Nominate a command group](01-battle.md#m.group_nominate) · [Test detection after patrol movement](06-encounters.md#m.patrol_detect) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.conflict_sensor_change` · Source pp. 71, 203
-
 <a id="m.conflict_item_change"></a>
 
 #### Grant an inseparable contact profile and penalize cumbersome attacks
+
+`m.conflict_item_change` · Source pp. 64, 203
 
 **When** — Whenever the altered member selects an attack profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5537,11 +5473,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.conflict_item_change` · Source pp. 64, 203
-
 <a id="m.conflict_charge_change"></a>
 
 #### Reduce movement and roll three dice for charge distance
+
+`m.conflict_charge_change` · Source p. 203
 
 **When** — When recording the altered unit’s movement and when it charges.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5558,11 +5494,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Close into contact](01-battle.md#m.charge_in) · [Movement allowance](appendix-a-glossary.md#t.movement_allowance)
 
-`m.conflict_charge_change` · Source pp. 203
-
 <a id="m.conflict_protection_change"></a>
 
 #### Apply a long-range hit penalty and remove armour access
+
+`m.conflict_protection_change` · Source p. 203
 
 **When** — When the altered member is equipped or targeted by a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5578,11 +5514,11 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.conflict_protection_change` · Source pp. 203
-
 <a id="m.conflict_recovery_change"></a>
 
 #### Clear one light injury and restrict recovery aids
+
+`m.conflict_recovery_change` · Source pp. 71, 203
 
 **When** — When the altered unit activates or later makes a recovery test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5598,8 +5534,6 @@ During the break, recover members, return captives, promote eligible trainees an
 
 **Related rules** — [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Assist a nearby recovery](01-battle.md#m.recovery_assist) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.conflict_recovery_change` · Source pp. 71, 203
-
 **Procedures specified elsewhere**
 
 [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Award return-to-action experience](03-campaigns.md#m.campaign_experience_rally) · [Clear hunger through an interaction](01-battle.md#m.hunger_relief) · [Configure an optional campaign structure](03-campaigns.md#m.conflict_variant_setup) · [Promote an experienced trainee](03-campaigns.md#m.campaign_certify_trainee) · [Release captives during downtime](03-campaigns.md#m.custody_break_release) · [Run an optional battle after applying break effects](03-campaigns.md#m.campaign_downtime_battle)
@@ -5608,15 +5542,17 @@ During the break, recover members, return captives, promote eligible trainees an
 
 ## Faction conflict progression and battle cycle
 
-Apply the reset-based advancement rules. Check custody only for a sole remaining side after wrap-up. Roll 2D6, add all enemy removals and one per specialist contractor. A total of 13 or more permits a draw from eligible opposing casualties. Mark the captive unavailable. The rescue opportunity and the active resource phase determine the available disposition (pp. 204–207).
+Apply the reset-based advancement rules. Check custody only for a sole remaining side after wrap-up. Roll 2D6, add all enemy removals and one per specialist contractor. A total of 13 or more permits a draw from eligible opposing casualties. Mark the captive unavailable. The rescue opportunity and the active resource phase determine the available disposition (Source pp. 204–207).
 
-Set temporary battle allegiances before choosing the encounter. After the battle, compare the winner’s inflicted and suffered removals for a possible territory transfer, excluding morale departures. Follow the phase-specific resupply rules before recording the revised value. Track each side’s allegiance for this battle and record victory accordingly (pp. 208–211).
+Set temporary battle allegiances before choosing the encounter. After the battle, compare the winner’s inflicted and suffered removals for a possible territory transfer, excluding morale departures. Follow the phase-specific resupply rules before recording the revised value. Track each side’s allegiance for this battle and record victory accordingly (Source pp. 208–211).
 
 ### Specification
 
 <a id="m.conflict_capture_check"></a>
 
 #### Check faction-conflict custody at thirteen with a bonus per hire
+
+`m.conflict_capture_check` · Source p. 207
 
 **When** — During wrap-up, with only one side remaining on the battlefield.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5629,11 +5565,11 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check)
 
-`m.conflict_capture_check` · Source pp. 207
-
 <a id="m.conflict_rescue_choice"></a>
 
 #### Replace the next shared encounter with a captive release attempt
+
+`m.conflict_rescue_choice` · Source pp. 207, 383
 
 **When** — When the captor and owner next meet with the member still held.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5646,11 +5582,11 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Exchange eligible captives for phase-specific resources](03-campaigns.md#m.conflict_captive_duty) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Apply the optional captured-roster recovery variant](06-encounters.md#m.timed_release_roster)
 
-`m.conflict_rescue_choice` · Source pp. 207, 383
-
 <a id="m.conflict_captive_duty"></a>
 
 #### Exchange eligible captives for phase-specific resources
+
+`m.conflict_captive_duty` · Source pp. 201, 207, 209
 
 **When** — During an eligible officer’s duty after the owners have had a rescue opportunity.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -5661,17 +5597,15 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Check** — In the opening phase roll a die for each.
 
-**Result** — Notify the owner and delete each executed member. The officer duty pays ten times one die per captive in the early phase. In the late phase the duty supplies two rations or two salvage rolls per captive. The general late-phase conversion supplies one ration instead. Apply a single route to each captive.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Notify the owner and delete each executed member. The officer duty pays ten times one die per captive in the early phase. In the late phase the duty supplies two rations or two salvage rolls per captive. The general late-phase conversion supplies one ration instead. Apply a single route to each captive.
 
 **Related rules** — [Replace the next shared encounter with a captive release attempt](03-campaigns.md#m.conflict_rescue_choice) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Custody record](appendix-a-glossary.md#t.custody_record)
-
-`m.conflict_captive_duty` · Source pp. 201, 207, 209
 
 <a id="m.conflict_cycle"></a>
 
 #### Follow the faction-conflict battle and roster sequence
+
+`m.conflict_cycle` · Source pp. 208–211
 
 **When** — Before and after a battle with both participants present.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5688,11 +5622,11 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Order improvements and temporary hires](03-campaigns.md#m.asset_buying_priority) · [Assign opposed battle allegiances](03-campaigns.md#m.conflict_battle_roles) · [Select a faction-conflict battle from two dice](03-campaigns.md#m.conflict_encounter_table) · [Resolve end events and release previously absent members](03-campaigns.md#m.asset_wrap_events) · [Determine territory loss from the battle casualty ratio](03-campaigns.md#m.conflict_transfer) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Select phase-eligible resupply and equipment arrangements](03-campaigns.md#m.conflict_resupply) · [Report a faction-conflict battle](03-campaigns.md#m.conflict_report) · [Optionally refresh rating after improvements and hires](03-campaigns.md#m.asset_editorial_rating) · [Compare six independent end-of-series scores](03-campaigns.md#m.scarcity_final_awards)
 
-`m.conflict_cycle` · Source pp. 208, 209, 210, 211
-
 <a id="m.conflict_battle_roles"></a>
 
 #### Assign opposed battle allegiances
+
+`m.conflict_battle_roles` · Source p. 208
 
 **When** — Before selecting the encounter.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5705,11 +5639,11 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Side](appendix-a-glossary.md#t.side) · [Select a faction-conflict battle from two dice](03-campaigns.md#m.conflict_encounter_table)
 
-`m.conflict_battle_roles` · Source pp. 208
-
 <a id="m.conflict_encounter_table"></a>
 
 #### Select a faction-conflict battle from two dice
+
+`m.conflict_encounter_table` · Source pp. 208, 223, 372, 374, 376, 378
 
 **When** — After assigning each side its battle allegiance.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5720,7 +5654,7 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Result** — Totals two or three and ten through twelve allow any encounter. Four or five requires bystander collection. Six or seven offers either the quick raid or witnessed-removal encounter. Eight or nine requires area clearance. The side representing the currently leading faction chooses when the table allows a choice.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - In the four-faction variant, the faction with the most wins during the previous week holds scenario choice. When the result presents a choice, the source does not identify a participating chooser if both or neither side represent that faction.
 
@@ -5729,15 +5663,13 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 | bands | (min = 2 · max = 3 · choice = any), (min = 4 · max = 5 · encounters = scenario.bystander_collection), (min = 6 · max = 7 · encounters = scenario.quick_raid, scenario.witnessed_removal), (min = 8 · max = 9 · encounters = scenario.area_clearance), (min = 10 · max = 12 · choice = any) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Choose or roll a campaign-series encounter](06-encounters.md#m.campaign_encounter_select) · [Assign opposed battle allegiances](03-campaigns.md#m.conflict_battle_roles) · [Count weekly victories among four fixed factions](03-campaigns.md#m.conflict_four_factions)
-
-`m.conflict_encounter_table` · Source pp. 208, 223, 372, 374, 376, 378
 
 <a id="m.conflict_transfer"></a>
 
 #### Determine territory loss from the battle casualty ratio
+
+`m.conflict_transfer` · Source p. 209
 
 **When** — After wrap-up and before receiving encounter rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5746,17 +5678,15 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Check** — Compare opposing removals inflicted by the winner and removals suffered by it. Exclude departures from voluntary withdrawal and failed morale.
 
-**Result** — If the winner inflicted three times its own losses, select one of the loser’s territories randomly, excluding its protected home. With no eligible holding or no winner there is no transfer. Values above the stated ratio and a comparison against zero losses require an explicit reading.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — If the winner inflicted three times its own losses, select one of the loser’s territories randomly, excluding its protected home. With no eligible holding or no winner there is no transfer. Values above the stated ratio and a comparison against zero losses require an explicit reading.
 
 **Related rules** — [Protect the home asset](03-campaigns.md#m.holding_protected) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership)
-
-`m.conflict_transfer` · Source pp. 209
 
 <a id="m.conflict_resupply"></a>
 
 #### Select phase-eligible resupply and equipment arrangements
+
+`m.conflict_resupply` · Source pp. 201, 210, 211
 
 **When** — During roster updating.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5769,11 +5699,11 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Conduct an asset-campaign market visit](03-campaigns.md#m.asset_market_visit) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Maintain alternative equipment sets for one roster entry](03-campaigns.md#m.asset_parallel_cards) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Validate carried items](02-rosters.md#m.roster_slot_budget) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Promote a replacement when a commander dies or retires](03-campaigns.md#m.asset_command_succession) · [Retain the prior rating until the final roster-update stage](03-campaigns.md#m.asset_freeze_rating)
 
-`m.conflict_resupply` · Source pp. 201, 210, 211
-
 <a id="m.conflict_report"></a>
 
 #### Report a faction-conflict battle
+
+`m.conflict_report` · Source p. 211
 
 **When** — After final roster recalculation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -5784,8 +5714,6 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 **Related rules** — [Determine territory loss from the battle casualty ratio](03-campaigns.md#m.conflict_transfer) · [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
 
-`m.conflict_report` · Source pp. 211
-
 **Procedures specified elsewhere**
 
 [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Add a purchase duty to ordinary post-battle actions](01-battle.md#m.skill_bonus_market_duty) · [Add a salvage duty in the late scarcity phase](01-battle.md#m.skill_bonus_salvage_duty) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby) · [Allow movement after a finishing action](01-battle.md#m.skill_follow_finisher) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Apply an explicit line-member purchase permission](03-campaigns.md#m.qualified_line_purchase) · [Apply the injury floors without loss of unit value](03-campaigns.md#m.market_injury_floors) · [Assign post-battle duties](03-campaigns.md#m.campaign_post_duty) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps) · [Bypass armor on a natural six](01-battle.md#m.skill_natural_six_save) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Change the shot action class](01-battle.md#m.skill_repeat_shot) · [Change wielding capacity for a cumbersome item](01-battle.md#m.skill_heavy_grip) · [Choose a crew](06-encounters.md#m.crew_choose) · [Choose between two persistent injury results](01-battle.md#m.skill_choose_finisher_injury) · [Close a declared withdrawal](03-campaigns.md#m.withdraw_close) · [Close standard resupply and replace late-phase resource costs](03-campaigns.md#m.conflict_late_access) · [Compare six independent end-of-series scores](03-campaigns.md#m.scarcity_final_awards) · [Create the changing-resource roster and persistent unit records](03-campaigns.md#m.conflict_found) · [Declare a whole-side withdrawal](03-campaigns.md#m.withdraw_declare) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Discount the measured width of a gap](01-battle.md#m.skill_reduce_gap_distance) · [Double damage on a qualifying hit](01-battle.md#m.skill_first_critical_hit) · [Draw a crew](06-encounters.md#m.crew_sample) · [Earn income through an available roster member](01-battle.md#m.skill_available_member_income) · [Elect to fail a required side morale test](03-campaigns.md#m.withdraw_elect_failure) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Extend a contact follow-up move](01-battle.md#m.skill_long_followup) · [Extend a repeated move](01-battle.md#m.skill_second_move) · [Fire before an enemy begins its charge](01-battle.md#m.skill_interrupt_charge_shot) · [Gain an additional defensive hit reroll](01-battle.md#m.skill_contact_deflect) · [Generate a battle-specific modifier](03-campaigns.md#m.scarcity_battle_modifier) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Grant or extend a group activation by rank](01-battle.md#m.skill_rank_group_activation) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Improve a prepared shot with a reasoning check](01-battle.md#m.skill_aim_reasoning) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Increase another unit’s experience award](01-battle.md#m.skill_nearby_experience) · [Increase group activation capacity](01-battle.md#m.skill_group_capacity) · [Increase movement after inflicting an unsaved wound](01-battle.md#m.skill_contact_speed_growth) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Interrupt a declared enemy action with one shot](01-battle.md#m.skill_interrupt_visible_action) · [Interrupt after an enemy charge move](01-battle.md#m.skill_react_after_charge_move) · [Look up chosen advancement cost and value](03-campaigns.md#m.upgrade_price_table) · [Look up the die face in a standard skill group](01-battle.md#m.skill_draw_outcomes) · [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Modify a salvage outcome roll](01-battle.md#m.skill_salvage_result_adjustment) · [Move twice the movement allowance and then attack](01-battle.md#m.skill_mobile_shot) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [Order improvements and temporary hires](03-campaigns.md#m.asset_buying_priority) · [Pass local panic checks in engagement](01-battle.md#m.skill_engaged_panic) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Promote a replacement when a commander dies or retires](03-campaigns.md#m.asset_command_succession) · [Purchase a chosen improvement under the reset-based campaign rules](03-campaigns.md#m.market_chosen_upgrade) · [Raise rare-item availability on a market visit](01-battle.md#m.skill_rare_visit_bonus) · [Rally nearby panicked allies](01-battle.md#m.skill_rally_nearby) · [Record a restraint in place of a finishing action](01-battle.md#m.skill_record_restraint) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Reduce the price of one purchased item](01-battle.md#m.skill_single_purchase_discount) · [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Remove a prior minor injury after wounding](01-battle.md#m.skill_contact_minor_repair) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Replace engagement and cover penalties](01-battle.md#m.skill_cover_accuracy) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Replace the contact attack pool with one attack](01-battle.md#m.skill_single_contact_strike) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Resolve end events and release previously absent members](03-campaigns.md#m.asset_wrap_events) · [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check) · [Resolve withdrawal from engagement](03-campaigns.md#m.withdraw_contact) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access) · [Retry removal faces when helping recovery](01-battle.md#m.skill_assist_retry_removal) · [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Select a configuration for battle](03-campaigns.md#m.roster_alternate_set) · [Set the line member’s remaining experience](03-campaigns.md#m.line_upgrade_reset) · [Signal a wider viewing arc](01-battle.md#m.signal_arc) · [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Trade charge accuracy for extra attacks](01-battle.md#m.skill_charge_variable_attacks) · [Use any eligible target without a priority check](01-battle.md#m.skill_ignore_target_priority) · [Validate carried items](02-rosters.md#m.roster_slot_budget)
@@ -5794,15 +5722,17 @@ Set temporary battle allegiances before choosing the encounter. After the battle
 
 ## Conflict campaign victory and territory benefits
 
-Each side begins with its template’s protected home and two independently generated holdings. Duplicate profiles represent separate holdings. Protect the specific home instance if a side also draws a second instance of that profile. Record intact or ruined status for each holding (pp. 212–213).
+Each side begins with its template’s protected home and two independently generated holdings. Duplicate profiles represent separate holdings. Protect the specific home instance if a side also draws a second instance of that profile. Record intact or ruined status for each holding (Source pp. 212–213).
 
-At the beginning of the campaign week, use the applicable benefit column for each holding. Variable results can be rolled before the first battle and take effect immediately. Skip a ration or salvage benefit while its resource rules are inactive. Track the six campaign distinctions separately, including total rations acquired across play and the final number of roster members (pp. 212–217).
+At the beginning of the campaign week, use the applicable benefit column for each holding. Variable results can be rolled before the first battle and take effect immediately. Skip a ration or salvage benefit while its resource rules are inactive. Track the six campaign distinctions separately, including total rations acquired across play and the final number of roster members (Source pp. 212–217).
 
 ### Specification
 
 <a id="m.scarcity_start_holdings"></a>
 
 #### Allocate the protected home and two random holdings
+
+`m.scarcity_start_holdings` · Source pp. 212–213
 
 **When** — At campaign setup.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5824,11 +5754,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Draw or roll a starting holding](03-campaigns.md#m.scarcity_holding_draw) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding)
 
-`m.scarcity_start_holdings` · Source pp. 212, 213
-
 <a id="m.scarcity_holding_h1"></a>
 
 #### Single-roster exclusive home
+
+`m.scarcity_holding_h1` · Source pp. 212, 213, 215
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5850,11 +5780,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_h1` · Source pp. 212, 213, 215
-
 <a id="m.scarcity_holding_h2"></a>
 
 #### Two-roster exclusive home
+
+`m.scarcity_holding_h2` · Source pp. 212–214
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5876,11 +5806,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_h2` · Source pp. 212, 213, 214
-
 <a id="m.scarcity_holding_draw"></a>
 
 #### Draw or roll a starting holding
+
+`m.scarcity_holding_draw` · Source pp. 212–213
 
 **When** — When generating a random changing-resource holding.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5915,11 +5845,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Read a two-place table key](01-battle.md#m.paired_dice_index) · [Allocate the protected home and two random holdings](03-campaigns.md#m.scarcity_start_holdings) · [Standing and currency holding](03-campaigns.md#m.scarcity_holding_11) · [Own-list discount holding](03-campaigns.md#m.scarcity_holding_14) · [Weekly protection holding](03-campaigns.md#m.scarcity_holding_21) · [Equipment allowance holding](03-campaigns.md#m.scarcity_holding_24) · [Equipped line-recruit holding](03-campaigns.md#m.scarcity_holding_31) · [Weekly experience holding](03-campaigns.md#m.scarcity_holding_34) · [Equipped trainee holding](03-campaigns.md#m.scarcity_holding_41) · [Recruit and high-income holding](03-campaigns.md#m.scarcity_holding_44) · [Temporary contact-item holding](03-campaigns.md#m.scarcity_holding_51) · [Early return and high-income holding](03-campaigns.md#m.scarcity_holding_54) · [Encounter-role holding](03-campaigns.md#m.scarcity_holding_61) · [High-price discount holding](03-campaigns.md#m.scarcity_holding_64) · [Single-roster exclusive home](03-campaigns.md#m.scarcity_holding_h1) · [Two-roster exclusive home](03-campaigns.md#m.scarcity_holding_h2)
 
-`m.scarcity_holding_draw` · Source pp. 212, 213
-
 <a id="m.campaign_weekly_yield"></a>
 
 #### Generate weekly holding benefits
+
+`m.campaign_weekly_yield` · Source pp. 196, 213
 
 **When** — At the beginning of a changing-resource campaign week  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5934,11 +5864,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.campaign_weekly_yield` · Source pp. 196, 213
-
 <a id="m.scarcity_holding_51"></a>
 
 #### Temporary contact-item holding
+
+`m.scarcity_holding_51` · Source pp. 213–214
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5960,11 +5890,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury)
 
-`m.scarcity_holding_51` · Source pp. 213, 214
-
 <a id="m.scarcity_holding_54"></a>
 
 #### Early return and high-income holding
+
+`m.scarcity_holding_54` · Source pp. 213, 216
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -5986,11 +5916,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Clear injury absence before a battle](03-campaigns.md#m.scarcity_holding_early_recovery)
 
-`m.scarcity_holding_54` · Source pp. 213, 216
-
 <a id="m.scarcity_holding_61"></a>
 
 #### Encounter-role holding
+
+`m.scarcity_holding_61` · Source pp. 213, 217
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6012,11 +5942,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Attempt to assign attacker and defender](03-campaigns.md#m.scarcity_holding_assign_roles)
 
-`m.scarcity_holding_61` · Source pp. 213, 217
-
 <a id="m.scarcity_holding_64"></a>
 
 #### High-price discount holding
+
+`m.scarcity_holding_64` · Source pp. 213, 217
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6038,11 +5968,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Apply a holding’s equipment price adjustment](03-campaigns.md#m.scarcity_holding_price) · [Retry one salvage roll after a battle](03-campaigns.md#m.scarcity_holding_salvage_retry)
 
-`m.scarcity_holding_64` · Source pp. 213, 217
-
 <a id="m.scarcity_holding_44"></a>
 
 #### Recruit and high-income holding
+
+`m.scarcity_holding_44` · Source pp. 213–214
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6064,11 +5994,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_44` · Source pp. 213, 214
-
 <a id="m.scarcity_holding_31"></a>
 
 #### Equipped line-recruit holding
+
+`m.scarcity_holding_31` · Source pp. 213, 215
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6090,11 +6020,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_31` · Source pp. 213, 215
-
 <a id="m.scarcity_holding_11"></a>
 
 #### Standing and currency holding
+
+`m.scarcity_holding_11` · Source pp. 213, 215
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6116,11 +6046,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_11` · Source pp. 213, 215
-
 <a id="m.scarcity_holding_24"></a>
 
 #### Equipment allowance holding
+
+`m.scarcity_holding_24` · Source pp. 213, 215
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6142,11 +6072,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_24` · Source pp. 213, 215
-
 <a id="m.scarcity_holding_14"></a>
 
 #### Own-list discount holding
+
+`m.scarcity_holding_14` · Source pp. 213, 216
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6168,11 +6098,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Apply a holding’s equipment price adjustment](03-campaigns.md#m.scarcity_holding_price)
 
-`m.scarcity_holding_14` · Source pp. 213, 216
-
 <a id="m.scarcity_holding_price"></a>
 
 #### Apply a holding’s equipment price adjustment
+
+`m.scarcity_holding_price` · Source pp. 216–217
 
 **When** — When pricing an eligible purchase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6187,11 +6117,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Own-list discount holding](03-campaigns.md#m.scarcity_holding_14) · [High-price discount holding](03-campaigns.md#m.scarcity_holding_64) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.scarcity_holding_price` · Source pp. 216, 217
-
 <a id="m.scarcity_holding_41"></a>
 
 #### Equipped trainee holding
+
+`m.scarcity_holding_41` · Source pp. 213, 216
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6213,11 +6143,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_41` · Source pp. 213, 216
-
 <a id="m.scarcity_holding_34"></a>
 
 #### Weekly experience holding
+
+`m.scarcity_holding_34` · Source pp. 213, 216
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6239,11 +6169,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_holding_34` · Source pp. 213, 216
-
 <a id="m.scarcity_holding_early_recovery"></a>
 
 #### Clear injury absence before a battle
+
+`m.scarcity_holding_early_recovery` · Source p. 216
 
 **When** — At the end of pre-battle step two.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6256,11 +6186,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Early return and high-income holding](03-campaigns.md#m.scarcity_holding_54) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
 
-`m.scarcity_holding_early_recovery` · Source pp. 216
-
 <a id="m.scarcity_holding_21"></a>
 
 #### Weekly protection holding
+
+`m.scarcity_holding_21` · Source pp. 213, 217
 
 **When** — At the weekly holding step, with ongoing benefits at the times specified.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6282,11 +6212,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Maintain a six-or-better armour threshold](03-campaigns.md#m.scarcity_holding_save_floor)
 
-`m.scarcity_holding_21` · Source pp. 213, 217
-
 <a id="m.scarcity_holding_save_floor"></a>
 
 #### Maintain a six-or-better armour threshold
+
+`m.scarcity_holding_save_floor` · Source p. 217
 
 **When** — When a marked unit needs a protection check during the indicated campaign week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6301,11 +6231,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Weekly protection holding](03-campaigns.md#m.scarcity_holding_21) · [Resolve one protection check](01-battle.md#m.impact_save) · [Penetration](appendix-a-glossary.md#t.penetration)
 
-`m.scarcity_holding_save_floor` · Source pp. 217
-
 <a id="m.scarcity_holding_salvage_retry"></a>
 
 #### Retry one salvage roll after a battle
+
+`m.scarcity_holding_salvage_retry` · Source p. 217
 
 **When** — During each post-battle sequence.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6318,11 +6248,11 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [High-price discount holding](03-campaigns.md#m.scarcity_holding_64) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table)
 
-`m.scarcity_holding_salvage_retry` · Source pp. 217
-
 <a id="m.scarcity_holding_assign_roles"></a>
 
 #### Attempt to assign attacker and defender
+
+`m.scarcity_holding_assign_roles` · Source p. 217
 
 **When** — After the encounter-selection roll, at most once in this campaign week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6337,8 +6267,6 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 **Related rules** — [Encounter-role holding](03-campaigns.md#m.scarcity_holding_61) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.scarcity_holding_assign_roles` · Source pp. 217
-
 **Procedures specified elsewhere**
 
 [Compare six independent end-of-series scores](03-campaigns.md#m.scarcity_final_awards) · [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule)
@@ -6347,15 +6275,17 @@ At the beginning of the campaign week, use the applicable benefit column for eac
 
 ## Campaign event generation and alternate campaigns
 
-At the start of a campaign week the organizer may choose one event or roll D66. Read the first D6 as tens and the second as units. A 3 followed by a 2 selects 32. Apply the event across that week’s games with any narrower conditions in the entry. For example, event 32 allows a temporary substitute crew within the original roster’s value and the encounter’s crew limit (pp. 218–221).
+At the start of a campaign week the organizer may choose one event or roll D66. Read the first D6 as tens and the second as units. A 3 followed by a 2 selects 32. Apply the event across that week’s games with any narrower conditions in the entry. For example, event 32 allows a temporary substitute crew within the original roster’s value and the encounter’s crew limit (Source pp. 218–221).
 
-For an alternate campaign agree its changes at the outset. The six alternatives change different parts of play, including phase order, allegiance, resource supply and the measures for awards. Apply the listed replacements for the chosen structure, including any new records needed for final scoring (pp. 222–224).
+For an alternate campaign agree its changes at the outset. The six alternatives change different parts of play, including phase order, allegiance, resource supply and the measures for awards. Apply the listed replacements for the chosen structure, including any new records needed for final scoring (Source pp. 222–224).
 
 ### Specification
 
 <a id="m.scarcity_event_amplified_abilities"></a>
 
 #### Strengthen ability use and the specified independent profile
+
+`m.scarcity_event_amplified_abilities` · Source pp. 80, 218, 269
 
 **When** — When manifesting an ability, using the ability-granting consumable or applying the specified host profile.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6376,11 +6306,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Activate a rated ability](01-battle.md#m.ability_attempt) · [Draw a temporary ability and test for instability](01-battle.md#m.consumable_draw_ability) · [Resolve unstable control](01-battle.md#m.unstable_activation) · [Set the complication’s difficulty and profile family](04-moderated-play.md#m.complication_class)
 
-`m.scarcity_event_amplified_abilities` · Source pp. 80, 218, 269
-
 <a id="m.scarcity_week_event"></a>
 
 #### Select an optional weekly event
+
+`m.scarcity_week_event` · Source pp. 218–221
 
 **When** — As a new campaign week opens  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6443,11 +6373,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Changing-resource campaign](appendix-a-glossary.md#t.scarcity_series) · [Strengthen ability use and the specified independent profile](03-campaigns.md#m.scarcity_event_amplified_abilities) · [Require the external host and improve its arrival roll](03-campaigns.md#m.scarcity_event_mandatory_external) · [Award an additional random holding for the first battle](03-campaigns.md#m.scarcity_event_add_asset) · [Check for a temporary visibility and resistance hazard](03-campaigns.md#m.scarcity_event_air_check) · [Waive hire fees for one of two temporary groups](03-campaigns.md#m.scarcity_event_temporary_hires) · [Permit risky passage through solid terrain](03-campaigns.md#m.scarcity_event_passage) · [Set a rolled battle deadline](03-campaigns.md#m.scarcity_event_round_deadline) · [Empty food reserves and mark the whole roster hungry](03-campaigns.md#m.scarcity_event_empty_rations) · [Offer repeated post-battle assistance with a falling result](03-campaigns.md#m.scarcity_event_repeat_assistance) · [Check nearby units for burning whenever a unit is wounded](03-campaigns.md#m.scarcity_event_wound_ignition) · [Enable or intensify persistent injury alteration](03-campaigns.md#m.scarcity_event_heightened_alterations) · [Use the isolated-activation hazard in every battle](03-campaigns.md#m.scarcity_event_isolated_units) · [Exclude temporary hires and take the higher partnership die](03-campaigns.md#m.scarcity_event_bar_hires) · [Substitute a capped temporary roster for one battle](03-campaigns.md#m.scarcity_event_proxy_crew) · [Exchange an eligible holding for a randomly generated holding](03-campaigns.md#m.scarcity_event_replace_holding) · [Replace the hunger strength penalty and prevent ordinary relief](03-campaigns.md#m.scarcity_event_hunger_strength) · [Give the leading allegiance a fragile encounter advantage](03-campaigns.md#m.scarcity_event_fragile_advantage) · [Add a die to multi-hit ranged items](03-campaigns.md#m.scarcity_event_extra_supply_die) · [Award bonus experience for contact removal and transform a later injury](03-campaigns.md#m.scarcity_event_contact_experience) · [Fill a crew shortage with available ordinary hires](03-campaigns.md#m.scarcity_event_fill_crew) · [Switch to darkness and restrict walled-board doors after a rolled delay](03-campaigns.md#m.scarcity_event_timed_failure) · [Run an optional multiplayer cache contest](03-campaigns.md#m.scarcity_event_limited_multiplayer) · [Test resolve for a starting impairment](03-campaigns.md#m.scarcity_event_resolve_impairment) · [Test reasoning for starting unstable control](03-campaigns.md#m.scarcity_event_reasoning_instability) · [Bank one extra salvage opportunity after participating](03-campaigns.md#m.scarcity_event_extra_salvage) · [Temporarily use intact holding rewards during a plentiful week](03-campaigns.md#m.scarcity_event_intact_holdings) · [Offer a classification change for joining or reaffirming allegiance one](03-campaigns.md#m.scarcity_event_classification_relief) · [Field one specialist hire in an optional multiplayer contest](03-campaigns.md#m.scarcity_event_single_hire_contest) · [Improve weapon availability or choose between two salvage results](03-campaigns.md#m.scarcity_event_availability_or_salvage) · [Test an ability-caused casualty for substitution](03-campaigns.md#m.scarcity_event_ability_substitution) · [Buy early rations or receive one after a late-phase battle](03-campaigns.md#m.scarcity_event_additional_rations) · [Resolve a challenge to the roster commander](03-campaigns.md#m.scarcity_event_leadership_contest) · [Gain participation experience for a neutral or uncredited allegiance result](03-campaigns.md#m.scarcity_event_unaligned_experience) · [Suppress abilities and worsen mental checks](03-campaigns.md#m.scarcity_event_suppress_abilities) · [Inflict an area hit before removing a casualty](03-campaigns.md#m.scarcity_event_casualty_area) · [Apply different protective benefits to the two opposed allegiances](03-campaigns.md#m.scarcity_event_opposed_support)
 
-`m.scarcity_week_event` · Source pp. 218, 219, 220, 221
-
 <a id="m.scarcity_event_mandatory_external"></a>
 
 #### Require the external host and improve its arrival roll
+
+`m.scarcity_event_mandatory_external` · Source pp. 218, 267, 268, 269
 
 **When** — At battle setup and at each applicable round-start external-arrival check.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6470,11 +6400,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Attempt optional independent-unit arrival](04-moderated-play.md#m.complication_arrival) · [Set the complication’s difficulty and profile family](04-moderated-play.md#m.complication_class) · [Control an independent unit at round closure](04-moderated-play.md#m.complication_control)
 
-`m.scarcity_event_mandatory_external` · Source pp. 218, 267, 268, 269
-
 <a id="m.scarcity_event_add_asset"></a>
 
 #### Award an additional random holding for the first battle
+
+`m.scarcity_event_add_asset` · Source pp. 212, 213, 218
 
 **When** — After a side wins its first battle of this week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6494,11 +6424,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Draw or roll a starting holding](03-campaigns.md#m.scarcity_holding_draw) · [Scarcity holding](appendix-a-glossary.md#r.scarcity_holding) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield)
 
-`m.scarcity_event_add_asset` · Source pp. 212, 213, 218
-
 <a id="m.scarcity_event_air_check"></a>
 
 #### Check for a temporary visibility and resistance hazard
+
+`m.scarcity_event_air_check` · Source pp. 72, 76, 218, 328
 
 **When** — At each round’s final phase in every battle, with consequences for the following round.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6509,7 +6439,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — During the affected following round all ranged attacks take −1 to hit. A unit failing the exposure check gains one minor injury. A triple also applies the darkness rules for the following round.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source identifies a final phase for the resistance check without expressly resolving whether it means the triggering final phase or the affected round’s final phase. Record the timing used.
 
@@ -6522,15 +6452,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | triple adds darkness | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Resistance](appendix-a-glossary.md#t.resistance) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
-
-`m.scarcity_event_air_check` · Source pp. 72, 76, 218, 328
 
 <a id="m.scarcity_event_temporary_hires"></a>
 
 #### Waive hire fees for one of two temporary groups
+
+`m.scarcity_event_temporary_hires` · Source p. 218
 
 **When** — When including temporary hires in a battle this week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6551,11 +6479,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration)
 
-`m.scarcity_event_temporary_hires` · Source pp. 218
-
 <a id="m.scarcity_event_passage"></a>
 
 #### Permit risky passage through solid terrain
+
+`m.scarcity_event_passage` · Source p. 218
 
 **When** — During movement through a wall or other solid board feature this week.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6575,11 +6503,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Position](appendix-a-glossary.md#t.position) · [Casualty removal](appendix-a-glossary.md#t.casualty)
 
-`m.scarcity_event_passage` · Source pp. 218
-
 <a id="m.scarcity_event_round_deadline"></a>
 
 #### Set a rolled battle deadline
+
+`m.scarcity_event_round_deadline` · Source p. 219
 
 **When** — At the start of each battle.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6599,11 +6527,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Round](appendix-a-glossary.md#t.round) · [Battle](appendix-a-glossary.md#t.battle) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.scarcity_event_round_deadline` · Source pp. 219
-
 <a id="m.scarcity_event_empty_rations"></a>
 
 #### Empty food reserves and mark the whole roster hungry
+
+`m.scarcity_event_empty_rations` · Source p. 219
 
 **When** — At the start of the campaign week, then when feeding hungry members in the early phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6623,11 +6551,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Apply the hunger strength penalty](03-campaigns.md#m.hunger_strength) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.scarcity_event_empty_rations` · Source pp. 219
-
 <a id="m.scarcity_event_repeat_assistance"></a>
 
 #### Offer repeated post-battle assistance with a falling result
+
+`m.scarcity_event_repeat_assistance` · Source pp. 219, 263
 
 **When** — After each battle during the event week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6649,11 +6577,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Resolve optional campaign assistance](04-moderated-play.md#m.campaign_assistance_roll) · [Campaign](appendix-a-glossary.md#t.campaign)
 
-`m.scarcity_event_repeat_assistance` · Source pp. 219, 263
-
 <a id="m.scarcity_event_wound_ignition"></a>
 
 #### Check nearby units for burning whenever a unit is wounded
+
+`m.scarcity_event_wound_ignition` · Source pp. 86, 219, 328
 
 **When** — Whenever a unit is wounded, and when checking visibility in a dark encounter.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6673,11 +6601,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Expose the acting unit](06-encounters.md#m.dark_reveal) · [Minor injury](appendix-a-glossary.md#t.minor_injury)
 
-`m.scarcity_event_wound_ignition` · Source pp. 86, 219, 328
-
 <a id="m.scarcity_event_heightened_alterations"></a>
 
 #### Enable or intensify persistent injury alteration
+
+`m.scarcity_event_heightened_alterations` · Source pp. 202, 219
 
 **When** — When considering a new lasting injury during this week.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6698,11 +6626,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table)
 
-`m.scarcity_event_heightened_alterations` · Source pp. 202, 219
-
 <a id="m.scarcity_event_isolated_units"></a>
 
 #### Use the isolated-activation hazard in every battle
+
+`m.scarcity_event_isolated_units` · Source pp. 219, 332
 
 **When** — When a unit activates during any battle in this event week.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6721,11 +6649,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Resolve an isolated activation](06-encounters.md#m.isolation_event)
 
-`m.scarcity_event_isolated_units` · Source pp. 219, 332
-
 <a id="m.scarcity_event_bar_hires"></a>
 
 #### Exclude temporary hires and take the higher partnership die
+
+`m.scarcity_event_bar_hires` · Source pp. 219, 282
 
 **When** — When building a force and when a side with a partnership is called upon to test it.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6746,11 +6674,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [External partnership](appendix-a-glossary.md#t.partnership) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Apply the alternative partnership test interval](04-moderated-play.md#m.partnership_week_window)
 
-`m.scarcity_event_bar_hires` · Source pp. 219, 282
-
 <a id="m.scarcity_event_proxy_crew"></a>
 
 #### Substitute a capped temporary roster for one battle
+
+`m.scarcity_event_proxy_crew` · Source p. 219
 
 **When** — When a side is called on to play a battle this week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6761,7 +6689,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — If suitable figures are available the participant may field a substitute roster. One specialist external hire commands it, two further specialists act as deputies, and ordinary external hires fill the remaining scenario crew places. Its rating cannot exceed the replaced roster’s rating.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If the scenario cap is below three, the printed substitute composition cannot fit; no reduced composition is specified.
 
@@ -6773,15 +6701,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | fill to | scenario crew limit |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
-
-`m.scarcity_event_proxy_crew` · Source pp. 219
 
 <a id="m.scarcity_event_replace_holding"></a>
 
 #### Exchange an eligible holding for a randomly generated holding
+
+`m.scarcity_event_replace_holding` · Source pp. 212, 213, 219
 
 **When** — At the beginning of the campaign week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6808,11 +6734,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Draw or roll a starting holding](03-campaigns.md#m.scarcity_holding_draw) · [Allocate the protected home and two random holdings](03-campaigns.md#m.scarcity_start_holdings) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.scarcity_event_replace_holding` · Source pp. 212, 213, 219
-
 <a id="m.scarcity_event_hunger_strength"></a>
 
 #### Replace the hunger strength penalty and prevent ordinary relief
+
+`m.scarcity_event_hunger_strength` · Source pp. 202, 219
 
 **When** — When applying hunger effects during this week.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6823,7 +6749,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — A hungry unit adds D3 to strength in place of the ordinary one-point decrease. Feeding it a ration or carrying out the ordinary hunger-relief interaction no longer removes hunger during this week.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The entry does not supply a reroll cadence for the D3 strength benefit. Retain the selected die for the application being resolved.
 
@@ -6834,15 +6760,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | blocked relief | ration, hunger interaction |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Apply the hunger strength penalty](03-campaigns.md#m.hunger_strength) · [Clear hunger through an interaction](01-battle.md#m.hunger_relief) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration)
-
-`m.scarcity_event_hunger_strength` · Source pp. 202, 219
 
 <a id="m.scarcity_event_fragile_advantage"></a>
 
 #### Give the leading allegiance a fragile encounter advantage
+
+`m.scarcity_event_fragile_advantage` · Source pp. 198, 208, 219
 
 **When** — When rolling the pre-battle encounter and when evaluating the leading allegiance’s losses this week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6855,7 +6779,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — Use the adjusted result on the ordinary faction-conflict encounter table. If that allegiance loses even one battle during this week it loses the advantage to its rival as if it had lost more games than it won.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The source gives no result for an adjusted total outside 2–12. Record an unresolved result if the selected modifier takes it outside the table.
 
@@ -6866,15 +6790,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | losses for forfeit | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Select a faction-conflict battle from two dice](03-campaigns.md#m.conflict_encounter_table) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage)
-
-`m.scarcity_event_fragile_advantage` · Source pp. 198, 208, 219
 
 <a id="m.scarcity_event_extra_supply_die"></a>
 
 #### Add a die to multi-hit ranged items
+
+`m.scarcity_event_extra_supply_die` · Source pp. 88, 219
 
 **When** — When rolling the firing dice of an item with the multiple-hit property.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6891,11 +6813,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Roll the supply die](01-battle.md#m.shot_supply) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.scarcity_event_extra_supply_die` · Source pp. 88, 219
-
 <a id="m.scarcity_event_contact_experience"></a>
 
 #### Award bonus experience for contact removal and transform a later injury
+
+`m.scarcity_event_contact_experience` · Source pp. 202, 203, 220
 
 **When** — At each enemy removal made with a contact or extended-contact item, and after a later persistent injury to its attacker during that battle.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6906,7 +6828,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — Award the experience for each qualifying removal. In the late phase a subsequent lasting injury of that unit in this battle automatically becomes the corresponding alteration.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Finishing actions do not qualify. If the referenced alteration table has no corresponding entry for the later injury, the source gives no replacement result.
 
@@ -6917,15 +6839,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | later alteration phase | late |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Replace specified persistent injuries with distinct profile changes](03-campaigns.md#m.conflict_altered_injury) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table)
-
-`m.scarcity_event_contact_experience` · Source pp. 202, 203, 220
 
 <a id="m.scarcity_event_fill_crew"></a>
 
 #### Fill a crew shortage with available ordinary hires
+
+`m.scarcity_event_fill_crew` · Source p. 220
 
 **When** — During pre-battle crew selection.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -6945,11 +6865,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
-`m.scarcity_event_fill_crew` · Source pp. 220
-
 <a id="m.scarcity_event_timed_failure"></a>
 
 #### Switch to darkness and restrict walled-board doors after a rolled delay
+
+`m.scarcity_event_timed_failure` · Source pp. 17, 220, 328
 
 **When** — At the start of each battle and once the rolled number of rounds has been played.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -6970,11 +6890,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Force a locked passage](01-battle.md#m.door_force) · [Round](appendix-a-glossary.md#t.round)
 
-`m.scarcity_event_timed_failure` · Source pp. 17, 220, 328
-
 <a id="m.scarcity_event_limited_multiplayer"></a>
 
 #### Run an optional multiplayer cache contest
+
+`m.scarcity_event_limited_multiplayer` · Source p. 220
 
 **When** — When the organizer elects to stage the event battle, then after it ends.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -6987,7 +6907,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — Any side may participate with no more than three crew members. Losing participants still receive the participation amount. Award the larger haul to the last side standing.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - For the last side record whether the 6D6 haul is in addition to or replaces its D6 payment.
 
@@ -6999,15 +6919,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | last side | 10*6D6 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Scenario](appendix-a-glossary.md#t.scenario) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Currency](appendix-a-glossary.md#t.currency)
-
-`m.scarcity_event_limited_multiplayer` · Source pp. 220
 
 <a id="m.scarcity_event_resolve_impairment"></a>
 
 #### Test resolve for a starting impairment
+
+`m.scarcity_event_resolve_impairment` · Source pp. 16, 220
 
 **When** — During pre-battle setup for every unit in each crew.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7027,11 +6945,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Resolve](appendix-a-glossary.md#t.resolve) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Impose an encounter-long penalty through a controlled asset](01-battle.md#m.holding_impose_impairment)
 
-`m.scarcity_event_resolve_impairment` · Source pp. 16, 220
-
 <a id="m.scarcity_event_reasoning_instability"></a>
 
 #### Test reasoning for starting unstable control
+
+`m.scarcity_event_reasoning_instability` · Source pp. 16, 220
 
 **When** — After crews have been selected in the pre-battle sequence.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7051,11 +6969,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Unstable control](appendix-a-glossary.md#t.unstable) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Resolve unstable control](01-battle.md#m.unstable_activation)
 
-`m.scarcity_event_reasoning_instability` · Source pp. 16, 220
-
 <a id="m.scarcity_event_extra_salvage"></a>
 
 #### Bank one extra salvage opportunity after participating
+
+`m.scarcity_event_extra_salvage` · Source p. 220
 
 **When** — After every battle in which the side took part.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7072,11 +6990,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table)
 
-`m.scarcity_event_extra_salvage` · Source pp. 220
-
 <a id="m.scarcity_event_intact_holdings"></a>
 
 #### Temporarily use intact holding rewards during a plentiful week
+
+`m.scarcity_event_intact_holdings` · Source pp. 201, 213, 220
 
 **When** — When determining this week’s resource rules and holding rewards.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7085,7 +7003,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — Treat deteriorated holdings as intact for this week. If the campaign is in its late phase use the early-phase rules for the week. The early-phase clause doubles the usual quantity of rewards from every holding, including recruits.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - For a week originally in the late phase, record whether the closing doubling clause is read as universal or specific to an originally early-phase week.
 
@@ -7097,15 +7015,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | quantity multiplier | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Select the applicable weekly holding package](03-campaigns.md#m.scarcity_holding_schedule)
-
-`m.scarcity_event_intact_holdings` · Source pp. 201, 213, 220
 
 <a id="m.scarcity_event_classification_relief"></a>
 
 #### Offer a classification change for joining or reaffirming allegiance one
+
+`m.scarcity_event_classification_relief` · Source pp. 119, 122, 125, 220
 
 **When** — At the beginning of the campaign week.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7118,7 +7034,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Exceptions and limits**
 
-- The native templates on pages 122 and 125 and the converted template on page 119 are ineligible.
+- The native templates on Source pp. 122 and 125 and the converted template on Source p. 119 are ineligible.
 
 | Field | Value |
 | --- | --- |
@@ -7130,11 +7046,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Two-market campaign](appendix-a-glossary.md#t.classification_series) · [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Change side classification](03-campaigns.md#m.campaign_class_switch)
 
-`m.scarcity_event_classification_relief` · Source pp. 119, 122, 125, 220
-
 <a id="m.scarcity_event_single_hire_contest"></a>
 
 #### Field one specialist hire in an optional multiplayer contest
+
+`m.scarcity_event_single_hire_contest` · Source pp. 220, 349
 
 **When** — At week start, if participants elect to play the event contest.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7147,7 +7063,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Exceptions and limits**
 
-- The cited external-rulebook page is not a local page locator. Page 349 supplies the collection’s ordinary narrow-approach encounter; the event itself specifies multiplayer entrants and one-unit crews.
+- The cited external-rulebook page is not a local page locator. Source p. 349 supplies the collection’s ordinary narrow-approach encounter; the event itself specifies multiplayer entrants and one-unit crews.
 
 | Field | Value |
 | --- | --- |
@@ -7159,11 +7075,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Scenario-controlled unit](appendix-a-glossary.md#t.external_unit) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Set up the narrow board and small crews](06-encounters.md#m.narrow_approach_setup) · [Check round-end presence in the narrow encounter](06-encounters.md#m.narrow_survivor_result)
 
-`m.scarcity_event_single_hire_contest` · Source pp. 220, 349
-
 <a id="m.scarcity_event_availability_or_salvage"></a>
 
 #### Improve weapon availability or choose between two salvage results
+
+`m.scarcity_event_availability_or_salvage` · Source pp. 201, 221
 
 **When** — When determining weapon rarity or making a salvage roll, according to campaign phase.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7186,11 +7102,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Set rare availability for two markets](03-campaigns.md#m.market_two_channel_rare) · [Resolve one salvage opportunity](03-campaigns.md#m.scarcity_salvage_table) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.scarcity_event_availability_or_salvage` · Source pp. 201, 221
-
 <a id="m.scarcity_event_ability_substitution"></a>
 
 #### Test an ability-caused casualty for substitution
+
+`m.scarcity_event_ability_substitution` · Source pp. 128, 206, 221
 
 **When** — When an ability removes a unit as a casualty.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7212,11 +7128,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Resolve](appendix-a-glossary.md#t.resolve) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Roll six independent permanent characteristics](02-rosters.md#m.major_rolled_profile) · [Resolve the randomized roster member’s retention after battle](02-rosters.md#m.major_wrap_restraint)
 
-`m.scarcity_event_ability_substitution` · Source pp. 128, 206, 221
-
 <a id="m.scarcity_event_additional_rations"></a>
 
 #### Buy early rations or receive one after a late-phase battle
+
+`m.scarcity_event_additional_rations` · Source p. 221
 
 **When** — On each early-phase visit to the primary market, or after any late-phase battle.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7235,11 +7151,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Allocate supplies before selection](03-campaigns.md#m.campaign_ration) · [Currency](appendix-a-glossary.md#t.currency) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_event_additional_rations` · Source pp. 221
-
 <a id="m.scarcity_event_leadership_contest"></a>
 
 #### Resolve a challenge to the roster commander
+
+`m.scarcity_event_leadership_contest` · Source p. 221
 
 **When** — At the start of the week for each side.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7250,7 +7166,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Result** — Select the highest-valued available roster member other than the commander: this is the second-highest member when the commander has highest value. Fight the contest. A last-standing commander keeps the existing arrangement; a victorious challenger becomes commander and the former commander becomes a deputy.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Another participant or the organizer is preferred to control the challenger. No rule selects among equally valuable challengers, supplies a missing challenger or resolves a contest with no winner.
 
@@ -7261,15 +7177,13 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 | challenger | highest other value |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Priority marker](appendix-a-glossary.md#t.order_marker)
-
-`m.scarcity_event_leadership_contest` · Source pp. 221
 
 <a id="m.scarcity_event_unaligned_experience"></a>
 
 #### Gain participation experience for a neutral or uncredited allegiance result
+
+`m.scarcity_event_unaligned_experience` · Source pp. 198, 221
 
 **When** — At the beginning of the early event week, or when deciding whether late-phase victories count for an allegiance.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7288,11 +7202,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Select the starting allegiance permitted by the roster template](03-campaigns.md#m.conflict_alignment) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Experience balance](appendix-a-glossary.md#t.unit_experience)
 
-`m.scarcity_event_unaligned_experience` · Source pp. 198, 221
-
 <a id="m.scarcity_event_casualty_area"></a>
 
 #### Inflict an area hit before removing a casualty
+
+`m.scarcity_event_casualty_area` · Source pp. 86, 221
 
 **When** — Whenever a unit goes out as a casualty, before lifting it from the board.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7313,11 +7227,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.scarcity_event_casualty_area` · Source pp. 86, 221
-
 <a id="m.scarcity_event_opposed_support"></a>
 
 #### Apply different protective benefits to the two opposed allegiances
+
+`m.scarcity_event_opposed_support` · Source pp. 206, 221
 
 **When** — During the event week, when a qualifying side checks morale, command, composure or lasting injury.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7340,11 +7254,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Test collective morale](01-battle.md#m.side_morale_test)
 
-`m.scarcity_event_opposed_support` · Source pp. 206, 221
-
 <a id="m.scarcity_event_suppress_abilities"></a>
 
 #### Suppress abilities and worsen mental checks
+
+`m.scarcity_event_suppress_abilities` · Source pp. 221, 267, 268
 
 **When** — Throughout the event week.  
 **Actor** — [Unit](appendix-a-glossary.md#t.unit)
@@ -7353,7 +7267,7 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Check** — Subtract two from all units’ command and composure check rolls.
 
-**Result** — Units cannot use the focus abilities governed by the ability-attempt procedure. Reduce strength and resistance by two each, to a minimum of one, for designated entities and their host profiles. The host family is the first family in the independent-unit table on page 268.
+**Result** — Units cannot use the focus abilities governed by the ability-attempt procedure. Reduce strength and resistance by two each, to a minimum of one, for designated entities and their host profiles. The host family is the first family in the independent-unit table on Source p. 268.
 
 **Exceptions and limits**
 
@@ -7369,11 +7283,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Select an optional weekly event](03-campaigns.md#m.scarcity_week_event) · [Activate a rated ability](01-battle.md#m.ability_attempt) · [Set the complication’s difficulty and profile family](04-moderated-play.md#m.complication_class) · [Command](appendix-a-glossary.md#t.command) · [Composure](appendix-a-glossary.md#t.composure) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Ability effect](appendix-a-glossary.md#t.ability_effect)
 
-`m.scarcity_event_suppress_abilities` · Source pp. 221, 267, 268
-
 <a id="m.conflict_variant_awards"></a>
 
 #### Compare each variant’s additional award measure
+
+`m.conflict_variant_awards` · Source pp. 222–224
 
 **When** — When the campaign ends.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7384,11 +7298,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Configure an optional campaign structure](03-campaigns.md#m.conflict_variant_setup) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.conflict_variant_awards` · Source pp. 222, 223, 224
-
 <a id="m.scarcity_reverse_sequence"></a>
 
 #### Run scarcity phases in reverse
+
+`m.scarcity_reverse_sequence` · Source pp. 198, 201, 213, 222
 
 **When** — At setup and at the ends of eligible campaign weeks  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7403,11 +7317,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Determine next week’s advantage](03-campaigns.md#m.scarcity_weekly_advantage) · [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield)
 
-`m.scarcity_reverse_sequence` · Source pp. 198, 201, 213, 222
-
 <a id="m.scarcity_reverse_subsidy"></a>
 
 #### Pay a weekly allegiance subsidy
+
+`m.scarcity_reverse_subsidy` · Source p. 222
 
 **When** — When each campaign week begins  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7420,11 +7334,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Run scarcity phases in reverse](03-campaigns.md#m.scarcity_reverse_sequence) · [Currency](appendix-a-glossary.md#t.currency) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.scarcity_reverse_subsidy` · Source pp. 222
-
 <a id="m.conflict_open_war"></a>
 
 #### Fix factions, open the standard market and allow holding destruction
+
+`m.conflict_open_war` · Source p. 222
 
 **When** — At founding, when acquiring gear and after taking an opposing holding.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7437,11 +7351,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Determine territory loss from the battle casualty ratio](03-campaigns.md#m.conflict_transfer) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
 
-`m.conflict_open_war` · Source pp. 222
-
 <a id="m.conflict_variant_setup"></a>
 
 #### Configure an optional campaign structure
+
+`m.conflict_variant_setup` · Source pp. 222–224
 
 **When** — Before founding the participating sides.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7454,11 +7368,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Schedule changing resource access](03-campaigns.md#m.scarcity_phase_schedule) · [Run scarcity phases in reverse](03-campaigns.md#m.scarcity_reverse_sequence) · [Fix factions, open the standard market and allow holding destruction](03-campaigns.md#m.conflict_open_war) · [Count weekly victories among four fixed factions](03-campaigns.md#m.conflict_four_factions) · [Apply hunger throughout the campaign and consume captured holdings](03-campaigns.md#m.conflict_variant_hunger) · [Double salvage rewards, improve ruined assets and test unfed members](03-campaigns.md#m.conflict_variant_survival) · [Accumulate member marks and test for permanent side conversion](03-campaigns.md#m.conflict_variant_conversion) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
 
-`m.conflict_variant_setup` · Source pp. 222, 223, 224
-
 <a id="m.conflict_four_factions"></a>
 
 #### Count weekly victories among four fixed factions
+
+`m.conflict_four_factions` · Source p. 223
 
 **When** — At founding, each weekly close and final tally.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7467,17 +7381,15 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Choice** — Every side chooses one of four permanent affiliations.
 
-**Result** — Use the late regime on both sides of downtime. Ignore ordinary affiliated and unaligned benefits. For ordinary weekly advantage effects the second original faction is always favoured. For encounter choice only, use the new faction with most wins that week. Count those weeks per faction. At closure the highest week count wins the campaign, and the highest-rated roster in each faction earns its distinction.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+**Result · qualified ruling** — Use the late regime on both sides of downtime. Ignore ordinary affiliated and unaligned benefits. For ordinary weekly advantage effects the second original faction is always favoured. For encounter choice only, use the new faction with most wins that week. Count those weeks per faction. At closure the highest week count wins the campaign, and the highest-rated roster in each faction earns its distinction.
 
 **Related rules** — [Configure an optional campaign structure](03-campaigns.md#m.conflict_variant_setup) · [Select a faction-conflict battle from two dice](03-campaigns.md#m.conflict_encounter_table) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
-
-`m.conflict_four_factions` · Source pp. 223
 
 <a id="m.conflict_variant_hunger"></a>
 
 #### Apply hunger throughout the campaign and consume captured holdings
+
+`m.conflict_variant_hunger` · Source p. 223
 
 **When** — Throughout both active phases, at settlement and when capturing a territory.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7492,11 +7404,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Determine territory loss from the battle casualty ratio](03-campaigns.md#m.conflict_transfer) · [Clear hunger through an interaction](01-battle.md#m.hunger_relief) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
 
-`m.conflict_variant_hunger` · Source pp. 223
-
 <a id="m.conflict_variant_survival"></a>
 
 #### Double salvage rewards, improve ruined assets and test unfed members
+
+`m.conflict_variant_survival` · Source p. 224
 
 **When** — During both late phases, at scenario reward and when food is due.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7511,11 +7423,11 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Related rules** — [Controlled asset](appendix-a-glossary.md#t.holding) · [Bank and redeem salvage rolls](03-campaigns.md#m.scarcity_bank_salvage) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
 
-`m.conflict_variant_survival` · Source pp. 224
-
 <a id="m.conflict_variant_conversion"></a>
 
 #### Accumulate member marks and test for permanent side conversion
+
+`m.conflict_variant_conversion` · Source p. 224
 
 **When** — At founding, after contact casualties, at weekly close and at weekly opening.  
 **Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
@@ -7526,25 +7438,25 @@ For an alternate campaign agree its changes at the outset. The six alternatives 
 
 **Check** — An opposing member removed in contact by the conversion faction tests resolve. On failure mark that member. Once at least three different members are marked, test the commander’s resolve at every weekly close.
 
-**Result** — The rosters on pages 131 and 132 start with the conversion faction. Joining this faction is permanent. A failed commander test converts both roster type and allegiance under the page 131 procedure. If every side has converted at weekly opening, end the campaign and tally awards immediately. Count enemy members marked for the extra distinction.
+**Result** — The rosters on Source pp. 131 and 132 start with the conversion faction. Joining this faction is permanent. A failed commander test converts both roster type and allegiance under the procedure on Source p. 131. If every side has converted at weekly opening, end the campaign and tally awards immediately. Count enemy members marked for the extra distinction.
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Compare each variant’s additional award measure](03-campaigns.md#m.conflict_variant_awards)
-
-`m.conflict_variant_conversion` · Source pp. 224
 
 <a id="topic-225"></a>
 
 ## Standard and restricted markets
 
-Look up the offer in the market the roster can visit. Read its price, availability class and threshold together. A matching roster-list entry takes precedence for that roster. An ammunition row can require a particular host and unlock only the listed modes. Equipment recovered into reserve can be assigned to an eligible recruit without another purchase, including previously purchased market equipment (pp. 225–231).
+Look up the offer in the market the roster can visit. Read its price, availability class and threshold together. A matching roster-list entry takes precedence for that roster. An ammunition row can require a particular host and unlock only the listed modes. Equipment recovered into reserve can be assigned to an eligible recruit without another purchase, including previously purchased market equipment (Source pp. 225–231).
 
-Check carrying slots and accessories when assigning the item. A two-slot weapon uses two of the carrier’s available choices. Mutually exclusive marked accessories cannot share one weapon. A listed implant upgrade has its own price and threshold. Use the appropriate market visit and availability procedures for the current campaign (pp. 225, 228–229).
+Check carrying slots and accessories when assigning the item. A two-slot weapon uses two of the carrier’s available choices. Mutually exclusive marked accessories cannot share one weapon. A listed implant upgrade has its own price and threshold. Use the appropriate market visit and availability procedures for the current campaign (Source pp. 225, 228–229).
 
 ### Specification
 
 <a id="m.asset_return_old_gear"></a>
 
 #### Put replaced personal equipment into reserve
+
+`m.asset_return_old_gear` · Source p. 225
 
 **When** — When a member purchases new personal equipment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7557,11 +7469,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.asset_return_old_gear` · Source pp. 225
-
 <a id="m.market_list_225"></a>
 
-#### Look up standard market offers on page 225
+#### Look up standard market offers on Source p. 225
+
+`m.market_list_225` · Source p. 225
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7615,11 +7527,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Handheld tapered-area profile](01-battle.md#m.profile_catalogue_burning) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Compact multi-hit profile and five alternate supplies](01-battle.md#m.profile_catalogue_compact_multi_hit) · [Primary and secondary profiles for combined equipment](01-battle.md#m.profile_catalogue_dual) · [Two-damage sidearm and ammunition options](01-battle.md#m.profile_catalogue_high_damage) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Long-range repeating profile with six ammunition modes](01-battle.md#m.profile_catalogue_long_burst_options) · [Readily replenished long-range profile with a penetration upgrade](01-battle.md#m.profile_catalogue_long_easy_supply) · [Two-damage repeating profile with three alternate modes](01-battle.md#m.profile_catalogue_long_high_damage_options) · [Repeating long-range profile with reduced supply](01-battle.md#m.profile_catalogue_long_reduced_supply_burst) · [Eight-mode profile with taper, circle and repeating attacks](01-battle.md#m.profile_catalogue_mixed_area_eight_modes) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Repeating sidearm with reduced supply](01-battle.md#m.profile_catalogue_sidearm_reduced_supply_burst) · [Quiet binding template profile](01-battle.md#m.profile_catalogue_sidearm_silent_binding) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_225` · Source pp. 225
-
 <a id="m.market_list_226"></a>
 
-#### Look up standard market offers on page 226
+#### Look up standard market offers on Source p. 226
+
+`m.market_list_226` · Source p. 226
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7699,11 +7611,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_226` · Source pp. 226
-
 <a id="m.market_list_227"></a>
 
-#### Look up standard market offers on page 227
+#### Look up standard market offers on Source p. 227
+
+`m.market_list_227` · Source p. 227
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7780,11 +7692,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_227` · Source pp. 227
-
 <a id="m.market_list_228"></a>
 
-#### Look up standard market offers on page 228
+#### Look up standard market offers on Source p. 228
+
+`m.market_list_228` · Source p. 228
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7859,11 +7771,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_228` · Source pp. 228
-
 <a id="m.market_implant_tiers"></a>
 
 #### Select a separately priced implant tier
+
+`m.market_implant_tiers` · Source p. 228
 
 **When** — When selecting an implant offered in two grades  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7874,11 +7786,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Compensating implant](appendix-a-glossary.md#t.repair_implant) · [Market entry](appendix-a-glossary.md#t.market_offer) · [Determine rare purchase ceiling](03-campaigns.md#m.campaign_availability)
 
-`m.market_implant_tiers` · Source pp. 228
-
 <a id="m.market_no_attachment_categories"></a>
 
 #### Restrict attachments by market category
+
+`m.market_no_attachment_categories` · Source p. 229
 
 **When** — When fitting a purchased item upgrade  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -7889,11 +7801,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Attachment option](appendix-a-glossary.md#t.attachment_option) · [Item category](appendix-a-glossary.md#t.item_category) · [Market entry](appendix-a-glossary.md#t.market_offer)
 
-`m.market_no_attachment_categories` · Source pp. 229
-
 <a id="m.market_list_229"></a>
 
-#### Look up restricted market offers on page 229
+#### Look up restricted market offers on Source p. 229
+
+`m.market_list_229` · Source p. 229
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7939,11 +7851,11 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_229` · Source pp. 229
-
 <a id="m.market_list_230"></a>
 
-#### Look up restricted market offers on page 230
+#### Look up restricted market offers on Source p. 230
+
+`m.market_list_230` · Source p. 230
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -7956,9 +7868,9 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Result** — Use the listed cost and availability class for this offer, including explicit roster-specific rarity adjustments. Each numbered row is one offer. Special ammunition and accessories retain their host restrictions. Apply permitted template precedence and roster equipment limits before assigning purchases.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- Rows 35 and 36 sell two loads for the light slug sidearm. Its page 56 profile has no corresponding electrical or instability mode. The purchase is listed and the attack profile remains unresolved.
+- Rows 35 and 36 sell two loads for the light slug sidearm. Its Source p. 56 profile has no corresponding electrical or instability mode. The purchase is listed and the attack profile remains unresolved.
 
 | Field | Value |
 | --- | --- |
@@ -8027,15 +7939,13 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 | 56 | 75 | rare | 13 | 56 | tissue repair | consumable | · | · | · | · |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Compact multi-hit profile and five alternate supplies](01-battle.md#m.profile_catalogue_compact_multi_hit) · [Two-damage sidearm and ammunition options](01-battle.md#m.profile_catalogue_high_damage) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Long-range repeating profile with six ammunition modes](01-battle.md#m.profile_catalogue_long_burst_options) · [Long-band displacement profile with three supply options](01-battle.md#m.profile_catalogue_long_displacement_accuracy) · [Readily replenished long-range profile with a penetration upgrade](01-battle.md#m.profile_catalogue_long_easy_supply) · [Two-damage repeating profile with three alternate modes](01-battle.md#m.profile_catalogue_long_high_damage_options) · [Long repeating profile and five special supply options](01-battle.md#m.profile_catalogue_long_repeater_options) · [Long-band accuracy profile with two supply options](01-battle.md#m.profile_catalogue_long_replenished_accuracy) · [Readily replenished repeating profile with a ten-inch short band](01-battle.md#m.profile_catalogue_mid_easy_supply_repeat) · [Eight-mode profile with taper, circle and repeating attacks](01-battle.md#m.profile_catalogue_mixed_area_eight_modes) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Three profiles for spread or displacement](01-battle.md#m.profile_catalogue_mixed_supply_bands) · [Nine-inch short-band direct-injury or delivery profile](01-battle.md#m.profile_catalogue_nine_inch_direct_injury) · [Nine-inch short-band displacement profile and alternate supplies](01-battle.md#m.profile_catalogue_nine_inch_displacement) · [Readily replenished repeating profile and penetration upgrade](01-battle.md#m.profile_catalogue_repeating_supply) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
-
-`m.market_list_230` · Source pp. 230
 
 <a id="m.market_list_231"></a>
 
-#### Look up restricted market offers on page 231
+#### Look up restricted market offers on Source p. 231
+
+`m.market_list_231` · Source p. 231
 
 **When** — During an eligible market visit.  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8087,8 +7997,6 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 **Related rules** — [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Restrict attachments by market category](03-campaigns.md#m.market_no_attachment_categories) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory)
 
-`m.market_list_231` · Source pp. 231
-
 **Procedures specified elsewhere**
 
 [Assign reserve equipment across eligible unit cards](02-rosters.md#m.asset_distribute_item) · [Check access to the other market](03-campaigns.md#m.market_cross_access) · [Purchase list or common equipment](03-campaigns.md#m.market_common_purchase) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery) · [Resolve competing item listings](03-campaigns.md#m.market_template_precedence) · [Set rare availability for two markets](03-campaigns.md#m.market_two_channel_rare) · [Set restricted-item availability](03-campaigns.md#m.market_secondary_restricted) · [Use the market listing to identify three mutually exclusive attachments](01-battle.md#m.attachment_attachment_market) · [Validate carried items](02-rosters.md#m.roster_slot_budget)
@@ -8097,15 +8005,17 @@ Check carrying slots and accessories when assigning the item. A two-slot weapon 
 
 ## Temporary contract units
 
-Recruit temporary units before battle. Make a separate card, include the hire’s value in the rating and pay for one battle. A hire earns no experience or lasting injury. Up to five ordinary hires are permitted, each at a base price of 30 with up to 60 in equipment at common availability or rarity 7 or lower. One specialist normally costs 80 before extras and has a 150 equipment allowance at common availability or rarity 10 or lower. Check the number of weapon slots separately from the spending limit (pp. 232–233).
+Recruit temporary units before battle. Make a separate card, include the hire’s value in the rating and pay for one battle. A hire earns no experience or lasting injury. Up to five ordinary hires are permitted, each at a base price of 30 with up to 60 in equipment at common availability or rarity 7 or lower. One specialist normally costs 80 before extras and has a 150 equipment allowance at common availability or rarity 10 or lower. Check the number of weapon slots separately from the spending limit (Source pp. 232–233).
 
-For a predefined contract use its fixed card, price and restrictions. A listed partner may lift the normal one-specialist limit. Check each partner’s timing separately. A hit on one partner can transfer to a nearby guard, while the other partner’s return shot requires a qualifying hit and wound on the guard (pp. 234–242).
+For a predefined contract use its fixed card, price and restrictions. A listed partner may lift the normal one-specialist limit. Check each partner’s timing separately. A hit on one partner can transfer to a nearby guard, while the other partner’s return shot requires a qualifying hit and wound on the guard (Source pp. 234–242).
 
 ### Specification
 
 <a id="m.hire_contract_duration"></a>
 
 #### Hire a temporary unit for one battle
+
+`m.hire_contract_duration` · Source pp. 232–233
 
 **When** — During pre-battle recruitment  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8120,11 +8030,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hired unit service](appendix-a-glossary.md#r.hired_unit_service) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew)
 
-`m.hire_contract_duration` · Source pp. 232, 233
-
 <a id="m.hire_contract_loadout"></a>
 
 #### Choose a hire and validate its equipment allowance
+
+`m.hire_contract_loadout` · Source pp. 77, 228, 232, 233
 
 **When** — When generating a temporary hire  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8146,11 +8056,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Market entry](appendix-a-glossary.md#t.market_offer) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Protection item](appendix-a-glossary.md#t.protection_item) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) · [Increase ordinary or specialist carrying capacity](01-battle.md#m.equipment_increase_carry_capacity)
 
-`m.hire_contract_loadout` · Source pp. 77, 228, 232, 233
-
 <a id="m.hire_contract_skills"></a>
 
 #### Generate temporary specialist skills
+
+`m.hire_contract_skills` · Source p. 233
 
 **When** — When building the specialist temporary hire  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8170,11 +8080,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Skill modifier](appendix-a-glossary.md#t.skill_modifier) · [Choose a hire and validate its equipment allowance](03-campaigns.md#m.hire_contract_loadout)
 
-`m.hire_contract_skills` · Source pp. 233
-
 <a id="m.hire_specialist_pair_cap"></a>
 
 #### Apply a specialist contract pairing exception
+
+`m.hire_specialist_pair_cap` · Source pp. 232, 233, 237, 241, 242
 
 **When** — When building the contracted crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8183,19 +8093,17 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Ordinarily hire no more than five ordinary contracts and one specialist. Profiles 237/03 and 237/04 can be paired with each other. Profiles 241/01 and 242/01 may each be fielded alongside any other specialist. Profile 241/02 may accompany its indicated partner. These permissions allow two specialists.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The reference in 241/02 points to page 242, where the partner has no entry. Its permission is explicit but the missing partner’s cost, ratings and loadout cannot be recovered from that reference. Neither the duplicate printing on page 242 nor overlapping exceptions grants a third specialist.
-
-*Qualified ruling.* See the stated limits and the source pages below.
+- The reference in 241/02 points to Source p. 242, where the partner has no entry. Its permission is explicit but the missing partner’s cost, ratings and loadout cannot be recovered from that reference. Neither the duplicate printing on Source p. 242 nor overlapping exceptions grants a third specialist.
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Choose a hire and validate its equipment allowance](03-campaigns.md#m.hire_contract_loadout)
-
-`m.hire_specialist_pair_cap` · Source pp. 232, 233, 237, 241, 242
 
 <a id="m.hire_contract_death_fee"></a>
 
 #### Collect a fee from an opposing death
+
+`m.hire_contract_death_fee` · Source p. 233
 
 **When** — When the opponent deletes a dead unit during roster update  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8206,11 +8114,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Currency](appendix-a-glossary.md#t.currency) · [Recover a removed member’s equipment](03-campaigns.md#m.injury_inventory_recovery)
 
-`m.hire_contract_death_fee` · Source pp. 233
-
 <a id="m.hire_contract_capture_fee"></a>
 
 #### Flag a captive for an extra fee
+
+`m.hire_contract_capture_fee` · Source p. 233
 
 **When** — When receiving rewards after a capture  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -8223,11 +8131,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Custody record](appendix-a-glossary.md#t.custody_record) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale)
 
-`m.hire_contract_capture_fee` · Source pp. 233
-
 <a id="m.hire_contract_renew"></a>
 
 #### Decide whether a specialty hire returns
+
+`m.hire_contract_renew` · Source p. 233
 
 **When** — At the end of roster update  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8244,11 +8152,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee)
 
-`m.hire_contract_renew` · Source pp. 233
-
 <a id="m.hire_individual_234_01"></a>
 
 #### Individual contract profile 234/01
+
+`m.hire_individual_234_01` · Source p. 234
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8262,11 +8170,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 - A dash represents an unavailable numeric rating. The profile explicitly directs the four mental check outcomes.
 - Use the heavy directional save as natural protection. This profile grants the save without equipping heavy armour or applying its encumbrance.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 4 |
+| Ranged accuracy | — | Command | — |
+| Strength | 5 | Composure | — |
+| Resistance | 5 | Resolve | — |
+| Wound reserve | 4 | Reasoning | — |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 280 |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = — · strength = 5 · resistance = 5 · reserve points = 4 · reflex = 5 · attack count = 4 · command = — · composure = — · resolve = — · reasoning = — |
 
 
 **equipment**
@@ -8291,26 +8209,26 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Companion’s one-damage profile with a wound bonus](01-battle.md#m.profile_catalogue_companion_wound_damage) · [Select contact attacks](01-battle.md#m.contact_select) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Restrict a predefined hire profile](03-campaigns.md#m.hire_action_whitelist)
 
-`m.hire_individual_234_01` · Source pp. 234
-
 <a id="m.hire_action_whitelist"></a>
 
 #### Restrict a predefined hire profile
 
+`m.hire_action_whitelist` · Source p. 234
+
 **When** — During activation or a characteristic check  
 **Actor** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire)
 
-**Applies when** — The ordinary temporary-hire profile has the action-limiting trait on page 234.
+**Applies when** — The ordinary temporary-hire profile has the action-limiting trait on Source p. 234.
 
 **Result** — Limit the unit to ordinary movement, charging, contact attacks and finishing an incapacitated enemy. Automatically pass composure and resolve checks and fail command and reasoning checks.
 
 **Related rules** — [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Composure](appendix-a-glossary.md#t.composure) · [Resolve](appendix-a-glossary.md#t.resolve) · [Command](appendix-a-glossary.md#t.command) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Incapacitated](appendix-a-glossary.md#t.incapacitated)
 
-`m.hire_action_whitelist` · Source pp. 234
-
 <a id="m.hire_individual_234_02"></a>
 
 #### Individual contract profile 234/02
+
+`m.hire_individual_234_02` · Source p. 234
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8319,11 +8237,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 120. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 6+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 4 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 120 |
-| ratings | movement allowance = 4 · contact accuracy = 6 · ranged accuracy = 4 · strength = 4 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 7 · resolve = 8 · reasoning = 8 |
 | equipment | (rule = [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · quantity = 2 · limited supply sets = 2 · available modes = standard, strength), (rule = [Adjust item availability and cost with a market document](01-battle.md#m.equipment_market_document)) |
 | skill slots | skill.ranged.2, skill.command.2 |
 | skill effects | [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms), [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) |
@@ -8336,11 +8264,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Adjust item availability and cost with a market document](01-battle.md#m.equipment_market_document) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue)
 
-`m.hire_individual_234_02` · Source pp. 234
-
 <a id="m.hire_individual_234_03"></a>
 
 #### Individual contract profile 234/03
+
+`m.hire_individual_234_03` · Source p. 234
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8349,11 +8277,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 130. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 130 |
-| ratings | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 7 · resolve = 8 · reasoning = 8 |
 
 
 **equipment**
@@ -8379,11 +8317,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Gain an additional defensive hit reroll](01-battle.md#m.skill_contact_deflect)
 
-`m.hire_individual_234_03` · Source pp. 234
-
 <a id="m.hire_individual_234_04"></a>
 
 #### Individual contract profile 234/04
+
+`m.hire_individual_234_04` · Source p. 234
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8392,11 +8330,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 150. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 150 |
-| ratings | movement allowance = 5 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 6 · resolve = 8 · reasoning = 7 |
 
 
 **equipment**
@@ -8423,11 +8371,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Long-range repeating profile with six ammunition modes](01-battle.md#m.profile_catalogue_long_burst_options) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Ordinary defensive contact item](01-battle.md#m.profile_catalogue_defensive_basic) · [Thrown three-inch coating profile](01-battle.md#m.profile_catalogue_throw_coating) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.hire_individual_234_04` · Source pp. 234
-
 <a id="m.hire_individual_234_05"></a>
 
 #### Individual contract profile 234/05
+
+`m.hire_individual_234_05` · Source p. 234
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8436,11 +8384,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 105.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 3+ | Command | 8+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 105 |
-| ratings | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attack count = 1 · command = 8 · composure = 8 · resolve = 8 · reasoning = 6 |
 
 
 **equipment**
@@ -8466,11 +8424,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment)
 
-`m.hire_individual_234_05` · Source pp. 234
-
 <a id="m.hire_individual_235_01"></a>
 
 #### Individual contract profile 235/01
+
+`m.hire_individual_235_01` · Source p. 235
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8479,11 +8437,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 125. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 5+ |
+| Contact accuracy | 2+ | Attacks | 2 |
+| Ranged accuracy | 6+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 2 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 125 |
-| ratings | movement allowance = 5 · contact accuracy = 2 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 5 · attack count = 2 · command = 8 · composure = 7 · resolve = 9 · reasoning = 9 |
 
 
 **equipment**
@@ -8509,11 +8477,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Select contact attacks](01-battle.md#m.contact_select) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty)
 
-`m.hire_individual_235_01` · Source pp. 235
-
 <a id="m.hire_individual_235_02"></a>
 
 #### Individual contract profile 235/02
+
+`m.hire_individual_235_02` · Source p. 235
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8526,11 +8494,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - Its classification is stated in the heading.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 5+ | Command | 8+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 2 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 115 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 5 · attack count = 2 · command = 8 · composure = 6 · resolve = 9 · reasoning = 8 |
 | equipment | (rule = [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · mode = standard), (rule = [Defensive automatic-wound profile](01-battle.md#m.profile_catalogue_deflect_auto)), (rule = [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury)) |
 | skill slots | skill.concealment.1, skill.resolve.5 |
 | skill effects | [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength), [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) |
@@ -8543,11 +8521,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Defensive automatic-wound profile](01-battle.md#m.profile_catalogue_deflect_auto) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool)
 
-`m.hire_individual_235_02` · Source pp. 235
-
 <a id="m.hire_individual_235_03"></a>
 
 #### Individual contract profile 235/03
+
+`m.hire_individual_235_03` · Source p. 235
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8560,11 +8538,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - Its first protection item is explicitly equivalent to the directional plate profile.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 90 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attack count = 1 · command = 8 · composure = 7 · resolve = 8 · reasoning = 8 |
 
 
 **equipment**
@@ -8590,11 +8578,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Two-inch reach profile that restricts reactions](01-battle.md#m.profile_catalogue_reach_reaction_restriction) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus)
 
-`m.hire_individual_235_03` · Source pp. 235
-
 <a id="m.hire_individual_235_04"></a>
 
 #### Individual contract profile 235/04
+
+`m.hire_individual_235_04` · Source p. 235
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8603,11 +8591,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 105. The profile carries the classification-two marker. This is an unlicensed ability user.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 6+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 105 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 6 · composure = 5 · resolve = 7 · reasoning = 6 |
 | equipment | (rule = [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · mode = standard), (rule = [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · mode = ordinary) |
 | skill slots | ∅ |
 | skill effects | ∅ |
@@ -8620,11 +8618,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Resolve a ranged ability profile](01-battle.md#m.ability_ranged_profile) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_235_04` · Source pp. 235
-
 <a id="m.hire_individual_235_05"></a>
 
 #### Individual contract profile 235/05
+
+`m.hire_individual_235_05` · Source p. 235
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8637,11 +8635,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - Its protective effect is explicitly equivalent to the intermediate target-restriction headgear.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 6+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 100 |
-| ratings | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 7 · composure = 6 · resolve = 8 · reasoning = 7 |
 
 
 **equipment**
@@ -8666,11 +8674,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Unique two-inch reach profile with a short-band accuracy penalty](01-battle.md#m.profile_catalogue_unique_two_inch_reach) · [Select contact attacks](01-battle.md#m.contact_select) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Apply a rank-specific save modifier or an alternative save](01-battle.md#m.variant_headgear_save) · [Check resolve before two basic attack actions](01-battle.md#m.variant_headgear_target) · [One-damage penetrating contact profile with a wound bonus](01-battle.md#m.profile_catalogue_single_contact_wound_bonus) · [Allow movement after a finishing action](01-battle.md#m.skill_follow_finisher) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit)
 
-`m.hire_individual_235_05` · Source pp. 235
-
 <a id="m.hire_individual_236_01"></a>
 
 #### Individual contract profile 236/01
+
+`m.hire_individual_236_01` · Source p. 236
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8679,11 +8687,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 200.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 5+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 200 |
-| ratings | movement allowance = 5 · contact accuracy = 5 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 7 · composure = 7 · resolve = 6 · reasoning = 7 |
 
 
 **equipment**
@@ -8709,11 +8727,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Increase resistance for a gas check with a disposable item](01-battle.md#m.equipment_disposable_gas_protection) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Mid-range profile with repeating and higher-strength modes](01-battle.md#m.profile_catalogue_repeat_or_surge) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Discount a paired hire and share its renewal check](03-campaigns.md#m.hire_shared_renewal)
 
-`m.hire_individual_236_01` · Source pp. 236
-
 <a id="m.hire_shared_renewal"></a>
 
 #### Discount a paired hire and share its renewal check
+
+`m.hire_shared_renewal` · Source pp. 233, 236, 240
 
 **When** — On purchase, in post-battle trading and at the end-of-roster contract review.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8726,11 +8744,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew)
 
-`m.hire_shared_renewal` · Source pp. 233, 236, 240
-
 <a id="m.hire_individual_236_02"></a>
 
 #### Individual contract profile 236/02
+
+`m.hire_individual_236_02` · Source p. 236
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8739,11 +8757,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 145. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 2+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | contract | ordinary |
 | base price | 145 |
-| ratings | movement allowance = 5 · contact accuracy = 2 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 8 · composure = 7 · resolve = 8 · reasoning = 9 |
 
 
 **equipment**
@@ -8768,11 +8796,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Price and use an enhanced weapon](01-battle.md#m.status_item_quality_weapon) · [Improve command and repeat a supply check](01-battle.md#m.status_item_finished_weapon) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Ordinary defensive contact item](01-battle.md#m.profile_catalogue_defensive_basic) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit)
 
-`m.hire_individual_236_02` · Source pp. 236
-
 <a id="m.hire_individual_237_01"></a>
 
 #### Individual contract profile 237/01
+
+`m.hire_individual_237_01` · Source p. 237
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8781,11 +8809,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 165. The profile carries the classification-two marker. This is an unlicensed ability user.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 6+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 165 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 6 · composure = 5 · resolve = 7 · reasoning = 6 |
 
 
 **equipment**
@@ -8812,11 +8850,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Displace the target of a successful hit](01-battle.md#m.ability_displace_single) · [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation) · [Trigger instability near the user](01-battle.md#m.ability_proximity_instability) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_237_01` · Source pp. 237
-
 <a id="m.hire_individual_237_02"></a>
 
 #### Individual contract profile 237/02
+
+`m.hire_individual_237_02` · Source p. 237
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8825,11 +8863,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 305.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 2+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 305 |
-| ratings | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 2 · attack count = 2 · command = 7 · composure = 7 · resolve = 6 · reasoning = 7 |
 
 
 **equipment**
@@ -8858,11 +8906,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Two-damage repeating profile with three alternate modes](01-battle.md#m.profile_catalogue_long_high_damage_options) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Move twice the movement allowance and then attack](01-battle.md#m.skill_mobile_shot) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool)
 
-`m.hire_individual_237_02` · Source pp. 237
-
 <a id="m.hire_individual_237_03"></a>
 
 #### Individual contract profile 237/03
+
+`m.hire_individual_237_03` · Source p. 237
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8871,11 +8919,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 250.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 2+ | Attacks | 3 |
+| Ranged accuracy | 6+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 250 |
-| ratings | movement allowance = 5 · contact accuracy = 2 · ranged accuracy = 6 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 7 · composure = 7 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -8904,11 +8962,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Apply a temporary target-resistance modifier](01-battle.md#m.equipment_enhance_direct_profile) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Defensive direct-injury contact item](01-battle.md#m.profile_catalogue_defensive_injury) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Extend a contact follow-up move](01-battle.md#m.skill_long_followup) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) · [Move a partner’s ranged hit to the guarding unit](03-campaigns.md#m.hire_partner_redirect)
 
-`m.hire_individual_237_03` · Source pp. 237
-
 <a id="m.hire_partner_redirect"></a>
 
 #### Move a partner’s ranged hit to the guarding unit
+
+`m.hire_partner_redirect` · Source p. 237
 
 **When** — After 237/04 takes a ranged hit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8921,11 +8979,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration)
 
-`m.hire_partner_redirect` · Source pp. 237
-
 <a id="m.hire_individual_237_04"></a>
 
 #### Individual contract profile 237/04
+
+`m.hire_individual_237_04` · Source p. 237
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8934,11 +8992,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 250.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 6+ | Attacks | 1 |
+| Ranged accuracy | 2+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 250 |
-| ratings | movement allowance = 5 · contact accuracy = 6 · ranged accuracy = 2 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 1 · command = 7 · composure = 7 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -8966,11 +9034,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Apply a temporary target-resistance modifier](01-battle.md#m.equipment_enhance_direct_profile) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Long-band silent direct-injury profile](01-battle.md#m.profile_catalogue_long_direct_injury) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Bypass armor on a natural six](01-battle.md#m.skill_natural_six_save) · [Replace engagement and cover penalties](01-battle.md#m.skill_cover_accuracy) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) · [Make an immediate ranged reply to a wounded partner](03-campaigns.md#m.hire_partner_reply) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
 
-`m.hire_individual_237_04` · Source pp. 237
-
 <a id="m.hire_partner_reply"></a>
 
 #### Make an immediate ranged reply to a wounded partner
+
+`m.hire_partner_reply` · Source p. 237
 
 **When** — Immediately after an enemy’s basic contact fight hits and wounds 237/03.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8983,11 +9051,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll)
 
-`m.hire_partner_reply` · Source pp. 237
-
 <a id="m.hire_individual_238_01"></a>
 
 #### Individual contract profile 238/01
+
+`m.hire_individual_238_01` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -8996,11 +9064,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 290.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 6+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 290 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 6 · composure = 5 · resolve = 6 · reasoning = 5 |
 
 
 **equipment**
@@ -9026,11 +9104,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Unique injector profile](01-battle.md#m.profile_catalogue_unique_injector) · [Limit a dual-use profile to one contact attack](01-battle.md#m.profile_single_contact_attack) · [Skip sentry noise and retain concealment for a quiet attack](01-battle.md#m.profile_silent_attack) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.hire_individual_238_01` · Source pp. 238
-
 <a id="m.hire_individual_238_02"></a>
 
 #### Individual contract profile 238/02
+
+`m.hire_individual_238_02` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9039,11 +9117,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 275.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 2+ | Attacks | 2 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 275 |
-| ratings | movement allowance = 6 · contact accuracy = 2 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 7 · composure = 7 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -9070,11 +9158,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Strength-enhanced powered profile that restricts reactions](01-battle.md#m.profile_catalogue_powered_strength_disarm) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool)
 
-`m.hire_individual_238_02` · Source pp. 238
-
 <a id="m.hire_individual_238_03"></a>
 
 #### Individual contract profile 238/03
+
+`m.hire_individual_238_03` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9083,11 +9171,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 225.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 4 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 225 |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 4 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 7 · composure = 6 · resolve = 7 · reasoning = 8 |
 
 
 **equipment**
@@ -9114,11 +9212,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Retry removal faces when helping recovery](01-battle.md#m.skill_assist_retry_removal) · [Increase another unit’s experience award](01-battle.md#m.skill_nearby_experience) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions)
 
-`m.hire_individual_238_03` · Source pp. 238
-
 <a id="m.hire_individual_238_04"></a>
 
 #### Individual contract profile 238/04
+
+`m.hire_individual_238_04` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9127,11 +9225,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 205. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 2+ | Attacks | 3 |
+| Ranged accuracy | 6+ | Command | 7+ |
+| Strength | 4 | Composure | 5+ |
+| Resistance | 4 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 205 |
-| ratings | movement allowance = 5 · contact accuracy = 2 · ranged accuracy = 6 · strength = 4 · resistance = 4 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 7 · composure = 5 · resolve = 8 · reasoning = 7 |
 
 
 **equipment**
@@ -9158,11 +9266,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Paired contact profile with casualty conversion](01-battle.md#m.profile_catalogue_paired_contact_zero_reserve) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Apply a rank-specific save modifier or an alternative save](01-battle.md#m.variant_headgear_save) · [Check resolve before two basic attack actions](01-battle.md#m.variant_headgear_target) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Grant nearby ready units a temporary movement increase](01-battle.md#m.equipment_group_movement_emblem) · [Remove a prior minor injury after wounding](01-battle.md#m.skill_contact_minor_repair) · [Replace the contact attack pool with one attack](01-battle.md#m.skill_single_contact_strike) · [Increase movement after inflicting an unsaved wound](01-battle.md#m.skill_contact_speed_growth)
 
-`m.hire_individual_238_04` · Source pp. 238
-
 <a id="m.hire_individual_238_05"></a>
 
 #### Individual contract profile 238/05
+
+`m.hire_individual_238_05` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9171,11 +9279,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 270.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 5+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 4 | Resolve | 5+ |
+| Wound reserve | 2 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 270 |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 4 · reserve points = 2 · reflex = 5 · attack count = 1 · command = 5 · composure = 7 · resolve = 5 · reasoning = 5 |
 
 
 **equipment**
@@ -9205,11 +9323,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Improve assisted recovery](01-battle.md#m.recovery_kit) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool)
 
-`m.hire_individual_238_05` · Source pp. 238
-
 <a id="m.hire_individual_238_06"></a>
 
 #### Individual contract profile 238/06
+
+`m.hire_individual_238_06` · Source p. 238
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9222,11 +9340,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - One composite mobility item supplies the descent, transit and safe-drop rules together.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 10+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 290 |
-| ratings | movement allowance = 6 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 8 · composure = 7 · resolve = 8 · reasoning = 10 |
 
 
 **equipment**
@@ -9254,11 +9382,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Move off a platform with assisted descent](01-battle.md#m.equipment_platform_descent) · [Use direct movement equipment](01-battle.md#m.straight_transit) · [Descend after a fall or jump without damage](01-battle.md#m.equipment_safe_vertical_drop) · [Pulling profile with hit continuation](01-battle.md#m.profile_catalogue_pull_through_target) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Discount the measured width of a gap](01-battle.md#m.skill_reduce_gap_distance) · [Extend a repeated move](01-battle.md#m.skill_second_move)
 
-`m.hire_individual_238_06` · Source pp. 238
-
 <a id="m.hire_individual_239_01"></a>
 
 #### Individual contract profile 239/01
+
+`m.hire_individual_239_01` · Source p. 239
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9267,11 +9395,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 235.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 5+ |
+| Strength | 4 | Composure | 6+ |
+| Resistance | 4 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 235 |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 4 · resistance = 4 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 5 · composure = 6 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -9298,11 +9436,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Contact accuracy and deflection with a wound bonus](01-battle.md#m.profile_catalogue_boosted_contact_deflect_damage) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate)
 
-`m.hire_individual_239_01` · Source pp. 239
-
 <a id="m.hire_individual_239_02"></a>
 
 #### Individual contract profile 239/02
+
+`m.hire_individual_239_02` · Source p. 239
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9311,11 +9449,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 280.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 3 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 5+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 4 | Resolve | 5+ |
+| Wound reserve | 3 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 280 |
-| ratings | movement allowance = 3 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 4 · reserve points = 3 · reflex = 5 · attack count = 1 · command = 5 · composure = 7 · resolve = 5 · reasoning = 5 |
 
 
 **equipment**
@@ -9342,11 +9490,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Two-damage repeating profile with three alternate modes](01-battle.md#m.profile_catalogue_long_high_damage_options) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Strength-enhanced powered profile with two damage](01-battle.md#m.profile_catalogue_powered_two_damage_contact) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.hire_individual_239_02` · Source pp. 239
-
 <a id="m.hire_individual_239_03"></a>
 
 #### Individual contract profile 239/03
+
+`m.hire_individual_239_03` · Source p. 239
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9355,11 +9503,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 310. The profile carries the classification-two marker. This is an unlicensed ability user.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 4 | Composure | 6+ |
+| Resistance | 3 | Resolve | 5+ |
+| Wound reserve | 3 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 310 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 4 · strength = 4 · resistance = 3 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 7 · composure = 6 · resolve = 5 · reasoning = 7 |
 
 
 **equipment**
@@ -9385,11 +9543,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Three-damage innate contact profile](01-battle.md#m.profile_catalogue_innate_damage) · [Select contact attacks](01-battle.md#m.contact_select) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Apply the hardened armour modifier against an enemy ranged attack](01-battle.md#m.protection_ranged_penetration_limit) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Limit an opponent’s next activation](01-battle.md#m.single_move_limit) · [Compel a unit to make an immediate ranged attack](01-battle.md#m.ability_compel_shot) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_239_03` · Source pp. 239
-
 <a id="m.hire_individual_239_04"></a>
 
 #### Individual contract profile 239/04
+
+`m.hire_individual_239_04` · Source p. 239
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9402,11 +9560,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - It may initiate group activation with the same nomination allowance and restrictions as a deputy.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 6+ | Command | 7+ |
+| Strength | 4 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 210 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 6 · strength = 4 · resistance = 3 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 7 · composure = 7 · resolve = 6 · reasoning = 9 |
 | equipment | (rule = [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · mode = four plus), (rule = [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost)), (rule = [Cumbersome strength-enhanced contact item](01-battle.md#m.profile_catalogue_twohand_strong)) |
 | skill slots | skill.contact.2, skill.resolve.3, skill.command.2, skill.contact.6 |
 | skill effects | [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses), [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate), [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue), [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) |
@@ -9420,11 +9588,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Cumbersome strength-enhanced contact item](01-battle.md#m.profile_catalogue_twohand_strong) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Nominate a command group](01-battle.md#m.group_nominate)
 
-`m.hire_individual_239_04` · Source pp. 239
-
 <a id="m.hire_individual_240_01"></a>
 
 #### Individual contract profile 240/01
+
+`m.hire_individual_240_01` · Source p. 240
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9433,11 +9601,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 340.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 2+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 2+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 340 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 2 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 2 · attack count = 3 · command = 7 · composure = 5 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -9464,11 +9642,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Limit a dual-use profile to one contact attack](01-battle.md#m.profile_single_contact_attack) · [Price and use an enhanced weapon](01-battle.md#m.status_item_quality_weapon) · [Select contact attacks](01-battle.md#m.contact_select) · [Reroll a successful opposing contact hit](01-battle.md#m.contact_deflection_trait) · [Increase resistance for a gas check with a disposable item](01-battle.md#m.equipment_disposable_gas_protection) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Modify two specific access checks](01-battle.md#m.equipment_access_bonus) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Discount a paired hire and share its renewal check](03-campaigns.md#m.hire_shared_renewal) · [Use personal protection and test area coverage](03-campaigns.md#m.hire_personal_protection)
 
-`m.hire_individual_240_01` · Source pp. 240
-
 <a id="m.hire_personal_protection"></a>
 
 #### Use personal protection and test area coverage
+
+`m.hire_personal_protection` · Source pp. 240, 256, 257, 261
 
 **When** — When profile 240/01 is covered by a circular marker or tapered template, or takes a permitted save.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9479,11 +9657,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Resolve one protection check](01-battle.md#m.impact_save) · [Declare a circular effect](01-battle.md#m.area_circle_declare)
 
-`m.hire_personal_protection` · Source pp. 240, 256, 257, 261
-
 <a id="m.hire_individual_240_02"></a>
 
 #### Individual contract profile 240/02
+
+`m.hire_individual_240_02` · Source p. 240
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9496,11 +9674,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - The printed loadout gives a plural number of the direct-injury knives without a numeric count.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 6+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 240 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 3 · reflex = 3 · attack count = 2 · command = 6 · composure = 5 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -9528,11 +9716,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Apply a temporary target-resistance modifier](01-battle.md#m.equipment_enhance_direct_profile) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Long-band accuracy profile with two supply options](01-battle.md#m.profile_catalogue_long_replenished_accuracy) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Bypass armor on a natural six](01-battle.md#m.skill_natural_six_save) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit)
 
-`m.hire_individual_240_02` · Source pp. 240
-
 <a id="m.hire_individual_240_03"></a>
 
 #### Individual contract profile 240/03
+
+`m.hire_individual_240_03` · Source p. 240
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9545,11 +9733,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - The heading gives an affiliation. This entry states no exclusive hiring restriction.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 4+ |
+| Resistance | 4 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 4+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 220 |
-| ratings | movement allowance = 4 · contact accuracy = 3 · ranged accuracy = 4 · strength = 3 · resistance = 4 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 7 · composure = 4 · resolve = 7 · reasoning = 4 |
 
 
 **equipment**
@@ -9576,11 +9774,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Nine-inch short-band displacement profile and alternate supplies](01-battle.md#m.profile_catalogue_nine_inch_displacement) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby)
 
-`m.hire_individual_240_03` · Source pp. 240
-
 <a id="m.hire_individual_240_04"></a>
 
 #### Individual contract profile 240/04
+
+`m.hire_individual_240_04` · Source p. 240
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9589,11 +9787,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 330. This is a licensed ability user.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 330 |
-| ratings | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attack count = 2 · command = 7 · composure = 7 · resolve = 6 · reasoning = 6 |
 | equipment | (rule = [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · mode = ordinary), (rule = [Resolve a field with a burnout risk](01-battle.md#m.field_burnout)), (rule = [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · mode = standard) |
 | skill slots | skill.concealment.2 |
 | skill effects | [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex), [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) |
@@ -9606,11 +9814,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Gain a temporary contact item](01-battle.md#m.ability_contact_profile) · [Gain a temporary template item](01-battle.md#m.ability_template_profile) · [Displace the target of a successful hit](01-battle.md#m.ability_displace_single) · [Resolve a pulse before removing its source](03-campaigns.md#m.hire_departure_pulse) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_240_04` · Source pp. 240
-
 <a id="m.hire_departure_pulse"></a>
 
 #### Resolve a pulse before removing its source
+
+`m.hire_departure_pulse` · Source pp. 240, 257
 
 **When** — Immediately before removing the emitting unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9627,11 +9835,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Override suppression avoidance and prevent saves on a wound face](01-battle.md#m.profile_forced_suppression) · [Use the sensor companion profile](03-campaigns.md#m.companion_profile_sensor)
 
-`m.hire_departure_pulse` · Source pp. 240, 257
-
 <a id="m.hire_individual_241_01"></a>
 
 #### Individual contract profile 241/01
+
+`m.hire_individual_241_01` · Source p. 241
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9644,11 +9852,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - The profile lists skills and abilities without a separate equipment list.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 6+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 5+ |
+| Wound reserve | 2 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 250 |
-| ratings | movement allowance = 4 · contact accuracy = 5 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 6 · composure = 7 · resolve = 5 · reasoning = 5 |
 | equipment | ∅ |
 | skill slots | skill.resolve.3 |
 | skill effects | [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) |
@@ -9661,11 +9879,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Grant a protection check unaffected by penetration](01-battle.md#m.ability_protected_save) · [Prevent individual and group activation](01-battle.md#m.ability_block_activation) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Resolve unrestricted level changes for a flying hire](03-campaigns.md#m.hire_flight_path) · [Require one opposing unit to start on the board](03-campaigns.md#m.hire_designate_enemy) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_241_01` · Source pp. 241
-
 <a id="m.hire_designate_enemy"></a>
 
 #### Require one opposing unit to start on the board
+
+`m.hire_designate_enemy` · Source p. 241
 
 **When** — Before the game begins.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9676,11 +9894,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll)
 
-`m.hire_designate_enemy` · Source pp. 241
-
 <a id="m.hire_flight_path"></a>
 
 #### Resolve unrestricted level changes for a flying hire
+
+`m.hire_flight_path` · Source pp. 241, 256, 257, 259, 262
 
 **When** — During movement by 241/01.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9689,11 +9907,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration)
 
-`m.hire_flight_path` · Source pp. 241, 256, 257, 259, 262
-
 <a id="m.hire_individual_241_02"></a>
 
 #### Individual contract profile 241/02
+
+`m.hire_individual_241_02` · Source p. 241
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9702,15 +9920,25 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 315.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Its identified partner has no profile at the cited location.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 315 |
-| ratings | movement allowance = 5 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 1 · command = 7 · composure = 7 · resolve = 8 · reasoning = 7 |
 
 
 **equipment**
@@ -9736,15 +9964,13 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 | additional rules | [Place a specialist hire’s pre-battle hazard markers](03-campaigns.md#m.hire_place_three_markers), [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Thrown five-inch displacement profile](01-battle.md#m.profile_catalogue_throw_large_displacement) · [Five-inch displacement marker profile](01-battle.md#m.profile_catalogue_marker_displacement) · [Five-inch high-penetration marker profile](01-battle.md#m.profile_catalogue_marker_short_property) · [Single-use thrown profile with a five-inch area](01-battle.md#m.profile_catalogue_throw_one_use_large_area) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Place a specialist hire’s pre-battle hazard markers](03-campaigns.md#m.hire_place_three_markers) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap)
-
-`m.hire_individual_241_02` · Source pp. 241
 
 <a id="m.hire_place_three_markers"></a>
 
 #### Place a specialist hire’s pre-battle hazard markers
+
+`m.hire_place_three_markers` · Source pp. 63, 71, 241
 
 **When** — During pre-battle setup, after the board is set and before units deploy.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9755,11 +9981,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Place equipment hazard markers before crews](01-battle.md#m.equipment_deploy_hazard_marker) · [Select the one-use area profile of an equipment hazard](01-battle.md#m.equipment_hazard_area_profiles)
 
-`m.hire_place_three_markers` · Source pp. 63, 71, 241
-
 <a id="m.hire_individual_241_03"></a>
 
 #### Individual contract profile 241/03
+
+`m.hire_individual_241_03` · Source p. 241
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9768,11 +9994,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 360. Restricted to roster 105.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 2+ | Attacks | 3 |
+| Ranged accuracy | 3+ | Command | 4+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 4 | Resolve | 4+ |
+| Wound reserve | 3 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 360 |
-| ratings | movement allowance = 5 · contact accuracy = 2 · ranged accuracy = 3 · strength = 3 · resistance = 4 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 4 · composure = 5 · resolve = 4 · reasoning = 5 |
 
 
 **equipment**
@@ -9800,11 +10036,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Strength-enhanced powered profile with two damage](01-battle.md#m.profile_catalogue_powered_two_damage_contact) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Individual contract profile 241/04](03-campaigns.md#m.hire_individual_241_04) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
 
-`m.hire_individual_241_03` · Source pp. 241
-
 <a id="m.hire_individual_241_04"></a>
 
 #### Individual contract profile 241/04
+
+`m.hire_individual_241_04` · Source pp. 241, 258
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9813,11 +10049,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. It joins the owner’s contract as included equipment with no separate hire price.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 2 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | contract | included companion |
 | base price | — |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = — · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 4 · attack count = 2 · command = 7 · composure = 6 · resolve = 8 · reasoning = 9 |
 | equipment | (rule = [Innate reaction-disabling profile](01-battle.md#m.profile_catalogue_innate_disarm) · tabletop profile = ranges = —, engagement · hit modifiers = 0, 0 · strength = user · penetration = -2 · damage = 1 · supply target = — · properties = [Select contact attacks](01-battle.md#m.contact_select), [Limit a recipient’s reaction equipment](01-battle.md#m.reaction_equipment_trait)) |
 | skill slots | skill.contact.1 |
 | skill effects | [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) |
@@ -9830,11 +10076,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Individual contract profile 241/03](03-campaigns.md#m.hire_individual_241_03) · [Innate reaction-disabling profile](01-battle.md#m.profile_catalogue_innate_disarm) · [Select contact attacks](01-battle.md#m.contact_select) · [Limit a recipient’s reaction equipment](01-battle.md#m.reaction_equipment_trait) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Modify an owner’s sentry checks and protect against finishing actions](03-campaigns.md#m.hire_owner_guard)
 
-`m.hire_individual_241_04` · Source pp. 241, 258
-
 <a id="m.hire_owner_guard"></a>
 
 #### Modify an owner’s sentry checks and protect against finishing actions
+
+`m.hire_owner_guard` · Source pp. 241, 257, 258
 
 **When** — When the included companion’s owner is a sentry or the target of an enemy finishing action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9845,11 +10091,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured)
 
-`m.hire_owner_guard` · Source pp. 241, 257, 258
-
 <a id="m.hire_individual_242_01"></a>
 
 #### Individual contract profile 242/01
+
+`m.hire_individual_242_01` · Source p. 242
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9862,11 +10108,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - Two consecutive identical printed entries represent this same individual.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 285 |
-| ratings | movement allowance = 5 · contact accuracy = 5 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 1 · command = 7 · composure = 7 · resolve = 6 · reasoning = 7 |
 | equipment | (rule = [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection)) |
 | skill slots | skill.resolve.3 |
 | skill effects | [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) |
@@ -9880,11 +10136,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Gain a temporary template item](01-battle.md#m.ability_template_profile) · [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation) · [Trigger instability near the user](01-battle.md#m.ability_proximity_instability) · [Apply a specialist contract pairing exception](03-campaigns.md#m.hire_specialist_pair_cap) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status)
 
-`m.hire_individual_242_01` · Source pp. 242
-
 <a id="m.hire_individual_242_03"></a>
 
 #### Individual contract profile 242/03
+
+`m.hire_individual_242_03` · Source p. 242
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9897,11 +10153,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - This classification-two hire rejects both specified formation rosters and any altered roster.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 4 | Composure | 5+ |
+| Resistance | 4 | Resolve | 6+ |
+| Wound reserve | 3 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 305 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 3 · strength = 4 · resistance = 4 · reserve points = 3 · reflex = 3 · attack count = 3 · command = 7 · composure = 5 · resolve = 6 · reasoning = 7 |
 
 
 **equipment**
@@ -9928,11 +10194,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Patrol repeating profile with a penetration option](01-battle.md#m.profile_catalogue_patrol_long_high_damage) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Apply the heavy rigid suit’s mobility penalties](01-battle.md#m.protection_heavy_charge) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer)
 
-`m.hire_individual_242_03` · Source pp. 242
-
 <a id="m.hire_individual_242_04"></a>
 
 #### Individual contract profile 242/04
+
+`m.hire_individual_242_04` · Source p. 242
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9941,11 +10207,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Result** — Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 230.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 2+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 4 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 230 |
-| ratings | movement allowance = 4 · contact accuracy = 4 · ranged accuracy = 2 · strength = 3 · resistance = 4 · reserve points = 2 · reflex = 3 · attack count = 1 · command = 7 · composure = 5 · resolve = 7 · reasoning = 7 |
 
 
 **equipment**
@@ -9973,11 +10249,11 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Long-band accuracy profile with two supply options](01-battle.md#m.profile_catalogue_long_replenished_accuracy) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Use any eligible target without a priority check](01-battle.md#m.skill_ignore_target_priority) · [Double damage on a qualifying hit](01-battle.md#m.skill_first_critical_hit) · [Interrupt a declared enemy action with one shot](01-battle.md#m.skill_interrupt_visible_action)
 
-`m.hire_individual_242_04` · Source pp. 242
-
 <a id="m.hire_individual_242_05"></a>
 
 #### Individual contract profile 242/05
+
+`m.hire_individual_242_05` · Source p. 242
 
 **When** — At recruitment or when an included companion is fielded.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -9990,11 +10266,21 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 - The heading gives an affiliation. This entry states no exclusive hiring restriction.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 3+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 2 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | contract | specialist |
 | base price | 230 |
-| ratings | movement allowance = 5 · contact accuracy = 3 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 2 · reflex = 3 · attack count = 2 · command = 7 · composure = 5 · resolve = 6 · reasoning = 6 |
 
 
 **equipment**
@@ -10023,8 +10309,6 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 **Related rules** — [Hire a temporary unit for one battle](03-campaigns.md#m.hire_contract_duration) · [Apply classification restrictions to support and contract members](02-rosters.md#m.classification_hire_permissions) · [Collect a fee from an opposing death](03-campaigns.md#m.hire_contract_death_fee) · [Flag a captive for an extra fee](03-campaigns.md#m.hire_contract_capture_fee) · [Decide whether a specialty hire returns](03-campaigns.md#m.hire_contract_renew) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Gain an additional defensive hit reroll](01-battle.md#m.skill_contact_deflect)
 
-`m.hire_individual_242_05` · Source pp. 242
-
 **Procedures specified elsewhere**
 
 [Activate a once-per-game rating boost and resolve its end-phase risk](01-battle.md#m.equipment_temporary_round_boost) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Adjust item availability and cost with a market document](01-battle.md#m.equipment_market_document) · [Adjust resistance for a breathing item](01-battle.md#m.equipment_breathing_protection) · [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby) · [Allow movement after a finishing action](01-battle.md#m.skill_follow_finisher) · [Apply a rank-specific save modifier or an alternative save](01-battle.md#m.variant_headgear_save) · [Apply a temporary target-resistance modifier](01-battle.md#m.equipment_enhance_direct_profile) · [Apply an obscuration optic](01-battle.md#m.attachment_cover_optic) · [Apply the hardened armour modifier against an enemy ranged attack](01-battle.md#m.protection_ranged_penetration_limit) · [Apply the heavy rigid suit’s mobility penalties](01-battle.md#m.protection_heavy_charge) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Bypass armor on a natural six](01-battle.md#m.skill_natural_six_save) · [Bypass ordinary elevation costs](01-battle.md#m.ability_ignore_elevation) · [Change the injury dice rolled for this unit](01-battle.md#m.skill_reduce_injury_pool) · [Check for alarm after a ranged attack](06-encounters.md#m.alarm_noise) · [Check resolve before two basic attack actions](01-battle.md#m.variant_headgear_target) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Companion’s one-damage profile with a wound bonus](01-battle.md#m.profile_catalogue_companion_wound_damage) · [Compel a unit to make an immediate ranged attack](01-battle.md#m.ability_compel_shot) · [Contact accuracy and deflection with a wound bonus](01-battle.md#m.profile_catalogue_boosted_contact_deflect_damage) · [Cumbersome strength-enhanced contact item](01-battle.md#m.profile_catalogue_twohand_strong) · [Defensive automatic-wound profile](01-battle.md#m.profile_catalogue_deflect_auto) · [Defensive direct-injury contact item](01-battle.md#m.profile_catalogue_defensive_injury) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Descend after a fall or jump without damage](01-battle.md#m.equipment_safe_vertical_drop) · [Direct-injury contact item](01-battle.md#m.profile_catalogue_direct_injury) · [Direct-injury profile with strength-scaled range bands](01-battle.md#m.profile_catalogue_strength_scaled_direct_injury) · [Discount the measured width of a gap](01-battle.md#m.skill_reduce_gap_distance) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Displace the target of a successful hit](01-battle.md#m.ability_displace_single) · [Double damage on a qualifying hit](01-battle.md#m.skill_first_critical_hit) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Extend a contact follow-up move](01-battle.md#m.skill_long_followup) · [Extend a repeated move](01-battle.md#m.skill_second_move) · [Five-inch displacement marker profile](01-battle.md#m.profile_catalogue_marker_displacement) · [Five-inch high-penetration marker profile](01-battle.md#m.profile_catalogue_marker_short_property) · [Gain a temporary contact item](01-battle.md#m.ability_contact_profile) · [Gain a temporary template item](01-battle.md#m.ability_template_profile) · [Gain an additional defensive hit reroll](01-battle.md#m.skill_contact_deflect) · [Give an ally an immediate action allowance](01-battle.md#m.direct_actions) · [Grant a protection check unaffected by penetration](01-battle.md#m.ability_protected_save) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Grant nearby ready units a temporary movement increase](01-battle.md#m.equipment_group_movement_emblem) · [Ignore crowding and assist while engaged](01-battle.md#m.skill_contact_crowd) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Improve an equipped escape attempt](01-battle.md#m.skill_custody_escape_bonus) · [Improve assisted recovery](01-battle.md#m.recovery_kit) · [Improve command and repeat a supply check](01-battle.md#m.status_item_finished_weapon) · [Improve the bearer’s retreat test](01-battle.md#m.skill_retreat_reflex) · [Increase another unit’s experience award](01-battle.md#m.skill_nearby_experience) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Increase movement after inflicting an unsaved wound](01-battle.md#m.skill_contact_speed_growth) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Increase resistance for a gas check with a disposable item](01-battle.md#m.equipment_disposable_gas_protection) · [Injection profile and payload-delivery option](01-battle.md#m.profile_catalogue_injection) · [Innate reaction-disabling profile](01-battle.md#m.profile_catalogue_innate_disarm) · [Interrupt a declared enemy action with one shot](01-battle.md#m.skill_interrupt_visible_action) · [Limit a dual-use profile to one contact attack](01-battle.md#m.profile_single_contact_attack) · [Limit a recipient’s reaction equipment](01-battle.md#m.reaction_equipment_trait) · [Limit an opponent’s next activation](01-battle.md#m.single_move_limit) · [Long-band accuracy profile with two supply options](01-battle.md#m.profile_catalogue_long_replenished_accuracy) · [Long-band silent direct-injury profile](01-battle.md#m.profile_catalogue_long_direct_injury) · [Long-range repeating profile with six ammunition modes](01-battle.md#m.profile_catalogue_long_burst_options) · [Mid-range profile with repeating and higher-strength modes](01-battle.md#m.profile_catalogue_repeat_or_surge) · [Modify two specific access checks](01-battle.md#m.equipment_access_bonus) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Move off a platform with assisted descent](01-battle.md#m.equipment_platform_descent) · [Move twice the movement allowance and then attack](01-battle.md#m.skill_mobile_shot) · [Multi-hit and displacement profiles with ten supply options](01-battle.md#m.profile_catalogue_mixed_spread_supply) · [Nine-inch short-band displacement profile and alternate supplies](01-battle.md#m.profile_catalogue_nine_inch_displacement) · [Nominate a command group](01-battle.md#m.group_nominate) · [Offer a free stand on activation](01-battle.md#m.skill_stand_offer) · [One-damage penetrating contact profile with a wound bonus](01-battle.md#m.profile_catalogue_single_contact_wound_bonus) · [Ordinary defensive contact item](01-battle.md#m.profile_catalogue_defensive_basic) · [Paired contact profile with casualty conversion](01-battle.md#m.profile_catalogue_paired_contact_zero_reserve) · [Patrol repeating profile with a penetration option](01-battle.md#m.profile_catalogue_patrol_long_high_damage) · [Penetrating contact profile with a rear-arc strength bonus](01-battle.md#m.profile_catalogue_rear_contact_penetration) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Permit repeated contact actions](01-battle.md#m.skill_repeat_contact) · [Prevent individual and group activation](01-battle.md#m.ability_block_activation) · [Price and use an enhanced weapon](01-battle.md#m.status_item_quality_weapon) · [Pulling profile with hit continuation](01-battle.md#m.profile_catalogue_pull_through_target) · [Readily replenished sidearm and penetration upgrade](01-battle.md#m.profile_catalogue_supply) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Reduce the first injury roll](01-battle.md#m.injury_buffer) · [Reduce the side morale total](01-battle.md#m.skill_side_morale_bonus) · [Relocate an adjacent opponent](01-battle.md#m.skill_contact_relocate) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Remove a prior minor injury after wounding](01-battle.md#m.skill_contact_minor_repair) · [Remove one prior minor injury or improve recovery](01-battle.md#m.skill_prepare_recovery) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Remove the paired-item penalty and allow different targets](01-battle.md#m.skill_paired_sidearms) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Replace engagement and cover penalties](01-battle.md#m.skill_cover_accuracy) · [Replace the contact attack pool with one attack](01-battle.md#m.skill_single_contact_strike) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Replenishable sidearm with a shorter, stronger option](01-battle.md#m.profile_catalogue_sidearm_variable_strength) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Reroll a successful opposing contact hit](01-battle.md#m.contact_deflection_trait) · [Resolve a displacement field](01-battle.md#m.field_displace) · [Resolve a field with a burnout risk](01-battle.md#m.field_burnout) · [Resolve a ranged ability profile](01-battle.md#m.ability_ranged_profile) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact) · [Resolve contact during forced relocation](01-battle.md#m.skill_relocation_collision) · [Restore a depleted item](01-battle.md#m.supply_reload) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Retry removal faces when helping recovery](01-battle.md#m.skill_assist_retry_removal) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Select contact attacks](01-battle.md#m.contact_select) · [Short-range repeating profile and ammunition options](01-battle.md#m.profile_catalogue_burst) · [Single-use thrown profile with a five-inch area](01-battle.md#m.profile_catalogue_throw_one_use_large_area) · [Strength-enhanced powered profile that restricts reactions](01-battle.md#m.profile_catalogue_powered_strength_disarm) · [Strength-enhanced powered profile with two damage](01-battle.md#m.profile_catalogue_powered_two_damage_contact) · [Three-damage innate contact profile](01-battle.md#m.profile_catalogue_innate_damage) · [Thrown five-inch displacement profile](01-battle.md#m.profile_catalogue_throw_large_displacement) · [Thrown three-inch coating profile](01-battle.md#m.profile_catalogue_throw_coating) · [Thrown three-inch displacement profile](01-battle.md#m.profile_catalogue_throw_small_displacement) · [Trigger instability near the user](01-battle.md#m.ability_proximity_instability) · [Two power settings for a high-damage sidearm](01-battle.md#m.profile_catalogue_sidearm_variable_output) · [Two-damage repeating profile with three alternate modes](01-battle.md#m.profile_catalogue_long_high_damage_options) · [Two-inch reach profile that restricts reactions](01-battle.md#m.profile_catalogue_reach_reaction_restriction) · [Unique injector profile](01-battle.md#m.profile_catalogue_unique_injector) · [Unique two-inch reach profile with a short-band accuracy penalty](01-battle.md#m.profile_catalogue_unique_two_inch_reach) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face) · [Use any eligible target without a priority check](01-battle.md#m.skill_ignore_target_priority) · [Use direct movement equipment](01-battle.md#m.straight_transit) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets)
@@ -10033,15 +10317,17 @@ For a predefined contract use its fixed card, price and restrictions. A listed p
 
 ## Support and heavy units
 
-Purchase support and combat auxiliaries from reserve during the roster update. Both share a limit of one place below five standing, two at five to nine and one additional place per five standing thereafter. Also apply the individual profile limit. A drop below the required standing calls for the removal of excess members. These members do not enter the line-member composition count (p. 243).
+Purchase support and combat auxiliaries from reserve during the roster update. Both share a limit of one place below five standing, two at five to nine and one additional place per five standing thereafter. Also apply the individual profile limit. A drop below the required standing calls for the removal of excess members. These members do not enter the line-member composition count (Source p. 243).
 
-Combat auxiliaries enter normal crew selection and advance as specialists. For ordinary support on home ground roll a D6 per support member before selecting the crew. A 1–3 requires its inclusion. Support cannot advance and leaves if a lasting injury would change its card. Individual profiles can replace this deployment rule. Choose equipment options at recruitment and use the local rating and attack tables for the chosen configuration (pp. 243–254).
+Combat auxiliaries enter normal crew selection and advance as specialists. For ordinary support on home ground roll a D6 per support member before selecting the crew. A 1–3 requires its inclusion. Support cannot advance and leaves if a lasting injury would change its card. Individual profiles can replace this deployment rule. Choose equipment options at recruitment and use the local rating and attack tables for the chosen configuration (Source pp. 243–254).
 
 ### Specification
 
 <a id="m.auxiliary_recruit"></a>
 
 #### Hire a support member or combat auxiliary
+
+`m.auxiliary_recruit` · Source pp. 133, 163, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254
 
 **When** — During the post-battle roster update.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10057,11 +10343,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Validate core membership](02-rosters.md#m.roster_line_ratio) · [Apply an alternate support limit](02-rosters.md#m.roster_template_support_cap)
 
-`m.auxiliary_recruit` · Source pp. 133, 163, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254
-
 <a id="m.campaign_support_capacity"></a>
 
 #### Enforce combined auxiliary capacity
+
+`m.campaign_support_capacity` · Source pp. 243, 320
 
 **When** — When hiring auxiliaries or after campaign standing drops  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10078,11 +10364,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Support member](appendix-a-glossary.md#t.support_member) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Assign independent-game standing](05-standalone.md#m.event_standing)
 
-`m.campaign_support_capacity` · Source pp. 243, 320
-
 <a id="m.auxiliary_service"></a>
 
 #### Resolve service and advancement by auxiliary type
+
+`m.auxiliary_service` · Source pp. 243–244
 
 **When** — At crew selection, advancement, after a persistent injury, or upon capture.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10098,11 +10384,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Select home support](03-campaigns.md#m.campaign_support_presence) · [Buy a chosen improvement](03-campaigns.md#m.campaign_upgrade) · [Issue a recovery challenge](03-campaigns.md#m.custody_rescue) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table)
 
-`m.auxiliary_service` · Source pp. 243, 244
-
 <a id="m.campaign_support_presence"></a>
 
 #### Select home support
+
+`m.campaign_support_presence` · Source p. 243
 
 **When** — Before choosing a battle crew  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10119,22 +10405,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Support member](appendix-a-glossary.md#t.support_member) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Scenario](appendix-a-glossary.md#t.scenario)
 
-`m.campaign_support_presence` · Source pp. 243
-
 <a id="m.auxiliary_profile_mobile_platform"></a>
 
 #### Recruit the mobile heavy-item platform
+
+`m.auxiliary_profile_mobile_platform` · Source pp. 243, 248
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 240 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 9+ |
+| Strength | 5 | Composure | 8+ |
+| Resistance | 4 | Resolve | 9+ |
+| Wound reserve | 4 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 240 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 4 · ranged accuracy = 4 · strength = 5 · resistance = 4 · reserve points = 4 · reflex = 4 · attacks = 2 · command = 9 · composure = 8 · resolve = 9 · reasoning = 8 |
 | starting equipment | heavy club, heavy automatic |
 
 
@@ -10184,26 +10480,36 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Permit immediate retries of four failed mental checks](03-campaigns.md#m.auxiliary_mental_retry) · [Resolve a platform’s single-action cumbersome shot](03-campaigns.md#m.auxiliary_mobile_fire) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Reroll selected supply-symbol dice for a ranged attack](03-campaigns.md#m.auxiliary_repeat_supply_dice) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Starting unit profiles for ordinary roster A](02-rosters.md#m.roster_standard_a_profiles) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw)
 
-`m.auxiliary_profile_mobile_platform` · Source pp. 243, 248
-
 <a id="m.auxiliary_profile_flying_user"></a>
 
 #### Recruit the flying ability user
+
+`m.auxiliary_profile_flying_user` · Source pp. 243, 249
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 190 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. This profile uses the unlicensed ability-user status and its three listed abilities. It has no weapon and may make unarmed contact attacks.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
-- The price line at page 249 gives no numerical cap for this profile. The combined standing limit still applies. Do not infer a specific repeat-hire limit.
+- The price line at Source p. 249 gives no numerical cap for this profile. The combined standing limit still applies. Do not infer a specific repeat-hire limit.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 6+ | Attacks | 1 |
+| Ranged accuracy | 6+ | Command | 5+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 4 | Resolve | 4+ |
+| Wound reserve | 4 | Reasoning | 6+ |
 
 | Field | Value |
 | --- | --- |
 | price | 190 |
 | cap | — |
-| attributes | movement = 6 · contact accuracy = 6 · ranged accuracy = 6 · strength = 3 · resistance = 4 · reserve points = 4 · reflex = 3 · attacks = 1 · command = 5 · composure = 5 · resolve = 4 · reasoning = 6 |
 | starting equipment | ∅ |
 | options | field = price = 50 · add = displacement field · remove = — · attacks delta = 0 · exclusion = — |
 | shared cap | flying user |
@@ -10233,26 +10539,34 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | unarmed contact only | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Test nearby enemies for panic](01-battle.md#m.ability_area_panic) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Resolve a mental check and suppression](01-battle.md#m.ability_resolve_impact) · [Award a profile bounty](01-battle.md#m.ability_user_bounty) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) · [Value a captured ability user](01-battle.md#m.ability_user_sale) · [Ignore ordinary terrain and level changes while moving](03-campaigns.md#m.auxiliary_flight) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Starting unit profiles for ordinary roster B](02-rosters.md#m.roster_standard_b_profiles) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw)
-
-`m.auxiliary_profile_flying_user` · Source pp. 243, 249
 
 <a id="m.auxiliary_profile_restorative"></a>
 
 #### Recruit the restorative combat auxiliary
+
+`m.auxiliary_profile_restorative` · Source pp. 243, 249
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 220 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. One close-combat die may be designated before hit rolls for the listed strength and damage bonus. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 3 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 4 | Composure | 7+ |
+| Resistance | 5 | Resolve | 7+ |
+| Wound reserve | 3 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 220 |
 | cap | 1 |
-| attributes | movement = 6 · contact accuracy = 4 · ranged accuracy = 4 · strength = 4 · resistance = 5 · reserve points = 3 · reflex = 3 · attacks = 3 · command = 8 · composure = 7 · resolve = 7 · reasoning = 8 |
 | starting equipment | circular breath, standard claws |
 | options | template = price = 80 · add = gas breath · remove = circular breath · attacks delta = 0 · exclusion = — · claws = price = 30 · add = improved claws · remove = standard claws · attacks delta = 0 · exclusion = — · protection = price = 10 · add = fragment armour · remove = — · attacks delta = 0 · exclusion = — |
 | shared cap | restorative |
@@ -10287,26 +10601,36 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Place a tapered effect](01-battle.md#m.area_taper_place) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Recover one wound through an action](03-campaigns.md#m.auxiliary_regeneration) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Resolve a direct injury profile](01-battle.md#m.profile_direct_condition) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage) · [Starting unit profiles for ordinary roster C](02-rosters.md#m.roster_standard_c_profiles) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face)
 
-`m.auxiliary_profile_restorative` · Source pp. 243, 249
-
 <a id="m.auxiliary_profile_variable_attacks"></a>
 
 #### Recruit the variable-attack contact auxiliary
+
+`m.auxiliary_profile_variable_attacks` · Source pp. 243, 250
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 210 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The optional enhanced fist set is described as an addition. No sentence expressly removes the two original fists; treat its exact replacement status as unresolved when relevant.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 3 |
+| Ranged accuracy | 6+ | Command | 7+ |
+| Strength | 6 | Composure | 6+ |
+| Resistance | 5 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 10+ |
 
 | Field | Value |
 | --- | --- |
 | price | 210 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 3 · ranged accuracy = 6 · strength = 6 · resistance = 5 · reserve points = 3 · reflex = 5 · attacks = 3 · command = 7 · composure = 6 · resolve = 8 · reasoning = 10 |
 | starting equipment | displacing fist, displacing fist |
 | options | extended contact = price = 70 · add = extended fists · remove = — · attacks delta = 0 · exclusion = — · plate = price = 10 · add = frontal plate · remove = — · attacks delta = 0 · exclusion = — · booster = price = 20 · add = physical booster · remove = — · attacks delta = 0 · exclusion = — |
 | shared cap | variable attacks |
@@ -10330,26 +10654,34 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | property rules | contact = [Select contact attacks](01-battle.md#m.contact_select) · displacement = [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · extended contact = [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · injury escalation = [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Optionally change attack count when chosen for an action](03-campaigns.md#m.auxiliary_variable_attacks) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Starting unit profiles for ordinary roster D](02-rosters.md#m.roster_standard_d_profiles) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Extend a contact follow-up move](01-battle.md#m.skill_long_followup) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face)
-
-`m.auxiliary_profile_variable_attacks` · Source pp. 243, 250
 
 <a id="m.auxiliary_profile_self_repair"></a>
 
 #### Recruit the self-repairing combat auxiliary
+
+`m.auxiliary_profile_self_repair` · Source pp. 243, 250
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 220 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The member has an inherent 3+ save. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 5+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 5 | Composure | 4+ |
+| Resistance | 5 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 220 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 5 · attacks = 2 · command = 8 · composure = 4 · resolve = 8 · reasoning = 8 |
 | starting equipment | powered crushing claw, burst cannon |
 | options | ∅ |
 | shared cap | self repair |
@@ -10386,22 +10718,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Test for loss of control and permanent removal independently](03-campaigns.md#m.auxiliary_instability) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Recover a lost wound and select a recovery test result](03-campaigns.md#m.auxiliary_repair) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Restrict deflection and increase damage on a hit roll of six](01-battle.md#m.profile_powered_contact_hit) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
 
-`m.auxiliary_profile_self_repair` · Source pp. 243, 250
-
 <a id="m.auxiliary_profile_contact_assistant"></a>
 
 #### Recruit the contact-assisting combat auxiliary
+
+`m.auxiliary_profile_contact_assistant` · Source pp. 243, 251
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 210 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. Use the two-die contact impact skill. Its general skill entry supplies one damage for the self-hit on failure. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 5 | Composure | 6+ |
+| Resistance | 5 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | price | 210 |
 | cap | 2 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 5 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 4 · attacks = 2 · command = 7 · composure = 6 · resolve = 8 · reasoning = 9 |
 | starting equipment | boosted fist, boosted fist |
 | options | burning contact = price = 70 · add = burning contact · remove = boosted fist · attacks delta = 0 · exclusion = — · plate = price = 15 · add = frontal plate · remove = — · attacks delta = 0 · exclusion = — |
 | shared cap | contact assistant |
@@ -10427,22 +10769,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Double the contact assistance bonus and exclude grouped activation](03-campaigns.md#m.auxiliary_contact_assistance) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact)
 
-`m.auxiliary_profile_contact_assistant` · Source pp. 243, 251
-
 <a id="m.auxiliary_profile_excavator"></a>
 
 #### Recruit the convertible excavation auxiliary
+
+`m.auxiliary_profile_excavator` · Source pp. 243, 252
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 215 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | 5+ | Command | 8+ |
+| Strength | 5 | Composure | 6+ |
+| Resistance | 5 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | price | 215 |
 | cap | 2 |
-| attributes | movement = 4 · contact accuracy = 3 · ranged accuracy = 5 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 5 · attacks = 2 · command = 8 · composure = 6 · resolve = 8 · reasoning = 9 |
 | starting equipment | dual claw, dual claw, light rigid armour |
 | options | gravity = price = 70 · add = dual gravity · remove = dual claw · attacks delta = 0 · exclusion = — |
 | shared cap | excavator |
@@ -10479,26 +10831,36 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Sell or retain an unrecovered excavation auxiliary](03-campaigns.md#m.auxiliary_captive_transfer) · [Disable a combat limiter until wrap-up](03-campaigns.md#m.auxiliary_disable_limiter) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Add one die to a controlled worksite’s income](03-campaigns.md#m.auxiliary_work_income) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Automated unit’s contact and ranged modes](01-battle.md#m.profile_catalogue_twin_purpose) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Limit a dual-use profile to one contact attack](01-battle.md#m.profile_single_contact_attack) · [Convert injury dice to automatic removals at zero reserve](01-battle.md#m.profile_zero_reserve_casualty) · [Test strength in place of a wound roll and slow traversal of the marker](01-battle.md#m.property_strength_area) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Worsen the reflex threshold for this round](01-battle.md#m.temporary_reflex_reduction) · [Upgrade a single injury die](01-battle.md#m.upgrade_injury_face) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
 
-`m.auxiliary_profile_excavator` · Source pp. 243, 252
-
 <a id="m.auxiliary_profile_cargo_platform"></a>
 
 #### Recruit the cargo-mounted ranged platform
+
+`m.auxiliary_profile_cargo_platform` · Source pp. 243, 253
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 230 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - A contact-item stat line appears in the local table, but neither the default inventory nor the purchase options explicitly award it. Keep the line queryable without automatically assigning the item.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 5+ | Attacks | 2 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 5 | Composure | 5+ |
+| Resistance | 5 | Resolve | 9+ |
+| Wound reserve | 3 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
 | price | 230 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 5 · resistance = 5 · reserve points = 3 · reflex = 5 · attacks = 2 · command = 7 · composure = 5 · resolve = 9 · reasoning = 8 |
 | starting equipment | heavy tether, light rigid armour |
 
 
@@ -10549,30 +10911,38 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | template | [Place a tapered effect](01-battle.md#m.area_taper_place) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Allow a reload retry only for a failed natural one](03-campaigns.md#m.auxiliary_feed_retry) · [Resolve a platform’s single-action cumbersome shot](03-campaigns.md#m.auxiliary_mobile_fire) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Continue a successful hit along a line of further recipients](01-battle.md#m.profile_continue_hit_line) · [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Pull a surviving recipient after resolving an attack](01-battle.md#m.property_pull_after_hit) · [Starting unit profiles for ordinary roster E](02-rosters.md#m.roster_standard_e_profiles) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
-
-`m.auxiliary_profile_cargo_platform` · Source pp. 243, 253
 
 <a id="m.auxiliary_profile_multiple_array"></a>
 
 #### Recruit the multiple-item ranged platform
+
+`m.auxiliary_profile_multiple_array` · Source pp. 243, 254
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 240 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Use ordinary battle selection and specialist advancement. Apply this row’s primary and secondary skill access; the other listed families are unavailable. The local attack table gives both range bands, their hit adjustments, strength, penetration, damage, supply target and properties for every printed mode.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Each of the two different item conversions replaces one of four arms and reduces the attack rating by one. Each option is listed once; no repeat price or explicit repeat permission is supplied.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 4 |
+| Ranged accuracy | 4+ | Command | 5+ |
+| Strength | 5 | Composure | 5+ |
+| Resistance | 4 | Resolve | 8+ |
+| Wound reserve | 3 | Reasoning | 6+ |
 
 | Field | Value |
 | --- | --- |
 | price | 240 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 5 · resistance = 4 · reserve points = 3 · reflex = 4 · attacks = 4 · command = 5 · composure = 5 · resolve = 8 · reasoning = 6 |
 | starting equipment | paired light carbine, reach arm, reach arm, reach arm, reach arm, light rigid armour |
 | options | radiation = price = 60 · add = radiation projector · remove = reach arm · attacks delta = -1 · exclusion = — · plasma = price = 60 · add = plasma rifle · remove = reach arm · attacks delta = -1 · exclusion = — · armour = price = 20 · add = heavy rigid armour · remove = light rigid armour · attacks delta = 0 · exclusion = — |
 | shared cap | multiple array |
@@ -10609,26 +10979,34 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | unstable | [Test the attacker for removal on a supply alert](01-battle.md#m.profile_overheat_supply_alert) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Place a tapered effect](01-battle.md#m.area_taper_place) · [Restore supply without testing](01-battle.md#m.automatic_reload) · [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Use two repeatable attacks](03-campaigns.md#m.auxiliary_repeat_shot) · [Reroll selected supply-symbol dice for a ranged attack](03-campaigns.md#m.auxiliary_repeat_supply_dice) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Ignore the additional minor injury from a specified property](03-campaigns.md#m.auxiliary_trait_immunity) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select contact attacks](01-battle.md#m.contact_select) · [Use extended contact range during activation](01-battle.md#m.profile_extended_contact) · [Test the attacker for removal on a supply alert](01-battle.md#m.profile_overheat_supply_alert) · [Check an additional injury after hit resolution](01-battle.md#m.profile_posthit_minor_injury) · [Interpret special range entries](01-battle.md#m.profile_range_encoding) · [Starting unit profiles for ordinary roster F](02-rosters.md#m.roster_standard_f_profiles) · [Determine variable hit count](01-battle.md#m.shot_variable_hits) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
-
-`m.auxiliary_profile_multiple_array` · Source pp. 243, 254
 
 <a id="m.auxiliary_profile_holding_recruiter"></a>
 
 #### Recruit the holding recruitment adviser
+
+`m.auxiliary_profile_holding_recruiter` · Source p. 244
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 30 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 6+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 30 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 6 · composure = 7 · resolve = 7 · reasoning = 8 |
 | starting equipment | light sidearm |
 | options | solid sidearm = price = 0 · add = light slug sidearm · remove = light sidearm · attacks delta = 0 · exclusion = — |
 | shared cap | holding recruiter |
@@ -10642,11 +11020,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Choose either of two free-recruit results](03-campaigns.md#m.support_holding_recruit) · [Declare a result-dependent standing wager](03-campaigns.md#m.support_public_claim)
 
-`m.auxiliary_profile_holding_recruiter` · Source pp. 244
-
 <a id="m.support_public_claim"></a>
 
 #### Declare a result-dependent standing wager
+
+`m.support_public_claim` · Source pp. 244, 246
 
 **When** — Before this encounter, when the roster has either claim adviser.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10668,11 +11046,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Resolve standing changes](03-campaigns.md#m.campaign_standing_change) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.support_public_claim` · Source pp. 244, 246
-
 <a id="m.support_holding_recruit"></a>
 
 #### Choose either of two free-recruit results
+
+`m.support_holding_recruit` · Source p. 244
 
 **When** — When a controlled holding calls for a roll to receive a free member.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10687,22 +11065,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Generate weekly holding benefits](03-campaigns.md#m.campaign_weekly_yield) · [Controlled asset](appendix-a-glossary.md#t.holding) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_holding_recruit` · Source pp. 244
-
 <a id="m.auxiliary_profile_maintenance"></a>
 
 #### Recruit the supply maintenance member
+
+`m.auxiliary_profile_maintenance` · Source p. 244
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 50 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 5+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 3+ | Command | 9+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | price | 50 |
 | cap | 3 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 5 · attacks = 1 · command = 9 · composure = 7 · resolve = 6 · reasoning = 7 |
 | starting equipment | bolt rifle, energized hammer, mesh protection |
 | options | scatter = price = 0 · add = close scatter kit · remove = bolt rifle · attacks delta = 0 · exclusion = — · blade = price = 0 · add = energized sword · remove = energized hammer · attacks delta = 0 · exclusion = — |
 | shared cap | maintenance |
@@ -10716,11 +11104,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby) · [Scale supply rerolls with available support](03-campaigns.md#m.support_supply_rerolls)
 
-`m.auxiliary_profile_maintenance` · Source pp. 244
-
 <a id="m.support_supply_rerolls"></a>
 
 #### Scale supply rerolls with available support
+
+`m.support_supply_rerolls` · Source p. 244
 
 **When** — When a side member makes a supply check  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -10735,26 +11123,36 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Supply check](appendix-a-glossary.md#t.supply_check) · [Support member](appendix-a-glossary.md#t.support_member) · [Injury absence](appendix-a-glossary.md#t.campaign_absence) · [Custody record](appendix-a-glossary.md#t.custody_record)
 
-`m.support_supply_rerolls` · Source pp. 244
-
 <a id="m.auxiliary_profile_field_maintenance"></a>
 
 #### Recruit the deployable supply maintenance member
+
+`m.auxiliary_profile_field_maintenance` · Source p. 244
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 100 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills. Use ordinary chosen or random crew selection, including the reserve pool. Count this member against the shared maintenance limit.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - This variant shares the ordinary three-member maintenance cap. The entry describes one particular individual and supplies no separate numerical limit on copies of this variant.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 3 | Reflex | 5+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 3+ | Command | 9+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 4 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
 | price | 100 |
 | cap | — |
-| attributes | movement = 3 · contact accuracy = 4 · ranged accuracy = 3 · strength = 3 · resistance = 4 · reserve points = 1 · reflex = 5 · attacks = 1 · command = 9 · composure = 7 · resolve = 6 · reasoning = 7 |
 | starting equipment | scattergun kit, club, thrown fragment, thrown penetrator, respirator, light rigid armour |
 | options | ∅ |
 | shared cap | maintenance |
@@ -10766,15 +11164,13 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | local attack profiles | ∅ |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Select deployable maintenance support and optional supply caches](03-campaigns.md#m.support_field_service) · [Scale supply rerolls with available support](03-campaigns.md#m.support_supply_rerolls)
-
-`m.auxiliary_profile_field_maintenance` · Source pp. 244
 
 <a id="m.support_field_service"></a>
 
 #### Select deployable maintenance support and optional supply caches
+
+`m.support_field_service` · Source p. 244
 
 **When** — When preparing crews and deploying the specified maintenance variant.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10789,22 +11185,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Scale supply rerolls with available support](03-campaigns.md#m.support_supply_rerolls) · [Supply cache](appendix-a-glossary.md#t.supply_cache)
 
-`m.support_field_service` · Source pp. 244
-
 <a id="m.auxiliary_profile_casualty_broker"></a>
 
 #### Recruit the casualty resource broker
+
+`m.auxiliary_profile_casualty_broker` · Source p. 245
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 20 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 8+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 20 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 8 · composure = 6 · resolve = 7 · reasoning = 8 |
 | starting equipment | motor axe |
 | options | ∅ |
 | shared cap | casualty broker |
@@ -10818,11 +11224,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Recover value from eligible permanent casualties](03-campaigns.md#m.support_casualty_yield)
 
-`m.auxiliary_profile_casualty_broker` · Source pp. 245
-
 <a id="m.support_casualty_yield"></a>
 
 #### Recover value from eligible permanent casualties
+
+`m.support_casualty_yield` · Source p. 245
 
 **When** — After an eligible death or during post-battle settlement in the changing-resource campaign.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10838,22 +11244,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Apply a lasting injury result](01-battle.md#m.injury_persistent_table) · [Currency](appendix-a-glossary.md#t.currency) · [Ration](appendix-a-glossary.md#t.weekly_supply)
 
-`m.support_casualty_yield` · Source pp. 245
-
 <a id="m.auxiliary_profile_container_guide"></a>
 
 #### Recruit the container search guide
+
+`m.auxiliary_profile_container_guide` · Source p. 245
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 20 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 10+ |
+| Strength | 3 | Composure | 9+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 20 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 5 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 3 · attacks = 1 · command = 10 · composure = 9 · resolve = 7 · reasoning = 8 |
 | starting equipment | light sidearm, fighting blade |
 | options | solid sidearm = price = 0 · add = light slug sidearm · remove = light sidearm · attacks delta = 0 · exclusion = — · axe = price = 0 · add = axe · remove = fighting blade · attacks delta = 0 · exclusion = — |
 | shared cap | container guide |
@@ -10867,11 +11283,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Optionally replace a container contents roll](03-campaigns.md#m.support_container_retry)
 
-`m.auxiliary_profile_container_guide` · Source pp. 245
-
 <a id="m.support_container_retry"></a>
 
 #### Optionally replace a container contents roll
+
+`m.support_container_retry` · Source p. 245
 
 **When** — When a friendly member opens a loot container.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10886,22 +11302,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_container_retry` · Source pp. 245
-
 <a id="m.auxiliary_profile_agreement_adviser"></a>
 
 #### Recruit the partnership adviser
+
+`m.auxiliary_profile_agreement_adviser` · Source p. 245
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 50 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | price | 50 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 7 · composure = 5 · resolve = 8 · reasoning = 7 |
 | starting equipment | bolt sidearm, mesh protection |
 | options | ∅ |
 | shared cap | agreement adviser |
@@ -10915,11 +11341,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Earn income through an available roster member](01-battle.md#m.skill_available_member_income) · [Modify partnership tests or prevent a classification change](03-campaigns.md#m.support_agreement_advice)
 
-`m.auxiliary_profile_agreement_adviser` · Source pp. 245
-
 <a id="m.support_agreement_advice"></a>
 
 #### Modify partnership tests or prevent a classification change
+
+`m.support_agreement_advice` · Source p. 245
 
 **When** — When a linked side tests a partnership, or when its own actions would change its classification to two.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10934,22 +11360,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Change side classification](03-campaigns.md#m.campaign_class_switch) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_agreement_advice` · Source pp. 245
-
 <a id="m.auxiliary_profile_observer"></a>
 
 #### Recruit the deployment observer
+
+`m.auxiliary_profile_observer` · Source p. 245
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 20 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 9+ |
+| Strength | 2 | Composure | 7+ |
+| Resistance | 3 | Resolve | 5+ |
+| Wound reserve | 1 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | price | 20 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 5 · ranged accuracy = 4 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 3 · attacks = 1 · command = 9 · composure = 7 · resolve = 5 · reasoning = 7 |
 | starting equipment | light sidearm, fighting blade |
 | options | solid sidearm = price = 0 · add = light slug sidearm · remove = light sidearm · attacks delta = 0 · exclusion = — · axe = price = 0 · add = axe · remove = fighting blade · attacks delta = 0 · exclusion = — |
 | shared cap | observer |
@@ -10963,11 +11399,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Modify a role roll or defender detection rolls](03-campaigns.md#m.support_observation)
 
-`m.auxiliary_profile_observer` · Source pp. 245
-
 <a id="m.support_observation"></a>
 
 #### Modify a role roll or defender detection rolls
+
+`m.support_observation` · Source p. 245
 
 **When** — During role determination or when a defending patrol tries to spot an intruder.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -10982,26 +11418,36 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Test detection after patrol movement](06-encounters.md#m.patrol_detect) · [Resolve a roll-off](01-battle.md#m.rolloff) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_observation` · Source pp. 245
-
 <a id="m.auxiliary_profile_item_modifier"></a>
 
 #### Recruit the temporary item modifier
+
+`m.auxiliary_profile_item_modifier` · Source p. 246
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 40 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The heading, equipment and effect identify an item-modifying specialist, while the 0–1 price line repeats the previous page’s observer label. The numerical price and cap are associated with the enclosing entry.
+
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 9+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 5+ |
 
 | Field | Value |
 | --- | --- |
 | price | 40 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 9 · composure = 7 · resolve = 7 · reasoning = 5 |
 | starting equipment | mesh protection, gravity projector |
 | options | plasma = price = 0 · add = plasma rifle · remove = gravity projector · attacks delta = 0 · exclusion = — |
 | shared cap | item modifier |
@@ -11013,15 +11459,13 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | local attack profiles | ∅ |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby) · [Add one chosen property and one compulsory drawback](03-campaigns.md#m.support_modify_weapon)
-
-`m.auxiliary_profile_item_modifier` · Source pp. 246
 
 <a id="m.support_modify_weapon"></a>
 
 #### Add one chosen property and one compulsory drawback
+
+`m.support_modify_weapon` · Source p. 246
 
 **When** — After pre-battle step five, once the starting crew is available.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11037,22 +11481,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Automatically wound on an unmodified hit roll of six](01-battle.md#m.profile_automatic_wound_on_hit) · [Test the attacker for removal on a supply alert](01-battle.md#m.profile_overheat_supply_alert) · [Check an additional injury after hit resolution](01-battle.md#m.profile_posthit_minor_injury) · [Restrict deflection and increase damage on a hit roll of six](01-battle.md#m.profile_powered_contact_hit) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
 
-`m.support_modify_weapon` · Source pp. 246
-
 <a id="m.auxiliary_profile_scenario_adviser"></a>
 
 #### Recruit the scenario selection adviser
+
+`m.auxiliary_profile_scenario_adviser` · Source p. 246
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 30 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 1 | Reasoning | 9+ |
+
 | Field | Value |
 | --- | --- |
 | price | 30 |
 | cap | 2 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 7 · composure = 6 · resolve = 9 · reasoning = 9 |
 | starting equipment | fighting blade |
 | options | ∅ |
 | shared cap | scenario adviser |
@@ -11066,18 +11520,18 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Cancel opposing selection advisers and modify the scenario roll](03-campaigns.md#m.support_scenario_shift)
 
-`m.auxiliary_profile_scenario_adviser` · Source pp. 246
-
 <a id="m.support_scenario_shift"></a>
 
 #### Cancel opposing selection advisers and modify the scenario roll
+
+`m.support_scenario_shift` · Source p. 246
 
 **When** — After rolling for the scenario during pre-battle preparation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Cancel equal numbers of advisers across the opposing sides. A remaining adviser can increase or decrease the result by one. Two remaining advisers can instead increase or decrease it by two. Leave the roll unchanged if the controller does not use the option.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Neither clipping the modified total to the scenario table nor choosing a magnitude of one with two advisers is specified.
 
@@ -11088,26 +11542,34 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | two | 2 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Scenario](appendix-a-glossary.md#t.scenario) · [Support member](appendix-a-glossary.md#t.support_member)
-
-`m.support_scenario_shift` · Source pp. 246
 
 <a id="m.auxiliary_profile_trainee_recruiter"></a>
 
 #### Recruit the trainee recruitment adviser
+
+`m.auxiliary_profile_trainee_recruiter` · Source p. 246
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 30 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 6+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
+
 | Field | Value |
 | --- | --- |
 | price | 30 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 4 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 6 · composure = 7 · resolve = 7 · reasoning = 8 |
 | starting equipment | light sidearm |
 | options | solid sidearm = price = 0 · add = light slug sidearm · remove = light sidearm · attacks delta = 0 · exclusion = — |
 | shared cap | trainee recruiter |
@@ -11121,18 +11583,18 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Declare a result-dependent standing wager](03-campaigns.md#m.support_public_claim) · [Check for an additional free trainee](03-campaigns.md#m.support_trainee_recruit)
 
-`m.auxiliary_profile_trainee_recruiter` · Source pp. 246
-
 <a id="m.support_trainee_recruit"></a>
 
 #### Check for an additional free trainee
+
+`m.support_trainee_recruit` · Source p. 246
 
 **When** — When a new trainee or equivalent is added to the roster.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Roll a D6. On a six add one more unit of the same rank for free.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - If the triggering member itself came from this benefit, identify the recursive or single-award interpretation before making another roll.
 
@@ -11143,26 +11605,34 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | price | 0 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Roster](appendix-a-glossary.md#t.roster) · [Trainee](appendix-a-glossary.md#t.trainee)
-
-`m.support_trainee_recruit` · Source pp. 246
 
 <a id="m.auxiliary_profile_intermediary"></a>
 
 #### Recruit the restricted market intermediary
+
+`m.auxiliary_profile_intermediary` · Source p. 247
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 25 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | price | 25 |
 | cap | 1 |
-| attributes | movement = 5 · contact accuracy = 5 · ranged accuracy = 5 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 7 · composure = 8 · resolve = 7 · reasoning = 6 |
 | starting equipment | light slug sidearm |
 | options | light sidearm = price = 0 · add = light sidearm · remove = light slug sidearm · attacks delta = 0 · exclusion = — |
 | shared cap | intermediary |
@@ -11176,11 +11646,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Use a restricted roster’s intermediary for market or partnership access](03-campaigns.md#m.support_intermediary_access)
 
-`m.auxiliary_profile_intermediary` · Source pp. 247
-
 <a id="m.support_intermediary_access"></a>
 
 #### Use a restricted roster’s intermediary for market or partnership access
+
+`m.support_intermediary_access` · Source pp. 163, 247
 
 **When** — When the eligible restricted side sells a captive, visits the primary market, forms a commercial or governing partnership, or must test that partnership.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11196,22 +11666,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale) · [Apply class-specific market, alliance and custody rights](03-campaigns.md#m.enterprise_class_rights) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_intermediary_access` · Source pp. 163, 247
-
 <a id="m.auxiliary_profile_clinical"></a>
 
 #### Recruit the medical support member
+
+`m.auxiliary_profile_clinical` · Source p. 247
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 50 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Select any compatible listed options at recruitment, apply each price and record the resulting items and rating changes. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 9+ |
+| Strength | 2 | Composure | 8+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 5+ |
+
 | Field | Value |
 | --- | --- |
 | price | 50 |
 | cap | 2 |
-| attributes | movement = 5 · contact accuracy = 5 · ranged accuracy = 5 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 4 · attacks = 1 · command = 9 · composure = 8 · resolve = 7 · reasoning = 5 |
 | starting equipment | light sidearm, medical kit |
 | options | solid sidearm = price = 0 · add = light slug sidearm · remove = light sidearm · attacks delta = 0 · exclusion = — |
 | shared cap | clinical |
@@ -11225,11 +11705,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Retry removal faces when helping recovery](01-battle.md#m.skill_assist_retry_removal) · [Obtain additional critical care](03-campaigns.md#m.support_clinic)
 
-`m.auxiliary_profile_clinical` · Source pp. 247
-
 <a id="m.support_clinic"></a>
 
 #### Obtain additional critical care
+
+`m.support_clinic` · Source pp. 149, 247
 
 **When** — During post-battle duties  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -11240,22 +11720,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Resolve critical care](03-campaigns.md#m.injury_critical_care) · [Support member](appendix-a-glossary.md#t.support_member) · [Currency](appendix-a-glossary.md#t.currency)
 
-`m.support_clinic` · Source pp. 149, 247
-
 <a id="m.auxiliary_profile_resale"></a>
 
 #### Recruit the secondary-market resale member
+
+`m.auxiliary_profile_resale` · Source p. 247
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 40 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 5+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 7+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 6+ |
+
 | Field | Value |
 | --- | --- |
 | price | 40 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 5 · ranged accuracy = 4 · strength = 3 · resistance = 3 · reserve points = 1 · reflex = 5 · attacks = 1 · command = 7 · composure = 8 · resolve = 8 · reasoning = 6 |
 | starting equipment | scattergun kit |
 | options | ∅ |
 | shared cap | resale |
@@ -11283,11 +11773,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Enforce classification when recruiting and fielding members](03-campaigns.md#m.enterprise_hire_class) · [Raise rare-item availability on a market visit](01-battle.md#m.skill_rare_visit_bonus) · [Modify a salvage outcome roll](01-battle.md#m.skill_salvage_result_adjustment) · [Reduce the price of one purchased item](01-battle.md#m.skill_single_purchase_discount) · [Reduce the resale deduction for restricted goods](03-campaigns.md#m.support_resale_service) · [Permit a secondary-market support member to trade](03-campaigns.md#m.support_secondary_duty)
 
-`m.auxiliary_profile_resale` · Source pp. 247
-
 <a id="m.support_resale_service"></a>
 
 #### Reduce the resale deduction for restricted goods
+
+`m.support_resale_service` · Source pp. 177, 247
 
 **When** — When selling a restricted item during post-battle processing  
 **Actor** — [Side](appendix-a-glossary.md#t.side)
@@ -11300,11 +11790,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Sell a reserve item](03-campaigns.md#m.campaign_resale) · [Set restricted-item availability](03-campaigns.md#m.market_secondary_restricted) · [Support member](appendix-a-glossary.md#t.support_member)
 
-`m.support_resale_service` · Source pp. 177, 247
-
 <a id="m.support_secondary_duty"></a>
 
 #### Permit a secondary-market support member to trade
+
+`m.support_secondary_duty` · Source p. 247
 
 **When** — During post-battle duties while visiting the secondary market.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11319,22 +11809,32 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Suspend a captured unit](03-campaigns.md#m.custody_unavailability) · [Modify a salvage outcome roll](01-battle.md#m.skill_salvage_result_adjustment) · [Reduce the price of one purchased item](01-battle.md#m.skill_single_purchase_discount) · [Reduce the resale deduction for restricted goods](03-campaigns.md#m.support_resale_service)
 
-`m.support_secondary_duty` · Source pp. 247
-
 <a id="m.auxiliary_profile_provisioner"></a>
 
 #### Recruit the recovery provisioner
+
+`m.auxiliary_profile_provisioner` · Source p. 247
 
 **When** — When hiring or looking up this roster profile.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — Pay 20 currency for the base configuration. Record the twelve ratings and starting equipment shown in the parameters. Apply the linked roster service and the member’s listed skills.
 
+**Unit profile**
+
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 9+ |
+| Strength | 2 | Composure | 9+ |
+| Resistance | 3 | Resolve | 5+ |
+| Wound reserve | 1 | Reasoning | 7+ |
+
 | Field | Value |
 | --- | --- |
 | price | 20 |
 | cap | 1 |
-| attributes | movement = 4 · contact accuracy = 4 · ranged accuracy = 4 · strength = 2 · resistance = 3 · reserve points = 1 · reflex = 3 · attacks = 1 · command = 9 · composure = 9 · resolve = 5 · reasoning = 7 |
 | starting equipment | fighting blade |
 | options | ∅ |
 | shared cap | provisioner |
@@ -11348,11 +11848,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Resolve service and advancement by auxiliary type](03-campaigns.md#m.auxiliary_service) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Select home support](03-campaigns.md#m.campaign_support_presence) · [Check every recovering member before crew selection](03-campaigns.md#m.support_early_recovery)
 
-`m.auxiliary_profile_provisioner` · Source pp. 247
-
 <a id="m.support_early_recovery"></a>
 
 #### Check every recovering member before crew selection
+
+`m.support_early_recovery` · Source p. 247
 
 **When** — At the end of pre-battle experience spending.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11367,11 +11867,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Mark and clear injury absence](03-campaigns.md#m.campaign_absence_duration) · [Roster](appendix-a-glossary.md#t.roster)
 
-`m.support_early_recovery` · Source pp. 247
-
 <a id="m.auxiliary_mental_retry"></a>
 
 #### Permit immediate retries of four failed mental checks
+
+`m.auxiliary_mental_retry` · Source pp. 10, 248
 
 **When** — Immediately after a failed mental characteristic check by the platform.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11385,16 +11885,16 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Command](appendix-a-glossary.md#t.command) · [Composure](appendix-a-glossary.md#t.composure) · [Reasoning](appendix-a-glossary.md#t.reasoning) · [Resolve](appendix-a-glossary.md#t.resolve)
 
-`m.auxiliary_mental_retry` · Source pp. 10, 248
-
 <a id="m.auxiliary_mobile_fire"></a>
 
 #### Resolve a platform’s single-action cumbersome shot
 
+`m.auxiliary_mobile_fire` · Source pp. 248, 253
+
 **When** — When a qualifying platform fires a cumbersome ranged item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Result** — For cumbersome ranged fire, the page 248 platform may choose a basic action with minus one to hit or use the normal double action. The page 253 platform uses a basic action with no extra hit penalty.
+**Result** — For cumbersome ranged fire, the platform on Source p. 248 may choose a basic action with minus one to hit or use the normal double action. The platform on Source p. 253 uses a basic action with no extra hit penalty.
 
 | Field | Value |
 | --- | --- |
@@ -11404,18 +11904,18 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Spend the activation allowance](01-battle.md#m.action_budget) · [Apply the two-slot shooting cost and contact-item limit](01-battle.md#m.profile_cumbersome_use) · [Declare an ordinary ranged attack](01-battle.md#m.shot_declare)
 
-`m.auxiliary_mobile_fire` · Source pp. 248, 253
-
 <a id="m.auxiliary_repeat_supply_dice"></a>
 
 #### Reroll selected supply-symbol dice for a ranged attack
+
+`m.auxiliary_repeat_supply_dice` · Source pp. 10, 248, 254
 
 **When** — When the paired-item platform makes a qualifying ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — The controller may reroll any subset of the supply-symbol dice for this attack and must use each new face. This is separate from rerolling the subsequent supply check.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - For a different ranged item record whether the heading confines the reroll or the broader operative sentence applies.
 
@@ -11425,15 +11925,13 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | max rerolls per die | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Restore a depleted item](01-battle.md#m.supply_reload) · [Attack profile](appendix-a-glossary.md#t.attack_profile)
-
-`m.auxiliary_repeat_supply_dice` · Source pp. 10, 248, 254
 
 <a id="m.auxiliary_flight"></a>
 
 #### Ignore ordinary terrain and level changes while moving
+
+`m.auxiliary_flight` · Source p. 249
 
 **When** — When this flying unit moves or would fall.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11449,11 +11947,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Measure a distance](01-battle.md#m.distance) · [Battle](appendix-a-glossary.md#t.battle) · [Unit](appendix-a-glossary.md#t.unit)
 
-`m.auxiliary_flight` · Source pp. 249
-
 <a id="m.auxiliary_regeneration"></a>
 
 #### Recover one wound through an action
+
+`m.auxiliary_regeneration` · Source p. 249
 
 **When** — During the combat auxiliary’s activation  
 **Actor** — [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
@@ -11466,18 +11964,18 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Wound reserve](appendix-a-glossary.md#t.reserve_points) · [Condition](appendix-a-glossary.md#t.condition)
 
-`m.auxiliary_regeneration` · Source pp. 249
-
 <a id="m.auxiliary_variable_attacks"></a>
 
 #### Optionally change attack count when chosen for an action
+
+`m.auxiliary_variable_attacks` · Source p. 250
 
 **When** — Whenever the affected combat auxiliary is selected to perform an action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — If the controller elects this effect, roll D3. On two or three add the rolled number of attacks until the end of the turn. On a natural one, set the attack rating to one instead until the round’s end phase.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - The resolver applies one chosen use to the supplied pre-use rating. Record how simultaneous bonuses are treated if the unit makes repeated uses.
 
@@ -11488,15 +11986,13 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | bad rating | 1 |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Activation](appendix-a-glossary.md#t.activation) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
-
-`m.auxiliary_variable_attacks` · Source pp. 250
 
 <a id="m.auxiliary_instability"></a>
 
 #### Test for loss of control and permanent removal independently
+
+`m.auxiliary_instability` · Source p. 250
 
 **When** — When the self-repairing auxiliary activates or becomes a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11511,11 +12007,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Roll for each removal result](01-battle.md#m.injury_persistent_roll) · [Activation](appendix-a-glossary.md#t.activation) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
 
-`m.auxiliary_instability` · Source pp. 250
-
 <a id="m.auxiliary_repair"></a>
 
 #### Recover a lost wound and select a recovery test result
+
+`m.auxiliary_repair` · Source p. 250
 
 **When** — During the recovery phase, or when the unit makes a recovery test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11532,11 +12028,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Assist a nearby recovery](01-battle.md#m.recovery_assist) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Wound reserve](appendix-a-glossary.md#t.reserve_points)
 
-`m.auxiliary_repair` · Source pp. 250
-
 <a id="m.auxiliary_contact_assistance"></a>
 
 #### Double the contact assistance bonus and exclude grouped activation
+
+`m.auxiliary_contact_assistance` · Source p. 251
 
 **When** — When the auxiliary assists a friendly contact attack or would join a group activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11551,18 +12047,18 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Nominate a command group](01-battle.md#m.group_nominate) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy)
 
-`m.auxiliary_contact_assistance` · Source pp. 251
-
 <a id="m.auxiliary_disable_limiter"></a>
 
 #### Disable a combat limiter until wrap-up
+
+`m.auxiliary_disable_limiter` · Source p. 252
 
 **When** — At the start of any round and while the auxiliary’s limiter is off.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
 **Result** — The owner may turn the limiter off. Until wrap-up its attacks rating becomes D3+1 and it gains the additional charging-attack skill. While upright and engaged it must divide attacks amongst all bases it touches, including friendly units. The owner cannot restore the ordinary profile before wrap-up.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Supply the observed variable attack count appropriate to the current attack. The source gives no complete allocation method when contacts outnumber available attacks.
 
@@ -11574,15 +12070,13 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 | include friendly | Yes |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Select contact attacks](01-battle.md#m.contact_select) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
-
-`m.auxiliary_disable_limiter` · Source pp. 252
 
 <a id="m.auxiliary_work_income"></a>
 
 #### Add one die to a controlled worksite’s income
+
+`m.auxiliary_work_income` · Source pp. 157, 252
 
 **When** — When generating income from the specified worksite while the side owns the excavation auxiliary.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11600,11 +12094,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Generate additional income from assigned captives](03-campaigns.md#m.territory_captive_work) · [Currency](appendix-a-glossary.md#t.currency) · [Controlled asset](appendix-a-glossary.md#t.holding)
 
-`m.auxiliary_work_income` · Source pp. 157, 252
-
 <a id="m.auxiliary_captive_transfer"></a>
 
 #### Sell or retain an unrecovered excavation auxiliary
+
+`m.auxiliary_captive_transfer` · Source p. 252
 
 **When** — When an opposing side holds this auxiliary and it has not been rescued.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11619,11 +12113,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Hire a support member or combat auxiliary](03-campaigns.md#m.auxiliary_recruit) · [Enforce combined auxiliary capacity](03-campaigns.md#m.campaign_support_capacity) · [Redeem a captive after rescue opportunity](03-campaigns.md#m.custody_sale)
 
-`m.auxiliary_captive_transfer` · Source pp. 252
-
 <a id="m.auxiliary_feed_retry"></a>
 
 #### Allow a reload retry only for a failed natural one
+
+`m.auxiliary_feed_retry` · Source p. 253
 
 **When** — When the cargo platform makes a supply check.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11638,11 +12132,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Restore a depleted item](01-battle.md#m.supply_reload) · [Supply check](appendix-a-glossary.md#t.supply_check)
 
-`m.auxiliary_feed_retry` · Source pp. 253
-
 <a id="m.auxiliary_trait_immunity"></a>
 
 #### Ignore the additional minor injury from a specified property
+
+`m.auxiliary_trait_immunity` · Source p. 254
 
 **When** — When the multiple-item platform is hit by a weapon with the additional minor-injury property.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11656,11 +12150,11 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Check an additional injury after hit resolution](01-battle.md#m.profile_posthit_minor_injury) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
 
-`m.auxiliary_trait_immunity` · Source pp. 254
-
 <a id="m.auxiliary_repeat_shot"></a>
 
 #### Use two repeatable attacks
+
+`m.auxiliary_repeat_shot` · Source p. 254
 
 **When** — When activating the multiple-ranged-item combat auxiliary  
 **Actor** — [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary)
@@ -11671,8 +12165,6 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 **Related rules** — [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Repeatable action](appendix-a-glossary.md#t.repeatable_action) · [Once-per-activation action](appendix-a-glossary.md#t.once_action) · [Declared ranged attack](appendix-a-glossary.md#t.shot) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
-`m.auxiliary_repeat_shot` · Source pp. 254
-
 **Procedures specified elsewhere**
 
 [Allow a failed supply check to be retried](01-battle.md#m.skill_supply_retry_nearby) · [Award a profile bounty](01-battle.md#m.ability_user_bounty) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Displace nearby enemies away from the user](01-battle.md#m.ability_radial_push) · [Earn income through an available roster member](01-battle.md#m.skill_available_member_income) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Extend a contact follow-up move](01-battle.md#m.skill_long_followup) · [Modify a salvage outcome roll](01-battle.md#m.skill_salvage_result_adjustment) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) · [Raise rare-item availability on a market visit](01-battle.md#m.skill_rare_visit_bonus) · [Record an ability user’s status on its profile](01-battle.md#m.ability_user_profile_status) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Reduce the price of one purchased item](01-battle.md#m.skill_single_purchase_discount) · [Replace a nearby failed composure result](01-battle.md#m.skill_composure_rescue) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Resolve a mental check and suppression](01-battle.md#m.ability_resolve_impact) · [Resolve a skill-based contact impact](01-battle.md#m.skill_contact_impact) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Retry removal faces when helping recovery](01-battle.md#m.skill_assist_retry_removal) · [Test nearby enemies for panic](01-battle.md#m.ability_area_panic) · [Value a captured ability user](01-battle.md#m.ability_user_sale)
@@ -11681,15 +12173,17 @@ Combat auxiliaries enter normal crew selection and advance as specialists. For o
 
 ## Attached companions
 
-A commander or deputy records the purchased companion as equipment and gives it its own card. When selecting the owner, the participant may also deploy the companion above the encounter’s crew limit. If fielded, the pair activates together. Check separation when the companion finishes its activation. Beyond three inches it takes a panic check unless its profile extends the distance. A panicked companion heads toward its owner and normally rallies automatically on finishing within three inches (p. 255).
+A commander or deputy records the purchased companion as equipment and gives it its own card. When selecting the owner, the participant may also deploy the companion above the encounter’s crew limit. If fielded, the pair activates together. Check separation when the companion finishes its activation. Beyond three inches it takes a panic check unless its profile extends the distance. A panicked companion heads toward its owner and normally rallies automatically on finishing within three inches (Source p. 255).
 
-Remove the companion when its owner leaves the battlefield for any reason. Its departure never counts toward the side’s withdrawal test. It gains experience and lasting injuries as a line member, can become a specialist, and uses only the attacks on its profile. Captivity permits rescue or sale but a captive companion cannot work a holding (pp. 255–262).
+Remove the companion when its owner leaves the battlefield for any reason. Its departure never counts toward the side’s withdrawal test. It gains experience and lasting injuries as a line member, can become a specialist, and uses only the attacks on its profile. Captivity permits rescue or sale but a captive companion cannot work a holding (Source pp. 255–262).
 
 ### Specification
 
 <a id="m.campaign_link_deploy"></a>
 
 #### Deploy linked units
+
+`m.campaign_link_deploy` · Source p. 255
 
 **When** — When an owner is selected for a battle  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -11702,11 +12196,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Companion owner](appendix-a-glossary.md#r.companion_owner) · [Activation](appendix-a-glossary.md#t.activation)
 
-`m.campaign_link_deploy` · Source pp. 255
-
 <a id="m.campaign_link_distance"></a>
 
 #### Check owner separation
+
+`m.campaign_link_distance` · Source pp. 255, 259, 261
 
 **When** — At the end of the linked unit’s activation  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11717,19 +12211,17 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — A failed check causes panic. During a compulsory shelter move, the panicked companion moves toward its owner. It rallies automatically when it finishes an activation within 3 inches of the owner.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Two profiles permit nine inches of separation. For a panicked companion ending more than three and at most nine inches away, applying the profile distance to rally ends panic. Applying the separately printed rally distance leaves the companion panicked and returning toward its owner.
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Companion owner](appendix-a-glossary.md#r.companion_owner) · [Activation](appendix-a-glossary.md#t.activation) · [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby) · [Use the capture bird companion profile](03-campaigns.md#m.companion_profile_capture_bird) · [Use the fall feline companion profile](03-campaigns.md#m.companion_profile_fall_feline)
-
-`m.campaign_link_distance` · Source pp. 255, 259, 261
 
 <a id="m.campaign_link_exit"></a>
 
 #### Remove a dependent unit
+
+`m.campaign_link_exit` · Source p. 255
 
 **When** — Whenever an owner leaves the battlefield  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11740,11 +12232,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Companion owner](appendix-a-glossary.md#r.companion_owner) · [Battle](appendix-a-glossary.md#t.battle)
 
-`m.campaign_link_exit` · Source pp. 255
-
 <a id="m.companion_skill_access"></a>
 
 #### Advance a linked unit with its reduced skill groups
+
+`m.companion_skill_access` · Source p. 255
 
 **When** — When a linked member gains a new skill.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11757,7 +12249,7 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — Linked members earn experience and suffer persistent injuries as line members and can become specialists. Use the primary or secondary groups on the companion’s entry. The limited skill rows replace the ordinary six-row draw. Companions use their own card and only its built-in attacks, with no additional gear. Record the purchase on the commander or deputy owner’s card. Custody allows rescue or ordinary sale where the campaign permits; captive companions cannot work a territory.
 
-**Exceptions and limits**
+**Qualified ruling · exceptions and limits**
 
 - Use D3 to follow the instruction above the table. Its D6 heading would leave rolls of four through six unresolved.
 
@@ -11768,15 +12260,13 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 | 3 | [Extend a repeated move](01-battle.md#m.skill_second_move) | [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) | [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) | [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) | [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression) |
 
 
-*Qualified ruling.* See the stated limits and the source pages below.
-
 **Related rules** — [Resolve automatic line-member progress](03-campaigns.md#m.campaign_line_upgrade) · [Retain line membership after specialist promotion](03-campaigns.md#m.specialist_access) · [Determine a newly acquired skill](01-battle.md#m.skill_access_draw) · [Companion owner](appendix-a-glossary.md#r.companion_owner) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Avoid a wound or move clear of an area](01-battle.md#m.skill_avoid_wound) · [Extend a repeated move](01-battle.md#m.skill_second_move) · [Enhance a contact item on a charge](01-battle.md#m.skill_charge_contact_bonus) · [Enhance one designated contact die](01-battle.md#m.skill_contact_nominated_die) · [Increase resistance against an unarmed contact attack](01-battle.md#m.skill_unarmed_defense) · [Add reaction dice for unsuccessful attacks](01-battle.md#m.skill_reply_to_misses) · [Grant a reaction-equipment restriction](01-battle.md#m.skill_contact_strip_items) · [Evade one contact hit from an opponent](01-battle.md#m.skill_contact_evade_hit) · [Improve an attack from outside the target arc](01-battle.md#m.skill_rear_strength) · [Reduce ranged accuracy against an exposed unit](01-battle.md#m.skill_open_target_penalty) · [Restrict targeting of a prone unit](01-battle.md#m.skill_short_target_only) · [Add a contact die after charging](01-battle.md#m.skill_charge_extra_die) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Permit a unit to decline suppression](01-battle.md#m.skill_waive_suppression)
-
-`m.companion_skill_access` · Source pp. 255
 
 <a id="m.companion_profile_prestige"></a>
 
 #### Use the prestige companion profile
+
+`m.companion_profile_prestige` · Source pp. 255–256
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11785,23 +12275,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — The commander may attract this companion through an exceptional market result. Its presence modifies standing and it may leave following a loss. It flies, attacks unarmed, protects the owner and has personal foresight. Its 3+ save ignores penetration. When an area or tapered attack covers it, the attacker needs 4+ on a die to hit it; it stays in place. In flight ignore terrain, level changes and falls. Impassable features, walls and overlapping endpoints still block the move.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 5 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 8 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 2+ |
+| Contact accuracy | 5+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 2 | Composure | 7+ |
+| Resistance | 2 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
@@ -11819,11 +12302,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Resolve a commander’s standing-linked companion](03-campaigns.md#m.companion_prestige) · [Avoid one successful hit on a nearby owner per turn](03-campaigns.md#m.companion_owner_dodge) · [Resolve unrestricted level changes for a flying hire](03-campaigns.md#m.hire_flight_path) · [Use personal protection and test area coverage](03-campaigns.md#m.hire_personal_protection)
 
-`m.companion_profile_prestige` · Source pp. 255, 256
-
 <a id="m.companion_profile_sensor"></a>
 
 #### Use the sensor companion profile
+
+`m.companion_profile_sensor` · Source pp. 255, 257
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11832,23 +12315,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It flies, improves nearby owner reasoning, assists the owner’s sentry spotting, and emits a seismic pulse just before removal if its owner became a casualty within three inches. In flight ignore terrain, level changes and falls. Impassable features, walls and overlapping endpoints still block the move.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 5 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 5 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 4 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 3 | Composure | 5+ |
+| Resistance | 3 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 4+ |
 
 | Field | Value |
 | --- | --- |
@@ -11866,11 +12342,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Discard one die from an assisted reasoning check](03-campaigns.md#m.companion_sensor) · [Resolve unrestricted level changes for a flying hire](03-campaigns.md#m.hire_flight_path) · [Resolve a pulse before removing its source](03-campaigns.md#m.hire_departure_pulse) · [Modify an owner’s sentry checks and protect against finishing actions](03-campaigns.md#m.hire_owner_guard)
 
-`m.companion_profile_sensor` · Source pp. 255, 257
-
 <a id="m.companion_profile_ritual_guard"></a>
 
 #### Use the ritual guard companion profile
+
+`m.companion_profile_ritual_guard` · Source pp. 255, 257
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11879,23 +12355,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It attacks unarmed, climbs at full rate, protects the owner and has personal foresight. A power-using owner can reroll a failed casting resolve check once per round. Its 3+ save ignores penetration. When an area or tapered attack covers it, the attacker needs 4+ on a die to hit it; it stays in place.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 7 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 2+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 2 | Composure | 7+ |
+| Resistance | 2 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
@@ -11913,11 +12382,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Avoid one successful hit on a nearby owner per turn](03-campaigns.md#m.companion_owner_dodge) · [Reroll the owner’s failed power check once per round](03-campaigns.md#m.companion_power_retry) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Use personal protection and test area coverage](03-campaigns.md#m.hire_personal_protection)
 
-`m.companion_profile_ritual_guard` · Source pp. 255, 257
-
 <a id="m.companion_profile_guard"></a>
 
 #### Use the guard companion profile
+
+`m.companion_profile_guard` · Source pp. 255, 258
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11926,23 +12395,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It assists a sentry owner’s spotting. When upright and free or engaged within three inches, opponents cannot finish its owner.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 6 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 8 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
@@ -11960,11 +12422,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Modify an owner’s sentry checks and protect against finishing actions](03-campaigns.md#m.hire_owner_guard)
 
-`m.companion_profile_guard` · Source pp. 255, 258
-
 <a id="m.companion_profile_climbing_guard"></a>
 
 #### Use the climbing guard companion profile
+
+`m.companion_profile_climbing_guard` · Source pp. 255, 258
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -11977,23 +12439,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 - For charge deterrence resolve the local rule in m.companion_share_fear.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 5 |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 8 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 8 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 2+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 5+ | Command | 7+ |
+| Strength | 2 | Composure | 8+ |
+| Resistance | 2 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
@@ -12011,11 +12466,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Apply the linked unit’s charge deterrence and custody immunity](03-campaigns.md#m.companion_share_fear) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Cross off a restricted mode after a failed supply check](01-battle.md#m.profile_restricted_stock)
 
-`m.companion_profile_climbing_guard` · Source pp. 255, 258
-
 <a id="m.companion_profile_capture_bird"></a>
 
 #### Use the capture bird companion profile
+
+`m.companion_profile_capture_bird` · Source pp. 255, 259
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12024,23 +12479,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It flies and uses a nine-inch owner radius. After a claw hit its subsequent attacks on that target can hit automatically. In flight ignore terrain, level changes and falls. Impassable features, walls and overlapping endpoints still block the move.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 8 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 2 |
-| [Command](appendix-a-glossary.md#t.command) | 9 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 9 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 8 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | — | Command | 9+ |
+| Strength | 2 | Composure | 7+ |
+| Resistance | 3 | Resolve | 9+ |
+| Wound reserve | 1 | Reasoning | 9+ |
 
 | Field | Value |
 | --- | --- |
@@ -12058,11 +12506,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Resolve subsequent claw attacks on an already hit target](03-campaigns.md#m.companion_repeat_grapple) · [Resolve unrestricted level changes for a flying hire](03-campaigns.md#m.hire_flight_path)
 
-`m.companion_profile_capture_bird` · Source pp. 255, 259
-
 <a id="m.companion_profile_power_linked_feline"></a>
 
 #### Use the power linked feline companion profile
+
+`m.companion_profile_power_linked_feline` · Source pp. 255, 259
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12071,23 +12519,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It narrows the set of enemies that may target it and reduces incoming ranged accuracy. At battle start generate one power using its own table.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 7 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 4 |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 9 |
-| [Composure](appendix-a-glossary.md#t.composure) | 6 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 7 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 7 | Reflex | 2+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | 4+ | Command | 9+ |
+| Strength | 2 | Composure | 6+ |
+| Resistance | 2 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
@@ -12118,11 +12559,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Restrict enemy selection of a small companion](03-campaigns.md#m.companion_feline_target) · [Generate a battle-specific power for a linked unit](03-campaigns.md#m.companion_feline_power) · [Move a visible enemy or obstacle after a successful ability hit](04-moderated-play.md#m.major_displace) · [Require an immediate supply check](01-battle.md#m.ability_force_supply_check) · [Force a penalized panic test](01-battle.md#m.ability_induce_panic) · [Increase movement and improve three checks](01-battle.md#m.ability_improve_mobility) · [Give a carried ranged item the burning property](01-battle.md#m.harvest_ranged_condition) · [Limit nearby activations for the rest of this round](01-battle.md#m.harvest_action_cap)
 
-`m.companion_profile_power_linked_feline` · Source pp. 255, 259
-
 <a id="m.companion_profile_altered_guard"></a>
 
 #### Use the altered guard companion profile
+
+`m.companion_profile_altered_guard` · Source pp. 255, 260
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12131,23 +12572,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — On activation a natural one causes mental impairment. If removed before activating, it still completes an activation that round before leaving.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 4 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 8 |
-| [Composure](appendix-a-glossary.md#t.composure) | 6 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 8 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 4+ |
+| Contact accuracy | 3+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 8+ |
+| Strength | 3 | Composure | 6+ |
+| Resistance | 3 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
@@ -12165,11 +12599,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Check impairment or defer a guard’s removal](03-campaigns.md#m.companion_guard_glitch)
 
-`m.companion_profile_altered_guard` · Source pp. 255, 260
-
 <a id="m.companion_profile_hazard_guard"></a>
 
 #### Use the hazard guard companion profile
+
+`m.companion_profile_hazard_guard` · Source pp. 255, 260
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12178,23 +12612,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — Incoming ranged attacks take minus one to hit. It is excluded from stray hits, has a 4+ penetration-independent save, and helps its owner resist environmental damage.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 10 |
-| [Composure](appendix-a-glossary.md#t.composure) | 8 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 10 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 10+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 10+ |
+| Wound reserve | 1 | Reasoning | 9+ |
 
 | Field | Value |
 | --- | --- |
@@ -12212,11 +12639,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Resolve special saves and sacrifice against environmental damage](03-campaigns.md#m.companion_environment_guard)
 
-`m.companion_profile_hazard_guard` · Source pp. 255, 260
-
 <a id="m.companion_profile_fall_feline"></a>
 
 #### Use the fall feline companion profile
+
+`m.companion_profile_fall_feline` · Source pp. 255, 261
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12225,23 +12652,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It uses a nine-inch owner radius. Reduce the strength of any impact from its fall by two.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 7 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 3 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 2 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 8 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 7 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 8 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 7 | Reflex | 2+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 3 | Composure | 8+ |
+| Resistance | 3 | Resolve | 7+ |
+| Wound reserve | 1 | Reasoning | 8+ |
 
 | Field | Value |
 | --- | --- |
@@ -12259,11 +12679,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access)
 
-`m.companion_profile_fall_feline` · Source pp. 255, 261
-
 <a id="m.companion_profile_hybrid_guard"></a>
 
 #### Use the hybrid guard companion profile
+
+`m.companion_profile_hybrid_guard` · Source pp. 255, 261
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12272,23 +12692,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It attacks unarmed, climbs at full speed and has both foresight defenses. Halve fall and downward jump distances, rounding up. If a fall leaves it neither incapacitated nor removed, a successful reflex check lets it stay upright. Its 3+ save ignores penetration. When an area or tapered attack covers it, the attacker needs 4+ on a die to hit it; it stays in place.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 5 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 2 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 2 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 1 |
-| [Command](appendix-a-glossary.md#t.command) | 7 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 6 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 7 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 5 | Reflex | 2+ |
+| Contact accuracy | 4+ | Attacks | 1 |
+| Ranged accuracy | — | Command | 7+ |
+| Strength | 2 | Composure | 7+ |
+| Resistance | 2 | Resolve | 6+ |
+| Wound reserve | 1 | Reasoning | 7+ |
 
 | Field | Value |
 | --- | --- |
@@ -12306,11 +12719,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Avoid one successful hit on a nearby owner per turn](03-campaigns.md#m.companion_owner_dodge) · [Remove ordinary climb surcharge](01-battle.md#m.skill_climb) · [Remain upright after a fall](01-battle.md#m.skill_keep_fall_posture) · [Reduce effective descent height](01-battle.md#m.skill_reduce_fall_distance) · [Use personal protection and test area coverage](03-campaigns.md#m.hire_personal_protection)
 
-`m.companion_profile_hybrid_guard` · Source pp. 255, 261
-
 <a id="m.companion_profile_charging_bird"></a>
 
 #### Use the charging bird companion profile
+
+`m.companion_profile_charging_bird` · Source pp. 255, 262
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12319,23 +12732,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It flies. Its owner tests resolve on activation to restrain a charge at the nearest enemy and can sometimes recall it at the end of its own activation. In flight ignore terrain, level changes and falls. Impassable features, walls and overlapping endpoints still block the move.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 6 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 4 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | 6 |
-| [Strength](appendix-a-glossary.md#t.strength) | 3 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 2 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 1 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 3 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 2 |
-| [Command](appendix-a-glossary.md#t.command) | 8 |
-| [Composure](appendix-a-glossary.md#t.composure) | 7 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 8 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 9 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 6 | Reflex | 3+ |
+| Contact accuracy | 4+ | Attacks | 2 |
+| Ranged accuracy | 6+ | Command | 8+ |
+| Strength | 3 | Composure | 7+ |
+| Resistance | 2 | Resolve | 8+ |
+| Wound reserve | 1 | Reasoning | 9+ |
 
 | Field | Value |
 | --- | --- |
@@ -12353,11 +12759,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Test for a forced charge or an optional return toward the owner](03-campaigns.md#m.companion_bird_orders) · [Resolve unrestricted level changes for a flying hire](03-campaigns.md#m.hire_flight_path)
 
-`m.companion_profile_charging_bird` · Source pp. 255, 262
-
 <a id="m.companion_profile_counter_guard"></a>
 
 #### Use the counter guard companion profile
+
+`m.companion_profile_counter_guard` · Source pp. 255, 262
 
 **When** — When equipping a roster or using this companion in play.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12366,23 +12772,16 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Result** — It has a 5+ save and can intercept an enemy that has just charged its owner, once per round.
 
-**ratings**
+**Unit profile**
 
-| Field | Value |
-| --- | --- |
-| [Movement allowance](appendix-a-glossary.md#t.movement_allowance) | 4 |
-| [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) | 3 |
-| [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy) | — |
-| [Strength](appendix-a-glossary.md#t.strength) | 4 |
-| [Resistance](appendix-a-glossary.md#t.resistance) | 4 |
-| [Wound reserve](appendix-a-glossary.md#t.reserve_points) | 2 |
-| [Reflex](appendix-a-glossary.md#t.reflex) | 6 |
-| [Attack count](appendix-a-glossary.md#t.attack_count) | 2 |
-| [Command](appendix-a-glossary.md#t.command) | 8 |
-| [Composure](appendix-a-glossary.md#t.composure) | 6 |
-| [Resolve](appendix-a-glossary.md#t.resolve) | 7 |
-| [Reasoning](appendix-a-glossary.md#t.reasoning) | 11 |
-
+| Attribute | Rating | Attribute (continued) | Rating |
+| --- | --- | --- | --- |
+| Movement (inches) | 4 | Reflex | 6+ |
+| Contact accuracy | 3+ | Attacks | 2 |
+| Ranged accuracy | — | Command | 8+ |
+| Strength | 4 | Composure | 6+ |
+| Resistance | 4 | Resolve | 7+ |
+| Wound reserve | 2 | Reasoning | 11+ |
 
 | Field | Value |
 | --- | --- |
@@ -12400,11 +12799,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Check owner separation](03-campaigns.md#m.campaign_link_distance) · [Advance a linked unit with its reduced skill groups](03-campaigns.md#m.companion_skill_access) · [Interrupt a charge after movement and before attacks](03-campaigns.md#m.companion_interrupt_charge)
 
-`m.companion_profile_counter_guard` · Source pp. 255, 262
-
 <a id="m.companion_prestige"></a>
 
 #### Resolve a commander’s standing-linked companion
+
+`m.companion_prestige` · Source p. 256
 
 **When** — Following a rare search, standing loss, death or abandonment.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12417,11 +12816,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Victory patron](03-campaigns.md#m.enterprise_card_c6) · [Standing score](appendix-a-glossary.md#t.standing_score)
 
-`m.companion_prestige` · Source pp. 256
-
 <a id="m.companion_owner_dodge"></a>
 
 #### Avoid one successful hit on a nearby owner per turn
+
+`m.companion_owner_dodge` · Source pp. 256, 257, 261
 
 **When** — Immediately after a successful hit roll on the owner.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12436,11 +12835,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Companion owner](appendix-a-glossary.md#r.companion_owner)
 
-`m.companion_owner_dodge` · Source pp. 256, 257, 261
-
 <a id="m.companion_sensor"></a>
 
 #### Discard one die from an assisted reasoning check
+
+`m.companion_sensor` · Source p. 257
 
 **When** — Whenever the owner checks reasoning.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12453,11 +12852,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check)
 
-`m.companion_sensor` · Source pp. 257
-
 <a id="m.companion_power_retry"></a>
 
 #### Reroll the owner’s failed power check once per round
+
+`m.companion_power_retry` · Source p. 257
 
 **When** — After a power-using owner fails a casting resolve check.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12470,11 +12869,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Activate a rated ability](01-battle.md#m.ability_attempt)
 
-`m.companion_power_retry` · Source pp. 257
-
 <a id="m.companion_share_fear"></a>
 
 #### Apply the linked unit’s charge deterrence and custody immunity
+
+`m.companion_share_fear` · Source p. 258
 
 **When** — When a charge targets the unit or its owner, or when resolving custody.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12485,15 +12884,15 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Exceptions and limits**
 
-- Use this guard’s local charge wording for itself and a protected owner. A failed resolve test prevents movement and ends the charge action. The general skill on page 92 uses a narrower trigger and ends the entire activation.
+- Use this guard’s local charge wording for itself and a protected owner. A failed resolve test prevents movement and ends the charge action. The general skill on Source p. 92 uses a narrower trigger and ends the entire activation.
 
 **Related rules** — [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate) · [Check for a captive](03-campaigns.md#m.custody_check)
-
-`m.companion_share_fear` · Source pp. 258
 
 <a id="m.companion_repeat_grapple"></a>
 
 #### Resolve subsequent claw attacks on an already hit target
+
+`m.companion_repeat_grapple` · Source p. 259
 
 **When** — During later activations or reaction attacks after the initial claw hit.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12504,11 +12903,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Use the capture bird companion profile](03-campaigns.md#m.companion_profile_capture_bird)
 
-`m.companion_repeat_grapple` · Source pp. 259
-
 <a id="m.companion_feline_target"></a>
 
 #### Restrict enemy selection of a small companion
+
+`m.companion_feline_target` · Source p. 259
 
 **When** — When choosing a ranged or contact attack target.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12519,11 +12918,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Resolve an intervening recipient](01-battle.md#m.shot_stray) · [Companion owner](appendix-a-glossary.md#r.companion_owner) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
-`m.companion_feline_target` · Source pp. 259
-
 <a id="m.companion_feline_power"></a>
 
 #### Generate a battle-specific power for a linked unit
+
+`m.companion_feline_power` · Source p. 259
 
 **When** — At battle start.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12536,11 +12935,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Use the power linked feline companion profile](03-campaigns.md#m.companion_profile_power_linked_feline) · [Move a visible enemy or obstacle after a successful ability hit](04-moderated-play.md#m.major_displace) · [Require an immediate supply check](01-battle.md#m.ability_force_supply_check) · [Force a penalized panic test](01-battle.md#m.ability_induce_panic) · [Increase movement and improve three checks](01-battle.md#m.ability_improve_mobility) · [Give a carried ranged item the burning property](01-battle.md#m.harvest_ranged_condition) · [Limit nearby activations for the rest of this round](01-battle.md#m.harvest_action_cap)
 
-`m.companion_feline_power` · Source pp. 259
-
 <a id="m.companion_guard_glitch"></a>
 
 #### Check impairment or defer a guard’s removal
+
+`m.companion_guard_glitch` · Source p. 260
 
 **When** — At activation or when the companion is removed before acting.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12553,11 +12952,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Companion owner](appendix-a-glossary.md#r.companion_owner)
 
-`m.companion_guard_glitch` · Source pp. 260
-
 <a id="m.companion_environment_guard"></a>
 
 #### Resolve special saves and sacrifice against environmental damage
+
+`m.companion_environment_guard` · Source p. 260
 
 **When** — When determining stray hits, the companion’s save or environmental damage to its owner.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12570,11 +12969,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Resolve an intervening recipient](01-battle.md#m.shot_stray) · [Companion owner](appendix-a-glossary.md#r.companion_owner)
 
-`m.companion_environment_guard` · Source pp. 260
-
 <a id="m.companion_bird_orders"></a>
 
 #### Test for a forced charge or an optional return toward the owner
+
+`m.companion_bird_orders` · Source p. 262
 
 **When** — When the owner activates or at the end of the bird’s activation.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12589,11 +12988,11 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 
 **Related rules** — [Test a unit rating](01-battle.md#m.characteristic_check) · [Companion owner](appendix-a-glossary.md#r.companion_owner)
 
-`m.companion_bird_orders` · Source pp. 262
-
 <a id="m.companion_interrupt_charge"></a>
 
 #### Interrupt a charge after movement and before attacks
+
+`m.companion_interrupt_charge` · Source p. 262
 
 **When** — When an enemy charge engages the owner.  
 **Actor** — [Linked unit](appendix-a-glossary.md#t.linked_companion)
@@ -12605,8 +13004,6 @@ Remove the companion when its owner leaves the battlefield for any reason. Its d
 **Result** — Finish the interrupting charge and make its usual attack if engagement is reached. Then resume the enemy action.
 
 **Related rules** — [Close into contact](01-battle.md#m.charge_in) · [Companion owner](appendix-a-glossary.md#r.companion_owner)
-
-`m.companion_interrupt_charge` · Source pp. 262
 
 **Procedures specified elsewhere**
 
