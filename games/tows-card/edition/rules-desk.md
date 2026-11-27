@@ -98,7 +98,7 @@ For a named power arrival, check the destination slot first. If empty, move any 
 
 ## 12. Keywords and attachments
 
-An invoked Broadcast Plan transmits as part of its paid invocation. Fleeting uses the removal procedure below. Potent uses the highest rating that applies to a figure's printed addition or raise, capped at clause level 3. It leaves reductions, exchanges and replacements as printed. Sealed routes, the bound life of a World helper and the overrun rule for crew helpers follow their own procedures. Factions do matter: for example, W07 checks for a live F6 program. Resonant belongs to the current program panel.
+An invoked Broadcast Plan transmits as part of its paid invocation. Fleeting uses the removal procedure below. Potent uses the highest rating that applies to a figure's printed addition or raise, capped at clause level 3. It leaves reductions, exchanges and replacements as printed. Sealed routes, the bound life of a World helper and the overrun rule for crew helpers follow their own procedures. Factions do matter: for example, W07 checks for a live F6 program, and Home checks the program's faction. Familiar follows the program's current position.
 
 Choose an attachment's legal host at deployment. Keep the attachment face up and with its own owner and controller as it follows the host. A change of panel or profile does not itself detach it. Several can share a host; check Unique across live zones and standby. An inactive standby host carries inactive attachments. When a host is removed, send each attachment to its own owner's discard. Call Off can remove just the attachment.
 
@@ -128,7 +128,7 @@ At step 4 and whenever necessary after a panel change, start from the current pr
 | S14 | The original named clause is still level 1 and the replacement capability is absent. Replace it with the named capability at level 2. |
 | S16 | Both named clauses still exist and their current levels differ. Swap those levels. |
 | W24 | Hands remains at least 2 and Voice can increase legally. Lower Hands by 1 and add Voice together. Potent applies only to the Voice addition. |
-| S04 enhanced option | The Resonant option is chosen and both named increases are still legal on the current panel. |
+| S04 enhanced option | The Familiar option is chosen, the program is still Familiar, and both named increases are still legal on the current panel. |
 | C17 | Its fixed capability still appears at the final check. Treat that clause at its current level as satisfied. |
 
 ### Close attempts and apply host outcomes
