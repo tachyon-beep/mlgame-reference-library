@@ -315,7 +315,8 @@
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
       <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Rota and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
-      <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label>
+      <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
+      <label><input type="checkbox" id="prelude" checked> Open with the prelude, <i>Before the Schedule</i>: three small mysteries, two friends, one or two Nights, no points (needs rule checks; players who know the game can skip it)</label>
       <p><button class="primary" data-act="setup">Deal the opening board</button></p>
       <p class="faint">Both players should be seated first. Either player can deal.</p></section>`;
   }
@@ -335,7 +336,7 @@
     }).join("");
   }
   function dialTrack(prog, cur) {
-    return `<span class="dialtrack" title="Dial: ${prog.positions[cur].pos} of ${prog.final}${prog.hold ? ", Hold at " + prog.hold : ""}, tight from ${prog.tightFrom}">${prog.positions.map((r, k) => `<span class="dcell d${k}${k === cur ? " cur" : ""}${r.tight ? " tight" : ""}${r.pos === prog.hold ? " hold" : ""}">${r.pos}</span>`).join("")}</span>`;
+    return `<span class="dialtrack" title="${prog.size === "Prelude" ? `Prelude opener: row ${prog.positions[cur].pos} (I on the first prelude Night, II on the second); never tight` : `Dial: ${prog.positions[cur].pos} of ${prog.final}${prog.hold ? ", Hold at " + prog.hold : ""}, tight from ${prog.tightFrom}`}">${prog.positions.map((r, k) => `<span class="dcell d${k}${k === cur ? " cur" : ""}${r.tight ? " tight" : ""}${r.pos === prog.hold ? " hold" : ""}">${r.pos}</span>`).join("")}</span>`;
   }
   function partyHtml(pid) {
     const ps = zoneArr(`p:${pid}:visitors`).map(P).filter((q) => q && !q.hidden && q.owner === "crew");
@@ -360,7 +361,7 @@
     return `<div class="prog ${selected === pid ? "selected" : ""}${freshCls(pid)}">
       <div class="prog-head piece-handle" data-pid="${pid}" draggable="true" title="Drag to move this program, or click for its full panel"><h3>${esc(prog.name)}</h3>${dialTrack(prog, c.dial)}</div>
       ${freshTag(pid)}
-      <div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>
+      ${prog.size === "Prelude" ? `<div class="prog-meta"><span class="mono">${prog.id} · OPENER · ${esc(DATA.factions[prog.faction] || "")}</span><span>No points</span>${c.salvaging ? `<span class="live-word">SALVAGING</span>` : ""}</div><p class="panel-effect">${esc(prog.story)}</p><p class="faint" style="font-size:12px"><b>Head start if Secured:</b> ${esc(prog.prelude.headStart)}</p>` : `<div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>`}
       <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
       ${c.stage >= 3 ? `<div class="prog-status"><b>Securing cleared.</b> ${state.rules ? "It departs in Aftermath." : `<button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : "Secured"}</button>`}</div>` : row.final ? `<div class="prog-status"><span class="live-word">FINAL POSITION</span> It concludes in Aftermath unless the crew finishes it tonight.</div>` : ""}
       ${row.effect ? `<div class="panel-effect">${richText(row.effect)}</div>` : ""}
@@ -558,8 +559,27 @@
     const r = G();
     if (!r || state.meta.phase === "Setup" || state.meta.ended) return "";
     const ph = state.meta.phase;
-    const body = { Dawn: dawnSteps, Day: daySteps, Dusk: duskSteps, Night: nightSteps, Aftermath: aftermathSteps }[ph]?.(r) || "";
-    return `<section class="section now-panel"><h2>${icon(ph.toLowerCase())} ${ph} · cycle ${state.meta.cycle} <span class="faint">rule checks on: the table refuses moves that break a rule, and you can force one (it is logged)</span></h2>${body}</section>`;
+    const pre = isPrelude();
+    const body = { Dawn: pre ? preludeDawnSteps : dawnSteps, Day: daySteps, Dusk: duskSteps, Night: nightSteps, Aftermath: pre ? preludeAftermathSteps : aftermathSteps }[ph]?.(r) || "";
+    return `<section class="section now-panel"><h2>${icon(ph.toLowerCase())} ${ph} · ${pre ? `<i>Before the Schedule</i>, prelude Night ${state.meta.prelude.night} of 2` : `cycle ${state.meta.cycle}`} <span class="faint">rule checks on: the table refuses moves that break a rule, and you can force one (it is logged)</span></h2>${body}</section>`;
+  }
+  const isPrelude = () => !!state.meta.prelude && !state.meta.prelude.done;
+  function preludeDawnSteps() {
+    const pr = state.meta.prelude, world = me.seat === "world", can = seated2();
+    const openers = zoneArr("board").map(P).filter(Boolean);
+    const signOn = pr.night === 1 ? `<div class="prelude-read"><b>O0 Sign-On</b> <span class="faint">(read aloud)</span><p>${esc(DATA.prelude.signOn)}</p></div>` : "";
+    const placeBtns = world ? openers.map((p) => gbtn(`Place at ${esc(nameOf(p))}`, { type: "preludeHelper", pid: p.pid })).join(" ") : '<span class="faint">The World chooses.</span>';
+    return `${signOn}<ol class="steps">
+      ${pr.night === 1 ? step(pr.placed >= 2, `The World places two more helpers, face up, at one opener or split across two (${pr.placed} of 2). Each is that opener's faction helper.`, placeBtns) : step(false, "Each opener moves to II. Helper uses reset.")}
+      ${step(false, "Raise each friend's effort to 2, or 1 if fatigued. Nobody gains Supplies or draws, and there is no Day.", can && (pr.night === 2 || pr.placed >= 2) ? gbtn("Go to Dusk", { type: "preludeDawn" }, "primary") : "")}
+    </ol>`;
+  }
+  function preludeAftermathSteps(r) {
+    const a = r.aftermath;
+    if (!a) return "";
+    const lines = a.lines.map((l) => (typeof l === "string" ? `<li>${esc(l)}</li>` : `<li><b>${esc(l.title)}.</b> ${esc(l.text)}</li>`)).join("");
+    const result = a.ends ? `<p>${a.headStart ? `<b>Head start:</b> ${esc(a.headStart.text)}` : a.residue ? "<b>Residue:</b> after setup, the World places the faction helper of one opening program at that program." : ""} Then the match is dealt and cycle 1 begins.</p>` : "";
+    return `<ul class="aftermath prelude-read">${lines}</ul>${result}${seated2() ? `<div class="actbar">${gbtn(a.ends ? "End the prelude and deal the match" : "Go to prelude Night 2", { type: "aftermath" }, "primary")}</div>` : ""}`;
   }
   function dawnSteps(r) {
     const d = r.dawn || {};
@@ -567,7 +587,8 @@
     const refilled = d.advanced && (boardN >= 5 || !q.length);
     const can = seated2();
     const refillBtns = me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : '<span class="faint">The World chooses.</span>';
-    return `<ol class="steps">
+    const residue = state.meta.residue ? step(false, "Prelude residue: the World places the faction helper of one opening program at that program.", me.seat === "world" ? zoneArr("board").map((pid) => gbtn(`At ${esc(nameOf(P(pid)))}`, { type: "preludeResidue", pid })).join(" ") : '<span class="faint">The World chooses.</span>') : "";
+    return `<ol class="steps">${residue}
       ${step(d.advanced, state.meta.cycle === 1 ? "First Dawn: the opening board stays in place" : "Advance each survivor one position (stops at its final panel)", can ? gbtn("Advance survivors", { type: "dawnAdvance" }, "primary") : "")}
       ${step(refilled, `Refill to five from the first two queued programs (${boardN} on the board)`, d.advanced ? refillBtns : "")}
       ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
@@ -615,7 +636,7 @@
     const ready = !["crew", "world"].some(over) && (n?.target || n?.declined);
     return `<ol class="steps">
       ${step(!["crew", "world"].some(over), "Each seat with more than 7 cards discards down to 7, together", discardLine)}
-      ${step(!!(n?.target || n?.declined), committed || "The crew commits to one program with 1 to 3 friends with effort and up to 2 carried items, or declines", me.seat === "crew" ? `${dlgBtn("Commit…", "commit", {}, "primary")} ${gbtn("Decline the Night", { type: "duskDecline" })}` : '<span class="faint">The crew chooses.</span>')}
+      ${step(!!(n?.target || n?.declined), committed || (isPrelude() ? "The crew commits exactly two friends to one opener, or declines" : "The crew commits to one program with 1 to 3 friends with effort and up to 2 carried items, or declines"), me.seat === "crew" ? `${dlgBtn("Commit…", "commit", {}, "primary")} ${gbtn("Decline the Night", { type: "duskDecline" })}` : '<span class="faint">The crew chooses.</span>')}
       ${step(false, `World responses tonight: ${state.players.world.responses}`, seated2() ? gbtn(n?.declined ? "Go to Aftermath" : "Begin the Night", { type: "toNight" }, ready ? "primary" : "") : "")}
     </ol>`;
   }
@@ -635,7 +656,7 @@
       h += st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : "";
       if (crew) {
         const routes = st ? row.stages[st].map((x) => dlgBtn(`Challenge route ${x.route}…`, "challenge", { route: x.route }, "primary")).join(" ") : "";
-        h += `<div class="actbar">${routes} ${dlgBtn("Work an anchor…", "anchor")} ${dlgBtn("Regroup…", "regroup")} ${dlgBtn("Look In…", "nlook")} ${dlgBtn("Withdraw…", "withdraw")}</div>`;
+        h += `<div class="actbar">${routes} ${isPrelude() ? "" : `${dlgBtn("Work an anchor…", "anchor")} `}${dlgBtn("Regroup…", "regroup")} ${isPrelude() ? "" : `${dlgBtn("Look In…", "nlook")} `}${dlgBtn("Withdraw…", "withdraw")}</div>`;
       } else h += '<p class="soft">The crew acts on each cue.</p>';
       return h;
     }
@@ -645,12 +666,12 @@
     h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Negate" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· suppressed: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
       <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
     if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
-    if (at.step === "reply") h += crew ? `<div class="actbar">${dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
+    if (at.step === "reply") h += crew ? `<div class="actbar">${isPrelude() ? "" : dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
     if (at.step === "allocate") h += crew ? `<div class="actbar">${dlgBtn("Allocate and pay…", "allocate", {}, "primary")}</div>` : '<p class="soft">The crew is allocating.</p>';
     if (at.step === "check") {
       const gaps = at.result.gaps;
       h += `<p>${gaps.length ? `Gaps: ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "<b>Every clause is met.</b>"}</p>`;
-      if (crew) h += `<div class="actbar">${gaps.length ? `${at.kind === "stage" ? gbtn(`Concede ${gaps.length} (World records ${gaps.length}; the job becomes Salvaging)`, { type: "nightResolve", concede: true }) : ""} ${gbtn("Fail the attempt", { type: "nightResolve", concede: false }, "primary")}` : gbtn(at.kind === "stage" ? `Clear ${at.stage}` : "Work the anchor", { type: "nightResolve" }, "primary")}</div>`;
+      if (crew) h += `<div class="actbar">${gaps.length ? `${at.kind === "stage" ? gbtn(isPrelude() ? `Concede ${gaps.length} (no points in the prelude; the job becomes Salvaging)` : `Concede ${gaps.length} (World records ${gaps.length}; the job becomes Salvaging)`, { type: "nightResolve", concede: true }) : ""} ${gbtn("Fail the attempt", { type: "nightResolve", concede: false }, "primary")}` : gbtn(at.kind === "stage" ? `Clear ${at.stage}` : "Work the anchor", { type: "nightResolve" }, "primary")}</div>`;
     }
     return h + "</div>";
   }
@@ -1060,7 +1081,7 @@
       case "survey": return surveyDialog();
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
-      case "setup": return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: $("#rules")?.checked === false ? "free" : "guided" } });
+      case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
       case "dial": return send({ type: "counter", pid, key: "dial", delta: d, arrivals: d > 0 });
       case "dialNoArr": return send({ type: "counter", pid, key: "dial", delta: 1 });
       case "stage": return send({ type: "counter", pid, key: "stage", delta: d });

@@ -2,7 +2,7 @@
 // Shared-table state for The One Who Stayed. Free actions move pieces and change counters;
 // rules.mjs checks them in guided mode and runs the structured steps. Every action becomes a log event.
 import { randomBytes, randomInt } from "node:crypto";
-import { RULE_ACTIONS, applyRule, checkFree, RuleError, enterPhase, guided, planAftermath } from "./rules.mjs";
+import { RULE_ACTIONS, applyRule, checkFree, RuleError, enterPhase, guided, planAftermath, planPrelude, inPrelude } from "./rules.mjs";
 export { RuleError };
 
 export const SEATS = ["crew", "world"];
@@ -106,6 +106,7 @@ export function setupGame(s, data, options = {}) {
   s.meta.options = { faceUpStation: !!options.faceUpStation };
   s.meta.rules = options.rules === "free" ? "free" : "guided";
   s.meta.cycle = 1; s.meta.phase = "Dawn";
+  if (options.prelude && s.meta.rules === "guided") return setupPreludeBoard(s, data);
   const ids = Object.keys(data.programmes);
   const minors = shuffle(ids.filter((id) => data.programmes[id].size === "Minor"));
   const rest = shuffle([...minors.splice(5), ...ids.filter((id) => data.programmes[id].size === "Major")]);
@@ -126,6 +127,22 @@ export function setupGame(s, data, options = {}) {
   s.players.crew.signal = 2;
   enterPhase(s, data, "Dawn");
   return notes;
+}
+
+// Before the Schedule: three fixed openers at I with their arrivals, two friends' worth of rules, no decks, no points.
+function setupPreludeBoard(s, data) {
+  s.meta.options.prelude = true;
+  s.meta.prelude = { night: 1, placed: 0, done: false };
+  s.meta.cycle = 0;
+  const notes = [];
+  for (const ref of data.prelude.openers) {
+    const pid = create(s, { kind: "programme", ref, owner: null, counters: { dial: 0, stage: 0, notes: 0, holdPaid: 0, salvaging: 0, creation: s.meta.nextCreation++ }, seals: {} }, "board");
+    notes.push(...arrive(s, data, pid, 0));
+  }
+  for (const f of data.friends) create(s, { kind: "friend", ref: f.id, owner: "crew", counters: { effort: 0, fatigue: 0, stun: 0 } }, "home:friends");
+  s.players.world.supplies = 3; s.players.crew.supplies = 0; s.players.crew.signal = 2;
+  enterPhase(s, data, "Dawn");
+  return ["Before the Schedule: read O0 Sign-On aloud", ...notes];
 }
 
 // Resolve the printed arrivals for one position of a program. Skips pieces without room.
@@ -244,7 +261,7 @@ function applyInner(s, data, seat, a) {
   switch (a.type) {
     case "setup": {
       const notes = setupGame(s, data, a.options || {});
-      return { summary: `set up a new game${a.options?.faceUpStation ? " (face-up station personnel)" : ""}. ${notes.join("; ")}`, snapshot: true };
+      return { summary: `set up a new game${a.options?.faceUpStation ? " (face-up station personnel)" : ""}${s.meta.prelude ? ", opening with the prelude" : ""}. ${notes.join("; ")}`, snapshot: true };
     }
     case "move": {
       const p = P(a.pid);
@@ -492,7 +509,7 @@ export function viewFor(s, viewer, data) {
     dusk: s.dusk ? { chosen: Object.keys(s.dusk.discards || {}) } : null,
     night: s.night ? { ...s.night } : null,
     pending: s.pending || { crew: [], world: [] },
-    aftermath: s.meta.phase === "Aftermath" && data && !s.aftermathDone ? planAftermath(s, data) : null,
+    aftermath: s.meta.phase === "Aftermath" && data && !s.aftermathDone ? (inPrelude(s) ? planPrelude(s, data) : planAftermath(s, data)) : null,
     aftermathDone: !!s.aftermathDone,
   } : null;
   return { roomId: s.roomId, gameId: s.gameId, version: s.version, meta: s.meta, players: s.players, seats, pieces, zones, rules, surveyDone: Object.keys(s.surveys || {}) };
