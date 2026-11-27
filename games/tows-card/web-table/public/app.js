@@ -314,6 +314,7 @@
     return `<div class="ended-banner">Game over: ${e.winner === "draw" ? "a draw" : e.winner ? cap(e.winner) + " wins" : "no result"} · Crew ${e.scores.crew} – World ${e.scores.world} · cycle ${e.cycle}
       ${me.seat === "crew" || me.seat === "world" ? `<a href="/api/log/${esc(roomId)}?token=${esc(token)}" style="color:inherit">Download the full game log</a>
       ${done ? "<span>Thanks for the survey</span>" : `<button class="small" data-act="survey">Two-minute survey</button>`}` : ""}
+      <button class="small primary" data-act="yearsLater">After the final score · Years later</button>
       <button class="small" data-act="reopen">Reopen</button><button class="small" data-act="newgame">New game</button></div>`;
   }
   function setupPanel() {
@@ -962,6 +963,45 @@
     dlg.addEventListener("close", () => { if (dlg.returnValue === "ok") send({ type: "endGame", winner: $("#en-w", dlg).value, reason: $("#en-r", dlg).value }); dlg.remove(); });
     dlg.showModal();
   }
+  // After the final score: the rulebook's prompts, then the Years later reading dealt from what this match did.
+  // The table picks the lines (programs that aired, in the order they aired; the win section), so nobody adds anything up.
+  function yearsLaterHtml() {
+    const Y = DATA.yearsLater, e = state.meta.ended || {};
+    const prose = (t) => esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    const gone = zoneArr("resolved").map(P).filter((p) => p && /^P\d\d$/.test(p.ref || ""));
+    const aired = gone.filter((p) => p.outcome === "Concluded");
+    const secured = gone.filter((p) => p.outcome === "Secured");
+    const name = (p) => `<span class="mono">${p.ref}</span> ${esc(DATA.programmes[p.ref].name)}`;
+    const skip = `<button type="button" class="small yl-skip" data-yl="skip">Skip</button>`;
+    const line = (head, text, extra = "") => `<div class="yl-line"><div class="yl-head"><b>${head}</b>${skip}</div><p class="yl-text">${prose(text)}</p>${extra}</div>`;
+    const winPrompt = e.winner === "crew" ? Y.prompts.crew : e.winner === "world" ? Y.prompts.world : e.winner === "draw" ? Y.prompts.draw : "";
+    let h = `<h3>After the final score</h3><p>${prose(Y.prompts.after)}</p>${winPrompt ? `<p><b>${e.winner === "draw" ? "A draw." : cap(e.winner) + " victory."}</b> ${prose(winPrompt)}</p>` : ""}`;
+    h += `<h3 style="margin-top:18px">Years later</h3><p class="faint">${prose(Y.intro[0].replace(/^Read on after[^.]*\.\s*/, ""))} ${prose(Y.intro[2] || "")}</p>`;
+    h += aired.length ? `<p class="faint">The line for each program that aired, in the order it aired.</p>` + aired.map((p) => {
+      const coda = Y.codas[p.ref];
+      return line(name(p), Y.lines[p.ref] || "", coda ? `<details class="yl-coda"><summary>Read the coda instead, only if both players want it</summary><p class="faint">${prose(coda.when)}</p><p class="yl-text">${prose(coda.text)}</p></details>` : "");
+    }).join("") : `<p class="faint">No program aired this match, so there are no program lines.</p>`;
+    if (e.winner === "world" && (e.scores?.world || 0) >= 10) {
+      h += `<h3 style="margin-top:18px">The World won</h3><p>${prose(Y.worldWin.intro)}</p><div class="yl-glimpses">${Y.worldWin.glimpses.map((g) => `<details><summary>${esc(g.title)}</summary><p class="yl-text">${prose(g.text)}</p></details>`).join("")}</div>`;
+    } else if (e.winner === "crew") {
+      const kept = secured.filter((p) => Y.crewWin.kept[p.ref]);
+      h += `<h3 style="margin-top:18px">The Crew won</h3><p>${prose(Y.crewWin.intro)}</p>${kept.length ? `<p class="faint">What 47 kept, for each of these programs the Crew Secured.</p>` + kept.map((p) => line(name(p), Y.crewWin.kept[p.ref])).join("") : ""}${line("The Handover", Y.crewWin.handover.join("\n\n"))}`;
+    }
+    return h;
+  }
+  function yearsLaterDialog() {
+    const dlg = document.createElement("dialog");
+    dlg.className = "yl";
+    dlg.innerHTML = `<form method="dialog">${yearsLaterHtml()}<div class="buttons"><button class="primary" value="ok">Close</button></div></form>`;
+    dlg.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-yl=skip]"); if (!b) return;
+      const l = b.closest(".yl-line"); const on = !l.classList.contains("skipped");
+      l.classList.toggle("skipped", on); b.textContent = on ? "Read it" : "Skip";
+    });
+    document.body.appendChild(dlg);
+    dlg.addEventListener("close", () => dlg.remove());
+    dlg.showModal();
+  }
   function surveyDialog() {
     const dlg = document.createElement("dialog");
     const scale = (id, lo, hi) => `<select id="${id}"><option value="">—</option>${[1, 2, 3, 4, 5].map((n) => `<option>${n}</option>`).join("")}</select><span class="faint" style="font-size:11px">1 ${lo} · 5 ${hi}</span>`;
@@ -1082,6 +1122,7 @@
       case "dock": dockOpen = !dockOpen; store.set("tows:dock", dockOpen ? "1" : "0"); return render();
       case "end": return endDialog();
       case "survey": return surveyDialog();
+      case "yearsLater": return yearsLaterDialog();
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
       case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }

@@ -201,14 +201,62 @@ for (const [dir, names] of [["Capabilities", ["wiring", "privacy", "voice", "han
   }
 }
 
+// Endings read after the final score: the rulebook's prompts and the Years later reading (edition/programme-endings.md).
+// Nothing here changes a result; the table only deals the lines in order so nobody has to work out which apply.
+const yearsLater = (() => {
+  const md = readFileSync(join(HERE, "..", "..", "edition", "programme-endings.md"), "utf8");
+  const rb = read("rulebook.md");
+  const sec = (text, head, level = "##") => {
+    const i = text.indexOf(`\n${head}\n`); if (i < 0) throw new Error(`programme-endings.md: no ${head}`);
+    const rest = text.slice(i + head.length + 2);
+    const stop = rest.search(new RegExp(`\\n#{2,${level.length}} |\\n---\\s*\\n`));
+    return stop < 0 ? rest : rest.slice(0, stop);
+  };
+  const paras = (t) => t.split(/\n\s*\n/).map((x) => x.trim()).filter((x) => x && !/^---/.test(x));
+  const bold = (t) => { const m = t.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/); return m ? [m[1].replace(/\.$/, ""), m[2]] : [null, t]; };
+  const prompt = (label) => clean(((rb.match(new RegExp(`\\*\\*${label}\\.\\*\\*\\s*([^\\n]*)`)) || [])[1] || ""));
+  const ylSec = sec(md, "## Years later", "##");
+  const intro = paras(ylSec.slice(0, ylSec.indexOf("### "))).map(clean);
+  const lines = {};
+  for (const p of paras(sec(md, "### Program lines", "###"))) {
+    const m = p.match(/^\*\*(P\d\d) ([^*]+)\*\*\s*·[^.]*?points?\.\s*([\s\S]*)$/);
+    if (m) lines[m[1]] = clean(m[3].replace(/\s*\*Coda available\.\*\s*$/, ""));
+  }
+  const codas = {};
+  const hard = paras(sec(md, "## After a particularly hard game"));
+  for (let i = 0; i < hard.length; i++) {
+    const m = hard[i].match(/^\*\*(P\d\d) [^*]+\*\*\s*([\s\S]*)$/);
+    if (m && hard[i + 1]?.startsWith(">")) codas[m[1]] = { when: clean(m[2]), text: clean(hard[i + 1].replace(/^>\s*/gm, "")) };
+  }
+  const ww = paras(sec(md, "### If the World won with 10 or more", "###"));
+  const glimpses = ww.slice(1).map((p) => { const [title, text] = bold(p); return { title, text: clean(text) }; }).filter((g) => g.title);
+  const cw = paras(sec(md, "### If the Crew won", "###"));
+  const kept = {}; let handover = [];
+  for (let i = 2; i < cw.length; i++) {
+    const [title, text] = bold(cw[i]);
+    const m = title && title.match(/^(P\d\d) /);
+    if (m) kept[m[1]] = clean(text);
+    else if (title === "The Handover") handover = [clean(text), ...cw.slice(i + 1).map(clean)];
+  }
+  const out = {
+    prompts: { after: prompt("After the final score"), crew: prompt("Crew victory"), world: prompt("World victory"), draw: clean((rb.match(/On a draw, ([^.]*\.)/) || [])[0] || "") },
+    intro, lines, codas,
+    worldWin: { intro: clean(ww[0]), glimpses },
+    crewWin: { intro: clean(cw[0]), order: clean(cw[1]), kept, handover },
+  };
+  if (Object.keys(lines).length !== 30) throw new Error(`Years later: parsed ${Object.keys(lines).length} program lines`);
+  if (glimpses.length < 1 || !handover.length || !out.prompts.after) throw new Error("Years later: missing a section");
+  return out;
+})();
+
 // The printed books show one label per piece: its desk beside the faction code ("Desk: Booking · F6").
 // Fixtures, specialists and helpers take the desk that drives their faction (playtest/references.py DESKS);
 // programs name their own desk, chosen by story.
 const factions = { F1: "The Archive", F2: "Booking", F3: "Engineering", F4: "The Call-In Line", F5: "The Call-In Line", F6: "Booking", F7: "The Host", F8: "The Archive" };
 const out = {
-  source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
+  source: "tachyon-beep/ml_card_game playtest/*.md and edition/programme-endings.md (RC1), built by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
-  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, prelude, icons,
+  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, prelude, icons, yearsLater,
 };
 if (decks.crew.length !== 40 || decks.world.length !== 40) throw new Error(`deck sizes ${decks.crew.length}/${decks.world.length}`);
 if (Object.values(programmes).filter((p) => p.size !== "Prelude").length !== 30) throw new Error("expected 30 programmes");

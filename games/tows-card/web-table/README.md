@@ -55,6 +55,7 @@ Environment variables: `PORT` (default 8047), `HOST` (default all interfaces), `
 
 - Each game writes `DATA_DIR/logs/<game-id>.jsonl`: one JSON object per action with time, cycle, phase, seat, player name, the action, a full description (including hidden cards) and the public description the opponent saw. Departures record the program, position and outcome. Notes typed by players carry a tag (rules question, confusing, fun moment, table bug). Full state snapshots are written at setup, each Dawn, game end and every 25 actions.
 - **End game** records the winner, scores, cycle and reason, then offers each player a short survey and a link to download the full log.
+- After **End game**, **After the final score · Years later** opens the rulebook's closing prompts and the Years later reading from `../edition/programme-endings.md`, dealt from the match: the line for each program that aired, in the order it aired, then the win section (the World's glimpses at 10 or more, or what 47 kept for each program the Crew Secured, and the Handover). Codas are offered in place of their line, and any line can be skipped. Nothing is scored or counted.
 - `/admin?key=ADMIN_KEY` lists every game log and downloads them one at a time or as one file.
 
 ## Licences
