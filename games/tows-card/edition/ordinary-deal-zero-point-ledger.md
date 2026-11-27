@@ -13,7 +13,7 @@ Scores and closing Supplies are in Crew / World order. The linked image shows th
 | 1 | P06 Water in the Edit Suite, Secure +2 | 0 | — | P18 | 2 / 1 | 2 / 0 |
 | 2 | P25 The Weather Desk, Secure +1 | 1 from P18 | — | P11 | 3 / 3 | 2 / 1 |
 | 3 | P12 The Frequency Window, Secure +2 | 1 from P11 | — | P01, P04 | 5 / 6 | 2 / 0 |
-| 4 | P19 The Endless Playout, Secure +2 | 1 from P01 | P04 | — | 7 / 7 | 4 / 1 |
+| 4 | P19 The Repeat, Secure +2 | 1 from P01 | P04 | — | 7 / 7 | 4 / 1 |
 | 5 | P03 The Unscheduled Reunion, Secure +2 | 0 | — | P13 | 9 / 8 | 9 / 0 |
 | 6 | P22 Keys at the Clinic, withdrawal | 0 | P13 | P22 | 9 / 9 | 11 / 0 |
 | 7 | P23 The Missing Master, withdrawal | 0 | P22 | P09, P23 | 9 / 11 | 4 / 4 |
@@ -34,7 +34,7 @@ Both seats submitted the same final row independently, including P22 in the zero
 
 The seats received the score and ledger after each resolved Night. For Nights 4 and 7 each seat calculated the new row from the prior ledger and public events before seeing the updated sheet. The moderator reminded Terra to consider simultaneous scoring before its final target choice. This digital run used declared allocations and moderator-entered rows. Physical handling and game balance remain open questions.
 
-## The Endless Playout timing replay
+## The Repeat timing replay
 
 Fresh Terra (Crew, A4) and Sol (World, US Letter) took over at the original Night 4 commitment. They received separate hands, the public board, the rebuilt ledger page as an image and their kit’s quick reference. Both began with the same party and kit as the ordinary deal. Each seat chose its own moves without seeing the previous play, opposing hand or timing question.
 

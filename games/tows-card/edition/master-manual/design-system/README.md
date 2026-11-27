@@ -16,7 +16,7 @@ The One Who Stayed is a two-player card game. One seat plays six friends finishi
 - Channel 47 keeps ordinary hours, about seven until two. “After midnight” is the hour the old signal came back; it is history, and the name of the dark theme. Do not write as if the station only broadcasts at night.
 - Do not settle who is at the desk. A visiting producer and an inexplicable voice produce the same public evening. Neither Jo’s whereabouts nor tonight’s operator gets a reveal.
 - Stakes are the next morning: a conversation at breakfast, a listing still in a shop window, a bus fare spent on the wrong place. *“Vee asking the driver for a pencil so she can strike her name off the pickup sheet is a complete ending.”*
-- The Basin is four townships: Bellweather, Rill Crossing, Alder Reach and Morrow Flat. People are the faces you say hello to, not a census.
+- The Basin is four townships: Bellweather, Garnet Crossing, Alder Landing and Morrow Flat. People are the faces you say hello to, not a census.
 - Rules text is imperative, one instruction to a sentence: *“The crew has six cues. Spend one cue per Night action until the Night ends.”*
 - Capitalise game terms when they are terms: Secure, Salvage, Hold, Drive, Night, Aftermath, the World. The crew is lower case.
 - Spell as the rulebook does: programme, favour, neighbour, cancelled, labelled.

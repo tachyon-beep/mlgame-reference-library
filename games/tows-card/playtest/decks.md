@@ -43,7 +43,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W01 | The Red Tally Light | 1 | 2 | Power. See W01 in the station directory. |
 | W02 | The Floor Manager | 1 | 2 | Power. See W02. |
 | W03 | The Call-In Line | 1 | 2 | Power. See W03. |
-| W04 | The Voices Under the Theme | 1 | 2 | Power. See W04. |
+| W04 | Words to the Theme Tune | 1 | 2 | Power. See W04. |
 | W05 | The Sponsor's Second Take | 1 | 2 | Power. See W05. |
 | W06 | Priority Circuit | 1 | 2 | Attachment. A face-up figure gains Potent 2. |
 | W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |

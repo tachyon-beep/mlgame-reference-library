@@ -6,10 +6,10 @@ The deal used seed 3287064980. Opening programs in creation order were P25 I, P0
 
 | Night | Crew Secure | World conclusions | World Holds | Score, Crew / World | Supplies, Crew / World |
 |---|---|---|---|---|---|
-| 1 | P11 Below Studio Three +2 | — | P04 +1 | 2 / 1 | 3 / 2 |
+| 1 | P11 The Box Under Studio Three +2 | — | P04 +1 | 2 / 1 | 3 / 2 |
 | 2 | P10 The Unfinished Broadcast +3 | P04 for 0 | P16 +1 | 5 / 2 | 6 / 0 |
-| 3 | P30 Invoices at Midnight +3 | P16 for 0 | P12 and P09 +1 each | 8 / 4 | 4 / 1 |
-| 4 | P27 Voices After Sign-off +2 | P09 for 1 | P20 and P06 +1 each | 10 / 7 | 5 / 0 |
+| 3 | P30 Payday +3 | P16 for 0 | P12 and P09 +1 each | 8 / 4 | 4 / 1 |
+| 4 | P27 Messages After Sign-off +2 | P09 for 1 | P20 and P06 +1 each | 10 / 7 | 5 / 0 |
 
 [Completed A4 scoring ledger](ordinary-deal-source-allocation.png)
 
@@ -49,7 +49,7 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - Night 4 Aftermath closed at 10/7 with five programs remaining. Final Supplies were 5/0. Play ended at step 7.
 
-## Voices After Sign-off ledger replay
+## Messages After Sign-off ledger replay
 
 Fresh Sol (Crew) and Terra (World) replayed Night 4 from the original Dusk commitment. Each received the public board and chronology, the ordinary rules and panel text, a render of page 1 of the rebuilt A4 ledger, and only their own private information. Sol submitted conditional beat orders, and Terra independently passed the World windows. Both then received the same public play record and transcribed the sheet independently. Neither saw the worked ending, the other seat’s entries, the expected totals or a recount prompt.
 

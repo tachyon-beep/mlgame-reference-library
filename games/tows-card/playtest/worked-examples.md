@@ -20,13 +20,13 @@ World paid during Day to prepare **Friday Costs Extra (W31)** at P07. Nadia spen
 
 At Night the crew declared Securing B with Voice on the route. World met the card’s Supply condition and invoked W31 for one response. Crew chose to let the station gain 1 Supply, then passed its Reply. Apply that gain now, then allocate Sam’s Voice and Devon’s Memory. Both requirements were met. Had the crew held and played C09 to cancel the intervention, the previously announced choice would have given the station nothing; its response would still be spent.
 
-### Which pieces return after a Secure? • Cycle 4, Invoices at Midnight
+### Which pieces return after a Secure? • Cycle 4, Payday
 
 At P30 the station attached **Priority Circuit (W06)** to the local F6 helper and **Expenses Envelope (W25)** to S03. On Approach the helper’s printed increase became +2, but Privacy 2 could rise only to 3. The World paid one response and 1 Supply. On Undertaking, S03 raised Hands from 2 to 3 for a response and zero Supplies because its attachment discounted the payment. Both sources used up their Night intervention.
 
 P30 was Secured. Discard both attachments and remove the local helper. S03 and S02 enter standby. Next Dawn P14 enters during refill. After resolving arrivals the World can post both specialists there with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
 
-### When does the light take its second Strain? • Cycle 5, Behind the Sealed Door
+### When does the light take its second Strain? • Cycle 5, The Out-of-Order Sign
 
 P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into standby when the program departed.
 

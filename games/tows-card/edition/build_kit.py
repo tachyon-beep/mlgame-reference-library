@@ -132,7 +132,7 @@ PROGRAMME_STUDIES = {
     "P08": ("04-the-back-loading-step", "The loading step gives the caller a little privacy."),
     "P22": ("22-the-announcement-is-still-running", "One possible World conclusion. The volunteer has locked up. The announcement is still running.", STUDIES.parent / "bellweather-studies-02"),
     "P24": ("07-one-song-tonight", "One guest came to sing one song."),
-    "P25": ("06-the-weather-repeat", "The high bend at Rill Crossing. When was the last report?"),
+    "P25": ("06-the-weather-repeat", "The high bend at Garnet Crossing. When was the last report?"),
 }
 
 
@@ -256,7 +256,7 @@ def source_manual(art):
         "../playtest/rulebook.md", "#rules-of-play").replace("../playtest/decks.md", "#card-reference")
     front = front.replace("## The friends",plate(art,2,"A room worth opening","The Lantern Room before the red light. A chair at the table is an offer; the person asked still decides whether to sit down.")+"## The friends")
     guide = doc(HERE,"desk-guide").replace("## A room with two clocks",
-        plate(art,3,"The all-clear","Rill Crossing. The dispatcher at the fire shed needs a fresh report from the high bend. Nobody in the turning circle can see whether the road has iced over. On [P25 The Weather Desk](#P25), listen for the time the report was made.")+"## A room with two clocks")
+        plate(art,3,"The all-clear","Garnet Crossing. The dispatcher at the fire shed needs a fresh report from the high bend. Nobody in the turning circle can see whether the road has iced over. On [P25 The Weather Desk](#P25), listen for the time the report was made.")+"## A room with two clocks")
     guide = guide.replace("## A cue sheet for the attempt", CUT + "## A cue sheet for the attempt")
     guide = guide.replace("Follow the actual calls in *Rulings from an ordinary deal*.",
         r"Follow [the recorded Cycle 6 calls](#cycle-six-calls) on p. \pageref{cycle-six-calls}.")
@@ -341,7 +341,7 @@ The Bellweather illustration studies and program endings were developed for The 
 
 The One Who Stayed project • illustrated reading edition r13 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
-Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Recruit discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
+Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Recruit discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
 This release brings together the ordinary playtest rules, seven worked calls from the six-cycle deal, arranged timing rulings, the full card directory, a guided first Night and print components. The four featured first-night outcomes are scripted checks. The six-cycle deal was played by one reviewer with both hands visible. Later private-hand agent playtests used the revised table sheets. Human teaching and physical print tests are pending.
 """

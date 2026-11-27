@@ -258,7 +258,7 @@ When the crew brings something to light here, Standards opens a file for reply. 
 
 ### X04
 
-Below the weir the transmitter hums on. It takes two people to shift the rack. Someone calls the end of the broadcast and sends those words back down the line. At last the machine hears its own goodnight.
+Below the low dam the transmitter hums on. It takes two people to shift the rack. Someone calls the end of the broadcast and sends those words back down the line. At last the machine hears its own goodnight.
 
 ### S01
 
@@ -434,4 +434,4 @@ At the Parts Exchange things are kept because somebody remembers what they fit. 
 
 ### H28
 
-The Empty Chair faces an open line. An Unscheduled Caller can bring a voice onto the signal for a little while before hanging up.
+The Open Line faces an open line. An Unscheduled Caller can bring a voice onto the signal for a little while before hanging up.
