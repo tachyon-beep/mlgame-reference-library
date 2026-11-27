@@ -9,13 +9,13 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 ### Put the town on the table
 
-Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies and the crew's signal reserve visible.
+Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies visible.
 
 **Open with the prelude.** Every game starts with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3. Players who know the game can skip it.
 
 1. Shuffle **only the minor programs**. Deal five face up in a row, left to right. Set their dials to **I, II, III, I, II**. Shuffle the other 25 programs together. Deal 13 face up in a row for the public queue. Both players can see its full order. Put the last 12 away unseen.
 2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Roster. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Specialists always enter face up.
-3. Each player starts at score 0 with 5 Supplies. The crew starts with 2 signal reserve. All six friends start at home with 0 available effort. Shuffle each draw deck and draw five cards privately. Begin Dawn 1. Drawing from an empty deck gives you nothing. Discards are public. Leave them out of the draw deck.
+3. Each player starts at score 0 with 5 Supplies. All six friends start at home with 0 available effort. Shuffle each draw deck and draw five cards privately. Begin Dawn 1. Drawing from an empty deck gives you nothing. Discards are public. Leave them out of the draw deck.
 
 **Room at each program.** Each program has room for one World power, one World holding and four support pieces. Specialists and local helpers share those four places. Visitors, prepared Plans and attachments take up none of them.
 
@@ -31,13 +31,13 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 
 Channel 47 has been back for one night and nobody knows why. Before its schedule is dealt, two friends follow one of three small mysteries: the opener cards O1–O3. Every trail leads to the station. The prelude uses the Night rules below with almost everything else left out. It lasts one or two Nights and scores no points.
 
-**Set up the prelude.** Read O0 Sign-On aloud. Put O1, O2 and O3 face up at I and give each its arriving helper. The World places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The World takes 3 prelude Supplies. The crew takes 2 signal reserve and no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
+**Set up the prelude.** Read O0 Sign-On aloud. Put O1, O2 and O3 face up at I and give each its arriving helper. The World places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
 
 **Play a prelude Night.** Run Dawn, Dusk, Night and Aftermath. Skip the Day.
 
-- **Dawn.** On the second Night move each opener to II and reset helper uses. Raise each friend's effort to 2. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
+- **Dawn.** On the second Night move each opener to II and reset helper uses. Raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits **exactly two friends** to one opener, or declines. The World gets three responses.
-- **Night.** The crew has six cues to Challenge, Regroup or Withdraw. Openers are never tight, so both routes stay open. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. There is no Look In and no anchor.
+- **Night.** The crew has six cues to Challenge or Withdraw. Openers are never tight, so both routes stay open. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. There is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
 
 **End the prelude** at the Aftermath of the first Night in which the crew Secures or Salvages an opener. Otherwise end it at the Aftermath of the second Night.
@@ -45,7 +45,7 @@ Channel 47 has been back for one night and nobody knows why. Before its schedule
 1. Read the outcome of the opener the crew finished, if any.
 2. If the crew Secured an opener, read *Left behind* on the others. The crew takes that opener's **Head start**.
 3. If the crew Secured none, read *World conclusion* on every opener it did not Salvage. The World takes the **residue**: one free helper.
-4. Read the closing text on O0. Clear all prelude Supplies, effort, Fatigue and helpers, and reset signal reserve to 2. Put the openers away.
+4. Read the closing text on O0. Clear all prelude Supplies, effort, Fatigue and helpers. Put the openers away.
 
 Now carry out setup steps 1–3 as printed, then apply the result. Add a Head start to the crew's starting position. For the residue, the World places the faction helper of any one of the five opening programs at that program, within its room. Something followed the crew home. It follows the ordinary helper rules.
 
@@ -60,8 +60,8 @@ Keep the live programs in one row. A new program enters at the right-hand end, a
 **Resets and income.** At every Dawn, including the first:
 
 - Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Called Away.
-- Raise each friend’s effort to 2. A fatigued friend gains no effort. A friend who already has more keeps it. Then remove all Fatigue.
-- Each player gains 3 Supplies, draws one card and gets four Day actions. Supplies are capped at 12 and signal reserve at 3.
+- Raise each friend’s effort to 3. A fatigued friend gains no effort. A friend who already has more keeps it. Then remove all Fatigue.
+- Each player gains 3 Supplies, draws one card and gets four Day actions. Supplies are capped at 12.
 
 The World acts first on odd-numbered cycles and the crew acts first on even-numbered cycles.
 
@@ -83,8 +83,7 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 | Crew | Spend one Day action to… |
 |---|---|
 | Look In | Spend 1 effort from any friend to gain 1 local Note (cap 2) or reveal a face-down local figure or Plan. Choose an available mode. |
-| Tune | Pay 2 Supplies and 1 effort from a friend with Signal. Gain 1 signal reserve. |
-| Rest | Pay 1 Supply and restore 1 effort to a friend, up to 2. |
+| Rest | Pay 1 Supply and restore 1 effort to a friend, up to 3. |
 | Call Off | Pay 3 Supplies and 1 effort. Remove a World specialist, helper or attachment anywhere, including standby. Reveal a hidden target upon removal. Cover the inspector’s shift, for instance, and the crew can finish without the inspection. |
 
 | World | Spend one Day action to… |
@@ -104,7 +103,7 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 
 Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Notes, then either decline the Night or commit to a job.
 
-To commit, name one live program and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers. That party and kit are fixed for the Night. The rest stay home.
+To commit, name one live program and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers. That party and kit are fixed for the Night. The rest stay home. Committing is an event at that program: a power there whose Drive reads *Crew commits here* takes its Drive now.
 
 The World takes three responses even if the crew declines. A declined Night goes straight to Aftermath without overrun or Fatigue.
 
@@ -116,9 +115,8 @@ The crew has **six cues**. Spend one cue per Night action until the Night ends. 
 
 **Other Night actions**
 
-- **Regroup.** One committed friend gains 1 effort, up to 2, or up to 1 while fatigued. Regroup never lowers effort.
 - **Look In.** Spend effort from any friend, even one who stayed home, to Look In at the active program.
-- On Regroup or Look In the World gets no intervention. The crew may play one matching Reply after declaring the action and before ordinary payment and resolution. Discard that Reply after the action resolves.
+- On Look In the World gets no intervention. The crew may play one matching Reply after declaring the action and before ordinary payment and resolution. Discard that Reply after the action resolves.
 - **Work an anchor.** Choose a face-up, unbroken World power or a face-up World specialist at this program. Meet its printed requirements to break the power in place at Strain 3 or remove the specialist. Working an anchor uses a cue and advances no stage. You cannot concede a gap at an anchor.
 - **Withdraw.** Give one party member Fatigue. The Night ends immediately. Neither seat can intervene or Reply, and withdrawal itself scores no point.
 
@@ -128,7 +126,7 @@ The crew has **six cues**. Spend one cue per Night action until the Night ends. 
 2. **World intervention (optional).** Spend one response on one eligible intervention. Choose a local unused power (safe: 2 Supplies; overdrive: 1 Supply plus 1 Strain, legal at Strain 0 or 1), local unused specialist at directory price, or local unused helper for 1 Supply. Mark used when paid. A World helper raises an existing **stage** clause by 1. Alternatively invoke a prepared Plan here free, or **once per Night** play a matching hand Plan with Costly 1. Name its choices at invocation. If it gives the crew a choice, crew chooses immediately after invocation events and before Reply.
 3. **Crew Reply (optional).** Invoke one eligible Reply even if the World passed. Use a prepaid Plan here or pay printed price from hand modified by current prices. No further response. A contribution Reply needs a capability matching the route including pending modifiers and reserves the external slot even if the crew declines to allocate its contribution. A cancellation Reply needs an intervention.
 4. **Apply effects.** Resolve pending effects that survived Reply. Additions may raise an existing clause or add a missing one, maximum three clauses at levels 1–3. “Raise” requires an existing clause. An increase must change the requirement. **Prevent** releases the leader's effort and ends the attempt before allocation.
-5. **Allocate and pay together.** Leader spends 1 effort even if contributing nothing. Up to one assistant from the party may spend 1 effort for a positive matching contribution. Use at most one external source: a carried unused tool, a carried unused helper, or your one contribution Reply. Move each allocated carried tool or helper from Ready to Used this Night on the crew kit mat, even if the check fails or its contribution is suppressed. A source supplies one capability to one matching clause; values on the same clause add. At most one boost: a fresh contributing friend takes Fatigue for +1 to their contribution, or spend 1 signal reserve for +1 to a friend's Signal. A boost cannot create a capability. C17 reserves the slot and fixes one clause without contributing. Resolve commitment Drives. **Cut Off** ends the attempt here, preserving committed costs.
+5. **Allocate and pay together.** Leader spends 1 effort even if contributing nothing. Up to one assistant from the party may spend 1 effort for a positive matching contribution. Use at most one external source: a carried unused tool, a carried unused helper, or your one contribution Reply. Move each allocated carried tool or helper from Ready to Used this Night on the crew kit mat, even if the check fails or its contribution is suppressed. A source supplies one capability to one matching clause; values on the same clause add. At most one boost: a fresh contributing friend takes Fatigue for +1 to their contribution. A boost cannot create a capability. C17 reserves the slot and fixes one clause without contributing. Resolve commitment Drives. **Cut Off** ends the attempt here, preserving committed costs.
 6. **Transmission.** If any committed person or carried item supplied Signal, record one crew transmission, even if suppressed. A Broadcast Plan transmitted when invoked and does not transmit again from its contribution. Resolve Drives before applying W10 transmission interference.
 7. **Check.** Compare the current route with the frozen allocation. Suppressed contributions count zero. A restriction can prevent an assistant or item from being allocated. **Every clause met:** clear this stage. **Gaps remain:** fail this attempt and stay on the stage, or concede all gaps, record one World point per missing clause and clear this stage. Conceding once marks this job Salvaging. A gap at an anchor always fails. Close the attempt by discarding invoked Plans and removing consumed Once Only pieces, including after early endings.
 
@@ -165,7 +163,7 @@ On a draw, each seat can offer one detail from the same evening. For [Cal’s ev
 - **Changed panels.** Keep the declared route and all named targets. Reread that route from the new panel; apply a surviving eligible modifier once to fresh printed values. On each read, recheck the requirement modifier’s named clauses and its conditions against that panel. If they no longer qualify, the modifier does nothing. Keep its costs and used markers. A card that replaces, exchanges or trades clauses says how it rereads. Never reallocate after freezing sources. Instant Supply transfers neither reverse nor repeat.
 - **Events.** Look In pays effort and fires its own event before gaining Notes or revealing. If the named reveal target is already exposed by that event, there is no second reveal, refund or new target. Crew reveals fire immediately after showing identity. A Plan invocation pays and reveals together; record invocation, any Broadcast transmission and any crew reveal, then resolve Drives before proceeding. Preparation and Day Plans never invoke. A commitment triggers even when final values will be suppressed. Sending a transmission grants no intrinsic bonus.
 - **Called Away.** Name a nonleader with available effort or an unused carried item whose positive capability matches the route. A Called Away friend cannot lead, contribute, spend effort or use an ability. A Called Away item cannot contribute or use its ability. It remains in place. The friend can receive effort. Called Away clears only at Dawn.
-- **Fatigue.** Each friend has at most one marker. Fatigue lasts until the next Dawn. It prevents pushing, caps Regroup at 1 effort and stops Dawn from restoring effort, without removing current effort.
+- **Fatigue.** Each friend has at most one marker. Fatigue lasts until the next Dawn. It prevents pushing and stops Dawn from restoring effort, without removing current effort.
 - **Keywords.** Once Only pieces are consumed on their first paid intervention or committed contribution even if canceled or suppressed. Remove them at attempt close after the outcome and Plan disposal. Insistent N substitutes N for a figure's printed +1 addition or raise; use its highest rating, cap levels at 3. Insistent does not alter replacements, losses or exchanges. A **Rerun** Plan returns face up to its program after it resolves, as a prepared Plan with its identity known, and is turned sideways; it can't be Reclaimed, and it is discarded when it next resolves or its program departs.
 - **Advance and Rewind.** Advance moves a live program forward one position with that position's arrivals, stopping at its final position. Rewind moves a live program above I back one position; nothing arrives, but that position's arrivals come again when the program next advances. Dawn advances every survivor; Steer and a power break rewind. No World effect advances a program unless the crew chooses it.
 - **Home and Familiar.** "Home: …" applies only at a program of the piece's own faction; a crew card names its faction, as in "Home (F4)". "At a Familiar program, …" applies only at a program at or past the position its header marks "Familiar from". A piece or Plan printed Familiar is the station itself at work: the word gives it no rule. No effect counts Familiar programs or pieces.

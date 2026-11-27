@@ -13,7 +13,7 @@ Use labeled counters for these people and places. Multiple counters can share a 
 | Travis | Privacy 2, Wiring 1 | “I could hear you clear down by the stairs. Want me to cut that speaker?” |
 | Mara | Signal 2, Memory 1 | “Would you leave it right there? I’d like to hear this part by myself.” |
 
-Each has printed effort 2. Mara is a crew power. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
+Each has printed effort 3. Mara is a crew power. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
 
 ## Powers
 
@@ -24,14 +24,14 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | X00 The Archivist | F1 | Add Privacy 1. | Commit Hands | Signal 2 + Memory 1 |
 | W01 The Red Tally Light | F3 | Add Signal 1. | Crew transmits | Wiring 2 + Memory 1 |
 | W02 The Floor Manager | F2 | If Privacy is required, name a committed friend with Privacy. Suppress their Privacy. | World invokes a Plan | Voice 2 + Wiring 1 |
-| W03 The Call-In Line | F4 | Add Voice 1. | Commit Memory | Hands 2 + Voice 1 |
-| W04 Words to the Theme Tune | F5 | If Hands is required, suppress one named committed friend's positive Hands contribution. | Commit Memory | Signal 2 + Voice 1 |
+| W03 The Call-In Line | F4 | Add Voice 1. | Crew commits here | Hands 2 + Voice 1 |
+| W04 Words to the Theme Tune | F5 | If Hands is required, suppress one named committed friend's positive Hands contribution. | Crew commits here | Signal 2 + Voice 1 |
 | W05 The Sponsor's Second Take | F6 | Raise existing Voice by 1. | Look In | Voice 2 + Privacy 1 |
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
 | W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. On a reread, only if both changes are still possible. | Commit Voice | Memory 2 + Privacy 1 |
 | X01 The Last Reunion Guest | F7 | Familiar. Add Signal 1. Once Only. | Look In | Voice 2 + Memory 1 |
-| X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
+| X02 The Pledge Total | F6 | Add Memory 1. | Crew commits here | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
 | X04 The Transmitter Below the Dam | F3 | Add Hands 1. Insistent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
 

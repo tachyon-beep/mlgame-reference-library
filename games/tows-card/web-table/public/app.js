@@ -75,9 +75,9 @@
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
   const PHASE_GUIDE = {
     Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Called Away and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
-    Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, tune, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
+    Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
     Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one program and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
-    Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
+    Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
     Aftermath: "Depart Secured, Salvaged and concluded programs and record their points (conclusions and Holds pay 4 points at most, together). Bump any programs past five. Then move to the next cycle.",
   };
   const GUIDED_GUIDE = {
@@ -262,7 +262,7 @@
     ${guide}
     ${lastMove()}
     <div class="row seatrow">
-      <div class="seatbox crew ${turnCls("crew")}">${seatLine("crew")}${turnTag("crew")}${pendingTag("crew")}${first === "Crew" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
+      <div class="seatbox crew ${turnCls("crew")}">${seatLine("crew")}${turnTag("crew")}${pendingTag("crew")}${first === "Crew" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
       <div class="seatbox world ${turnCls("world")}">${seatLine("world")}${turnTag("world")}${pendingTag("world")}${first === "World" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
     </div>`;
   }
@@ -312,7 +312,7 @@
   }
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
-      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
       <label><input type="checkbox" id="prelude" checked> Open with the prelude, <i>Before the Schedule</i>: three small mysteries, two friends, one or two Nights, no points (needs rule checks; players who know the game can skip it)</label>
@@ -604,7 +604,6 @@
     { act: "deploy", label: "Deploy…", seat: "both" },
     { act: "hire", label: "Ask…", seat: "both" },
     { act: "lookIn", label: "Look In…", seat: "crew" },
-    { act: "tune", label: "Tune…", seat: "crew" },
     { act: "rest", label: "Rest…", seat: "crew" },
     { act: "callOff", label: "Call Off…", seat: "crew" },
     { act: "steer", label: "Steer…", seat: "world" },
@@ -655,7 +654,7 @@
       h += st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : "";
       if (crew) {
         const routes = st ? row.stages[st].map((x) => dlgBtn(`Challenge route ${x.route}…`, "challenge", { route: x.route }, "primary")).join(" ") : "";
-        h += `<div class="actbar">${routes} ${isPrelude() ? "" : `${dlgBtn("Work an anchor…", "anchor")} `}${dlgBtn("Regroup…", "regroup")} ${isPrelude() ? "" : `${dlgBtn("Look In…", "nlook")} `}${dlgBtn("Withdraw…", "withdraw")}</div>`;
+        h += `<div class="actbar">${routes} ${isPrelude() ? "" : `${dlgBtn("Work an anchor…", "anchor")} `}${isPrelude() ? "" : `${dlgBtn("Look In…", "nlook")} `}${dlgBtn("Withdraw…", "withdraw")}</div>`;
       } else h += '<p class="soft">The crew acts on each cue.</p>';
       return h;
     }
@@ -739,7 +738,6 @@
       const figs = [...zoneArr(`p:${target}:power`), ...zoneArr(`p:${target}:support`)].map(P).filter((q) => q && !q.hidden && (q.faceUp || q.revealed) && (q.kind === "specialist" || q.kind === "power" || typeOf(q) === "Power"));
       return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up power or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
     }
-    if (key === "regroup") return formDialog("Regroup", `<p>Spends 1 cue. A committed friend gains 1 effort, up to 2 (1 if fatigued).</p>${sel("g-f", "Friend", pieceOpts(party))}${cueReplyFields("Regroup")}${sel("g-o", "Other friend (I'll Take the Phone)", pieceOpts(party, "(none)"))}`, (d) => ({ type: "nightRegroup", friend: val(d, "g-f"), other: val(d, "g-o") || null, ...cueReplyValues(d) }));
     if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
     if (key === "nlook") return lookInDialog(true);
     if (key === "intervene") return interveneDialog();
@@ -749,8 +747,9 @@
       return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
+        ${sel("g-rf", "Friend it names (I'll Take the Phone, Tea Before the Bus)", pieceOpts((n?.party || []).map(P).filter(Boolean), "(none)"))}
         <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
-        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), note: val(d, "g-note") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => showText(d, "g-card", "g-ct") });
     }
     if (key === "allocate") return allocateDialog();
   }
@@ -782,7 +781,8 @@
     // Mirrors server/rules.mjs replyWindowProblem: hides Replies whose printed window doesn't fit this attempt.
   function replyWindowProblem(text, at, n, prog) {
     const t = String(text || ""), stageName = at.kind === "stage" ? at.stage : null, securing = (prog?.counters?.stage ?? 0) === 2;
-    if (/^Reply to (Look In|Regroup)/.test(t)) return "cue";
+    if (/^Reply to Look In/.test(t)) return "cue";
+    if (/^Reply to a Challenge/.test(t) && at.kind !== "stage") return "stage only";
     if (/^Reply to an intervention/.test(t) && !at.intervention) return "no intervention";
     if (/During Securing only/.test(t) && !securing) return "Securing only";
     if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t) && (!["Undertaking", "Securing"].includes(stageName) || !at.intervention?.changes?.length)) return "window";
@@ -791,7 +791,7 @@
     if (/after an earlier stage attempt this Night ended without clearing/.test(t) && !n.failedEarlier) return "needs an earlier failure";
     return null;
   }
-  // Replies whose timing is Regroup or Look In (C15, C16, C24) are played with the cue, before it resolves.
+  // Replies whose timing is Look In (C15) are played with the cue, before it resolves.
   function cueReplies(on) { return Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "card" && p.owner === "crew" && (p.zone === "hand:crew" || p.zone === `p:${state.rules?.night?.target}:plans`) && new RegExp(`^Reply to ${on}`).test(DATA.deckCards[p.ref]?.text || "")); }
   function cueReplyFields(on) { const rs = cueReplies(on); return rs.length ? `${sel("g-r", `Reply to ${on} (optional)`, pieceOpts(rs, "(none)"))}<label>Reply note <input id="g-rn" placeholder="e.g. the named Plan"></label>` : ""; }
   function cueReplyValues(d) { const r = d.querySelector("#g-r")?.value; return r ? { reply: r, replyNote: d.querySelector("#g-rn")?.value || undefined } : {}; }
@@ -836,7 +836,7 @@
       <div class="g-row"><span class="g-lab">Leader: ${esc(nameOf(leader))}</span><select id="g-lc">${capOpts(onRoute(clientCaps(leader)))}</select></div>
       <div class="g-row"><span class="g-lab">Assistant</span><select id="g-as">${pieceOpts(others, "(none)")}</select><select id="g-ac"></select></div>
       <div class="g-row"><span class="g-lab">External source</span><select id="g-ex">${pieceOpts(ext, "(none)")}</select><select id="g-ec"></select></div>
-      ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: Fatigue, +1") + opt("signal:leader", "1 signal reserve: +1 to the leader's Signal") + opt("signal:assistant", "1 signal reserve: +1 to the assistant's Signal"))}
+      ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: Fatigue, +1"))}
       ${at.reply?.fix ? sel("g-fix", `Capability fixed by ${esc(nameOf(P(at.reply.card)))}`, opt("", "(none)") + at.clauses.map((c) => opt(c.cap, c.cap)).join("")) : ""}
       <div class="g-preview" id="g-prev"></div>`,
       (d) => {
@@ -886,8 +886,7 @@
         return D("Ask a helper", `${sel("g-h", "Holding", pieceOpts(hs))}${textBox("g-ht")}${sel("g-cap", "Club Volunteer's capability (H18 only)", ALL_CAPS.map((c) => opt(c, c)).join(""))}${priceField()}`, (d) => withPrice(d, { holding: val(d, "g-h"), cap: val(d, "g-cap") }), { wire: (d) => showText(d, "g-h", "g-ht") });
       }
       case "lookIn": return lookInDialog(false);
-      case "tune": return D("Tune", `<p>Pay 2 Supplies and 1 effort from a friend with Signal: +1 signal reserve (cap 3).</p>${sel("g-f", "Friend", pieceOpts(friends.filter((f) => clientCaps(f).Signal)))}${priceField(2)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
-      case "rest": return D("Rest", `<p>Pay 1 Supply: restore 1 effort to a friend, up to 2.</p>${sel("g-f", "Friend", pieceOpts(friends))}${priceField(1)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
+      case "rest": return D("Rest", `<p>Pay 1 Supply: restore 1 effort to a friend, up to 3.</p>${sel("g-f", "Friend", pieceOpts(friends))}${priceField(1)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
       case "callOff": {
         const ts = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (p.kind === "specialist" || p.kind === "helper" || p.hiddenKind === "specialist" || (p.kind === "card" && typeOf(p) === "Attachment")));
         return D("Call Off", `<p>Pay 3 Supplies and 1 effort: remove a World specialist, helper or attachment anywhere, standby included.</p>${sel("g-f", "Friend paying effort", pieceOpts(friends.filter((f) => (f.counters.effort || 0) >= 1)))}${sel("g-t", "Target", pieceOpts(ts))}${priceField(3)}`, (d) => withPrice(d, { friend: val(d, "g-f"), target: val(d, "g-t") }));

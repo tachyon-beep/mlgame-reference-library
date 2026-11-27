@@ -1,6 +1,6 @@
 # Shuffled two-seat deal
 
-**Historical deal, before r5.** The C29 upgrade on Day 2 and the improved Indexer on Night 4 belonged to the previous rules. Days 1 and 4 also use the original 2-Supply prices for C28 and C27. This record preserves the actual plays and score.
+**Historical deal, before r5.** The C29 upgrade on Day 2 and the improved Indexer on Night 4 belonged to the previous rules. Days 1 and 4 also use the original 2-Supply prices for C28 and C27. This record preserves the actual plays and score. It also predates the 27 November engine update: friends here have 2 printed effort, the crew holds a signal reserve, and Regroup is still a Night action. None of those exist now.
 
 This rules desk test uses the 24 November 2026 baseline and the Bellweather IDs. One reviewer chose actions for both seats with access to the full state. The draw and reveal log identifies the information each seat would have in a live game. Crew and Channel drew through the same ordinary setup and played to a 10–10 draw at the sixth Aftermath. This checks specific rule interactions and scoring, with human play experience still to be observed.
 

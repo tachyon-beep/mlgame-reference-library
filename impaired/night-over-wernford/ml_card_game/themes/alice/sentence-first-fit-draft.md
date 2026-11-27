@@ -2,6 +2,8 @@
 
 **Status:** internal working draft, 24 November 2026. Working title from the Queen's line, "Sentence first—verdict afterwards."
 
+**Engine update, 27 November 2026.** The shared engine cut Vis and Distil, cut the Night Regroup action, and raised printed effort from 2 to 3 (Dawn and Rest restore up to 3). Rows below for those pieces are marked as cut, and the two Retorts that answered Regroup now answer an Attempt. Any theme those pieces carried needs a new home, such as a pocket item.
+
 **Purpose.** This draft maps every rule, card and concept of the 24 November Wernford playtest cut onto Lewis Carroll's *Alice's Adventures in Wonderland* (1865), with Tenniel's illustrations as printed in the documented 1885 edition. It changes **no** mechanics. Every number, window, cost and timing matches the Wernford cut, which stays the source of truth for rules detail. The question it answers is whether the fiction fits the rules we already have. Does every mechanical object have a sensible reading in Wonderland, and does the fiction demand any major system the rules lack? The [fit check](#fit-check) at the end gives the answer.
 
 **Sources and licensing.** Names and quotations come from Carroll's 1865 text, which is in the public domain. Nothing here comes from Disney or from *Through the Looking-Glass*. The rules are summarised in original words, though some short functional phrases inevitably track the Wernford text. Reword those before release. The "Maps to" columns name Wernford cards so a reviewer can check the mapping. That is internal analysis: remove those columns before any release, because Wernford's text is CC BY-SA. Mechanics are not copyrightable. [LICENSING.md](../../LICENSING.md)
@@ -48,9 +50,9 @@ Every Wernford term has exactly one Alice name. Rules not listed here keep their
 | Wernford | Alice | Note |
 |---|---|---|
 | Supplies (start 5, +3 at Dawn, max 12) | **Comfits** | The caucus-race prizes |
-| Vis (Troupe, start 2, max 3) | **Riddles** | The Hatter's stock-in-trade; only boosts Nonsense |
+| ~~Vis (Troupe, start 2, max 3)~~ *(cut)* | **Riddles** | The Hatter's stock-in-trade; only boosts Nonsense |
 | Intel (0–2 per Situation) | **Hints** | |
-| Effort (0–2) | **Pluck** | |
+| Effort (0–3) | **Pluck** | |
 | Fatigue | **Sleepy** (clears at Dawn) | Alice dozing on the bank |
 | Day actions (4) | **Turns** (4) | |
 | Responses (World, 3 per Night) | **Outbursts** (3) | Each Interruption uses one |
@@ -75,7 +77,7 @@ Every Wernford term has exactly one Alice name. Rules not listed here keep their
 | Route A/B, hard route ◆, tight | Same words |
 | Challenge / leader / assistant / external source | **Attempt** / **lead** / **second** / **the pocket slot** |
 | Push | **Try Very Hard** (become Sleepy, +1) |
-| Vis boost | **Ask a Riddle** (+1 Nonsense) |
+| ~~Vis boost~~ *(cut)* | **Ask a Riddle** (+1 Nonsense) |
 | Concede a clause | **Let It Go** |
 | Clean | Clean |
 | Intervention / Reply | **Interruption / Retort** |
@@ -95,10 +97,10 @@ Every Wernford term has exactly one Alice name. Rules not listed here keep their
 | Wernford | Alice | Wernford | Alice |
 |---|---|---|---|
 | Reconnoitre | **Peek** | Steer | **Adjourn** |
-| Distil | **Think Up a Riddle** | Introduce a Situation | **Start Something** |
+| ~~Distil~~ *(cut)* | **Think Up a Riddle** | Introduce a Situation | **Start Something** |
 | Rest | **Nap** | Relocate | **Move** |
 | Disperse | **Shoo** | Contain | **Soothe** |
-| Regroup | **Catch Your Breath** | Demobilise | **Dismiss** |
+| ~~Regroup~~ *(cut)* | **Catch Your Breath** | Demobilise | **Dismiss** |
 | Work an anchor | **Find the Soft Spot** | Recruit | **Fetch a Figure** |
 | Withdraw | **Back Out** | Seal | **Strike Out** |
 | Prepare / Reclaim | **Up the Sleeve / Take It Back** | Hire | **Call On** |
@@ -152,7 +154,7 @@ Each paragraph names the Wernford chapter it summarises. Where this summary is s
 
 When **the Clock Strikes**, after the first chapter: every Muddle drifts one step toward Sentence, the queue refills the table to five (Wonderland picks one of the next two each time), new arrivals come in, and anyone off-stage may reappear. Then, every chapter: reset, the Company's crew regain pluck, both sides take 3 comfits, draw a card and get four Turns. In **Wandering**, players alternate Turns (Wonderland first on odd chapters). Shared actions: take 2 comfits, draw, put a Notion up the sleeve at a Muddle, take one back, play a daytime Notion, set out a pocket thing, Personage or pinned card, Call On a House. The Company may also Peek, Think Up a Riddle, Nap or Shoo. Wonderland may also Adjourn (once a day, 1 comfit, one Muddle back one step), Start Something, Move, Soothe, Dismiss, Fetch a Figure (only where it has a House), and Strike Out. At **The Door**, both sides discard to 7, the Company may spend Hints, and then picks one Muddle and up to three crew with pluck to go through, carrying up to two pocket things or Helpers, or stays at the Riverbank. Wonderland takes its three Outbursts either way.
 
-**Through the Door (ch. 4).** The Rabbit's watch has six minutes. Each minute the Company takes one action: an Attempt, Peek, Catch Your Breath, Find the Soft Spot, or Back Out. Stages go in order: Find the Way, then Make Sense of It, then Put It Right. Putting It Right ends the adventure at once: Set Right if nothing was Let Go, Muddled Through if anything was. Backing Out ends it; one crew member becomes Sleepy. If the minutes run out first, it is **Late!**: everyone who went through becomes Sleepy, carried Helpers are lost, and Wonderland records a point. On each Attempt or soft-spot try, Wonderland may make one Interruption, and then the Company may make one Retort. Peeking and catching your breath allow only a Retort. Backing Out allows neither. Interruption prices: a Personage costs 2 comfits, or 1 comfit plus 1 Temper; a Figure costs its printed price; a local Helper costs 1; a Notion up the sleeve is free; a Notion from hand costs its price plus 1, once a Night. Every Interruption also uses one of the three Outbursts.
+**Through the Door (ch. 4).** The Rabbit's watch has six minutes. Each minute the Company takes one action: an Attempt, Peek, Find the Soft Spot, or Back Out. Stages go in order: Find the Way, then Make Sense of It, then Put It Right. Putting It Right ends the adventure at once: Set Right if nothing was Let Go, Muddled Through if anything was. Backing Out ends it; one crew member becomes Sleepy. If the minutes run out first, it is **Late!**: everyone who went through becomes Sleepy, carried Helpers are lost, and Wonderland records a point. On each Attempt or soft-spot try, Wonderland may make one Interruption, and then the Company may make one Retort. Peeking and catching your breath allow only a Retort. Backing Out allows neither. Interruption prices: a Personage costs 2 comfits, or 1 comfit plus 1 Temper; a Figure costs its printed price; a local Helper costs 1; a Notion up the sleeve is free; a Notion from hand costs its price plus 1, once a Night. Every Interruption also uses one of the three Outbursts.
 
 **Attempts (ch. 5).** Name the route and a lead, spend Hints if you like, take Wonderland's Interruption, make your Retort, then commit your sources and check. Sources: the lead (who spends 1 pluck and may contribute nothing), at most one second (who spends 1 pluck and must contribute), at most one thing in the pocket slot (a carried pocket thing or Helper, or the Notion played as a Retort), and at most one boost (Try Very Hard, or Ask a Riddle for +1 Nonsense). Each source gives one capability to one clause. If clauses are still unmet, either **Let Them Go** (Wonderland records a point per clause, the stage clears and the adventure is now muddling) or fail and try again with another minute. Wonderland's ways of saying no: Insist (step 4), restriction (step 5), Ignored (step 7), Turned Away (step 4), Overruled (step 5), Talk Sense (step 6), Shushed (step 4). Only *Silence in the Court!* Shushes, and only a crew member other than the lead, or an unused carried item, that offers a matching capability.
 
@@ -178,12 +180,12 @@ Six crew in a ring. Each crew member's second capability is the next one's first
 
 | Crew | Type | Capabilities | Keyword | Pluck | Maps to |
 |---|---|---|---|---:|---|
-| **The Hatter** | Personage | Nonsense 2, Lessons 1 | Mad | 2 | Aelia |
-| **The Caterpillar** | Figure | Lessons 2, Size 1 | — | 2 | Tomas |
-| **Alice** | Figure | Size 2, Manners 1 | — | 2 | Bran |
-| **The White Rabbit** | Figure | Manners 2, Hiding 1 | — | 2 | Caterina |
-| **The Cheshire Cat** | Figure | Hiding 2, Keys 1 | — | 2 | Martin |
-| **Bill the Lizard** | Figure | Keys 2, Nonsense 1 | — | 2 | Ysabel |
+| **The Hatter** | Personage | Nonsense 2, Lessons 1 | Mad | 3 | Aelia |
+| **The Caterpillar** | Figure | Lessons 2, Size 1 | — | 3 | Tomas |
+| **Alice** | Figure | Size 2, Manners 1 | — | 3 | Bran |
+| **The White Rabbit** | Figure | Manners 2, Hiding 1 | — | 3 | Caterina |
+| **The Cheshire Cat** | Figure | Hiding 2, Keys 1 | — | 3 | Martin |
+| **Bill the Lizard** | Figure | Keys 2, Nonsense 1 | — | 3 | Ysabel |
 
 Ring: Hatter → Caterpillar → Alice → White Rabbit → Cheshire Cat → Bill → Hatter.
 
@@ -215,11 +217,11 @@ Ring: Hatter → Caterpillar → Alice → White Rabbit → Cheshire Cat → Bil
 | **"Read the Label First"** | 1 | Retort at Find the Way or a soft spot | Lessons 2 | Measure Twice, Descend Once |
 | **"Try the Key in Another Door"** | 1 | Retort, after an earlier stage attempt this adventure failed to clear | Keys 2 or Lessons 2 | What the Rubble Revealed |
 | **"Peering Over a Juror's Slate"** ×2 | 1 | Retort to a Peek for a Hint | Also reveal one Notion up the sleeve there | Names Written Before Nightfall |
-| **"Change Places!"** | 1 | Retort to Catch Your Breath | A second crew member also regains 1 pluck | Take My Place at the Winch |
+| **"Change Places!"** | 1 | Retort to an Attempt | A committed crew member other than the lead regains 1 pluck | Take My Place at the Winch |
 | **"An Invitation to Tea"** ×2 | 3 | Daytime | Gain one of six listed Houses at the Riverbank | Invitations to Unlikely Suppers |
 | **"Read the Verses Again"** | 1 | Daytime | Draw three, discard one | Read the Whole Dispatch |
 | **"The Cat Saw Both Ways"** | 2 | Daytime | Reveal one face-down item at each of two Muddles | Word from Both Banks |
-| **"A Pinch to Keep Awake"** | 1 | Retort to Catch Your Breath by a Sleepy crew member | Clear Sleepy first | A Rest Before Dawn |
+| **"A Pinch to Keep Awake"** | 1 | Retort to an Attempt | Clear one committed crew member's Sleepy; they may push this Attempt | A Rest Before Dawn |
 | **"Ask the Way Politely"** | 1 | Retort to an attempt or soft spot | Hiding 1 or Manners 1 | Somebody Knows the Way |
 | **"The Puppy's Thistle-Patch"** ×2 | 2 | Daytime | Create that House, or enhance it (+1 Size, or add Hiding 1) | Greybank's Gatehouse |
 | **"The Lobster Quadrille"** ×2 | 2 | Daytime | Create that House, or enhance it (+1 Size, or add Manners 1) | The Mercenary Hall |

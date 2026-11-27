@@ -11,7 +11,7 @@ You can hear Vee ringing the bell on her newly fixed bike through the studio ret
 | Travis | Privacy 2, Wiring 1 | He can hear when the open return is still picking up the room. |
 | Mara | Signal 2, Memory 1 | The Host still answers when she calls the old number. |
 
-Start at 2 effort each. **Isolated recorder** supplies Privacy 2 once per Night. **Transfer cart** supplies Hands 2 once per Night. Choose carried kit at Dusk. You can bring the cart to the studio. Someone still has to get the sets and cables off the repair bench.
+Start at 3 effort each. **Isolated recorder** supplies Privacy 2 once per Night. **Transfer cart** supplies Hands 2 once per Night. Choose carried kit at Dusk. You can bring the cart to the studio. Someone still has to get the sets and cables off the repair bench.
 
 **Private hand • The Spare Return.** One copy. Pay 2 Supplies as your Reply to cancel any one intervention. The World keeps its costs and used marker; you can still allocate a tool. Discard this slip after use. Start with 5 Supplies. No other hand cards tonight.
 

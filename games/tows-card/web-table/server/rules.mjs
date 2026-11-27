@@ -14,7 +14,7 @@ export class RuleError extends Error {
 
 const CAPS = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"];
 const CAP_RE = /\b(Wiring|Privacy|Voice|Hands|Memory|Signal) (\d)\b/g;
-const SUPPLY_CAP = 12, SIGNAL_CAP = 3, HAND_LIMIT = 7, PLAN_LIMIT = 3, NOTES_CAP = 2;
+const SUPPLY_CAP = 12, EFFORT_CAP = 3, HAND_LIMIT = 7, PLAN_LIMIT = 3, NOTES_CAP = 2;
 const HOME_LIMITS = { "home:holdings": 4, "home:helpers": 3 };
 const other = (seat) => (seat === "crew" ? "world" : "crew");
 const firstSeat = (cycle) => (cycle % 2 === 1 ? "world" : "crew");
@@ -106,7 +106,6 @@ export function checkFree(s, data, seat, a) {
   if (a.type === "player") {
     const t = s.players[a.seat]; const nv = a.value != null ? +a.value : (t?.[a.key] || 0) + (+a.delta || 0);
     if (a.key === "supplies" && nv > SUPPLY_CAP) v.push(`Supplies are capped at ${SUPPLY_CAP}.`);
-    if (a.key === "signal" && nv > SIGNAL_CAP) v.push(`Signal reserve is capped at ${SIGNAL_CAP}.`);
   }
   if (a.type === "counter" && p?.kind === "programme" && a.key === "notes") { const nv = a.value != null ? +a.value : (p.counters.notes || 0) + (+a.delta || 0); if (nv > NOTES_CAP) v.push(`Notes at a program are capped at ${NOTES_CAP}.`); }
   if (a.type === "draw" && a.seat && a.seat !== seat) v.push("Draw for your own seat.");
@@ -154,7 +153,7 @@ export function enterPhase(s, data, phase) {
 
 // ---------- guided actions ----------
 export const RULE_ACTIONS = new Set(["preludeHelper", "preludeDawn", "preludeResidue", "dawnAdvance", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
-  "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightRegroup", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
+  "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
 
 export function applyRule(s, data, seat, a) {
   const v = []; // rule problems: block unless overridden
@@ -413,16 +412,22 @@ export function applyRule(s, data, seat, a) {
         at.clauses = at.base.map((c) => ({ ...c })); at.suppress = []; at.blockAssist = [];
       }
       if (a.changes?.length) { applyChanges(at, a.changes, v); at.replyChanges = a.changes; }
+      // C16 restores 1 effort to a committed friend who is not leading; C24 removes a committed friend's Fatigue.
+      const helped = (card.ref === "C16" || card.ref === "C24") ? P(a.friend) : null;
+      if (card.ref === "C16") need(helped && n.party.includes(helped.pid) && helped.pid !== at.leader, "Name a committed friend who is not leading.");
+      if (card.ref === "C24") need(helped && n.party.includes(helped.pid) && helped.counters.fatigue, "Name a committed friend with Fatigue.");
       // A contribution Reply must offer a capability on the route, counting pending changes, even if it isn't allocated.
       if (Object.keys(caps).length && !Object.keys(caps).some((c) => at.clauses.some((x) => x.cap === c))) v.push(`${name(card)} offers ${Object.keys(caps).join(" or ")}, which isn't on the route.`);
       const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
       spend(s, "crew", price);
       card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
+      if (card.ref === "C16") { helped.counters.effort = Math.max(helped.counters.effort || 0, Math.min(EFFORT_CAP, (helped.counters.effort || 0) + 1)); out.summary += `; ${name(helped)} restores 1 effort`; }
+      if (card.ref === "C24") { helped.counters.fatigue = 0; out.summary += `; ${name(helped)} is no longer fatigued`; }
       // C17-style Replies reserve the external slot without contributing and fix one capability at allocation.
       const rtext = data.deckCards[card.ref]?.text || "";
       const broadcast = /^Broadcast\./.test(rtext);
       if (broadcast) { n.transmissions = (n.transmissions || 0) + 1; out.summary += "; Broadcast: the crew transmits"; }
-      at.reply = { broadcast, card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || Object.keys(caps).length > 0 || /Reserve the external slot/i.test(rtext), fix: /fix one required capability/i.test(rtext) };
+      at.reply = { broadcast, card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || Object.keys(caps).length > 0 || /(Reserve|Uses) the external slot/i.test(rtext), fix: /(fix|name) one required capability/i.test(rtext) };
       at.step = "allocate";
       return out;
     }
@@ -455,25 +460,6 @@ export function applyRule(s, data, seat, a) {
       } else { summary = `failed the attempt (${gaps.map((g) => `${g.cap} short by ${g.need - g.have}`).join(", ")})`; n.failedEarlier = true; }
       const out = done({ summary });
       closeAttempt(s, data, n);
-      afterCue(s, data, n, out);
-      return out;
-    }
-    case "nightRegroup": {
-      const n = nightReady(s, v, need, seat, "crew");
-      need(!n?.attempt, "Finish the current attempt first.");
-      need(s.players.crew.cues >= 1, "No cues left.");
-      const f = P(a.friend);
-      need(n?.party.includes(f.pid), "Regroup a committed friend.");
-      const r = cueReply(s, data, a, v, need, P, name, n, "Regroup");
-      let other = null;
-      if (r?.card.ref === "C24") need(f.counters.fatigue, "Tea Before the Bus targets a fatigued friend.");
-      if (r?.card.ref === "C16") { other = P(a.other); need(other.pid !== f.pid && n.party.includes(other.pid), "Name another committed friend."); }
-      const out = done({ summary: `regrouped ${name(f)} (1 cue)${r ? r.text : ""}` });
-      s.players.crew.cues--;
-      if (r) r.apply();
-      if (r?.card.ref === "C24") f.counters.fatigue = 0;
-      const restore = (x) => { const capE = x.counters.fatigue ? 1 : 2; x.counters.effort = Math.max(x.counters.effort || 0, Math.min(capE, (x.counters.effort || 0) + 1)); };
-      restore(f); if (other) restore(other);
       afterCue(s, data, n, out);
       return out;
     }
@@ -521,10 +507,10 @@ export function applyRule(s, data, seat, a) {
       if (night === 1) need(s.meta.prelude.placed >= 2, "The World places two more helpers first.");
       const notes = [];
       if (night === 2) for (const p of live(s)) if (data.programmes[p.ref]?.size === "Prelude" && p.counters.dial < 1) { p.counters.dial = 1; notes.push(`${name(p)} moves to II`); }
-      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (fatigued friends gain none), Fatigue cleared. No Day in the prelude` });
+      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 3 (fatigued friends gain none), Fatigue cleared. No Day in the prelude` });
       for (const p of Object.values(s.pieces)) {
         if (p.kind === "helper") p.counters.used = 0;
-        if (p.kind === "friend") { if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 2); p.counters.fatigue = 0; p.counters.stun = 0; }
+        if (p.kind === "friend") { if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, EFFORT_CAP); p.counters.fatigue = 0; p.counters.stun = 0; }
       }
       s.meta.phase = "Dusk"; out.summary += enterPhase(s, data, "Dusk");
       return out;
@@ -644,13 +630,13 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     need(caps[c.cap] > 0, `${name(c.p)} has no ${c.cap}.`);
     need(at.clauses.some((x) => x.cap === c.cap), `${c.cap} is not on the route.`);
   }
-  // Boost: a fresh contributing friend takes Fatigue for +1, or 1 signal reserve for +1 to a friend's Signal.
+  // Boost: a fresh contributing friend takes Fatigue for +1.
   let boost = null;
   if (a.boost?.kind) {
     const b = contribs.find((c) => c.source === a.boost.friend && c.p.kind === "friend");
     need(b, "Boost a contributing friend.");
     if (b && a.boost.kind === "fatigue") need(!b.p.counters.fatigue, `${name(b.p)} is already fatigued, so can't push.`);
-    if (b && a.boost.kind === "signal") { need(b.cap === "Signal", "Signal reserve boosts a friend's Signal."); need(s.players.crew.signal >= 1, "No signal reserve left."); }
+    need(a.boost.kind === "fatigue", "The only boost is a push.");
     boost = b ? { ...a.boost, cap: b.cap } : null;
   }
   // Totals per clause. Suppressed contributions count zero.
@@ -670,14 +656,13 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   if (fixed) lines.push(`${fixed} fixed by ${name(s.pieces[at.reply.card])}`);
   const negated = at.intervention?.negate && !at.intervention.cancelled;
-  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Cut Off after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
+  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? " (boost: pushed, Fatigue)" : ""} against ${clauseText(at.clauses)}: ${negated ? "Cut Off after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
   if (v.length && !a.override) return res; // caller throws
   // Pay: leader 1 effort, assistant 1 effort, mark the external source used, boosts.
   leader.counters.effort = Math.max(0, (leader.counters.effort || 0) - 1);
   if (assistant) assistant.counters.effort = Math.max(0, (assistant.counters.effort || 0) - 1);
   for (const c of externals) if (c.p.kind !== "card" || !isReply(data, c.p)) c.p.counters.used = 1;
   if (boost?.kind === "fatigue") s.pieces[boost.friend].counters.fatigue = 1;
-  if (boost?.kind === "signal") s.players.crew.signal--;
   if (transmitted && !negated) n.transmissions = (n.transmissions || 0) + 1;
   // H20: the first time any Last Passenger is counted in an allocation this game, record 1 World point.
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
@@ -709,7 +694,7 @@ function lookIn(s, data, a, v, need, P, name, progPid, done) {
   prog.counters.notes = Math.min(NOTES_CAP, (prog.counters.notes || 0) + 1); f.counters.effort--;
   return out;
 }
-// A Reply played to Regroup or Look In: checked and priced before the cue resolves; its text is carried out by the players.
+// A Reply played to Look In: checked and priced before the cue resolves; its text is carried out by the players.
 function cueReply(s, data, a, v, need, P, name, n, on) {
   if (!a.reply) return null;
   const card = P(a.reply);
@@ -790,7 +775,8 @@ export function replyWindowProblem(text, at, n, prog) {
   const t = String(text || "");
   const stageName = at.kind === "stage" ? at.stage : null;
   const securing = (prog?.counters.stage ?? 0) === 2;
-  if (/^Reply to (Look In|Regroup)/.test(t)) return "That Reply is played with Regroup or Look In, not on an attempt.";
+  if (/^Reply to Look In/.test(t)) return "That Reply is played with Look In, not on an attempt.";
+  if (/^Reply to a Challenge/.test(t) && at.kind !== "stage") return "That Reply answers a Challenge, not an anchor.";
   if (/^Reply to an intervention/.test(t) && !at.intervention) return "That Reply answers an intervention, and there is none.";
   if (/During Securing only/.test(t) && !securing) return "That Reply is for Securing only.";
   if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t)) {
@@ -935,23 +921,12 @@ function dayAction(s, data, seat, a, v, P, name) {
       finish(res.summary); out.revealPid = res.revealPid; out.apply = () => {};
       break;
     }
-    case "tune": {
-      crewOnly();
-      const f = P(a.friend);
-      need(f.kind === "friend" && sourceCaps(data, f).Signal > 0, "Tune with a friend who has Signal.");
-      need((f.counters.effort || 0) >= 1, `${name(f)} has no effort.`);
-      need(s.players.crew.signal < SIGNAL_CAP, `Signal reserve is capped at ${SIGNAL_CAP}.`);
-      const cost = pay(s, seat, price(2), v, "Tuning");
-      finish(`tuned with ${name(f)}: +1 signal reserve`, cost);
-      out.apply = () => { f.counters.effort--; s.players.crew.signal = Math.min(SIGNAL_CAP, s.players.crew.signal + 1); };
-      break;
-    }
     case "rest": {
       crewOnly();
       const f = P(a.friend); need(f.kind === "friend", "Rest a friend.");
       const cost = pay(s, seat, price(1), v, "Resting");
-      finish(`rested ${name(f)}: +1 effort up to 2`, cost);
-      out.apply = () => { f.counters.effort = Math.max(f.counters.effort || 0, Math.min(2, (f.counters.effort || 0) + 1)); };
+      finish(`rested ${name(f)}: +1 effort up to ${EFFORT_CAP}`, cost);
+      out.apply = () => { f.counters.effort = Math.max(f.counters.effort || 0, Math.min(EFFORT_CAP, (f.counters.effort || 0) + 1)); };
       break;
     }
     case "callOff": {
@@ -1087,7 +1062,7 @@ function runPrelude(s, data) {
   const opts = { ...(s.meta.options || {}) }; delete opts.prelude;
   setupGame(s, data, { ...opts, rules: "guided" });
   const head = plan.headStart?.ref;
-  if (head === "O1") s.players.crew.signal = 3;
+  if (head === "O1") s.meta.extraDayAction = true;
   if (head === "O2") draw(s, "crew", 1);
   if (head === "O3") s.players.crew.supplies = 7;
   if (plan.residue) s.meta.residue = true;

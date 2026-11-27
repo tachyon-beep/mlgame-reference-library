@@ -2,6 +2,8 @@
 
 **Status:** internal working draft, 25 November 2026. It supersedes neither *Sentence First* nor the *Verdict Before the Evidence* draft; it is a third take that draws on both.
 
+**Engine update, 27 November 2026.** The shared engine cut Vis and Distil, cut the Night Regroup action, and raised printed effort from 2 to 3 (Dawn and Rest restore up to 3). Rows below for those pieces are marked as cut, and the two Retorts that answered Regroup now answer an Attempt. Any theme those pieces carried needs a new home, such as a pocket item.
+
 **Purpose.** This draft reads the 24 November Wernford playtest cut through Lewis Carroll's *Alice's Adventures in Wonderland* (1865). It changes **no** mechanics: every number, window, cost and timing is the Wernford cut's, and the Wernford cut governs rules detail. What changes is the lens. The aim is that each decision a player faces in Wernford is recognisably the **same decision** here, seen as a Wonderland choice, and that the fiction on each card matches what the card does. The fit check lists where it doesn't yet. The [lens table](#the-same-decisions-through-a-new-lens) is the heart of the document; the card lists exist so the claim can be checked.
 
 **Sources and licensing.** Names and quotations come from Carroll's 1865 text, with Tenniel's illustrations as printed in the documented 1885 edition. Both are in the public domain. Nothing is taken from *Through the Looking-Glass* or from later adaptations, including Disney's. In prose, quotation marks mark Carroll's own words. Card titles in quotation marks are Carroll's words too; titles without them are the project's own. Rules are summarised in original wording, but short functional phrases inevitably track the Wernford text; reword them before any release. The "Maps to" columns name Wernford cards for review only and must be removed before release, because Wernford's text is CC BY-SA. There is no formal model of the Bounded rules yet, so nothing here claims one. [LICENSING.md](../../LICENSING.md)
@@ -101,7 +103,7 @@ Each Wernford term has one name here. The one deliberate exception is Objection 
 | Wernford | Wonderland | Note |
 |---|---|---|
 | Supplies | **Comfits** | The caucus-race prizes |
-| Vis | **Mushroom** | Each piece adds 1 to Wonder, the capability that covers changing size at will |
+| ~~Vis~~ *(cut)* | **Mushroom** | Each piece adds 1 to Wonder, the capability that covers changing size at will |
 | Intel | **Hints** | |
 | Effort | **Composure** | |
 | Fatigue | **Flustered** (clears at Dawn) | |
@@ -126,7 +128,7 @@ Each Wernford term has one name here. The one deliberate exception is Objection 
 | Approach · Undertaking · Securing | **Find the Way · Make Sense of It · Put It Right** |
 | Challenge / leader / assistant / external source | **Attempt** / **lead** / **second** / **the pocket slot** |
 | Push | **Put Your Foot Down** (become Flustered, +1) |
-| Vis boost | **Nibble the Mushroom** (+1 Wonder) |
+| ~~Vis boost~~ *(cut)* | **Nibble the Mushroom** (+1 Wonder) |
 | Requirement modifier | **Insist** |
 | Suppression / restriction / Barred | **Ignored** / restriction / **Not Allowed** |
 | Prevent / Negate | **Turned Away** / **Overruled** |
@@ -143,10 +145,10 @@ After her fall, Alice "had begun to think that very few things indeed were reall
 | Wernford | Wonderland | Wernford | Wonderland |
 |---|---|---|---|
 | Reconnoitre | **Peek** | Steer | **Adjourn** |
-| Distil | **Break Off a Piece** (of the mushroom) | Introduce | **Bring a Charge** |
+| ~~Distil~~ *(cut)* | **Break Off a Piece** (of the mushroom) | Introduce | **Bring a Charge** |
 | Rest | **Sit Down a Moment** | Relocate | **Send Elsewhere** |
 | Disperse | **Shoo** | Contain | **Soothe** |
-| Regroup | **Catch Your Breath** | Demobilise | **Excuse** |
+| ~~Regroup~~ *(cut)* | **Catch Your Breath** | Demobilise | **Excuse** |
 | Work an anchor | **Find the Soft Spot** | Recruit | **Call a Figure** |
 | Prepare / Reclaim | **Up a Sleeve / Take It Back** | Seal | **Strike Out** |
 | Hire | **Call On** | | |
@@ -202,7 +204,7 @@ Each paragraph names the Wernford rules chapter it summarises. Where the summary
 
 **The Sitting (Wernford ch. 3).** When **the list is called**, after the first Sitting, every case moves one step toward Sentence. The docket refills the table to five, with Wonderland picking one of the next two each time. Cases that moved or arrived call in their arrivals, and anything off-stage may come back. Then, every Sitting: reset, the crew recover composure, both sides take 3 comfits, draw a card and get four Turns. In **Wandering**, players alternate Turns, Wonderland first in odd Sittings. Either side may take 2 comfits, draw, put a Notion up a sleeve at a case, take one back, play a daytime Notion, set out a pocket thing, Personage or pinned card, or Call On a House. The Company may also Peek, Break Off a Piece, Sit Down a Moment, or Shoo. Wonderland may also Adjourn (once a day, 1 comfit, one case back one step), Bring a Charge, Send Elsewhere, Soothe, Excuse, Call a Figure (only at a case where it has a House), or Strike Out. When **Choosing a Door**, both sides discard to 7 and the Company may spend Hints. Then it picks one case and up to three crew with composure to go through, carrying up to two pocket things or Helpers, or stays at the Riverbank. Wonderland gets its three Objections either way.
 
-**Through the Door (Wernford ch. 4).** Each adventure has six minutes. Each minute the Company takes one action: an Attempt, Peek, Catch Your Breath, Find the Soft Spot, or Back Out. Stages go in order. Putting It Right ends the adventure at once, as Case Dismissed if nothing was Stipulated, or Settled Out of Court if anything was. Backing Out ends it and Flusters one crew member. If the minutes run out first, it is Late!: everyone who went through is Flustered, carried Helpers are lost, and Wonderland records a point. Against an Attempt or a soft-spot try, Wonderland may raise one Objection, then the Company may make one Retort. A Peek or Catch Your Breath allows only a Retort, and Backing Out allows neither. Raising an Objection costs: a Personage 2 comfits, or, at Temper 0 or 1 only, 1 comfit plus 1 Temper; a Figure its printed price; a local Helper 1; a Notion up a sleeve nothing; a Notion from hand its price plus 1, once a Night.
+**Through the Door (Wernford ch. 4).** Each adventure has six minutes. Each minute the Company takes one action: an Attempt, Peek, Find the Soft Spot, or Back Out. Stages go in order. Putting It Right ends the adventure at once, as Case Dismissed if nothing was Stipulated, or Settled Out of Court if anything was. Backing Out ends it and Flusters one crew member. If the minutes run out first, it is Late!: everyone who went through is Flustered, carried Helpers are lost, and Wonderland records a point. Against an Attempt or a soft-spot try, Wonderland may raise one Objection, then the Company may make one Retort. A Peek or Catch Your Breath allows only a Retort, and Backing Out allows neither. Raising an Objection costs: a Personage 2 comfits, or, at Temper 0 or 1 only, 1 comfit plus 1 Temper; a Figure its printed price; a local Helper 1; a Notion up a sleeve nothing; a Notion from hand its price plus 1, once a Night.
 
 **Attempts (Wernford ch. 5).** Name the route and a lead, spend Hints if you like, face the Objection, make your Retort, then commit sources and check. The sources are the lead (1 composure, may contribute nothing), at most one second (1 composure, must contribute), and at most one pocket slot (a carried pocket thing or Helper, or the Notion played as the Retort). Add at most one boost: Put Your Foot Down, or Nibble the Mushroom for +1 Wonder. Each source gives one capability to one requirement. If requirements remain, either **Stipulate** all of them, so Wonderland records a point each, the stage clears and the adventure is now settling, or fail and try again with another minute. Wonderland's objections bite at different moments: Insist and Turned Away before the Company commits, restriction and Overruled as it commits, Talk Sense and Ignored at the check. Only *Silence in the Court!* Shushes: it targets a crew member other than the lead, or an unused carried item, that could help with the route.
 
@@ -226,12 +228,12 @@ Each paragraph names the Wernford rules chapter it summarises. Where the summary
 
 | Crew | Type | Capabilities | Keyword | Composure | Maps to |
 |---|---|---|---|---:|---|
-| **Alice** | Personage | Wonder 2, Lessons 1 | Mad | 2 | Aelia |
-| **The Dodo** | Figure | Lessons 2, Boldness 1 | — | 2 | Tomas |
-| **The Gryphon** | Figure | Boldness 2, Manners 1 | — | 2 | Bran |
-| **The Mouse** | Figure | Manners 2, Hiding 1 | — | 2 | Caterina |
-| **The Cheshire Cat** | Figure | Hiding 2, Keys 1 | — | 2 | Martin |
-| **The Hatter** | Figure | Keys 2, Wonder 1 | — | 2 | Ysabel |
+| **Alice** | Personage | Wonder 2, Lessons 1 | Mad | 3 | Aelia |
+| **The Dodo** | Figure | Lessons 2, Boldness 1 | — | 3 | Tomas |
+| **The Gryphon** | Figure | Boldness 2, Manners 1 | — | 3 | Bran |
+| **The Mouse** | Figure | Manners 2, Hiding 1 | — | 3 | Caterina |
+| **The Cheshire Cat** | Figure | Hiding 2, Keys 1 | — | 3 | Martin |
+| **The Hatter** | Figure | Keys 2, Wonder 1 | — | 3 | Ysabel |
 
 Ring: Alice → Dodo → Gryphon → Mouse → Cat → Hatter → Alice. Alice and the Hatter are the two who can Break Off a Piece of the mushroom, because only crew with Wonder can.
 
@@ -263,11 +265,11 @@ Ring: Alice → Dodo → Gryphon → Mouse → Cat → Hatter → Alice. Alice a
 | **Read the Label First** | 1 | Retort while Finding the Way, or to a soft spot | Lessons 2 | Measure Twice, Descend Once |
 | **"Try the Key in Another Door"** | 1 | Retort, after an earlier stage attempt this adventure failed, was Turned Away or was Overruled (failed soft-spot tries don't count) | Keys 2 or Lessons 2 | What the Rubble Revealed |
 | **Reading the Jurors' Slates** ×2 | 1 | Retort to a Peek for a Hint | Also introduce one Notion up a sleeve there | Names Written Before Nightfall |
-| **"Change Lobsters!"** | 1 | Retort to Catch Your Breath | A second crew member also recovers 1 composure | Take My Place at the Winch |
+| **"Change Lobsters!"** | 1 | Retort to an Attempt | A committed crew member other than the lead recovers 1 composure | Take My Place at the Winch |
 | **Leave a Calling-Card** ×2 | 3 | Daytime | Gain one of six listed Houses at the Riverbank | Invitations to Unlikely Suppers |
 | **Read the Evidence** | 1 | Daytime | Draw three, discard one | Read the Whole Dispatch |
 | **That Way… and That Way** | 2 | Daytime | Introduce one face-down item at each of two cases | Word from Both Banks |
-| **A Moment on the Bank** | 1 | Retort to Catch Your Breath by a Flustered crew member | Clear Flustered first | A Rest Before Dawn |
+| **A Moment on the Bank** | 1 | Retort to an Attempt | Clear one committed crew member's Flustered; they may Speak Up this Attempt | A Rest Before Dawn |
 | **"If You Please, Sir—"** | 1 | Retort to an attempt or soft spot | Hiding 1 or Manners 1 | Somebody Knows the Way |
 | **"The Puppy's Thistle-Patch"** ×2 | 2 | Daytime | Create that House, or enhance it (+1 Boldness, or add Hiding 1) | Greybank's Gatehouse |
 | **"The Cucumber-Frame"** ×2 | 2 | Daytime | Create that House, or enhance it (+1 Boldness, or add Manners 1) | The Mercenary Hall |

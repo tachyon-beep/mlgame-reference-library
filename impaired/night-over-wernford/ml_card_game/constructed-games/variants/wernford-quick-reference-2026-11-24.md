@@ -8,7 +8,7 @@
 1. Troupe: six starting creatures, 40-card deck, Gatehouse. World: 40-card deck and reference profiles.
 2. Deal five minors at I, II, III, I, II. Shuffle the other 25; queue 13 face up, set 12 aside.
 3. Seed Custodian face up at the first II; resolve opening arrivals in deal order. World places up to three unused specialists, face up or down, within zone capacity.
-4. Both: 5 Supplies, score 0, draw five. Troupe: 2 Vis, no Fatigue. First Dawn skips drift/refill/recovery; gain 3 Supplies, draw one, raise starting creatures' effort from 0 to 2, take four Day actions. World acts first.
+4. Both: 5 Supplies, score 0, draw five. Troupe: no Fatigue. First Dawn skips drift/refill/recovery; gain 3 Supplies, draw one, raise starting creatures' effort from 0 to 3, take four Day actions. World acts first.
 
 Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#setup).
 
@@ -16,12 +16,12 @@ Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#se
 
 **[DAY](night-over-wernford-playtest-2026-11-24.md#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
 - Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
-- Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1); Disperse specialist/grog/attachment (3 +1 effort).
+- Troupe: Reconnoitre (1 effort); Rest (1); Disperse specialist/grog/attachment (3 +1 effort).
 - World: Steer (base 1, back only, once daily; no arrival); [Seal](night-over-wernford-playtest-2026-11-24.md#seals) (free; unsealed stage, other route open); Introduce (1); Recruit (2, holding required); Relocate (power 2/specialist printed); Contain (1; power with Strain, including reserve, −2); Demobilise (1; power with Strain at 0, including reserve).
 
 **DUSK:** discard to seven; Intel reveal; choose target, 1–3 people with available effort and up to two carried tools/grogs, or decline. World gets three responses. Night has six beats.
 
-**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then one optional Reply. Its printed window and conditions must match the action. Reconnoitre/Regroup: Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
+**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then one optional Reply. Its printed window and conditions must match the action. Reconnoitre: Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
 
 **[CHALLENGE](night-over-wernford-playtest-2026-11-24.md#the-challenge-step-by-step)**
 1. Declare route or printed anchor of a revealed World power or specialist, leader and reserved effort. Intel reveal.

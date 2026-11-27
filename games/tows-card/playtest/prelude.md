@@ -11,13 +11,13 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 1. Read O0 Sign-On aloud.
 2. Put O1, O2 and O3 face up at I. Give each its arrival: one helper of its faction.
 3. The World places two more helpers, face up, at one opener or split across two. Each is that opener's faction helper.
-4. The World takes 3 prelude Supplies. The crew takes 2 signal reserve and no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
+4. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
 
 **Each prelude Night** runs Dawn, Dusk, Night and Aftermath. Skip the Day.
 
-- **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 2. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
+- **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits exactly two friends to one opener, or declines. The World gets three responses.
-- **Night.** Six cues. The crew can Challenge, Regroup or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
+- **Night.** Six cues. The crew can Challenge or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
 
 **The prelude ends** at the Aftermath of the first Night in which the crew Secures or Salvages an opener. Otherwise it ends at the Aftermath of the second Night.
@@ -25,7 +25,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 1. Read the outcome of the opener the crew finished, if any: Secured or Salvaged.
 2. **If the crew Secured an opener,** read *Left behind* on each of the others. The crew takes the Secured opener's **Head start**.
 3. **If the crew Secured none,** read *World conclusion* on every opener it did not Salvage. The World takes the **residue**.
-4. Read the closing text aloud. Clear all prelude Supplies, effort, Fatigue and helpers. Reset signal reserve to 2. Put the openers away.
+4. Read the closing text aloud. Clear all prelude Supplies, effort, Fatigue and helpers. Put the openers away.
 
 **Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the five opening programs at that program, within its room. It follows the ordinary helper rules.
 
@@ -53,7 +53,7 @@ At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lan
 
 **Opener.** **Desk:** The Call-In Line · F4.
 
-**Arrivals:** I: F4 helper. **Head start if Secured:** the crew starts the match with 3 signal reserve.
+**Arrivals:** I: F4 helper. **Head start if Secured:** the crew takes one extra Day action on the first Day.
 
 | Position | Approach: call it back | Undertaking: trace the line | Securing: the call-in board |
 |---|---|---|---|

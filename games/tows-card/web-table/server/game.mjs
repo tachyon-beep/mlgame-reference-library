@@ -23,7 +23,7 @@ export function newState(roomId) {
     seats: { crew: null, world: null },
     meta: { cycle: 0, phase: "Setup", options: {}, ended: null, nextCreation: 1, nextMarker: 1 },
     players: {
-      crew: { score: 0, supplies: 0, signal: 0, dayActions: 0, cues: 0 },
+      crew: { score: 0, supplies: 0, dayActions: 0, cues: 0 },
       world: { score: 0, supplies: 0, dayActions: 0, responses: 0, steer: 0 },
     },
     pieces: {}, zones: {}, surveys: {},
@@ -124,7 +124,6 @@ export function setupGame(s, data, options = {}) {
     s.players[seat].supplies = 5;
     draw(s, seat, 5);
   }
-  s.players.crew.signal = 2;
   enterPhase(s, data, "Dawn");
   return notes;
 }
@@ -140,7 +139,7 @@ function setupPreludeBoard(s, data) {
     notes.push(...arrive(s, data, pid, 0));
   }
   for (const f of data.friends) create(s, { kind: "friend", ref: f.id, owner: "crew", counters: { effort: 0, fatigue: 0, stun: 0 } }, "home:friends");
-  s.players.world.supplies = 3; s.players.crew.supplies = 0; s.players.crew.signal = 2;
+  s.players.world.supplies = 3; s.players.crew.supplies = 0;
   enterPhase(s, data, "Dawn");
   return ["Before the Schedule: read O0 Sign-On aloud", ...notes];
 }
@@ -351,17 +350,18 @@ function applyInner(s, data, seat, a) {
         if (p.kind === "friend") {
           p.counters.stun = 0;
           // A fatigued friend gains no effort at Dawn. Then all Fatigue clears.
-          if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 2);
+          if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 3);
           p.counters.fatigue = 0;
         }
       }
       const drawn = {};
       for (const seat2 of SEATS) {
         const t = s.players[seat2];
-        t.supplies = Math.min(12, t.supplies + 3); t.dayActions = 4; drawn[seat2] = draw(s, seat2, 1);
+        t.supplies = Math.min(12, t.supplies + 3); t.dayActions = 4;
+        // Prelude head start O1: one extra Day action on the first Day.
+        if (seat2 === "crew" && s.meta.extraDayAction) { t.dayActions = 5; delete s.meta.extraDayAction; } drawn[seat2] = draw(s, seat2, 1);
       }
       s.players.world.steer = 0;
-      s.players.crew.signal = Math.min(3, s.players.crew.signal);
       let next = "";
       if (guided(s) && s.meta.phase === "Dawn") { if (s.dawn) s.dawn.upkeep = true; s.meta.phase = "Day"; next = `. The Day begins${enterPhase(s, data, "Day")}`; }
       return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Called Away; effort raised (none for fatigued friends); Fatigue cleared; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };

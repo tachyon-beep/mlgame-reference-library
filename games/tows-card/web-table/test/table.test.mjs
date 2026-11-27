@@ -46,7 +46,7 @@ test("two seats play on one table", async () => {
   assert.equal(s.zones["hand:crew"].length, 5);
   assert.equal(s.zones["deck:crew"].count, 35);
   assert.equal(s.players.crew.supplies, 5);
-  assert.equal(s.players.crew.signal, 2);
+  assert.equal(s.players.crew.signal, undefined);
   // Archivist at the second programme.
   const second = s.zones.board[1];
   assert.equal(s.pieces[s.zones[`p:${second}:power`][0]].ref, "X00");
@@ -93,7 +93,7 @@ test("two seats play on one table", async () => {
   await world.act({ type: "dawnUpkeep" });
   assert.equal(world.state.players.world.supplies, 8);
   assert.equal(crew.state.zones["hand:crew"].length, 6);
-  assert.equal(crew.state.pieces[heather].counters.effort, 2);
+  assert.equal(crew.state.pieces[heather].counters.effort, 3);
   await crew.act({ type: "draw", seat: "crew", n: 1 });
   assert.equal(crew.state.zones["hand:crew"].length, 7);
   // Depart: World concludes the target, points scored, Plan becomes unbound, helpers vanish.

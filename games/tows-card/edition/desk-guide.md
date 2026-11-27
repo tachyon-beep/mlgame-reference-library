@@ -28,7 +28,7 @@ Read down the first column, oldest program first. Read across a row to find the 
 | P25 The Weather Desk | I | — | — | #1, face down |
 | P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Sign-Off Announcer |
 
-On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. The crew has 2 signal reserve. Hidden hands, unseen programs and the identity under #1 stay private.
+On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. Hidden hands, unseen programs and the identity under #1 stay private.
 
 **Try a read before the World acts.** P08 has no Hold. Its funding panel can still pay Supplies this Aftermath. X00 at P18 cannot intervene at P25. If the World prepares twice at the Weather Desk, both markers are visible when the crew decides whether to go there. This game can produce a quiet Night precisely because the crew saw the station preparing elsewhere.
 
@@ -49,7 +49,7 @@ A special can have two outgoing pictures. On Vee’s spare feed her classmates s
 
 ## The last cue • read the score ledger
 
-At the start of Night 6 the crew led 8–7. The World had kept the Outside-Broadcast Cart at the tape since the previous Day. Its stronger addition still applied. The crew needed Nadia on two Hands checks and Devon on two Memory checks. By cue three both were exhausted and tired. Regroup and a Reply brought each back to one effort. There was time for Securing on cue four. Follow the actual calls in *Rulings from an ordinary deal*.
+At the start of Night 6 the crew led 8–7. The World had kept the Outside-Broadcast Cart at the tape since the previous Day. Its stronger addition still applied. The crew needed Nadia on two Hands checks and Devon on two Memory checks. By cue three both had pushed and Nadia was out of effort. On Securing, a Reply gave Nadia back one effort so she could assist. Follow the actual calls in *Rulings from an ordinary deal*.
 
 | End-of-Night ledger | Crew | World |
 |---|---:|---:|

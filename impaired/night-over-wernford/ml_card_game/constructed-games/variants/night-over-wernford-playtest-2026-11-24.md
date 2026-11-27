@@ -62,7 +62,7 @@ The game is played over at most **ten cycles**. Each cycle is a day and a night 
 
 **3. Dusk: commit.** The Troupe chooses one Situation, sends 1–3 people with effort and carries up to two tools or grogs. It can also stay home.
 
-**4. Night: the job.** The crew has **six beats** to clear three stages: **Approach**, **Undertaking** and **Securing**. Each Challenge or anchor attempt permits **one World intervention**, then **one Troupe Reply**. A Reply’s printed window and conditions must match the action. Reconnoitre and Regroup allow only a Reply. Withdraw allows neither.
+**4. Night: the job.** The crew has **six beats** to clear three stages: **Approach**, **Undertaking** and **Securing**. Each Challenge or anchor attempt permits **one World intervention**, then **one Troupe Reply**. A Reply’s printed window and conditions must match the action. Reconnoitre allows only a Reply. Withdraw allows neither.
 
 **5. Aftermath: settle up.** A job done cleanly is **Secured** and earns its printed award, plus 1 for every route the World sealed there. The World collects printed conclusion awards and eligible Hold income. Some jobs offer material rather than points. Award the points together, check the end of the game, then close the cycle.
 
@@ -121,7 +121,7 @@ The World plays everyone else. The river's contrary spirit is not the cause of e
 | **Token markers** | World specialists, grogs, holdings and power tokens are **tokens** (a kind of permanent; see *Permanents and zones*), with unlimited supply. Put a numbered marker (or any distinct marker) on each token in play so the players can tell them apart. When a token leaves play, its marker is free to use again. |
 | **Hidden-token identity slips** | Paper slips or duplicate profile proxies, matched to token numbers, record concealed identities (chapter 9). |
 | **Plan markers**, numbered | One goes beside each prepared Plan, so both players can tell prepared Plans apart (three per player is enough). |
-| **Counters** | Supplies, Vis, Intel, effort, Strain, Fatigue, Day actions (four per player), responses (three), Drive markers, Hold markers, a **daily Steer marker** for the World, a funding marker, a Stun marker, **seal markers** (up to three per Situation), a position marker for each Situation, a beat track and a score track. Track use by rotating cards or placing markers: see *Table conventions*. Mark the chosen capability on each Willing Hand. |
+| **Counters** | Supplies, Intel, effort, Strain, Fatigue, Day actions (four per player), responses (three), Drive markers, Hold markers, a **daily Steer marker** for the World, a funding marker, a Stun marker, **seal markers** (up to three per Situation), a position marker for each Situation, a beat track and a score track. Track use by rotating cards or placing markers: see *Table conventions*. Mark the chosen capability on each Willing Hand. |
 | **Covenant area** | A space by the Troupe for its holdings (at most four) and the grogs waiting there (at most three). |
 
 The optional Advanced Situations module (not included in this release) is separate from these components and outside the base game. Its Situations and extra rules are not part of the thirty-card base pool.
@@ -136,7 +136,6 @@ The optional Advanced Situations module (not included in this release) is separa
 | Resource | Who | Start | Gain | Maximum |
 |---|---|---|---|---|
 | **Supplies** | Both | 5 | +3 each Dawn | 12 |
-| **Vis** | Troupe | 2 | Distil (Day) | 3 |
 | **Intel** | Troupe, at a Situation | 0 | Reconnoitre | 2 per Situation |
 | **Effort** | Each starting Troupe creature | 0 | Raised at Dawn to 2 if lower, unless fatigued; never reduced | 2 |
 | **Day actions** | Both | — | 4 each Dawn | — |
@@ -183,7 +182,7 @@ A player's **crew** comprises their powers, specialists and grogs. The Troupe st
 - The six starting Troupe creatures have no Fatigue and 0 effort until Dawn.
 - Scores, recorded points and Intel are 0. Hold markers are unused. No route is sealed.
 - The reserve, deployed tools, prepared Plans and discard piles are empty.
-- Each player takes **5 Supplies**. The Troupe also takes **2 Vis**.
+- Each player takes **5 Supplies**.
 
 **6. Shuffle and draw.** Each player shuffles their own deck and draws **five** cards. There is no mulligan.
 
@@ -352,18 +351,18 @@ Some cards replace a clause, exchange two clauses' levels, or reduce one require
 
 > ### Guide: what the numbers mean
 >
-> Requirements are at most 3. The starting Troupe creatures have printed capabilities of at most 2; a push or Vis adds 1. Use the printed numbers when resolving an attempt.
+> Requirements are at most 3. The starting Troupe creatures have printed capabilities of at most 2; a push adds 1. Use the printed numbers when resolving an attempt.
 >
 > | Level | Name | What it means in Wernford | In play |
 > |---|---|---|---|
 > | **0** | **None** | No training, no standing, no presence. | It can't contribute; a clause that is missing. |
 > | **1** | **Ordinary** | A grog, a common hand, a neighbour's opinion, a local nuisance. | One ordinary source meets it. This is the default level for everything. |
 > | **2** | **Skilled** | A crew member's speciality, a companion, a district figure. | The best a single person brings unaided, and the starting Troupe creatures' natural ceiling. |
-> | **3** | **Formidable** | A master at the edge of their craft; a power that defines a Situation. | Ordinarily it needs a person **plus** something: a push, Vis, a tool or a second source. This is the highest requirement in the game. Meeting it should feel like a good Night. |
+> | **3** | **Formidable** | A master at the edge of their craft; a power that defines a Situation. | Ordinarily it needs a person **plus** something: a push, a tool or a second source. This is the highest requirement in the game. Meeting it should feel like a good Night. |
 >
 > **How the steps are weighted:**
 > - **1 → 2** is the step from anyone to someone. Each starting Troupe creature is 2 in one thing, which is why their identities matter.
-> - **2 → 3** takes a starting crew member beyond their unaided capability. A push, Vis or another matching source can supply the difference; choosing how to pay for it is part of the heist pressure.
+> - **2 → 3** takes a starting crew member beyond their unaided capability. A push or another matching source can supply the difference; choosing how to pay for it is part of the heist pressure.
 
 ---
 
@@ -391,7 +390,7 @@ At every Dawn **except the first**:
 At **every** Dawn, including the first:
 
 4. **Reset** all Night-use markers (straighten rotated cards) and Drive markers, and the World's daily Steer allowance. Strain, broken state and seals stay. Clear any Stun.
-5. **Effort and Fatigue.** Raise available effort on each in-play creature with printed effort to **2** if it is lower. A fatigued person gains **no** effort. Never reduce an existing total. Then remove every Fatigue marker.
+5. **Effort and Fatigue.** Raise available effort on each in-play creature with printed effort to **3** if it is lower. A fatigued person gains **no** effort. Never reduce an existing total. Then remove every Fatigue marker.
 6. **Income.** Both players gain **3 Supplies**, draw **one card** and get **four Day actions**.
 7. **Enter Day.** The World acts first on odd cycles, the Troupe on even cycles.
 
@@ -424,8 +423,7 @@ On your turn, take one action: it uses **one of your Day actions** plus its list
 | Action | Cost and effect |
 |---|---|
 | **Reconnoitre** | Spend 1 available effort; at a named live Situation, gain 1 Intel (maximum 2) or reveal one face-down item there. Chapter 9 gives the full procedure and the Night version. |
-| **Distil** | Spend 1 effort from one of your creatures with printed effort and positive Magic, and 2 Supplies. Gain 1 Vis (maximum 3). |
-| **Rest** | Pay 1 Supply. Choose a creature with printed effort. Restore 1 effort, up to 2. |
+| **Rest** | Pay 1 Supply. Choose a creature with printed effort. Restore 1 effort, up to 3. |
 | **Disperse** | Pay **3 Supplies** and 1 effort from any of your creatures with printed effort. Remove one named specialist, grog or attached permanent from play, wherever it is: a token stops existing, and a card goes to its owner's discard pile. A face-down creature is revealed as it goes. This is not a Challenge or a Cast. |
 
 **World actions**
@@ -444,7 +442,7 @@ Apart from Relocate, summoning, recovery and explicit printed card effects, powe
 
 **Removing a piece at a glance.** *Disperse* (Troupe Day action) removes a World specialist, grog or attached permanent. *Demobilise* (World Day action) removes the World's own power at Strain 0. *Work an anchor* (Night action) breaks a power or removes a specialist. *Contain* and *containment* reduce Strain instead of removing. *Sacrifice* removes excess Situations at Aftermath. Each procedure has its own price and target; this list does not create a removal action.
 
-Effort spent during Day (on Reconnoitre, Distil or Disperse) is not restored automatically before Night; only Rest restores it.
+Effort spent during Day (on Reconnoitre or Disperse) is not restored automatically before Night; only Rest restores it.
 
 A tool's Day passive and contribution follow the tool rules in chapter 5. A discount never refunds the tool's own deployment or any other payment already made.
 
@@ -478,7 +476,6 @@ Each **beat**, the Troupe chooses **one** legal action. There is no general pass
 |---|---|
 | **Challenge** | Choose an open route of the current stage at the active Situation's current position, and a committed leader with available effort. Resolve the Challenge (section 5). |
 | **Reconnoitre** | Name one committed **or home** person with available effort and spend 1 effort; chapter 9 gives the target and result. |
-| **Regroup** | Name one committed person. Restore 1 effort, up to 2, or up to 1 while fatigued. Never reduce an existing total. |
 | **Work an anchor** | Name a **face-up** creature with an anchor at the active Situation (an unbroken World power or a specialist), its anchor, and a committed leader with available effort. Resolve it like a Challenge against the anchor's requirements. Only a clean match counts: it breaks a power, or removes a specialist (chapter 12). No stage is cleared, and nothing can be conceded. |
 | **Withdraw** | Choose one committed person, who takes Fatigue. The endeavour ends. No points and no overrun point. Concessions already recorded remain. |
 
@@ -487,10 +484,10 @@ Each **beat**, the Troupe chooses **one** legal action. There is no general pass
 | Night action | World intervention | Troupe Reply |
 |---|---|---|
 | **Challenge or Work an anchor** | At most one eligible intervention | At most one eligible Reply, after the World intervenes or declines |
-| **Reconnoitre or Regroup** | None | At most one eligible Reply |
+| **Reconnoitre** | None | At most one eligible Reply |
 | **Withdraw** | None | None |
 
-**Reconnoitre and Regroup** use this order: declare the target, mode and person; the Troupe may invoke one eligible Reply; then pay any effort and resolve. For example, *Names Written Before Nightfall* may Reply to a Reconnoitre that will gain Intel. After paying Reconnoitre's effort, record the Reconnoitre event and resolve its Drives and breaks **before** gaining Intel or making the declared reveal. If that reveal's chosen item is already face up because of a Drive, no further reveal occurs; do not retarget or refund the effort. **Work an anchor** uses the full Challenge procedure in chapter 5.
+**Reconnoitre** uses this order: declare the target, mode and person; the Troupe may invoke one eligible Reply; then pay any effort and resolve. For example, *Names Written Before Nightfall* may Reply to a Reconnoitre that will gain Intel. After paying Reconnoitre's effort, record the Reconnoitre event and resolve its Drives and breaks **before** gaining Intel or making the declared reveal. If that reveal's chosen item is already face up because of a Drive, no further reveal occurs; do not retarget or refund the effort. **Work an anchor** uses the full Challenge procedure in chapter 5.
 
 Crew who are not committed stay **home**. At Night, a home crew member can only Reconnoitre.
 
@@ -508,7 +505,7 @@ Stage Challenges clear **Approach**, then **Undertaking**, then **Securing**, in
   - 1 point is recorded for the World;
   - the Troupe scores no points, and the Situation stays on the table.
 
-Ending an **attempt** does not by itself end the **endeavour**. If Prevent or Negate ends the sixth beat's attempt, the endeavour overruns normally. The same applies after a failed Challenge or anchor, Reconnoitre, or Regroup on the last beat. Clearing Securing or choosing Withdraw ends it before overrun can occur.
+Ending an **attempt** does not by itself end the **endeavour**. If Prevent or Negate ends the sixth beat's attempt, the endeavour overruns normally. The same applies after a failed Challenge or anchor, or Reconnoitre on the last beat. Clearing Securing or choosing Withdraw ends it before overrun can occur.
 
 A new endeavour never inherits stages cleared in an earlier one.
 
@@ -632,7 +629,6 @@ A **Challenge** is one attempt to clear the current stage. **Working an anchor**
 
 **Boost.** At most one per attempt:
 - **Push:** one contributing, unfatigued person takes Fatigue and adds 1 to their contribution;
-- **Vis:** spend 1 Vis to add 1 to a person's Magic contribution.
 
 Neither boost can create a capability that isn't there. There is no Supply boost, no wildcard, and no boost reduces a requirement. (A printed card effect, such as accepting *Shelter on Their Terms*, may still change a requirement.)
 
@@ -660,7 +656,7 @@ When a stage Challenge reaches step 7 with clauses still unmet, the Troupe choos
 
 Anchor attempts never concede. Prevented and Negated attempts never reach this step. Concession does not refund committed effort, tool uses, boosts or other paid costs. A completed Salvage gives no Troupe points, seal bonus or Secured holding reward and follows the ordinary Salvage departure rules.
 
-**Clean** means no clause was conceded. A clean attempt may still use a Reply, an explicit clause-satisfaction effect, Vis, a push or Fatigue. It describes the mechanical result, not the crew's methods or moral worth. A clean attempt does not erase an earlier concession: an endeavour already Salvaging stays Salvaging.
+**Clean** means no clause was conceded. A clean attempt may still use a Reply, an explicit clause-satisfaction effect, a push or Fatigue. It describes the mechanical result, not the crew's methods or moral worth. A clean attempt does not erase an earlier concession: an endeavour already Salvaging stays Salvaging.
 
 > **Salvage, Secure, or walk away?** Concession buys immediate stage progress with World points and the loss of the clean prize. Retry spends another beat and resources to try to preserve that prize; withdrawal ends the endeavour. A completed Salvage prevents future Hold and conclusion income and denies the World's conclusion reward, but never refunds a Hold already paid. Its surviving defenders and permanent holdings follow ordinary departure rules; it does not gain Secure's destruction of World holdings and assigned attachments. Enough beats and effort must still remain for every later stage, and Prevent or Negate can still stop a later attempt.
 >
@@ -699,10 +695,10 @@ Only one card in the game Stuns: *A Summons You Cannot Ignore*.
   - Name the target when the intervention is invoked. The leader can never be Stunned.
 - **Timing:** Stun applies at step 4 if the intervention survives. Cancelling the intervention prevents it; paid costs remain.
 - **A Stunned crew member** cannot contribute, lead a later action, spend effort or use an ability. They stay in the party and keep their place; no one substitutes for them, but another party member may still take an unassigned role such as assistant at allocation.
-- **Receiving effort:** a Stunned creature with printed effort may receive it, including from Regroup or *Take My Place at the Winch*. It cannot spend that effort or act until Stun ends. Receiving effort does not end Stun.
+- **Receiving effort:** a Stunned creature with printed effort may receive it, including from Rest or *Take My Place at the Winch*. It cannot spend that effort or act until Stun ends. Receiving effort does not end Stun.
 - **A Stunned tool** cannot contribute or supply its ability. It stays carried and keeps its used marker.
 - **What Stun does not do:** remove effort, inflict Fatigue, clear or fail a stage, or reverse an earlier contribution.
-- **Duration:** Stun ends at the next Dawn, during resets. Regroup and Rest do not end it.
+- **Duration:** Stun ends at the next Dawn, during resets. Rest and *A Rest Before Dawn* do not end it.
 
 ---
 
@@ -714,7 +710,7 @@ A person has at most one Fatigue marker. While fatigued, they cannot push, and t
 - At Dawn, after effort is raised, every marker is removed.
 - No Fatigue exists during a Day, so Rest never has any to remove.
 
-**Recovering effort.** Dawn raises available effort on a creature with printed effort to 2 if lower, gives a fatigued person none, and never reduces it. *Rest* (Troupe Day action, 1 Supply) restores 1 effort to a creature with printed effort, up to 2. *Regroup* (Night beat) restores 1 effort, up to 2, but only up to 1 while fatigued. Rest is therefore how a creature that was fatigued at Dawn gets effort back that Day, 1 per action; Regroup cannot lift a fatigued creature past 1.
+**Recovering effort.** Dawn raises available effort on a creature with printed effort to 3 if lower, gives a fatigued person none, and never reduces it. *Rest* (Troupe Day action, 1 Supply) restores 1 effort to a creature with printed effort, up to 3. There is no Night action that restores effort: each person's 3 effort is their whole Night unless a Reply restores some. Rest is how a creature that was fatigued at Dawn gets effort back that Day, 1 per action.
 
 Fatigue is tiredness, nothing more. Injury and death are not part of this game.
 
@@ -908,7 +904,7 @@ Any departure makes **recovery due**. Several departures still give only one rec
 | **Power** | Aelia: effort and capabilities | card or token in a power slot; Strain, Drive, intervention, anchor | effort / Strain |
 | **Specialist** | starting five: effort and capabilities | token with assignment; intervention and anchor | effort / used marker |
 | **Grog** | hired: carried external source, Fragile | hired or arrived: Bound, local intervention | profile and source state |
-- **Effort belongs to the profile.** The six starting Troupe creatures have effort; grogs and World creatures do not. A creature without printed effort cannot gain effort, lead, assist or join the party. Rest, Regroup, Dawn restoration and effort effects apply only to in-play creatures with printed effort. A grog joins the endeavour as a carried external source instead.
+- **Effort belongs to the profile.** The six starting Troupe creatures have effort; grogs and World creatures do not. A creature without printed effort cannot gain effort, lead, assist or join the party. Rest, Dawn restoration and effort effects apply only to in-play creatures with printed effort. A grog joins the endeavour as a carried external source instead.
 - A **holding** is a permanent place that produces creature tokens: you go to it to hire labour. Every holding in this game is a **token**. Some, such as *Well Regarded*, are ties to people rather than places; they follow the same rules.
 
 Here, **grog** is the game's shorthand for a hired support token, broader than the usual Ars Magica role. It may include a visiting magus when its profile prints **Magus**. Printed keywords determine permissions; the name or the player's description does not add them.
@@ -1134,7 +1130,7 @@ At Dusk the Troupe has **5 Supplies** and an empty holding place at its covenant
 ### Dusk
 
 - **Intel.** The Troupe spends its 1 Intel at the Scriptorium to reveal P1: *The Apparatus Is Seized*, a Negate against any route containing Lockwork. Every Approach the Scriptorium can offer at III contains Lockwork.
-- **Declare.** Target: the Scriptorium. Party: **Ysabel** (Lockwork 2, Magic 1), **Tomas** (Lore 2, Force 1) and **Bran** (Force 2, Influence 1), each with 2 effort and no Fatigue. Carried tools: *Quiet Passage Kit* (Stealth 2) and *Shoring Frame and Tackle* (Force 2). Martin, Aelia and Caterina stay home.
+- **Declare.** Target: the Scriptorium. Party: **Ysabel** (Lockwork 2, Magic 1), **Tomas** (Lore 2, Force 1) and **Bran** (Force 2, Influence 1), each with 3 effort and no Fatigue. Carried tools: *Quiet Passage Kit* (Stealth 2) and *Shoring Frame and Tackle* (Force 2). Martin, Aelia and Caterina stay home.
 - The World receives **3 responses**. The beat budget is **6**.
 
 ### Beat 1: Approach
@@ -1145,7 +1141,7 @@ At Dusk the Troupe has **5 Supplies** and an empty holding place at its covenant
 >
 > **Troupe Reply.** The Troupe plays *The Answer Already Sent* from hand for its printed 2 Supplies (5 → 3). The Negate is cancelled. The World's response stays spent. A Reply that only cancels leaves the external slot free.
 >
-> **Allocation.** Ysabel contributes Lockwork 2 and **pushes** (she takes Fatigue) for Lockwork 3. *Quiet Passage Kit* is the external source: Stealth 2, and it is now used for the Night. Ysabel's effort: 2 → 1.
+> **Allocation.** Ysabel contributes Lockwork 2 and **pushes** (she takes Fatigue) for Lockwork 3. *Quiet Passage Kit* is the external source: Stealth 2, and it is now used for the Night. Ysabel's effort: 3 → 2.
 >
 > **Check.** Lockwork 3 of 3, Stealth 2 of 1. **Approach clears.** Both invoked Plans are discarded.
 
@@ -1161,7 +1157,7 @@ At Dusk the Troupe has **5 Supplies** and an empty holding place at its covenant
 >
 > **Pending effects.** The route is now *Lore 3 AND Stealth 1*.
 >
-> **Allocation.** Tomas contributes Lore 2 and **does not push**. The Stealth gap is already known: Ysabel and Bran have no Stealth, *Quiet Passage Kit* has been used, and *Shoring Frame and Tackle* offers only Force. Pushing Lore to 3 would still leave the attempt incomplete. Tomas pays the compulsory leader effort, 2 → 1, and stays unfatigued.
+> **Allocation.** Tomas contributes Lore 2 and **does not push**. The Stealth gap is already known: Ysabel and Bran have no Stealth, *Quiet Passage Kit* has been used, and *Shoring Frame and Tackle* offers only Force. Pushing Lore to 3 would still leave the attempt incomplete. Tomas pays the compulsory leader effort, 3 → 2, and stays unfatigued.
 >
 > **Check.** Lore 2 of 3 and Stealth 0 of 1 are both unmet. The Troupe **fails** this attempt, keeping its remaining effort and the option to push later. No clause is conceded and no points are recorded. The Custodian's Stealth addition ends with this attempt; the power stays used.
 
@@ -1173,15 +1169,11 @@ At Dusk the Troupe has **5 Supplies** and an empty holding place at its covenant
 >
 > **Troupe Reply.** None needed.
 >
-> **Allocation.** Tomas spends his last effort, 1 → 0, and now pushes Lore 2 to 3, taking Fatigue.
+> **Allocation.** Tomas spends 1 effort, 2 → 1, and now pushes Lore 2 to 3, taking Fatigue.
 >
 > **Check.** Lore 3 of 3. **Undertaking clears cleanly.**
 
-### Beat 4: Regroup
-
-The Troupe Regroups Tomas, restoring his effort from 0 to **1**, his fatigued limit. No World intervention is legal against Regroup, and the Troupe needs no Reply. This uses one beat and restores no other person's effort.
-
-### Beat 5: Securing
+### Beat 4: Securing
 
 > **Declare.** Route A, *Force 3 AND Lore 1*. Bran leads and reserves 1 effort.
 >
@@ -1189,11 +1181,11 @@ The Troupe Regroups Tomas, restoring his effort from 0 to **1**, his fatigued li
 >
 > **Troupe Reply.** None needed.
 >
-> **Allocation.** Bran contributes Force 2, and *Shoring Frame and Tackle* adds Force 2 as the external source: Force 4. Tomas **assists** with Lore 2. Assisting doesn't need him to be unfatigued. Effort: Bran 2 → 1, Tomas 1 → 0. Bran's Force is the first Force contribution committed here this cycle, so the Custodian's **Drive** fires: Strain 1 → 2.
+> **Allocation.** Bran contributes Force 2, and *Shoring Frame and Tackle* adds Force 2 as the external source: Force 4. Tomas **assists** with Lore 2. Assisting doesn't need him to be unfatigued. Effort: Bran 3 → 2, Tomas 1 → 0. Bran's Force is the first Force contribution committed here this cycle, so the Custodian's **Drive** fires: Strain 1 → 2.
 >
 > **Check.** Force 4 of 3, Lore 2 of 1. **Securing clears.**
 
-No clause was conceded. Clearing Securing is a **Secure**: the endeavour ends on beat 5, with one beat unused.
+No clause was conceded. Clearing Securing is a **Secure**: the endeavour ends on beat 4, with two beats unused.
 
 ### Aftermath
 
@@ -1201,9 +1193,9 @@ No clause was conceded. Clearing Securing is a **Secure**: the endeavour ends on
 - **Step 2, capture.** The Scriptorium is captured as Secured.
 - **Step 3, departure.** Record **2 points**, then the Scriptorium departs with no Situation income. The Troupe gains *Friends at the Archive* in its empty holding place. The shelves are readable, and a Scribe is now available for a later paid Hire. *Custodian Under Water* moves to the reserve at Strain 2, keeping its markers. Recovery is now due: at the next Dawn the World may send the Custodian to any live Situation with an empty power slot, free.
 - **Step 7, award.** Award the Troupe **2 points** for this job. It gave the World no concession or overrun point, and the departed target pays no Hold or conclusion. Resolve other Situations' income normally.
-- **Step 8, close, if play continues.** Ysabel's and Tomas's Fatigue stays until Dawn. At the next Dawn both are fatigued and gain no effort: Ysabel keeps her 1 and Tomas stays at 0. Then both markers are removed. Dawn never reduces existing effort.
+- **Step 8, close, if play continues.** Ysabel's and Tomas's Fatigue stays until Dawn. At the next Dawn both are fatigued and gain no effort: Ysabel keeps her 2 and Tomas stays at 0. Then both markers are removed. Dawn never reduces existing effort.
 
-> **A faster Salvage costs the clean prize.** In the same starting state, suppose Tomas pushes on beat 2 despite the Stealth gap. Lore becomes 3, Stealth remains 0, and Tomas has 1 effort and Fatigue. Concede the single Stealth clause: record 1 World point, clear Undertaking and mark the endeavour Salvaging, with no extra beat. On beat 3, Bran supplies Force 2, Shoring Force 2 and Tomas Lore 2 for the Securing match shown above; Tomas's remaining effort falls 1 → 0 and the Custodian's Drive takes Strain 1 → 2. The World still cannot afford Sanctuary. Clearing Securing ends as a **Salvage** on beat 3, with **0 points**, **no Archive reward** and the **1 conceded point** still owed to the World. The Custodian enters reserve at Strain 2, and both crew members keep their Fatigue. This line finishes sooner; the clean five-beat line instead preserves the Troupe's points and reward.
+> **A faster Salvage costs the clean prize.** In the same starting state, suppose Tomas pushes on beat 2 despite the Stealth gap. Lore becomes 3, Stealth remains 0, and Tomas has 2 effort and Fatigue. Concede the single Stealth clause: record 1 World point, clear Undertaking and mark the endeavour Salvaging, with no extra beat. On beat 3, Bran supplies Force 2, Shoring Force 2 and Tomas Lore 2 for the Securing match shown above; Tomas's remaining effort falls 2 → 1 and the Custodian's Drive takes Strain 1 → 2. The World still cannot afford Sanctuary. Clearing Securing ends as a **Salvage** on beat 3, with **0 points**, **no Archive reward** and the **1 conceded point** still owed to the World. The Custodian enters reserve at Strain 2, and both crew members keep their Fatigue. This line finishes sooner; the clean four-beat line instead preserves the Troupe's points and reward.
 >
 > Without the push, the beat-2 allocation would leave **two** clauses unmet, costing **2 World points** to concede. From the already-pushed state above, failing and withdrawing would instead leave the unused Hold to pay 1 this Aftermath, followed by up to 1 remaining conclusion point after the next drift. Any paid Hold remains paid. Compare actual income denied and the resources needed for another attempt; the clean line earns 2 points and the holding reward without conceding anything.
 
@@ -1478,8 +1470,8 @@ Window: Reply to a Reconnoitre declared to gain Intel.
 Invoke only if a Plan remains prepared face down at the active Situation, regardless of its controller. Name one such Plan when invoking. If this Reconnoitre resolves, gain its normal Intel and also reveal the named Plan, if it is still prepared there. Nothing is revealed if the action does not resolve or the named Plan has left that Situation. Pay the Reconnoitre's ordinary effort. No external contribution; no capability allocation or Cast.
 
 **Take My Place at the Winch** · *Plan, cost 1*
-Window: Reply to Regroup.
-Name a second committed creature with positive printed effort, different from the creature named for Regroup. If that Regroup resolves, also restore 1 effort to this second creature, up to 2 if not fatigued or up to 1 if fatigued. Never reduce an existing effort total. If the action does not resolve, restore nothing. The original Regroup target and its restoration are unchanged. No external contribution or Cast.
+Window: Reply to a stage Challenge or Work an anchor.
+Name a committed creature with positive printed effort other than the leader. Restore 1 effort to it, up to 3, before allocation. Never reduce an existing effort total. If the attempt is Prevented, restore nothing. No external contribution or Cast.
 
 ---
 
@@ -1496,8 +1488,8 @@ Window: Day action from hand only; cannot be prepared or used at Night.
 Choose two different live Situations, each with at least one face-down item. At each, name one face-down creature or prepared Plan. Reveal those two items, in the order you choose. Resolve any immediate reveal consequences before revealing the second item. If the second item has left play, do not replace it.
 
 **A Rest Before Dawn** · *Plan, cost 1*
-Window: Reply to Regroup.
-Invoke only if the person named for this Regroup has Fatigue. If the Regroup resolves, remove that person's Fatigue before restoring its ordinary 1 effort, up to 2. Never reduce existing effort. Restore nothing extra. No external contribution or Cast.
+Window: Reply to a stage Challenge or Work an anchor.
+Name a committed person with Fatigue. Remove that Fatigue before allocation; that person may push on this attempt. Restore no effort. No external contribution or Cast.
 
 **Somebody Knows the Way** · *Plan, cost 1*
 Window: Reply to a stage Challenge or Work an anchor.
@@ -2391,7 +2383,7 @@ Section numbers refer to Part One.
 | **Available effort** | Effort above zero that is not reserved for a leader. | 5 |
 | **Barred (X)** | X cannot contribute or use abilities here. Court at III–IV bars tools at Securing. | 12 |
 | **Beat, beat budget** | One Night action uses one beat. Each endeavour has six beats. | 4 |
-| **Boost** | A push or a Vis; at most one per attempt. | 5 |
+| **Boost** | A push; at most one per attempt. | 5 |
 | **Bound** | A piece whose lifetime is tied to its Situation. This is the lifetime sense only; a Plan is placed at a Situation, not Bound. | [Keywords](#keywords-at-the-table); [World grogs](#world-grogs) |
 | **Break** | Reaching Strain 3 breaks a power immediately, stops its ongoing obstruction and retreats one position. A break caused by the clean anchor itself omits that retreat. | 7 |
 | **Cap (Situation income)** | At most 4 points from conclusions and Holds per Aftermath. Pay conclusions first, then eligible Holds, oldest first within each group. Partial conclusion awards count. Unpaid conclusions still give printed holding rewards and depart. | 1, 10 |
@@ -2407,7 +2399,7 @@ Section numbers refer to Part One.
 | **Concede** | At a stage's check, pay +1 World point per unmet clause to clear it and become Salvaging, with no extra beat. Last-beat Securing ends Salvage; a last-beat nonfinal stage overruns. | 5 |
 | **Conclude, World-concluded** | A final-position Situation departs at Aftermath unless it is the Secured or Salvaged target. Its World points are subject to the cap; its printed holding reward is still gained. | 2, 10 |
 | **Containment, Contain** | Reducing a power's Strain. Day: pay 1 Supply for −2. | 7 |
-| **Counter** | A physical marker for a resource or state: Supplies, Vis, Intel, effort, Strain, Fatigue and so on. Not a permanent. | Components |
+| **Counter** | A physical marker for a resource or state: Supplies, Intel, effort, Strain, Fatigue and so on. Not a permanent. | Components |
 | **Counter-Magic** | Suppresses every Magic contribution at step 6. | 5 |
 | **Covenant** | The Troupe's public area for its holdings (at most four) and waiting grogs (at most three). | 11 |
 | **Creation order** | The order in which Situations arrived; it settles simultaneous Drives. | 3 (Dawn), 7 |
@@ -2422,7 +2414,6 @@ Section numbers refer to Part One.
 | **Detail** | A Situation detail, such as Winter in Faerie — Winter. | 11 |
 | **Discard pile** | A player's public pile of discarded cards. A token that leaves play stops existing instead. | Components, 2 |
 | **Disperse** | Troupe Day action, 3 Supplies and 1 effort: remove a named specialist, grog or attached permanent from play. | 3 (Day) |
-| **Distil** | Troupe Day action: spend 1 effort from a creature with Magic and 2 Supplies to gain 1 Vis (maximum 3). | 3 (Day) |
 | **Domain** | A Situation's kind of trouble: Magic, Faerie, Infernal, Divine or Mundane. | 11 |
 | **Drift** | Each Dawn after the first, every surviving Situation moves one position forward. | 3 (Dawn) |
 | **Drive** | A World power's compulsory printed trigger: gain 1 Strain when its event happens here, once per cycle. Resolve it and any break within the current action before its next instruction. | 7, [Compulsory events](#compulsory-events-within-actions) |
@@ -2448,7 +2439,7 @@ Section numbers refer to Part One.
 | **Holding** | A token producer with a printed Hire price and grog profile. | [Holdings and Hire](#holdings-and-hire); [Grog profiles](#grog-profiles) |
 | **Home** | Starting Troupe creatures not in the party. At Night they can only Reconnoitre. | 4 |
 | **Intel** | Troupe counters at a Situation (0–2). Spend to reveal there. | 9 |
-| **Intervention** | The World's one paid response to a Challenge or anchor attempt. Reconnoitre, Regroup and Withdraw permit none. | 4 |
+| **Intervention** | The World's one paid response to a Challenge or anchor attempt. Reconnoitre and Withdraw permit none. | 4 |
 | **Introduce** | World Day action, 1 Supply: bring one of the next two queue Situations into play at position I in a new empty zone. | 3 (Day) |
 | **Invoke** | Use a Plan's Night effect, whether it was prepared or is played from hand. Both count for Drives that watch for a Plan being invoked. | 4 |
 | **Keyword** | A printed word that gives a rule or can be named by another card (also called a tag). Each grog profile has zero or one keyword; Bound/Fragile are ordinary side rules. | 12 |
@@ -2480,11 +2471,11 @@ Section numbers refer to Part One.
 | **Recruit** | World Day action: pay 2 to create a chosen World specialist at a live holding, with a free support place. Face up or down. | 3, 8, 11 |
 | **Refill** | The Dawn step that brings queue Situations into play until five are live or the queue is empty. | 3 (Dawn) |
 | **Relocate** | World Day action: move a power or specialist to a different live zone with room, paying its printed Relocate price. | 3 (Day) |
-| **Reply** | At most one eligible Troupe Plan on a Challenge, anchor attempt, Reconnoitre or Regroup. Withdraw permits none. | 4 |
+| **Reply** | At most one eligible Troupe Plan on a Challenge, anchor attempt or Reconnoitre. Withdraw permits none. | 4 |
 | **Reserve** | The World's public holding area for powers, specialists and permanent World holdings. | 2 |
 | **Resolved pile** | The public area for departed Situations, with the reason for departure. | 10 |
 | **Response** | The World gets three each Dusk; each intervention uses one. | 3 (Dusk), 4 |
-| **Rest** | Troupe Day action, 1 Supply: restore 1 effort to a creature with printed effort, up to 2. | 3 (Day), 6 |
+| **Rest** | Troupe Day action, 1 Supply: restore 1 effort to a creature with printed effort, up to 3. | 3 (Day), 6 |
 | **Reveal** | Show an item's identity to both players. | 9 |
 | **Reward holding** | A holding a Situation prints for one outcome: Troupe gains it on Secured. After all step-3 departures, World orders its World-concluded reward gains, choosing empty surviving live zones or reserve if none remains. | 11 |
 | **Route** | One way through a stage: one to three clauses joined by AND. | 2 |
@@ -2516,7 +2507,6 @@ Section numbers refer to Part One.
 | **Tool** | Deployed Troupe equipment with a printed contribution and possibly a Day passive. | [Tools](#tools) |
 | **Unique** | Only one with its rules name in play, including the reserve; a card and a token copy are the same power. Only escalation arrivals naming powers summon an existing piece. | 11, 12 |
 | **Used marker** | Shows that a tool, a power's activation or a specialist has been used this Night. Reset at Dawn. | 3 (Dawn), 7, 8 |
-| **Vis** | A scarce magical resource for the Troupe; adds 1 to a person's Magic contribution. Maximum 3. | 5 |
 | **Withdraw** | End the endeavour; one committed person takes Fatigue. No new points; earlier recorded points remain. | 4 |
 | **Zone** | Everything at one Situation: its power, specialists, grogs, holding, attached permanents, prepared Plans, Intel and seals. | 2 |
 | **Zone capacity** | Each zone holds at most one World power, four World support places shared by specialists and grogs, and one World holding. | 2, 11 |
@@ -2531,7 +2521,7 @@ Section numbers refer to Part One.
 1. Troupe: six starting creatures, 40-card deck, Gatehouse. World: 40-card deck and reference profiles.
 2. Deal five minors at I, II, III, I, II. Shuffle the other 25; queue 13 face up, set 12 aside.
 3. Seed Custodian face up at the first II; resolve opening arrivals in deal order. World places up to three unused specialists, face up or down, within zone capacity.
-4. Both: 5 Supplies, score 0, draw five. Troupe: 2 Vis, no Fatigue. First Dawn skips drift/refill/recovery; gain 3 Supplies, draw one, raise starting creatures' effort from 0 to 2, take four Day actions. World acts first.
+4. Both: 5 Supplies, score 0, draw five. Troupe: no Fatigue. First Dawn skips drift/refill/recovery; gain 3 Supplies, draw one, raise starting creatures' effort from 0 to 3, take four Day actions. World acts first.
 
 Full seven-step procedure: [Setup](#setup).
 
@@ -2539,12 +2529,12 @@ Full seven-step procedure: [Setup](#setup).
 
 **[DAY](#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
 - Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
-- Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1); Disperse specialist/grog/attachment (3 +1 effort).
+- Troupe: Reconnoitre (1 effort); Rest (1); Disperse specialist/grog/attachment (3 +1 effort).
 - World: Steer (base 1, back only, once daily; no arrival); [Seal](#seals) (free; unsealed stage, other route open); Introduce (1); Recruit (2, holding required); Relocate (power 2/specialist printed); Contain (1; power with Strain, including reserve, −2); Demobilise (1; power with Strain at 0, including reserve).
 
 **DUSK:** discard to seven; Intel reveal; choose target, 1–3 people with available effort and up to two carried tools/grogs, or decline. World gets three responses. Night has six beats.
 
-**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then one optional Reply. Its printed window and conditions must match the action. Reconnoitre/Regroup: Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
+**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then one optional Reply. Its printed window and conditions must match the action. Reconnoitre: Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
 
 **[CHALLENGE](#the-challenge-step-by-step)**
 1. Declare route or revealed creature anchor, leader and reserved effort. Intel reveal.

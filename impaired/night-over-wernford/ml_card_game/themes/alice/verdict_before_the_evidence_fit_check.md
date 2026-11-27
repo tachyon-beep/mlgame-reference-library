@@ -2,6 +2,8 @@
 
 **Status:** internal working draft, 24 November 2026. Alternate framing to *Sentence First*, unifying the entire game inside Wonderland's courtroom rather than wandering chapter by chapter.
 
+**Engine update, 27 November 2026.** The shared engine cut Vis and Distil, cut the Night Regroup action, and raised printed effort from 2 to 3 (Dawn and Rest restore up to 3). Rows below for those pieces are marked as cut, and the two Retorts that answered Regroup now answer an Attempt. Any theme those pieces carried needs a new home, such as a pocket item.
+
 **Purpose.** This draft maps every rule, card and concept of the 24 November Wernford playtest cut onto Lewis Carroll's *Alice's Adventures in Wonderland* (1865) with Tenniel's illustrations, framed entirely as **a chaotic royal trial where every creature in Wonderland has been summoned into the same hall**. It changes **no** mechanics. Every number, window, cost and timing matches the Wernford cut, which stays the source of truth for rules detail. It also incorporates the best tactile Carroll vocabulary from *Sentence First* while resolving its three main fit issues (Alice's non-lead role, cast overlap between seats, and the missing trial arc).
 
 **Sources and licensing.** Names and quotations come from Carroll's 1865 text, which is in the public domain. Nothing here comes from Disney or from *Through the Looking-Glass*. The rules are summarised in original words. The "Maps to" columns name Wernford cards so a reviewer can check the mapping; remove those columns before any release, because Wernford's text is CC BY-SA. Mechanics are not copyrightable, and this draft reproduces none of Wernford's wording.
@@ -48,9 +50,9 @@ Every Wernford term has exactly one Alice name, with zero collisions (e.g., *Pre
 | Wernford | Alice (Trial Edition) | Note |
 |---|---|---|
 | Supplies (start 5, +3 at Bell, max 12) | **Comfits** | Caucus-race prizes |
-| Vis (Troupe, start 2, max 3) | **Mushroom** (pieces) | "One side will make you grow taller…" |
+| ~~Vis (Troupe, start 2, max 3)~~ *(cut)* | **Mushroom** (pieces) | "One side will make you grow taller…" |
 | Intel (0–2 per Situation) | **Notes** | Scribbled on slates; distinct from *Minutes* |
-| Effort (0–2) | **Composure** | |
+| Effort (0–3) | **Composure** | |
 | Fatigue | **Flustered** (clears at Dawn) | |
 | Day actions (4) | **Recess Actions** (4) | |
 | Responses (World, 3 per Hearing) | **Objections** (3) | |
@@ -73,7 +75,7 @@ Every Wernford term has exactly one Alice name, with zero collisions (e.g., *Pre
 | Route A/B, hard route ◆, tight | Same words |
 | Challenge / leader / assistant / external source | **Attempt** / **Lead** / **Second** / **The Pocket Slot** |
 | Push | **Speak Up** (become Flustered, +1) |
-| Vis boost | **Nibble the Mushroom** (+1 Wonder) |
+| ~~Vis boost~~ *(cut)* | **Nibble the Mushroom** (+1 Wonder) |
 | Concede a clause | **Stipulate** |
 | Clean | Clean |
 | Intervention / Reply | **Objection / Retort** |
@@ -93,10 +95,10 @@ Every Wernford term has exactly one Alice name, with zero collisions (e.g., *Pre
 | Wernford | Alice (Trial Edition) | Wernford | Alice (Trial Edition) |
 |---|---|---|---|
 | Reconnoitre | **Peek** | Steer | **Adjourn** |
-| Distil | **Pick Mushroom** | Introduce a Situation | **File a Motion** |
+| ~~Distil~~ *(cut)* | **Pick Mushroom** | Introduce a Situation | **File a Motion** |
 | Rest | **Steady Yourself** | Relocate | **Reassign** |
 | Disperse | **Dismiss** | Contain | **Soothe** |
-| Regroup | **Catch Your Breath** | Demobilise | **Excuse** |
+| ~~Regroup~~ *(cut)* | **Catch Your Breath** | Demobilise | **Excuse** |
 | Work an anchor | **Enter a Rebuttal** | Recruit | **Summon an Officer** |
 | Withdraw | **Step Down** | Seal | **Strike Out** |
 | Prepare / Reclaim | **Put Under Seal / Withdraw Plea** | Hire | **Call On** |
@@ -148,7 +150,7 @@ Each paragraph names the Wernford chapter it summarises. Where this summary is s
 
 **The Sitting (ch. 3).** At **Bell**, after the first Sitting: every Motion drifts one reading toward Verdict, the Docket refills the table to five (the Court picks one of the next two each time), arrivals appear, and pieces in the corridor may be recalled. Then, every Sitting: reset, Witnesses regain Composure, both sides take 3 Comfits, draw a card and get four Recess Actions. In **Recess**, players alternate actions (Court first on odd Sittings). Shared actions: take 2 Comfits, draw, put a Plea Under Seal at a Motion, Withdraw a Plea, play a Recess Plea, set out a Pocket Thing, Dignitary or Pinned card, or Call On a Chamber. Witnesses may also Peek, Pick Mushroom, Steady Yourself or Dismiss. The Court may also Adjourn (once per Sitting, 1 Comfit, move one Motion back one reading), File a Motion, Reassign, Soothe, Excuse, Summon an Officer, and Strike Out. At **Summons**, both sides discard to 7, Witnesses may spend Notes, and then choose one Motion and up to three Witnesses with Composure to call to the box, carrying up to two Pocket Things or Attendants—or stay in the Gallery. The Court takes its three Objections either way.
 
-**Hearing (ch. 4).** The Rabbit's watch has six **Minutes**. Each Minute the Witnesses take one action: an Attempt, Peek, Catch Your Breath, Enter a Rebuttal, or Step Down. Stages go in order: **Entry**, **Testimony**, **Ruling**. Clearing Ruling ends the Hearing at once: **Sustained** if nothing was Stipulated, **Overruled** if anything was. Stepping Down ends it; one Witness becomes Flustered. If the six Minutes run out first, it is **Late!**: everyone called to the box becomes Flustered, carried Attendants get lost, and the Court records 1 point. On each Attempt or Rebuttal, the Court may make one Objection, and then the Witnesses may make one Retort. Peek and Catch Your Breath allow only a Retort; Step Down allows neither. Objection prices: a Dignitary costs 2 Comfits, or 1 Comfit plus 1 Temper; an Officer costs its printed price; a local Attendant costs 1; a Plea Under Seal is free; a Plea from hand costs its price plus 1, once per Hearing. Every Objection also spends one of the three.
+**Hearing (ch. 4).** The Rabbit's watch has six **Minutes**. Each Minute the Witnesses take one action: an Attempt, Peek, Enter a Rebuttal, or Step Down. Stages go in order: **Entry**, **Testimony**, **Ruling**. Clearing Ruling ends the Hearing at once: **Sustained** if nothing was Stipulated, **Overruled** if anything was. Stepping Down ends it; one Witness becomes Flustered. If the six Minutes run out first, it is **Late!**: everyone called to the box becomes Flustered, carried Attendants get lost, and the Court records 1 point. On each Attempt or Rebuttal, the Court may make one Objection, and then the Witnesses may make one Retort. Peek and Catch Your Breath allow only a Retort; Step Down allows neither. Objection prices: a Dignitary costs 2 Comfits, or 1 Comfit plus 1 Temper; an Officer costs its printed price; a local Attendant costs 1; a Plea Under Seal is free; a Plea from hand costs its price plus 1, once per Hearing. Every Objection also spends one of the three.
 
 **Attempts (ch. 5).** Name the route and a Lead, spend Notes if desired, take the Court's Objection, make a Retort, then commit sources and check. Sources: the **Lead** (spends 1 Composure, may contribute nothing), at most one **Second** (assistant), at most one item in **the Pocket Slot** (a carried Pocket Thing or Attendant, or a contribution Plea played as a Retort), and at most one boost (**Speak Up** or **Nibble the Mushroom** for +1 Wonder). If clauses remain unmet, either **Stipulate** them all (Court records 1 point per gap, the stage clears and the Hearing is now Overruling) or fail and retry with another Minute. Ways the Court says no: Insist (step 4), Barred from the Box (step 5), Ruled Out (step 7), Turned Away (step 4), Overruled Outright (step 5), Talk Sense (step 6), Shushed (step 4). Only *Silence in the Court!* Shushes.
 
@@ -166,12 +168,12 @@ Six Witnesses in a symmetric ring. **Alice** holds the lead Dignitary (`Power`) 
 
 | Witness | Type | Capabilities | Keyword | Composure | Maps to |
 |---|---|---|---|---:|---|
-| **Alice** | Dignitary | Wonder 2, Memory 1 | Dreamer | 2 | Aelia |
-| **The White Rabbit** | Witness | Memory 2, Boldness 1 | — | 2 | Tomas |
-| **The Gryphon** | Witness | Boldness 2, Etiquette 1 | — | 2 | Bran |
-| **The Mock Turtle** | Witness | Etiquette 2, Hiding 1 | — | 2 | Caterina |
-| **The Cheshire Cat** | Witness | Hiding 2, Riddle 1 | — | 2 | Martin |
-| **The Hatter** | Witness | Riddle 2, Wonder 1 | — | 2 | Ysabel |
+| **Alice** | Dignitary | Wonder 2, Memory 1 | Dreamer | 3 | Aelia |
+| **The White Rabbit** | Witness | Memory 2, Boldness 1 | — | 3 | Tomas |
+| **The Gryphon** | Witness | Boldness 2, Etiquette 1 | — | 3 | Bran |
+| **The Mock Turtle** | Witness | Etiquette 2, Hiding 1 | — | 3 | Caterina |
+| **The Cheshire Cat** | Witness | Hiding 2, Riddle 1 | — | 3 | Martin |
+| **The Hatter** | Witness | Riddle 2, Wonder 1 | — | 3 | Ysabel |
 
 Ring: Alice (W2/M1) → White Rabbit (M2/B1) → Gryphon (B2/E1) → Mock Turtle (E2/H1) → Cheshire Cat (H2/R1) → Hatter (R2/W1) → Alice.
 
@@ -203,11 +205,11 @@ Ring: Alice (W2/M1) → White Rabbit (M2/B1) → Gryphon (B2/E1) → Mock Turtle
 | **"Read the Label First"** | 1 | Retort at Entry or a Rebuttal | Memory 2 | Measure Twice, Descend Once |
 | **"Try the Key in Another Door"** | 1 | Retort after an earlier stage Attempt failed to clear | Riddle 2 or Memory 2 | What the Rubble Revealed |
 | **"Peering Over a Juror's Slate"** ×2 | 1 | Retort to a Peek for Notes | Also reveal one Plea Under Seal there | Names Written Before Nightfall |
-| **"Move One Place On!"** | 1 | Retort to Catch Your Breath | A second Witness also regains 1 Composure | Take My Place at the Winch |
+| **"Move One Place On!"** | 1 | Retort to an Attempt | A committed Witness other than the Lead regains 1 Composure | Take My Place at the Winch |
 | **"An Invitation to the Gallery"** ×2 | 3 | Recess | Gain one of six listed Chambers at the Gallery | Invitations to Unlikely Suppers |
 | **"Read the Minutes Again"** | 1 | Recess | Draw three, discard one | Read the Whole Dispatch |
 | **"News from Both Sides of the Mushroom"** | 2 | Recess | Reveal one face-down item at each of two Motions | Word from Both Banks |
-| **"A Pinch to Keep Awake"** | 1 | Retort to Catch Your Breath on a Flustered Witness | Clear Flustered first | A Rest Before Dawn |
+| **"A Pinch to Keep Awake"** | 1 | Retort to an Attempt | Clear one committed Witness's Flustered; they may Speak Up this Attempt | A Rest Before Dawn |
 | **"Ask the Usher Politely"** | 1 | Retort to an Attempt or Rebuttal | Hiding 1 or Etiquette 1 | Somebody Knows the Way |
 | **"The Puppy's Thistle-Patch"** ×2 | 2 | Recess | Create or enhance (+1 Boldness, or add Hiding 1) | Greybank's Gatehouse |
 | **"The Lobster Quadrille"** ×2 | 2 | Recess | Create or enhance (+1 Boldness, or add Etiquette 1) | The Mercenary Hall |

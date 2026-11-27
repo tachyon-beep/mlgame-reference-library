@@ -62,7 +62,7 @@ While somebody checks the room, a penciled entry gives them one more booking to 
 
 ### C16
 
-“I’ll take the phone. You sit down too.” For a moment two friends can leave their hands where they are.
+“I’ll take the phone. You sit down a minute.” For a moment a friend can leave their hands where they are.
 
 ### C17
 

@@ -227,8 +227,8 @@ def source_manual(art):
     end = basic.index("\n\n", start)
     basic = (basic[:start] + manifest + " Display each live program’s panel where both seats can read it. "
              "Use identical opaque sleeves or folded paper for hidden cards. Track positions, effort, Fatigue, uses, "
-             "Strain, Drives, preparation, Notes, seals and point tokens. Keep both Supply totals and "
-             "the crew’s signal reserve visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
+             "Strain, Drives, preparation, Notes, seals and point tokens. Keep both Supply totals "
+             "visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
              + basic[end:])
     glossary = doc(HERE, "glossary")
     addresses = {"Night":"rule-night","Day":"rule-day","Dusk":"rule-dusk","Dawn":"rule-dawn",
@@ -429,7 +429,7 @@ Cues spent: \quad 1 \quad 2 \quad 3 \quad 4 \quad 5 \quad 6 \qquad Responses spe
 Stage: Approach / Undertaking / Securing \qquad Conceded clauses so far: \hrulefill\par\medskip
 \textbf{Challenge or anchor.} Route / anchor \hrulefill\quad Leader \hrulefill\par
 Name one leader and reserve 1 effort before World acts. Keep that leader for the attempt. After any local Notes, World intervenes or passes. \textbf{World Plan from hand:} pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Crew then plays one matching Reply or passes. Apply surviving effects, then allocate. \textbf{One capability per source per attempt.} For each contributing friend, tool, helper or Reply, choose one capability and match it to one clause. Several sources can add to the same clause. \textbf{Retry:} reread the printed route at the current dial. Reapply ongoing effects; changes limited to the previous attempt have expired.\par\medskip
-Crew Supplies \hrulefill\quad World Supplies \hrulefill\quad Signal reserve \hrulefill\par\medskip
+Crew Supplies \hrulefill\quad World Supplies \hrulefill\par\medskip
 Day actions left: crew \hrulefill\quad World \hrulefill\quad Steer used? \hrulefill\par\medskip
 \textbf{At home.} Holdings \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Waiting helpers \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Carried tonight \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}. Mark each Club Volunteer’s chosen capability.\par\medskip
 \textbf{In each zone.} One power, one holding, four shared support places. Mark strain, use and Drive separately.\par\medskip

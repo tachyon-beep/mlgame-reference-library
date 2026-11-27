@@ -12,7 +12,7 @@ On cue two Heather led another Approach A. The World used W19 to keep Devon from
 
 At P09 on cue five, Devon was the only committed friend with effort. On Securing A he could supply Memory 2. His carried Porter could supply Hands 1. The World had prepared **Say It on the Air (W08)** here and spent its last response to add Voice 1. The crew held C25 and could afford its Voice contribution. Playing it would occupy the external slot already needed by the Porter.
 
-The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Spending it on Regroup would have left Securing unfinished and caused an overrun.
+The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Without another Challenge it would have been an overrun.
 
 ### Does scouting cancel a prepared offer? • Cycle 3, The Signed Release
 
@@ -32,7 +32,7 @@ P14 entered with a W01 power token. The World’s overdrive activation added Sig
 
 ### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
 
-Devon and Nadia had each exhausted their effort and pushed earlier in the Night. On cue three the crew declared Regroup on Devon, paid 1 Supply for **I'll Take the Phone (C16)** and named Nadia. The World had no intervention window on Regroup. Both friends went from zero effort to one, their fatigued ceiling. Discard C16. They could each contribute on cue four. Neither could push again.
+Devon and Nadia had each pushed earlier in the Night, and Nadia had spent all three of her effort. On cue four Devon led Securing with his last effort. After the World declined, the crew paid 1 Supply for **I'll Take the Phone (C16)** and named Nadia, who restored 1 effort and could assist. Discard C16. Neither could push again.
 
 The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S02 raised Memory from 1 to 2. Record a two-point Secure. P02 grants H16; the crew can take a second Archive Key because it has an empty holding place. That reward creates no Indexer.
 
