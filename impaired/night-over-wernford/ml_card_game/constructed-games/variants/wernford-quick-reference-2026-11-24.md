@@ -12,7 +12,7 @@
 
 Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#setup).
 
-**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Raise available effort on profiles that have it to 2 (1 fatigued) if lower; never reduce it. Then remove all Fatigue. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
+**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Raise available effort on unfatigued profiles that have it to 2 if lower; never reduce it. A fatigued person gains none. Then remove all Fatigue. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
 
 **[DAY](night-over-wernford-playtest-2026-11-24.md#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
 - Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
