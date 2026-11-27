@@ -29,7 +29,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Effort | A friend's available capacity to act. Reserve the leader's effort at declaration and pay it at allocation unless the attempt is Prevented. | Night |
 | External slot | One carried item or one eligible contribution Reply per attempt. Some Replies reserve the slot. | RD-5 |
 | Familiar | A program is Familiar at and after the position its header marks. "At a Familiar program" effects apply only there. A piece printed Familiar is the station itself; the word has no rule. | Terms |
-| Fatigue | Prevents pushing, caps Regroup at 1 effort and stops Dawn from restoring effort. Clears at Dawn. | RD-6 |
+| Fatigue | Prevents pushing and stops Dawn from restoring effort. Clears at Dawn. | RD-6 |
 | Hold | One possible World income payment on a live program at or past its Hold mark. Mark it only when paid. | Aftermath |
 | Holding | A place or relationship that permits a paid Ask. Receiving one gives the seat a future action. | Day |
 | Home | "Home: …" applies only at a program of the piece's own faction. A crew card names its faction. | Terms |
@@ -41,7 +41,6 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Prepared | A prepaid Night Plan. Its marker and location are public. Unbound Plans await placement. | Day |
 | Push | Once in an attempt, take Fatigue on a fresh contributing friend for +1 to their contribution. | Night |
 | Recovery | After a departure, next Dawn's arrivals precede World standby assignments and secret destinations for unbound Plans. | Recovery procedure |
-| Regroup | Spend a cue to restore 1 effort to one committed friend within their cap. | Night |
 | Reply | The crew's opportunity after the World acts or passes. Check the card's printed window before paying. | Night |
 | Rerun | The Plan returns face up and sideways to its program after resolving, can't be Reclaimed, and is discarded when it next resolves. | Terms |
 | Rewind | Move a live program above I back one position. Nothing arrives; the arrival comes again on the next forward crossing. Steer is a paid Rewind. | Terms |

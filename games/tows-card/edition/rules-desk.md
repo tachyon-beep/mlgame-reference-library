@@ -26,7 +26,7 @@ A deployed tool stays at home until selected for the Night. C20 discounts later 
 
 ## 4. Night actions
 
-Spend one cue on each Challenge, anchor, Look In, Regroup or Withdraw. On Look In, declare the friend, the mode and its target. On Regroup, declare the committed friend receiving effort. A matching Reply may be invoked before the action's ordinary payment or effect. C15 adds its specified reveal to an eligible Notes-mode Look In. C24 clears Fatigue before Regroup restores effort. C16 gives the other named committed friend a separate restoration within their own cap. Discard the invoked Plan after resolving the action. Home friends can spend effort on Night Look In.
+Spend one cue on each Challenge, anchor, Look In or Withdraw. On Look In, declare the friend, the mode and its target. A matching Reply may be invoked before the action's ordinary payment or effect. C15 adds its specified reveal to an eligible Notes-mode Look In. C16 and C24 answer a Challenge after the World intervenes or declines: C16 restores 1 effort, up to 3, to a committed friend who is not leading, and C24 removes a committed friend's Fatigue so they can push on that attempt. Discard the invoked Plan after resolving the action. Home friends can spend effort on Night Look In.
 
 A new Night starts at Approach. The cue on which Securing clears ends the job as a Secure or Salvage. The crew may instead end the job by choosing Withdraw, including on cue six, and applying Fatigue to one member. Otherwise, if cue six finishes with stages left, record the overrun point, apply Fatigue to all committed friends and remove every carried helper. A remaining live target will be subject to the ordinary Aftermath rules.
 
@@ -40,7 +40,7 @@ For a contribution Reply, check that it offers a capability answering the requir
 
 Reserve one effort from the declared leader. Resolve Notes and intervening events before allocating. A surviving Prevent ends the attempt and releases that effort. Otherwise pay it even if the leader contributes nothing. A different committed friend may pay to assist if they can allocate a positive matching capability. The leader cannot also assist. Choose one capability per source. Totals on the same clause add, with surplus staying on that clause. Allocate a carried tool or helper only if unused and allowed, and only if the Reply has left the external slot available. A Reply that reserves the external slot retains it even if its offered contribution or clause-fixing benefit goes unused. Invoking C17 reserves the external slot. Choose its capability at allocation. At the check, it satisfies that clause at its current level if the capability is still present.
 
-A push or signal reserve can boost one contributing friend per attempt. Neither can supply a capability the friend lacks. Pay and freeze the sources, levels, use marks and boost together. A pending Cut Off is checked after commitment Drives. You can elect to pay only leader effort against a Cut Off you expect to survive. A Cut Off leaves all commitment events and costs in place and ends the attempt before the base transmission.
+A push can boost one contributing friend per attempt. It cannot supply a capability the friend lacks. Pay and freeze the sources, levels, use marks and boost together. A pending Cut Off is checked after commitment Drives. You can elect to pay only leader effort against a Cut Off you expect to survive. A Cut Off leaves all commitment events and costs in place and ends the attempt before the base transmission.
 
 | Effect | Table ruling |
 |---|---|
@@ -48,13 +48,13 @@ A push or signal reserve can boost one contributing friend per attempt. Neither 
 | Barred | Enforce the local panel or attachment at allocation. A tool bar includes carried helpers, and a legal contribution Reply is still available. |
 | Suppression | The chosen source can be paid and committed. At the check its suppressed contribution has value zero. |
 | Transmission interference | W10 acts after the base transmission and its Drives. Suppress all Signal contributions for the final check. |
-| Called Away | W09 applies after Reply if it survives. Its target is a committed nonleader with effort or an unused carried item, including a helper, with a positive capability matching the route. It retains its effort, place and use history. A friend or item can receive benefits that require no action from it, but cannot contribute or use an ability. A friend cannot lead or spend effort. Clear Called Away at Dawn, even if the crew Regroups or Rests earlier. |
+| Called Away | W09 applies after Reply if it survives. Its target is a committed nonleader with effort or an unused carried item, including a helper, with a positive capability matching the route. It retains its effort, place and use history. A friend or item can receive benefits that require no action from it, but cannot contribute or use an ability. A friend cannot lead or spend effort. Clear Called Away at Dawn, even if the crew Rests earlier. |
 
 After applying any clause-satisfaction effect, count the missing capabilities. If none are missing, clear the stage or resolve the clean anchor. For a stage, the crew may instead fail or concede every missing clause. Concession clears the stage and records one World point per missing clause. The first concession marks the job Salvaging, which sticks through later clean checks. On cue six a concession clears Securing as a Salvage, or clears an earlier stage and then overruns. A prevented, negated or failed anchor offers no concession.
 
 ## 6. Fatigue and effort
 
-When taking Fatigue, put one marker on the friend; a friend who already has one takes no second marker. Keep all effort already available. At Dawn raise each unfatigued friend's effort to at least 2. A fatigued friend gains no effort. Then remove all Fatigue. Rest restores 1 effort up to 2. A friend at the Regroup ceiling can still be chosen. Regroup adds up to 1 effort without reducing a higher total. A fatigued friend cannot push.
+When taking Fatigue, put one marker on the friend; a friend who already has one takes no second marker. Keep all effort already available. At Dawn raise each unfatigued friend's effort to at least 3. A fatigued friend gains no effort. Then remove all Fatigue. Rest restores 1 effort up to 3. No Night action restores effort. A fatigued friend cannot push.
 
 ## 7. Powers and anchors
 
