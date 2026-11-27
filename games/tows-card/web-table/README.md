@@ -31,6 +31,9 @@ With rule checks on, the setup box **Open with the prelude** (ticked by default)
 - Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each program shows the current position, tight positions (heavy top edge) and the Ratings mark (underlined).
 - “Party brings” under a program's visitors adds up the capabilities there. It ignores effort and the leader, assistant and external-source limits: it is a reading aid, not a ruling.
 - **Next** moves to the next phase (from Sign-Off, to the next cycle's Dawn). At Dusk and Night a **Tonight** panel shows the chosen job, cues and World responses as pips, the stage being faced, and a one-click Depart once Securing is cleared. Departure points are suggested from the panel (Secure points, +1 for a seal; World points, −1 for a paid Ratings) and can be edited.
+- With rule checks on, the top bar says **Your move** (or who the table is waiting for), the browser tab title starts with "● Your move", and a short chime plays when the table turns to you. **Chime on/off** in the top bar mutes it for you.
+- When a program departs Secured, Salvaged or aired, its ending from `../edition/programme-endings.md` appears above the board for both players until each presses **Done reading**. A Salvage with several printed endings shows each, labeled by what was conceded. The ending stays in the program's detail panel afterward.
+- Empty places on a program shrink to their label, finished phase steps sit on one line, and the hand is one scrolling row, so the five live programs and their stages fit on a laptop screen with the hand open. The phase guide starts folded when rule checks are on.
 - Hovering over a piece or a listed program shows the whole card.
 - The log can be filtered to notes only or to the other player's moves.
 
