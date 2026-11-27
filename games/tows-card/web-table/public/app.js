@@ -74,14 +74,14 @@
   const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
   const PHASE_GUIDE = {
-    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Called Away and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, tune, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
     Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one program and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
     Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
     Aftermath: "Depart Secured, Salvaged and concluded programs and record their points (conclusions and Holds pay 4 points at most, together). Bump any programs past five. Then move to the next cycle.",
   };
   const GUIDED_GUIDE = {
-    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programs, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programs, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Called Away and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Aftermath: "The panel below works out tonight's outcome, World conclusions and Holds (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner and start the next cycle.",
   };
   const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"] };
@@ -97,7 +97,7 @@
     if (p.kind === "friend") return i.caps;
     if (p.kind === "power") return `Intervention: ${i.intervention} · Drive: ${i.drive} · Anchor: ${i.anchor}`;
     if (p.kind === "specialist") return `${i.effect} · Pay ${i.pay}, move ${i.move} · Anchor: ${i.anchor}`;
-    if (p.kind === "holding") return `Hire ${i.hire}: ${i.helper}${i.helperText ? " (" + i.helperText + ")" : ""}`;
+    if (p.kind === "holding") return `Ask ${i.hire}: ${i.helper}${i.helperText ? " (" + i.helperText + ")" : ""}`;
     if (p.kind === "helper") return i.owner === "crew" ? i.helperText : `World helper: raises one existing stage clause by 1${i.helperText ? ". " + i.helperText : ""}`;
     return "";
   }
@@ -254,7 +254,7 @@
       ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
       <details class="more"><summary>Bookkeeping</summary><div class="more-body">
-        <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; raise effort (none if fatigued); clear Fatigue; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
+        <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Called Away; raise effort (none if fatigued); clear Fatigue; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
         <button class="small" data-act="advanceAll" title="Move every live program one position, with arrivals, in creation order">Advance all</button>
         <button class="small" data-act="rulesToggle">Rule checks: ${G() ? "on" : "off"}</button>
         <button class="small" data-act="end">End game</button></div></details>` : '<span class="faint">Watching</span>'}
@@ -392,7 +392,7 @@
     if (c.drive) badges.push('<span class="badge">Drive fired</span>');
     if (p.kind === "friend") badges.push(`<span class="badge effort" title="${c.effort || 0} effort">${(c.effort || 0) <= 4 ? icon("effort").repeat(c.effort || 0) || "0" : c.effort} effort</span>`);
     if (c.fatigue) badges.push(`<span class="badge tally">${icon("fatigue")}Fatigue</span>`);
-    if (c.stun) badges.push(`<span class="badge">${icon("stun")}Stun</span>`);
+    if (c.stun) badges.push(`<span class="badge">${icon("stun")}Called Away</span>`);
     if (c.marker != null) badges.push(`<span class="badge">#${c.marker}</span>`);
     if (p.kind === "marker") badges.push(`<span class="badge">${c.value || 0}</span>`);
     if (p.temp) badges.push('<span class="badge">temp</span>');
@@ -478,10 +478,10 @@
       if (p.kind === "friend") h += `<div class="fiction">${esc(i.text)}</div>`;
     }
     if (p.kind !== "programme") {
-      if (p.kind === "friend") h += ctr(p.pid, "effort", "Effort", c.effort || 0) + `<div class="ctl"><span class="lab">Fatigue</span>${FAT.map((f, k) => `<button class="small" data-act="set" data-pid="${p.pid}" data-key="fatigue" data-v="${k}" aria-pressed="${(c.fatigue || 0) === k}">${f}</button>`).join("")}</div>` + toggle(p, "stun", "Stun");
+      if (p.kind === "friend") h += ctr(p.pid, "effort", "Effort", c.effort || 0) + `<div class="ctl"><span class="lab">Fatigue</span>${FAT.map((f, k) => `<button class="small" data-act="set" data-pid="${p.pid}" data-key="fatigue" data-v="${k}" aria-pressed="${(c.fatigue || 0) === k}">${f}</button>`).join("")}</div>` + toggle(p, "stun", "Called Away");
       if (p.kind === "power" || (p.kind === "card" && i?.type === "Power") || (p.hidden && p.hiddenKind === "power")) h += ctr(p.pid, "strain", "Strain", c.strain || 0) + toggle(p, "drive", "Drive fired");
       if (p.kind !== "friend" && p.kind !== "marker") h += toggle(p, "used", "Used");
-      if (p.kind === "helper" || (p.kind === "card" && i?.type === "Tool")) h += toggle(p, "stun", "Stun");
+      if (p.kind === "helper" || (p.kind === "card" && i?.type === "Tool")) h += toggle(p, "stun", "Called Away");
       if (p.kind === "marker") h += ctr(p.pid, "value", "Value", c.value || 0);
       if (p.kind === "card" && /:plans$/.test(p.zone)) h += ctr(p.pid, "marker", "Marker #", c.marker ?? 0);
       if (p.kind === "card" && /:attach$/.test(p.zone) && !/program(me)? attachment/i.test(i?.text || "")) {
@@ -602,7 +602,7 @@
     { act: "reclaim", label: "Reclaim a Plan…", seat: "both" },
     { act: "dayPlan", label: "Play a Day Plan…", seat: "both" },
     { act: "deploy", label: "Deploy…", seat: "both" },
-    { act: "hire", label: "Hire…", seat: "both" },
+    { act: "hire", label: "Ask…", seat: "both" },
     { act: "lookIn", label: "Look In…", seat: "crew" },
     { act: "tune", label: "Tune…", seat: "crew" },
     { act: "rest", label: "Rest…", seat: "crew" },
@@ -611,8 +611,8 @@
     { act: "introduce", label: "Introduce…", seat: "world" },
     { act: "reroute", label: "Reroute…", seat: "world" },
     { act: "contain", label: "Contain…", seat: "world" },
-    { act: "demobilise", label: "Demobilize…", seat: "world" },
-    { act: "recruit", label: "Recruit…", seat: "world" },
+    { act: "demobilise", label: "Stand Down…", seat: "world" },
+    { act: "recruit", label: "Call In…", seat: "world" },
     { act: "seal", label: "Seal…", seat: "world" },
   ];
   function daySteps(r) {
@@ -662,7 +662,7 @@
     const steps = ["Declare", "World intervention", "Crew Reply", "Allocate", "Check"];
     const idx = { intervene: 1, reply: 2, allocate: 3, check: 4 }[at.step];
     const what = at.kind === "stage" ? `${at.stage} route ${at.route}` : `the anchor on ${esc(nameOf(P(at.figure)))}`;
-    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Negate" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· suppressed: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
+    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· suppressed: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
       <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
     if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
     if (at.step === "reply") h += crew ? `<div class="actbar">${isPrelude() ? "" : dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
@@ -814,7 +814,7 @@
     return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
       ${sel("g-mode", "Power payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
       ${changeRows()}
-      <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Negate after allocation</label>
+      <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Cut Off after allocation</label>
       <div class="g-row">${sel("g-sup", "Suppress", pieceOpts(party, "(nobody)"))}${sel("g-supcap", "capability", ALL_CAPS.map((c) => opt(c, c)).join(""))}</div>
       ${sel("g-block", "Block the assistant from supplying", opt("", "(no block)") + ALL_CAPS.map((c) => opt(c, c)).join(""))}
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
@@ -883,7 +883,7 @@
       }
       case "hire": {
         const hs = Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "holding" && DATA.holdings[p.ref]?.owner === seat && (p.zone === "home:holdings" || progOfZone(p.zone)));
-        return D("Hire a helper", `${sel("g-h", "Holding", pieceOpts(hs))}${textBox("g-ht")}${sel("g-cap", "Club Volunteer's capability (H18 only)", ALL_CAPS.map((c) => opt(c, c)).join(""))}${priceField()}`, (d) => withPrice(d, { holding: val(d, "g-h"), cap: val(d, "g-cap") }), { wire: (d) => showText(d, "g-h", "g-ht") });
+        return D("Ask a helper", `${sel("g-h", "Holding", pieceOpts(hs))}${textBox("g-ht")}${sel("g-cap", "Club Volunteer's capability (H18 only)", ALL_CAPS.map((c) => opt(c, c)).join(""))}${priceField()}`, (d) => withPrice(d, { holding: val(d, "g-h"), cap: val(d, "g-cap") }), { wire: (d) => showText(d, "g-h", "g-ht") });
       }
       case "lookIn": return lookInDialog(false);
       case "tune": return D("Tune", `<p>Pay 2 Supplies and 1 effort from a friend with Signal: +1 signal reserve (cap 3).</p>${sel("g-f", "Friend", pieceOpts(friends.filter((f) => clientCaps(f).Signal)))}${priceField(2)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
@@ -900,9 +900,9 @@
       }
       case "contain": case "demobilise": {
         const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.kind === "power" || typeOf(p) === "Power") && (p.zone === "standby" || progOfZone(p.zone)));
-        return D(act === "contain" ? "Contain" : "Demobilize", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
+        return D(act === "contain" ? "Contain" : "Stand Down", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
       }
-      case "recruit": return D("Recruit", `<p>Pay 2 Supplies: a listed specialist at a program with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
+      case "recruit": return D("Call In", `<p>Pay 2 Supplies: a listed specialist at a program with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
       case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. Each seal adds 1 to the crew's Secure award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
     }
   }

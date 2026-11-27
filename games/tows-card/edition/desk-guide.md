@@ -42,7 +42,7 @@ Example table talk at **P02 The Last Clean Copy, dial III**. The World has prepa
 | “Roll the cart.” | World | Pay one response, invoke the prepared card here, resolve invocation events. Announce required choices. |
 | “Take the spare return.” | Crew | Pay for C09 if eligible. This Reply cancels the cart's effect and leaves the external slot free. |
 | “Wiring on the deck, privacy on the recorder.” | Crew | Allocate only after surviving effects apply. Pay effort, turn used kit and take any boost. Resolve commitment events. |
-| “Check the return.” | Both | Resolve Negate, any base transmission and its events, then check the current route against those paid sources. |
+| “Check the return.” | Both | Resolve Cut Off, any base transmission and its events, then check the current route against those paid sources. |
 | “Clear. Move to Undertaking.” | Crew | Advance after a clean check or concession. Record any conceded points now. Discard invoked Plans at attempt close. |
 
 A special can have two outgoing pictures. On Vee’s spare feed her classmates see her ride the bike out. The Floor Manager can put the reunion listing on the main channel after her goodbye. Players can describe which picture got to which home. Ask the World player to point to the cue that changed. The written rules fix whether it was legal.

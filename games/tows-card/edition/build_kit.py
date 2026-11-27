@@ -236,7 +236,7 @@ def source_manual(art):
     addresses.update({f"RD-{i}": f"rd-{i}" for i in range(1, 14)})
     addresses.update({"Concessions":"attempt-outcomes","Recovery procedure":"recovery-procedure"})
     lookup = doc(PACK,"lookup").replace("### Objects, places and memory","### Objects, places and memory {#zones}")
-    for term, dest, definition in [("Stun", "term-stun", "Stun"), ("Fleeting", "term-keywords", "Keywords"),
+    for term, dest, definition in [("Called Away", "term-stun", "Called Away"), ("Once Only", "term-keywords", "Keywords"),
                                    ("Barred", "term-keywords", "Keywords")]:
         basic = basic.replace(f"- **{definition}.**", f"- []{{#{dest}}}**{definition}.**", 1)
         glossary = re.sub(rf"(^\| {term} \|[^\n]+)\| Terms \|", lambda match: match[1] +
@@ -341,7 +341,7 @@ The Bellweather illustration studies and program endings were developed for The 
 
 The One Who Stayed project • illustrated reading edition r13 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
-Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Recruit discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
+Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Call In discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
 This release brings together the ordinary playtest rules, seven worked calls from the six-cycle deal, arranged timing rulings, the full card directory, a guided first Night and print components. The four featured first-night outcomes are scripted checks. The six-cycle deal was played by one reviewer with both hands visible. Later private-hand agent playtests used the revised table sheets. Human teaching and physical print tests are pending.
 """
@@ -445,11 +445,11 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
         ("Used this Night", "Leave the piece here through retries, even if the check failed or its contribution was suppressed."),
     ]:
         mat += framed(label(title) + r"\small " + hint, height=96, width=180) + r"\par\medskip "
-    mat += r"At attempt close remove consumed Fleeting pieces. At Night end resolve the outcome before returning surviving kit."
+    mat += r"At attempt close remove consumed Once Only pieces. At Night end resolve the outcome before returning surviving kit."
     marks=[]
     for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
                         ("Hold token",6),("Point",12),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
-                        ("Fatigue",6),("Effort",6),("Other / Stun",6)]:
+                        ("Fatigue",6),("Effort",6),("Other / Away",6)]:
         for i in range(1,count+1):
             content = label(title)+str(i)+r"\quad\hrulefill"
             marks.append(framed(content,12,40))

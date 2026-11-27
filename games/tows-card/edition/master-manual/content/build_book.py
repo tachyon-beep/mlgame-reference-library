@@ -40,7 +40,7 @@ REF = [(r'RD-(\d+)', lambda m, ctx: 'RD-' + m.group(1)), (r'setup', lambda m, c:
        (r'Night', lambda m, c: 'RP-4'), (r'Aftermath', lambda m, c: 'RP-5'), (r'Concessions', lambda m, c: 'concessions'),
        (r'Zones', lambda m, c: 'zones'), (r'Recovery\s+procedure', lambda m, c: 'recovery-procedure'), (r'calls on', lambda m, c: 'cycle-6'),
        (r'glossary', lambda m, c: 'glossary'), (r'name index', lambda m, c: 'name-index'),
-       (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Stun': 'terms-stun'}.get(ctx, 'terms-keywords')),
+       (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Called Away': 'terms-stun'}.get(ctx, 'terms-keywords')),
        (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk'), (r'Cal’s evening, see', lambda m, c: 'the-first-evening-home'),
        (r'Years later', lambda m, c: 'years-later')]
 refs_made = collections.Counter(); refs_missed = []
@@ -116,7 +116,7 @@ def piece_props(c):
     if kind == 'specialist':
         p['move'] = int(field(c, 'Move')); p['pay'] = int(field(c, 'Pay')); p['effect'] = field(c, 'Stage and effect')
     if kind == 'holding':
-        p['hire'] = int(field(c, 'Hire')); p['helper'] = field(c, 'Helper and profile')
+        p['hire'] = int(field(c, 'Ask')); p['helper'] = field(c, 'Helper and profile')
     an = field(c, 'Anchor')
     if an:
         assert re.fullmatch(r'(?:%s) \d(?: \+ (?:%s) \d)*' % (CAPS, CAPS), an), an
@@ -227,7 +227,7 @@ while i < len(B):
         it = {'html': link_refs(b['html'])}
         if b['list'] == 'ol': it['n'] = b['n']
         t = txt(b['html'])
-        for key, a in (('Check. Compare the current route', 'concessions'), ('Drives and breaking.', 'terms-drives'), ('Keywords.', 'terms-keywords'), ('Stun. Name a nonleader', 'terms-stun')):
+        for key, a in (('Check. Compare the current route', 'concessions'), ('Drives and breaking.', 'terms-drives'), ('Keywords.', 'terms-keywords'), ('Called Away. Name a nonleader', 'terms-stun')):
             if t.startswith(key) and a not in anchors: it['id'] = a; anchors.add(a)
         list_open['items'].append(it)
     elif k == 'table':
@@ -249,12 +249,12 @@ while i < len(B):
         if which == 'cue-sheet':
             joined = []
             for line in b['text']:
-                if re.match(r'^\d\. |^(Prevent|Negate):', line): joined.append(line)
+                if re.match(r'^\d\. |^(Prevent|Cut Off):', line): joined.append(line)
                 elif joined[-1].endswith('-'): joined[-1] = joined[-1][:-1] + line
                 else: joined[-1] += ' ' + line
             steps = [{'text': re.sub(r'^\d\. ', '', s)} for s in joined if re.match(r'^\d\. ', s)]
             exits = [s.split(': ', 1) for s in joined if not re.match(r'^\d\. ', s)]
-            assert len(steps) == 7 and [e[0] for e in exits] == ['Prevent', 'Negate'], joined
+            assert len(steps) == 7 and [e[0] for e in exits] == ['Prevent', 'Cut Off'], joined
             steps[3]['exit'] = exits[0]; steps[4]['exit'] = exits[1]; d['steps'] = steps
     i += 1
 

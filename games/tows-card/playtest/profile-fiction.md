@@ -414,11 +414,11 @@ The clinic has a Waiting Room for people between buses. Its Receptionist knows h
 
 ### H20
 
-The Unlisted Stop gives the crew a dispatch contact. Hire the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is suppressed or the attempt is Negated. At the morning staff meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
+The Unlisted Stop gives the crew a dispatch contact. Ask the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is suppressed or the attempt is Cut Off. At the morning staff meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
 
 ### H21
 
-The Community Bulletin Board gives a meeting a time and a place. Hire the Meeting Chair to put its agreed words to the desk.
+The Community Bulletin Board gives a meeting a time and a place. Ask the Meeting Chair to put its agreed words to the desk.
 
 ### H22
 

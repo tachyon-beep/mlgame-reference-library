@@ -364,7 +364,7 @@ function applyInner(s, data, seat, a) {
       s.players.crew.signal = Math.min(3, s.players.crew.signal);
       let next = "";
       if (guided(s) && s.meta.phase === "Dawn") { if (s.dawn) s.dawn.upkeep = true; s.meta.phase = "Day"; next = `. The Day begins${enterPhase(s, data, "Day")}`; }
-      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Stun; effort raised (none for fatigued friends); Fatigue cleared; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };
+      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Called Away; effort raised (none for fatigued friends); Fatigue cleared; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };
     }
     case "advanceAll": {
       const progs = zone(s, "board").map((pid) => s.pieces[pid]).sort((x, y) => (x.counters.creation || 0) - (y.counters.creation || 0));

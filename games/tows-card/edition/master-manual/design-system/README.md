@@ -84,7 +84,7 @@ Set nothing a player must read below `rules`. Italic belongs to `host` and `lore
 - Every mark is a solid, single-ink shape on a 24 grid, with holes knocked out and no stroke thinner than 1.8. As files they are `ink`; in components use `Glyph`, which takes the current text colour.
 - **Capabilities:** plug (Wiring), lock plate (Privacy), speech balloon (Voice), open hand (Hands), cassette (Memory), transmitter (Signal). A capability always travels as glyph and code, with its level where it has one. Never show the glyph alone.
 - **Seats:** the tag is the crew; the tube is the World.
-- **Table:** star (hard route), dagger (closed while tight), no-entry (seal), tin (Supply), eye (Notes), pip (effort), half pip (Fatigue), bolt (Stun), tick (used). **Phases:** Dawn, Day, Dusk, Night, Aftermath.
+- **Table:** star (hard route), dagger (closed while tight), no-entry (seal), tin (Supply), eye (Notes), pip (effort), half pip (Fatigue), bolt (Called Away), tick (used). **Phases:** Dawn, Day, Dusk, Night, Aftermath.
 - Factions have no colour and no glyph. Write the code and the name: F1 Tape Library.
 - The wordmark is the game’s name in `wordmark`, with a second impression of “Stayed” in `lantern`. Use the files under Ident or the `Wordmark` component; do not rebuild it. The Channel 47 bug belongs to the station: World backs and station paperwork only, never in place of the wordmark.
 - No emoji, no icon fonts, no outside icon sets. A new mark is drawn to the same rules.

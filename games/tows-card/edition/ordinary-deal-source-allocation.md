@@ -31,7 +31,7 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - D1 W Introduce P12 −1 →8/7; C29 H14 Hands2 −1 →7/7; W Introduce P16 −1 →7/6; C hire Porter −1 →6/6; W Introduce P09 −1 →6/5; C Draw1; W Introduce P03 −1 →6/4; C Disperse #2 P11 (reveals S14), Travis effort1 −3 →3/4. No discards.
 
-- N1 B1 Nadia Approach A: World invokes W12 from hand −3 →3/1, 2 responses remain. Negate pending after allocation.
+- N1 B1 Nadia Approach A: World invokes W12 from hand −3 →3/1, 2 responses remain. Cut Off pending after allocation.
 
 - B1 Nadia spends1 alone; W12 negates. B2 Heather retry A, F5 raises Hands to3 for1 →3/0. Heather Wiring2 + Nadia Hands2 + Porter Hands2, Porter becomes Used. B3 Devon Me2/Heather Si1 clear A. B4 Regroup Nadia. B5 Nadia pushes Hands to3 and Secures P11, +2. P08 funding +2 →3/2, P04 Hold +1 (0 left). Sacrifice P08/P25/P22 after payment; #3 reveals S14 going to reserve, X00 reserves. Score2/1.
 

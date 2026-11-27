@@ -123,7 +123,7 @@ export function FriendCard({
         <span className="tows-card__what">{['Crew', ...tags].join(' · ')}</span>
         <span className="tows-card__tags">
           {committed && <Stamp variant="tag" tone="crew">At the job</Stamp>}
-          {stunned && <Stamp variant="tag" glyph="stun">Stunned</Stamp>}
+          {stunned && <Stamp variant="tag" glyph="stun">Called Away</Stamp>}
           {fatigue && <Stamp variant="tag" glyph="fatigue" tone="live">Fatigue</Stamp>}
         </span>
       </div>
@@ -153,7 +153,7 @@ export function Piece({
   temporary = false, used = false, flavour, faceDown = false, marker, scale, onTable = false, grow = false, className,
 }) {
   if (faceDown) return <Back seat={seat} marker={marker} deck="Station piece" slip scale={scale} onTable={onTable} className={className} />;
-  const figs = [['Pay', pay], ['Move', move], ['Hire', hire]].filter((f) => f[1] != null);
+  const figs = [['Pay', pay], ['Move', move], ['Ask', hire]].filter((f) => f[1] != null);
   return (
     <article className={cx('tows-card', 'tows-card--slip', 'tows-card--' + seat, onTable && 'is-on-table', grow && 'can-grow', className)} style={zoom(scale)}>
       <Band seat={seat} id={id} title={name} />
@@ -173,7 +173,7 @@ export function Piece({
         )}
         {text && <p className="tows-card__text rules">{rich(text)}</p>}
         {helper && (
-          <dl className="tows-card__rows"><div className="tows-card__row"><dt className="slug">Hires</dt><dd className="rules">{rich(helper)}</dd></div></dl>
+          <dl className="tows-card__rows"><div className="tows-card__row"><dt className="slug">Helper</dt><dd className="rules">{rich(helper)}</dd></div></dl>
         )}
         {anchor && (
           <dl className="tows-card__rows"><div className="tows-card__row"><dt className="slug">Anchor</dt><dd className="rules"><Clauses clauses={anchor} /></dd></div></dl>

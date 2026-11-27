@@ -157,7 +157,7 @@ const TOKENS = {
   intel: ['intel', 'Notes'],
   effort: ['effort', 'Effort'],
   fatigue: ['fatigue', 'Fatigue'],
-  stun: ['stun', 'Stun'],
+  stun: ['stun', 'Called Away'],
   seal: ['seal', 'Seal'],
   signal: ['signal', 'Reserve'],
   used: ['used', 'Used'],
