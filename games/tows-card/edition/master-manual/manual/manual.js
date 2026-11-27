@@ -144,7 +144,7 @@
       ch.blocks.forEach(function (b) {
         if (b.t !== 'h2') return;
         var want = ch.id === 'rules-of-play' || ch.id === 'card-reference' || ch.id === 'setup-and-table-reference' || ch.id === 'bellweather' || ch.id === 'reading-the-board-from-either-side' ||
-          /Timing appendix|Rulings from an ordinary deal|After a particularly hard game/.test(b.text);
+          /Timing appendix|Rulings from an ordinary deal|After a particularly hard game|Years later/.test(b.text);
         if (want) entries.push({ label: (b.code ? b.code + ' · ' : '') + b.text, page: pageOf(b.id), href: '#' + b.id, level: 2 });
       });
     });

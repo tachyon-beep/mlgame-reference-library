@@ -155,7 +155,7 @@ Clear Securing with no concessions for a Secure. With any concession, Salvage: t
 
 **World victory.** The friend who usually takes this call has run out of evenings to give it. What does Channel 47 take care of tonight? What does the station put on tomorrow’s schedule before anyone has agreed?
 
-On a draw, each seat can offer one detail from the same evening. For [Cal’s evening](#the-first-evening-home), see p. \pageref{the-first-evening-home}.
+On a draw, each seat can offer one detail from the same evening. For [Cal’s evening](#the-first-evening-home), see p. \pageref{the-first-evening-home}. To see what the match left behind years later, turn to [Years later](#years-later), p. \pageref{years-later}.
 
 ### Timing and piece reference
 

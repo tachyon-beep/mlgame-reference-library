@@ -32,11 +32,11 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 ## P04 — A Price for the Slot
 
-**Secure.** The makers go on with the money they brought, which is none. The clerk crosses out the fee and leaves an instruction Booking can quote when the next group calls.
+**Secure.** The makers go on with the money they brought, which is none. Booking crosses out the fee and leaves itself an instruction it can quote when the next group calls.
 
-**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker calls. She went to school with that friend too. When the clerk quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
+**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker calls. She went to school with that friend too. When Booking quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
 
-**World conclusion.** The clerk quotes the penciled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
+**World conclusion.** Booking quotes the penciled fee. The makers carry their show home in its case. Booking pencils a repeat into the gap. One of the makers leaves a number with Booking in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
@@ -86,7 +86,7 @@ If you called the shop, what did the shopkeeper do about Friday? The booth still
 
 **Salvage · Privacy conceded.** The booth cuts the thanks in time. For a second, viewers at home can hear the crew talking. “She was playing away that Saturday,” somebody says, quite distinctly, before the music comes up. Ruth’s dad has his pencil. “Both,” he says, pleased with himself after all these years. Then, “Who was playing away?” Ruth had been about to tell him she remembered him drawing that third box.
 
-**World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve.
+**World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve. Someone has already told her which bus Mara takes.
 
 On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Ruth and her dad have already heard the answer. Devon can recognize the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
 
@@ -120,7 +120,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew gets the readings to Engineering and the door is sealed again. The repair club still has to take the long way round with a full trolley because nobody can clear the corridor tonight.
 
-**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the handover book shows the same fault written up in three different hands.
+**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the handover book shows the same fault written up in three different hands. The Cable Shed has its van out before anyone phones the fault in.
 
 ## P15 — The Night Bus
 
@@ -140,7 +140,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The makers get a replacement slot they can use. The viewer spends their carefully arranged evening watching the program Booking put in its place. By the time they find the new listing they’re back at work.
 
-**World conclusion.** The grid goes up with the penciled promise rubbed out. The makers turn up at the hour they were given. The clerk is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
+**World conclusion.** The grid goes up with the penciled promise rubbed out. The makers turn up at the hour they were given. Booking is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
 
 ## P17 — The Loaned Camera
 
@@ -164,15 +164,15 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The sign-off comes during one last repeat. The maker finally gets on air. At the early shift two workmates can usually get a whole coffee break out of the previous night’s show. One stayed up for the new reel. The other only saw the same closing credits three times. They get a fair bit of mileage out of those.
 
-**World conclusion.** Engineering hands over an uninterrupted feed. The maker sits there with their reel through the same closing credits twice. Eventually they ask for their coat.
+**World conclusion.** Engineering hands over an uninterrupted feed. The maker sits there with their reel through the same closing credits twice. Eventually they ask for their coat. The goodnight never plays. Three households leave their sets on.
 
 ## P20 — The Anonymous Complaint
 
-**Secure.** The contributor reads the complaint at the desk and asks the clerk to check a date with them. The clerk has both accounts in hand when it’s time to make the booking.
+**Secure.** The contributor reads the complaint at the desk and asks Booking to check a date with them. Booking has both accounts in hand when it’s time to fill the slot.
 
-**Salvage.** The clerk adds the contributor’s account to the complaint. Tonight’s replacement is already in the booth. The contributor gets a hearing and goes home without appearing.
+**Salvage.** Booking adds the contributor’s account to the complaint. Tonight’s replacement is already in the booth. The contributor gets a hearing and goes home without appearing.
 
-**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend calls to ask if they still need a ride to the studio. They have to call Booking to find out what the complaint actually says.
+**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend calls to ask if they still need a ride to the studio. The friend has already given the seat to someone else. The contributor has to call Booking to find out what the complaint actually says.
 
 ## P21 — Storm on the Line
 
@@ -236,7 +236,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew keeps her out of the picture, but the only seat clear of the wide shot is beyond the studio door. She hears the welcome and misses the look on her old friend’s face.
 
-**World conclusion.** The woman comes home to a message. “I saw you! Put the kettle on when you get in and give me a ring.” She’d been looking forward to making this call. She fills the kettle and dials.
+**World conclusion.** The woman comes home to a message. “I saw you! Put the kettle on when you get in and give me a ring.” She’d been looking forward to making this call. She fills the kettle and dials. By the weekend three more people have rung her to say they saw her.
 
 ## P29 — The Sponsors Pull Out
 
@@ -252,7 +252,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew stops the duplicate payments and releases the bills it can verify. One supplier with a genuine invoice gets another promise to sort it out on Monday. They have already paid their own staff.
 
-**World conclusion.** The desk pays the stack at midnight. A supplier who was getting desperate can finally breathe. Another bill is paid twice. When tomorrow’s maker rings about the van, the clerk checks what’s left and puts the call through to the Underwriters’ Desk.
+**World conclusion.** The desk pays the stack at midnight. A supplier who was getting desperate can finally breathe. Another bill is paid twice. When tomorrow’s maker rings about the van, the call goes through to the Underwriters’ Desk, which already has the van’s number.
 
 ## After a particularly hard game
 
@@ -261,6 +261,129 @@ Sometimes the table keeps coming back to the same detail. Perhaps someone mentio
 > Vee did four episodes before she quit. She never touched her toolkit again. People still told her how much they loved that first Friday.
 
 Use this coda only if both players want it. Most Fridays, getting her name off the pickup sheet is plenty.
+
+## Years later
+
+Read on after the final score and the prompts in *After the final score* if the table wants to see what the match left behind. Nothing here changes the result. Each line jumps a year or more ahead. Some of what the station leaves is good for the town, some is harder to judge, and a little of it is dark.
+
+**Reading order.** Read the line for every program that concluded for the World, in the order they concluded. The last line read is the town as it stands. Programs the Crew Secured or Salvaged have no line here, except on a Crew win.
+
+**Deepened lines.** Some programs have a second, heavier line. Read it instead if the World finished on 7 or more, or if three or more programs from one desk concluded for the World this match. On a draw, read only the first lines. Each entry names its desk. A program’s faction gives the same answer: Archive (F1, F8), Schedule (F2, F6), Line (F4, F5), Signal (F3) and the Host (F7).
+
+**Heavy lines.** Lines marked heavy hit hardest. However many come due, read only one at full strength: the one from the program worth the most World conclusion points, or the last of those to conclude if tied. For every other heavy program, read its first line instead. Where a heavy entry has no deepened line, read only its first two sentences.
+
+**The lighter line is always allowed.** Any player can ask for the first line instead of the deepened one, or for no line at all. These are stories to share, not penalties.
+
+### Program lines
+
+**P01 The Weather Loop** · Archive · 2 points. The reuse policy saves the library a fortune, and 47’s overnight weather never misses a night for eleven years. Drivers stop calling the depot to ask; they put 47 on. Nobody remembers Cal’s call.
+
+**P02 The Last Clean Copy** · Archive · 2 points. The librarian keeps both boxes. Every few years someone calls about the other one. *Deepened, heavy:* The other box is digitized in the refit and goes on the library’s open terminal. One of the children in it, now a parent at the Bellweather school, finds out from another parent.
+
+**P03 The Unscheduled Reunion** · Host · 2 points. The reunion guests start a Thursday night at the old hall, around a set tuned to 47. Twenty years later half of Bellweather met their partner there. The speaker comes too, eventually. She never raises the motion she meant to speak to.
+
+**P04 A Price for the Slot** · Schedule · 1 point. Booking keeps the makers’ numbers in a book: who asked for a free evening, who was given one. Years later the maker who left her number gets a call. Booking needs volunteers for the pledge night, and her name is in the book. She goes. *Deepened:* Booking keeps the book the way Alder Reach keeps its Ledger, and every free slot is entered as owed. A Morrow Flat landlord buys up forty entries. When he wants his harvest in, forty families find they owe him an evening each.
+
+**P05 The Foldout Table** · Line · 0 points. Vee does the second show, and a season. The bike shop in Alder Reach puts her photo in the window. *Deepened, heavy:* Read the coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
+
+**P06 Water in the Edit Suite** · Archive · 2 points. Every box survives, and 47 airs one each Sunday. The Basin learns its own history from them. The maker’s guests are not in it.
+
+**P07 The Signed Release** · Schedule · 2 points. The brother’s opinion becomes family lore. Every Christmas somebody performs the other take, and somebody puts 47 on in case it airs again.
+
+**P08 The Pledge Drive** · Schedule · 0 points. The co-op line stays open. The caller never pledges again. *Deepened:* The neighbors notice the caller has stopped giving and assume the worst. Nobody says anything. The caller’s name is quietly left off the co-op’s Christmas list.
+
+**P09 Before the Transmitter Switches** · Signal · 2 points · *heavy*. A few households hear the third sound under every changeover for years. Nobody can record it. A man in Morrow Flat is the only one who says so in public. He loses his place at Noel’s bus depot, and his children learn not to bring it up at school.
+
+**P10 The Farewell Jo Never Filmed** · Signal · 3 points. Ruth tells the story at every Lantern Room anniversary, and the town comes to love it. Mara stops going. *Deepened, heavy:* The Host’s line becomes the accepted history of The Lantern Room. It’s in the library’s local history, the school assembly, and the plaque for Jo’s farewell, which names Mara as being there. She walks past it every day to the bus.
+
+**P11 Below Studio Three** · Line · 2 points. Studio Three becomes the new clinic, and it is a good one. 47 reads out the waiting times, and they are always right. The cupboard is under the X-ray room.
+
+**P12 The Frequency Window** · Archive · 2 points. The two of them walk to every meeting after that. 47 reads their banns. The chairs are his wedding present to the hall.
+
+**P13 Sleep on the Late Shift** · Line · 1 point. The lullaby plays on the overnight feed. The Basin’s night workers, the care-home shift and the mine’s night crew, sleep better on their breaks than they ever have, except the one who heard it every time. She takes permanent nights, and her family’s life is built around it for nineteen years. *Deepened:* Their children grow up hearing the tune hummed at bedtime. None of them can say where they learned it.
+
+**P14 Behind the Sealed Door** · Signal · 2 points. The door stays sealed. The friends learn the long way around, and so does everyone they bring in. *Deepened:* Thirty years on, the sealed door is on every plan of the building. The handover book, which nobody has ever seen anyone write in, records the same fault in eight different hands.
+
+**P15 The Night Bus** · Line · 2 points. The breakfast question gets asked again in a lawyer’s office. The divorce takes three years, and the passenger moves to Alder Reach. *Deepened, heavy:* The divorce splits the Morrow Flat chapel down the middle. Which side a family took still decides who sits where, and who gets onto the chapel committee. Children born long after know which pew is theirs.
+
+**P16 The New Schedule** · Line · 1 point. Booking prints the grid in ink, and the town plans its week around it. The mine arranges its shift swaps by the schedule. Nobody has missed a show in years.
+
+**P17 The Loaned Camera** · Schedule · 2 points. The recording is the only film the group has of themselves together. They watch it at every reunion, and it always stops at the same frame. *Deepened:* The quietest contributor’s family asks for the uncut tape. There isn’t one. They decide the group cut her out, and the families stop speaking.
+
+**P18 The Witness Tape** · Schedule · 2 points. The clear answer is quoted for years, at the shop, at the bus stop, at the chapel. The witness cannot correct it without saying who they are. *Deepened, heavy:* It’s quoted in the inquiry into new workings at the copper mine, then in the appeal. The workings are approved on it. The witness lives the rest of their life in a valley reshaped around something they never said.
+
+**P19 The Endless Playout** · Signal · 2 points. The closing credits become the town’s joke. Trivia night at the bar has a round on them, and the bar keeps 47 on all evening. The maker who never got on air sets the round.
+
+**P20 The Anonymous Complaint** · Schedule · 2 points. The unsigned complaint stays on file and comes up each time the contributor applies again. *Deepened:* Unsigned complaints become Booking policy: received, filed, actioned. Within a few years that is how Bellweather settles disputes. Nobody signs anything anymore.
+
+**P21 Storm on the Line** · Archive · 1 point. After the storm, 47 reads both hall names before every bulletin. People stop keeping the list themselves. They don’t need to.
+
+**P22 Keys at the Clinic** · Line · 1 point. The announcement keeps running long after the waiting room stops opening. Everyone knows it by heart. *Deepened, heavy:* One winter someone waits at the clinic door all night because of it, and spends a week in the hospital. The announcement is still running. Nobody can find out who is allowed to take it off.
+
+**P23 The Missing Master** · Archive · 2 points. The custodian’s name stays on Standards’ file, and the library never lets them near the master cabinet again. The person they covered for keeps their slot on air. *Deepened:* The other person is on air every night. The custodian, moved to Rill Crossing, still turns the set up for the goodnight, every night for twenty-two years.
+
+**P24 The Summer Special** · Host · 2 points. Episode two happens, and twenty more. The series becomes a summer festival, broadcast every night, that fills the Basin’s guesthouses. The maker whose slot was promised away gets a stall at it.
+
+**P25 The Weather Desk** · Signal · 2 points. The repeat keeps ice on the high bend all winter. Drivers take the long way round, and Cal stops calling in reports that nobody puts a time on. *Deepened, heavy:* The ice stays on air the next winter too. Truckers reroute, the bus follows them, and the county stops salting a road nobody drives. Within ten years the upper road is gone from the bus schedule and the county maps, and Rill Crossing’s shop moves down to the valley road. Nobody can say the upper road was ever closed.
+
+**P26 The Wrong Word** · Archive · 1 point. The two parents run a school carpool for eighteen years, and 47 reads the roster every Sunday. Neither child is in that year’s class photograph.
+
+**P27 Voices After Sign-off** · Line · 2 points · *heavy*. The caller calls every morning and starts again from the beginning. The Line answers every time, in a voice she almost knows, and keeps a pencil by the phone for her. It goes on for eleven years. Nobody hears the end of what she meant to say. By the fourth year her sister no longer comes to the phone with her.
+
+**P28 The Reunion Arrives** · Host · 2 points. The call goes well. She is in every reunion photograph after that. *Deepened:* She never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, they become how Bellweather does every gathering, and nobody is allowed to just watch.
+
+**P29 The Sponsors Pull Out** · Schedule · 1 point. The replacement script is the version people remember. The rehearsed piece never airs. *Deepened:* The sponsor’s next three scripts arrive before the makers ask for them. They stop booking the slot, and their guest never hears the piece they rehearsed together.
+
+**P30 Invoices at Midnight** · Schedule · 3 points. The Underwriters’ Desk covers the van, and the next one. *Deepened:* Within five years the Underwriters hold most of 47’s local program debts. The makers still make what they like. They just ask first.
+
+
+### If the World won with 10 or more
+
+By now Channel 47 is on around the clock and the goodnight song never plays. Someone, usually her mother, has said yes on Mara’s behalf, and the town treats it as settled. After the program lines, read one of these. The World player picks it, or the table reads the one closest to the last program that concluded. Each is the first time the station changes what happens rather than persuading people. Each works out for everyone, and none says who it was for.
+
+**The package.** You are running late and will miss the mail carrier with your package. The station gives the mail carrier one extra package, for a house where a man is having a heart attack. The mail carrier knows CPR. The cardiologist certifying the new equipment at the clinic is in town that day. The man lives, the mail carrier finishes the route, and your package arrives too. Or perhaps the man was the point, and you were made late so nobody would wonder why the mail carrier was there.
+
+**The bus.** Noel’s Saturday bus waits ninety seconds past its scheduled time at the laundromat stop. A woman running for it makes it, and so does the neighbor she has not spoken to since the hearing. They take their usual seats. Noel’s watch says the bus was on time.
+
+**The upper road.** The night after the final score, frost forms on every road in the Basin except the upper road at Rill Crossing. The first driver to try it in years is a nurse late for her shift. She arrives early. Tomorrow everybody takes it.
+
+**The wheel.** Vee’s back wheel buckles on the way to work. By the time she has the toolkit open it is true again. She stands at the roadside holding a spoke key she did not need, and she is not late.
+
+**The wrong number.** A man in Alder Reach calls the Ledger’s pledge line and gets his brother, who he has not spoken to since their mother’s funeral. His brother was about to call him. Neither remembers dialing. The call lasts two hours.
+
+**The extra chair.** The Host’s reunion sets out one more chair than there are names on the running order. Someone sits in it. Everyone agrees it was the best evening they have had, and nobody can say who was in the chair.
+
+### If the Crew won
+
+The Crew don’t win by reaching 10. They win by giving the station enough that it is sure they won’t leave. Their care has taught 47 a kinder way to keep the town listening, and it stays kind for as long as they keep coming in.
+
+Read the World’s program lines first. They still deepen if the World finished on 7 or more. Then, for each of these programs the Crew Secured, read what 47 kept. Finish with the Handover.
+
+**P05 The Foldout Table.** When a shop window promises someone next Friday, 47 calls them before it books the van. It calls Vee every Thursday too, just to check she’s still coming in.
+
+**P08 The Pledge Drive.** 47 reads out totals, never names. The week Sam had flu, the announcer paused before the total, as if about to read something else first. Sam was back in the booth the next night.
+
+**P10 The Farewell Jo Never Filmed.** The plaque for Jo’s farewell says “Jo Bell and the people who wrote in.” Mara’s name is not on it, as she asked. Every anniversary 47 asks her on air, very kindly, whether she’d like to say a few words. Every year she comes in to say no in person.
+
+**P15 The Night Bus.** Pickup announcements name the stop, never the passenger. The camera is still bolted above the seat. It points at the floor for as long as Eli drives the late run.
+
+**P20 The Anonymous Complaint.** Booking won’t act on a complaint the contributor hasn’t read. The rule is in the handbook in Tessa’s handwriting, though she doesn’t remember writing it. There is a blank page after it.
+
+**P22 Keys at the Clinic.** The open-door announcement now ends with the time the door closes. On the nights Nadia’s shift runs over, the announcement waits for her. It has never waited for anyone else.
+
+**P25 The Weather Desk.** Every warning on the loop says when it was seen, and Cal calls one in each morning. The morning he forgot, the warning went out with the time left blank until he called at ten.
+
+**P27 Voices After Sign-off.** Anything recorded after sign-off goes on a separate reel for the caller to hear first. Devon checks the reel every night. He can’t remember deciding to.
+
+**The Handover.** It’s the first evening all six friends stay home. Channel 47 signs on at seven and runs the schedule exactly the way they would have. Vee’s goodbye goes out the way she asked for it. Between programs the announcer thanks each of the six by name, warmly, one at a time. At about the time each of them would usually leave for the studio, their phone rings once. At sign-off the operator leaves a blank line on the call sheet for whoever answers. Nobody does tonight. The station doesn’t mind. It has their numbers, and it knows they’ll be in on Friday.
+
+End with the line for the World’s final score.
+
+| World’s final score | Last line |
+|---|---|
+| 0–4 | It’s a good arrangement, and it will hold for years. |
+| 5–6 | It’s a good arrangement. The station knows which of them will be first through the door on Friday, and it has the kettle on. |
+| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Vee’s Fridays, Sam’s flu, and the hour Eli leaves the house. It hasn’t needed any of that yet. |
 
 ---
 

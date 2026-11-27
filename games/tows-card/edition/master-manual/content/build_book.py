@@ -41,7 +41,8 @@ REF = [(r'RD-(\d+)', lambda m, ctx: 'RD-' + m.group(1)), (r'setup', lambda m, c:
        (r'Zones', lambda m, c: 'zones'), (r'Recovery\s+procedure', lambda m, c: 'recovery-procedure'), (r'calls on', lambda m, c: 'cycle-6'),
        (r'glossary', lambda m, c: 'glossary'), (r'name index', lambda m, c: 'name-index'),
        (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Stun': 'terms-stun'}.get(ctx, 'terms-keywords')),
-       (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk'), (r'Cal’s evening, see', lambda m, c: 'the-first-evening-home')]
+       (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk'), (r'Cal’s evening, see', lambda m, c: 'the-first-evening-home'),
+       (r'Years later', lambda m, c: 'years-later')]
 refs_made = collections.Counter(); refs_missed = []
 def link_refs(h, ctx=None):
     def one(m):
@@ -52,7 +53,7 @@ def link_refs(h, ctx=None):
                 a = fn(mm, ctx); refs_made[a] += 1
                 return '%s<a class="pref" href="#%s">p.&nbsp;<span class="pn" data-a="%s">%s</span></a>' % (m.group(1) + m.group(2), a, a, m.group(3))
         refs_missed.append(m.group(0)); return m.group(0)
-    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \(|Cal’s evening, see)(,?\s*)p\.\s+(\d+)', one, h)
+    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \(|Cal’s evening, see|Years later)(,?\s*)p\.\s+(\d+)', one, h)
 
 # ---------- chapters
 chapters = []; cur = None
@@ -149,7 +150,7 @@ while i < len(B):
             # a figure placed just before this heading on the same page belongs to it
             if cur['blocks'] and cur['blocks'][-1].get('t') == 'pending-figure': prog['plates'].append(cur['blocks'].pop()['fig'])
             push(prog); anchors.add(pid); programmes.append(prog); mode = 'intro'; i += 1; continue
-        if k == 'h2':     # "After a particularly hard game"
+        if k == 'h2':     # "After a particularly hard game", "Years later"
             prog = None; push({'t': 'h2', 'id': slug(b['text']), 'text': b['text']}); anchors.add(slug(b['text'])); i += 1; continue
         if k == 'figure':
             push({'t': 'pending-figure', 'fig': plate_block(b['plate'], b['caption'], 'side')}); i += 1; continue
@@ -308,7 +309,7 @@ j = next(n for n, blk in enumerate(progch['blocks']) if blk['t'] == 'programme')
 progch['blocks'][j:j] = [{'t': 'p', 'html': re.sub(r'^(Program key\.)', r'<strong>\1</strong>', html.escape(keys.pop(), quote=False))}, {'t': 'proglist'}]
 for ch in chapters:
     for blk in ch['blocks']:
-        if blk['t'] == 'h2' and blk['text'].split(' • ')[0] in ('Crew deck', 'World deck', 'Holdings and their helpers', 'After a particularly hard game'): blk['fresh'] = True
+        if blk['t'] == 'h2' and blk['text'].split(' • ')[0] in ('Crew deck', 'World deck', 'Holdings and their helpers', 'After a particularly hard game', 'Years later'): blk['fresh'] = True
 # credits: the project's own paragraphs, then the plates as the art library credits them
 cred = next(c for c in chapters if c['id'] == 'credits-and-edition-record')
 order = [1] + [n for n in used_plates]

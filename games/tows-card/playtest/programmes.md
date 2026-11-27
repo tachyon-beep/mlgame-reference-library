@@ -57,7 +57,7 @@ The person chairing the public meeting has left a few minutes for the reunion gu
 
 ## P04 — A Price for the Slot
 
-Booking has penciled a fee beside the community group’s slot. The clerk needs a price they can quote to the next caller. The makers have a show ready and no money. A favor for tonight’s makers would still leave the next group looking at that fee.
+Booking has penciled a fee beside the community group’s slot. Booking needs a price it can quote to the next caller. The makers have a show ready and no money. A favor for tonight’s makers would still leave the next group looking at that fee.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -253,7 +253,7 @@ Engineering has sealed the door after a fault. The logs that would tell the crew
 
 The station van has a seat for the last passenger and a camera bolted above it. The driver wants the pickup aired so nobody waits at the wrong stop. The passenger tells the driver, “I’ll take the ride if you turn that camera away.” Without a workable plan, the passenger may be filmed against their wishes or left waiting.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F4 · **Sector:** D5 · **Detail:** T10.
 
@@ -422,7 +422,7 @@ The singer agreed to one song. A fellow guest is already planning episode two. A
 
 Cal, a road worker, reported ice on the high bend at Rill Crossing earlier. The weather desk’s next repeat omits when he saw it. Engineering wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F3 · **Sector:** D5 · **Detail:** T02.
 
