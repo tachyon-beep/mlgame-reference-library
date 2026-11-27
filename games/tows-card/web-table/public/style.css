@@ -297,3 +297,14 @@ dialog.gdlg fieldset { border: 1px solid var(--rule); border-radius: 6px; margin
 dialog.rule ul { padding-left: 18px; }
 .prelude-read { border-left: 2px solid var(--rule-strong); padding: 2px 0 2px 10px; margin: 6px 0 10px; }
 .prelude-read p { margin: 4px 0; max-width: 70ch; }
+dialog.yl { max-width: 640px; max-height: calc(100vh - 48px); overflow-y: auto; }
+dialog.yl p { line-height: 1.5; }
+.yl-line { border-top: 1px solid var(--rule); padding: 8px 0; }
+.yl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.yl-text { font-family: Newsreader, Georgia, serif; font-size: 16px; margin: 6px 0; white-space: pre-line; }
+.yl-line.skipped .yl-text, .yl-line.skipped .yl-coda { display: none; }
+.yl-line.skipped .yl-head b { opacity: .5; text-decoration: line-through; }
+.yl-coda summary, .yl-glimpses summary { cursor: pointer; color: var(--ink-soft); font-size: 13px; }
+.yl-glimpses details { border-top: 1px solid var(--rule); padding: 6px 0; }
+.yl-glimpses summary { font-family: Newsreader, Georgia, serif; font-size: 16px; color: var(--ink); }
+.yl-line:has(.yl-coda[open]) > .yl-text { display: none; }

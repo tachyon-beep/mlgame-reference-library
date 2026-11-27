@@ -601,3 +601,15 @@ test("prelude: a Secured opener gives its Head start; a quiet first Night moves 
   assert.equal(s.players.crew.dayActions, 5, "O1's head start: one extra Day action on the first Day");
   assert.equal(s.meta.cycle, 1);
 });
+
+test("RC1 card data: desks, Familiar and the Years later reading", () => {
+  assert.equal(data.programmes.P10.desk, "The Host");
+  assert.equal(data.programmes.P10.familiar, "II");
+  assert.equal(data.programmes.P01.familiar, null);
+  const y = data.yearsLater;
+  for (let i = 1; i <= 30; i++) assert.ok(y.lines[`P${String(i).padStart(2, "0")}`], `line for P${i}`);
+  assert.deepEqual(Object.keys(y.codas).sort(), ["P03", "P05", "P15"]);
+  assert.ok(y.worldWin.glimpses.length >= 1 && y.crewWin.handover.length >= 1);
+  assert.ok(!y.crewWin.handover.some((t) => /CC BY/.test(t)), "credit line is not part of the Handover");
+  assert.ok(y.prompts.after && y.prompts.crew && y.prompts.world && y.prompts.draw);
+});
