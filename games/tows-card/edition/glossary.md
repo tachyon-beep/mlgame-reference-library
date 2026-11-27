@@ -30,6 +30,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | External slot | One carried item or one eligible contribution Reply per attempt. Some Replies reserve the slot. | RD-5 |
 | Familiar | The town has been looking forward to this program. It is Familiar at and after the position its header marks, and "At a Familiar program" effects apply only there. A piece printed Familiar is the station itself at work; the word has no rule. | Terms |
 | Fatigue | Prevents pushing and stops Dawn from restoring effort. Clears at Dawn. | RD-6 |
+| Finale | One of three programs kept face up beside the listings. The first time the crew Secures or Salvages a program with a Familiar mark, the World books one and the other two leave the match. A booked finale takes the first empty place from Dawn 3, and one enters at Dawn 5 regardless. It can't be bumped. | Booking the finale |
 | Holding | A place or relationship that permits a paid Ask. Receiving one gives the seat a future action. | Day |
 | Home | "Home: …" applies only at a program of the piece's own faction. A crew card names its faction. | Terms |
 | Insistent | A figure's printed +1 addition or raise uses its highest Insistent rating, capped at level 3. | RD-12 |

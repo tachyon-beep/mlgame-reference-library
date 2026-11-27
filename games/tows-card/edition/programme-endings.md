@@ -334,7 +334,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P27 Messages After Sign-off** · Call-In Line · 2 points. The caller calls every morning and starts again from the beginning. The Line answers every time, in a voice he almost knows, and never once asks him to hurry. It goes on for eleven years. He never reaches the end of what he meant to say. By the fourth year his brother no longer comes to the phone with him.
 
-**P28 The Reunion Arrives** · Host · 2 points. The call goes well. She is in every reunion photograph after that, and she never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, and they become how Bellweather does every gathering.
+**P28 The Reunion Arrives** · Host · 3 points. The call goes well. She is in every reunion photograph after that, and she never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, and they become how Bellweather does every gathering.
 
 **P29 The Sponsors Pull Out** · Booking · 1 point. The replacement script is the version people remember. The sponsor’s next three scripts arrive before the producers ask for them. The rehearsed piece never airs.
 

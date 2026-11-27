@@ -42,7 +42,8 @@ test("two seats play on one table", async () => {
   const s = crew.state;
   assert.equal(s.zones.board.length, 5);
   assert.equal(s.zones.queue.length, 13);
-  assert.equal(s.zones.boxed.count, 12);
+  assert.equal(s.zones.boxed.count, 9);
+  assert.equal(s.zones.finales.length, 3, "the three finales wait face up beside the listings");
   assert.equal(s.zones["hand:crew"].length, 5);
   assert.equal(s.zones["deck:crew"].count, 35);
   assert.equal(s.players.crew.supplies, 5);

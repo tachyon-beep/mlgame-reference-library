@@ -601,3 +601,106 @@ test("prelude: a Secured opener gives its Head start; a quiet first Night moves 
   assert.equal(s.players.crew.dayActions, 5, "O1's head start: one extra Day action on the first Day");
   assert.equal(s.meta.cycle, 1);
 });
+
+// ---------- the finale (RC2) ----------
+const isFinale = (p) => !!data.programmes[p.ref].finale;
+const marked = (p) => !!data.programmes[p.ref].familiarFrom && !isFinale(p);
+// Puts a chosen program on the board in place of the first one, as the Night's finished target.
+function withTarget(s, pick, salvaging = 0) {
+  const all = Object.values(s.pieces).filter((p) => p.kind === "programme" && !isFinale(p));
+  const t = all.find(pick);
+  if (t.zone !== "board") {
+    const out = board(s).find((p) => !marked(p)) || board(s)[0];
+    for (const z of [t.zone, "board"]) s.zones[z] = s.zones[z].filter((pid) => pid !== t.pid && pid !== out.pid);
+    s.zones.board.push(t.pid); s.zones[t.zone === "board" ? "queue" : t.zone].push(out.pid);
+    [t.zone, out.zone] = ["board", t.zone]; t.faceUp = true; t.counters.creation = 50;
+  }
+  for (const p of board(s)) p.counters.dial = 0;
+  t.counters.stage = 3; t.counters.salvaging = salvaging;
+  s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { target: t.pid, ended: true };
+  return t;
+}
+
+test("setup keeps three finales beside the listings and out of the shuffle", () => {
+  const s = fresh();
+  assert.equal(s.zones.finales.length, 3);
+  assert.equal(s.zones.queue.length, 13);
+  assert.equal(s.zones.boxed.length, 9);
+  assert.ok([...s.zones.board, ...s.zones.queue, ...s.zones.boxed].every((pid) => !isFinale(s.pieces[pid])));
+  assert.equal(Object.values(data.programmes).filter((d) => d.familiarFrom && !d.finale && d.final).length, 8, "eight marked programs in the shuffle");
+});
+
+test("ending a Familiar-marked program makes the World book a finale; it waits for Dawn 3", () => {
+  for (const salvaging of [0, 1]) {
+    const s = fresh();
+    const t = withTarget(s, marked, salvaging);
+    apply(s, data, "world", { type: "aftermath" });
+    assert.equal(t.outcome, salvaging ? "Salvaged" : "Secured");
+    assert.equal(s.meta.finale.due.by, "crew");
+    assert.equal(s.meta.cycle, 2);
+    apply(s, data, "world", { type: "dawnAdvance" });
+    assert.match(blocked(() => apply(s, data, "world", { type: "dawnRefill", pid: s.zones.queue[0] })).join(" "), /books a finale first/);
+    blocked(() => apply(s, data, "crew", { type: "bookFinale", pid: s.zones.finales[0] }));
+    const pick = s.zones.finales[1];
+    const res = apply(s, data, "world", { type: "bookFinale", pid: pick });
+    assert.equal(res.extra.finale.by, "crew");
+    assert.deepEqual(s.zones.finales, [pick]);
+    assert.equal(s.zones.boxed.length, 11);
+    blocked(() => apply(s, data, "world", { type: "bookFinale", pid: pick }));
+    // Dawn 2 is before the first finale Dawn: the listings refill as usual.
+    apply(s, data, "world", { type: "dawnRefill", pid: s.zones.queue[0] });
+    apply(s, data, "world", { type: "dawnArrivals" });
+    assert.equal(s.meta.finale.entered, null);
+    // Dawn 3 with an empty place: the finale goes first.
+    const gone = board(s)[0]; s.zones.board.shift(); gone.zone = "resolved"; s.zones.resolved.push(gone.pid);
+    s.meta.cycle = 3; s.dawn = { cycle: 3, advanced: true, pending: [], arrived: false, upkeep: false };
+    assert.match(blocked(() => apply(s, data, "world", { type: "dawnRefill", pid: s.zones.queue[0] })).join(" "), /finale takes the first empty place/);
+    assert.match(blocked(() => apply(s, data, "world", { type: "dawnArrivals" })).join(" "), /finale first/);
+    apply(s, data, "world", { type: "dawnRefill", pid: pick });
+    assert.equal(s.pieces[pick].zone, "board");
+    assert.equal(s.meta.finale.entered, 3);
+    apply(s, data, "world", { type: "dawnArrivals" });
+  }
+});
+
+test("an unmarked program books nothing, and a finale never books another", () => {
+  const s = fresh();
+  withTarget(s, (p) => !marked(p));
+  apply(s, data, "world", { type: "aftermath" });
+  assert.equal(s.meta.finale.due, null);
+  blocked(() => apply(s, data, "world", { type: "bookFinale", pid: s.zones.finales[0] }));
+});
+
+test("Dawn 5 brings a finale in on a full board, and it can't be bumped", () => {
+  const s = fresh();
+  s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { declined: true, ended: true };
+  for (const p of board(s)) p.counters.dial = 0;
+  s.meta.cycle = 4;
+  apply(s, data, "world", { type: "aftermath" });
+  assert.equal(s.meta.cycle, 5);
+  assert.equal(s.meta.finale.due.by, "schedule");
+  apply(s, data, "world", { type: "dawnAdvance" });
+  blocked(() => apply(s, data, "world", { type: "dawnArrivals" }));
+  const pick = s.zones.finales[0];
+  apply(s, data, "world", { type: "bookFinale", pid: pick });
+  apply(s, data, "world", { type: "dawnRefill", pid: pick });
+  assert.equal(s.zones.board.length, 6);
+  apply(s, data, "world", { type: "dawnArrivals" });
+  s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { declined: true, ended: true };
+  for (const p of board(s)) p.counters.dial = 0;
+  assert.match(blocked(() => apply(s, data, "world", { type: "aftermath", sacrifice: [pick] })).join(" "), /can't be bumped/);
+  apply(s, data, "world", { type: "aftermath", sacrifice: [s.zones.board[0]] });
+  assert.equal(s.pieces[pick].zone, "board");
+});
+
+test("table option: the World bumping a marked program books a finale", () => {
+  for (const on of [false, true]) {
+    const s = newState("r"); setupGame(s, data, { bumpBooksFinale: on });
+    const t = withTarget(s, marked); t.counters.stage = 0; s.night = { declined: true, ended: true };
+    const extra = s.zones.queue.find((pid) => !marked(s.pieces[pid]));
+    s.zones.queue = s.zones.queue.filter((pid) => pid !== extra); s.zones.board.push(extra); s.pieces[extra].zone = "board"; s.pieces[extra].counters.creation = 99;
+    for (const p of board(s)) p.counters.dial = 0;
+    apply(s, data, "world", { type: "aftermath", sacrifice: [t.pid] });
+    assert.equal(!!s.meta.finale.due, on);
+  }
+});

@@ -110,7 +110,9 @@ By the time the game starts, a normal evening on Channel 47 runs from about seve
 
 A **local program** takes much more arranging than the next episode from a crate. A repair club wants one demonstration. A librarian owes a former viewer an appointment. A driver needs a new bus stop announced before anyone sets out. Some jobs happen behind the broadcast: a wet shelf to clear, an invoice to settle, a second key to find.
 
-These local jobs are the **program cards** in the game. Up to five are on the board at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. Both players can see which programs are coming next, so the friends can see the reunion coming well before anyone knows which night it will air. The World player can even pull a big production forward in the schedule.
+These local jobs are the **program cards** in the game. Up to five are on the board at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. Both players can see which programs are coming next. Three bigger productions sit to one side of the schedule from the first evening: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night. The World player can even pull an ordinary production forward in the schedule.
+
+**What the station promised.** Most nights the station isn't particular about what goes out. It wants to be part of the evening, and one program does that about as well as another. A few programs are different, because the station has told somebody they would happen. A man on nights at the elevator was told the ball game would be on when he got in. A widow in Alder Landing was told the Thursday hymn hour would run through the winter. Those programs carry the **Familiar** mark. When the friends stop one, however good their reasons, the station has gone back on its word to a person who was counting on it. It doesn't argue and it doesn't punish anybody. It clears a place in the schedule for one of the three it has been saving, and this time it minds how the evening turns out. If the friends never give it cause, it runs one anyway a few nights on.
 
 ### The voice after midnight
 
@@ -571,8 +573,10 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | --- | --- |
 | A local job being prepared over several evenings | A program on the board (up to five) |
 | The programs coming up next | The Listings |
-| How far a program's arrangements have got | Its dial position (most run I to IV; P10 runs to V) |
+| How far a program's arrangements have got | Its dial position (most run I to IV; the finales run I to III) |
 | A program the town has been looking forward to | Familiar (from the position printed on the card) |
+| A program the station promised to somebody | A Familiar mark in the program's header |
+| The production the station has been saving | The finale: one of P10, P28 and P30, booked by the World |
 | The friends who go out tonight | The party committed at Dusk (or the Crew can decline the Night) |
 | The friends' attempt at a program | A Take |
 | The friends who stay home and make calls | Friends at home, who can Look In |

@@ -133,6 +133,8 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
     size: /Major/.test(stats) ? "Major" : "Minor",
     final: get(/Final position \*\*([IV]+)\*\*/),
     hold: get(/Ratings at \*\*([IV]+)\*\*/) || null,
+    familiarFrom: get(/Familiar from \*\*([IV]+)\*\*/) || null,
+    finale: /\*\*Finale\.\*\*/.test(stats),
     tightFrom: get(/tight from \*\*([IV]+)\*\*/),
     securePoints: +(get(/Secured \*\*(\d+) points?\*\*/) || 0),
     worldPoints: +(get(/Airs \*\*(\d+) points?\*\*/) || 0),

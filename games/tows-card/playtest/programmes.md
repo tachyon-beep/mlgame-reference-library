@@ -1,6 +1,6 @@
 # Program pool
 
-Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names. Its desk is the part of the station the story belongs to; its faction, one of that desk's, is what Home and other card effects check.
+Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names. The three programs marked Finale are kept beside the listings and enter under the finale rule. Its desk is the part of the station the story belongs to; its faction, one of that desk's, is what Home and other card effects check.
 
 Arrivals use reference IDs: H = holding, S = specialist, W = deck fixture, X = seed or token-only fixture; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
@@ -25,7 +25,7 @@ Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warni
 
 In an old episode of The Lantern Room, the picture slips just before a little paper window opens on the set. A viewer has booked a seat at the library to see that ending before the workroom closes for repairs. Two reels have the same label. The Host has the missing scene on a reel with footage of other children. At the library the crew can play it privately. Heather can make a slower copy at the studio. The librarian needs to know which box to keep, and the library terminal can send pictures straight out of the room.
 
-**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F1 · **Desk:** The Archive · **Sector:** D5 · **Detail:** T02.
 
@@ -76,7 +76,7 @@ Booking has penciled a fee beside the community group’s slot. Booking needs a 
 
 Vee’s repair club has the studio for one booking. She has fixed the wheel she needs for work and wants to show the repair live; her classmates watch on a separate feed. The main channel has queued a reunion insert after her goodbye, including Mara, who declined to appear. A shop-window listing promises Vee next Friday, though she made no such booking. The crew can get Vee’s closing shot to the desk and challenge the listing; the station wants to fill the slot. Cutting the station feed leaves the classmates’ feed running. Before Securing A, say who gets the call. The booth cue is “Stay on Vee as she rides out. Drop Mara’s reunion insert.” Or are you calling the shop about Friday? A clean finish gives the crew a number to call for help on a later Day.
 
-**Minor.** Final position **IV** · Ratings: **none** · tight from **III** · Secured **0 points** · Airs **0 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings: **none** · tight from **III** · Familiar from **III** · Secured **0 points** · Airs **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
@@ -167,7 +167,7 @@ Jo never filmed a farewell. To make one, the booth has Katie’s letter, a call 
 
 In the recording for the closing credits, the Host says, “Mara, love, you saw us get it open that Saturday.” Devon knows the little double knock before the window gives. It’s on the tape from Mara’s first away game. The set at the neighbor’s was on. The chair in front of it was empty.
 
-**Major.** Final position **V** · Ratings at **IV** · tight from **II** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing B.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing B.
 
 **Faction:** F7 · **Desk:** The Host · **Sector:** D1 · **Detail:** T01.
 
@@ -175,11 +175,9 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I | ◆ A: Memory 2<br>B: Voice 2 | ◆ A: Signal 2 AND Wiring 1<br>B: Memory 2 AND Voice 1 | A: Signal 2<br>◆ B: Hands 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
-| III (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
-| IV (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
-| V (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
+| I (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
+| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
+| III (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 3 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
 
 ## P11 — The Box Under Studio Three
 
@@ -272,7 +270,7 @@ The station van has a seat for the last passenger and a camera bolted above it. 
 
 The new TV schedule fits on the page if Booking rubs out one penciled-in show. A viewer has swapped shifts to watch it live. The people making it are already getting ready. The printer needs the final times. Can the crew find an hour the producers can use and tell the people who set the old one aside?
 
-**Major.** Final position **III** · Ratings at **II** · tight from **II** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **III** · Ratings at **II** · tight from **II** · Familiar from **II** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
@@ -324,7 +322,7 @@ On the witness tape the answer now comes after a different question. Booking has
 
 Engineering has taken it on itself to start the reel again every time it finishes. That keeps a picture on air. It also leaves the next producer at the door with a new reel and a booked start time. Can the crew get the changeover signed off at the booking desk before the repeat begins?
 
-**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F3 · **Desk:** Engineering · **Sector:** D3 · **Detail:** T11.
 
@@ -483,7 +481,7 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 
 The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
 
-**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **II** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F7 · **Desk:** The Host · **Sector:** D2 · **Detail:** T03.
 
@@ -491,10 +489,9 @@ The Host has had a chair set out for each guest. The camera is wide enough to ca
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I | ◆ A: Privacy 2 AND Voice 1<br>B: Hands 2 AND Signal 1 | ◆ A: Signal 2 AND Memory 1<br>B: Voice 2 AND Hands 1 | ◆ A: Voice 2 AND Signal 1<br>B: Memory 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Privacy 2 AND Voice 1<br>~~B: Hands 2 AND Signal 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Voice 2 AND Hands 1~~ | ◆ A: Voice 2 AND Signal 1<br>~~B: Memory 2 AND Privacy 1~~ | — |
-| III (tight) | ◆ A: Privacy 2 AND Voice 2<br>~~B: Hands 2 AND Signal 1~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Voice 2 AND Hands 1~~ | ◆ A: Voice 3 AND Signal 1<br>~~B: Memory 2 AND Privacy 1~~ | — |
-| IV (final, tight) | ◆ A: Privacy 3 AND Voice 2<br>~~B: Hands 2 AND Signal 1~~ | ◆ A: Signal 3 AND Memory 2<br>~~B: Voice 2 AND Hands 1~~ | ◆ A: Voice 3 AND Signal 2<br>~~B: Memory 2 AND Privacy 1~~ | — |
+| I | ◆ A: Privacy 2 AND Voice 1<br>B: Hands 3 AND Signal 2 | ◆ A: Signal 2 AND Memory 1<br>B: Voice 3 AND Hands 2 | ◆ A: Voice 2 AND Signal 1<br>B: Memory 3 AND Privacy 2 | — |
+| II (tight) | ◆ A: Privacy 2 AND Voice 1<br>~~B: Hands 3 AND Signal 2~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Voice 3 AND Hands 2~~ | ◆ A: Voice 2 AND Signal 1<br>~~B: Memory 3 AND Privacy 2~~ | — |
+| III (final, tight) | ◆ A: Privacy 2 AND Voice 2<br>~~B: Hands 3 AND Signal 2~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Voice 3 AND Hands 2~~ | ◆ A: Voice 3 AND Signal 1<br>~~B: Memory 3 AND Privacy 2~~ | — |
 
 ## P29 — The Sponsors Pull Out
 
@@ -517,15 +514,14 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 
 Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 
-**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
-**Arrivals:** I: F6 helper; II: S08; IV: X02. **Reward:** World gains H09 if aired.
+**Arrivals:** I: F6 helper; II: S08; III: X02. **Reward:** World gains H09 if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I | ◆ A: Memory 2 AND Voice 1<br>B: Privacy 2 AND Wiring 1 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 2 AND Wiring 1 | ◆ A: Wiring 2 AND Memory 1<br>B: Voice 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Memory 2 AND Voice 1<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Hands 2 AND Wiring 1~~ | ◆ A: Wiring 2 AND Memory 1<br>~~B: Voice 2 AND Privacy 1~~ | — |
-| III (tight) | ◆ A: Memory 2 AND Voice 2<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Voice 3 AND Memory 1<br>~~B: Hands 2 AND Wiring 1~~ | ◆ A: Wiring 3 AND Memory 1<br>~~B: Voice 2 AND Privacy 1~~ | — |
-| IV (final, tight) | ◆ A: Memory 3 AND Voice 2<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Voice 3 AND Memory 2<br>~~B: Hands 2 AND Wiring 1~~ | ◆ A: Wiring 3 AND Memory 2<br>~~B: Voice 2 AND Privacy 1~~ | — |
+| I | ◆ A: Memory 2 AND Voice 1<br>B: Privacy 3 AND Wiring 2 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 3 AND Wiring 2 | ◆ A: Wiring 2 AND Memory 1<br>B: Voice 3 AND Privacy 2 | — |
+| II (tight) | ◆ A: Memory 2 AND Voice 1<br>~~B: Privacy 3 AND Wiring 2~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Hands 3 AND Wiring 2~~ | ◆ A: Wiring 2 AND Memory 1<br>~~B: Voice 3 AND Privacy 2~~ | — |
+| III (final, tight) | ◆ A: Memory 2 AND Voice 2<br>~~B: Privacy 3 AND Wiring 2~~ | ◆ A: Voice 3 AND Memory 1<br>~~B: Hands 3 AND Wiring 2~~ | ◆ A: Wiring 3 AND Memory 1<br>~~B: Voice 3 AND Privacy 2~~ | — |

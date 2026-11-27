@@ -17,6 +17,7 @@ Both constructed games run on one engine. A term defined here works the same way
 | `HOME` | "Home: …" applies only at a problem card of the piece's own faction. A defending-seat card names the faction it is Home at. | Home (defined, unused) | Home (S06, C19) |
 | `RERUN` | After the Plan resolves, return it face up and sideways to its location as a prepared Plan with known identity. It can't be reclaimed. Discard it when it next resolves or its location departs. | Rerun (defined, unused) | Rerun (W10) |
 | `SIGNATURE_TAG` | A word that marks the opposing force's own presence. The tag alone has no rule. Cards that care say "At a [tag] program". No effect counts tagged things, because the opposing seat chooses what is on the board. | Arcane (panel word) | Familiar (program headers, X01, W34) |
+| `FINALE` | A small set of problem cards kept face up outside the queue. When the game's stated trigger happens, the opposing seat books one and the rest leave the game. A booked finale takes the first empty place at refill, before any queue choice, from the game's stated first Dawn; if none has entered by the game's stated last Dawn, one is booked and enters then, above five if the board is full. A finale can't be bumped and never books another. Each game supplies its finale cards, trigger and the two Dawns as data, or states that it has none. | None (defined, unused) | Finale (P10, P28, P30; the crew Secures or Salvages a Familiar-marked program; Dawn 3; Dawn 5) |
 | `STUN` | Disable a matching nonleader with effort, or an unused matching carried item, until Dawn. A disabled friend can't lead, contribute, spend effort or use an ability, but can receive effort. | Stun | Called Away |
 | `NEGATE` | End an attempt after allocation. Costs paid and commitment events stand. | Negate | Cut Off |
 | `PREVENT` | End an attempt before allocation and release the leader's reserved effort. | Prevent | Prevent |
@@ -29,4 +30,4 @@ Both constructed games run on one engine. A term defined here works the same way
 
 A game's local name is language only. Renaming never changes the rule in the second column; the web table and build tools keep the engine reference as their internal name.
 
-Recorded 27 November 2026 from the TOWS card mechanics pass; the TOWS names for `QUEUE` through `HOLD` were added in the RC1 cleanup the same day. Licensed CC BY 4.0, like the other neutral rules text.
+Recorded 27 November 2026 from the TOWS card mechanics pass; the TOWS names for `QUEUE` through `HOLD` were added in the RC1 cleanup the same day. `FINALE` was added for the TOWS RC2 set. Licensed CC BY 4.0, like the other neutral rules text.
