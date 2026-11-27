@@ -9,9 +9,7 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 ### Put the town on the table
 
-Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. **Points on the program.** When a program enters play, put its printed World conclusion award on it as point tokens. If it has a Hold, mark one of those tokens as its Hold token. When the Hold pays, move the Hold token to the World’s score. When the program concludes, the World scores the tokens still on it. A program that leaves any other way returns its tokens to the supply.
-
-Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies and the crew's signal reserve visible.
+Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies and the crew's signal reserve visible.
 
 **Open with the prelude.** Every game starts with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3. Players who know the game can skip it.
 
@@ -22,6 +20,8 @@ Use numbered slips for individual helpers, powers, specialists, holdings and fac
 **Room at each program.** Each program has room for one World power, one World holding and four support pieces. Specialists and local helpers share those four places. Visitors, prepared Plans and attachments take up none of them.
 
 **Room at home.** The crew has four holding places and room for three waiting helpers. If the crew would gain a fifth holding, it may discard one it already has to make room. Otherwise it loses the new holding. Gaining a holding creates no helper.
+
+**Points on the program.** When a program enters play, put its printed World conclusion award on it as point tokens. If it has a Hold, mark one of those tokens as its Hold token. When the Hold pays, move the Hold token to the World’s score. When the program concludes, the World scores the tokens still on it. A program that leaves any other way returns its tokens to the supply.
 
 **Standby.** Standby is a public waiting area for World permanents. Pieces there keep their history. Their abilities are inactive.
 
@@ -140,7 +140,7 @@ Clear Securing with no concessions for a Secure. With any concession, Salvage: t
 
 1. Expire unspent responses.
 2. Capture the target outcome and every program at its last position, excluding a Secured or Salvaged target from World conclusions. Use the state now to fix awards and rewards.
-3. Remove completed and concluded programs. A Secure records printed crew points plus one per seal and gains its printed Secure reward. Salvage records zero. Each World conclusion records the point tokens still on it, which is its printed award less any Hold already paid. Award any printed World holdings after all these departures: World chooses reward order and an empty surviving holding slot for each, or standby if none. Previously recorded concessions and overrun points remain.
+3. Remove completed and concluded programs. A Secure records printed crew points plus one per seal and gains its printed Secure reward. Salvage records zero. Each World conclusion is due the point tokens still on it (its printed award less any Hold already paid); step 5 pays them onto the score track. Award any printed World holdings after all these departures: World chooses reward order and an empty surviving holding slot for each, or standby if none. Previously recorded concessions and overrun points remain.
 4. For each remaining live program at or beyond its printed Hold that still has its Hold token, list 1 World point for payment in step 5. Resolve any surviving panel's funding now.
 5. Pay **conclusions first**, oldest program first, then Holds oldest first, to a combined cap of **4** per Aftermath. Pay a Hold by moving its Hold token; a Hold left unpaid by the cap keeps its token. Pay conclusions from the tokens on the program; any the cap leaves unpaid return to the supply when it departs. The cap does not affect holding rewards, concessions, overrun or H20's once-per-game point.
 6. If more than five programs remain, World bumps the excess simultaneously, choosing which depart. No further points or rewards.

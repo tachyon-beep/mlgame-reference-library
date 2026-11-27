@@ -47,7 +47,7 @@ Clearing Securing without concession **Secures**; with any concession it **Salva
 
 1. Expire responses.
 2. Capture the target outcome and all final-position programs; exclude a Secured or Salvaged target from conclusions.
-3. Remove Secured, Salvaged and World-concluded programs. An unfinished nonfinal target stays. Record Secure rewards; a World conclusion scores the point tokens still on it; place conclusion holdings after all departures.
+3. Remove Secured, Salvaged and World-concluded programs. An unfinished nonfinal target stays. Record Secure rewards; a World conclusion is due the point tokens still on it, paid in step 5; place conclusion holdings after all departures.
 4. List each program at or past its Hold that still has its Hold token. Resolve surviving panel funding now.
 5. Sweeping left to right, pay conclusions, then Holds (move the Hold token), to a combined **4 points**; unpaid tokens stay or return. Concessions, overrun, holding rewards and H20's point are outside this cap.
 6. If more than five programs remain, World bumps the excess without further points or rewards.
