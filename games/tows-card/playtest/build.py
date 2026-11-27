@@ -137,7 +137,7 @@ def opener_pages():
         assert len(rows) == (0 if title.startswith("O0") else 2), title
         cards.append(r"\fitcard{128mm}{183mm}{\large\textbf{" + tex(title) + r"}\par\smallskip\small "
                      + r"\par\smallskip ".join(prose)
-                     + r"\par\smallskip\footnotesize Prelude card. Never tight, no Hold, no points. "
+                     + r"\par\smallskip\footnotesize Prelude card. Never tight, no Ratings, no points. "
                      r"Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.}")
     assert len(cards) == 4
     return sheets(cards, 1, 2)

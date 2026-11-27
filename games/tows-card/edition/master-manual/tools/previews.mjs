@@ -130,7 +130,7 @@ h('div', { className: 'tows-stage' },
 
 P.Piece = ['group="Cards" height=280 width=1080', `
 h('div', { className: 'tows-stage' },
-  h(T.Piece, { kind: 'power', seat: 'world', id: 'X00', name: 'The Archivist', faction: 'F1 Tape Library', strain: 1,
+  h(T.Piece, { kind: 'power', seat: 'world', id: 'X00', name: 'The Archivist', faction: 'F1 Archive', strain: 1,
     text: 'Intervention: add {Pr1}. Drive: commit Hands.', anchor: 'Si2 + Me1' }),
   h(T.Piece, { kind: 'specialist', seat: 'world', id: 'S10', name: 'Overnight Projectionist', faction: 'F5 Night Shift', pay: 1, move: 1,
     text: 'Securing: add {Si1}.', anchor: 'Vo1 + Me1' }),
@@ -141,7 +141,7 @@ h('div', { className: 'tows-stage' },
   h(T.Piece, { seat: 'world', faceDown: true, marker: 1 }))
 `];
 
-const P02 = `{ id: 'P02', title: 'The Last Clean Copy', tier: 'Minor', faction: 'F1 Tape Library', hold: 3, final: 4, tightFrom: 3, secure: 2, conclusion: 2,
+const P02 = `{ id: 'P02', title: 'The Last Clean Copy', tier: 'Minor', faction: 'F1 Archive', hold: 3, final: 4, tightFrom: 3, secure: 2, conclusion: 2,
     arrivals: 'II: F1 helper', reward: 'H16 if Secured',
     rows: [
       { approach: ['★ A: Wi2 + Pr1', 'B†: Ha3'], undertaking: ['★ A: Me3', 'B†: Si2 + Wi1'], securing: ['★ A: Ha2 + Me1', 'B†: Pr2 + Si1'] },
@@ -170,7 +170,7 @@ h('div', { className: 'tows-stage', style: { alignItems: 'flex-end', gap: 'var(-
 P.Slugline = ['group="Book" height=110 width=760', `
 h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch', gap: 'var(--space-6)' } },
   h(T.Slugline, { right: 'Rules of play' }),
-  h(T.Slugline, { position: 'foot', left: '26 November 2026 / r13', right: '6' }))
+  h(T.Slugline, { position: 'foot', left: '27 November 2026 / r13 RC1', right: '6' }))
 `];
 
 P.Callout = ['group="Book" height=330 width=760', `

@@ -12,7 +12,7 @@ On cue two Heather led another Approach A. The World used W19 to keep Devon from
 
 At P09 on cue five, Devon was the only committed friend with effort. On Securing A he could supply Memory 2. His carried Porter could supply Hands 1. The World had prepared **Say It on the Air (W08)** here and spent its last response to add Voice 1. The crew held C25 and could afford its Voice contribution. Playing it would occupy the external slot already needed by the Porter.
 
-The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Without another Challenge it would have been an overrun.
+The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Without another Take it would have been an overrun.
 
 ### Does scouting cancel a prepared offer? • Cycle 3, The Signed Release
 
@@ -36,14 +36,14 @@ Devon and Nadia had each pushed earlier in the Night, and Nadia had spent all th
 
 The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S02 raised Memory from 1 to 2. Record a two-point Secure. P02 grants H16; the crew can take a second Archive Key because it has an empty holding place. That reward creates no Indexer.
 
-### Who wins when the crew reaches ten during the reckoning? • Cycle 6, Aftermath
+### Who wins when the crew reaches ten during the reckoning? • Cycle 6, Sign-Off
 
 | Record before awarding | Crew | World |
 |---|---:|---:|
-| Score entering Aftermath | 8 | 7 |
+| Score entering Sign-Off | 8 | 7 |
 | The Last Clean Copy secured | +2 | |
-| P19 and P01 conclude; each already paid its Hold | | +1 each |
-| P26 remains eligible for its first Hold | | +1 |
+| P19 and P01 air; each already paid its Ratings | | +1 each |
+| P26 remains eligible for its first Ratings | | +1 |
 | Score at the end check | **10** | **10** |
 
 Three points of program income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new program.

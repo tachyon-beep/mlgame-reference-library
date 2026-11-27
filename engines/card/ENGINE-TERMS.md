@@ -4,6 +4,13 @@ Both constructed games run on one engine. A term defined here works the same way
 
 | Engine reference | Rule | Night Over Wernford | The One Who Stayed |
 |---|---|---|---|
+| `QUEUE` | The face-up row of problem cards waiting to enter play. Both seats see its full order. The opposing seat refills the board from its first two entries. | Queue | Listings |
+| `CHALLENGE` | One attempt at the current stage of a problem card: name a route and a leader, then intervention, Reply, allocation and check. | Challenge | Take |
+| `SUPPRESS` | A committed contribution counts zero at the check. Its costs and commitment events stand. | Suppress | Talk over (Talked over) |
+| `DISPERSE` | Defending-seat Day action: pay the listed price to remove an opposing specialist, helper or attachment, including from standby. | Disperse | Clear Out |
+| `PHASE_AFTERMATH` | The fifth phase of a cycle: departures, scoring, income payments, Bump, then the victory check. | Aftermath | Sign-Off |
+| `CONCLUDE` | A problem card due at its final position departs for the opposing seat unless the defending seat finished it, paying its printed award. | Conclude (conclusion) | Airs (airing) |
+| `HOLD` | One possible opposing-seat income payment from a live problem card at or past its printed mark, paid by moving its marked point token. | Hold | Ratings |
 | `ADVANCE` | Move a live problem card forward one position, with that position's arrivals, stopping at its final position. Dawn advances every survivor. | Advance (Dawn drift) | Advance (Dawn; a crew choice on a World card) |
 | `REWIND` | Move a live problem card above I back one position. Nothing arrives at once. That position's arrivals come again on the next forward crossing. | Rewind (Steer; a breaking power) | Rewind (Steer; a breaking power; crew card C25) |
 | `NO_FORCED_ADVANCE` (design rule) | No effect lets the opposing seat advance a problem card unless the defending seat chooses it. In a toy simulation of TOWS (scripts kept with the project, not in this repository), one free advance was worth about 6 points of win rate and a repeatable group advance pushed one seat to about 90% wins. | Stated in "How Situations move" | Rulebook, Advance and Rewind |
@@ -22,4 +29,4 @@ Both constructed games run on one engine. A term defined here works the same way
 
 A game's local name is language only. Renaming never changes the rule in the second column; the web table and build tools keep the engine reference as their internal name.
 
-Recorded 27 November 2026 from the TOWS card mechanics pass. Licensed CC BY 4.0, like the other neutral rules text.
+Recorded 27 November 2026 from the TOWS card mechanics pass; the TOWS names for `QUEUE` through `HOLD` were added in the RC1 cleanup the same day. Licensed CC BY 4.0, like the other neutral rules text.

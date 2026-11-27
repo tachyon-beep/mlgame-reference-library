@@ -2,7 +2,7 @@
 
 The prelude and its four cards. Every game opens here: before the station's real schedule is dealt, two of the six friends follow one of three small mysteries, and every trail leads back to Channel 47. The prelude teaches the Night, lasts one or two Nights and scores no points. The [rulebook](rulebook.md) carries the same procedure; this file is the source for the opener cards.
 
-Requirements use the same capabilities as the program pool. AND joins requirements; each stage offers A or B. Openers are never tight, have no Hold and score nothing. Use row I on the first prelude Night and row II on the second.
+Requirements use the same capabilities as the program pool. AND joins requirements; each stage offers A or B. Openers are never tight, have no Ratings and score nothing. Use row I on the first prelude Night and row II on the second.
 
 ## Procedure
 
@@ -11,20 +11,20 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 1. Read O0 Sign-On aloud.
 2. Put O1, O2 and O3 face up at I. Give each its arrival: one helper of its faction.
 3. The World places two more helpers, face up, at one opener or split across two. Each is that opener's faction helper.
-4. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or fixtures yet.
+4. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no listings, decks or fixtures yet.
 
-**Each prelude Night** runs Dawn, Dusk, Night and Aftermath. Skip the Day.
+**Each prelude Night** runs Dawn, Dusk, Night and Sign-Off. Skip the Day.
 
 - **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits exactly two friends to one opener, or declines. The World gets three responses.
-- **Night.** Six cues. The crew can Challenge or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
+- **Night.** Six cues. The crew can Take or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
 
-**The prelude ends** at the Aftermath of the first Night in which the crew Secures or Salvages an opener. Otherwise it ends at the Aftermath of the second Night.
+**The prelude ends** at the Sign-Off of the first Night in which the crew Secures or Salvages an opener. Otherwise it ends at the Sign-Off of the second Night.
 
 1. Read the outcome of the opener the crew finished, if any: Secured or Salvaged.
 2. **If the crew Secured an opener,** read *Left behind* on each of the others. The crew takes the Secured opener's **Head start**.
-3. **If the crew Secured none,** read *World conclusion* on every opener it did not Salvage. The World takes the **residue**.
+3. **If the crew Secured none,** read *Airs* on every opener it did not Salvage. The World takes the **residue**.
 4. Read the closing text aloud. Clear all prelude Supplies, effort, Fatigue and helpers. Put the openers away.
 
 **Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the five opening programs at that program, within its room. It follows the ordinary helper rules.
@@ -66,7 +66,7 @@ At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lan
 
 **Salvaged.** The crew find the board but can't shut it off. Mara stops picking up after midnight. Her phone rings once a night, softly, and stops.
 
-**World conclusion.** Mara answers at 12:01 every night and holds. The music is nice. On the third night she catches herself humming it at work.
+**Airs.** Mara answers at 12:01 every night and holds. The music is nice. On the third night she catches herself humming it at work.
 
 **Left behind.** The caller-ID box keeps the old number in its memory. Nobody deletes it.
 
@@ -89,7 +89,7 @@ The woman who owns the TV shop in Bellweather keeps getting calls from the floor
 
 **Salvaged.** She puts up the crew's listings for the weeknights and the caller's for Friday. A neighbor asks which one is right, and she isn't sure.
 
-**World conclusion.** She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check.
+**Airs.** She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check.
 
 **Left behind.** However the night went, the Floor Manager has her number now, and she has the station's. Neither of them loses it.
 
@@ -101,18 +101,18 @@ The repair club has met in kitchens since the hall closed. On Tuesday the old st
 
 **Arrivals:** I: F1 helper. **Head start if Secured:** the crew starts the match with 7 Supplies.
 
-| Position | Approach: the loading door | Undertaking: follow the power | Securing: the tape library |
+| Position | Approach: the loading door | Undertaking: follow the power | Securing: the archive shelves |
 |---|---|---|---|
 | I | A: Hands 1<br>B: Privacy 1 | A: Wiring 1 AND Memory 1<br>B: Voice 1 AND Privacy 1 | A: Memory 1 AND Signal 1<br>B: Wiring 2 |
 | II | A: Hands 2<br>B: Privacy 2 | A: Wiring 2 AND Memory 1<br>B: Voice 1 AND Privacy 2 | A: Memory 2 AND Signal 1<br>B: Wiring 2 |
 
-**The trail.** The meter in the loading bay is turning. The power company has no account for the building. In the tape library, on the newest shelf, is a fresh reel with the club's name on the spine, dated next Tuesday. One of the club says somebody called last week to check the spelling.
+**The trail.** The meter in the loading bay is turning. The power company has no account for the building. On the newest archive shelf is a fresh reel with the club's name on the spine, dated next Tuesday. One of the club says somebody called last week to check the spelling.
 
 **Secured.** Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper.
 
 **Salvaged.** The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names.
 
-**World conclusion.** The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is.
+**Airs.** The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is.
 
 **Left behind.** The reel with the club's name stays on the shelf. Nobody plays it.
 
@@ -120,4 +120,4 @@ The repair club has met in kitchens since the hall closed. On Tuesday the old st
 
 John approved the prelude on 27 November 2026: fixed openers, a read-aloud prologue, no points, Night-only rules, parties of two, and a residue of one helper or specialist to be balanced by the designer. This draft uses a helper.
 
-The numbers were checked by exhaustive search over every pair of friends and every World helper response. At row I, 6, 6 and 5 of the 15 pairs can force a Secure of O1, O2 and O3 against the one arriving helper; 4, 5 and 1 can against two helpers; 1, 2 and 1 can against three. Checks have no dice and nothing in the prelude is hidden, so a crew that knows the game will always Secure something. The stakes are sized for that: either result is worth about one Day action, and skipping the prelude sits between them. No table has played these numbers yet.
+The numbers were checked by exhaustive search over every pair of friends and every World helper response. Rechecked on 27 November 2026 under effort 3 with no Regroup or signal reserve: at row I, 6, 6 and 5 of the 15 pairs can force a Secure of O1, O2 and O3 against the one arriving helper; 5, 5 and 5 can against two helpers; 3, 4 and 1 can against three. At row II the figures are 4, 5 and 3 against one helper; 4, 4 and 3 against two; 1, 2 and 0 against three. The effort change mainly helps a pair under heavier pressure. Checks have no dice and nothing in the prelude is hidden, so a crew that knows the game will always Secure something. The stakes are sized for that: either result is worth about one Day action, and skipping the prelude sits between them. No table has played these numbers yet.

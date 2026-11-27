@@ -7,6 +7,8 @@ export { RuleError };
 
 export const SEATS = ["crew", "world"];
 export const PHASES = ["Setup", "Dawn", "Day", "Dusk", "Night", "Aftermath"];
+// Phase keys follow the engine; logs show the TOWS names.
+const phaseName = (p) => String(p).replace("Aftermath", "Sign-Off");
 export const STAGES = ["Approach", "Undertaking", "Securing", "Done"];
 export const ROOM_LIMITS = { power: 1, holding: 1, support: 4 };
 export const PROG_ZONES = ["power", "holding", "support", "attach", "plans", "visitors"];
@@ -88,7 +90,7 @@ export function zoneLabel(data, s, z) {
   return ZONE_NAMES[z] || z;
 }
 const ZONE_NAMES = {
-  standby: "standby", queue: "the queue", resolved: "the resolved pile", board: "the board", boxed: "the put-away programmes",
+  standby: "standby", queue: "the listings", resolved: "the resolved pile", board: "the board", boxed: "the put-away programmes",
   "home:friends": "crew home (friends)", "home:tools": "crew home (tools)", "home:helpers": "crew home (waiting helpers)", "home:holdings": "crew home (holdings)",
   "hand:crew": "the crew hand", "hand:world": "the World hand", "deck:crew": "the crew deck", "deck:world": "the World deck",
   "discard:crew": "the crew discards", "discard:world": "the World discards", "table:crew": "the crew play area", "table:world": "the World play area",
@@ -342,7 +344,7 @@ function applyInner(s, data, seat, a) {
       else if (old === `${s.meta.cycle} ${s.meta.phase}`) extra = " (already there)";
       else if (a.auto && s.meta.phase === "Dusk") { s.players.world.responses = 3; extra = " (World responses set to 3)"; }
       else if (a.auto && s.meta.phase === "Night") { s.players.crew.cues = 6; extra = " (crew cues set to 6)"; }
-      return { summary: `moved to cycle ${s.meta.cycle} ${s.meta.phase} (was ${old})${extra}`, snapshot: s.meta.phase === "Dawn" };
+      return { summary: `moved to cycle ${s.meta.cycle} ${phaseName(s.meta.phase)} (was ${phaseName(old)})${extra}`, snapshot: s.meta.phase === "Dawn" };
     }
     case "dawnUpkeep": {
       for (const p of Object.values(s.pieces)) {

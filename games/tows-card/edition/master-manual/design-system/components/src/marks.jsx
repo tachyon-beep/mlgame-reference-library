@@ -121,12 +121,12 @@ export function Dial({ position, hold, final = 4, tightFrom, size = 'md', classN
   const steps = [];
   for (let n = 1; n <= final; n++) steps.push(n);
   const spoken = 'Dial' + (position ? ' at ' + ROMAN[position] : '') + ', final at ' + ROMAN[final] +
-    (hold ? ', Hold at ' + ROMAN[hold] : '') + (tightFrom ? ', tight from ' + ROMAN[tightFrom] : '');
+    (hold ? ', Ratings at ' + ROMAN[hold] : '') + (tightFrom ? ', tight from ' + ROMAN[tightFrom] : '');
   return (
     <span className={cx('tows-dial', 'tows-dial--' + size, className)} role="img" aria-label={spoken}>
       {steps.map((n) => {
         const tags = [];
-        if (hold === n) tags.push('Hold');
+        if (hold === n) tags.push('Ratings');
         if (tightFrom === n) tags.push('Tight');
         if (final === n) tags.push('Final');
         return (

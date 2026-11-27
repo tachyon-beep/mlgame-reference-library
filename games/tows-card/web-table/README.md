@@ -6,7 +6,7 @@ The table does not enforce the rules. Players drag pieces between zones (or clic
 
 ## Rules and card data
 
-`tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources hold r10 values. The r12 reading proof keeps r10 card values, timing and scoring and uses the r11 vocabulary, so the builder applies the renames: Intel → Notes, Reconnoitre → Look In, reserve (the World area) → standby, Relocate → Reroute, Disperse → Call Off, Sacrifice → Bump, and drops the Tuner and Off-book tags. Run `npm run build` after changing the playtest sources.
+`tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources hold r10 values. The r12 reading proof keeps r10 card values, timing and scoring and uses the r11 vocabulary, so the builder applies the renames: Intel → Notes, Reconnoitre → Look In, reserve (the World area) → standby, Relocate → Reroute, Disperse → Clear Out, Sacrifice → Bump, and drops the Tuner and Off-book tags. Run `npm run build` after changing the playtest sources.
 
 The builder also copies the capability, mark, phase and seat glyphs from `../edition/master-manual/design-system/assets` into `cards.json` (recolored to `currentColor`; the eye mark is published as `notes`). The table follows that design system's After midnight theme: color says whose and when, shape says what, and every state carries a word.
 
@@ -14,7 +14,7 @@ The builder also copies the capability, mark, phase and seat glyphs from `../edi
 
 New games start with rule checks on (untick it at setup, or switch it in Bookkeeping, for a free table). `server/rules.mjs` then:
 
-- runs each phase as steps: Dawn (advance, refill from the first two queued, arrivals in creation order, upkeep), Day (alternating turns, every Day action with its price, caps and room limits, Steer once per Day, two passes in a row end the Day), Dusk (discard to seven together, commit 1–3 friends with effort and up to 2 carried items, or decline), Night (cues; attempts run declare → World intervention → Reply → allocate and pay → check, with the one-assistant and one-external-source limits, boosts, suppression, Prevent and Cut Off, concessions and Salvaging; Look In, Withdraw, overrun) and Aftermath (Secure with seals, Salvage, conclusions less a paid Hold, Holds, the combined cap of 4, Bump past five, points awarded together, victory at 10 or after cycle 10, holding rewards);
+- runs each phase as steps: Dawn (advance, refill from the first two in the listings, arrivals in creation order, upkeep), Day (alternating turns, every Day action with its price, caps and room limits, Steer once per Day, two passes in a row end the Day), Dusk (discard to seven together, commit 1–3 friends with effort and up to 2 carried items, or decline), Night (cues; attempts run declare → World intervention → Reply → allocate and pay → check, with the one-assistant and one-external-source limits, boosts, talking over, Prevent and Cut Off, concessions and Salvaging; Look In, Withdraw, overrun) and Sign-Off (Secure with seals, Salvage, airings less a paid Ratings, Ratings, the combined cap of 4, Bump past five, points awarded together, victory at 10 or after cycle 10, holding rewards);
 - checks free moves too: turn order in the Day, the other seat's cards, room at programs and at home, Supply and signal caps, Notes cap, and skipping phase steps.
 
 A refused move comes back with the reason. **Do it anyway** sends it again as an override: it goes through and the log line ends with `[override: …]` (and `extra.override` in the JSONL), so the playtest data shows where the rules and play disagreed. Card effects written as text stay with the players: the World enters what an intervention adds, raises, suppresses or prevents, and the crew enters what a Reply does. Prices can be entered by hand where Cheap or Costly applies.
@@ -28,10 +28,10 @@ With rule checks on, the setup box **Open with the prelude** (ticked by default)
 - The phase strip sets the phase. Under it, a short guide says what happens now and offers the bookkeeping button that fits (Advance all, Dawn upkeep). Hide it once you know the game.
 - The line under the guide repeats the other player's last action, and the pieces it touched carry a “just now” tag until the next action.
 - Your hand is docked at the bottom of the screen; fold it away from its header.
-- Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each program shows the current position, tight positions (heavy top edge) and the Hold (underlined).
+- Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each program shows the current position, tight positions (heavy top edge) and the Ratings mark (underlined).
 - “Party brings” under a program's visitors adds up the capabilities there. It ignores effort and the leader, assistant and external-source limits: it is a reading aid, not a ruling.
-- **Next** moves to the next phase (from Aftermath, to the next cycle's Dawn). At Dusk and Night a **Tonight** panel shows the chosen job, cues and World responses as pips, the stage being faced, and a one-click Depart once Securing is cleared. Departure points are suggested from the panel (Secure points, +1 for a seal; World points, −1 for a paid Hold) and can be edited.
-- Hovering over a piece or a queued program shows the whole card.
+- **Next** moves to the next phase (from Sign-Off, to the next cycle's Dawn). At Dusk and Night a **Tonight** panel shows the chosen job, cues and World responses as pips, the stage being faced, and a one-click Depart once Securing is cleared. Departure points are suggested from the panel (Secure points, +1 for a seal; World points, −1 for a paid Ratings) and can be edited.
+- Hovering over a piece or a listed program shows the whole card.
 - The log can be filtered to notes only or to the other player's moves.
 
 ## Run it locally

@@ -109,7 +109,7 @@ export function checkFree(s, data, seat, a) {
   }
   if (a.type === "counter" && p?.kind === "programme" && a.key === "notes") { const nv = a.value != null ? +a.value : (p.counters.notes || 0) + (+a.delta || 0); if (nv > NOTES_CAP) v.push(`Notes at a program are capped at ${NOTES_CAP}.`); }
   if (a.type === "draw" && a.seat && a.seat !== seat) v.push("Draw for your own seat.");
-  if (a.type === "depart") v.push("In guided play, programs depart in Aftermath: run it from the Aftermath panel so rewards are paid.");
+  if (a.type === "depart") v.push("In guided play, programs depart at Sign-Off: run it from the Sign-Off panel so rewards are paid.");
   if (a.type === "phase") v.push(...phaseProblems(s, data, a));
   if (a.type === "dawnUpkeep" && inPrelude(s)) v.push("In the prelude, use the prelude Dawn step: there is no income, draw or Day.");
   if (a.type === "dawnUpkeep" && ph !== "Dawn") v.push("Dawn upkeep happens at Dawn.");
@@ -121,7 +121,7 @@ export function checkFree(s, data, seat, a) {
 function phaseProblems(s, data, a) {
   const v = [];
   const from = s.meta.phase, to = a.phase || from;
-  if (a.cycle != null && a.cycle !== s.meta.cycle && !(from === "Aftermath" && s.aftermathDone)) v.push("The cycle advances at the end of Aftermath.");
+  if (a.cycle != null && a.cycle !== s.meta.cycle && !(from === "Aftermath" && s.aftermathDone)) v.push("The cycle advances at the end of Sign-Off.");
   if (to === from) return v;
   const order = ["Dawn", "Day", "Dusk", "Night", "Aftermath"];
   const i = order.indexOf(from), j = order.indexOf(to);
@@ -130,7 +130,7 @@ function phaseProblems(s, data, a) {
   if (from === "Day" && (s.day?.passes || 0) < 2) v.push("The Day ends when both seats pass one after the other.");
   if (from === "Dusk") v.push(...duskProblems(s));
   if (from === "Night" && !s.night?.ended && !s.night?.declined) v.push("The Night ends when the crew Secures or Salvages, withdraws, or runs out of cues.");
-  if (from === "Aftermath" && !s.aftermathDone) v.push("Run the Aftermath steps first.");
+  if (from === "Aftermath" && !s.aftermathDone) v.push("Run the Sign-Off steps first.");
   return v;
 }
 function duskProblems(s) {
@@ -198,7 +198,7 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Dawn" && s.dawn?.advanced && !s.dawn?.arrived, "Refill after advancing and before arrivals.");
       const q = zone(s, "queue");
       const p = P(a.pid);
-      need(q.slice(0, 2).includes(p.pid), "Refill from the first two programs in the queue.");
+      need(q.slice(0, 2).includes(p.pid), "Refill from the first two programs in the listings.");
       need(zone(s, "board").length < 5, "The board already has five programs.");
       enterBoard(s, p);
       s.dawn?.pending.push({ pid: p.pid, dial: 0 });
@@ -207,7 +207,7 @@ export function applyRule(s, data, seat, a) {
     case "dawnArrivals": {
       need(ph === "Dawn" && s.dawn?.advanced, "Advance the survivors first.");
       need(!s.dawn?.arrived, "Arrivals have already been resolved this Dawn.");
-      need(zone(s, "board").length >= 5 || zone(s, "queue").length === 0, "Refill the board to five first (the World chooses from the first two queued).");
+      need(zone(s, "board").length >= 5 || zone(s, "queue").length === 0, "Refill the board to five first (the World chooses from the first two in the listings).");
       const called = new Set(), notes = [];
       for (const it of [...(s.dawn?.pending || [])].sort((x, y) => (s.pieces[x.pid]?.counters.creation || 0) - (s.pieces[y.pid]?.counters.creation || 0))) {
         const p = s.pieces[it.pid]; if (!p || p.zone !== "board") continue;
@@ -293,7 +293,7 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Dusk", "Night follows Dusk.");
       v.push(...duskProblems(s));
       const out = done({ summary: "" });
-      if (s.night?.declined) { s.meta.phase = "Aftermath"; enterPhase(s, data, "Aftermath"); out.summary = "moved to Aftermath (Night declined)"; }
+      if (s.night?.declined) { s.meta.phase = "Aftermath"; enterPhase(s, data, "Aftermath"); out.summary = "moved to Sign-Off (Night declined)"; }
       else { s.meta.phase = "Night"; out.summary = `began the Night at ${name(s.pieces[s.night.target])}${enterPhase(s, data, "Night")}`; }
       return out;
     }
@@ -361,7 +361,7 @@ export function applyRule(s, data, seat, a) {
             need((src.counters.strain || 0) < 3, "A broken fixture can't intervene.");
             if (a.mode === "overdrive") { need((src.counters.strain || 0) <= 1, "Overdrive is legal at Strain 0 or 1."); price = 1; src.counters.strain = (src.counters.strain || 0) + 1; desc = `overdrove ${name(src)} (+1 Strain)`; }
             else { price = 2; desc = `used ${name(src)} (safe)`; }
-          } else if (src.kind === "specialist") { need(at.kind === "stage", "Specialists intervene only on stage Challenges."); price = data.specialists[src.ref].pay; desc = `used ${name(src)}`; }
+          } else if (src.kind === "specialist") { need(at.kind === "stage", "Specialists intervene only on stage Takes."); price = data.specialists[src.ref].pay; desc = `used ${name(src)}`; }
           else if (src.kind === "helper") {
             need(at.kind === "stage", "World helpers only raise stage clauses.");
             price = 1; desc = `used ${name(src)}`;
@@ -374,7 +374,7 @@ export function applyRule(s, data, seat, a) {
       if (a.price != null && +a.price !== price) { desc += ` (price ${+a.price}, printed ${price})`; price = +a.price; }
       pay(s, "world", price, v, "That intervention");
       applyChanges(at, a.changes || [], v);
-      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; suppressed ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
+      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; talked over ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
       spend(s, "world", price);
       s.players.world.responses--;
       if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
@@ -531,8 +531,8 @@ export function applyRule(s, data, seat, a) {
 
     // ----- Aftermath -----
     case "aftermath": {
-      need(ph === "Aftermath", "Aftermath steps run at Aftermath.");
-      need(!s.aftermathDone, "Aftermath has already run this cycle.");
+      need(ph === "Aftermath", "Sign-Off steps run at Sign-Off.");
+      need(!s.aftermathDone, "Sign-Off has already run this cycle.");
       if (inPrelude(s)) { const out = done({ summary: "" }); out.summary = runPrelude(s, data); out.snapshot = true; return out; }
       const plan = planAftermath(s, data, a.sacrifice || []);
       if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programs may remain: the World chooses ${plan.excess} to Bump.`);
@@ -648,7 +648,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     let val = sourceCaps(data, c.p)[c.cap] || 0;
     if (boost && boost.friend === c.source) val += 1;
     alloc.push({ source: c.source, cap: c.cap, val });
-    if (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (suppressed)`); val = 0; }
+    if (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (talked over)`); val = 0; }
     else lines.push(`${name(c.p)} ${c.cap} ${val}`);
     if (c.cap === "Signal" && !(at.reply?.broadcast && c.source === at.reply.card)) transmitted = true;
     tot[c.cap] = (tot[c.cap] || 0) + val;
@@ -776,7 +776,7 @@ export function replyWindowProblem(text, at, n, prog) {
   const stageName = at.kind === "stage" ? at.stage : null;
   const securing = (prog?.counters.stage ?? 0) === 2;
   if (/^Reply to Look In/.test(t)) return "That Reply is played with Look In, not on an attempt.";
-  if (/^Reply to a Challenge/.test(t) && at.kind !== "stage") return "That Reply answers a Challenge, not an anchor.";
+  if (/^Reply to a Take/.test(t) && at.kind !== "stage") return "That Reply answers a Take, not an anchor.";
   if (/^Reply to an intervention/.test(t) && !at.intervention) return "That Reply answers an intervention, and there is none.";
   if (/During Securing only/.test(t) && !securing) return "That Reply is for Securing only.";
   if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t)) {
@@ -934,7 +934,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       const f = P(a.friend), t = P(a.target);
       need(f.kind === "friend" && (f.counters.effort || 0) >= 1, "Pay 1 effort from a friend.");
       const isAttach = t.kind === "card" && cardType(data, t) === "Attachment";
-      need(t.owner === "world" && (t.kind === "specialist" || t.kind === "helper" || isAttach), "Call Off removes a World specialist, helper or attachment.");
+      need(t.owner === "world" && (t.kind === "specialist" || t.kind === "helper" || isAttach), "Clear Out removes a World specialist, helper or attachment.");
       const cost = pay(s, seat, price(3), v, "Calling Off");
       finish(`called off ${name(t)} from ${zoneLabel(data, s, t.zone)} (${name(f)} spent 1 effort)`, cost);
       out.apply = () => { f.counters.effort--; if (t.kind === "card") { discardHosted(s, t.pid); t.faceUp = true; place(s, t.pid, "discard:world"); } else destroy(s, t.pid); };
@@ -953,7 +953,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "introduce": {
       worldOnly();
       const prog = P(a.pid);
-      need(zone(s, "queue").slice(0, 2).includes(prog.pid), "Introduce one of the next two queued programs.");
+      need(zone(s, "queue").slice(0, 2).includes(prog.pid), "Introduce one of the next two programs in the listings.");
       const cost = pay(s, seat, price(1), v, "Introducing");
       finish(`introduced ${name(prog)} at I`, cost);
       out.apply = () => { enterBoard(s, prog); const n = arrive(s, data, prog.pid, 0); if (n.length) out.summary += ` (${n.join("; ")})`; };
@@ -1045,7 +1045,7 @@ export function planPrelude(s, data) {
     for (const p of openers) if (p.pid !== finished.pid) plan.lines.push({ title: `${data.programmes[p.ref].name}: Left behind`, text: info(p.ref).leftBehind });
     plan.headStart = { ref: finished.ref, text: info(finished.ref).headStart };
   } else {
-    for (const p of openers) if (p.pid !== finished?.pid) plan.lines.push({ title: `${data.programmes[p.ref].name}: World conclusion`, text: info(p.ref).conclusion });
+    for (const p of openers) if (p.pid !== finished?.pid) plan.lines.push({ title: `${data.programmes[p.ref].name}: Airs`, text: info(p.ref).conclusion });
     plan.residue = true;
   }
   plan.lines.push({ title: "Closing", text: `${data.prelude.closing} ${finished?.outcome === "Secured" ? data.prelude.closingSecured : data.prelude.closingNone}` });
@@ -1056,7 +1056,7 @@ function runPrelude(s, data) {
   if (!plan.ends) {
     s.meta.prelude.night = 2;
     s.meta.phase = "Dawn"; enterPhase(s, data, "Dawn");
-    return "prelude Aftermath: no opener finished, so prelude Night 2 follows";
+    return "prelude Sign-Off: no opener finished, so prelude Night 2 follows";
   }
   const text = plan.lines.map((l) => (typeof l === "string" ? l : `${l.title}. ${l.text}`)).join(" ");
   const opts = { ...(s.meta.options || {}) }; delete opts.prelude;
@@ -1132,9 +1132,9 @@ function runAftermath(s, data, plan) {
   for (const x of plan.paid) {
     if (x.kind === "hold" && x.paid > 0) { const p = s.pieces[x.pid]; if (p) p.counters.holdPaid = 1; }
   }
-  if (plan.conclusions.length) parts.push(`concluded: ${plan.conclusions.map((c) => c.name).join(", ")}`);
+  if (plan.conclusions.length) parts.push(`aired: ${plan.conclusions.map((c) => c.name).join(", ")}`);
   const paidC = plan.paid.filter((x) => x.kind === "conclusion"), paidH = plan.paid.filter((x) => x.kind === "hold" && x.paid);
-  if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World (cap 4): ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Hold ${x.paid}`)].join(", ")}`);
+  if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World (cap 4): ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Ratings ${x.paid}`)].join(", ")}`);
   for (const pid of plan.sacrifice) depart(pid, "Bumped");
   if (plan.sacrifice.length) parts.push(`Bumped: ${plan.sacrifice.map((pid) => pieceName(data, s.pieces[pid])).join(", ")}`);
   s.players.crew.score += plan.award.crew;
@@ -1147,13 +1147,13 @@ function runAftermath(s, data, plan) {
     const winner = crew.score > world.score ? "crew" : world.score > crew.score ? "world" : "draw";
     s.meta.ended = { at: new Date().toISOString(), winner, reason: crew.score >= 10 || world.score >= 10 ? "Reached 10 points" : "End of cycle 10", by: "table", scores: { crew: crew.score, world: world.score }, cycle: s.meta.cycle };
     parts.push(`game over: ${winner === "draw" ? "a draw" : seatName(winner) + " wins"}`);
-    return `ran Aftermath: ${parts.join("; ")}`;
+    return `ran Sign-Off: ${parts.join("; ")}`;
   }
   s.meta.cycle++;
   s.meta.phase = "Dawn";
   enterPhase(s, data, "Dawn");
   parts.push(`cycle ${s.meta.cycle} begins at Dawn`);
-  return `ran Aftermath: ${parts.join("; ")}`;
+  return `ran Sign-Off: ${parts.join("; ")}`;
 }
 // Shared with the free "depart" action.
 export function departProgramme(s, data, p, outcome) {

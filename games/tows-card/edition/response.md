@@ -36,7 +36,7 @@ ________________________________________________________________________________
 
 ________________________________________________________________________________
 
-What, if anything, did you call a Hold or a holding? Which capability did you need and what alternatives did you have?
+What, if anything, did you call a Ratings payment or a holding? Which capability did you need and what alternatives did you have?
 
 ________________________________________________________________________________
 

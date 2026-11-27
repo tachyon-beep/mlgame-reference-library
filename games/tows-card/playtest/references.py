@@ -19,12 +19,12 @@ def rows(source):
             for line in source.splitlines() if line.startswith("|")]
 
 
-FACTIONS = ("Tape Library", "Booking Desk", "Engineering", "Viewers", "Night Shift",
+FACTIONS = ("Archive", "Booking Desk", "Engineering", "Viewers", "Night Shift",
             "Sponsors", "The Host", "Standards Office")
 
 
-# The desk that drives each faction's programs and powers, printed beside the faction code.
-# Derived from the faction, so the two cannot disagree.
+# The desk that drives each faction's fixtures, printed beside the faction code.
+# Programs name their own desk in programmes.md, chosen by story.
 DESKS = {"F1": "The Archive", "F8": "The Archive", "F2": "Booking", "F6": "Booking",
          "F3": "Engineering", "F4": "The Call-In Line", "F5": "The Call-In Line", "F7": "The Host"}
 assert len(DESKS) == len(FACTIONS)
@@ -43,8 +43,9 @@ def power_fields(heading, headers, row):
 
 
 def public_programme_text(text):
-    return re.sub(r"\*\*Faction:\*\* (F[1-8]) · \*\*Sector:\*\* D\d+ · \*\*Detail:\*\* T\d+\.",
-                  lambda m: f"**Desk:** {desk_line(m[1])}.", text)
+    # A program's desk is chosen by its story; its faction stays the rules key (Home, S06).
+    return re.sub(r"\*\*Faction:\*\* (F[1-8]) · \*\*Desk:\*\* ([^·]+?) · \*\*Sector:\*\* D\d+ · \*\*Detail:\*\* T\d+\.",
+                  lambda m: f"**Desk:** {m[2]} · {m[1]}.", text)
 
 
 def supply_cost(cost):
@@ -208,7 +209,7 @@ def card_reference(grid=False):
                 elif kind not in {"Tool", "Fixture", "Broadcast", "Reply", "Day"}:
                     kind = "Plan"
                 if ident == "W13":
-                    play += " For preparation and recovery, see [Day](#rule-day) and [Aftermath](#rule-aftermath)."
+                    play += " For preparation and recovery, see [Day](#rule-day) and [Sign-Off](#rule-aftermath)."
                 body = f"{play}\n\n*{fiction[ident]}*"
                 entries.append(reference_face(ident, name, f"{kind} · {copies}", body, "CREW DECK" if side == "C" else "WORLD DECK",
                                               supply_cost(cost), crew=side == "C"))
@@ -267,7 +268,7 @@ def card_reference(grid=False):
     assert mentioned <= expected, mentioned - expected
     names.extend(helpers.items())
     index = ["# The One Who Stayed • Card Reference",
-             "Ordinary playtest · 25 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting fixture and reference tokens are outside those decks.",
+             "r13 RC1 · 27 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting fixture and reference tokens are outside those decks.",
              "The directory lists each holding's Ask cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a program's temporary holding separate from the helpers that arrive or are hired there.",
              "Cost is" + decks.splitlines()[2].split("Cost is", 1)[1], directory.splitlines()[2],
              "## Name index",

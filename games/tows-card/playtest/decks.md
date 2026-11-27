@@ -21,7 +21,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C13 | Listen to the Leader Tape | 1 | 1 | Reply on Approach or an anchor. External Memory 2. At a Familiar program, Memory 3 instead. |
 | C14 | The First Copy Had It | 1 | 1 | Reply on any attempt after an earlier stage attempt this Night ended without clearing, including Prevent or Cut Off. External Wiring 2 or Memory 2. |
 | C15 | A Note in the Switchboard Book | 2 | 1 | Reply to Look In for Notes. Name one face-down prepared Plan here. On resolution also reveal it if still here. |
-| C16 | I'll Take the Phone | 1 | 1 | Reply to a Challenge. Name a committed friend who is not leading. They restore 1 effort, up to 3. |
+| C16 | I'll Take the Phone | 1 | 1 | Reply to a Take. Name a committed friend who is not leading. They restore 1 effort, up to 3. |
 | C17 | One More Clean Take | 2 | 3 | Reply on a stage. Uses the external slot. At allocation, name one required capability: its clause counts as met. |
 | C18 | Vee's Handheld Mic | 1 | 3 | Tool. Voice 2. |
 | C19 | The Night Driver's Notebook | 1 | 1 | Tool. Privacy 1 or Memory 1. Home (F4): Privacy 2 or Memory 2 instead. |
@@ -29,11 +29,11 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C21 | Doors Still Open | 2 | 3 | Day. Gain one holding of your choice from H23 through H28. |
 | C22 | Listen Past the Tone | 1 | 1 | Day. Draw three, then discard one from hand if possible. |
 | C23 | Check Both Monitors | 1 | 2 | Day. Name a face-down piece or prepared Plan at each of two different live programs. Reveal in your chosen order, resolving events between reveals. Skip a vanished target. |
-| C24 | Tea Before the Bus | 1 | 1 | Reply to a Challenge. Remove a committed friend's Fatigue. They can push this attempt. |
+| C24 | Tea Before the Bus | 1 | 1 | Reply to a Take. Remove a committed friend's Fatigue. They can push this attempt. |
 | C25 | Ask Them to Run It Next Week | 1 | 2 | Day. Rewind a live program above I. |
 | C26 | The Morning Delivery | 2 | 0 | Day. Gain 2 Supplies, then draw one card. |
-| C27 | A Van on Saturdays | 2 | 1 | Day. Gain H15. If you already have it, hire its helper now at no extra cost instead (needs a free waiting place). |
-| C28 | Archive Key | 2 | 0 | Day. Gain H16. If you already have it, hire its helper now at no extra cost instead (needs a free waiting place). |
+| C27 | A Van on Saturdays | 2 | 1 | Day. Gain H15. If you already have it, Ask for its helper now at no extra cost instead (needs a free waiting place). |
+| C28 | Archive Key | 2 | 0 | Day. Gain H16. If you already have it, Ask for its helper now at no extra cost instead (needs a free waiting place). |
 | C29 | Show Somebody Once | 2 | 1 | Day. Ask the helper of one of your holdings at no extra cost (needs a free waiting place). |
 
 ## World • Tonight on Channel 47
@@ -49,7 +49,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
 | W08 | Say It on the Air | 1 | 2 | Stage. Add Voice 1. |
 | W09 | Needed in the Booth | 1 | 2 | Stage. Name and Call Away a matching nonleader with effort or an unused matching carried item. |
-| W10 | Dead Carrier | 2 | 2 | Broadcast. Rerun. Any attempt requiring Signal. At the transmission step suppress every Signal contribution. |
+| W10 | Dead Carrier | 2 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step talk over every Signal contribution. Rerun: after it resolves, turn it sideways face up at its program as a prepared Plan; it can't be Reclaimed and is discarded when it next resolves or its program departs. |
 | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |
 | W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Cut Off after allocation. |
 | W13 | The Outside-Broadcast Cart | 2 | 2 | Stage. Add Hands 1, or Hands 2 if invoked from preparation. |
@@ -59,13 +59,13 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W17 | What Was the Last Verse? | 2 | 2 | Stage. Add Memory 1. |
 | W18 | Echo on the Return | 1 | 1 | Broadcast. Any attempt with Signal 1 or 2. Raise Signal by 1. |
 | W19 | Only Room for One at the Desk | 1 | 1 | Approach. Name a nonleader with effort and a positive matching capability. They cannot assist this attempt. |
-| W20 | Somebody Else Reads the Credits | 2 | 2 | Stage requiring Voice. Name a committed friend with Voice. Suppress their Voice this attempt. |
+| W20 | Somebody Else Reads the Credits | 2 | 2 | Stage requiring Voice. Name a committed friend with Voice. Talk over their Voice this attempt. |
 | W21 | Back After the Break | 1 | 1 | Stage. Choose a fixture with Strain at another live program. Remove up to 2 Strain at resolution. Its use and Drive markers stay. |
 | W22 | The Price of a Private Line | 1 | 2 | Fixture. See W22. |
 | W23 | The Parts Counter | 1 | 2 | Fixture. See W23. |
 | W24 | A Voice on Both Lines | 1 | 2 | Fixture. See W24. |
 | W25 | Expenses Envelope | 1 | 2 | Attachment on a face-up figure. Its intervention payments are Cheap 1. |
-| W26 | In-Person Sign-In | 1 | 3 | Program attachment. Bar tools and carried helpers during Approach stage Challenges here. Replies remain available. |
+| W26 | In-Person Sign-In | 1 | 3 | Program attachment. Bar tools and carried helpers during Approach stage Takes here. Replies remain available. |
 | W27 | Pledge Night | 1 | 0 | Day. Gain 3 Supplies. |
 | W28 | Keys to the Annex | 1 | 1 | Day. Pick a live program with an empty holding slot. Install a permanent H10, H11, H12 or H13. |
 | W29 | Send the Van Around | 1 | 1 | Day. Reveal either seat's placed Plan. Make it unbound, then place it face down at a different live program. Keep marker, identity and prepayment. |
