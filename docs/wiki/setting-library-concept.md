@@ -1,6 +1,6 @@
 # Theme library and non-combat skins
 
-**Update, 28 November 2026.** John has since set a stricter rule for skins on this engine: every rule maps 1:1, including combat, and is reinterpreted rather than dropped. Where this note says a world may leave a mechanic unused or change how a game is won, that no longer applies. The first mock-up under the stricter rule is [Main Street](tows-skirmish-mockup.md).
+**Update, 28 November 2026.** John has since set a stricter rule for skins on this engine: every rule maps 1:1, including combat, and is reinterpreted rather than dropped. Where this note says a world may leave a mechanic unused or change how a game is won, that no longer applies. The first mock-up under the stricter rule is [Main Street](tows-skirmish-mockup.md). He has also settled open question 4: the skirmish game and the card game share a setting, not mechanics, so neither feeds the other and nothing here proposes moving or editing `ENGINE-TERMS.md`.
 
 **Concept note · exploratory · 27 November 2026.** Nothing here changes the corpus, the gym or any published book. It records an idea so it isn't lost: one library of worlds that can be projected onto either engine, a reading of the skirmish primitives that has nothing to do with fighting, and a first skin for *The One Who Stayed* (TOWS) with the C64 game *Shogun* (1986) as its touchstone.
 

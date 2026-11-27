@@ -4,6 +4,8 @@
 
 ## The brief
 
+Main Street shares a setting with the TOWS card game and nothing else. It borrows the Basin, its people and a few words. It proposes no change to the card game, its rules or its books, and no result here feeds anything there.
+
 1. **Every rule maps, including combat.** No mechanic is dropped, softened or replaced. A person who knows the skirmish rules can play this with the Skirmish book open and a one-page term sheet.
 2. **Reinterpret as often as possible.** A shot, a blade, armour, a wound and a rout all still happen, with the same dice, but none of them is violence in the fiction.
 3. **Don't settle for "a gang fight on Main Street".** If a reading only works by pretending, it is listed under *Where it strains*.
