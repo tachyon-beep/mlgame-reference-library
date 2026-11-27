@@ -11,9 +11,9 @@ The **Crew** are six old friends choosing one job each night. The **World** prog
 
 **Prelude (optional once you know the game):** read O0; openers O1–O3 at I with one helper each; World adds two helpers and takes 3 Supplies. Up to two Nights with no Day, cards, Look In or points: Crew commits exactly two friends; World uses helpers only. Ends when Crew Secures or Salvages an opener, or after the second Night. A Secure gives its Head start; otherwise World places one free helper after setup.
 
-Deal five shuffled minor programs at I, II, III, I, II. Shuffle the other 25; show 13 in a queue and put 12 away unseen. Put X00 at the second program; resolve each program's arrivals through its starting position, in deal order. Crew takes H14; World places up to three free specialists. Each seat starts at 0 points, 5 Supplies and five cards. Crew has 2 signal reserve; friends start at home with no effort.
+Deal five shuffled minor programs in a row, left to right, at I, II, III, I, II. Put each program's World conclusion award on it as point tokens, one marked as its Hold token if it has a Hold. Shuffle the other 25; show 13 in a queue and put 12 away unseen. Put X00 at the second program; resolve each program's arrivals through its starting position, in deal order. Crew takes H14; World places up to three free specialists. Each seat starts at 0 points, 5 Supplies and five cards. Crew has 2 signal reserve; friends start at home with no effort.
 
-**Dawn:** except first Dawn, advance survivors; refill to five from the first two queued choices, then resolve arrivals in creation order and recovery. Reset uses, Drives, Stun and Steer. Raise friends to 2 effort without reducing higher effort; a fatigued friend gains none. Then remove all Fatigue. Each gains 3 Supplies, draws one and gets four Day actions. World acts first on odd cycles; Crew on even cycles. Supply cap 12; signal reserve cap 3.
+**Dawn:** except first Dawn, advance survivors; refill to five from the first two queued choices, then resolve arrivals left to right and recovery. New programs enter at the right; the row closes up when one leaves, so left is always oldest. Reset uses, Drives, Stun and Steer. Raise friends to 2 effort without reducing higher effort; a fatigued friend gains none. Then remove all Fatigue. Each gains 3 Supplies, draws one and gets four Day actions. World acts first on odd cycles; Crew on even cycles. Supply cap 12; signal reserve cap 3.
 
 **Day:** alternate actions; a free pass does not prevent acting later. Two consecutive passes end Day. Effort spent now is unavailable tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan, reclaim a prepared Plan, play a Day Plan, deploy or hire. Crew can look in, tune, rest or call off. World can steer, introduce, reroute, contain/demobilize, recruit or seal. Crew costs: look in 1 effort; tune 2 Supplies and 1 Signal effort; rest 1 Supply; call off 3 Supplies and 1 effort. World costs: steer, introduce and contain/demobilize 1 Supply; recruit 2; reroute at directory price; seal costs one action and zero Supplies. Check other prices and capacity in the rulebook and directory. Before each Crew turn, Crew may spend local Notes to reveal a figure or placed Plan there.
 
@@ -47,11 +47,11 @@ Clearing Securing without concession **Secures**; with any concession it **Salva
 
 1. Expire responses.
 2. Capture the target outcome and all final-position programs; exclude a Secured or Salvaged target from conclusions.
-3. Remove Secured, Salvaged and World-concluded programs. An unfinished nonfinal target stays. Record Secure rewards and World conclusions (subtract 1 for a previously paid Hold, minimum 0); place conclusion holdings after all departures.
-4. List each eligible unpaid Hold for payment in step 5. Resolve surviving panel funding now.
-5. Pay conclusions oldest first, then Holds oldest first, to a combined **4 points**; mark only paid Holds. Concessions, overrun, holding rewards and H20's point are outside this cap.
+3. Remove Secured, Salvaged and World-concluded programs. An unfinished nonfinal target stays. Record Secure rewards; a World conclusion is due the point tokens still on it, paid in step 5; place conclusion holdings after all departures.
+4. List each program at or past its Hold that still has its Hold token. Resolve surviving panel funding now.
+5. Sweeping left to right, pay conclusions, then Holds (move the Hold token), to a combined **4 points**; unpaid tokens stay or return. Concessions, overrun, holding rewards and H20's point are outside this cap.
 6. If more than five programs remain, World bumps the excess without further points or rewards.
-7. Award recorded points together and check victory; stop if the game ends.
+7. Check victory (points went on the track as they were recorded); stop if the game ends.
 8. Otherwise advance the cycle.
 
 Departures put surviving permanent World pieces on standby, remove local Notes, seals, bound helpers and temporary holdings, and unbind unused paid Plans. Secure also destroys local World holdings and discards affected attachments. At the next Dawn after arrivals, recover pieces on standby, then secretly choose placements for unbound Plans or leave them unbound. Reveal destinations together.

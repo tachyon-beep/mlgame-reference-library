@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from references import deck_power_text, profile_fiction, build_references, public_programme_text, supply_cost
+from references import banded_rows, deck_power_text, profile_fiction, build_references, public_programme_text, supply_cost
 
 ROOT = Path(__file__).resolve().parent
 HEADER = r"""\documentclass[10pt]{article}
@@ -71,29 +71,33 @@ def programme_pages():
         description = [line for line in lines if not line.startswith("|")]
         table = []
         effects = []
+        for label, stages, _ in banded_rows(body):
+            cells = [tex(label)]
+            for parts in stages:
+                routes = []
+                for prefix, clauses, closed in parts:
+                    text = tex(prefix.replace("◆ ", "★")) + " + ".join(
+                        (r"\textbf{" + tex(c) + "}") if risen else tex(c) for c, risen in clauses)
+                    for name, short in {"Wiring":"Wi", "Signal":"Si", "Hands":"Ha", "Privacy":"Pr",
+                                        "Memory":"Me", "Voice":"Vo"}.items():
+                        text = text.replace(name + " ", short)
+                    routes.append(r"\sout{" + text + "}" if closed else text)
+                cells.append(r"\shortstack[l]{" + r"\\".join(routes) + "}")
+            table.append(" & ".join(cells) + r" \\ \hline")
         for line in lines:
             if not re.match(r"\| [IV]+[ (]", line):
                 continue
             dial, *routes, effect = [s.strip() for s in line.strip("|").split("|")]
-            level = dial.split()[0]
-            cells = [tex(level)]
-            for route in routes:
-                text = route.replace(" AND ", " + ").replace("◆ ", "★")
-                for label, short in {"Wiring":"Wi", "Signal":"Si", "Hands":"Ha", "Privacy":"Pr",
-                                     "Memory":"Me", "Voice":"Vo"}.items():
-                    text = text.replace(label + " ", short)
-                cells.append(r"\shortstack[l]{" + re.sub(r"~~(.*?)~~", lambda m: r"\sout{" + m[1] + "}", tex(text)).replace("<br>", r"\\") + "}")
-            table.append(" & ".join(cells) + r" \\ \hline")
             if effect != "—":
-                effects.append(r"\textbf{" + level + ".} " + tex(effect))
-        assert len(table) >= 3, title
+                effects.append(r"\textbf{" + dial.split()[0] + ".} " + tex(effect))
+        assert table, title
         card = (r"\fbox{\begin{minipage}[t][128mm][t]{183mm}\raggedright "
                 + r"\large\textbf{" + tex(title) + r"}\par\smallskip\small "
                 + r"\par\smallskip ".join(tex(public_programme_text(t)) for t in description)
                 + r"\par\smallskip\begin{tabularx}{\linewidth}{lXXX} Dial & Approach & Undertaking & Securing \\ \hline "
                 + "\n".join(table) + r"\end{tabularx}\par\smallskip "
-                + r"\par ".join(effects)
-                + r"\par\smallskip\footnotesize ★ Hard route. Struck through = closed unless opened by a seal. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.\end{minipage}}")
+                + r"\par ".join(effects) + r"\par\smallskip\footnotesize\textbf{Room here.} Power \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Holding \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Support \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad (specialists and local helpers share support)"
+                + r"\par\smallskip\footnotesize ★ Hard route. Struck through = closed unless opened by a seal. Positions that ask the same share a row; bold = rose since the row above. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.\end{minipage}}")
         cards.append(card)
     assert len(cards) == 30
     return sheets(cards, 1, 2)

@@ -224,7 +224,7 @@ export function ProgrammePanel({
         </div>
         <div className="tows-panel__side">
           <span className="tows-panel__awards">{awards}</span>
-          <span className="tows-panel__key slug"><Glyph name="hard" size={9} /> hard <Glyph name="tight" size={9} /> shut when tight</span>
+          <span className="tows-panel__key slug"><Glyph name="hard" size={9} /> hard <Glyph name="tight" size={9} /> shut when tight <b>bold</b> rose</span>
         </div>
       </header>
       <div className="tows-panel__grid" role="table" aria-label={'Routes for ' + title}>
@@ -251,10 +251,14 @@ export function ProgrammePanel({
                 <span key={key} className="tows-panel__cell" role="cell">
                   {(row[key] || []).map((notation, j) => {
                     const r = parseRoute(notation);
+                    // A clause that rose since the row above is marked, so a reader finds the change without scanning.
+                    const before = i > 0 && rows[i - 1][key] && rows[i - 1][key][j] ? parseRoute(rows[i - 1][key][j]).clauses : null;
+                    const sameKinds = before && before.length === r.clauses.length && before.every((b, x) => b.kind === r.clauses[x].kind);
+                    const risen = !before ? [] : sameKinds ? r.clauses.map((cl, x) => cl.level !== before[x].level) : r.clauses.map(() => true);
                     const shutLetter = seals[key];
                     const sealed = shutLetter ? (shutLetter === r.label ? 'shut' : undefined) : undefined;
                     const closed = !shutLetter && tight && r.tight;
-                    return <Route key={j} label={r.label} clauses={r.clauses} hard={r.hard} tight={r.tight} closed={closed} sealed={sealed} />;
+                    return <Route key={j} label={r.label} clauses={r.clauses} hard={r.hard} tight={r.tight} closed={closed} sealed={sealed} risen={risen} />;
                   })}
                 </span>
               ))}

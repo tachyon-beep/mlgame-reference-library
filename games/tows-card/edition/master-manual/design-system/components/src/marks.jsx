@@ -90,7 +90,7 @@ export function Capability({ kind, level, size = 'sm', state = 'plain', name = f
 }
 
 /** One route through a stage: its letter, its marks and its clauses. Chips side by side are all required. */
-export function Route({ notation, label, clauses, hard, tight, closed = false, sealed, size = 'sm', className }) {
+export function Route({ notation, label, clauses, hard, tight, closed = false, sealed, risen = [], size = 'sm', className }) {
   const p = notation ? parseRoute(notation) : null;
   const letter = label ?? (p ? p.label : '');
   const list = clauses != null ? parseClauses(clauses) : p ? p.clauses : [];
@@ -108,7 +108,7 @@ export function Route({ notation, label, clauses, hard, tight, closed = false, s
         {isTight && <Glyph name="tight" size={10} />}
       </span>
       <span className="tows-route__clauses">
-        {list.map((c, i) => <Capability key={i} kind={c.kind} level={c.level} size={size} state={off ? 'off' : 'plain'} />)}
+        {list.map((c, i) => <Capability key={i} kind={c.kind} level={c.level} size={size} state={off ? 'off' : risen[i] ? 'risen' : 'plain'} />)}
       </span>
       {shut && <Glyph name="seal" size={12} className="tows-route__seal" />}
       {sealed === 'open' && <span className="tows-route__kept slug">Kept open</span>}

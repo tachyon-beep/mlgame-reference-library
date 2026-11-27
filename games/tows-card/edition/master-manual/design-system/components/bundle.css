@@ -23,6 +23,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .tows-cap--gap { border-style: dashed; border-color: var(--ink); background: transparent; }
 .tows-cap--suppressed { border-color: var(--rule-strong); background: transparent; color: var(--ink-faint); text-decoration: line-through; }
 .tows-cap--off { background: transparent; color: var(--ink-faint); }
+.tows-cap--risen { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
 .tows-cap--met .tows-cap__code, .tows-cap--suppressed .tows-cap__code, .tows-cap--off .tows-cap__code { color: inherit; }
 
 /* ── Route ─────────────────────────────────────────────────────────────── */

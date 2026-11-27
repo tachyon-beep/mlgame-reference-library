@@ -29,7 +29,7 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | W05 The Sponsor's Second Take | F6 | Raise existing Voice by 1. | Look In | Voice 2 + Privacy 1 |
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
-| W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. | Commit Voice | Memory 2 + Privacy 1 |
+| W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. On a reread, only if both changes are still possible. | Commit Voice | Memory 2 + Privacy 1 |
 | X01 The Last Reunion Guest | F7 | Familiar. Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
 | X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
@@ -54,9 +54,9 @@ All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on 
 | S11 Equipment Inspector | F8 | 2 | 2 | Approach: suppress one named unused carried tool/helper with a matching positive capability. | Voice 1 + Wiring 1 |
 | S12 Booth Observer | F4 | 1 | 1 | Undertaking with at least two clauses. Name a required capability an eligible committed nonleader could contribute. Block the assistant from supplying that capability. | Voice 2 |
 | S13 Stage Door Steward | F2 | 2 | 1 | Raise existing Hands by 1. Potent 2 makes the increase 2. | Privacy 1 + Memory 1 |
-| S14 Ad Man from the Weekly | F6 | 2 | 2 | Replace a named level-1 clause with a named absent capability at level 2. | Memory 1 + Signal 1 |
+| S14 Ad Man from the Weekly | F6 | 2 | 2 | Replace a named level-1 clause with a named absent capability at level 2. On a reread, only if that clause is still at 1 and that capability still absent. | Memory 1 + Signal 1 |
 | S15 Transfer Librarian | F1 | 2 | 1 | Raise existing Privacy or Signal by 1. Own intervention Cheap 1. | Hands 2 |
-| S16 Relief Director | F3 | 1 | 1 | Name two clauses with different levels. Exchange their levels for this attempt. | Voice 1 + Memory 1 |
+| S16 Relief Director | F3 | 1 | 1 | Name two clauses with different levels. Exchange their levels for this attempt. On a reread, exchange their current levels; if they are now equal, nothing happens. | Voice 1 + Memory 1 |
 
 ## Holdings and their helpers
 
