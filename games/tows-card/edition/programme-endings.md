@@ -40,13 +40,13 @@ Most of these stories end by the next morning, while somebody can still call the
 
 ## P05 — The Foldout Table
 
-**Secure.** Vee shows her classmates how she got the wheel running true. If the crew kept Booking’s insert off the main feed, the town sees her own goodbye there too. If the shopkeeper agreed to take Friday down, a classmate who asks for help next week knows it’s a favor.
+**Secure.** Vee shows her classmates how she got the wheel running true. If the crew kept Booking’s insert off the main feed, the town sees her own goodbye there too. If the woman at the shop agreed to take Friday down, a classmate who asks for help next week knows it’s a favor.
 
 **Salvage.** Vee gets her show and the Crew gets her off next Friday’s call sheet. Her classmates have already read the shop window. One turns up next week with a buckled wheel. Vee owes him nothing, but she still hates seeing him carry it home.
 
 **World conclusion.** Next Friday the station van comes for Vee. Her name’s on the pickup sheet. On the way in she asks the driver what she’s supposed to show them this time. Her bike’s been running fine all week. Somebody lends her a wheel for the second show. On the ride home Vee points to her name on the driver’s sheet. “Got a pencil? I can take my name off there.”
 
-If you called the shop, what did the shopkeeper do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
+If you called the shop, what did the woman at the shop do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
 
 ## P06 — Water in the Edit Suite
 

@@ -62,7 +62,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 **The Host is the entity that carries Jo's obligation.** It has taken on the promise Jo never got to read, and it keeps it in the only way it understands: by trying to make the whole town as codependent on Channel 47 as Mara once was on Jo. It will never leave anyone. It would prefer that no one could leave it.
 
-**The station never reopened. It came back.** No company restarted Channel 47. Nobody signed a lease, nobody is on a payroll, and nobody works there. Booking, Engineering, the booth and the announcer's voice are not people. They are the station's own faces, its desks, doing the jobs a station needs done. Townspeople only ever deal with it from outside: the shop owner copies the listing into his window, a driver calls in from her van, a guest drives out to the studio and finds the lights on and a chair waiting. Nobody in the Basin asks who pays the power bill for a building past the last houses. Nobody pays for cable either. The lines were laid in the Basin's heyday, when the four communities still worked as one larger township, and they run through all four. They were never pulled out when the company went, and Channel 47 still comes in down the dead wire. Nothing else does. Its return is entirely supernatural. It lasts because the town needs what it offers. The basin is fragmented and worn down: the repair club has nowhere to meet, nobody coordinates the night bus, and nobody passes on the ice warning. None of those services existed until the station came back. So the real choice in front of the town is not between the station and something better. There are three options: no services at all, the ghost station's services, or the friends doing the work by hand.
+**The station never reopened. It came back.** No company restarted Channel 47. Nobody signed a lease, nobody is on a payroll, and nobody works there. Booking, Engineering, the booth and the announcer's voice are not people. They are the station's own faces, its desks, doing the jobs a station needs done. Townspeople only ever deal with it from outside: the woman at the TV shop copies the listing into her window, a driver calls in from her van, a guest drives out to the studio and finds the lights on and a chair waiting. Nobody in the Basin asks who pays the power bill for a building past the last houses. Nobody pays for cable either. The lines were laid in the Basin's heyday, when the four communities still worked as one larger township, and they run through all four. They were never pulled out when the company went, and Channel 47 still comes in down the dead wire. Nothing else does. Its return is entirely supernatural. It lasts because the town needs what it offers. The basin is fragmented and worn down: the repair club has nowhere to meet, nobody coordinates the night bus, and nobody passes on the ice warning. None of those services existed until the station came back. So the real choice in front of the town is not between the station and something better. There are three options: no services at all, the ghost station's services, or the friends doing the work by hand.
 
 **That is the opening the friends use.** The station doesn't mind who sits at a desk, as long as the work gets done. So the six of them sit down at the desks themselves.
 
@@ -98,7 +98,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 ### How each desk reaches into the world
 
-The test for any desk (John, 27 Nov 2026) is one question: how does it generate an effect in the world? Every desk has to answer that the way a television station would. None of them has hands. Each can only put out the kind of thing its job at a station puts out: a picture, a ring on a phone, or a piece of station paperwork. Most of the time what it puts out is a request: it calls somebody and asks. Anything bigger than the call needs a person to say yes and do it, which is why the station needs someone to work through in every town. In the rules, the people on the World's side of the table, its helpers and specialists, are townspeople who said yes.
+The test for any desk (John, 27 Nov 2026) is one question: how does it generate an effect in the world? Every desk has to answer that the way a television station would. None of them has hands. Each can only put out the kind of thing its job at a station puts out: a picture, a ring on a phone, or a piece of station paperwork. Most of the time what it puts out is a request: it calls somebody and asks. Anything bigger than the call needs a person to say yes and do it, which is why the station needs someone to work through in every town. **Two kinds of station people (John, 27 Nov 2026).** The people on the World's side of the table, its helpers and specialists, come in two kinds. Some are the station's own: the announcer, the night operator, the riggers, whoever runs the machinery on the nights the crew doesn't show up. The guide makes nothing of them beyond the obvious, that someone has to do the work. The others are townspeople who said yes, each one a desk's agent in the community. The woman at the TV shop doesn't work for the station, but when the Floor Manager calls she puts the coming shows in her window, and that is where its influence starts: with an expectation somebody else has created. This is story, not a rule.
 
 The limit matters as much as the reach. A desk cannot open a door, move a parcel or stop a car in arc one. It can only make a small, ordinary-looking thing appear where a station's work would put it, and wait for a person to treat it as real. That limit is what goes at World 10.
 
@@ -133,9 +133,9 @@ The friends can recognize the Host's voice without knowing what it is.
 
 ### How the station puts on pressure
 
-The station rarely forces anything. It works through real people who each have a good reason to do their part. Take Vee's booking. The Call-In Line wants the repair club back. Booking holds a half-hour, and the Floor Manager passes it to the TV shop. When the owner writes “Friday” in the window, people outside the studio start treating it as a promise. Nobody has asked Vee.
+The station rarely forces anything. It works through real people who each have a good reason to do their part. Take Vee's booking. The Call-In Line wants the repair club back. Booking holds a half-hour, and the Floor Manager passes it to the TV shop. When the woman at the shop writes “Friday” in the window, people outside the studio start treating it as a promise. Nobody has asked Vee.
 
-Timing matters. If the friends call the shop today, the owner can wipe Friday off the glass before Vee's classmate sets out. If they call tomorrow, the boy is already outside with his wheel. Calling is still worth doing, because someone has to speak to him now. Delay changes what happens to people; it never changes the rules.
+Timing matters. If the friends call the shop today, she can wipe Friday off the glass before Vee's classmate sets out. If they call tomorrow, the boy is already outside with his wheel. Calling is still worth doing, because someone has to speak to him now. Delay changes what happens to people; it never changes the rules.
 
 ### How the station grows
 
@@ -424,7 +424,7 @@ Vee is sixteen. She has fixed the wheel on the bike she rides to work and wants 
 
 **The catch.** On the main channel, Booking has queued Mara's reunion insert straight after Vee's goodbye, though Mara has already said no. And the TV shop window promises another Friday with Vee, which nobody asked her about.
 
-**The friends' choice.** They can call the booth: “Stay on Vee as she rides out. Drop Mara's reunion insert.” The booth can do both, but across town the shop owner leaves the Friday listing up. Or they can call the shop, so the owner takes Friday down in time for Vee's classmate to understand he is asking her a favor. That call never reaches the fader. The friends have to say who gets the call before they find out if they can pull it off.
+**The friends' choice.** They can call the booth: “Stay on Vee as she rides out. Drop Mara's reunion insert.” The booth can do both, but across town the woman at the shop leaves the Friday listing up. Or they can call the shop, so she takes Friday down in time for Vee's classmate to understand he is asking her a favor. That call never reaches the fader. The friends have to say who gets the call before they find out if they can pull it off.
 
 **If the station finishes the job.** The van comes for Vee next Friday. Someone lends her a wheel to demonstrate, because her own has been running fine all week. On the ride home she points at her name on the driver's sheet: “Got a pencil? I can take my name off there.” The boy who carried his wheel to the shop is another possible Friday.
 
@@ -577,7 +577,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Arthur | Not stated | Night worker; helped make a reel the Host keeps repeating |
 | Len | Not stated | Van driver on the pickup sheet |
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
-| Unnamed | Various | The TV shop owner; the woman in Morrow Flat and her brother in Alder Reach; the night driver; the mail carrier |
+| Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Reach; the night driver; the mail carrier |
 
 ### Story words and their rules terms (r13)
 
@@ -714,7 +714,7 @@ The r13 cards print eight factions, F1 to F8. They stay as printed until the bal
 - **Restored from the earlier v2.1 concept bible:** the question each town asks (section 5) and the plain statement that the Closure Line and the Ledger are local uncanny voices. The source edition implied both without saying so.
 - **Vocabulary checked against the r13 proof.** The source text used no retired r10 terms, apart from its credits line citing “r13 program fiction”, which predated the r13 proof. “Evening's reckoning” is mapped to Aftermath above.
 - **Spelling** standardized to American English (John, 27 Nov 2026: a deliberate exception for this game). The r13 rules were given the same pass on 27 November 2026; P22 is now Keys at the Clinic.
-- **Names and dialect pass (27 Nov 2026).** After a names, terms and tropes audit, Tessa became Heather, Eli became Travis, Jo Bell became Jo Hartley and Ruth Bellamy became Katie Pascoe; the outer-town cast gained surnames and lost its look-alike names; vocabulary moved from British and Australian usage to rural North American; and "The feel of the place" was rewritten so that poverty is not used as menace. The station's helpers and specialists are now named as townspeople who said yes.
+- **Names and dialect pass (27 Nov 2026).** After a names, terms and tropes audit, Tessa became Heather, Eli became Travis, Jo Bell became Jo Hartley and Ruth Bellamy became Katie Pascoe; the outer-town cast gained surnames and lost its look-alike names; vocabulary moved from British and Australian usage to rural North American; and "The feel of the place" was rewritten so that poverty is not used as menace. The station's community agents (the woman at the TV shop, the library volunteer, the church treasurer) are now named as townspeople, and its own operators keep their station titles.
 - **Open problems** found while editing are logged in the separate lore heat map.
 
 ### Credits

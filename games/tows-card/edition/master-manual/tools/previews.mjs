@@ -132,10 +132,10 @@ P.Piece = ['group="Cards" height=280 width=1080', `
 h('div', { className: 'tows-stage' },
   h(T.Piece, { kind: 'power', seat: 'world', id: 'X00', name: 'The Archivist', faction: 'F1 Tape Library', strain: 1,
     text: 'Intervention: add {Pr1}. Drive: commit Hands.', anchor: 'Si2 + Me1' }),
-  h(T.Piece, { kind: 'specialist', seat: 'world', id: 'S10', name: 'Drive-In Projectionist', faction: 'F5 Night Shift', pay: 1, move: 1,
+  h(T.Piece, { kind: 'specialist', seat: 'world', id: 'S10', name: 'Overnight Projectionist', faction: 'F5 Night Shift', pay: 1, move: 1,
     text: 'Securing: add {Si1}.', anchor: 'Vo1 + Me1' }),
   h(T.Piece, { kind: 'holding', seat: 'world', id: 'H04', name: 'Overnight Phone Room', faction: 'F5 Night Shift', hire: 1, temporary: true,
-    helper: 'Phone Volunteer', flavour: 'The Overnight Phone Room keeps a log for the morning shift.' }),
+    helper: 'Night Operator', flavour: 'The Overnight Phone Room keeps a log for the morning shift.' }),
   h(T.Piece, { kind: 'holding', seat: 'crew', id: 'H14', name: 'Loading-Door Roster', hire: 1, helper: 'Porter: {Ha1}',
     flavour: 'Nadia knows who still has a key to the loading door.' }),
   h(T.Piece, { seat: 'world', faceDown: true, marker: 1 }))

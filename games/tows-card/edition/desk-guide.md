@@ -26,7 +26,7 @@ Read down the first column, oldest program first. Read across a row to find the 
 | P18 The Witness Tape | II | — | X00 Archivist | S03 Cable Wrangler |
 | P08 The Pledge Drive | III | H01 Booking Counter, temporary | — | S02 Library Volunteer |
 | P25 The Weather Desk | I | — | — | #1, face down |
-| P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Retired Announcer |
+| P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Sign-Off Announcer |
 
 On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. The crew has 2 signal reserve. Hidden hands, unseen programs and the identity under #1 stay private.
 

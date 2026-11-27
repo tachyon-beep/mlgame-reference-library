@@ -278,7 +278,7 @@ A volunteer at the library can place a clip in the overnight log. When the room 
 
 ### S05
 
-He read the farm report on the radio for thirty years. Before sign-off he asks for the last words again, or for the title exactly as it was given.
+Before closing the announcer asks for the last words again, or for the title exactly as it was given.
 
 ### S06
 
@@ -286,7 +286,7 @@ The club secretary has the members’ list and a pencil poised over the margin. 
 
 ### S07
 
-He strung phone line across the Basin until the company left. He wants the connection checked all the way back to the socket. The green lamp is only one end of the run.
+The lines supervisor wants the connection checked all the way back to the socket. The green lamp is only one end of the run.
 
 ### S08
 
@@ -298,19 +298,19 @@ The library’s custodian eases the workroom door shut. The next visitor can see
 
 ### S10
 
-He ran the drive-in until it closed. From the booth he can see the closing frames on the studio screen. “Could someone switch on a set and tell me what got through?”
+The projectionist can see the closing frames on the studio screen. “Could someone switch on a set and tell me what got through?”
 
 ### S11
 
-The volunteer fire marshal was asked to look things over. He holds one piece of gear or one accompanying helper at the sign-in desk while the rest of the crew gets started.
+The inspector holds one piece of gear or one accompanying helper at the sign-in desk while the rest of the crew gets started.
 
 ### S12
 
-There are two jobs on the floor. Somebody who came to watch points out the assistant just as they start one, leaving them to find some other way to help.
+There are two jobs on the floor. The observer in the booth calls attention to the assistant just as they start one, leaving them to find some other way to help.
 
 ### S13
 
-Someone agreed to mind the door tonight, and keeps a path clear for the equipment. Every load already going through the door now has to go the long way round.
+The steward keeps a path clear for the equipment. Every load already going through the door now has to go the long way round.
 
 ### S14
 
@@ -322,11 +322,11 @@ The transfer librarian wants either a closer check on who can listen or a better
 
 ### S16
 
-The high school drama teacher said she’d look over the running sheet. She eyes two cues, crosses out their timings and writes each one in the other’s place.
+The relief director eyes two cues on the running sheet, crosses out their timings and writes each one in the other’s place.
 
 ### H01
 
-The TV shop owner copied this week’s listings into his window when Booking called. At the Booking Counter his sheet is already open at the right hour. “Which one did they promise you?”
+The woman at the TV shop copied this week’s listings into her window when the Floor Manager called. At the Booking Counter her sheet is already open at the right hour. “Which one did they promise you?”
 
 ### H02
 
@@ -338,11 +338,11 @@ From the Studio Bench the Audience can see exactly where a demonstration gets ha
 
 ### H04
 
-The Overnight Phone Room keeps a log for the morning shift. A Phone Volunteer who can’t sleep anyway can ask for a detail while the caller is still there.
+The Overnight Phone Room keeps a log for the morning shift. Its Night Operator can ask for a detail while the caller is still there.
 
 ### H05
 
-Engineering keeps tested equipment in the Cable Shed. As a favor, an Off-Duty Electrician checks the work already on the sheet against what’s actually installed.
+Engineering keeps tested equipment in the Cable Shed. A Rigger checks the work already on the sheet against what’s actually installed.
 
 ### H06
 
@@ -374,7 +374,7 @@ The Billing Department keeps what was said beside what was charged. The Church T
 
 ### H13
 
-The volunteer fire crew have the ropes and the people for a heavy lift. The chief puts a finger on a job already on the sheet. “We’ll need everybody for that one.”
+The rigging gang have the ropes and the people for a heavy lift. The foreman puts a finger on a job already on the sheet. “We’ll need everybody for that one.”
 
 ### H14
 

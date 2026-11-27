@@ -18,7 +18,7 @@ Scores and closing Supplies are in Crew / World order. The linked image shows th
 | 6 | P22 Keys at the Clinic, withdrawal | 0 | P13 | P22 | 9 / 9 | 11 / 0 |
 | 7 | P23 The Missing Master, withdrawal | 0 | P22 | P09, P23 | 9 / 11 | 4 / 4 |
 
-On Nights 1 and 2 Terra failed an Approach without spending either carried piece, then retried. On Night 4 the retry left just enough time for two Regroups and a clean Secure on beat six. Terra played C11 when the Off-Duty Electrician raised Voice. Both seats independently recorded P01’s single conclusion point and named P04 in the adjacent zero-point column.
+On Nights 1 and 2 Terra failed an Approach without spending either carried piece, then retried. On Night 4 the retry left just enough time for two Regroups and a clean Secure on beat six. Terra played C11 when the Rigger raised Voice. Both seats independently recorded P01’s single conclusion point and named P04 in the adjacent zero-point column.
 
 On Night 6 Sol used two different Ad Man from the Weeklys on successive attempts. Each replaced Hands 1 with Signal 2. Each activation cost 2 Supplies. Terra’s party at P22 could not meet the new Signal clause, kept both items ready, and withdrew on beat three. On Night 7 Sol spent 3 Supplies on W09 to Stun Devon at P23. Travis could supply Privacy. The rest of the available party and kit could not supply the required Memory on Approach. Terra failed the attempt and withdrew. P22 departed for zero after its earlier Hold. P09 and P23 paid their first Holds for the two winning points. Neither withdrawal awarded a point in itself.
 
@@ -28,7 +28,7 @@ On Night 6 Sol used two different Ad Man from the Weeklys on successive attempts
 - **Fixing the leader before a response.** On Night 4 Terra named Devon to lead Undertaking on a pass but Sam if a helper raised Memory. The leader must already be fixed when World chooses its response. Devon led, Sol passed and the invalid branch was unused. On Night 6 Terra also allowed for a helper raising Voice to 3 on an Approach already printed at Voice 3. The cap made that branch unavailable.
 - **Keeping decisions attached to their timing window.** During a Dawn-recovery query, Sol volunteered a different Night 3 hand intervention from its already binding Night order. The moderator kept the original order and relayed only the intervention actually played. This was a problem with asynchronous conditional orders. No score was reversed.
 
-- **Opening an opposing Reply window.** Sol singled out the Night 4 Off-Duty Electrician activation in its debrief. Raising Voice allowed Terra to play C11 on the last beat. The recorded allocation already met the original route, so passing would also have allowed the Secure. The intervention spent 1 World Supply and drew out Terra’s Reply for 1 Crew Supply.
+- **Opening an opposing Reply window.** Sol singled out the Night 4 Rigger activation in its debrief. Raising Voice allowed Terra to play C11 on the last beat. The recorded allocation already met the original route, so passing would also have allowed the Secure. The intervention spent 1 World Supply and drew out Terra’s Reply for 1 Crew Supply.
 
 Both seats submitted the same final row independently, including P22 in the zero-point field, P09 and P23 paid with one conclusion point left on each, and closing Supplies of 4/4. The World’s eleven points came from eight Holds and three conclusion points. Neither seat recorded a concession or an overrun.
 
@@ -41,10 +41,10 @@ Fresh Terra (Crew, A4) and Sol (World, US Letter) took over at the original Nigh
 | Beat | Crew declaration | World action | Crew decision and result |
 |---|---|---|---|
 | 1 · Approach A | Terra named Sam and reserved 1 effort. Sol independently waited for the declaration. | S14 replaced Memory 1 with Hands 2 for 2 Supplies. | Terra passed on a Reply. Sam supplied Voice 2. Devon assisted and pushed Hands to 2. Clear. |
-| 2 · Undertaking A | Terra named Devon and reserved his last effort. | The Off-Duty Electrician raised Memory 2 to 3 for 1 Supply. Sol gave the next decision to Crew. | Terra paid 1 for C11 and chose external Voice 2. Devon supplied Memory 2 and Mara assisted for Memory 1. Devon kept the lead. Clear. |
+| 2 · Undertaking A | Terra named Devon and reserved his last effort. | The Rigger raised Memory 2 to 3 for 1 Supply. Sol gave the next decision to Crew. | Terra paid 1 for C11 and chose external Voice 2. Devon supplied Memory 2 and Mara assisted for Memory 1. Devon kept the lead. Clear. |
 | 3 · Securing A | Terra named Sam and reserved his last effort. | Sol passed and explicitly left Crew its Reply decision. | Terra passed, then allocated Sam’s Voice 2 and C05’s Signal 2. P19 Secured. |
 
-Both seats used the timing sequence unaided. The moderator intervened once on price. On beat two Sol initially proposed a hand Plan for 1 with only 2 Supplies available. It cost 3 including the surcharge. The moderator rejected the payment privately before the proposal reached Terra. Sol then chose the Off-Duty Electrician. The price correction left the timing decision to the players.
+Both seats used the timing sequence unaided. The moderator intervened once on price. On beat two Sol initially proposed a hand Plan for 1 with only 2 Supplies available. It cost 3 including the surcharge. The moderator rejected the payment privately before the proposal reached Terra. Sol then chose the Rigger. The price correction left the timing decision to the players.
 
 P19 awarded 2 Crew points, P01 concluded for 1, and Terra entered P04 in the zero-point conclusions column. The Night closed at 7–7 with Supplies 4/1. This digital replay reached the Reply window on Undertaking and finished on beat three; the earlier six-beat sequence remains recorded above.
 
@@ -56,7 +56,7 @@ Fresh Terra (Crew, A4) and Sol (World, US Letter) started at the same Night 4 Du
 |---|---|---|
 | 1 | Mara worked the Copywriter’s anchor. Terra initially counted Mara for both clauses. After a one-capability-per-source correction, Mara supplied Memory and C05 supplied Signal. The Copywriter left play. | 5 / 4 |
 | 2 | Sam led Approach. Sol played W20 from hand to suppress Sam’s Voice and priced it at 3. Terra independently recorded 3, leaving World 1 Supply and two responses. Crew failed without conceding. | 5 / 1 |
-| 3 | On the retry, Sol spent its last Supply on the Off-Duty Electrician to raise Voice. Sam pushed and Devon assisted. Approach cleared. | 5 / 0 |
+| 3 | On the retry, Sol spent its last Supply on the Rigger to raise Voice. Sam pushed and Devon assisted. Approach cleared. | 5 / 0 |
 | 4 | Terra withdrew and gave Mara new Fatigue. P19 stayed on the board. P01 concluded for 1 and P04 for zero. | 5 / 0 |
 
 The Night closed at Crew 5, World 7. After play, both seats independently adjudicated the previous W09 affordability case. With 2 Supplies and two responses, each rejected the printed-2 hand Plan because it required 3 Supplies. Each kept W09 in hand, Sam eligible, and both responses and the once-per-Night hand play available. The affordable payment occurred in ordinary replay decisions. The unaffordable case was a separate, fixed question. Neither price required correction.
@@ -93,7 +93,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - D3 World introduces P19 I with F3 for1 →5/3.
 
-- C Take +2 →7/3; W moves S03 P11→P12 −1 →7/2; C21 gains H26 −3 →4/2; W hires Phone Volunteer P13 −1 →4/1; C hires Oral Historian H26 −2 →2/1; W Take +2 →2/3; C Take +2 →4/3. Hands3/4.
+- C Take +2 →7/3; W moves S03 P11→P12 −1 →7/2; C21 gains H26 −3 →4/2; W hires Night Operator P13 −1 →4/1; C hires Oral Historian H26 −2 →2/1; W Take +2 →2/3; C Take +2 →4/3. Hands3/4.
 
 - N3 B1 P12 Approach A pass. Heather Wi2 Sam Vo2, clears. Effort Tessa1 Sam1 Nadia2, both C01 and Porter ready.
 
@@ -105,7 +105,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N4 B1 P19 Sam Approach A. #7 S14 costs2 →5/2; Memory1 replaced by Privacy2, Voice2 remains. Two responses left.
 
-- N4 B1 Sam1 alone, fail no concession. B2 Sam Vo2 and Devon Me2 clear retry after pass, B3 Regroup Sam. B4 Devon leads Memory2, Sam Voice2; World passes, clear. B5 Regroup Sam. B6 Sam leads A; Off-Duty Electrician raises Voice2→3 for1 →5/1, C11 Reply for1 →4/1. Sam Vo2, Mara Si2 and C11 Vo2 clear cleanly; both carried tools return unused. End target P19 Secured. No concessions or overrun.
+- N4 B1 Sam1 alone, fail no concession. B2 Sam Vo2 and Devon Me2 clear retry after pass, B3 Regroup Sam. B4 Devon leads Memory2, Sam Voice2; World passes, clear. B5 Regroup Sam. B6 Sam leads A; Rigger raises Voice2→3 for1 →5/1, C11 Reply for1 →4/1. Sam Vo2, Mara Si2 and C11 Vo2 clear cleanly; both carried tools return unused. End target P19 Secured. No concessions or overrun.
 
 - Both independent N4 ledgers: P19 Secure +2; P01 concludes for1, P04 concludes for0. Zero-point conclusions P04. No new Holds/other points. Score7/7 supplies4/1. P19 H13 destroyed. Dawn5 +3 each →7/4.
 
@@ -115,7 +115,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N5 B1 C09 −2 →9/2 cancels W20, Sam Vo2/Devon Me2 clear. B2 S03 adds Hands for1 →9/1; Nadia pushes Hands3, C01 Wiring2 Ready→Used. B3 S01 adds Voice for1 →9/0; Sam pushes Voice3, Devon assists Memory2. Secure +2; Driver stayed Ready. P13 Hold +1 now 0 left; no conclusions. Score9/8. Dawn6 +3/+3 →12/3.
 
-- D6 C Rest Sam −1 →11/3; W Take +2 →11/5; C Draw1; W relocate #1 P22→P09 −2 →11/3; C Recon P09 Heather effort1 +1 Intel; W hire Off-Duty Electrician P09 −1 →11/2; C Draw1; W Take +2 →11/4. No Dusk discard. Hands4/4.
+- D6 C Rest Sam −1 →11/3; W Take +2 →11/5; C Draw1; W relocate #1 P22→P09 −2 →11/3; C Recon P09 Heather effort1 +1 Intel; W hire Rigger P09 −1 →11/2; C Draw1; W Take +2 →11/4. No Dusk discard. Hands4/4.
 
 - N6 B1 P22 Sam Approach A. #2 S14 spends2 →11/2, replaces Hands1 with Signal2. Voice3 Signal2 pending.
 

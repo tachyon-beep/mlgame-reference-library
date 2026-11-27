@@ -37,7 +37,7 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - Dawn 2 income brings Supplies to 6/5. D2 C Take →8/5; W Introduce P10 −2 →8/3; C deploy C18 −4 →4/3; W Introduce P20 −2 →4/1; C Take →6/1; W Take →6/3; C Draw1; W Introduce P06 −2 →6/1. No discards.
 
-- N2 P10 B1 Off-Duty Electrician −1 →6/0 raises Memory3, Devon pushes to3; B2 Devon Me2 and Mic Vo2 Used clear B; B3 Mara Si2 clear A and transmits. P10 Secure +3 H22. P04 concludes0 after paid Hold; P16 Hold +1 (0 left), sacrifice P03. Score5/2, supplies6/0. Dawn3 +3 →9/3.
+- N2 P10 B1 Rigger −1 →6/0 raises Memory3, Devon pushes to3; B2 Devon Me2 and Mic Vo2 Used clear B; B3 Mara Si2 clear A and transmits. P10 Secure +3 H22. P04 concludes0 after paid Hold; P16 Hold +1 (0 left), sacrifice P03. Score5/2, supplies6/0. Dawn3 +3 →9/3.
 
 - D3 W Introduce P17 −1 →9/2; C Rest Devon −1 →8/2; W Introduce P30 −1 →8/1; C Draw; W Take →8/3; C hire H22 Night Listener −2 →6/3; W Introduce P21 −1 →6/2; C Take →8/2. Dusk: Crew discards C23 and C26, leaving hands 7/7.
 
