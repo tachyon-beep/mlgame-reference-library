@@ -167,6 +167,13 @@ while i < len(B):
                         prog.update(tier=m.group(1) + (' · Finale' if m.group(2) else ''), finale=bool(m.group(2)), final=ROM[m.group(3)], hold=ROM[m.group(5)] if m.group(5) else None, tightFrom=ROM[m.group(6)], familiarFrom=ROM[m.group(7)] if m.group(7) else None, secure=int(m.group(8)), conclusion=int(m.group(9)), meta=t)
                     elif t.startswith('Desk: '):
                         m = re.fullmatch(r'Desk: (.*) · (F\d)\.', t); prog['faction'] = m.group(1) + ' · ' + m.group(2); prog['faction_text'] = t
+                    elif t.startswith('Routes: '):
+                        names = {}
+                        for part in t[len('Routes: '):].rstrip('.').split('. '):
+                            stage, _, rest = part.partition(' ')
+                            names[stage.lower()] = dict(one.split(': ', 1) for one in rest.split('; '))
+                        assert list(names) == ['approach', 'undertaking', 'securing'], (pid, t)
+                        prog['routeNames'] = names
                     elif t.startswith('Arrivals: '):
                         m = re.fullmatch(r'Arrivals: (.*?)\. Reward: (.*?)\.?', t); prog['arrivals'] = m.group(1); prog['reward'] = m.group(2); prog['arrivals_text'] = t
                     else: prog['intro'].append(b['html'])

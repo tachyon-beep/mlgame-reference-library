@@ -350,7 +350,7 @@
       const closed = seal ? seal === r.route : row.tight && r.closedWhenTight;
       const forcedOpen = row.tight && r.closedWhenTight && seal && seal !== r.route;
       const marks = `${r.hard ? `<span class="mark" title="Hard route: stays open when the panel is tight">${icon("hard")}</span>` : ""}${r.closedWhenTight ? `<span class="mark" title="Closes while the panel is tight, unless a seal keeps it open">${icon("tight")}</span>` : ""}`;
-      return `<span class="route ${closed ? "closed" : ""}"><span class="rl">${r.route}${marks}</span><span class="clauses">${reqChips(r.req)}</span>${seal === r.route ? ` <span class="stamp-word">${icon("seal")}SEALED</span>` : closed ? ' <span class="state-word">closed</span>' : ""}${forcedOpen ? ' <span class="state-word">open: other sealed</span>' : ""}</span>`;
+      return `<span class="route ${closed ? "closed" : ""}"><span class="rl">${r.route}${marks}</span><span class="clauses">${reqChips(r.req)}</span>${prog.routeNames?.[stage]?.[r.route] ? `<span class="rname">${esc(prog.routeNames[stage][r.route])}</span>` : ""}${seal === r.route ? ` <span class="stamp-word">${icon("seal")}SEALED</span>` : closed ? ' <span class="state-word">closed</span>' : ""}${forcedOpen ? ' <span class="state-word">open: other sealed</span>' : ""}</span>`;
     }).join("");
   }
   function dialTrack(prog, cur) {

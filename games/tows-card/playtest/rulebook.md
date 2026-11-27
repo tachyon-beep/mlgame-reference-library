@@ -113,7 +113,7 @@ The World takes three responses even if the crew declines. A declined Night goes
 
 The crew has **six cues**. Spend one cue per Night action until the Night ends. On each cue the crew must act. A job starts at **Approach**, continues through **Undertaking** and finishes at **Securing**.
 
-**Take the current stage.** Choose an open route and a leader. On a tight panel only the marked hard route is open unless a seal fixes the other route. Each capability and its required level form one clause. Meet every clause in the same attempt to clear the stage cleanly. Before the check, say what the work is for. Which clause gets the call through? Which keeps it private? When the stage clears, keep the work its covered clauses accomplished. A concession leaves the missed part undone. On a failed attempt, you can try it again.
+**Take the current stage.** Choose an open route and a leader. The few words beside each route letter say what that route is in the story; they change no requirement. On a tight panel only the marked hard route is open unless a seal fixes the other route. Each capability and its required level form one clause. Meet every clause in the same attempt to clear the stage cleanly. Before the check, say what the work is for. Which clause gets the call through? Which keeps it private? When the stage clears, keep the work its covered clauses accomplished. A concession leaves the missed part undone. On a failed attempt, you can try it again.
 
 **Other Night actions**
 

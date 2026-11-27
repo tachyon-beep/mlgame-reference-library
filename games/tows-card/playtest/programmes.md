@@ -14,6 +14,8 @@ Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warni
 
 **Arrivals:** I: H02 (temporary); III: F1 helper. **Reward:** none.
 
+**Routes:** Approach A: ask Cal which night he called; B: run cable from the library deck. Undertaking A: broadcast the dated ice warning; B: dub the call onto marked tape. Securing A: phone the yard, return the reel; B: let Cal give his own account.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Memory 2 AND Voice 1<br>B: Wiring 2 AND Signal 1 | ◆ A: Signal 3 AND Memory 1<br>B: Wiring 3 AND Memory 1 | ◆ A: Signal 2 AND Hands 1<br>B: Voice 2 AND Memory 1 | — |
@@ -30,6 +32,8 @@ In an old episode of The Lantern Room, the picture slips just before a little pa
 **Faction:** F1 · **Desk:** The Archive · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** II: F1 helper. **Reward:** Crew gains H16 if Secured.
+
+**Routes:** Approach A: isolate the library deck; B: carry both tapes to Heather. Undertaking A: pick out the ending by ear; B: send the scene to the studio. Securing A: box and label the right reel; B: pull the terminal’s outside line.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -48,6 +52,8 @@ The person chairing the public meeting has left a few minutes for the reunion gu
 
 **Arrivals:** I: S01. **Reward:** none.
 
+**Routes:** Approach A: note when the speaker must leave; B: have the chair say how long. Undertaking A: put the promised hello on air; B: carry the guests a second mic. Securing A: call the next name on time; B: switch the feed to the meeting.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Memory 2 AND Privacy 1<br>B: Voice 2 AND Memory 1 | A: Signal 2 AND Memory 1<br>◆ B: Hands 2 AND Wiring 2 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 2 AND Signal 1 | — |
@@ -64,6 +70,8 @@ Booking has penciled a fee beside the community group’s slot. Booking needs a 
 **Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
 
 **Arrivals:** I: F2 helper; II: F2 helper. **Reward:** Crew gains H15 if Secured.
+
+**Routes:** Approach A: question the penciled figure; B: reach Booking on a closed line. Undertaking A: read back whose slot it is; B: rig the set, let Booking watch. Securing A: say why and strike the fee; B: write the rule, leave names off.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -82,6 +90,8 @@ Vee’s repair club has the studio for one booking. She has fixed the wheel she 
 
 **Arrivals:** I: H03 (temporary); III: F4 helper. **Reward:** Crew gains H18 if Secured.
 
+**Routes:** Approach A: ask Vee for her own goodbye; B: find Mara’s insert in the queue. Undertaking A: note the club booked one night; B: patch the closing shot through. Securing A: phone the booth or the shop; B: hold the door for Vee’s bike.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 1<br>B: Privacy 1 | ◆ A: Memory 1<br>B: Wiring 1 | ◆ A: Voice 1 AND Memory 1<br>B: Hands 1 | Global: either player gains 3 Supplies instead of 2 when taking the ordinary Day Take Supplies action. Viewers leave spare leads and plugs on the public counter. Either desk can collect them. |
@@ -98,6 +108,8 @@ After each rain the damp patch behind the tape shelves reaches a little farther.
 **Faction:** F1 · **Desk:** The Archive · **Sector:** D1 · **Detail:** T06.
 
 **Arrivals:** I: F1 helper; III: F1 helper. **Reward:** Crew gains H17 if Secured.
+
+**Routes:** Approach A: read out the catalog by shelf; B: shift the shelves, unplug decks. Undertaking A: carry boxes, hook up the desk; B: call around for more runners. Securing A: roll a test tape, match labels; B: have the librarian free the hour.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -116,6 +128,8 @@ Booking needs the signed permission form before it can run the piece. The old ta
 
 **Arrivals:** I: H01 (temporary); III: F2 helper. **Reward:** none.
 
+**Routes:** Approach A: patch the player to headphones; B: ask the guest what they signed. Undertaking A: find the form, read its terms; B: dub the segment for the booth. Securing A: pull the full reel, box it; B: call out where the picture stops.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 2 AND Wiring 1<br>B: Voice 3 | A: Memory 2 AND Voice 1<br>◆ B: Wiring 2 AND Signal 1 | A: Privacy 2 AND Hands 1<br>◆ B: Voice 2 AND Memory 1 | — |
@@ -133,6 +147,8 @@ At the Alder Landing co-op a caller will pledge enough to keep the phone line ru
 
 **Arrivals:** I: H01 (temporary). **Reward:** World gains H01 as a permanent holding if aired.
 
+**Routes:** Approach A: hear the pledge on the step; B: clear a spot at the counter. Undertaking A: feed the amount to the announcer; B: copy the sum to another sheet. Securing A: get the total read, no names; B: mute the line while Walt writes.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | — |
@@ -149,6 +165,8 @@ Engineering is testing the switch between two broadcasts. Just as one cuts over 
 **Faction:** F3 · **Desk:** Engineering · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** I: H05 (temporary); III: F3 helper. **Reward:** none.
+
+**Routes:** Approach A: ask who heard it, and when; B: solo each input off the air. Undertaking A: phone listeners, time the sound; B: pull lines as the engineer calls. Securing A: log the fault, tag the switch; B: get the far end’s all-clear.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -173,6 +191,8 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 
 **Arrivals:** I: F3 helper; III: H05 (temporary). **Reward:** Crew gains H22 if Secured.
 
+**Routes:** Approach A: place the double knock on tape. Undertaking A: patch the window call to air. Securing A: cut the thanks, mute the booth.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I (tight) | ◆ A: Memory 2 | ◆ A: Signal 2 AND Wiring 1 | ◆ A: Hands 2 AND Privacy 1 | — |
@@ -188,6 +208,8 @@ A boxed recording lies below Studio Three, behind a barrier the night shift put 
 **Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D4 · **Detail:** T08.
 
 **Arrivals:** I: F5 helper; II: F5 helper. **Reward:** none.
+
+**Routes:** Approach A: move the barrier, string a light; B: take the site plan in alone. Undertaking A: find the box, phone the desk; B: clear the cables, lift it free. Securing A: carry the recording upstairs; B: call the trailer with the name.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -206,6 +228,8 @@ The town library has the community group’s message cued at its first word. The
 
 **Arrivals:** I: S02; III: X00. **Reward:** none.
 
+**Routes:** Approach A: run one test, read it aloud; B: try the logged setting off air. Undertaking A: tune the desk to the frequency; B: reset to the first reading. Securing A: repeat the new address on air; B: tack directions on the old hall.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Wiring 1 AND Voice 1<br>B: Memory 1 AND Privacy 1 | ◆ A: Wiring 2<br>B: Memory 2 | ◆ A: Voice 2<br>B: Hands 2 | — |
@@ -222,6 +246,8 @@ The lullaby starts again just as the late shift settles down. Turning up the stu
 **Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D1 · **Detail:** T09.
 
 **Arrivals:** I: H04 (temporary); II: F5 helper. **Reward:** none.
+
+**Routes:** Approach A: ask the shift when it played; B: listen on headphones, door shut. Undertaking A: follow the lullaby feed by feed; B: let the worker tell you when. Securing A: pull the repeat off the switcher; B: log the hour, lower the volume.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -242,6 +268,8 @@ Engineering has sealed the door after a fault. The logs that would tell the crew
 
 **Arrivals:** I: W01; II: F3 helper. **Reward:** World gains H05 if aired.
 
+**Routes:** Approach A: sign one person past the seal; B: ease the door open, breaker off. Undertaking A: copy down the fault log entries; B: phone the readings through. Securing A: tag the unit, clear the corridor; B: tell the club the safe side.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 1 AND Memory 1<br>B: Hands 1 AND Wiring 1 | ◆ A: Memory 2<br>B: Signal 2 | ◆ A: Hands 2<br>B: Voice 2 | — |
@@ -259,6 +287,8 @@ The station van has a seat for the last passenger and a camera bolted above it. 
 
 **Arrivals:** I: F4 helper; III: F4 helper. **Reward:** none.
 
+**Routes:** Approach A: air the pickup without names; B: walk out to the new stop. Undertaking A: patch in sound, tilt the lens; B: send the route, turn by turn. Securing A: repeat the passenger’s terms; B: unplug the camera, face it down.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 2 AND Memory 1 | ◆ A: Wiring 2 AND Hands 1<br>B: Signal 2 AND Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 2 AND Wiring 2 | — |
@@ -275,6 +305,8 @@ The new TV schedule fits on the page if Booking rubs out one penciled-in show. A
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
 **Arrivals:** I: F4 helper; II: W03. **Reward:** none.
+
+**Routes:** Approach A: quietly find who swapped shifts; B: tell Booking who’s expecting it. Undertaking A: check the grid for open hours; B: patch the producers in to choose. Securing A: write the viewer about the move; B: run final times to the printer.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -294,6 +326,8 @@ Booking has lent out the only working camera and already promised it to the next
 
 **Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if aired.
 
+**Routes:** Approach A: clear the room for the shot; B: mic the quietest guest first. Undertaking A: promise the next desk a time; B: hold the camera till they finish. Securing A: play the guests their tape; B: phone ahead, keep back the tape.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 2 AND Memory 1<br>B: Voice 2 AND Wiring 1 | ◆ A: Signal 2 AND Memory 1<br>B: Hands 2 AND Voice 1 | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>B: Signal 2 AND Hands 1 AND Privacy 1 | — |
@@ -310,6 +344,8 @@ On the witness tape the answer now comes after a different question. Booking has
 **Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
 
 **Arrivals:** II: S03. **Reward:** none.
+
+**Routes:** Approach A: ask the witness what was asked; B: hear the interview on headphones. Undertaking A: match the answer to its question; B: play the cut over the phone. Securing A: tell the booth, then swap tapes; B: shelve the uncut reel, no name.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -328,6 +364,8 @@ Engineering has taken it on itself to start the reel again every time it finishe
 
 **Arrivals:** I: F3 helper; III: F3 helper; IV: X04. **Reward:** none.
 
+**Routes:** Approach A: name the producer and the hour; B: preview the new reel off air. Undertaking A: read out the agreed start time; B: buzz Booking on the intercom. Securing A: announce the changeover on air; B: unthread the repeat and log it.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Memory 1<br>B: Privacy 2 AND Wiring 1 | ◆ A: Memory 2 AND Voice 1<br>B: Signal 2 AND Wiring 1 | ◆ A: Voice 2 AND Signal 1<br>B: Hands 2 AND Memory 1 | — |
@@ -345,6 +383,8 @@ Someone has complained about a guest and left the complaint unsigned. It’s cli
 
 **Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if aired.
 
+**Routes:** Approach A: show the slip to nobody else; B: put the guest on the phone. Undertaking A: check the date with the guest; B: phone around, keep the name out. Securing A: read the answer into the file; B: carry both accounts to the booth.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 2 AND Memory 1<br>B: Voice 2 AND Wiring 1 | ◆ A: Memory 2 AND Voice 1<br>B: Signal 2 AND Privacy 1 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 2 AND Signal 1 | — |
@@ -361,6 +401,8 @@ In wet weather the library’s shared call-in line starts to crackle. With a sto
 **Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D3 · **Detail:** T13.
 
 **Arrivals:** I: F1 helper. **Reward:** none.
+
+**Routes:** Approach A: phone round the bulletin time; B: dry the handset, test aloud. Undertaking A: note each address, pass it along; B: walk ride requests to drivers. Securing A: let the last caller finish; B: keep the hall list, then unplug.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -381,6 +423,8 @@ The night clinic lends its waiting room to callers until the bus comes. Only one
 
 **Arrivals:** I: F4 helper; III: F4 helper. **Reward:** Crew gains H19 if Secured.
 
+**Routes:** Approach A: stack chairs, hear the volunteer; B: read the key rules in private. Undertaking A: speak up for a second keyholder; B: wire a waiting room bell. Securing A: hold the door, press the clinic; B: announce the closing time.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Hands 1<br>B: Memory 2 AND Privacy 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 2 AND Hands 1 | ◆ A: Hands 2 AND Voice 1<br>B: Signal 2 AND Memory 1 | — |
@@ -397,6 +441,8 @@ Find a missing master recording before Standards names a custodian as responsibl
 **Faction:** F8 · **Desk:** The Archive · **Sector:** D4 · **Detail:** T08.
 
 **Arrivals:** I: H08 (temporary); II: F8 helper; IV: X03. **Reward:** Crew gains H21 if Secured.
+
+**Routes:** Approach A: check the sign-out sheet quietly; B: hear both signers with mics off. Undertaking A: play each box on headphones; B: search shelves by working title. Securing A: have both tell Standards in turn; B: call in the misfile, no names.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -417,6 +463,8 @@ The singer agreed to one song. A fellow guest is already planning episode two. A
 
 **Arrivals:** I: H06 (temporary); II: F7 helper. **Reward:** Crew gains H20 if Secured.
 
+**Routes:** Approach A: ask the singer what was agreed; B: check the booking slip backstage. Undertaking A: broadcast the one song only; B: load the producer’s ready tape. Securing A: say on air who’s booked next; B: see guests out, call the shuttle.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Signal 1<br>B: Privacy 2 AND Memory 1 | ◆ A: Signal 2 AND Voice 1<br>B: Memory 2 AND Wiring 1 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 2 AND Signal 1 | — |
@@ -433,6 +481,8 @@ Cal, a road worker, reported ice on the high bend at Garnet Crossing earlier. Th
 **Faction:** F3 · **Desk:** Engineering · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** Quiet (no arrivals). **Reward:** none.
+
+**Routes:** Approach A: find the ice report on tape; B: phone Cal, ask when it was. Undertaking A: read the sighting hour aloud; B: splice the time into the loop. Securing A: send next shift the timed loop; B: get Cal’s okay on the playback.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -453,6 +503,8 @@ A school closure caption has appeared over an unrelated broadcast. The wrong cap
 
 **Arrivals:** I: S04. **Reward:** none.
 
+**Routes:** Approach A: call the school office quietly; B: pull the copy booked for Sunday. Undertaking A: trace the caption to its edit; B: splice out the closure notice. Securing A: put the right building on air; B: dub a clean repeat master.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 2 AND Signal 1<br>B: Hands 2 AND Memory 1 | ◆ A: Memory 2 AND Signal 1<br>B: Hands 2 AND Privacy 1 | ◆ A: Signal 2 AND Memory 1<br>B: Wiring 2 AND Hands 1 | — |
@@ -469,6 +521,8 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 **Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D1 · **Detail:** T09.
 
 **Arrivals:** I: F5 helper; II: S05; IV: W04. **Reward:** none.
+
+**Routes:** Approach A: log the late voices in private; B: phone each caller back. Undertaking A: play each message to its owner; B: wind the tail onto another reel. Securing A: ask who wants theirs played; B: patch a deck into the phone.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -487,6 +541,8 @@ The Host has had a chair set out for each guest. The camera is wide enough to ca
 
 **Arrivals:** I: X01; II: F7 helper; III: F7 helper. **Reward:** none.
 
+**Routes:** Approach A: ask who came only to watch. Undertaking A: tighten the shot to the guests. Securing A: tell the desk the frame holds.
+
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I (tight) | ◆ A: Privacy 2 AND Voice 1 | ◆ A: Signal 2 AND Memory 1 | ◆ A: Voice 2 AND Signal 1 | — |
@@ -502,6 +558,8 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
 **Arrivals:** I: H07 (temporary); III: F6 helper. **Reward:** none.
+
+**Routes:** Approach A: raise the bill with the sponsor; B: walk the invoice over in person. Undertaking A: remind them the episode ran; B: mic the studio for their slot. Securing A: hand back the replacement script; B: sign the settlement off air.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -519,6 +577,8 @@ Payday is circled on the desk calendar. At midnight on that date the desk will p
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
 **Arrivals:** I: F6 helper; II: S08; III: X02. **Reward:** World gains H09 if aired.
+
+**Routes:** Approach A: match second copies to originals. Undertaking A: ring suppliers about each charge. Securing A: key in only the checked invoices.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|

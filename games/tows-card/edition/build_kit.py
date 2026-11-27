@@ -136,16 +136,6 @@ PROGRAMME_STUDIES = {
 }
 
 
-# Plain-language names for each route, set beside the dial where a programme
-# asks the table to choose a route at every stage.
-ROUTE_CAPTIONS = {
-    "P24": ("| Stage | Route A | Route B |\n|---|---|---|\n"
-            "| Approach | Call the booth | Ask the guest privately |\n"
-            "| Undertaking | Cue the announcer | Patch in the maker’s tape |\n"
-            "| Securing | Read the billing back | Send the closing cue |\n"),
-}
-
-
 def study(art, name, caption, source_dir=STUDIES):
     from PIL import Image
     target = art / (name + ".jpg")
@@ -173,9 +163,6 @@ def programme_layout(reference, art):
         raise ValueError("Programme endings must match the reference cards in order")
     pages = []
     for ident, card in zip(ids, formatted):
-        if ident in ROUTE_CAPTIONS:
-            arrivals = re.search(r"^\*\*Arrivals:\*\*[^\n]*\n", card, re.M)
-            card = card[:arrivals.end()] + "\n" + ROUTE_CAPTIONS[ident] + "\n" + card[arrivals.end():]
         inset = study(art, *PROGRAMME_STUDIES[ident]) if ident in PROGRAMME_STUDIES else ""
         pages.append(inset + card + "### Possible endings\n\n" + outcomes[ident].strip()
                      + raw(r"\vfill") + legend)

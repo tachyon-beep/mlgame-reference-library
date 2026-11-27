@@ -86,3 +86,13 @@ A toy board-flow simulation suggested the timing and the number of marks. Neithe
 ## RC2-07 Full set built
 
 `npm run release` passes on this branch: Rulebook (103 pages; paper, print and Letter), both print kits, How to Play, Card Reference and Art Library. The Lore Guide (65 pages) and Playtest Manual (13 pages) build through the Lore Guide tools. The built files are with the project files, not committed here.
+
+## RC2-08 Route descriptions
+
+Every route on every program now has a short description of what the route is in the story, for example "isolate the library deck" beside Wiring 2 and Privacy 1 on P02. There are 171 of them: two per stage on 27 programs and one per stage on the three finales. No requirement, number or rule changed.
+
+**Source.** Each program in `playtest/programmes.md` carries one `**Routes:**` line after its Arrivals line. A description is at most 32 characters, belongs to the route letter (it does not change as the dial advances), and names what a friend does there in the program's own terms.
+
+**Where they print.** Rulebook panels (under each stage heading), kit panel cards (in the column headings), the Card Reference (as the Routes line), and the web table (under each route's requirement). The Rulebook's Take step has one sentence saying the words change no requirement. The P24-only route table and its desk guide read-aloud passage were replaced by the new lines.
+
+**Weak fits, for a decision.** Four routes ask for a capability the program's story does not naturally supply, so the description had to reach: P04 Undertaking B (Hands and Wiring in a fee negotiation), P22 Undertaking B (Wiring at the clinic; the bell is invented), P30 Securing A (Wiring; the story does not say how the desk pays), and P17 Securing B (three capabilities in one line). Privacy is read loosely as "out of public view" on P11 Approach B, P19 Approach B and P26 Approach A.

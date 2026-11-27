@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from references import banded_rows, deck_power_text, profile_fiction, build_references, public_programme_text, supply_cost
+from references import banded_rows, deck_power_text, profile_fiction, build_references, public_programme_text, route_names, supply_cost
 
 ROOT = Path(__file__).resolve().parent
 HEADER = r"""\documentclass[10pt]{article}
@@ -68,7 +68,12 @@ def programme_pages():
     for block in blocks:
         title, _, body = block.partition("\n")
         lines = [line for line in body.splitlines() if line.strip()]
-        description = [line for line in lines if not line.startswith("|")]
+        description = [line for line in lines if not line.startswith(("|", "**Routes:**"))]
+        names = route_names(body)
+        heads = " & ".join(
+            r"\shortstack[l]{" + stage + "".join(r"\\ {\scriptsize\itshape " + letter + r"\enspace " + tex(text) + "}"
+                                                 for letter, text in names[stage].items()) + "}"
+            for stage in ("Approach", "Undertaking", "Securing"))
         table = []
         effects = []
         for label, stages, _ in banded_rows(body):
@@ -94,7 +99,7 @@ def programme_pages():
         card = (r"\fbox{\begin{minipage}[t][128mm][t]{183mm}\raggedright "
                 + r"\large\textbf{" + tex(title) + r"}\par\smallskip\small "
                 + r"\par\smallskip ".join(tex(public_programme_text(t)) for t in description)
-                + r"\par\smallskip\begin{tabularx}{\linewidth}{lXXX} Dial & Approach & Undertaking & Securing \\ \hline "
+                + r"\par\smallskip\begin{tabularx}{\linewidth}{lXXX} Dial & " + heads + r" \\ \hline "
                 + "\n".join(table) + r"\end{tabularx}\par\smallskip "
                 + r"\par ".join(effects) + r"\par\smallskip\footnotesize\textbf{Room here.} Fixture \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Holding \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Support \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad (specialists and local helpers share support)"
                 + r"\par\smallskip\footnotesize ★ Hard route. Struck through = closed unless opened by a seal. Positions that ask the same share a row; bold = rose since the row above. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.\end{minipage}}")

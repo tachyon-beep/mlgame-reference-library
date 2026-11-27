@@ -63,6 +63,6 @@ The crew has the recording. The World has put two other programs through to thei
 
 ## Read the routes aloud · The Summer Special
 
-**Approach.** Call the booth on the live return or quietly check with the guest who remembers the booking. **Undertaking.** Send the announcer a cue and talk them through tonight’s introduction, or find the maker’s original cue on tape and patch the deck into the booth. **Securing.** Read the agreed billing back to the desk from memory, or load the closing cue by hand and send it to the outgoing feed.
+**Approach.** Ask the singer what was agreed, or check the booking slip backstage. **Undertaking.** Put out the one song and nothing more, or find the producer’s tape and load it for the slot that follows. **Securing.** Say on air who is booked next, or see the guests to the door and call the shuttle.
 
 Choose a route separately at each stage. The panel for [P24 The Summer Special](#P24) gives its actual requirements at each dial position.

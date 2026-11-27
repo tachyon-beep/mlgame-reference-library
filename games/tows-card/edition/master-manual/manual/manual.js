@@ -62,7 +62,7 @@
 
   function panelProps(p) {
     return { id: p.id, title: p.title, tier: p.tier + (p.familiarFrom ? ' · Familiar from ' + ['', 'I', 'II', 'III', 'IV'][p.familiarFrom] : ''), faction: p.faction, hold: p.hold || undefined, final: p.final, tightFrom: p.tightFrom, secure: p.secure, conclusion: p.conclusion,
-      arrivals: p.arrivals, reward: p.reward, rows: p.rows.map(function (r, i) { var o = { approach: r.approach, undertaking: r.undertaking, securing: r.securing }; if (p.effects[i + 1]) o.effect = p.effects[i + 1]; return o; }) };
+      arrivals: p.arrivals, reward: p.reward, routeNames: p.routeNames, rows: p.rows.map(function (r, i) { var o = { approach: r.approach, undertaking: r.undertaking, securing: r.securing }; if (p.effects[i + 1]) o.effect = p.effects[i + 1]; return o; }) };
   }
 
   function programme(p) {
@@ -79,7 +79,6 @@
           p.intro.map(function (x, i) { return h('p', { key: i, className: 'lore-book', dangerouslySetInnerHTML: { __html: x } }); }),
           plates.length ? meta : null),
         h('div', { className: 'prog__side' }, plates.length ? plates : meta)),
-      p.routes ? h('div', { className: 'prog__routes' }, h(T.Prose, { variant: 'rules', columns: 1, blocks: proseBlocks([p.routes]) })) : null,
       h('div', { className: 'prog__panel' }, h(T.ProgrammePanel, panelProps(p))),
       h('h3', { className: 'prog__endings-head slug' }, 'Possible endings'),
       h(T.Endings, { endings: p.endings, compact: true }),

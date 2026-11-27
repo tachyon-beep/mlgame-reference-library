@@ -48,6 +48,17 @@ def public_programme_text(text):
                   lambda m: f"**Desk:** {m[2]} · {m[1]}.", text)
 
 
+def route_names(body):
+    """'**Routes:** Approach A: …; B: …. Undertaking A: …. Securing A: …; B: ….' -> {stage: {letter: text}}."""
+    line = re.search(r"^\*\*Routes:\*\* (.*)\.$", body, re.M)
+    names = {}
+    for part in line[1].split(". "):
+        stage, _, rest = part.partition(" ")
+        names[stage] = dict(one.split(": ", 1) for one in rest.split("; "))
+    assert list(names) == ["Approach", "Undertaking", "Securing"], names
+    return names
+
+
 def supply_cost(cost):
     return cost + (" Supply" if cost == "1" else " Supplies")
 
