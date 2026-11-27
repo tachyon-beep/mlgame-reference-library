@@ -39,7 +39,7 @@ Channel 47 went dark in 1997. Nobody ever pulled the cable out of the walls, and
 
 *Turn over the three openers.*
 
-**Closing text.** Every trail ended at the same door. The phone line, the voice on the bus, the room with the light on: all of it comes from the studio on the edge of Bellweather that closed when you were kids. Each desk found one person to ask. Channel 47 isn't haunted, exactly. It's open. And it already has a schedule.
+**Closing text.** Every trail ended at the same door. The phone line, the listings in the window, the room with the light on: all of it comes from the studio on the edge of Bellweather that closed when you were kids. Each desk found one person to ask. Channel 47 isn't haunted, exactly. It's open. And it already has a schedule.
 
 **If the crew Secured an opener, add:** "You found it first. That counts for something."
 
@@ -70,28 +70,28 @@ At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lan
 
 **Left behind.** The caller-ID box keeps the old number in its memory. Nobody deletes it.
 
-## O2 — The Late Run
+## O2 — The Listings in the Window
 
-The night bus has had no dispatcher since the depot cut back. Last night a calm voice on Channel 47 read out where riders were waiting, and it was right every time. The driver wants a list he can trust. He would also quite like the voice to keep going.
+The woman who owns the TV shop in Bellweather keeps getting calls from the floor manager at Channel 47, which closed in 1997. The caller is polite and brief: here are this week's listings, and could she put them in her window. She has, twice. She would like to know who she is doing a favor for.
 
 **Opener.** **Desk:** Booking · F2.
 
 **Arrivals:** I: F2 helper. **Head start if Secured:** the crew draws 1 extra card when opening hands are drawn.
 
-| Position | Approach: ride the late run | Undertaking: find the voice | Securing: the schedule wall |
+| Position | Approach: ask at the shop | Undertaking: find the caller | Securing: the schedule wall |
 |---|---|---|---|
 | I | A: Voice 1<br>B: Hands 1 | A: Signal 1 AND Wiring 1<br>B: Memory 2 | A: Hands 1 AND Memory 1<br>B: Privacy 2 |
 | II | A: Voice 2<br>B: Hands 2 | A: Signal 2 AND Wiring 1<br>B: Memory 2 | A: Hands 2 AND Memory 1<br>B: Privacy 2 |
 
-**The trail.** The driver keeps a little set on the dash, tuned to nothing. The voice is not on any radio band; it comes in down the old cable at the depot. At the station, tonight's route is chalked on the schedule wall. The chalk is still wet. The same stops are in the TV shop window, in the owner's handwriting. Somebody from Booking called, she says, and asked nicely.
+**The trail.** The listings in her window are in her own handwriting, and so far every one has been right. Her caller ID shows the station's old booking counter. At the station, this week's programs are chalked on the schedule wall. The chalk is still wet.
 
-**Secured.** The crew call around and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his route sheet.
+**Secured.** The crew bring her a week of listings they wrote themselves, with a name and a number at the bottom. She puts those up. She still picks up when the station calls. She just checks with the crew first.
 
-**Salvaged.** The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to.
+**Salvaged.** She puts up the crew's listings for the weeknights and the caller's for Friday. A neighbor asks which one is right, and she isn't sure.
 
-**World conclusion.** The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the route sheet.
+**World conclusion.** She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check.
 
-**Left behind.** Somebody at the depot leaves the old set plugged in, just in case.
+**Left behind.** However the night went, the Floor Manager has her number now, and she has the station's. Neither of them loses it.
 
 ## O3 — The Room with the Light On
 

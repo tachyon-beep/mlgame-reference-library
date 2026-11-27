@@ -11,10 +11,10 @@ Scores and Supplies are in Crew / World order, after scoring and before the next
 |---|---|---|---|---|
 | 1 | P25 The Weather Desk | Terra passed. Heather and Devon opened the route. On the third beat the mic supplied Voice and moved to Used. P08 funded the World once. | 1 / 0 | 8 / 3 |
 | 2 | P29 The Sponsors Pull Out | Sol canceled the Archivist, then pushed Devon when the prepaid W17 raised Memory. The mic went to Used on Undertaking. Nadia and Sam secured without touching the Porter. P15 paid its Hold. | 2 / 1 | 5 / 4 |
-| 3 | P11 Below Studio Three | C17 fixed the Privacy clause. Heather pushed through a helper's Wiring increase. After a Regroup and a two-Supply loss, Nadia and the Porter met Hands 3. The Porter went to Used and the mic stayed Ready. Two other programs paid Holds. | 4 / 3 | 3 / 0 |
+| 3 | P11 The Box Under Studio Three | C17 fixed the Privacy clause. Heather pushed through a helper's Wiring increase. After a Regroup and a two-Supply loss, Nadia and the Porter met Hands 3. The Porter went to Used and the mic stayed Ready. Two other programs paid Holds. | 4 / 3 | 3 / 0 |
 | 4 | P02 The Last Clean Copy | Sol chose Hands on Approach. The Porter went to Used and the Archivist broke on its Drive. Devon pushed through Undertaking. Securing earned the Archive Key. Both scheduled conclusions paid zero after earlier Holds. | 6 / 3 | 3 / 3 |
-| 5 | P27 Voices After Sign-off | Sam pushed Privacy to meet a helper’s raise. Mara used the receiver on Undertaking. When W15 named P28, Sol chose the higher Voice requirement and used the still-ready mic. Both tools ended in Used. P22 paid its Hold. | 8 / 4 | 10 / 2 |
-| 6 | P30 Invoices at Midnight | Terra spent the last 3 World Supplies on W08 to add Voice. Sol paid 2 for C09 to cancel it. Heather and the Episode Index cleared Securing. P05 concluded for zero and P22’s earlier Hold reduced its conclusion to zero. | 11 / 4 | 5 / 0 |
+| 5 | P27 Messages After Sign-off | Sam pushed Privacy to meet a helper’s raise. Mara used the receiver on Undertaking. When W15 named P28, Sol chose the higher Voice requirement and used the still-ready mic. Both tools ended in Used. P22 paid its Hold. | 8 / 4 | 10 / 2 |
+| 6 | P30 Payday | Terra spent the last 3 World Supplies on W08 to add Voice. Sol paid 2 for C09 to cancel it. Heather and the Episode Index cleared Securing. P05 concluded for zero and P22’s earlier Hold reduced its conclusion to zero. | 11 / 4 | 5 / 0 |
 
 ## What the mat showed
 
@@ -63,7 +63,7 @@ Fresh Sol (Crew, A4) and Terra (World, US Letter) independently replayed the two
 | 5 | 0 | — | — | 8 / 4 |
 | 6 | 0 | P05, P22 | P05, P22 | 11 / 4 |
 
-On Night 5 both seats paid P22’s Hold and kept its marker on the live program. On Night 6 both named The Foldout Table (P05), whose printed conclusion pays zero, and Keys at the Clinic (P22), whose earlier Hold left zero to pay. Both entered Invoices at Midnight (P30) in the target column as a Crew Secure. Both players consulted P22’s carried record to explain the payment. This digital replay tested the entries players chose to make. Handwriting space on the printed sheet remains untested.
+On Night 5 both seats paid P22’s Hold and kept its marker on the live program. On Night 6 both named The Foldout Table (P05), whose printed conclusion pays zero, and Keys at the Clinic (P22), whose earlier Hold left zero to pay. Both entered Payday (P30) in the target column as a Crew Secure. Both players consulted P22’s carried record to explain the payment. This digital replay tested the entries players chose to make. Handwriting space on the printed sheet remains untested.
 
 [Shared public payment ledger](ordinary-agent-ledger-swapped.md). [Earlier fixed retry with the Indexer](ordinary-agent-deal.md#replay-with-the-crew-kit-mat).
 

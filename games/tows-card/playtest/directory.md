@@ -25,7 +25,7 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | W01 The Red Tally Light | F3 | Add Signal 1. | Crew transmits | Wiring 2 + Memory 1 |
 | W02 The Floor Manager | F2 | If Privacy is required, name a committed friend with Privacy. Suppress their Privacy. | World invokes a Plan | Voice 2 + Wiring 1 |
 | W03 The Call-In Line | F4 | Add Voice 1. | Commit Memory | Hands 2 + Voice 1 |
-| W04 The Voices Under the Theme | F5 | If Hands is required, suppress one named committed friend's positive Hands contribution. | Commit Memory | Signal 2 + Voice 1 |
+| W04 Words to the Theme Tune | F5 | If Hands is required, suppress one named committed friend's positive Hands contribution. | Commit Memory | Signal 2 + Voice 1 |
 | W05 The Sponsor's Second Take | F6 | Raise existing Voice by 1. | Look In | Voice 2 + Privacy 1 |
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
@@ -33,7 +33,7 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | X01 The Last Reunion Guest | F7 | Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
 | X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
-| X04 The Transmitter Below the Weir | F3 | Add Hands 1. Potent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
+| X04 The Transmitter Below the Dam | F3 | Add Hands 1. Potent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
 
 ## Station specialists
 
@@ -91,4 +91,4 @@ Pay the Hire price as a Day action. Each hire produces one named helper. For a f
 | H25 The Back Booth | Crew | 2 | Diner Regular, Voice 1 or Privacy 1 |
 | H26 Local History Hour | Crew | 2 | Oral Historian, Memory 1 or Signal 1 |
 | H27 Parts Exchange | Crew | 3 | Spares Volunteer, Hands 1 or Wiring 1 or Memory 1 |
-| H28 The Empty Chair | Crew | 2 | Unscheduled Caller, Signal 3, Fleeting |
+| H28 The Open Line | Crew | 2 | Unscheduled Caller, Signal 3, Fleeting |

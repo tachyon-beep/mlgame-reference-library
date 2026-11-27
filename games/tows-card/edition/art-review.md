@@ -6,7 +6,7 @@ Page numbers refer to the [Bellweather art library](../../../print-and-play/The-
 |---|---|---|
 | 1 · Set lit after closedown | Composition | The adult chairs suit the reunion reading. A different arrangement in the children’s set needs no repair. |
 | 2 · The Lantern Room set | Set dressing | The puppet is set dressing and suggests someone made props for the children. The camera and lamp can serve different shots. Keep the original concept plate. |
-| 3 · Rill Crossing fire shed | Blocking | Turning the visitor toward the office would choose a different instant in the exchange. Her position by the bay is physically possible. |
+| 3 · Garnet Crossing fire shed | Blocking | Turning the visitor toward the office would choose a different instant in the exchange. Her position by the bay is physically possible. |
 | 4 · Morrow Flat street | Setting | Geography and signage are setting choices. The drier grazing township is part of the original atlas. The clinic can serve the street without its sign facing this viewpoint. |
 | 5 · The last clean copy | Equipment · story | Equipment compatibility is a physical issue. Matching labels carry the story reason to check the recording itself. |
 | 6 · After Vee’s goodbye | Story · finish | A spare wheel is possible. An empty truing stand gives a clearer account of the moment after she rode away. The bench can show use without extensive rust. |
@@ -36,7 +36,7 @@ Original AI-assisted editorial analysis by [The One Who Stayed project](https://
 
 ## Regional art direction
 
-Use Rill Crossing’s wooded ridge (03), the street outside the laundromat (12) and the river mill (14) as visual references for future Basin exteriors. Morrow Flat (04) is the lower grazing country in that same watershed. Its dark-barked maple shades a brick store, and modest shingled company cottages sit uphill. Open pasture, hardwood field boundaries and a few conifers carry the eye back to the ridge. A television glows in the shop window. The mine lies beyond the ridge.
+Use Garnet Crossing’s wooded ridge (03), the street outside the laundromat (12) and the river mill (14) as visual references for future Basin exteriors. Morrow Flat (04) is the lower grazing country in that same watershed. Its dark-barked maple shades a brick store, and modest shingled company cottages sit uphill. Open pasture, hardwood field boundaries and a few conifers carry the eye back to the ridge. A television glows in the shop window. The mine lies beyond the ridge.
 
 For new commissions, check the planting and the buildings together, including views through windows. A timber wall or a metal roof can belong here. The earlier combination of peeling gums, corrugated shop verandahs, rain tanks and raised quarters made the whole street read as rural Australia. The summer stage on 11 already looks across a broadleaf canopy to brick shops with individual fabric awnings. The school entrance on 24 and hedgerow on 25 also fit the Basin. The art leaves its jurisdiction open.
 

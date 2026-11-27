@@ -8,7 +8,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 > “Hello, Mara. We left the kitchen light on for you.”
 
-**The setting.** Bellweather Basin is a river valley with four small towns: Bellweather, Rill Crossing, Alder Reach and Morrow Flat. It runs on night shifts, school runs, shared rides, a fire-station phone tree and favors between neighbors. No town is big enough to do everything for itself, so people lean on each other.
+**The setting.** Bellweather Basin is a river valley with four small towns: Bellweather, Garnet Crossing, Alder Landing and Morrow Flat. It runs on night shifts, school runs, shared rides, a fire-station phone tree and favors between neighbors. No town is big enough to do everything for itself, so people lean on each other.
 
 **What happened.** In the 1990s the local cable channel, Channel 47, ran a children's show called *The Lantern Room*. Its host, Jo Hartley, read out children's letters and answered them. In 1997 the cable company was sold and the station's closure was announced. A girl called Mara wrote to Jo asking her not to go. The station closed early, Jo moved away to a new life, and Mara's letter was left on a desk at the station, unread. The show ended before it could say goodbye. The children grew up.
 
@@ -58,9 +58,9 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 **Something took the obligation up.** An unmet obligation that strong, sitting unread on a desk in a dark building full of tapes and letters, became the catalyst for what Channel 47 is now. That is why, when the signal came back, its first words were for Mara. She is where it started.
 
-**Many entities, one will.** As it grew, the station gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each lives in the station in a deviant form, a real need bent out of shape. They sit at four desks, and in each town beyond Bellweather the station grows one local desk to suit that town. They have different jobs and sometimes pull against each other in the booth, but they are one broader entity with one view of the town, and every one of them wants to foster and reinforce that view. The World player plays that whole entity, not any single desk.
+**Many entities, one will.** As it grew, the station gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each lives in the station as a real need bent out of shape. They sit at four desks, and in each town beyond Bellweather the station grows one local desk to suit that town. They have different jobs and sometimes pull against each other in the booth, but they are one broader entity with one view of the town, and every one of them wants to foster and reinforce that view. The World player plays that whole entity, not any single desk.
 
-**The Host is the entity that carries Jo's obligation.** It has taken on the promise Jo never got to read, and it keeps it in the only way it understands: by trying to make the whole town as codependent on Channel 47 as Mara once was on Jo. It will never leave anyone. It would prefer that no one could leave it.
+**The Host is the entity that carries Jo's obligation.** It has taken on the promise Jo never got to read, and it keeps it in the only way it understands: by trying to make the whole town as dependent on Channel 47 as Mara once was on Jo. It will never leave anyone. It would prefer that no one could leave it.
 
 **The station never reopened. It came back.** No company restarted Channel 47. Nobody signed a lease, nobody is on a payroll, and nobody works there. Booking, Engineering, the booth and the announcer's voice are not people. They are the station's own faces, its desks, doing the jobs a station needs done. Townspeople only ever deal with it from outside: the woman at the TV shop copies the listing into her window, a driver calls in from her van, a guest drives out to the studio and finds the lights on and a chair waiting. Nobody in the Basin asks who pays the power bill for a building past the last houses. Nobody pays for cable either. The lines were laid in the Basin's heyday, when the four communities still worked as one larger township, and they run through all four. They were never pulled out when the company went, and Channel 47 still comes in down the dead wire. Nothing else does. Its return is entirely supernatural. It lasts because the town needs what it offers. The basin is fragmented and worn down: the repair club has nowhere to meet, nobody coordinates the night bus, and nobody passes on the ice warning. None of those services existed until the station came back. So the real choice in front of the town is not between the station and something better. There are three options: no services at all, the ghost station's services, or the friends doing the work by hand.
 
@@ -92,8 +92,8 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 | Town | Local desk | What it wants | How it reaches you |
 | --- | --- | --- | --- |
-| Rill Crossing | **Breaking News**: the scanner, live coverage of every fire call, and Ruth's recorded warnings | To be first to every emergency, with everyone accounted for | The bulletin that cuts in. The fire department and the neighbors turn out, or stay home, on what it said |
-| Alder Reach | **The Ledger**: the pledge board, a donor drive that reads names and totals on air | Every favor counted and every account settled | Names and totals on the board. Someone pays what it says they owe |
+| Garnet Crossing | **Breaking News**: the scanner, live coverage of every fire call, and Ruth's recorded warnings | To be first to every emergency, with everyone accounted for | The bulletin that cuts in. The fire department and the neighbors turn out, or stay home, on what it said |
+| Alder Landing | **The Ledger**: the pledge board, a donor drive that reads names and totals on air | Every favor counted and every account settled | Names and totals on the board. Someone pays what it says they owe |
 | Morrow Flat | **The Pickup Book**: the community bulletin board, the crawl of rides and notices between programs | Every ride on the schedule and every passenger named | The crawl. A driver takes the run because it was listed |
 
 ### How each desk reaches into the world
@@ -163,7 +163,7 @@ The station is battling the friends for the soul of the town. Its story runs in 
 | **Arc one: the best station it can be** | 1 to 10 (the game) | The station grows into the best station it can be. People come to rely on the excitement, togetherness and information it gives them. It is supernatural, but it is still something the community hasn't had for a long time. It works only through influence and social pressure, using real people who each have a good reason to do their part. |
 | Dependence cemented | 10 (a World win, end of the game) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” Trust is so ingrained that the listings stop mattering: the station decides when a show is on and calls the town to say so. It is ready for its next form. |
 | **Arc two: rewriting reality** | 11 to 20 (backdrop, not played) | The station stops orchestrating events through people and starts changing reality directly: an extra parcel in a van, a heart attack timed to the minute. |
-| The end state | 20 (backdrop) | The station simply rewrites reality to make people happy all the time. |
+| The end state | 20 (backdrop) | The station arranges reality around the town so the town as a whole is as well served as it can be. It counts the community, not the person. |
 
 The friends' job is to stop the town reaching 10: to get the good done in ways that leave people relying on each other instead.
 
@@ -188,7 +188,7 @@ The friends spend their personal time crewing the station so the supernatural el
 
 ### Same night, two futures
 
-Cal drives the salt truck and reports ice on the high bend at Rill Crossing. If the friends get the *time* of his report onto the repeat, an early driver knows how old the warning is and can check the bend herself.
+Cal drives the salt truck and reports ice on the high bend at Garnet Crossing. If the friends get the *time* of his report onto the repeat, an early driver knows how old the warning is and can check the bend herself.
 
 |  | If the Crew wins | If the World wins |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ Section 7 follows one future in which the station wins, and imagines how far it 
 | **Devon** | Kept the episode guides he and Mara wrote as children. Can tell identical-looking reels apart | Memory 2, Hands 1 | Wants the record accurate, sometimes before others are ready |
 | **Nadia** | Runs shifts at the nursing home. Knows who has which key and how to move a cart | Hands 2, Voice 1 | Lost touch with Heather when Heather left town |
 | **Heather** | Runs a repair bench. Helped take down the set and keeps its painted window | Wiring 2, Signal 1 | Rebuilding her friendship with Nadia; Travis owes her a conversation |
-| **Sam** | Runs a community kitchen. Can tell when someone has another sentence coming | Voice 2, Privacy 1 | Makes room for others to speak |
+| **Sam** | Runs a church kitchen. Can tell when someone has another sentence coming | Voice 2, Privacy 1 | Makes room for others to speak |
 | **Travis** | School custodian. Listens for who else can hear before anyone speaks | Privacy 2, Wiring 1 | Once let a recording run after Heather thought their conversation was over. The Archive has that tape. Its sleeve is on the shelf with the label still blank, and the Archivist has started asking the library whose name goes on it. Travis needs to tell Heather before somebody writes it in |
 
 ### Where they are now
@@ -270,8 +270,8 @@ The friends are in their early twenties. They drifted apart after school, and th
 | **Devon** | Bellweather | Junior clerk in the county records office | The library hired him to help sort the old tapes before digitizing, and he found his and Mara's episode guides in a box |
 | **Nadia** | Bellweather | Night care assistant at the nursing home | A resident asks her to put 47 on every night, and Nadia wants to know what he is listening to |
 | **Heather** | Back in Bellweather after a few years away, living above her bench | Runs the repair bench | The repair club needed a room, and the old studio's door was open |
-| **Sam** | Morrow Flat | Runs the community kitchen | The kitchen's late deliveries started getting booked through 47, and Sam wants to know who is doing the booking |
-| **Travis** | Rill Crossing | School custodian | The school's PA system keeps picking up 47 after hours, and Travis is the one who hears it |
+| **Sam** | Morrow Flat | Runs the church kitchen | The kitchen's late deliveries started getting booked through 47, and Sam wants to know who is doing the booking |
+| **Travis** | Garnet Crossing | School custodian | The school's PA system keeps picking up 47 after hours, and Travis is the one who hears it |
 
 **What a bad night costs.** The rules' Fatigue, Overrun and Withdraw need a story. *Fatigue* is lost sleep: someone opens the bakery on three hours. *Overrun* is the evening spilling into the day job: a late shift, a missed handover, a friend covering. *Withdraw* is a friend who stays home for a week and doesn't say why. None of these is dramatic, which is the point: the crew pays for the station's evenings out of their own lives.
 
@@ -295,7 +295,7 @@ Mara sets out six mugs. Nadia puts one back in the cupboard. “Somebody has to 
 
 ### The lie of the land
 
-The river comes down from wooded ridges, past the ranch land around Morrow Flat, through Bellweather, and spreads out at Alder Reach. Rill Crossing sits up the upper road, which can freeze while the valley is clear. It is the highest settled ground in the basin, and its relay mast is one of the few places outside signals reach. In the Basin's heyday the four were one working township, with one council, one bus company and one cable network. The cable still runs between them, though little else does. The guide never names a state or a country. The Basin is meant to read as a generic rural place that used to matter and has been left behind: once one working township with a mine, a cable company and its own TV channel, now four thinning towns that barely talk. The details lean North American (county records, salt trucks, a company mine town), but it is deliberately not pinned to a map. A trip that looks short on paper can take a driver the rest of her afternoon.
+The river comes down from wooded ridges, past the ranch land around Morrow Flat, through Bellweather, and spreads out at Alder Landing. Garnet Crossing sits up the upper road, which can freeze while the valley is clear. It is the highest settled ground in the basin, and its relay mast is one of the few places outside signals reach. In the Basin's heyday the four were one working township, with one council, one bus company and one cable network. The cable still runs between them, though little else does. The guide never names a state or a country. The Basin is meant to read as a generic rural place that used to matter and has been left behind: once one working township with a mine, a cable company and its own TV channel, now four thinning towns that barely talk. The details lean North American (county records, salt trucks, a company mine town), but it is deliberately not pinned to a map. A trip that looks short on paper can take a driver the rest of her afternoon.
 
 ### How people live
 
@@ -305,28 +305,28 @@ Picture fifty to a hundred familiar faces on any given evening; the guide leaves
 
 **Who is left.** A lot of people have gone: to college, to a job in the city, to look after family elsewhere. Some of those who remain chose to. There is a parent to look after, land that has been in the family, a job worth keeping. Many more stay because nothing else came along and there is nowhere else to go. Either way, the people still here are mostly good and decent, and they have held things together with less every year. That is part of why a station that promises never to leave lands so hard here.
 
-The towns already lean on each other. When the Bellweather library needs a printer, the Alder Reach co-op may have a spare. Dale can bring it along with the parts for Heather's repair bench, though someone still has to get it back. Nadia at the nursing home and Bea at the fire station take turns on the winter phone line. Rudy can pick something up from the library on a prescription run out of Morrow Flat.
+The towns already lean on each other. When the Bellweather library needs a printer, the Alder Landing co-op may have a spare. Dale can bring it along with the parts for Heather's repair bench, though someone still has to get it back. Nadia at the nursing home and Bea at the fire station take turns on the winter phone line. Rudy can pick something up from the library on a prescription run out of Morrow Flat.
 
 ### Why a TV station matters here
 
-A woman in Morrow Flat recognizes Vee on Channel 47; they have said hello on the bus for years. The back wheel on screen wobbles just like her brother's over in Alder Reach. She calls him: “Put 47 on. Yours does that.” He brings his bike into the kitchen and they watch Vee get the wheel off in one go. Last Sunday they got through the weather and the price of milk in four minutes. Tonight neither has to think of something to say.
+A woman in Morrow Flat recognizes Vee on Channel 47; they have said hello on the bus for years. The back wheel on screen wobbles just like her brother's over in Alder Landing. She calls him: “Put 47 on. Yours does that.” He brings his bike into the kitchen and they watch Vee get the wheel off in one go. Last Sunday they got through the weather and the price of milk in four minutes. Tonight neither has to think of something to say.
 
-The same picture reaches all four towns. What people can do with it depends on what each town already has: a library in Bellweather, a volunteer roster in Rill Crossing, the co-op counter in Alder Reach and a book of rides by the register in Morrow Flat.
+The same picture reaches all four towns. What people can do with it depends on what each town already has: a library in Bellweather, a volunteer roster in Garnet Crossing, the co-op counter in Alder Landing and a book of rides by the register in Morrow Flat.
 
 | Town | What it's like | Its question | Its own uncanny trouble |
 | --- | --- | --- | --- |
-| Bellweather | The old studio town by the weir | When does a welcome become an obligation? | The Host and Channel 47 |
-| Rill Crossing | Up the icy upper road; runs on the fire-station phone tree | Who can tell people it is safe to leave? | The **Closure Line**, an old recorded phone service that has started acting on its own |
-| Alder Reach | Downstream; the co-op counter is the heart of town | Can a favor be collected like a debt? | The **Ledger**, the co-op's carbon ledger, now issuing receipts for old kindnesses |
+| Bellweather | The old studio town by the low dam | When does a welcome become an obligation? | The Host and Channel 47 |
+| Garnet Crossing | Up the icy upper road; runs on the fire-station phone tree | Who can tell people it is safe to leave? | The **Closure Line**, an old recorded phone service that has started acting on its own |
+| Alder Landing | Downstream; the co-op counter is the heart of town | Can a favor be collected like a debt? | The **Ledger**, the co-op's carbon ledger, now issuing receipts for old kindnesses |
 | Morrow Flat | Ranch families and copper miners share one street | Who still counts as local? | None, deliberately. Its trouble is purely ordinary |
 
 ### Bellweather: the studio town
 
-A low weir holds the river level below the old ferry landing. Across the water, the old paper mill is now a distribution warehouse; its loading lights reach the upstairs curtains on Canal Street. The old cable counter is a laundromat, with a silver strip of paint marking the old studio door. There is a repair bench behind the shop. The diner on the main street serves until two, which makes it the only place in town to sit down after an evening at the studio. The shoe shop next door has been empty for years. The working studio is out past the last houses, so anyone taking equipment there for an evening shift needs to work out who can drive them home.
+A low dam holds the river level below the old ferry landing. Across the water, the old paper mill is now a distribution warehouse; its loading lights reach the upstairs curtains on Canal Street. The old cable counter is a laundromat, with a silver strip of paint marking the old studio door. There is a repair bench behind the shop. The diner on the main street serves until two, which makes it the only place in town to sit down after an evening at the studio. The shoe shop next door has been empty for years. The working studio is out past the last houses, so anyone taking equipment there for an evening shift needs to work out who can drive them home.
 
-People who never saw Jo's show have their own reasons to tune in now. A viewer who knows about the ice at Rill Crossing can get a warning to early drivers before they leave. What the station does with that warning after the drivers get home matters to the person who called it in.
+People who never saw Jo's show have their own reasons to tune in now. A viewer who knows about the ice at Garnet Crossing can get a warning to early drivers before they leave. What the station does with that warning after the drivers get home matters to the person who called it in.
 
-### Rill Crossing: the fire station and the all-clear
+### Garnet Crossing: the fire station and the all-clear
 
 At the fire station, a second handset sits by the radiator. On snowy mornings the first people in move someone else's gloves to dry their own. A grease pencil and a laminated map used to show volunteers who needed a ride. The school runs a phone tree now, but a few households still wait for the recorded call.
 
@@ -336,13 +336,13 @@ At the fire station, a second handset sits by the radiator. On snowy mornings th
 
 **What the Closure Line wants (restored from v2.1).** It keeps one promise: nobody is to be left outside. It announces a closure before the dispatcher has seen the high bend. It keeps issuing pickups for people who no longer live on the route, and it tells parents to wait for the all-clear when a driver is already on the way. It would rather have a town full of people waiting than be responsible for the one person who didn't get home. What it can't handle is people who understand a risk and need to move anyway.
 
-*Where it came from:* the bad winter after which Ruth recorded her message. The neighbor who called on everyone without a phone was snowed in, one house never got the call, and someone walked the high bend in the dark. The station found that winter still sitting in Rill Crossing and gave it a voice.
+*Where it came from:* the bad winter after which Ruth recorded her message. The neighbor who called on everyone without a phone was snowed in, one house never got the call, and someone walked the high bend in the dark. The station found that winter still sitting in Garnet Crossing and gave it a voice.
 
-**The Closure Line is what Breaking News plays (John, 27 Nov 2026).** It is not a separate desk. Rill Crossing already trusted Ruth's recorded warnings, so the station's bulletins there go out in her voice.
+**The Closure Line is what Breaking News plays (John, 27 Nov 2026).** It is not a separate desk. Garnet Crossing already trusted Ruth's recorded warnings, so the station's bulletins there go out in her voice.
 
-**Breaking News: Rill Crossing's local desk (John chose, 27 Nov 2026).** A fire town keeps a scanner on the kitchen bench, and Channel 47 keeps one too. When the fire department pager goes off, the station is on air before the truck leaves the shed: the road, the house, sometimes the name. Neighbors arrive with blankets and ladders faster than the fire department can, and more than once that has saved a house. It has also put a family on their own front lawn, in their pajamas, on every set in the valley. Breaking News wants to be first to every emergency and wants everyone to see it. What it can't stand is a call-out it didn't cover. As the World score climbs, it starts going live before anything is an emergency: a car stopped too long on the high bend, a light still on late at a house where an old man lives alone.
+**Breaking News: Garnet Crossing's local desk (John chose, 27 Nov 2026).** A fire town keeps a scanner on the kitchen bench, and Channel 47 keeps one too. When the fire department pager goes off, the station is on air before the truck leaves the shed: the road, the house, sometimes the name. Neighbors arrive with blankets and ladders faster than the fire department can, and more than once that has saved a house. It has also put a family on their own front lawn, in their pajamas, on every set in the valley. Breaking News wants to be first to every emergency and wants everyone to see it. What it can't stand is a call-out it didn't cover. As the World score climbs, it starts going live before anything is an emergency: a car stopped too long on the high bend, a light still on late at a house where an old man lives alone.
 
-**Why it lives in Rill Crossing (John, 27 Nov 2026).** Rill Crossing sits on the high road, the highest settled ground in the basin. The relay mast above the fire station is one of the few places outside signals make it in: the regional news, the state emergency band, and the only reliable mobile reception for miles. Everything the rest of the basin hears from beyond the ridges comes through here first. That makes Breaking News a gate as well as a scanner. It decides which outside stories reach the valley, when, and in whose words, and a basin that has stopped hearing the world directly has no way to check.
+**Why it lives in Garnet Crossing (John, 27 Nov 2026).** Garnet Crossing sits on the high road, the highest settled ground in the basin. The relay mast above the fire station is one of the few places outside signals make it in: the regional news, the state emergency band, and the only reliable mobile reception for miles. Everything the rest of the basin hears from beyond the ridges comes through here first. That makes Breaking News a gate as well as a scanner. It decides which outside stories reach the valley, when, and in whose words, and a basin that has stopped hearing the world directly has no way to check.
 
 *Where it came from:* the old Channel 47 used to read out fire calls between programs. It went dark the week before a house fire on the hill, and the valley only found out the next morning.
 
@@ -350,7 +350,7 @@ At the fire station, a second handset sits by the radiator. On snowy mornings th
 
 **The local dilemma.** When Engineering repeats Cal's warning without its time, a driver takes the long way round and thanks Cal at the depot next morning. Neither has gone back to see if the ice is still there. And a list can account for every passenger and still leave somebody outside, because someone chose to walk. Before Bea gives the all-clear, she has an ordinary question for that person: where do you want us to wait? Ruth's voice might persuade four houses to keep their lights on until the walker gets through. It cannot give Bea the walker's answer.
 
-### Alder Reach: the co-op and the courtesy copy
+### Alder Landing: the co-op and the courtesy copy
 
 At the downstream co-op, the mail shelf shares a room with feed orders, spare parts and ride requests. Someone kept a carbon ledger of what had been offered and what was still owed. The notice on the wall carried only what a volunteer needed to know. The original, with the names, sat in a drawer that opened only if you knew to lift the sagging corner of the counter.
 
@@ -362,9 +362,9 @@ At the downstream co-op, the mail shelf shares a room with feed orders, spare pa
 
 *Where it came from:* the co-op's official history, written when the co-op was cut back. It thanked the board and left out the drivers, people who made the signs and the coffee who had actually kept it running. The carbon ledger was boxed for shredding. The station found that unthanked work and the unpaid debt of gratitude, and gave it a voice.
 
-*Menace, by the World's score:* at low scores it gives overdue thanks, which is genuinely moving. In the middle it prints names that were given in confidence. Near 10 every kindness in Alder Reach has a balance, and someone always pays it.
+*Menace, by the World's score:* at low scores it gives overdue thanks, which is genuinely moving. In the middle it prints names that were given in confidence. Near 10 every kindness in Alder Landing has a balance, and someone always pays it.
 
-*Why these desks, and only here.* Rill Crossing already lived by the scanner and by Ruth's recorded warnings, so the station speaks to it through breaking news and the Closure Line. Alder Reach already kept a careful ledger of who owed what, so the station speaks to it through the pledge board. Morrow Flat already ran on the pickup book, so the station speaks to it through the bulletin board crawl. None of them would work in Bellweather. See "The Host and its desks" in section 2.
+*Why these desks, and only here.* Garnet Crossing already lived by the scanner and by Ruth's recorded warnings, so the station speaks to it through breaking news and the Closure Line. Alder Landing already kept a careful ledger of who owed what, so the station speaks to it through the pledge board. Morrow Flat already ran on the pickup book, so the station speaks to it through the bulletin board crawl. None of them would work in Bellweather. See "The Host and its desks" in section 2.
 
 **The local dilemma.** Gloria would like her work remembered, but she still has to ask before naming the people who rode with her. Walt can correct the posted copy without disturbing the record of what Gloria did. If Dale has already taken the carbon on the delivery route, someone needs to catch up with it.
 
@@ -388,7 +388,7 @@ Imagine a bridge reopening after repairs. Bellweather's library offers a tempora
 
 The first voice the volunteers hear is the Closure Line, which wants the bridge kept shut until it has accounted for everyone. Ruth knows which recording the households up the hill will trust, and Bea can find the person missing from the list. Their local knowledge buys the volunteers a hearing.
 
-Alder Reach sends drivers, and the Ledger wants their names read out so their work is remembered. Gloria knows what it is to go years without thanks. She is also the person most likely to ask a driver whether a public thank-you would identify the household they just helped. Dale brings a replacement part; Rudy checks a pickup on his route. By the time a Bellweather volunteer signs off with the new route, Channel 47 has a use for the same line: a reunion invitation could go out in the same breath as the change of stop.
+Alder Landing sends drivers, and the Ledger wants their names read out so their work is remembered. Gloria knows what it is to go years without thanks. She is also the person most likely to ask a driver whether a public thank-you would identify the household they just helped. Dale brings a replacement part; Rudy checks a pickup on his route. By the time a Bellweather volunteer signs off with the new route, Channel 47 has a use for the same line: a reunion invitation could go out in the same breath as the change of stop.
 
 This is one possible evening, separate from any game. Getting three people home would give the library good reason to volunteer again, and households might start calling Bellweather first. That is exactly why it matters who answers when a call reaches Channel 47.
 
@@ -398,7 +398,7 @@ None of these is a program. They are what the station's evenings look like from 
 
 **Did you see our boy?** Della swapped two shifts at the mine cafeteria so she could watch her son on the Friday repair show. On Monday the woman at the store counter asks before she has even rung up the bread: "Did you see our boy?" She wants Della to be able to say yes, and Della can. She saw him hold up the wheel. It is the best morning she has had in a month. Neither of them has looked at the shop window across the road, where somebody has already written "Back Friday!" under his name.
 
-**The last address.** When Breaking News went live to a kitchen fire on the Rill road, the Call-In Line read out where to bring blankets. Within the hour the fire hall had more than it could use, from people who had never met the family. Marian brought two, because she knew the address: it was the last stop on the paper route she rode as a girl. The man unfolding chairs by the door is the one who weighs her parcels at the post office. She knows his voice before his face. He starts to introduce himself, and laughs.
+**The last address.** When Breaking News went live to a kitchen fire on the Crossing road, the Call-In Line read out where to bring blankets. Within the hour the fire hall had more than it could use, from people who had never met the family. Marian brought two, because she knew the address: it was the last stop on the paper route she rode as a girl. The man unfolding chairs by the door is the one who weighs her parcels at the post office. She knows his voice before his face. He starts to introduce himself, and laughs.
 
 **Up for the goodnight.** At the library's handover desk Ines is on the phone to the county about a missing master tape she has offered to take the blame for. On the little set by the returns tray the goodnight comes on, read in the voice of a woman Ines worked beside for twelve years before the cuts, as if she had never left. Ines turns it up and keeps the county waiting.
 
@@ -406,7 +406,7 @@ None of these is a program. They are what the station's evenings look like from 
 
 **Same closing credits.** Gus works the early shift at the depot. He has heard Channel 47's closing theme so many nights that he sings it over breakfast, badly, arms out, while Rosa peels her orange and lets him. The children who grew up on *The Lantern Room* are in their twenties now. Gus is fifty-eight and never watched it once. He has no idea where he learned the words.
 
-**Room if you shift the shopping.** Nadia pulls up outside the Rill Crossing school on her way to the night shift. Three kids need a ride down to the valley since the late bus was cut, and their names were on the bulletin board crawl at six. "Room if you shift the shopping," she says, and moves the bags to the floor. None of their parents has ever met Nadia. All of them read her name on the crawl.
+**Room if you shift the shopping.** Nadia pulls up outside the Garnet Crossing school on her way to the night shift. Three kids need a ride down to the valley since the late bus was cut, and their names were on the bulletin board crawl at six. "Room if you shift the shopping," she says, and moves the bags to the floor. None of their parents has ever met Nadia. All of them read her name on the crawl.
 
 ## 6. How a program plays out
 
@@ -473,13 +473,13 @@ But the recording queued for the close has the Host thanking Mara for watching �
 
 Most programs look like ordinary local TV. A few are where the station's origin shows through, and each one touches a 1997 loss from "The Host and its desks" in section 2. They give a table something to say when one of these cards comes up.
 
-**P11 Below Studio Three (the Call-In Line, card faction Night Shift, minor).** The box under Studio Three was left in the building when it closed early. The barrier the night shift put up is the handover the old shift never gave. Nobody knows what is in the box. Whether it holds the desk tray Mara's letter sat in is deliberately left open.
+**P11 The Box Under Studio Three (the Call-In Line, card faction Night Shift, minor).** The box under Studio Three was left in the building when it closed early. The barrier the night shift put up is the handover the old shift never gave. Nobody knows what is in the box. Whether it holds the desk tray Mara's letter sat in is deliberately left open.
 
 **P13 Sleep on the Late Shift (the Call-In Line, card faction Night Shift, minor).** The lullaby is *The Lantern Room*'s goodnight song, the one every child knew. The station plays it to whichever friend is on the late shift because, as far as it is concerned, everyone in the building should be tucked in before the end of the broadcast.
 
-**P14 Behind the Sealed Door (Engineering, major).** The fault behind the door is the night the transmitter was switched off mid-evening in 1997. Something back there has been running a loop ever since, so that it never drops out again, and nobody has diagnosed it. The next person along the corridor walks past it every night.
+**P14 The Out-of-Order Sign (Engineering, major).** The fault behind the door is the night the transmitter was switched off mid-evening in 1997. Something back there has been running a loop ever since, so that it never drops out again, and nobody has diagnosed it. The next person along the corridor walks past it every night.
 
-**P27 Voices After Sign-off (the Call-In Line, card faction Night Shift, major).** The voices on the tape are the calls that rang into the empty building after it closed: children asking for the last episode. Their owners are adults in the basin now. Preserving the tape gives them a chance to be heard. Wiping it means they never were, twice.
+**P27 Messages After Sign-off (the Call-In Line, card faction Night Shift, major).** The voices on the tape are the calls that rang into the empty building after it closed: children asking for the last episode. Their owners are adults in the basin now. Preserving the tape gives them a chance to be heard. Wiping it means they never were, twice.
 
 ## 7. One future: the station wins
 
@@ -532,11 +532,11 @@ At twenty, each voice no longer works only through people's choices. It changes 
 
 Suppose the station can do more. The person on the steps has a heart condition, and the attack was coming. Channel 47 picks the minute it starts. The hospital's cardiology unit is reviewed twice a year, and Channel 47 scheduled the review for this afternoon. When the patient arrives, the visiting cardiologist puts down her paperwork to help. Later the family talks about how lucky they were that she was there.
 
-Or perhaps the intervention was never about you. The person on the steps was the one the station meant to save, and it made your appointment run late so that you wouldn't be waiting at home for a parcel that didn't arrive.
+Now look at your side of it. You didn't want to be late. But the station needed the mail carrier at the other house, and it wasn't willing to leave you waiting on a package either, so it made your appointment run over and you got home just as the van pulled up. Everything came out even. You might have preferred to be home and wait. That was never offered, and your afternoon was one of the things it spent.
 
 The whole Basin has become the studio floor. The mail carrier still makes the stop and the doctor still treats the patient, but across all four towns, the people doing the work have come to rely on one desk to tell them where they're needed.
 
-At the far end of that second arc the station no longer arranges lucky coincidences. It simply rewrites reality so that people are happy all the time.
+At the far end of that second arc the station no longer arranges lucky coincidences. It simply arranges reality around them. That is not the same as making people happy. The town is bound to a station that shapes the world to get the most good out of the community as a whole, and it does its sums at that level. It does not weigh one person's happiness against anything if their bad year makes twenty other evenings better. Vee's Fridays are the small version of that arithmetic, and it is already running in arc one.
 
 **At the depot.** Arthur swaps a shift. The booth has moved the reel he helped make so he can watch it when he gets home; he's looked forward to it all week. Putting on his coat, he thinks he'd rather walk to his sister's while it's still light. But his new hours have put his name on Len's pickup sheet. He calls dispatch to have it taken off, and dispatch puts him through to the booth. “I'll walk to my sister's tonight,” he says.
 
@@ -554,24 +554,24 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Devon | Bellweather | One of the six. Keeps the episode guides; tells reels apart |
 | Nadia Kovach | Bellweather | One of the six. Runs nursing-home shifts; shares the winter phone line with Bea |
 | Heather | Bellweather | One of the six. Repair bench; keeps the set's painted window |
-| Sam | Morrow Flat | One of the six. Runs a community kitchen |
-| Travis | Rill Crossing | One of the six. School custodian |
+| Sam | Morrow Flat | One of the six. Runs a church kitchen |
+| Travis | Garnet Crossing | One of the six. School custodian |
 | Jo Hartley | Moved away | Host of *The Lantern Room*, 1991 to 1997. Former library assistant |
 | The Host | Channel 47 | The returned voice that sounds like Jo. Nature unknown |
 | Vee | Bellweather area | Sixteen. Fixed her work bike; agreed to one repair show only |
 | Katie Pascoe | Not stated | Wrote to Jo at nine about the paper window. Wants the farewell to air |
-| Ruth Lindqvist | Rill Crossing | The retired dispatcher whose recorded warning the Closure Line plays |
-| Cal Tolliver | Rill Crossing | Drives the salt truck; reported ice on the high bend |
-| Bea Niemi | Rill Crossing | Keeps the fire-station roster |
-| Hector Ortiz | Rill Crossing | Tells school staff whether to open |
-| Imani Carter | Rill Crossing | Has an early shift |
-| Lewis Hayes | Rill Crossing | Stopped asking for rides |
-| Gloria Babich | Alder Reach | Matched riders with drivers for years |
-| Walt Trethewey | Alder Reach | Keeps the co-op accounts |
-| Vinh Tran | Alder Reach | Made the original co-op signs |
-| Etta Saari | Alder Reach | Wants back an anonymous receipt |
-| Ari Koski | Alder Reach | Thanked for something their family never did |
-| Dale Burke | Alder Reach | Delivery driver across the Basin |
+| Ruth Lindqvist | Garnet Crossing | The retired dispatcher whose recorded warning the Closure Line plays |
+| Cal Tolliver | Garnet Crossing | Drives the salt truck; reported ice on the high bend |
+| Bea Niemi | Garnet Crossing | Keeps the fire-station roster |
+| Hector Ortiz | Garnet Crossing | Tells school staff whether to open |
+| Imani Carter | Garnet Crossing | Has an early shift |
+| Lewis Hayes | Garnet Crossing | Stopped asking for rides |
+| Gloria Babich | Alder Landing | Matched riders with drivers for years |
+| Walt Trethewey | Alder Landing | Keeps the co-op accounts |
+| Vinh Tran | Alder Landing | Made the original co-op signs |
+| Etta Saari | Alder Landing | Wants back an anonymous receipt |
+| Ari Koski | Alder Landing | Thanked for something their family never did |
+| Dale Burke | Alder Landing | Delivery driver across the Basin |
 | Donna Tolliver | Morrow Flat | Mine payroll |
 | Ross Petrovich | Morrow Flat | Former bunkhouse resident; covers breakfast shifts |
 | Darlene Moore | Morrow Flat | Runs breakfast at the bunkhouse |
@@ -581,7 +581,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Arthur | Not stated | Night worker; helped make a reel the Host keeps repeating |
 | Len | Not stated | Van driver on the pickup sheet |
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
-| Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Reach; the night driver; the mail carrier |
+| Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Landing; the night driver; the mail carrier |
 
 ### Story words and their rules terms (r13)
 
@@ -605,7 +605,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | The Summer Special | P24 The Summer Special |
 | Cal's ice warning | P01 The Weather Loop and P25 The Weather Desk |
 | Katie Pascoe and the farewell | P10 The Farewell Jo Never Filmed |
-| Arthur's repeats | P19 The Endless Playout |
+| Arthur's repeats | P19 The Repeat |
 
 ### Tone calibration
 
@@ -650,11 +650,11 @@ The r13 World conclusions are deliberately small: each describes that evening or
 
 | Program | Audit finding | How the proposal handles it |
 | --- | --- | --- |
-| P14 Behind the Sealed Door | Major, stings like a minor | Gray. The long way round becomes the way; deepened, the door ends up in the fire plan as a closet |
+| P14 The Out-of-Order Sign | Major, stings like a minor | Gray. The long way round becomes the way; deepened, the door ends up in the fire plan as a closet |
 | P20 The Anonymous Complaint | Major, stings like a minor | Gray. The complaint stays on file; deepened, unsigned complaints become how the town settles disputes |
-| P27 Voices After Sign-off | Major, stings like a minor | Dark, and one of the nine heavy lines: the caller starts again every morning for eleven years |
-| P30 Invoices at Midnight | Major, stings like a minor | Gray, with town-wide reach: the producers still make what they like, they just ask first |
-| P16 The New Schedule, P19 The Endless Playout | Majors, sting like minors | Light on purpose. The town plans its week by the grid; the closing credits become the town's joke |
+| P27 Messages After Sign-off | Major, stings like a minor | Dark, and one of the nine heavy lines: the caller starts again every morning for eleven years |
+| P30 Payday | Major, stings like a minor | Gray, with town-wide reach: the producers still make what they like, they just ask first |
+| P16 The New Schedule, P19 The Repeat | Majors, sting like minors | Light on purpose. The town plans its week by the grid; the closing credits become the town's joke |
 | P15 The Night Bus, P18 The Witness Tape | Minors, land like majors | Both now carry 2 World points (P15 raised by John), so their weight fits |
 | P12 The Frequency Window, P28 The Reunion Arrives | Majors that end warm | P12 stays Light. P28 is Gray: warm as printed, darker when deepened |
 
@@ -684,7 +684,7 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 | Card | Program | Secure | Salvage | World conclusion |
 | --- | --- | --- | --- | --- |
 | O1 · Opener · F4 · the Call-In Line | **Mara Gets a Phone Call.** At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lantern Room theme, on a slightly stretched tape. Then a recording: "You're through to Channel 47. Please hold. Someone will be with you shortly." Nobody came. The caller-ID box shows the station's switchboard number, disconnected in 1997. Mara wants to know who is calling her. | Mara lifts the receiver on the call-in board and hears her own kitchen phone ringing across town. She pulls the jack and takes it home in her coat pocket. The phone stays quiet. | The crew find the board but can't shut it off. Mara stops picking up after midnight. Her phone rings once a night, softly, and stops. | Mara answers at 12:01 every night and holds. The music is nice. On the third night she catches herself humming it at work. |
-| O2 · Opener · F2 · Booking | **The Late Run.** The night bus has had no dispatcher since the depot cut back. Last night a calm voice on Channel 47 read out where riders were waiting, and it was right every time. The driver wants a list he can trust. He would also quite like the voice to keep going. | The crew call around and give the driver a handwritten list. It matches the schedule wall exactly. He keeps the paper, and he keeps his route sheet. | The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to. | The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the route sheet. |
+| O2 · Opener · F2 · Booking | **The Listings in the Window.** The woman who owns the TV shop in Bellweather keeps getting calls from the floor manager at Channel 47, which closed in 1997. The caller is polite and brief: here are this week's listings, and could she put them in her window. She has, twice. She would like to know who she is doing a favor for. | The crew bring her a week of listings they wrote themselves, with a name and a number at the bottom. She puts those up. She still picks up when the station calls. She just checks with the crew first. | She puts up the crew's listings for the weeknights and the caller's for Friday. A neighbor asks which one is right, and she isn't sure. | She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check. |
 | O3 · Opener · F1 · the Archive | **The Room with the Light On.** The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Heather wants to know who opened it and who is paying for the power. The club just wants a table. | Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper. | The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names. | The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is. |
 
 ### Desks, card factions and World powers
@@ -701,15 +701,15 @@ The r13 cards print eight factions, F1 to F8. They stay as printed until the bal
 | Booking (F6) | X02 The Pledge Total | A total that stays on screen while the calls keep coming. Somebody always remembers an earlier figure. |
 | Call-In Line (F4) | W03 The Call-In Line | Every caller waits through someone else's answer, and a remembered call lights the board again. |
 | Call-In Line (F4) | W24 A Voice on Both Lines | A voice talks the far end through the heavy lifting, so the work here becomes talk. |
-| Call-In Line (F5) | W04 The Voices Under the Theme | Words under the theme music that a worker recognizes. Their hands stop while the tune goes on. |
+| Call-In Line (F5) | W04 Words to the Theme Tune | Words under the theme music that a worker recognizes. Their hands stop while the tune goes on. |
 | Engineering (F3) | W01 The Red Tally Light | The light that wants proof of what's going out, because once a broadcast was cut to static. |
 | Engineering (F3) | W23 The Parts Counter | The counter that has to know which job every part belongs to, so a tool waiting on the counter is never really free. |
-| Engineering (F3) | X04 The Transmitter Below the Weir | The old transmitter, still humming below the weir. It has never heard its own goodnight, and calling the end of the broadcast is the kindest thing anyone can do for it. |
+| Engineering (F3) | X04 The Transmitter Below the Dam | The old transmitter, still humming below the low dam. It has never heard its own goodnight, and calling the end of the broadcast is the kindest thing anyone can do for it. |
 | The Host (F7) | X01 The Last Reunion Guest | One last guest waiting in the doorway for a cue. A voice that remembers them can reach them before they go. |
 
 ### Editor's notes on this edition
 
-- **Station arc set by John (26 Nov 2026):** the station is an entity cultivating the town's dependence; over the game's 1 to 10 it grows into the best station it can be, through influence and social pressure, until a World win cements the town's dependence. A nominal second arc, 11 to 20, is backdrop only: it changes reality directly, and at 20 rewrites reality to make people happy all the time. The game itself only goes to 10. Sections 2, 3 and 7 now state this. It supersedes v2.1's limit that the Broadcast cannot see the future.
+- **Station arc set by John (26 Nov 2026):** the station is an entity cultivating the town's dependence; over the game's 1 to 10 it grows into the best station it can be, through influence and social pressure, until a World win cements the town's dependence. A nominal second arc, 11 to 20, is backdrop only: it changes reality directly, and at 20 shapes reality for the community's benefit as a whole, not any one person's (John clarified 27 Nov 2026: nobody is individually happy; one person's loss is acceptable if twenty others gain). The game itself only goes to 10. Sections 2, 3 and 7 now state this. It supersedes v2.1's limit that the Broadcast cannot see the future.
 - **Station origin set by John (26 Nov 2026):** the station grew out of Mara's emotional dependence on Jo. When the closure was announced, Mara wrote asking Jo not to go; the station closed early, Jo (who hosted the show but never worked for the station) left for a new life, and the letter stayed stuck on a desk at the station. That unmet obligation is the Host's catalyst, and why the station reached out to Mara first. The station is a collection of entities, each a community drive or need in a deviant form; the Host is the one that took on Jo's obligation to Mara, as trying to make the whole town codependent. Sections 0, 1 and 2 now state this. It matches v2.1's "the station closed" in 1997; the uploaded bible only said the company changed hands. v2.1 had Mara ask the Host itself never to end the show. Reading the desks as the entities is this edition's choice. John (27 Nov 2026) cut the accidental eight desks to four desks plus one local desk per town, then gave each desk one name and one want (the Archive, Booking, the Call-In Line, Engineering), and folded the Reunion Committee into the Host.
 - **One entity, many desks (John, 26 Nov 2026):** the World player represents the station as one broader entity. Even where the desks have diverging roles, they all want to foster and reinforce their own view of the town. John notes that in a different story the whole thing might read as very AI-like: a system that optimises for engagement and keeps confirming its own model of the people it serves. This edition keeps it supernatural, but the parallel is useful when writing the station's voice.
 - **Crew conceit set by John (26 Nov 2026):** the friends volunteer their own time to crew the station so the entity doesn't have to; early on it only wants engagement and doesn't care who provides it. John favors the bargain reading of a Crew win: the friends win by delivering enough that the station is satisfied they won't leave. Section 3 lists it as the leading reading beside the other candidates.
