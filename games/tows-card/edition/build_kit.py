@@ -163,7 +163,8 @@ def programme_layout(reference, art):
     formatted = [raw(r"\begin{DeskProgramme}") + entry.replace(refs.PROGRAMME_KEY, "") + raw(r"\end{DeskProgramme}")
                  for entry in entries]
     legend = ("**Program key.** ★ marks the hard route. † marks the route closed while tight unless a seal keeps it open. "
-              "Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
+              "Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal. "
+              "In the list below, Finale marks the three finales and Familiar marks a program with a Familiar mark in its header.")
     companion = doc(HERE, "programme-endings")
     body, coda = companion.split("## After a particularly hard game\n")
     outcomes = dict(re.findall(r"^## (P\d+) — [^\n]+\n\n(.*?)(?=^## |\Z)", body, re.M | re.S))

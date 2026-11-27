@@ -31,7 +31,9 @@ a { color: inherit; text-decoration: none; }
 .book-kicker { display: block; margin-top: var(--space-hair); color: var(--ink-faint); text-transform: uppercase; }
 
 /* ── Lore pages: one column at the measure, plates out in the margin ──── */
-.ch--lore .tows-prose { max-width: var(--page-measure); }
+/* text keeps the measure; a table of three or more columns runs the full page width, like the plates */
+.ch--lore .tows-prose > * { max-width: var(--page-measure); }
+.ch--lore .tows-prose > .tows-prose__table:has(th:nth-child(3)) { max-width: none; width: calc(var(--page-width) - 2 * var(--page-margin)); }
 .ch--lore .tows-prose > .tows-plate--wide { width: calc(var(--page-width) - 2 * var(--page-margin)); max-width: none; }
 .ch--lore .tows-prose > .tows-plate--side, .ch--lore .tows-prose > .tows-plate--tall { float: right; clear: right; width: 50mm; margin: 4px -56mm var(--space-4) var(--space-4); }
 .ch--lore .tows-prose > .tows-plate--tall { width: 40mm; margin-right: -46mm; }

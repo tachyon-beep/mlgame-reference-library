@@ -162,9 +162,9 @@ while i < len(B):
             if k == 'p':
                 t = txt(b['html'])
                 if mode == 'intro':
-                    m = re.match(r'(Minor|Major)\. Final position (\w+) · (Ratings at (\w+)|Ratings: none) · tight from (\w+) · (?:Familiar from (\w+) · )?Secured (\d) points? · Airs (\d) points? · hard routes: (.*)\.$', t)
+                    m = re.match(r'(Minor|Major)\. (Finale\. )?Final position (\w+) · (Ratings at (\w+)|Ratings: none) · tight from (\w+) · (?:Familiar from (\w+) · )?Secured (\d) points? · Airs (\d) points? · hard routes: (.*)\.$', t)
                     if m:
-                        prog.update(tier=m.group(1), final=ROM[m.group(2)], hold=ROM[m.group(4)] if m.group(4) else None, tightFrom=ROM[m.group(5)], familiarFrom=ROM[m.group(6)] if m.group(6) else None, secure=int(m.group(7)), conclusion=int(m.group(8)), meta=t)
+                        prog.update(tier=m.group(1) + (' · Finale' if m.group(2) else ''), finale=bool(m.group(2)), final=ROM[m.group(3)], hold=ROM[m.group(5)] if m.group(5) else None, tightFrom=ROM[m.group(6)], familiarFrom=ROM[m.group(7)] if m.group(7) else None, secure=int(m.group(8)), conclusion=int(m.group(9)), meta=t)
                     elif t.startswith('Desk: '):
                         m = re.fullmatch(r'Desk: (.*) · (F\d)\.', t); prog['faction'] = m.group(1) + ' · ' + m.group(2); prog['faction_text'] = t
                     elif t.startswith('Arrivals: '):
@@ -319,7 +319,7 @@ cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licen
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})
-book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '27 November 2026', 'rev': 'r13', 'title': 'The One Who Stayed', 'subtitle': 'Comprehensive Rulebook'},
+book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '28 November 2026', 'rev': 'RC2 draft', 'title': 'The One Who Stayed', 'subtitle': 'Comprehensive Rulebook'},
         'chapters': chapters, 'plates': PLATES, 'used_plates': used_plates, 'index': index_entries}
 assert not refs_missed and not missing, (refs_missed, missing)
 assert sorted([1, *used_plates]) == sorted(PLATES)

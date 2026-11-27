@@ -427,7 +427,7 @@
     className
   }) {
     const last = final || rows.length || 4;
-    const awards = /* @__PURE__ */ h(Fragment, null, secure != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew", glyph: "crew" }, "Secure ", secure), conclusion != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "world", glyph: "world" }, "Concludes ", conclusion));
+    const awards = /* @__PURE__ */ h(Fragment, null, secure != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew", glyph: "crew" }, "Secure ", secure), conclusion != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "world", glyph: "world" }, "Airs ", conclusion));
     if (variant === "slip") {
       return /* @__PURE__ */ h("article", { className: cx("tows-card", "tows-card--slip", "tows-card--programme", onTable && "is-on-table", className), style: zoom(scale) }, /* @__PURE__ */ h(Band, { id, title }), /* @__PURE__ */ h("div", { className: "tows-card__type slug" }, /* @__PURE__ */ h("span", { className: "tows-card__what" }, [tier, faction].filter(Boolean).join(" · "))), /* @__PURE__ */ h("div", { className: "tows-card__body" }, /* @__PURE__ */ h(Dial, { size: "sm", position, hold, final: last, tightFrom }), /* @__PURE__ */ h("div", { className: "tows-slip__awards" }, awards)), /* @__PURE__ */ h("footer", { className: "tows-card__foot slug" }, /* @__PURE__ */ h("span", null, "Program")));
     }

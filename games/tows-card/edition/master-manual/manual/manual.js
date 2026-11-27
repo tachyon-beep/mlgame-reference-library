@@ -61,7 +61,7 @@
   }
 
   function panelProps(p) {
-    return { id: p.id, title: p.title, tier: p.tier, faction: p.faction, hold: p.hold || undefined, final: p.final, tightFrom: p.tightFrom, secure: p.secure, conclusion: p.conclusion,
+    return { id: p.id, title: p.title, tier: p.tier + (p.familiarFrom ? ' · Familiar from ' + ['', 'I', 'II', 'III', 'IV'][p.familiarFrom] : ''), faction: p.faction, hold: p.hold || undefined, final: p.final, tightFrom: p.tightFrom, secure: p.secure, conclusion: p.conclusion,
       arrivals: p.arrivals, reward: p.reward, rows: p.rows.map(function (r, i) { var o = { approach: r.approach, undertaking: r.undertaking, securing: r.securing }; if (p.effects[i + 1]) o.effect = p.effects[i + 1]; return o; }) };
   }
 
@@ -114,7 +114,7 @@
       else if (b.t === 'friends') { flush(); out.push(h('div', { className: 'book-cards', key: 'f' + i }, b.items.map(pieceEl))); }
       else if (b.t === 'powers' || b.t === 'specialists' || b.t === 'holdings') { flush(); out.push(h('div', { className: 'book-pieces', key: 'p' + i }, b.items.map(pieceEl))); }
       else if (b.t === 'programme') { flush(); out.push(programme(b)); }
-      else if (b.t === 'proglist') { flush(); out.push(h(T.IndexList, { key: 'pl' + i, className: 'book-proglist', columns: 2, entries: BOOK.programmes.map(function (p) { return { label: p.title, code: p.id, page: pageOf(p.id), href: '#' + p.id, level: 2 }; }) })); }
+      else if (b.t === 'proglist') { flush(); out.push(h(T.IndexList, { key: 'pl' + i, className: 'book-proglist', columns: 2, entries: BOOK.programmes.map(function (p) { return { label: p.title, code: p.id + (p.finale ? ' · Finale' : p.familiarFrom ? ' · Familiar' : ''), page: pageOf(p.id), href: '#' + p.id, level: 2 }; }) })); }
       else if (b.t === 'index') { flush(); out.push(h(T.IndexList, { key: 'ix' + i, className: 'book-nameindex', columns: 3, entries: BOOK.index.map(function (e) { return { label: e.label, code: e.code || undefined, page: pageOf(e.a), href: '#' + e.a, level: 2 }; }) })); }
       else if (b.t === 'h2' && (ch.layout === 'reference' || ch.layout === 'programmes' || b.major || b.fresh)) { flush(); out.push(h('h2', { key: 'h' + i, id: b.id, className: 'book-section heading' + (b.major ? ' book-section--major title-book' : '') + (b.fresh ? ' book-section--fresh' : '') }, b.text)); }
       else run.push(b);
@@ -143,7 +143,7 @@
       entries.push({ label: ch.title, page: pageOf(ch.id), href: '#' + ch.id, level: 0 });
       ch.blocks.forEach(function (b) {
         if (b.t !== 'h2') return;
-        var want = ch.id === 'rules-of-play' || ch.id === 'card-reference' || ch.id === 'setup-and-table-reference' || ch.id === 'bellweather' || ch.id === 'reading-the-board-from-either-side' ||
+        var want = ch.layout === 'lore' || ch.id === 'rules-of-play' || ch.id === 'card-reference' || ch.id === 'setup-and-table-reference' || ch.id === 'bellweather' || ch.id === 'reading-the-board-from-either-side' ||
           /Timing appendix|Rulings from an ordinary deal|After a particularly hard game|Years later/.test(b.text);
         if (want) entries.push({ label: (b.code ? b.code + ' · ' : '') + b.text, page: pageOf(b.id), href: '#' + b.id, level: 2 });
       });

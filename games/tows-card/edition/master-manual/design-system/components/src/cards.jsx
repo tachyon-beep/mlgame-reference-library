@@ -196,7 +196,7 @@ export function ProgrammePanel({
   const awards = (
     <Fragment>
       {secure != null && <Stamp variant="tag" tone="crew" glyph="crew">Secure {secure}</Stamp>}
-      {conclusion != null && <Stamp variant="tag" tone="world" glyph="world">Concludes {conclusion}</Stamp>}
+      {conclusion != null && <Stamp variant="tag" tone="world" glyph="world">Airs {conclusion}</Stamp>}
     </Fragment>
   );
   if (variant === 'slip') {

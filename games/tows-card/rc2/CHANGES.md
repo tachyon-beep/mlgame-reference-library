@@ -52,3 +52,21 @@ A toy board-flow simulation suggested the timing and the number of marks. Neithe
 **Kept on purpose.** The package glimpse stays in both books. It began as a design example and is now one of six World-win glimpses.
 
 **Not yet done.** The printed PDFs are not rebuilt.
+
+## RC2-04 Book builds and layout
+
+**What.** The Rulebook and Lore Guide build from this branch, and the pipeline understands the finale cards.
+
+- The Rulebook's program importer reads the "Finale" header. Finale panels show "Major · Finale" and all three dial positions.
+- Program panels now show "Familiar from …" in their header line, because booking the finale reads that mark off the card.
+- The program list at the head of the Program reference marks the three finales and the eight Familiar programs, and the program key says so.
+- The panel's World award chip reads "Airs" where it still said "Concludes".
+- Lore Guide tables of three or more columns run the full page width, like the plates. Text keeps its measure. The book is 65 pages, down from 67, and the six-column tables no longer stack one word to a line.
+- The Lore Guide's sketch map is plate 27, because the Rulebook's plate set now uses 26. The map image is kept with the project files and must be copied to `manual/plates/plate-27.jpg` before a Lore Guide build.
+- The footer and cover of builds from this branch read "28 November 2026 / RC2 draft". Set the release name in `content/build_book.py` when RC2 is cut.
+
+**Not done.** The built PDFs are not committed here and the print-and-play folder is unchanged. The Letter edition, play kits, How to Play and Card Reference were not checked for this build. The Rulebook still names the r13 play kit, which has no finale cards.
+
+## RC2-05 Playtest manual
+
+`rc2/playtest-manual.md` is new: what the playtest is for, how a table should play and report, and for each area under test the good sign and the bad sign. It covers RC1 and the finale rule as a separate batch. It typesets through the Lore Guide tools.
