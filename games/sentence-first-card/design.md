@@ -35,7 +35,7 @@ The engine has a small named side with one outing a night, and a patient side wh
 
 The engine wants six crew in a ring, each strong in one capability and able in the next, and it sends one to three of them out each night. The book has one protagonist and nobody reliably on her side.
 
-**Recommendation: the six crew are six Alices.** Carroll wrote the licence for it in chapter I: "this curious child was very fond of pretending to be two people." Shrunk in the hall she thinks, "it's no use now … to pretend to be two people! Why, there's hardly enough of me left to make one respectable person!" She scolds herself, advises herself and argues with herself throughout. A party of one, two or three is Alice being one, two or three people about it.
+**Decided (John, 27 November): the six crew are six Alices.** Carroll wrote the licence for it in chapter I: "this curious child was very fond of pretending to be two people." Shrunk in the hall she thinks, "it's no use now … to pretend to be two people! Why, there's hardly enough of me left to make one respectable person!" She scolds herself, advises herself and argues with herself throughout. A party of one, two or three is Alice being one, two or three people about it.
 
 | Alice | Strong | Able | From the book |
 |---|---|---|---|
@@ -107,3 +107,101 @@ Names are free under the engine's rules, so this can be swapped back at no cost 
 3. **Nod along or say so.** Letting it pass is fast and feeds Wonderland. Saying so is slow and may not finish.
 4. **Provoke or charm.** Every Personage can be pushed into a tantrum or won over.
 5. **The Trial is coming and you can call it early.** Finishing a ♥ door is good now and starts the clock on the ending.
+
+---
+
+## Pass 2: the structure
+
+### The shape of a game
+
+| Part | What happens | Engine |
+|---|---|---|
+| **Down the Rabbit-Hole** | Two Alices, three little doors in the hall, no decks and no points. One or two nights. It teaches the night and hands one side a small start | The prelude, as in the station game |
+| **Chapters 1 to about 3** | Five doors open, mostly the early book. Alice wins her first Places. Wonderland decides where the Queen stands and what to invent rules about | Ordinary cycles |
+| **The Trial is called** | Alice finishes a ♥ door and Wonderland picks the Trial, or the fifth morning comes and it begins anyway. It enters between the third and fifth morning | `FINALE` |
+| **The Trial and the end** | A three-point door that tightens fast. Both sides now also race it. The game ends at 10 points or after chapter 10; the station game's recorded matches ended around the sixth cycle | Ordinary end |
+
+A cycle is a **Chapter**. The prelude is one or two nights and the game is at most ten chapters, so a full game is at most twelve sittings at the table, the length of the book. That is a coincidence of the engine's numbers, and a pleasant one.
+
+### Six quarters
+
+The older draft carried eight factions because its source game had eight. Six fits this book and gives each quarter one capability it mostly asks for, so a player can learn "the tea-table wants Curiosity" in a sentence. Each quarter also asks for its ring neighbours and, now and then, the capability opposite, so no party is safe everywhere.
+
+| Quarter | Chapters | Mostly asks for | Who is there | Home Place and its helper |
+|---|---|---|---|---|
+| **The Hall and the Pool** | I–IV | Small | The White Rabbit, the Mouse, the Dodo's creatures, Bill, the Puppy | The Bank of the Pool: a Dripping Creature |
+| **The Wood** | V–VI | Tall | The Caterpillar, the Pigeon, the Duchess, the Cook, the Footmen | The Duchess's Kitchen: a Footman |
+| **The Tea-Table** | VII | Curiosity | The Hatter, the March Hare, the Dormouse, Time | The Tea-Table: a Guest, Once Only |
+| **The Croquet-Ground** | VIII–IX | Manners | The Queen, the gardeners, the Executioner, soldiers | The Rose-Garden: a Card Soldier |
+| **The Shore** | IX–X | Lessons | The Mock Turtle, the lobsters, the whiting | The Rocks: a Lobster |
+| **The Court** | XI–XII | Nerve | The King, the Knave, the jurors, the officers | The Jury-Box: a Juror |
+
+The Schoolroom quarter from the older draft was its best idea and has no place on the map, because the wrong verses turn up everywhere. It becomes a family of Wonderland Notions called **Verses**: "How Doth the Little Crocodile", "You Are Old, Father William", "Twinkle, Twinkle, Little Bat", "'Tis the Voice of the Lobster", "Speak Roughly to Your Little Boy". Each one makes a named Alice's Lessons count for nothing in that try. She begins to recite and it comes out wrong.
+
+### The doors
+
+Twenty-seven doors are shuffled and three Trials are kept apart. Eighteen are minor and nine major. Setup deals five minors, lays thirteen of the rest face up as the Hall and puts nine away, the same counts as the station game's `rc2` setup. Most early-book doors are minor, so the opening board usually looks like the first chapters without a rule to make it so.
+
+| # | Door | Quarter | Size | ♥ | Clean finish also gives |
+|---|---|---|---|---|---|
+| D01 | The Little Door | Hall | Minor | | |
+| D02 | The Pool of Tears | Hall | Minor | | |
+| D03 | A Caucus-Race | Hall | Minor | | Place: the Dodo's Circle |
+| D04 | The Mouse's Long Tale | Hall | Minor | | |
+| D05 | The Rabbit Sends in a Little Bill | Hall | Minor | from II | |
+| D06 | The Enormous Puppy | Hall | Minor | | |
+| D07 | Advice from a Caterpillar | Wood | Major | | Place: the Mushroom |
+| D08 | The Pigeon's Nest | Wood | Minor | | |
+| D09 | The Fish-Footman's Letter | Wood | Minor | from III | |
+| D10 | Pig and Pepper | Wood | Major | | |
+| D11 | The Baby Is Turning into a Pig | Wood | Minor | | |
+| D12 | Which Way I Ought to Go | Wood | Minor | | Place: the Cat's Bough |
+| D13 | A Mad Tea-Party | Tea-Table | Major | | Place: A Place at the Tea-Table |
+| D14 | Why Is a Raven Like a Writing-Desk? | Tea-Table | Minor | | |
+| D15 | The Hatter's Watch | Tea-Table | Minor | | |
+| D16 | It's Always Six O'Clock | Tea-Table | Major | | |
+| D17 | Painting the Roses Red | Croquet | Minor | from III | |
+| D18 | The Queen's Procession | Croquet | Major | from II | |
+| D19 | The Queen's Croquet-Ground | Croquet | Major | from III | |
+| D20 | The Cat's Head | Croquet | Minor | from III | |
+| D21 | The Duchess Finds a Moral | Croquet | Minor | | Place: the Duchess's Arm |
+| D22 | The Mock Turtle's Story | Shore | Major | | Place: the Gryphon's Rock |
+| D23 | The Lobster Quadrille | Shore | Major | | |
+| D24 | Reeling and Writhing | Shore | Minor | | |
+| D25 | 'Tis the Voice of the Lobster | Shore | Minor | | |
+| D26 | The Jurors Write Down Their Names | Court | Minor | from III | |
+| D27 | The Hatter Gives Evidence | Court | Major | from III | |
+
+Eight doors carry a ♥: the Rabbit on the Duchess's errand, the Queen's invitation, everything on the croquet-ground but the Duchess, and the two court doors.
+
+### The three Trials
+
+Each is a major door with three positions, a Notice mark at II and 3 points either way, as the station game's finales are built. Wonderland picks one when the Trial is called, and the pick is a real choice because each asks for a different Alice.
+
+| Trial | What it is | Leans on | The last word |
+|---|---|---|---|
+| **Who Stole the Tarts?** | The Knave's trial. The evidence is a letter nobody signed | Curiosity and Lessons | Read what the verses say: nothing |
+| **Alice's Evidence** | She is called as a witness and is already growing | Tall and Nerve | "You're nothing but a pack of cards!" |
+| **Sentence First** | The Queen wants the sentence before the verdict | Nerve and Manners. Tight from I | "Stuff and nonsense!" |
+
+### Wonderland's cast
+
+**Personages** have a Temper and can throw a tantrum. Nine carry the game: the Queen, who starts in play; and in the deck the Duchess, the Caterpillar, the Pigeon, the Hatter, the King of Hearts, the Mock Turtle, the White Rabbit and the Mouse. Time Himself arrives only at the last position of *It's Always Six O'Clock*.
+
+The Pet Peeves are where the book does the design. The Mouse takes offence when Nerve is committed, because somebody has mentioned Dinah. The Caterpillar's is being Peeked at. The Pigeon's is anybody Tall. The Duchess's is Wonderland using a Notion at her door, since she is afraid of the Queen. The King's is Alice catching him inventing a rule.
+
+**Figures** are always face up and have no Temper: the March Hare, the Dormouse, the Cook, the Frog-Footman, Bill the Lizard, the Executioner, the Knave, the three gardeners, the Lory, Father William, and a few more.
+
+### Friends are Places
+
+Alice starts with one Place, **Thoughts of Dinah** (Call On for Dinah, Nerve 1: the creatures scatter). She wins the others by clean finishes or by a Notion from her deck. The friends she can call on are the ones who are kind to her in the book or at least interested: the Dodo, the Cheshire Cat (Once Only: he vanishes), the Gryphon, Bill, the Duchess after the croquet-ground, the Puppy. The Hatter comes if she has sat through his tea-party. She has four Place slots, so by the Trial a player has chosen which friends this Alice kept.
+
+### Endings
+
+Two authored endings and a draw, read at the final score with no arithmetic. Alice wins: full size, the cards fly up, the bank, her sister, tea. Wonderland wins: sentence is read, nobody is executed, and somebody moves one place on to make room. A draw: the jury is still writing on its slates. If the game ended with the Trial on the table, each Trial adds one line to whichever ending is read.
+
+### What I have not solved
+
+- **The Trial entering by itself is quiet.** On the fifth-morning backstop nobody did anything to cause it. The book covers this, but the trigger is the fun part, so the ♥ doors need to be attractive enough that Alice usually calls it herself.
+- **The Queen's Pet Peeve is cheap for Alice.** Three visits and her door goes back a step. Wonderland can Soothe and can move her, and a visit is Alice's whole night, so it may be fine. It needs a played game to know.
+- **Six Alices and the read-aloud.** "Polite Alice leads, Nine Feet High assists" is easy to say. Whether it stays charming over ten chapters is a table question.
