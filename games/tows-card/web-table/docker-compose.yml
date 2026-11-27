@@ -1,5 +1,6 @@
 # docker compose up -d --build     (from this folder)
 # Listens on 127.0.0.1:8047 only; put Cloudflare (tunnel or proxied DNS + reverse proxy) in front.
+name: tows-table   # fixed project name, so the data volume is always tows-table_tows-data
 services:
   tows-table:
     build:

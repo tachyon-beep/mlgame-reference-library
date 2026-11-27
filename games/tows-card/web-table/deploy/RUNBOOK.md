@@ -73,4 +73,4 @@ docker run --rm -v tows-table_tows-data:/data -v "$PWD":/out alpine tar czf /out
 # without Docker: sudo tar czf tows-data-$(date +%F).tgz -C /var/lib/tows-table .
 ```
 
-The volume name is the compose project name plus `_tows-data`. Run `docker volume ls` if yours differs.
+`docker-compose.yml` fixes the project name to `tows-table`, so the volume is always `tows-table_tows-data`. Check with `docker volume ls`.
