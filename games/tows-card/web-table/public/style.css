@@ -324,3 +324,4 @@ dialog.yl p { line-height: 1.5; }
 /* The hand is one scrolling row, so the dock covers as little of the table as possible. */
 .dock .hand-zone { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: none; }
 .dock .hand-zone .piece.card { flex: 0 0 220px; max-width: 220px; }
+.auto-note { font-size: 12px; color: var(--ink-soft); border-left: 3px solid var(--focus); padding: 2px 8px; margin: 6px 0; }
