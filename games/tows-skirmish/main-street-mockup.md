@@ -186,6 +186,16 @@ The engine has six ordinary roster lists. TOWS has a crew and five station desks
 
 The *Shogun* feel comes from Usual Rounds. The rules already say that before the alarm, defenders drift under shared control and only notice what comes near. No neutral townspeople need adding.
 
+## Who the sides are (open)
+
+The mock-up above assumes the Crew against a desk's people. John has pointed out that it needn't be, and that the plain alternative (the town fights among itself while a strange TV story happens nearby) isn't satisfying either. Three framings, all legal on the unchanged engine:
+
+1. **Crew against a desk.** The obvious fit, and what the starter Circles show. Its weakness is that it makes the station a team with a jersey, which TOWS otherwise avoids.
+2. **The town against itself, with the station as backdrop.** Six rosters are six local circles and the TV is set dressing. The two halves never touch, so the setting is doing no work.
+3. **The town against itself, with the station as where everyone ends up (recommended to try next).** The six rosters are the town's own circles: the hall committee, the boosters, the co-op regulars, a church group, a family, and the Crew as one circle among them. Each wants the town at its thing tonight. The station is never a side. It is the Window. Every piece that reaches zero, from any Circle, ends the evening standing outside the TV shop, so whoever wins, the crowd at the window is bigger than when the evening began. A desk is then not a roster but whoever a Circle has been taking calls from, which is campaign flavor (holdings, Tonight cards, "It was on 47").
+
+Framing 3 makes the TV story the consequence of the fighting, not a neighbour to it, and it matches the canon reading of the station as the town's need for connection going wrong. Ordinary people leaning on each other about Saturday is the horror, and 47 is what's left on when they're done. It also uses the engine's rules for three or more sides. Under it there is one Window and no Bench.
+
 ## Two starter Circles
 
 These are the repository's two issued starter teams with new names. Ratings, equipment, prices (460 credits, six units) and skills are untouched. Ratings read in the order listed above.
@@ -276,5 +286,5 @@ Chapter I (battle) is mapped in full at rule-family level. Rosters, campaigns an
 
 1. Are the names right? Every term above is a first proposal and free to change. Only the meanings are fixed.
 2. Is the both-directions reading acceptable, with the Crew able to talk neighbours round and put names down?
-3. Six rosters as the Crew plus five desks, with no roster for the Host: keep?
+3. Who the sides are: Crew against a desk, or the town's own circles with the station as the Window (see *Who the sides are*)?
 4. Next step. The cheapest test is a paper game of "What's in the window" with the two starter Circles. After that, the full term sheet by rule ID, which also gives the label-swap experiment its second label set.
