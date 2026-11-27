@@ -51,7 +51,7 @@ In a small town you can't un-hear a request made in front of people. That single
 | Strength against resistance | D6 wound check | **Pull against Backbone.** How hard this is to refuse, against how stubborn you are. |
 | Protection check, less penetration | D6 save | **A Reason.** "I've got work in the morning." Penetration is a Line that already thought of that. |
 | Damage against wound reserve | Reserve drops | **Room.** How much of tonight you have left in you. |
-| Injury die at zero reserve | Two minor faces, three severe, one removal | **Small Yes**, **Talked Round**, or **Leaves With Them**. |
+| Injury die at zero reserve | Two minor faces, three severe, one removal | **Small Yes**, **Talked Round**, or **out of the evening** (see *Showing zero*). |
 | Supply die and supply check | The item can deplete | **Wears Thin.** Say the same Line too often and people have heard it. |
 
 Three rules land almost too well and are worth pointing at:
@@ -84,6 +84,25 @@ Read backwards from that, the existing rules line up without any change:
 
 This also answers who the Crew are when they win. They do not drive the station's people off. They outlast them, night after night, which is the canon ending: the need doesn't go away, so they have to keep showing up.
 
+## Showing zero: nobody leaves the picture
+
+A removed piece does not have to vanish. The rules only need it to stop counting: it can't act, be targeted, block a sightline, block a path or count as present. How it looks is free. So removed pieces stay in the scene, visibly unable to take part.
+
+- **One of the Crew's people, removed, goes to the Window.** They are standing with the others outside the TV shop, watching what's on. They are fine. They are just not coming back tonight.
+- **One of a desk's people, removed, goes to the Bench.** They have sat down with a coffee and are a neighbour again, off the errand for the evening.
+
+On a table, the Window and the Bench are two marked spots at the board edge, outside the playable area, so nothing about measuring or sightlines changes. On screen, the piece can stay where it stopped, drawn faded and turned toward the window, with no collision and no targeting.
+
+This sharpens the three states the engine already separates:
+
+| Engine state | Counts as present | Looks like |
+|---|---|---|
+| Suppressed | Yes | **On the Spot.** Stopped, everyone looking. |
+| Incapacitated | Yes | **Talked Round.** Nodding along, can still have Second Thoughts. |
+| Removed | No | **At the Window** or **on the Bench.** Still there, not taking part. |
+
+The ending reads better for it. An evening ends with the street still full: a crowd at the window, a row on the bench, and one side's people still on their feet. The side that wins is the side with someone still up and about. It also eases the worry about the Crew's finishing move. For them it is **Sit Them Down**: get a neighbour a coffee and off the errand. For a desk it stays **Put Their Name Down.** Same rule, and the difference between the two is the game's point of view.
+
 ## Space and bodies
 
 The board is a literal street. People really walk it, climb porch steps and need a door opened. What changes is what the acts on it mean.
@@ -103,7 +122,7 @@ The board is a literal street. People really walk it, climb porch steps and need
 | Take cover | **Look Busy.** |
 | Reload | **Rephrase.** Find another way to put it. |
 | Stand from suppression; crawl; fire while suppressed at −2 | **Collect Yourself**; shuffle off; or mumble something back. |
-| Finish an incapacitated opponent within one inch | **Put Their Name Down.** It is on the sheet now. |
+| Finish an incapacitated opponent within one inch | **Put Their Name Down** (a desk) or **Sit Them Down** (the Crew). |
 | Doors, locks, access points, forcing | **Someone's place.** You need to be let in, know who has the key, or barge in. |
 | Darkness, exposure when a unit attacks | **After Hours.** Nobody notices you until you speak up. |
 | Circular area marker | Said **to the whole group**. Everyone under it has to answer. |
@@ -116,7 +135,7 @@ The board is a literal street. People really walk it, climb porch steps and need
 |---|---|
 | Suppressed | **On the Spot** |
 | Incapacitated (prone, still on the board) | **Talked Round.** Still standing there, nodding. |
-| Removal as a casualty | **Leaves.** With them, or home. |
+| Removal as a casualty | **At the Window** (Crew) or **on the Bench** (a desk's people). Still in the scene, out of the game. |
 | End-of-round recovery, with one assistant and a choice of dice | **Second Thoughts.** A friend at your elbow gives you a better chance. A minor result puts you back On the Spot with one less Backbone. |
 | Panic after a nearby casualty; compulsory cover move | **Rattled.** You saw someone near you give in and you head for somewhere private. |
 | Rally, +1 per steady friend within 3 inches | **Steadied.** |
