@@ -106,9 +106,9 @@ export function checkFree(s, data, seat, a) {
     if (a.key === "supplies" && nv > SUPPLY_CAP) v.push(`Supplies are capped at ${SUPPLY_CAP}.`);
     if (a.key === "signal" && nv > SIGNAL_CAP) v.push(`Signal reserve is capped at ${SIGNAL_CAP}.`);
   }
-  if (a.type === "counter" && p?.kind === "programme" && a.key === "notes") { const nv = a.value != null ? +a.value : (p.counters.notes || 0) + (+a.delta || 0); if (nv > NOTES_CAP) v.push(`Notes at a programme are capped at ${NOTES_CAP}.`); }
+  if (a.type === "counter" && p?.kind === "programme" && a.key === "notes") { const nv = a.value != null ? +a.value : (p.counters.notes || 0) + (+a.delta || 0); if (nv > NOTES_CAP) v.push(`Notes at a program are capped at ${NOTES_CAP}.`); }
   if (a.type === "draw" && a.seat && a.seat !== seat) v.push("Draw for your own seat.");
-  if (a.type === "depart") v.push("In guided play, programmes depart in Aftermath: run it from the Aftermath panel so rewards are paid.");
+  if (a.type === "depart") v.push("In guided play, programs depart in Aftermath: run it from the Aftermath panel so rewards are paid.");
   if (a.type === "phase") v.push(...phaseProblems(s, data, a));
   if (a.type === "dawnUpkeep" && ph !== "Dawn") v.push("Dawn upkeep happens at Dawn.");
   if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn?.upkeep) v.push("Dawn upkeep has already run this cycle.");
@@ -196,8 +196,8 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Dawn" && s.dawn?.advanced && !s.dawn?.arrived, "Refill after advancing and before arrivals.");
       const q = zone(s, "queue");
       const p = P(a.pid);
-      need(q.slice(0, 2).includes(p.pid), "Refill from the first two programmes in the queue.");
-      need(zone(s, "board").length < 5, "The board already has five programmes.");
+      need(q.slice(0, 2).includes(p.pid), "Refill from the first two programs in the queue.");
+      need(zone(s, "board").length < 5, "The board already has five programs.");
       enterBoard(s, p);
       s.dawn?.pending.push({ pid: p.pid, dial: 0 });
       return done({ summary: `brought ${name(p)} onto the board at I (refill)` });
@@ -229,11 +229,11 @@ export function applyRule(s, data, seat, a) {
     }
     case "dayAct": return done(dayAction(s, data, seat, a, v, P, name));
     case "spendNotes": {
-      // Spend 1 Notes at a programme to reveal a hidden figure or prepared Plan there.
+      // Spend 1 Notes at a program to reveal a hidden figure or prepared Plan there.
       need(seat === "crew", "Only the crew spends Notes.");
       const t = P(a.target), pm = programmeOf(t.zone), prog = pm && P(pm.pid);
-      hard(prog, "Pick a piece at a live programme.");
-      need((prog.counters.notes || 0) >= 1, "No Notes at that programme.");
+      hard(prog, "Pick a piece at a live program.");
+      need((prog.counters.notes || 0) >= 1, "No Notes at that program.");
       need(!t.faceUp && !t.revealed, "That piece is not hidden.");
       if (ph === "Day") need(s.day?.turn === "crew" || s.day?.turn === undefined, "Spend Notes before a crew turn.");
       prog.counters.notes = Math.max(0, (prog.counters.notes || 0) - 1);
@@ -266,7 +266,7 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Dusk", "The crew commits at Dusk.");
       need(!s.night?.target && !s.night?.declined, "The crew has already chosen tonight.");
       const prog = P(a.pid);
-      need(prog.kind === "programme" && prog.zone === "board", "Pick a live programme.");
+      need(prog.kind === "programme" && prog.zone === "board", "Pick a live program.");
       const friends = [...new Set(a.friends || [])].map(P);
       const kit = [...new Set(a.kit || [])].map(P);
       need(friends.length >= 1 && friends.length <= 3, "Commit 1 to 3 friends.");
@@ -318,7 +318,7 @@ export function applyRule(s, data, seat, a) {
         attempt = { kind: "stage", stage, route: a.route };
       } else {
         const fig = P(a.figure);
-        need(programmeOf(fig.zone)?.pid === prog.pid, "Work an anchor at tonight's programme.");
+        need(programmeOf(fig.zone)?.pid === prog.pid, "Work an anchor at tonight's program.");
         need(fig.faceUp || fig.revealed, "The anchor must be face up.");
         need(fig.kind === "specialist" || (fig.kind === "power" || cardType(data, fig) === "Power"), "Anchors are World powers and specialists.");
         if (fig.kind !== "specialist") need((fig.counters.strain || 0) < 3, "That power is already broken.");
@@ -350,7 +350,7 @@ export function applyRule(s, data, seat, a) {
           src.faceUp = true; src.revealed = false;
           place(s, src.pid, "table:world"); at.invoked.push(src.pid);
         } else {
-          need(programmeOf(src.zone)?.pid === prog.pid, "Intervene with a piece at tonight's programme.");
+          need(programmeOf(src.zone)?.pid === prog.pid, "Intervene with a piece at tonight's program.");
           need(!src.counters.used, `${name(src)} has already been used tonight.`);
           if (src.kind === "power" || cardType(data, src) === "Power") {
             need((src.counters.strain || 0) < 3, "A broken power can't intervene.");
@@ -498,8 +498,8 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Aftermath", "Aftermath steps run at Aftermath.");
       need(!s.aftermathDone, "Aftermath has already run this cycle.");
       const plan = planAftermath(s, data, a.sacrifice || []);
-      if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programmes may remain: the World chooses ${plan.excess} to Bump.`);
-      if (plan.excess > 0) need(seat === "world", "The World chooses which programmes to Bump.");
+      if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programs may remain: the World chooses ${plan.excess} to Bump.`);
+      if (plan.excess > 0) need(seat === "world", "The World chooses which programs to Bump.");
       const out = done({ summary: "" });
       out.summary = runAftermath(s, data, plan);
       out.snapshot = true;
@@ -642,11 +642,11 @@ function lookIn(s, data, a, v, need, P, name, progPid, done) {
   need((f.counters.effort || 0) >= 1, `${name(f)} has no effort.`);
   need(!f.counters.stun, `${name(f)} is Stunned.`);
   const prog = P(progPid || a.pid);
-  need(prog.kind === "programme" && prog.zone === "board", "Look In at a live programme.");
+  need(prog.kind === "programme" && prog.zone === "board", "Look In at a live program.");
   let what;
   if (a.mode === "reveal") {
     const t = P(a.target);
-    need(programmeOf(t.zone)?.pid === prog.pid, "Reveal a piece at that programme.");
+    need(programmeOf(t.zone)?.pid === prog.pid, "Reveal a piece at that program.");
     need(!t.faceUp && !t.revealed, "That piece is already known.");
     what = `revealing ${pieceName(data, t)}`; // public once revealed
     const out = done({ summary: `looked in at ${name(prog)} with ${name(f)}, ${what}`, revealPid: t.pid });
@@ -777,7 +777,7 @@ function endNight(s, data, n, why) {
   const prog = s.pieces[n.target];
   if (prog) for (const pid of [...zone(s, slotOf(prog.pid, "visitors"))]) {
     const q = s.pieces[pid];
-    if (!q || why === "Secured" || why === "Salvaged") continue; // they go home when the programme departs at Aftermath
+    if (!q || why === "Secured" || why === "Salvaged") continue; // they go home when the program departs at Aftermath
     place(s, pid, q.kind === "friend" ? "home:friends" : q.kind === "helper" ? "home:helpers" : "home:tools");
   }
   s.meta.phase = "Aftermath";
@@ -804,7 +804,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       const c = P(a.card), prog = P(a.pid);
       need(c.owner === seat && c.zone === `hand:${seat}`, "Prepare a Plan from your hand.");
       need(isNightPlan(data, c), `${name(c)} is not a Night Plan.`);
-      need(prog.kind === "programme" && prog.zone === "board", "Prepare at a live programme.");
+      need(prog.kind === "programme" && prog.zone === "board", "Prepare at a live program.");
       need(preparedCount(s, seat) < PLAN_LIMIT, `At most ${PLAN_LIMIT} prepared Plans each, unbound ones included.`);
       const printed = data.deckCards[c.ref].cost, cost = pay(s, seat, price(printed), v, "Preparing it");
       finish(`prepared a Plan face down at ${name(prog)}${priceNote(printed, cost)}`, cost);
@@ -838,7 +838,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       let to, token = null;
       if (t === "Tool") { need(seat === "crew", "Tools are crew cards."); to = "home:tools"; }
       else if (t === "Power") {
-        const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Deploy a power at a live programme.");
+        const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Deploy a power at a live program.");
         to = slotOf(prog.pid, "power");
         // A power token in this slot can be replaced by its own deck card (r10 Deploy): face, state and attachments carry over.
         token = zone(s, to).map((pid) => s.pieces[pid]).find((q) => q && q.kind === "power" && q.ref === c.ref) || null;
@@ -847,8 +847,8 @@ function dayAction(s, data, seat, a, v, P, name) {
         if (dup) v.push(`${name(c)} is Unique: it is already at ${zoneLabel(data, s, dup.zone)}.`);
       } else if (t === "Attachment") {
         const text = data.deckCards[c.ref].text;
-        if (/programme attachment/i.test(text)) { const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Attach to a live programme."); to = slotOf(prog.pid, "attach"); }
-        else { const host = P(a.host); const pm = programmeOf(host.zone); need(pm && (host.faceUp || host.revealed) && host.kind !== "helper", "Attach to a face-up figure at a live programme."); to = pm ? slotOf(pm.pid, "attach") : null; }
+        if (/program(me)? attachment/i.test(text)) { const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Attach to a live program."); to = slotOf(prog.pid, "attach"); }
+        else { const host = P(a.host); const pm = programmeOf(host.zone); need(pm && (host.faceUp || host.revealed) && host.kind !== "helper", "Attach to a face-up figure at a live program."); to = pm ? slotOf(pm.pid, "attach") : null; }
       } else v.push(`${name(c)} is not deployable.`);
       const printed = data.deckCards[c.ref].cost, cost = pay(s, seat, price(printed), v, "Deploying it");
       const faceUpStation = !!s.meta.options?.faceUpStation;
@@ -870,7 +870,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       need(h.kind === "holding" && info.owner === seat, "Hire from one of your holdings.");
       let to;
       if (seat === "crew") { need(h.zone === "home:holdings", "Crew holdings hire from home."); to = "home:helpers"; }
-      else { const pm = programmeOf(h.zone); need(pm, "World holdings hire at their programme."); to = pm ? slotOf(pm.pid, "support") : null; }
+      else { const pm = programmeOf(h.zone); need(pm, "World holdings hire at their program."); to = pm ? slotOf(pm.pid, "support") : null; }
       if (to) { const prob = roomProblem(s, data, { kind: "helper" }, to); if (prob) v.push(prob); }
       if (h.ref === "H18") need(CAPS.includes(a.cap), "Mark the Club Volunteer's one capability.");
       const printed = info.hire, cost = pay(s, seat, price(printed), v, "Hiring");
@@ -918,7 +918,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const prog = P(a.pid);
       need(!s.players.world.steer, "Steer once per Day.");
-      need(prog.zone === "board" && prog.counters.dial > 0, "Steer a live programme above I.");
+      need(prog.zone === "board" && prog.counters.dial > 0, "Steer a live program above I.");
       const cost = pay(s, seat, price(1), v, "Steering");
       finish(`steered ${name(prog)} back to ${data.programmes[prog.ref].positions[Math.max(0, prog.counters.dial - 1)].pos}`, cost);
       out.apply = () => { prog.counters.dial = Math.max(0, prog.counters.dial - 1); s.players.world.steer = 1; };
@@ -927,7 +927,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "introduce": {
       worldOnly();
       const prog = P(a.pid);
-      need(zone(s, "queue").slice(0, 2).includes(prog.pid), "Introduce one of the next two queued programmes.");
+      need(zone(s, "queue").slice(0, 2).includes(prog.pid), "Introduce one of the next two queued programs.");
       const cost = pay(s, seat, price(1), v, "Introducing");
       finish(`introduced ${name(prog)} at I`, cost);
       out.apply = () => { enterBoard(s, prog); const n = arrive(s, data, prog.pid, 0); if (n.length) out.summary += ` (${n.join("; ")})`; };
@@ -939,9 +939,9 @@ function dayAction(s, data, seat, a, v, P, name) {
       need(p.owner === "world" && (p.kind === "specialist" || p.kind === "power" || cardType(data, p) === "Power"), "Reroute a World power or specialist.");
       need(p.zone === "standby" || programmeOf(p.zone), "Reroute from a live zone or standby.");
       const prog = P(a.pid);
-      need(prog.zone === "board", "Reroute to a live programme.");
+      need(prog.zone === "board", "Reroute to a live program.");
       const to = slotOf(prog.pid, p.kind === "specialist" ? "support" : "power");
-      need(p.zone !== to, "Pick a different programme.");
+      need(p.zone !== to, "Pick a different program.");
       const prob = roomProblem(s, data, p, to); if (prob) v.push(prob);
       const printed = p.kind === "specialist" ? data.specialists[p.ref]?.move ?? 1 : 2; // directory: power Reroute costs 2
       const cost = pay(s, seat, price(printed), v, "Rerouting");
@@ -953,7 +953,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const p = P(a.piece);
       need(p.kind === "power" || cardType(data, p) === "Power", "Pick one of your powers.");
-      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Demobilise a power at zero Strain.");
+      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Demobilize a power at zero Strain.");
       else need((p.counters.strain || 0) > 0, "Contain a power with Strain.");
       const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Demobilising");
       finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `demobilised ${name(p)}`, cost);
@@ -964,7 +964,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const prog = P(a.pid), spec = data.specialists[a.ref];
       need(spec, "Pick a specialist.");
-      need(prog.zone === "board", "Recruit at a live programme.");
+      need(prog.zone === "board", "Recruit at a live program.");
       need(zone(s, slotOf(prog.pid, "holding")).some((pid) => s.pieces[pid]?.owner === "world"), "Recruit only where the World has a holding.");
       const prob = roomProblem(s, data, { kind: "specialist" }, slotOf(prog.pid, "support")); if (prob) v.push(prob);
       if (a.faceDown && s.meta.options?.faceUpStation) v.push("This game uses face-up station personnel: specialists enter face up.");
@@ -978,7 +978,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "seal": {
       worldOnly();
       const prog = P(a.pid);
-      need(prog.zone === "board", "Seal at a live programme.");
+      need(prog.zone === "board", "Seal at a live program.");
       need(["Approach", "Undertaking", "Securing"].includes(a.stage), "Pick a stage.");
       need(!prog.seals?.[a.stage], "That stage already has a seal.");
       const otherRoute = a.route === "A" ? "B" : "A";
@@ -1099,7 +1099,7 @@ export function departProgramme(s, data, p, outcome) {
     if (slot === "plans") { place(s, pid, `unbound:${q.owner}`); continue; }
     if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }
     if (q.kind === "holding") { if (outcome === "Secured") destroy(s, pid); else place(s, pid, "standby"); continue; }
-    if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /programme attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else place(s, pid, "standby"); continue; }
+    if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /program(me)? attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else place(s, pid, "standby"); continue; }
     if (q.kind === "power" || q.kind === "specialist" || q.kind === "card") { q.faceUp = true; place(s, pid, "standby"); continue; }
     place(s, pid, "standby");
   }

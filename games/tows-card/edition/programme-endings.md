@@ -34,7 +34,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Secure.** The makers go on with the money they brought, which is none. The clerk crosses out the fee and leaves an instruction Booking can quote when the next group calls.
 
-**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker rings. She went to school with that friend too. When the clerk quotes the penciled fee she says she’ll ring back. It wouldn’t occur to her to ask for a favor.
+**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker calls. She went to school with that friend too. When the clerk quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
 
 **World conclusion.** The clerk quotes the penciled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
 
@@ -46,7 +46,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **World conclusion.** Next Friday the station van comes for Vee. Her name’s on the pickup sheet. On the way in she asks the driver what she’s supposed to show them this time. Her bike’s been running fine all week. Somebody lends her a wheel for the second show. On the ride home Vee points to her name on the driver’s sheet. “Got a pencil? I can take my name off there.”
 
-If you rang the shop, what did the shopkeeper do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
+If you called the shop, what did the shopkeeper do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
 
 ## P06 — Water in the Edit Suite
 
@@ -58,11 +58,11 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 ## P07 — The Signed Release
 
-**Secure.** The operator gets the signed release and a copy cued to the agreed segment, with a clear end point. The contributor can tell their family when to watch and know where the picture will stop.
+**Secure.** The booth gets the signed release and a copy cued to the agreed segment, with a clear end point. The contributor can tell their family when to watch and know where the picture will stop.
 
-**Salvage.** The desk gets the signed release. With no safe playback copy ready, the operator holds the reel back. The contributor’s family sits through the slot waiting for the bit they were invited to see.
+**Salvage.** The desk gets the signed release. With no safe playback copy ready, the booth holds the reel back. The contributor’s family sits through the slot waiting for the bit they were invited to see.
 
-**World conclusion.** The operator runs the signed segment and lets the reel play on. The contributor’s family hears them ask for another take. On the phone afterwards their brother offers an opinion about which one was better. He was only invited to hear the finished piece.
+**World conclusion.** The booth runs the signed segment and lets the reel play on. The contributor’s family hears them ask for another take. On the phone afterwards their brother offers an opinion about which one was better. He was only invited to hear the finished piece.
 
 ## P08 — The Pledge Drive
 
@@ -172,13 +172,13 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The clerk adds the contributor’s account to the complaint. Tonight’s replacement is already in the booth. The contributor gets a hearing and goes home without appearing.
 
-**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend rings to ask if they still need a lift to the studio. They have to ring Booking to find out what the complaint actually says.
+**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend calls to ask if they still need a ride to the studio. They have to call Booking to find out what the complaint actually says.
 
 ## P21 — Storm on the Line
 
 **Secure.** The line holds long enough for a caller to say which hall needs dry blankets. Across town a woman recognizes the voice of the man who weighs her parcels. By the time the librarian disconnects, she’s at the hall with two blankets. He introduces himself, then laughs. He’s been handing her receipts for twenty years.
 
-**Salvage.** The Crew gets one caller’s request through before the line comes down. Another has to ring back about a lift. By the time they reach the driver she has passed their turning and has to come round again.
+**Salvage.** The Crew gets one caller’s request through before the line comes down. Another has to call back about a ride. By the time they reach the driver she has passed their turning and has to come round again.
 
 **World conclusion.** The librarian disconnects before the storm can damage the equipment. A neighbor has just offered to fetch someone from the hall. He knows there are two halls along the route and wishes he’d asked which one first.
 
@@ -186,7 +186,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Secure.** The clinic approves a second keyholder. The first volunteer gets home, and the last caller who heard the announcement finds a warm room with the light on.
 
-**Salvage.** The first volunteer stays until tonight’s bus. The callers get inside, but the volunteer misses their own lift home. Tomorrow the clinic still has a single set of keys.
+**Salvage.** The first volunteer stays until tonight’s bus. The callers get inside, but the volunteer misses their own ride home. Tomorrow the clinic still has a single set of keys.
 
 **World conclusion.** The volunteer locks up at the end of the shift. The announcement keeps doing its job. Two people who would otherwise have waited under cover walk to the clinic and find themselves in the rain.
 
@@ -204,7 +204,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The song goes out and the booked maker keeps the next slot. The announcer reads the corrected listing just as the guest who expected a series catches the shuttle. On the ride home they start a list of people to invite for episode two.
 
-**World conclusion.** The celebration ends with an on-air invitation to tune in again. The guest who wanted a series is delighted. At the studio door the local maker checks their booking slip. That’s the time the committee promised them.
+**World conclusion.** The celebration ends with an on-air invitation to tune in again. The guest who wanted a series is delighted. At the studio door the local maker checks their booking slip. That’s the time Booking promised them.
 
 ## P25 — The Weather Desk
 
@@ -228,7 +228,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The shift keeps the messages on a separate reel until someone can check who wants theirs played. A caller tunes in at sign-off with their sister. They sit through the credits together and hear none of what the caller wanted her to hear.
 
-**World conclusion.** The night shift wipes the tail of the recording and hands over a clean reel. A caller rings back in the morning. The person on the desk finds a pencil and asks if they could start again from the beginning.
+**World conclusion.** The night shift wipes the tail of the recording and hands over a clean reel. A caller calls back in the morning. The person on the desk finds a pencil and asks if they could start again from the beginning.
 
 ## P28 — The Reunion Arrives
 

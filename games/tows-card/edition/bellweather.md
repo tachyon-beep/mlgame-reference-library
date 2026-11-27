@@ -5,7 +5,7 @@ Six children grew up watching *The Lantern Room* on their local cable channel in
 
 Bellweather is one of four towns in the Basin, along with Rill Crossing, Alder Reach and Morrow Flat. On the Saturday bus you know who usually sits where. Most days you talk to the same few people.
 
-At the far end of the high street, the window of the television shop still holds a handwritten program list. The glass bends the letters when a bus passes. Someone has put a line through yesterday's weather and written NEXT FRIDAY WITH VEE beneath tonight's repair club. Vee has not agreed to next Friday. She has agreed to show her classmates how she fixed the wheel on the bike she rides to work.
+At the far end of the main street, the window of the television shop still holds a handwritten program list. The glass bends the letters when a bus passes. Someone has put a line through yesterday's weather and written NEXT FRIDAY WITH VEE beneath tonight's repair club. Vee has not agreed to next Friday. She has agreed to show her classmates how she fixed the wheel on the bike she rides to work.
 
 If Friday stays in that window, someone will ask Vee what she’s fixing next Friday. She’ll have to tell them she never said she was coming back. She’ll probably ask whether they saw her get the wheel off in one go. A woman in Morrow Flat has known Vee since she was small. They say hello on the bus. Tonight is the first she’s heard about Vee fixing wheels. Her brother over in Alder Reach has the same wobble in his back wheel. She rings him before Vee starts. “Put 47 on. Yours does that.” Last Sunday they got through the weather and the price of milk in four minutes. Tonight they stay on the line while he fetches his bike and turns it upside down in the kitchen.
 
@@ -17,7 +17,7 @@ The friends know what an evening looks like when the station runs it alone. It c
 
 ## The friends
 
-**Tessa** labels both ends of a lead. She has prepared a slower studio deck in case the library closes before the transfer is done. She wants to test it at her repair bench. Nadia needs the trolley back before the care-home handover. They have time for one more pass if Tessa can say what she is listening for.
+**Tessa** labels both ends of a lead. She has prepared a slower studio deck in case the library closes before the transfer is done. She wants to test it at her repair bench. Nadia needs the trolley back before the nursing-home handover. They have time for one more pass if Tessa can say what she is listening for.
 
 **Devon** remembers the episode with the paper window and knows the sound of the splice. He can tell the two reels apart when their labels cannot. He cataloged these tapes and would like the corrected names on the sleeve. Mara wants to hear the tape in private before anyone writes her name down.
 
@@ -33,9 +33,9 @@ These friends are capable, but they cannot all be in every room. At Dusk the cre
 
 ## The station and the town
 
-On an ordinary evening Channel 47 signs on around seven and runs until about two. Crates of tapes come in with whole seasons of quiz shows and detective serials that look familiar until the titles come up. Booking moves them around to make room for the local programs. Ask around next morning and everyone who saw Vee get the wheel off was “only waiting for the detective show.” Some get a trial slot. Some go on once because somebody at the station said they’d give the club an evening. Those local jobs are the programs on the board.
+On an ordinary evening Channel 47 signs on around seven and runs until about two. Crates of tapes come in with whole seasons of quiz shows and detective serials that look familiar until the titles come up. Booking moves them around to make room for the local programs. Ask around next morning and everyone who saw Vee get the wheel off was “only waiting for the detective show.” Some get a trial slot. Some go on once because Booking said it would give the club an evening. Those local jobs are the programs on the board.
 
-The **Tape Library** wants a record that can be found again, and has to close a workroom for its refit. **Booking** needs a schedule that guests, shops and viewers can follow. **Engineering** keeps decks, feeds and warnings working, sometimes by leaving a loop running. **Viewers** want the people and programs they came to see. The **Night Shift** needs a handover and a sign-off. **Sponsors** pay invoices and may want a say in what airs. The **Host** wants familiar faces together. The **Standards Office** wants someone accountable when a master goes missing. Booking wants the presenter to repeat the name on the call sheet. A viewer wants it again because she missed who was speaking. All eight are faces of one station: the Host, and behind it the Archive (Tape Library, Standards Office), the Schedule (Booking, Sponsors), the Line (Viewers, Night Shift) and the Signal (Engineering).
+The **Tape Library** wants a record that can be found again, and has to close a workroom for its refit. **Booking** needs a schedule that guests, shops and viewers can follow. **Engineering** keeps decks, feeds and warnings working, sometimes by leaving a loop running. **Viewers** want the people and programs they came to see. The **Night Shift** needs a handover and a sign-off. **Sponsors** pay invoices and may want a say in what airs. The **Host** wants familiar faces together. The **Standards Office** wants someone accountable when a master goes missing. Booking wants the guest to repeat the name on the call sheet. A viewer wants it again because she missed who was speaking. All eight are faces of one station: the Host, and behind it the Archive (Tape Library, Standards Office), the Schedule (Booking, Sponsors), the Line (Viewers, Night Shift) and the Signal (Engineering).
 
 At the depot a driver thanks Cal for the warning about the ice. Engineering has kept it on the overnight loop. Cal asks how the bend was this morning. The driver took the long way round. Neither of them knows whether the ice is still there. You run tonight’s schedule. Engineering wants the warning to stay on air. Another caller has been waiting for that slot. Which promise do you keep? You place resources before you know where the crew will go, then choose when to intervene. Each World point gives you another reason to say, “The town is tuning in. Let’s do more of this.” A resident’s consent is theirs to give.
 
@@ -43,6 +43,6 @@ Suppose the World wins with ten points. The night driver used to call the booth 
 
 ## Tonight's broadcast
 
-Late on Day 8 the score is tied. At the library the last clean copy is on the deck. At the studio Vee has her own feed for the repair club. Booking has Mara’s reunion insert cued for the main channel after Vee’s goodbye. Mara rang yesterday to say she wouldn’t be in it. Which desk do you go to? The three other programs keep running.
+Late on Day 8 the score is tied. At the library the last clean copy is on the deck. At the studio Vee has her own feed for the repair club. Booking has Mara’s reunion insert cued for the main channel after Vee’s goodbye. Mara called yesterday to say she wouldn’t be in it. Which desk do you go to? The three other programs keep running.
 
 For this arranged Night, open 00 Start Here in the play kit. Leave Learn to Play and Outcomes folded until both runs are over.

@@ -45,7 +45,7 @@ Example table talk at **P02 The Last Clean Copy, dial III**. The World has prepa
 | “Check the return.” | Both | Resolve Negate, any base transmission and its events, then check the current route against those paid sources. |
 | “Clear. Move to Undertaking.” | Crew | Advance after a clean check or concession. Record any conceded points now. Discard invoked Plans at attempt close. |
 
-A special can have two outgoing pictures. On Vee’s spare feed her classmates see her ride the bike out. The Floor Manager can put the reunion listing on the main channel after her goodbye. Players can describe which picture got to which home. Ask the operator to point to the cue that changed. The written rules fix whether it was legal.
+A special can have two outgoing pictures. On Vee’s spare feed her classmates see her ride the bike out. The Floor Manager can put the reunion listing on the main channel after her goodbye. Players can describe which picture got to which home. Ask the World player to point to the cue that changed. The written rules fix whether it was legal.
 
 ## The last cue • read the score ledger
 

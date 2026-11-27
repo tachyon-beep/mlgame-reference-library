@@ -257,7 +257,7 @@ def source_manual(art):
         "• Cycle 6, The Last Clean Copy {#cycle-six-calls}\n")
     desk = doc(HERE,"rules-desk").replace("## 11. Factions, arrival entries and holdings\n",
         raw(r"\Needspace{.43\textheight}")+"## 11. Factions, arrival entries and holdings\n\n"+
-        plate(art,4,"The last pickup","Morrow Flat. The general store and the clinic serve people on different shifts. An announcement that reaches every television can still miss the person who needed a lift. With [H18 Call the Club](#H18) at home, pay 2 Supplies to hire the Club Volunteer. Choose their capability when you hire them.", level=3))
+        plate(art,4,"The last pickup","Morrow Flat. The general store and the clinic serve people on different shifts. An announcement that reaches every television can still miss the person who needed a ride. With [H18 Call the Club](#H18) at home, pay 2 Supplies to hire the Club Volunteer. Choose their capability when you hire them.", level=3))
     desk = re.sub(r"^## (\d+)\. (.+)$", r"## RD-\1 · \2 {#rd-\1}", desk, flags=re.M)
     desk = desk.replace("**Recovery.**", "[]{#recovery-procedure}**Recovery.**")
     basic = basic.replace("7. **Check.**", "7. []{#attempt-outcomes}**Check.**")
@@ -276,14 +276,14 @@ def source_manual(art):
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
     subtitle = "Illustrated comprehensive rules"
-    front = front.replace("At the far end of the high street", study(art, "08-behind-the-dryers",
-        "Bellweather’s old cable counter is a laundromat now.") + "At the far end of the high street")
+    front = front.replace("At the far end of the main street", study(art, "08-behind-the-dryers",
+        "Bellweather’s old cable counter is a laundromat now.") + "At the far end of the main street")
     front = front.replace("Across town the library", study(art, "01-the-last-clean-copy",
         "Two reels carry the same label at the library.") + "Across town the library")
     guide = guide.replace("## The last cue", study(art, "10-spares-on-the-counter",
         "Viewers leave spares on the public counter. Either desk can collect them.") + "## The last cue")
     rulings = rulings.replace("## The call dispatch can count", "## The call dispatch can count\n" +
-        study(art, "09-the-request-count", "Dispatch records the request. The tick gives no passenger’s name."))
+        study(art, "09-the-request-count", "Dispatch records the request. The check mark gives no passenger’s name."))
     front = front.replace("## The station and the town", CUT + "## The station and the town", 1)
     opener += ("In the [program reference](#P01), each panel shares a page with three possible endings. "
                "Use the one that fits how the Night played out. A World conclusion comes due on the final panel. "
@@ -392,7 +392,7 @@ def tokens():
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
 Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Conclusion\\points} & Zero-point conclusions (names or IDs) & Holds & \shortstack{Other\\World} & \shortstack{Crew\\total} & \shortstack{World\\total}\\\hline
 """ + "\n".join(str(i)+r" & & & & & & & & \\[3mm]\hline" for i in range(1,11))+r"""\end{tabularx}\endgroup
-\par\medskip\textbf{Aftermath / creation order.} Before departures, write every live program ID, oldest first. Tick each after checking its outcome and any payment in steps 2--5. Erase for the next Night.\par\smallskip
+\par\medskip\textbf{Aftermath / creation order.} Before departures, write every live program ID, oldest first. Check off each after checking its outcome and any payment in steps 2--5. Erase for the next Night.\par\smallskip
 """ + "\n".join(
         rf"\mbox{{{i}.\,\fbox{{\rule{{0pt}}{{1.5mm}}\hspace{{1.5mm}}}}\,\rule{{10mm}}{{.4pt}}}}"
         + (r"\par\medskip" if i == 5 else r"\quad")
