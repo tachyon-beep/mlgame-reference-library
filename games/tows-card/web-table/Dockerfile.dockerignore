@@ -1,0 +1,9 @@
+# Build context is the theme folder; send only what the image needs.
+*
+!playtest
+!edition/master-manual/design-system/assets
+!edition/programme-endings.md
+!web-table
+web-table/node_modules
+web-table/data
+web-table/.env

@@ -124,8 +124,9 @@ function phaseProblems(s, data, a) {
   if (a.cycle != null && a.cycle !== s.meta.cycle && !(from === "Aftermath" && s.aftermathDone)) v.push("The cycle advances at the end of Sign-Off.");
   if (to === from) return v;
   const order = ["Dawn", "Day", "Dusk", "Night", "Aftermath"];
+  const PN = (p) => (p === "Aftermath" ? "Sign-Off" : p);
   const i = order.indexOf(from), j = order.indexOf(to);
-  if (i >= 0 && j >= 0 && j !== i + 1 && !(from === "Aftermath" && to === "Dawn") && !(from === "Dusk" && to === "Aftermath" && s.night?.declined)) v.push(`The cycle runs Dawn, Day, Dusk, Night, Aftermath; ${from} is followed by ${order[i + 1] || "Dawn"}.`);
+  if (i >= 0 && j >= 0 && j !== i + 1 && !(from === "Aftermath" && to === "Dawn") && !(from === "Dusk" && to === "Aftermath" && s.night?.declined)) v.push(`The cycle runs Dawn, Day, Dusk, Night, Sign-Off; ${PN(from)} is followed by ${PN(order[i + 1] || "Dawn")}.`);
   if (from === "Dawn" && !s.dawn?.upkeep) v.push("Finish Dawn first: advance, refill, arrivals, then upkeep.");
   if (from === "Day" && (s.day?.passes || 0) < 2) v.push("The Day ends when both seats pass one after the other.");
   if (from === "Dusk") v.push(...duskProblems(s));
@@ -952,12 +953,12 @@ function dayAction(s, data, seat, a, v, P, name) {
       const h = P(a.holding), info = data.holdings[h.ref];
       need(h.kind === "holding" && info.owner === seat, "Ask at one of your holdings.");
       let to;
-      if (seat === "crew") { need(h.zone === "home:holdings", "Crew holdings hire from home."); to = "home:helpers"; }
-      else { const pm = programmeOf(h.zone); need(pm, "World holdings hire at their program."); to = pm ? slotOf(pm.pid, "support") : null; }
+      if (seat === "crew") { need(h.zone === "home:holdings", "The crew Asks at holdings at home."); to = "home:helpers"; }
+      else { const pm = programmeOf(h.zone); need(pm, "A World holding Asks at its program."); to = pm ? slotOf(pm.pid, "support") : null; }
       if (to) { const prob = roomProblem(s, data, { kind: "helper" }, to); if (prob) v.push(prob); }
       if (h.ref === "H18") need(CAPS.includes(a.cap), "Mark the Club Volunteer's one capability.");
-      const printed = info.hire, cost = pay(s, seat, price(printed), v, "Hiring");
-      finish(`hired ${info.helper} from ${name(h)}${h.ref === "H18" && a.cap ? ` (${a.cap} 1)` : ""}${priceNote(printed, cost)}`, cost);
+      const printed = info.hire, cost = pay(s, seat, price(printed), v, "Asking");
+      finish(`asked for ${info.helper} from ${name(h)}${h.ref === "H18" && a.cap ? ` (${a.cap} 1)` : ""}${priceNote(printed, cost)}`, cost);
       out.apply = () => { if (to) create(s, { kind: "helper", ref: h.ref, owner: seat, bound: seat === "world", cap: h.ref === "H18" ? `${a.cap} 1` : undefined, counters: { used: 0 } }, to); };
       break;
     }
@@ -1027,8 +1028,8 @@ function dayAction(s, data, seat, a, v, P, name) {
       need(p.kind === "power" || cardType(data, p) === "Power", "Pick one of your fixtures.");
       if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Stand Down a fixture at zero Strain.");
       else need((p.counters.strain || 0) > 0, "Contain a fixture with Strain.");
-      const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Demobilising");
-      finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `demobilised ${name(p)}`, cost);
+      const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Standing Down");
+      finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `stood down ${name(p)}`, cost);
       out.apply = () => { if (a.act === "contain") p.counters.strain = Math.max(0, (p.counters.strain || 0) - 2); else if (p.kind === "card") { discardHosted(s, p.pid); p.faceUp = true; place(s, p.pid, "discard:world"); } else destroy(s, p.pid); };
       break;
     }
@@ -1159,7 +1160,7 @@ function runAftermath(s, data, plan) {
   };
   if (plan.secure) {
     const ended = data.programmes[s.pieces[plan.secure.pid]?.ref];
-    if (ended?.familiarFrom && !ended.finale && finaleDue(s, "crew", { program: ended.name, outcome: plan.secure.outcome })) parts.push(`${ended.name} carried a Familiar mark: the World books a finale`);
+    if (ended?.familiar && !ended.finale && finaleDue(s, "crew", { program: ended.name, outcome: plan.secure.outcome })) parts.push(`${ended.name} carried a Familiar mark: the World books a finale`);
     depart(plan.secure.pid, plan.secure.outcome);
     parts.push(`${plan.secure.name} ${plan.secure.outcome}${plan.secure.outcome === "Secured" ? ` for ${plan.secure.points}${plan.secure.seals ? ` (incl. ${plan.secure.seals} for seals)` : ""}` : ""}`);
     const m = plan.secure.outcome === "Secured" && /Crew gains (H\d\d)/.exec(plan.secure.reward || "");
@@ -1185,7 +1186,7 @@ function runAftermath(s, data, plan) {
   if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World (cap 4): ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Ratings ${x.paid}`)].join(", ")}`);
   for (const pid of plan.sacrifice) {
     const d = data.programmes[s.pieces[pid]?.ref];
-    if (s.meta.options?.bumpBooksFinale && d?.familiarFrom && !d.finale && finaleDue(s, "bump", { program: d.name, outcome: "Bumped" })) parts.push(`${d.name} carried a Familiar mark: the World books a finale (table option)`);
+    if (s.meta.options?.bumpBooksFinale && d?.familiar && !d.finale && finaleDue(s, "bump", { program: d.name, outcome: "Bumped" })) parts.push(`${d.name} carried a Familiar mark: the World books a finale (table option)`);
     depart(pid, "Bumped");
   }
   if (plan.sacrifice.length) parts.push(`Bumped: ${plan.sacrifice.map((pid) => pieceName(data, s.pieces[pid])).join(", ")}`);

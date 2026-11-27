@@ -604,7 +604,7 @@ test("prelude: a Secured opener gives its Head start; a quiet first Night moves 
 
 // ---------- the finale (RC2) ----------
 const isFinale = (p) => !!data.programmes[p.ref].finale;
-const marked = (p) => !!data.programmes[p.ref].familiarFrom && !isFinale(p);
+const marked = (p) => !!data.programmes[p.ref].familiar && !isFinale(p);
 // Puts a chosen program on the board in place of the first one, as the Night's finished target.
 function withTarget(s, pick, salvaging = 0) {
   const all = Object.values(s.pieces).filter((p) => p.kind === "programme" && !isFinale(p));
@@ -627,7 +627,7 @@ test("setup keeps three finales beside the listings and out of the shuffle", () 
   assert.equal(s.zones.queue.length, 13);
   assert.equal(s.zones.boxed.length, 9);
   assert.ok([...s.zones.board, ...s.zones.queue, ...s.zones.boxed].every((pid) => !isFinale(s.pieces[pid])));
-  assert.equal(Object.values(data.programmes).filter((d) => d.familiarFrom && !d.finale && d.final).length, 8, "eight marked programs in the shuffle");
+  assert.equal(Object.values(data.programmes).filter((d) => d.familiar && !d.finale && d.final).length, 8, "eight marked programs in the shuffle");
 });
 
 test("ending a Familiar-marked program makes the World book a finale; it waits for Dawn 3", () => {
@@ -703,4 +703,16 @@ test("table option: the World bumping a marked program books a finale", () => {
     apply(s, data, "world", { type: "aftermath", sacrifice: [t.pid] });
     assert.equal(!!s.meta.finale.due, on);
   }
+});
+
+test("RC1 card data: desks, Familiar and the Years later reading", () => {
+  assert.equal(data.programmes.P10.desk, "The Host");
+  assert.equal(data.programmes.P10.familiar, "II");
+  assert.equal(data.programmes.P01.familiar, null);
+  const y = data.yearsLater;
+  for (let i = 1; i <= 30; i++) assert.ok(y.lines[`P${String(i).padStart(2, "0")}`], `line for P${i}`);
+  assert.deepEqual(Object.keys(y.codas).sort(), ["P03", "P05", "P15"]);
+  assert.ok(y.worldWin.glimpses.length >= 1 && y.crewWin.handover.length >= 1);
+  assert.ok(!y.crewWin.handover.some((t) => /CC BY/.test(t)), "credit line is not part of the Handover");
+  assert.ok(y.prompts.after && y.prompts.crew && y.prompts.world && y.prompts.draw);
 });
