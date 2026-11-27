@@ -102,6 +102,10 @@ The test for any desk (John, 27 Nov 2026) is one question: how does it generate 
 
 The limit matters as much as the reach. A desk cannot open a door, move a parcel or stop a car in arc one. It can only make a small, ordinary-looking thing appear where a station's work would put it, and wait for a person to treat it as real. That limit is what goes at World 10.
 
+**What the World score counts (John, 27 Nov 2026).** The woman at the TV shop is the pattern for the whole town. She does a small piece of the station's work when it asks, she watches what it puts on, and she doesn't wonder who was on the phone. Each World point is more of the community becoming like her: doing the work and taking in the programs without questioning either. So the climb to 10 isn't the station getting stronger hands. It is the station needing them less, because more people are already doing what a listing says before anyone asks. At 10 there is nobody left whose yes it has to wait for, and a thing the whole town acts on is, for every practical purpose, true.
+
+**The first agent (John, 27 Nov 2026).** The Host's first agent in town is Mara, and she never agreed to it. The midnight sign-on reaches her before anyone else, and the three opening programs that follow are the Host recruiting: it gives her things that need doing and lets her round up her friends to do them. The crew begins as the station's first set of hands. Everything the friends do afterward, they do from inside that arrangement.
+
 ### The ordinary station
 
 By the time the game starts, a normal evening on Channel 47 runs from about seven until two. Most of that is cheap bought-in television: whole seasons of quiz shows and detective serials arrive in crates. Even people who never check the listings know roughly when the detective show comes on. Next morning, everyone who watched something local will tell you they were “only waiting for the detective show.”
