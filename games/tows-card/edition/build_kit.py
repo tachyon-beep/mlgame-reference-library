@@ -21,7 +21,13 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-EDITION = "The-One-Who-Stayed-2026-11-26-r13"
+REVISION = "r13"
+ISSUED = "26 November 2026"
+# Public names of the document set. The Rulebook and the Lore Guide lead; the rest derive from them.
+RULEBOOK = f"TOWS-Comprehensive-Rulebook-{REVISION}"
+PRINT_KIT = f"TOWS-Print-Kit-{REVISION}"
+HOW_TO_PLAY = "TOWS-How-to-Play.pdf"
+CARD_REFERENCE = "TOWS-Card-Reference.pdf"
 FONT_NOTICE = Path("/usr/share/doc/fonts-dejavu-core/copyright")
 ART = {0: "cb3635bd2bb9681281bf2b4ef6803be662f29d5cb169675ea494a5438b6faa62",
        2: "6cb5f01e95fab32fdc761f5bca49873a9e34b161a452793b550f011eb516bb48",
@@ -87,11 +93,12 @@ def picture(path, width="0.88", height="0.55"):
     return rf"\includegraphics[width={width}\linewidth,height={height}\textheight,keepaspectratio]{{{path}}}"
 
 
-def cover(art, title):
+def cover(art, title, note=""):
     return raw(r"\thispagestyle{empty}\begin{center}{\small\sffamily\bfseries\color{station}CHANNEL 47"
                r"\quad /\quad AFTER MIDNIGHT}\par\vspace{4mm}" + picture(art / "plate-000.jpg","1","0.65")
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
-               + rf"{{\Large\sffamily\color{{station}} {title}}}\par\vfill "
+               + rf"{{\Large\sffamily\color{{station}} {title}}}\par "
+               + (rf"\medskip{{\small\sffamily {note}}}\par " if note else "") + r"\vfill "
                + r"{\small BELLWEATHER BASIN\qquad 26 NOVEMBER 2026\qquad r13}\end{center}\clearpage")
 
 
@@ -275,7 +282,7 @@ def source_manual(art):
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
-    subtitle = "Illustrated comprehensive rules"
+    subtitle = "Comprehensive Rulebook"
     front = front.replace("At the far end of the main street", study(art, "08-behind-the-dryers",
         "Bellweather’s old cable counter is a laundromat now.") + "At the far end of the main street")
     front = front.replace("Across town the library", study(art, "01-the-last-clean-copy",
@@ -306,6 +313,25 @@ def source_manual(art):
 
 def quick():
     return re.sub(r"^---.*?---\s*","",doc(PACK,"quick-reference"),flags=re.S)
+
+
+def how_to_play(art):
+    """One booklet for a first game: the guided first Night, its four sheets and the table reference.
+
+    A derived book. It restates the Rulebook and says on its cover which revision it was built from.
+    """
+    # The linked sheets are bound in below, so their links become plain words.
+    guide = re.sub(r"\[([^\]]+)\]\([^)]+\.md\)", r"\1", doc(HERE, "learn-to-play"))
+    note = (rf"Built from the TOWS Comprehensive Rulebook {REVISION}, {ISSUED}. "
+            r"This booklet adds no rules.\\Where the two differ, the Rulebook is right.")
+    order = ("**In this booklet.** Learn to play walks two people through one Night. "
+             "The four sheets it asks for follow it. The Table sheet is shared. The Crew sheet and the World sheet are "
+             "private to their seats, so each starts on its own page. Leave the results sheet, After the sign-off, "
+             "unread until you have played. The table reference at the back is for ordinary matches.\n\n")
+    first = GAME / "first-broadcast"
+    parts = [order + guide, *(doc(first, key) for key in ("table", "crew", "world", "results")), quick()]
+    title = raw(r"\hypersetup{pdftitle={The One Who Stayed: How to Play}}")
+    return title + cover(art, "How to Play", note) + CUT.join(parts) + "\n"
 
 
 def credits():
@@ -471,11 +497,16 @@ def make(paper, display, art, work, manuscript):
     (kit/"Credits.txt").write_text(credits().replace("# ","")+"\n")
     entries=sorted(p for p in kit.rglob("*") if p.is_file())
     (kit/"SHA256SUMS.txt").write_text("".join(checksum(p)+"  "+p.relative_to(kit).as_posix()+"\n" for p in entries))
-    archive=OUT/f"{EDITION}-{display}.zip"
+    archive=OUT/f"{PRINT_KIT}-{display}.zip"
     with ZipFile(archive,"w",ZIP_DEFLATED) as z:
         for path in [*entries,kit/"SHA256SUMS.txt"]:
             z.write(path,path.relative_to(kit))
-    shutil.copyfile(kit/"09-Illustrated-rules.pdf",OUT/f"{EDITION}-Illustrated-Rules-{display}.pdf")
+    # The A4 copy is the intermediate proof the master manual is imported from; Letter is published as typeset here.
+    shutil.copyfile(kit/"09-Illustrated-rules.pdf",OUT/f"{RULEBOOK}-{display}.pdf")
+    if display == "A4":
+        render(how_to_play(art),OUT/HOW_TO_PLAY,paper,work,small=True)
+        refs.render(refs.card_reference(),"card-reference",work,publish=False)
+        shutil.copyfile(work/"card-reference.pdf",OUT/CARD_REFERENCE)
 
 
 def main():
@@ -490,7 +521,7 @@ def main():
         with ThreadPoolExecutor(max_workers=2) as pool:
             futures=[pool.submit(make,paper,display,work,work/display,manuscript) for paper,display in [("a4","A4"),("letter","Letter")]]
             for job in futures: job.result()
-    files=sorted([*OUT.glob("*.pdf"), *OUT.glob(EDITION+"*.zip")])
+    files=sorted([*OUT.glob("*.pdf"), *OUT.glob(PRINT_KIT+"*.zip")])
     (OUT/"SHA256SUMS.txt").write_text("".join(checksum(p)+"  "+p.name+"\n" for p in files))
 
 

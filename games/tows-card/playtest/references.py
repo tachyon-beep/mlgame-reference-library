@@ -205,7 +205,7 @@ def card_reference(grid=False):
     return "\n\n".join(index+["\n".join(index_table)]) + BREAK + BREAK.join(groups)
 
 
-def render(source, name, out, toc=False):
+def render(source, name, out, toc=False, publish=True):
     md = out / (name + ".md")
     md.write_text(source)
     cmd = ["pandoc", str(md), "--pdf-engine=xelatex", "-V", "papersize:a4",
@@ -214,7 +214,8 @@ def render(source, name, out, toc=False):
     if toc:
         cmd += ["--toc", "--toc-depth=2"]
     subprocess.run(cmd + ["-o", str(out / (name+".pdf"))], check=True)
-    (ROOT / (name+".pdf")).write_bytes((out / (name+".pdf")).read_bytes())
+    if publish:
+        (ROOT / (name+".pdf")).write_bytes((out / (name+".pdf")).read_bytes())
 
 
 def build_references(out):

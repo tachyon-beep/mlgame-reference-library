@@ -318,7 +318,7 @@ cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licen
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})
-book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r13', 'title': 'The One Who Stayed', 'subtitle': 'Illustrated comprehensive rules · Reading proof'},
+book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r13', 'title': 'The One Who Stayed', 'subtitle': 'Comprehensive Rulebook · Reading proof'},
         'chapters': chapters, 'plates': PLATES, 'used_plates': used_plates, 'index': index_entries}
 assert not refs_missed and not missing, (refs_missed, missing)
 assert sorted([1, *used_plates]) == sorted(PLATES)

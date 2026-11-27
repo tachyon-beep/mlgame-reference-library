@@ -9,9 +9,9 @@ BOOK = BUILD / "book.json"
 PLATE_ORIGINALS = ROOT / "manual/plates"
 ART_TXT = BUILD / "art.txt"
 VOCAB = [*sorted((ROOT.parent.parent / 'playtest').glob('*.md')),
-         *sorted(ROOT.parent.glob('*.md')), ROOT.parent / 'world-guide' / 'world-guide.md']
+         *sorted(ROOT.parent.glob('*.md')), ROOT.parent / 'lore-guide' / 'lore-guide.md']
 
 
 def rules_pdf():
-    pdf, = KIT.glob('*Illustrated-Rules-A4.pdf')
+    pdf, = KIT.glob('TOWS-Comprehensive-Rulebook-*-A4.pdf')
     return str(pdf)

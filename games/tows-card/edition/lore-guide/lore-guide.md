@@ -1,4 +1,4 @@
-# The One Who Stayed — World Guide (plain-language edition)
+# The One Who Stayed — Lore Guide
 
 Nov 26, 2026 · @John Morrissey (Work Account)
 
