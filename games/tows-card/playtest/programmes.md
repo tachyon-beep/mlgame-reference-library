@@ -6,7 +6,7 @@ Arrivals use reference IDs: H = holding, S = specialist, W = deck power, X = see
 
 ## P01 — The Weather Loop
 
-Cal, a road worker, called in ice on the high bend at Rill Crossing. His warning is on the Tape Library reel Engineering needs for the overnight weather loop. The library marks the call for preservation; the crew can save it before the reel is reused. Engineering can hand over a dependable feed, but the warning may be lost.
+Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warning is on the Tape Library reel Engineering needs for the overnight weather loop. The library marks the call for preservation; the crew can save it before the reel is reused. Engineering can hand over a dependable feed, but the warning may be lost.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -125,7 +125,7 @@ Booking needs the signed permission form before it can run the piece. The old ta
 
 ## P08 — The Pledge Drive
 
-At the Alder Reach co-op a caller will pledge enough to keep the phone line running, if their name stays off the air. Booking needs a total by the pledge drive’s sign-off to know whether it can offer the slot again. Walt has two columns, amount and name. At the counter or out on the loading step, Walt needs the amount (Approach A, Voice). Who else can hear the name (Privacy)?
+At the Alder Landing co-op a caller will pledge enough to keep the phone line running, if their name stays off the air. Booking needs a total by the pledge drive’s sign-off to know whether it can offer the slot again. Walt has two columns, amount and name. At the counter or out on the loading step, Walt needs the amount (Approach A, Voice). Who else can hear the name (Privacy)?
 
 **Minor.** Final position **IV** · Hold: **none** · tight from **III** · Secured **0 points** · World conclusion **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -181,7 +181,7 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 | IV (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Resonant is absent. Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
 | V (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
 
-## P11 — Below Studio Three
+## P11 — The Box Under Studio Three
 
 A boxed recording lies below Studio Three, behind a barrier the night shift put up before demolition. The shift needs a safe handover; the crew needs the box before work starts. Keeping the room closed protects people, but may leave the box where the machinery will reach it.
 
@@ -232,7 +232,7 @@ The lullaby starts again just as the late shift settles down. Turning up the stu
 | III (tight) | ◆ A: Voice 2 AND Memory 2<br>~~B: Privacy 2 AND Signal 1~~ | ◆ A: Signal 2 AND Memory 2<br>~~B: Voice 3~~ | ~~A: Wiring 2 AND Signal 1~~<br>◆ B: Memory 2 AND Hands 2 | — |
 | IV (final, tight) | ◆ A: Voice 2 AND Memory 2<br>~~B: Privacy 2 AND Signal 1~~ | ◆ A: Signal 2 AND Memory 2<br>~~B: Voice 3~~ | ~~A: Wiring 2 AND Signal 1~~<br>◆ B: Memory 2 AND Hands 2 | — |
 
-## P14 — Behind the Sealed Door
+## P14 — The Out-of-Order Sign
 
 Engineering has sealed the door after a fault. The logs that would tell the crew what is going wrong are on the other side. Keeping the seal protects the next person along the corridor. It also leaves them walking past equipment nobody has diagnosed. Before Dusk at III or IV, count your external sources. Three clauses at each stage means three external uses for a clean finish on the printed routes. Two carried items cover at most two uses. Which eligible Reply covers the third?
 
@@ -284,7 +284,7 @@ The new TV schedule fits on the page if Booking rubs out one penciled-in show. A
 
 ## P17 — The Loaned Camera
 
-Booking has lent out the only working camera and already promised it to the next desk. The contributors still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk? Before Dusk at III or IV, count the three capabilities in Securing. Two friends cover at most two. Tools and carried helpers are barred there. What eligible Reply could fill the gap?
+Booking has lent out the only working camera and already promised it to the next desk. The guests still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk? Before Dusk at III or IV, count the three capabilities in Securing. Two friends cover at most two. Tools and carried helpers are barred there. What eligible Reply could fill the gap?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -316,7 +316,7 @@ On the witness tape the answer now comes after a different question. Booking has
 | III (tight) | ~~A: Voice 2 AND Memory 1~~<br>◆ B: Privacy 2 AND Wiring 2 | ◆ A: Memory 3<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Voice 3 AND Hands 1<br>~~B: Privacy 2 AND Memory 1~~ | — |
 | IV (final, tight) | ~~A: Voice 2 AND Memory 1~~<br>◆ B: Privacy 2 AND Wiring 2 | ◆ A: Memory 3<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Voice 3 AND Hands 1<br>~~B: Privacy 2 AND Memory 1~~ | — |
 
-## P19 — The Endless Playout
+## P19 — The Repeat
 
 Engineering has taken it on itself to start the reel again every time it finishes. That keeps a picture on air. It also leaves the next producer at the door with a new reel and a booked start time. Can the crew get the changeover signed off at the booking desk before the repeat begins?
 
@@ -335,7 +335,7 @@ Engineering has taken it on itself to start the reel again every time it finishe
 
 ## P20 — The Anonymous Complaint
 
-Someone has complained about a contributor and left the complaint unsigned. It’s clipped to the booking slip. The desk could cross the contributor’s name off and send the schedule to print. The contributor hasn’t even heard what was said. Is there time to hear the evidence and let them answer?
+Someone has complained about a guest and left the complaint unsigned. It’s clipped to the booking slip. The desk could cross the guest’s name off and send the schedule to print. The guest hasn’t even heard what was said. Is there time to hear the evidence and let them answer?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -420,7 +420,7 @@ The singer agreed to one song. A fellow guest is already planning episode two. A
 
 ## P25 — The Weather Desk
 
-Cal, a road worker, reported ice on the high bend at Rill Crossing earlier. The weather desk’s next repeat omits when he saw it. Engineering wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
+Cal, a road worker, reported ice on the high bend at Garnet Crossing earlier. The weather desk’s next repeat omits when he saw it. Engineering wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -452,7 +452,7 @@ A school closure caption has appeared over an unrelated broadcast. The wrong cap
 | III (tight) | ◆ A: Privacy 2 AND Signal 2<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Memory 3 AND Signal 1<br>~~B: Hands 2 AND Privacy 1~~ | ◆ A: Signal 2 AND Memory 2<br>~~B: Wiring 2 AND Hands 1~~ | — |
 | IV (final, tight) | ◆ A: Privacy 2 AND Signal 2<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Memory 3 AND Signal 1<br>~~B: Hands 2 AND Privacy 1~~ | ◆ A: Signal 2 AND Memory 2<br>~~B: Wiring 2 AND Hands 1~~ | — |
 
-## P27 — Voices After Sign-off
+## P27 — Messages After Sign-off
 
 Voices appear on the recording after sign-off. The night shift needs a clean handover; the crew can preserve the messages and give their owners a chance to be heard. If the recording is wiped, the callers may lose that chance.
 
@@ -503,7 +503,7 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 | III (tight) | ◆ A: Voice 3 AND Memory 1<br>~~B: Hands 2 AND Privacy 1~~ | ◆ A: Memory 2 AND Voice 2<br>~~B: Wiring 2 AND Hands 1~~ | ◆ A: Voice 2 AND Hands 2<br>~~B: Privacy 2 AND Memory 1~~ | — |
 | IV (final, tight) | ◆ A: Voice 3 AND Memory 1<br>~~B: Hands 2 AND Privacy 1~~ | ◆ A: Memory 2 AND Voice 2<br>~~B: Wiring 2 AND Hands 1~~ | ◆ A: Voice 2 AND Hands 2<br>~~B: Privacy 2 AND Memory 1~~ | — |
 
-## P30 — Invoices at Midnight
+## P30 — Payday
 
 Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 

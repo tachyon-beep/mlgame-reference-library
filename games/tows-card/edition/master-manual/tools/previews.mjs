@@ -153,7 +153,7 @@ const P02 = `{ id: 'P02', title: 'The Last Clean Copy', tier: 'Minor', faction: 
 P.ProgrammePanel = ['group="Cards" height=430 width=800', `
 h('div', { className: 'tows-stage' },
   h(T.ProgrammePanel, Object.assign(${P02}, { position: 3 })),
-  h(T.ProgrammePanel, { variant: 'slip', id: 'P19', title: 'The Endless Playout', tier: 'Major', faction: 'F3 Engineering', hold: 3, final: 4, tightFrom: 2, secure: 2, conclusion: 2 }))
+  h(T.ProgrammePanel, { variant: 'slip', id: 'P19', title: 'The Repeat', tier: 'Major', faction: 'F3 Engineering', hold: 3, final: 4, tightFrom: 2, secure: 2, conclusion: 2 }))
 `];
 
 P.PhaseStrip = ['group="Table" height=80 width=760', `

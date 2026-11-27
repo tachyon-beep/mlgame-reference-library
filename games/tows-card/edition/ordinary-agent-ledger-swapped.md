@@ -12,7 +12,7 @@ Sol played Crew. Terra played World. Each balance shows Crew / World. Numbered m
 
 ## Cycle 2
 
-- D2 C Disperse #1 (S14 removed), Eli1 effort and −3 →8/6. W deploy W05 at P13 −2 →8/4. C23 reveals P29 #4 W17 then P13 #2 S14, −2 →6/4. W move still-hidden #3 P15→P16 −2 →6/2. C H14 Porter Hands1 −1 →5/2; W Take +2 →5/4; C Take +2 →7/4; W Take +2 →7/6. No discards. Hands6/2.
+- D2 C Disperse #1 (S14 removed), Travis1 effort and −3 →8/6. W deploy W05 at P13 −2 →8/4. C23 reveals P29 #4 W17 then P13 #2 S14, −2 →6/4. W move still-hidden #3 P15→P16 −2 →6/2. C H14 Porter Hands1 −1 →5/2; W Take +2 →5/4; C Take +2 →7/4; W Take +2 →7/6. No discards. Hands6/2.
 
 - N2 B1 P29 Sam Approach A; safe X00 −2 →7/4, adds Privacy1 to Voice3 Memory1, 2 responses left.
 

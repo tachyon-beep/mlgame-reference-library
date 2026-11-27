@@ -6,7 +6,7 @@ The project's [licensing record](../../../../LICENSING.md) licenses the r10 edit
 |---|---|---|---|
 | Cover, set lit after closedown | 1 / 3 | The One Who Stayed project, CC0 1.0 | cb3635bd2bb9681281bf2b4ef6803be662f29d5cb169675ea494a5438b6faa62 |
 | The Lantern Room set | 6 / 39 | The One Who Stayed project, CC0 1.0 | 6cb5f01e95fab32fdc761f5bca49873a9e34b161a452793b550f011eb516bb48 |
-| Rill Crossing fire shed | 16 / 61 | The One Who Stayed project, CC0 1.0 | cc4ac5df02434525e7feec62ed74692827e992bd06dff0a211035e89b49f36d6 |
+| Garnet Crossing fire shed | 16 / 61 | The One Who Stayed project, CC0 1.0 | cc4ac5df02434525e7feec62ed74692827e992bd06dff0a211035e89b49f36d6 |
 | Morrow Flat street | 18 / 66 | The One Who Stayed project, CC0 1.0 | 10abffa2128e85eb0edfd3bd0adb46f1fb23c4c190f0f84975063974b70a1893 |
 
 The invitation quoted on the cover appears on page 3 of the same project bible (CC0 1.0). The quoted calls in the teaching cue sheet are original examples of player speech.

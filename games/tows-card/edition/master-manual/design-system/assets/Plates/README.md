@@ -4,7 +4,7 @@ The Bellweather art library: 26 paintings by The One Who Stayed project. Use the
 
 - `plate-01-set-lit-after-closedown.jpg` — Plate 01, Set lit after closedown. Concept bible v2.1, p. 1. CC0 1.0.
 - `plate-02-the-lantern-room-set.jpg` — Plate 02, The Lantern Room set. Concept bible v2.1, p. 6. CC0 1.0.
-- `plate-03-rill-crossing-fire-shed.jpg` — Plate 03, Rill Crossing fire shed. Concept bible v2.1, p. 16. CC0 1.0.
+- `plate-03-rill-crossing-fire-shed.jpg` — Plate 03, Garnet Crossing fire shed. Concept bible v2.1, p. 16. CC0 1.0.
 - `plate-04-morrow-flat-street.jpg` — Plate 04, Morrow Flat street. Adapted from concept bible v2.1, p. 18. CC BY 4.0.
 - `plate-05-the-last-clean-copy.jpg` — Plate 05, The last clean copy. Bellweather study 01. CC BY 4.0.
 - `plate-06-after-vees-goodbye.jpg` — Plate 06, After Vee’s goodbye. Bellweather study 02. CC BY 4.0.

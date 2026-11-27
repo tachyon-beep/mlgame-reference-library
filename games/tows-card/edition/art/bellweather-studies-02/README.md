@@ -25,7 +25,7 @@ Original illustration for The One Who Stayed, a rural community cable station in
 
 ### Only waiting for the detective
 
-Landscape. In a cramped Alder Reach kitchen after supper, a middle-aged man listens to his sister on a corded handset, squatting beside a bicycle turned upside down on its seat and handlebars. Its attached rear wheel rises in front of the old stove. On a small CRT far across the room a local repair demonstration is just visible. He spins his own wheel with his free hand, attention on the wobble. Kitchen-level viewpoint, amber lino, pale enamel. One man only; sister is heard, never seen.
+Landscape. In a cramped Alder Landing kitchen after supper, a middle-aged man listens to his sister on a corded handset, squatting beside a bicycle turned upside down on its seat and handlebars. Its attached rear wheel rises in front of the old stove. On a small CRT far across the room a local repair demonstration is just visible. He spins his own wheel with his free hand, attention on the wobble. Kitchen-level viewpoint, amber lino, pale enamel. One man only; sister is heard, never seen.
 
 ### The usual seats
 
