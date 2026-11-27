@@ -1,8 +1,8 @@
 # The One Who Stayed — development plan
 
-Use the [current publication and source index](../../print-and-play/The-One-Who-Stayed/README.md) for the authoritative manual, art library, World Guide and their components.
+Use the [current publication and source index](../../print-and-play/The-One-Who-Stayed/README.md) for the two lead documents, the Comprehensive Rulebook and the Lore Guide, and the books derived from them.
 
-The [World Guide](../../print-and-play/The-One-Who-Stayed/The-One-Who-Stayed-World-Guide.pdf) is the setting and lore book: the origin of the station, the desks, the six friends, the four towns and what is at stake. It replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/world-guide/world-guide.md) sits alongside the setting notes.
+The [Lore Guide](../../print-and-play/The-One-Who-Stayed/TOWS-Lore-Guide.pdf) is the lead document for the setting: the origin of the station, the desks, the six friends, the four towns, what is at stake, and the parts of the game that are not implemented. The rulebook is the lead document for how to play and for how the narrative and the rules engage. The Lore Guide replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/lore-guide/lore-guide.md) sits alongside the setting notes.
 
 **Illustrated playtest edition r10.** The [A4 and US Letter print kits](../../print-and-play/The-One-Who-Stayed/README.md) include the illustrated comprehensive rules, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
 
