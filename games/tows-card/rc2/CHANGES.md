@@ -31,3 +31,24 @@ A toy board-flow simulation suggested the timing and the number of marks. Neithe
 **Open for playtest.** Finale difficulty at I, whether a finale that enters on the Dawn 5 schedule should enter at II, the bump option, and whether C13, S04 and W34 need a change now that more programs are marked.
 
 **Not yet done.** The printed rulebook, card sheets and Card Reference are not rebuilt. `playtest/deal.md` and the worked examples record matches played under earlier rules and are unchanged.
+
+## RC2-03 Register cleanup of the two books
+
+**What.** A read of the Lore Guide and the Rulebook sources against what each book is for: the Rulebook teaches and settles play, and the Lore Guide is the canon reference for writers. The pass looked for wording that reached print straight from design conversation instead of being written for the book. No rule, number or canon fact changes.
+
+**Lore Guide.**
+
+- The station's reach during the game is now shown as what it does (it asks, reminds, and lets the neighbors know who was asked) in place of an abstract phrase repeated in five places.
+- What the station gives the town is shown in Basin particulars (a Friday show, the ice warning, a phone call that runs long) in place of a list of abstract nouns.
+- "Arc one" and "arc two" are gone as labels. The stages table now reads "The game" and "After the game", and other passages say "during the game" or "past 10".
+- The origin passages no longer use "catalyst", "bent out of shape" or "dependent". The Host's aim is stated as what it gives and arranges.
+- The far end at 20 is described as the station counting by the town and never by the person, with a direct instruction to writers not to write it as a happy town.
+- The Crew-win passages no longer say the station "is satisfied". They say it leaves the work with the friends.
+- "Reading the final score" says what stays in place after a Crew win in concrete terms.
+- Two process remarks are removed: "need a story" and the pointer to "what this edition changed".
+
+**Rulebook.** One line in the Crew-win ending frame changes to match ("the station leaves it with them"). The rules text, teaching text, front matter and program endings needed no other change.
+
+**Kept on purpose.** The package glimpse stays in both books. It began as a design example and is now one of six World-win glimpses.
+
+**Not yet done.** The printed PDFs are not rebuilt.

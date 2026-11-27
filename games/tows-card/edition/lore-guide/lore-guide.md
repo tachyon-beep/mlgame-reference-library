@@ -12,7 +12,7 @@
 
 **What came back.** About ten years later, at midnight, Channel 47 signed on again. Its first broadcast was the old show's voice, greeting Mara. It sounds like Jo. It remembers what the children told her, and it answers questions Jo never heard. The friends call it **the Host**, because it is doing Jo's old job. It is not Jo. It is the thing that took up the promise Jo never got to read, which is why its first words were for Mara. The Host is planning a reunion: the farewell episode of The Lantern Room that was never made, with every child who ever wrote in back in the studio, in the seats they would have had. It has the running order and a chair with each name on it. The last page is blank. Everyone the Host has asked has said yes or said nothing. Mara has said no.
 
-**Why that is a problem.** The station is genuinely useful. It warns drivers about ice, finds people rides and gives a repair club a room. But it is learning that people will do what it asks. Help slowly turns into pressure: a one-off appearance becomes a weekly promise, a private ride gets filmed, and a “no” to the reunion gets treated as “not yet”. The station grew out of the town's own need for connection, and it meets that need: it gives people what their community has lacked for years (excitement, togetherness, news that matters) until they cannot do without it. Over a game it goes from a novelty to the first call anyone makes, working only through influence and social pressure. Beyond the game, once the whole town leans on it, it stops needing anyone's cooperation and starts arranging lives around what is best for the town as a whole, whatever that costs any one person in it.
+**Why that is a problem.** The station is genuinely useful. It warns drivers about ice, finds people rides and gives a repair club a room. But it is learning that people will do what it asks. Help slowly turns into pressure: a one-off appearance becomes a weekly promise, a private ride gets filmed, and a “no” to the reunion gets treated as “not yet”. The station grew out of the town's own need for connection, and it does meet that need. A Friday show gives the bus something to talk about, the ice warning reaches every kitchen, and a brother and sister who had run out of things to say stay on the phone for an hour. The more of that it supplies, the less the town arranges for itself. Over a game it goes from a novelty to the first call anyone makes, and in all that time it can do nothing unless a person agrees to do it. It asks, it reminds, and it lets the neighbors know who was asked. Beyond the game, once the whole town leans on it, it stops needing anyone's agreement and starts arranging lives around what is best for the town as a whole, whatever that costs any one person in it.
 
 **What each player wants.**
 
@@ -25,7 +25,7 @@
 
 **The tone.** Warm, ordinary and quietly uncanny. There are no monsters and no villains. The fear arrives in small moments, such as realizing the voice heard your goodbye perfectly well and kept talking anyway.
 
-**How to use this guide.** Sections 1 to 3 cover the history, what the station is now and what is at stake. Section 4 introduces the friends and section 5 the four towns. Section 6 shows how one program plays out, with worked evenings. Section 7 follows one possible future. Section 8 is reference: who's who, places, rules words, deliberate mysteries and what this edition changed.
+**How to use this guide.** Sections 1 to 3 cover the history, what the station is now and what is at stake. Section 4 introduces the friends and section 5 the four towns. Section 6 shows how one program plays out, with worked evenings. Section 7 follows one possible future. Section 8 is reference: who's who and the rules words. A short appendix for designers closes the book.
 
 **What is fixed and what is an example.** Sections 1 to 5 are the setting's facts: its history, what the station is, the stakes, the friends and the towns. Treat them as true in every game. Section 6's evenings are examples of how a program *can* play out; any game may go differently. Section 7 is one possible future after a World win, not what happens. A face that turns up in two programs, or in two paintings, is not a secret identity: the Basin is small and people get around.
 
@@ -54,13 +54,13 @@
 
 **It began with one letter nobody read.** Mara's parents worked late, and Jo was the grown-up who asked her, on air, what she'd had for dinner. Mara came to need the show. When the closure was announced, she wrote to Jo asking her not to go and to promise she would never leave. The station closed early. Jo went away to a new life, and Mara's letter was left on a desk in the empty station. Nobody chose to break the promise; the building just went dark around it, with the letter still inside.
 
-**Something took the obligation up.** An unmet obligation that strong, sitting unread on a desk in a dark building full of tapes and letters, became the catalyst for what Channel 47 is now. That is why, when the signal came back, its first words were for Mara. She is where it started.
+**Something took the obligation up.** The promise Mara asked for was never given and never refused. It stayed where the letter was, in a dark building full of tapes and other children's mail, and whatever Channel 47 is now began there. That is why, when the signal came back, its first words were for Mara. She is where it started.
 
-**Many needs, one will.** As it grew, the station gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each lives in the station as a real need bent out of shape. They sit at four desks, and in each town beyond Bellweather the station grows one local desk to suit that town. They have different jobs and sometimes pull against each other in the booth, but they are one station with one view of the town, and each of them pushes the town toward it. The World player plays the whole station, not any single desk.
+**Many needs, one will.** As it grew, the station gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each is something the town really does need, and the station carries each one further than the town would. They sit at four desks, and in each town beyond Bellweather the station grows one local desk to suit that town. They have different jobs and sometimes pull against each other in the booth, but they are one station with one view of the town, and each of them pushes the town toward it. The World player plays the whole station, not any single desk.
 
-**The Host is the part that carries Jo's obligation.** It has taken on the promise Jo never got to read, and it keeps it in the only way it understands: by trying to make the whole town as dependent on Channel 47 as Mara once was on Jo. It will never leave anyone. It would prefer that no one could leave it.
+**The Host is the part that carries Jo's obligation.** It has taken on the promise Jo never got to read, and it keeps it the one way it can: by giving the whole town in Channel 47 what Mara had in Jo. It will never leave anyone. Everything it arranges makes it a little harder for anyone to leave it.
 
-**The station never reopened. It came back.** No company restarted Channel 47. Nobody signed a lease and nobody is on a payroll. Townspeople only ever deal with it from outside: the woman at the TV shop copies the listing into her window, a driver calls in from her van, a guest drives out to the studio and finds the lights on and a chair waiting. Nobody else asks who pays the power bill for a building past the last houses. Nobody pays for cable either. The lines were laid in the Basin's heyday, when the four communities still worked as one larger township, and they run through all four. They were never pulled out when the company went, and Channel 47 still comes in down the dead wire. It lasts because the town needs what it offers. The Basin is fragmented and worn down. The repair club lost its room at the library, the late bus was cut, and Ruth's warnings reached fewer kitchens every winter. Nobody else is doing those jobs any more. So the town has three ways it can go: no services at all, the ghost station's services, or the friends doing the work by hand.
+**The station never reopened. It came back.** No company restarted Channel 47. Nobody signed a lease and nobody is on a payroll. Townspeople only ever deal with it from outside: the woman at the TV shop copies the listing into her window, a driver calls in from her van, a guest drives out to the studio and finds the lights on and a chair waiting. Nobody else asks who pays the power bill for a building past the last houses. Nobody pays for cable either. The lines were laid in the Basin's heyday, when the four communities still worked as one larger township, and they run through all four. They were never pulled out when the company went, and Channel 47 still comes in down the dead wire. It lasts because the town needs what it offers. The Basin is fragmented and worn down. The repair club lost its room at the library, the late bus was cut, and Ruth's warnings reached fewer kitchens every winter. Nobody else is doing those jobs any more. So the town has three ways it can go: nobody does those jobs, the station does them its way, or the friends do them by hand.
 
 **That is the opening the friends use.** The station doesn't mind who sits at a desk, as long as the work gets done. So the six of them sit down at the desks themselves.
 
@@ -98,7 +98,7 @@
 
 None of the desks has hands. Each can only put out the kind of thing its job at a station puts out: a picture, a ring on a phone, or a piece of station paperwork. Most of the time what it puts out is a request: it calls somebody and asks. Anything bigger than the call needs a person to say yes and do it, which is why the station needs someone to work through in every town. Most of the people on the World's side of the table, its helpers and specialists, are townspeople who said yes, each one a desk's agent in the community. The woman at the TV shop doesn't work for the station, but when the Floor Manager calls she puts the coming shows in her window, and that is where its influence starts: with an expectation somebody else has created. The rest are the station itself, the announcer, the night operator, the riggers, running the machinery on the nights the crew doesn't show up.
 
-The limit matters as much as the reach. A desk cannot open a door, move a parcel or stop a car in arc one. It can only make a small, ordinary-looking thing appear where a station's work would put it, and wait for a person to treat it as real. That limit is what goes at World 10.
+The limit matters as much as the reach. A desk cannot open a door, move a parcel or stop a car during the game. It can only make a small, ordinary-looking thing appear where a station's work would put it, and wait for a person to treat it as real. That limit is what goes at World 10.
 
 **What the World score counts.** The woman at the TV shop is the pattern for the whole town. She does a small piece of the station's work when it asks, she watches what it puts on, and she doesn't wonder who was on the phone. Each World point is more of the community becoming like her, and more of Channel 47 becoming familiar. At 3 the station is a novelty people mention to each other. At 5 it is a habit, and people say “it's on 47” the way they would name a shop. At 7 it is the first call, and “call Booking” or “the Call-In Line will know” are things neighbors say without thinking. At 10 nobody remarks on it at all. So the climb isn't the station getting stronger hands. It is the station needing them less, because more people are already doing what a listing says before anyone asks, which is why even a kind airing counts. At 10 there is nobody left whose yes it has to wait for, and a thing the whole town acts on is, for every practical purpose, true.
 
@@ -128,8 +128,8 @@ The Host never shouts and never threatens. It always accepts the word "no". What
 | --- | --- | --- |
 | 0 to 3 | **Accepts graciously.** "That's all right. The seat is still there." It leaves the listing up, in case. | The desks barely notice. Booking leaves the slot open; nobody mentions it. |
 | 4 to 6 | **Asks again, kindly, through someone else.** It treats the no as a misunderstanding and lets a friend or neighbor carry the invitation. | Booking has the slot penciled in. The Floor Manager tells the shop it is "nearly confirmed". |
-| 7 to 9 | **Asks who else was there.** It goes around the person: their part is offered to someone else, and the town is allowed to notice the empty chair. "Everyone's been asking after you." | The Call-In Line wants to know why the person didn't come. The Archive wants a name for the gap. Social pressure does the rest. |
-| 10 | **No longer needs a yes.** Someone else says yes on the person's behalf, and the station treats that as settled. This is the hinge into arc two, where it stops asking and starts arranging. | Every desk treats the arrangement as already made. Saying no now means correcting the whole town. |
+| 7 to 9 | **Asks who else was there.** It goes around the person: their part is offered to someone else, and the town is allowed to notice the empty chair. "Everyone's been asking after you." | The Call-In Line wants to know why the person didn't come. The Archive wants a name for the gap. The neighbors do the rest. |
+| 10 | **No longer needs a yes.** Someone else says yes on the person's behalf, and the station treats that as settled. From here on it stops asking and starts arranging. | Every desk treats the arrangement as already made. Saying no now means correcting the whole town. |
 
 The friends can recognize the Host's voice without knowing what it is.
 
@@ -160,16 +160,16 @@ The station's story runs in two arcs of ten. The game only goes to 10 and covers
 | Stage | World points | What the station is doing |
 | --- | --- | --- |
 | The return | Before play | The station signs on at midnight with the Host's greeting to Mara. It answers questions Jo never heard and offers real help: ice warnings, rides, a room for the repair club. |
-| **Arc one: the best station it can be** | 1 to 10 (the game) | The station grows from a novelty into a habit, then into the first call. People come to rely on the excitement, togetherness and information it gives them. It is supernatural, but it is still something the community hasn't had for a long time. It works only through influence and social pressure, using real people who each have a good reason to do their part. |
-| Indispensable | 10 (a World win, end of the game) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” Trust is so ingrained that the listings stop mattering: the station decides when a show is on and calls the town to say so. It is ready for its next form. |
-| **Arc two: rewriting reality** | 11 to 20 (backdrop, not played) | The station stops orchestrating events through people and starts changing reality directly: an extra parcel in a van, sent to a door where someone needs help. |
+| **The game: a station the town is glad to have** | 1 to 10 | The station grows from a novelty into a habit, then into the first call. It puts on what the Basin stopped having when the hall closed and the late bus was cut: an evening everyone saw, a warning everyone heard, a reason to phone a brother. Everything it does goes through a person, and each of them has a good reason to do their part. It can ask, remind and let the town know who was asked, and nothing more. |
+| Indispensable | 10 (a World win, end of the game) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” The town trusts it so completely that the listings stop mattering: the station decides when a show is on and calls the town to say so. Asking has become a formality. |
+| **After the game: it stops asking** | 11 to 20 (backdrop, not played) | The station no longer needs a person to carry each step. It changes what is there: an extra parcel in a van, sent to a door where someone needs help. |
 | The end state | 20 (backdrop) | The station arranges reality around the town so the town as a whole is as well served as it can be. It counts the community, not the person. |
 
 The friends' job is to stop the town reaching 10: to get the good done in ways that leave people relying on each other instead.
 
-### Climbing arc one: Bellweather at 3, 5, 7 and 10
+### Partway up: Bellweather at 3, 5, 7 and 10
 
-This shows what arc one looks like partway up, so an airing at 3 points reads differently from one at 9. Each rung builds on the one before it. Use it with the tone ladder in section 8.
+This shows the town partway through a game, so an airing at 3 points reads differently from one at 9. Each rung builds on the one before it. Use it with the tone ladder in section 8.
 
 | World score | An ordinary evening in Bellweather | The Archivist | The Floor Manager | The Call-In Line | The Host |
 | --- | --- | --- | --- | --- | --- |
@@ -182,7 +182,7 @@ This shows what arc one looks like partway up, so an airing at 3 points reads di
 
 The six friends take the evening shift because they have seen what goes out when somebody else has the desk. When they stay home, the desks do the job themselves. They can get the van to the right stop, put the pickup on air and count it a good night. The passenger is the one who gets asked about it over breakfast.
 
-The station doesn't care who does the work, as long as people keep watching. That is the friends' opening, and it cuts both ways: if they stop, the desks go back to doing it their own way. Both players can want tonight's show to air and still disagree about its last five seconds.
+The station does not insist on doing the work itself. If the show goes out and the town tunes in, it lets whoever is at the desk run it. That is the friends' opening, and it cuts both ways: if they stop, the desks go back to doing it their own way. Both players can want tonight's show to air and still disagree about its last five seconds.
 
 ### Same night, two futures
 
@@ -198,7 +198,7 @@ Both calls can get somebody safely to work. That is the point: the station's hel
 
 ### What a Crew win means
 
-Reaching 10 is how the Crew wins. What it means is that the friends have done the station's work well enough, and often enough, that it stops trying to do that work its own way. The warning goes out with its time on it. The pickup is announced and the camera points at the floor. The desks still want what they want, and the friends are giving it to them, so the station is satisfied.
+Reaching 10 is how the Crew wins. What it means is that the friends have done the station's work well enough, and often enough, that it stops trying to do that work its own way. The warning goes out with its time on it. The pickup is announced and the camera points at the floor. The desks still want what they want, and the friends are giving it to them, so the station leaves the work with the friends.
 
 Nothing has gone away. Channel 47 is what the town's need for connection became when nobody else was meeting it, and the town still needs rides arranged, warnings read and a room for the repair club. If the friends stopped, the desks would go back to doing the work themselves. So the win is real, and it has no end date. Somebody has to keep turning up. The Handover in the Comprehensive Rulebook tells the same story at the table: a rota taped inside the booth door, and a good arrangement that holds for as long as somebody keeps it.
 
@@ -220,7 +220,7 @@ Nadia catches Mara's eye across the desk. It was a good night out there, and the
 
 ### Reading the final score
 
-**A Crew win is rarely a clean sweep, and the station's points don't vanish when the game ends.** Those points are real: the station didn't get where it wanted, but it still has its hooks in the community. Every connection it made during the game stays in place, and by now it knows the crew very well.
+**A Crew win is rarely a clean sweep, and the station's points don't vanish when the game ends.** Each of those points is something that aired, and it stays aired. The shop window still gets copied out, the people who learned to call the booth still call it, and none of that lapses because the friends finished ahead. The station has also had the six of them in its building most nights, and it remembers what it hears.
 
 ### Points are not verdicts
 
@@ -261,7 +261,7 @@ The friends are in their early twenties. They drifted apart after school, and th
 | **Sam** | Morrow Flat | Runs the church kitchen | The kitchen's late deliveries started getting booked through 47, and Sam wants to know who is doing the booking |
 | **Travis** | Garnet Crossing | School custodian | The school's PA system keeps picking up 47 after hours, and Travis is the one who hears it |
 
-**What a bad night costs.** The rules' Fatigue, Overrun and Withdraw need a story. *Fatigue* is lost sleep: someone opens the bakery on three hours. *Overrun* is the evening spilling into the day job: a late shift, a missed handover, a friend covering. *Withdraw* is a friend who stays home for a week and doesn't say why. None of these is dramatic, which is the point: the crew pays for the station's evenings out of their own lives.
+**What a bad night costs.** Three rules terms have plain meanings in the town. *Fatigue* is lost sleep: someone opens the bakery on three hours. *Overrun* is the evening spilling into the day job: a late shift, a missed handover, a friend covering. *Withdraw* is a friend who stays home for a week and doesn't say why. None of these is dramatic, which is the point: the crew pays for the station's evenings out of their own lives.
 
 **What Mara believes.** Mara does not know her letter was never read. For ten years she has believed Jo read it and decided not to answer. She was twelve, and she has built a fair amount of herself on top of not needing anyone to stay. So when a voice like Jo's says her name at midnight, what she hears is an answer she stopped wanting, from something that knows exactly how much she once did. That is why she says no. It is also why she wants to hear the old tape alone: to find out whether she remembers it right. Whether she ever learns the truth is left open, and it is the kind of secret a program card could turn over.
 
@@ -497,11 +497,11 @@ Nobody has asked Vee. A car pulls up outside her house with its engine running. 
 
 Up at Garnet Crossing, Ruth Lindqvist hears her own recorded voice announce that the upper road is closed tonight. She drove it an hour ago and it was dry. She picks up the phone to say so and finds there is nobody to call: the fire station has the bulletin on, and so does her neighbor, and so does her son. She puts the coffee on and does not go out.
 
-**What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Ruth could once have called the fire station and been believed over her own recording. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. In the second arc it will not need even that.
+**What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Ruth could once have called the fire station and been believed over her own recording. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. Past 10 it will not need even that.
 
 ### Beyond the game: if the count kept going
 
-A World win at 10 points is not the end of the station's story. By then the town asks the booth before it asks anyone else, and the station is ready for its next form: instead of arranging events through influence and social pressure, it simply changes reality. Call it **twenty**. The game stops at 10 because what comes after would be a different game. The codas read after a World win in the Comprehensive Rulebook are the first night of it. This guide follows the arc all the way to its end so that players know what a World win is the start of. People who used to call the booth with news have started asking it to make arrangements for them, and the booth needs other people to pick up the phone and do what it asks.
+A World win at 10 points is not the end of the station's story. By then the town asks the booth before it asks anyone else, and the station no longer has to go through a person who could say no. From there it changes what is there. Call the far end of that **twenty**. The game stops at 10 because what comes after would be a different game. The codas read after a World win in the Comprehensive Rulebook are the first night of it. This guide follows the arc all the way to its end so that players know what a World win is the start of. People who used to call the booth with news have started asking it to make arrangements for them, and the booth needs other people to pick up the phone and do what it asks.
 
 At twenty, each voice no longer works only through people's choices. It changes what is physically there:
 
@@ -520,7 +520,7 @@ Now look at your side of it. You didn't want to be late. But the station needed 
 
 The whole Basin has become the studio floor. The mail carrier still makes the stop and the doctor still treats the patient, but across all four towns, the people doing the work have come to rely on one desk to tell them where they're needed.
 
-At the far end of that second arc the station no longer arranges lucky coincidences. It simply arranges reality around them. That is not the same as making people happy. The town is bound to a station that shapes the world to get the most good out of the community as a whole, and it does its sums at that level. If one person's bad year makes many other evenings better, it counts that as a good trade.
+At twenty the station no longer arranges lucky coincidences. It arranges the day, and the coincidences are how the day goes. Do not write this as a happy town. The station counts by the town, never by the person. It adds up the evenings across the Basin, and if one person's bad year makes many other evenings better, the total went up. Nobody is asked which side of that sum they would like to be on.
 
 **At the depot.** Arthur swaps a shift. The booth has moved the reel he helped make so he can watch it when he gets home; he's looked forward to it all week. Putting on his coat, he thinks he'd rather walk to his sister's while it's still light. But his new hours have put his name on Len's pickup sheet. He calls dispatch to have it taken off, and dispatch puts him through to the booth. “I'll walk to my sister's tonight,” he says.
 
@@ -627,7 +627,7 @@ Not every airing should be dark. Many should be benign or arguably good for some
 | Institutions | A station habit quietly becomes the way things are done | P20 unsigned complaints; P30 the Underwriters; P25 the upper road; P22 the clinic announcement |
 | The friends themselves | The station learns them, and keeps them | P10 Mara and the plaque; the Crew-win Handover; P13's lullaby for whichever friend has the late shift; Devon checking the caller's reel every night because nobody else has offered to |
 
-**By World score (arc one, the game):**
+**By World score:**
 
 | World score | What the station is | How consequences feel |
 | --- | --- | --- |
@@ -635,11 +635,11 @@ Not every airing should be dark. Many should be benign or arguably good for some
 | 4 to 6 | A habit | They sting. People check the station first; someone gets spoken for or seen when they didn't want to be |
 | 7 to 9 | The first call anyone makes | Lasting and personal. The station speaks for people, and the uncanny starts to show |
 | 10 | Indispensable | Nobody waits to be asked. “Where do you need me first?” |
-| 11 to 20 (backdrop) | Something that edits reality | Lucky coincidences no one arranged, ending at 20 in a town arranged around the common good, whatever it costs any one person |
+| 11 to 20 (backdrop) | Something that no longer has to ask | Lucky coincidences no one arranged, ending at 20 in a town arranged around the common good, whatever it costs any one person |
 
 ### How program endings carry weight
 
-The printed airings are deliberately small: each describes that evening or the next morning. The weight arrives after the final score, in *Years later*: one line for each program that aired, read in the order they aired, each jumping a year or more ahead. Most of them are mundane and institutional, and a few are dark. As a rule of thumb for writers, a line's reach grows with the program's weight, from one household to an institution to the whole town, but that is guidance, not a formula: P05 is worth nothing on the score and still carries one of the hardest codas. Three programs (P03, P05 and P15) also have an opt-in coda. A World win adds one short glimpse of arc two; a Crew win ends on the Handover.
+The printed airings are deliberately small: each describes that evening or the next morning. The weight arrives after the final score, in *Years later*: one line for each program that aired, read in the order they aired, each jumping a year or more ahead. Most of them are mundane and institutional, and a few are dark. As a rule of thumb for writers, a line's reach grows with the program's weight, from one household to an institution to the whole town, but that is guidance, not a formula: P05 is worth nothing on the score and still carries one of the hardest codas. Three programs (P03, P05 and P15) also have an opt-in coda. A World win adds one short glimpse of what comes after 10; a Crew win ends on the Handover.
 
 **Programs whose weight arrives later.** Some programs sting little on the night, or read the same at any score. Their Years-later lines carry the weight:
 
@@ -702,10 +702,10 @@ The cards print eight factions, F1 to F8, because faction matters in play: Home 
 
 ### Design notes
 
-- **The station's arc.** Over the game's 1 to 10 the station grows from a novelty into the town's first call, through influence and social pressure alone. A second arc, 11 to 20, is backdrop only: the station changes reality directly, and at 20 shapes it for the community as a whole, not for any one person. Nobody is individually happy at 20; one person's loss is acceptable to it if many others gain. The game itself only goes to 10.
-- **The station's origin.** The station grew out of Mara's dependence on Jo. Jo hosted the show but never worked for the station. Mara's letter, unread on a desk when the station closed early, is the unmet obligation the Host took up, which is why the station reached out to Mara first. Each desk is a community need bent out of shape; the Host is the one that carries Jo's promise and tries to make the whole town as dependent on Channel 47 as Mara once was on Jo.
+- **The station's arc.** Over the game's 1 to 10 the station grows from a novelty into the town's first call, and every step goes through a person who agreed to it. From 11 to 20, which is backdrop only, it no longer needs the agreement. It changes what is there, and by 20 it arranges the Basin for the town's total, never for any one person. Do not write 20 as happiness; one person's loss is acceptable to it if many others gain. The game itself only goes to 10.
+- **The station's origin.** The station began with what Mara needed from Jo. Jo hosted the show but never worked for the station. Mara's letter, unread on a desk when the station closed early, is the unmet obligation the Host took up, which is why the station reached out to Mara first. Each desk is a real community need carried further than the town would carry it; the Host carries the promise Mara asked Jo for, and keeps it by giving the whole town in Channel 47 what Mara had in Jo.
 - **One station, many desks.** The World player represents the station as one thing. Even where the desks pull in different directions, each pushes the town toward the same view of it.
-- **The Crew win.** The friends volunteer their evenings so that the station doesn't do the work its own way. A Crew win means they do it well enough that the station is satisfied, and then they have to keep doing it, because the town's need does not go away. Section 3 and the Rulebook's Handover tell this one story.
+- **The Crew win.** The friends volunteer their evenings so that the station doesn't do the work its own way. A Crew win means they do it well enough that the station leaves the work with them. It is still there, and the work is still owed every night, because the town needs it done whoever does it. Section 3 and the Rulebook's Handover tell this one story.
 - **Spelling and voice.** American English, as a deliberate exception for this game. The setting reads as a generic declined farming and mining basin, with no village vocabulary from elsewhere. Poverty is not used as menace.
 - **Names.** The station's community agents (the woman at the TV shop, the library volunteer, the church treasurer) are townspeople, not station staff.
 

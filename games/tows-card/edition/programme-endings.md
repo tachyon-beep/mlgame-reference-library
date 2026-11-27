@@ -359,7 +359,7 @@ By now Channel 47 is on around the clock and the goodnight song never plays. Som
 
 ### If the Crew won
 
-Reaching 10 is how the Crew wins. What it means is quieter than beating the station. The friends have done its work well enough, for long enough, that it has stopped trying to do that work its own way. It hasn’t gone anywhere. The town still needs rides arranged, warnings read and a room for the repair club, and Channel 47 is what that need became when nobody else was meeting it. For as long as the friends keep doing the work, the station is satisfied.
+Reaching 10 is how the Crew wins. What it means is quieter than beating the station. The friends have done its work well enough, for long enough, that it has stopped trying to do that work its own way. It hasn’t gone anywhere. The town still needs rides arranged, warnings read and a room for the repair club, and Channel 47 is what that need became when nobody else was meeting it. For as long as the friends keep doing the work, the station leaves it with them.
 
 Read the World’s program lines first. Then, for each of these programs the Crew Secured, read what 47 kept. Finish with the Handover.
 
