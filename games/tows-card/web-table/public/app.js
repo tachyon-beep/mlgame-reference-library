@@ -567,10 +567,22 @@
   }
   let lastMine = null;
   const chimeOn = () => store.get("tows:chime") !== "off";
-  function chime() {
+  // Browsers (Safari and iOS especially) start Web Audio suspended until the player touches the page,
+  // so the audio context is created and resumed on the first tap or key press, never from a server message.
+  function audioCtx() {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    const ctx = audioCtx.ctx || (audioCtx.ctx = new C());
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  const unlockAudio = () => { try { audioCtx(); } catch {} };
+  document.addEventListener("pointerdown", unlockAudio, true);
+  document.addEventListener("keydown", unlockAudio, true);
+  // A chime from a server message plays only once audio is unlocked (else it would queue and sound late);
+  // the Chime button's own preview runs inside the tap, so it may start a context that is still resuming.
+  function chime(fromTap) {
     try {
-      const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      const ctx = chime.ctx || (chime.ctx = new C());
+      const ctx = audioCtx(); if (!ctx || (!fromTap && ctx.state !== "running")) return;
       [660, 880].forEach((f, i) => {
         const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.16;
         o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
@@ -1232,7 +1244,7 @@
       case "survey": return surveyDialog();
       case "yearsLater": return yearsLaterDialog();
       case "seenEnding": { const v = seenEndings(); v.push(t.dataset.pid); store.set(seenKey(), JSON.stringify(v)); return render(); }
-      case "chime": { store.set("tows:chime", chimeOn() ? "off" : "on"); if (chimeOn()) chime(); return render(); }
+      case "chime": { store.set("tows:chime", chimeOn() ? "off" : "on"); if (chimeOn()) chime(true); return render(); }
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
       case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
