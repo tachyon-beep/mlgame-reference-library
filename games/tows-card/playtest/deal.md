@@ -82,11 +82,11 @@ At Dusk Supplies are **4 / 3**. No trim. Crew takes Tessa, Devon and Sam to P07 
 | 2 | Undertaking A. S02 raises Memory 2 to 3 (1 Supply, one response). Devon pushes for Memory 3, taking Fatigue, and Sam assists for Voice 2. Clear. |
 | 3 | Securing B. Prepaid W31 names Voice. Crew chooses to give Channel 1 Supply at resolution. Sam Voice 2 and Devon Memory 2 clear it. Secure for 2. |
 
-One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 conclude and go to the resolved pile. P18 yields 1 after deducting its paid Hold. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Hold. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Hold. Two program-income points are within the cap. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon keeps new Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
+One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 conclude and go to the resolved pile. P18 yields 1 after deducting its paid Hold. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Hold. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Hold. Two program-income points are within the cap. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon has Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
 
 ## Cycle 4
 
-Dawn drifts P04 IV, P19 II, P01 II. Channel refills P26 I and P30 I, giving them S04 and an F6 helper, respectively. Recover W05 to P01, X00 to P19, and S02 and S03 to P30. H01 and S05 wait on standby. Devon starts with 1 effort and old Fatigue. Draw C13 and W27. Supplies **5 / 6**.
+Dawn drifts P04 IV, P19 II, P01 II. Channel refills P26 I and P30 I, giving them S04 and an F6 helper, respectively. Recover W05 to P01, X00 to P19, and S02 and S03 to P30. H01 and S05 wait on standby. Devon is fatigued, so he gains no effort and stays at 0. Then his Fatigue clears. Draw C13 and W27. Supplies **5 / 6**.
 
 | Crew first | Channel |
 |---|---|
@@ -103,18 +103,18 @@ At Dusk Supplies are **5 / 5**. No trim. Crew takes Eli, Tessa and Nadia to P30 
 | 2 | Undertaking B. S03 raises Hands 2 to 3 (0 Supplies with W25, one response). Nadia pushes for Hands 3, Eli provides Wiring 1. Clear. |
 | 3 | Securing A. S02 raises Memory 1 to 2 (1 Supply, one response). Tessa covers Wiring 2 and H16's enhanced helper provides Memory 2. Clear and Secure for 3. |
 
-P30 departs. Discard W06 and W25, remove the F6 helper and send S02 and S03 to standby. P04 concludes for 0 after its paid Hold; W02 is still in hand, and the two F2 helpers end. All three responses were spent. Score **6–5**. Effort **0, 1, 1, 2, 0, 2**. Old Fatigue clears from Devon, and new Fatigue stays on Eli and Nadia. Supplies **5 / 3**. Crew holds C15 C25 C12 C13 C16, Channel W02 W29 W13. New discards C27 and W27 W06 W25.
+P30 departs. Discard W06 and W25, remove the F6 helper and send S02 and S03 to standby. P04 concludes for 0 after its paid Hold; W02 is still in hand, and the two F2 helpers end. All three responses were spent. Score **6–5**. Effort **0, 0, 1, 2, 0, 2**. Eli and Nadia have Fatigue. Supplies **5 / 3**. Crew holds C15 C25 C12 C13 C16, Channel W02 W29 W13. New discards C27 and W27 W06 W25.
 
 ## Cycle 5
 
-Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a power token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Eli has 1 effort, and Nadia keeps her 1 effort, both with old Fatigue. Supplies **8 / 6**.
+Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a power token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Eli and Nadia are fatigued and gain no effort: Eli stays at 0 and Nadia at 1. Then their Fatigue clears. Supplies **8 / 6**.
 
 | Channel first | Crew |
 |---|---|
 | Draw W17. | Hire at H15 (2). |
 | Prepare W13 at P02 (2). | Draw C11. |
 | Deploy W02 at P02 (2). | Deploy C03 (1 after C20). |
-| Gain 2 Supplies. | Rest Nadia (1), remove Fatigue and put her at 2 effort. |
+| Gain 2 Supplies. | Rest Nadia (1), restoring her to 2 effort. |
 
 At Dusk Supplies are **4 / 4**. No trim. Crew takes Mara, Devon and Nadia to P14 I with C19 and the H15 helper.
 
@@ -124,20 +124,20 @@ At Dusk Supplies are **4 / 4**. No trim. Crew takes Mara, Devon and Nadia to P14
 | 2 | Undertaking A. S02 raises Memory 2 to 3 (1 Supply, one response). Devon pushes and supplies Memory 3. Clear. |
 | 3 | Securing A. S03 raises Hands 2 to 3 (1 Supply, one response). Nadia pushes and supplies Hands 3. Clear and Secure for 2. |
 
-P14 departs, W01 retains Strain 2 on standby, and S02 and S03 join it. H15's helper returns home. All three responses were used. P19 and P01 each pay Hold income. Score **8–7**. Effort **2, 0, 1, 2, 1, 1**. Eli loses old Fatigue; Devon and Nadia keep new Fatigue. Supplies **4 / 1**. Crew holds C15 C25 C12 C13 C16 C11, Channel W29 W10 W17. No new discards.
+P14 departs, W01 retains Strain 2 on standby, and S02 and S03 join it. H15's helper returns home. All three responses were used. P19 and P01 each pay Hold income. Score **8–7**. Effort **2, 0, 1, 2, 0, 1**. Devon and Nadia have Fatigue. Supplies **4 / 1**. Crew holds C15 C25 C12 C13 C16 C11, Channel W29 W10 W17. No new discards.
 
 ## Cycle 6
 
-Dawn drifts P19 and P01 to IV, P26 to III and P02 to II. Refill P17 I. P19's X04 arrival fails because X00 occupies its slot. P02 gains an F1 helper and P17 an F2 helper. Recover S02 and S03 to P02 and leave W01 and S05 on standby. Devon and Nadia start with 1 effort each and old Fatigue. Draw C24 and W04. Supplies **7 / 4**.
+Dawn drifts P19 and P01 to IV, P26 to III and P02 to II. Refill P17 I. P19's X04 arrival fails because X00 occupies its slot. P02 gains an F1 helper and P17 an F2 helper. Recover S02 and S03 to P02 and leave W01 and S05 on standby. Devon and Nadia are fatigued and gain no effort: Devon stays at 0 and Nadia at 1. Then their Fatigue clears. Draw C24 and W04. Supplies **7 / 4**.
 
 | Crew first | Channel |
 |---|---|
-| Rest Devon (1), clearing Fatigue and restoring effort to 2. | Prepare W17 at P02 (2). |
-| Rest Nadia (1), clearing Fatigue and restoring effort to 2. | Gain 2 Supplies. |
-| Draw C05. | Prepare W10 at P01 (2). |
-| Gain 2 Supplies. | Gain 2 Supplies. |
+| Rest Devon (1), restoring effort to 1. | Prepare W17 at P02 (2). |
+| Rest Devon again (1), restoring effort to 2. | Gain 2 Supplies. |
+| Rest Nadia (1), restoring effort to 2. | Prepare W10 at P01 (2). |
+| Draw C05. | Gain 2 Supplies. |
 
-At Dusk Supplies are **7 / 4**. Crew discards C15, leaving seven cards. Crew takes Devon, Nadia and Tessa to P02 II with H16's helper and C03. Approach B avoids W02's Privacy suppression, and the crew accepts the cost of pushing Nadia to Hands 3.
+At Dusk Supplies are **4 / 4**. Crew discards C15, leaving seven cards. Crew takes Devon, Nadia and Tessa to P02 II with H16's helper and C03. Approach B avoids W02's Privacy suppression, and the crew accepts the cost of pushing Nadia to Hands 3.
 
 | Cue | Attempt and outcome |
 |---|---|
@@ -146,7 +146,7 @@ At Dusk Supplies are **7 / 4**. Crew discards C15, leaving seven cards. Crew tak
 | 3 | Regroup Devon. C16 replies (1 Supply) and also restores Nadia. Both have 1 effort; there is no Channel intervention window. |
 | 4 | Securing A. S02 raises Memory 1 to 2 (1 Supply, one response). Nadia Hands 2 and Devon Memory 2 clear it. Secure for 2, giving Crew a second H16 within the four-holding limit. |
 
-Aftermath captures P02's Secure, and P19 and P01 conclude. P02 destroys permanent H01, loses its F1 helper and sends W02, S02 and S03 to standby. P19 and P01 lose their helpers and P01 loses temporary H02. X00 and W05 go to standby, and P01's unused W10 becomes prepaid and unbound. P19 and P01 each pay 1 conclusion point after their paid Holds, followed by P26's Hold for 1. Three points fit under the income cap. Award both sides together, reaching **10–10, a draw**. Stop before cycle close or recovery. Effort **2, 0, 0, 2, 2, 2**. Devon and Nadia have new Fatigue. Supplies **6 / 3**, signal reserve 1. Crew holds C25 C12 C13 C11 C24 C05, Channel W29 W04. Final new discards are C15 C16 and W17 W13. No responses remain.
+Aftermath captures P02's Secure, and P19 and P01 conclude. P02 destroys permanent H01, loses its F1 helper and sends W02, S02 and S03 to standby. P19 and P01 lose their helpers and P01 loses temporary H02. X00 and W05 go to standby, and P01's unused W10 becomes prepaid and unbound. P19 and P01 each pay 1 conclusion point after their paid Holds, followed by P26's Hold for 1. Three points fit under the income cap. Award both sides together, reaching **10–10, a draw**. Stop before cycle close or recovery. Effort **2, 0, 0, 2, 2, 2**. Devon and Nadia have Fatigue. Supplies **3 / 3**, signal reserve 1. Crew holds C25 C12 C13 C11 C24 C05, Channel W29 W04. Final new discards are C15 C16 and W17 W13. No responses remain.
 
 ## Targeted terminal and accounting checks
 
@@ -154,7 +154,7 @@ These checkpoints use an explicitly arranged state to isolate the listed procedu
 
 | Case | State and Aftermath result |
 |---|---|
-| Tenth cycle, below threshold | Cycle 10 at 4–6 with a declined Night, no due program, no payable Hold and no other points recorded. Clear all three unused Channel responses. The score remains 4–6 and Channel wins on the cycle limit. The old Fatigue marker on a friend remains old. |
+| Tenth cycle, below threshold | Cycle 10 at 4–6 with a declined Night, no due program, no payable Hold and no other points recorded. Clear all three unused Channel responses. The score remains 4–6 and Channel wins on the cycle limit. A Fatigue marker on a friend stays in place, because Fatigue clears only at a Dawn. |
 | Tenth-cycle draw | Same terminal state at 6–6. Zero new points leaves a draw at cycle 10. There is no additional Dawn or tiebreak. |
 | Threshold followed by the higher award | Cycle 8 at 9–8. A clean 1-point Secure and a 3-point unpaid-Hold conclusion are captured. Apply both in this Aftermath, producing 10–11 and a Channel win. |
 | Partial cap and deferred Hold | At 4–2, P30 and P17 are due with Holds unpaid, oldest first, and P26 is eligible for its first Hold. P30 has a printed conclusion award of 3 and P17 of 2. Pay 3 and 1, with 0 to P26. Both due programs leave and give their printed holding rewards. P26's Hold stays unused. Score 4–6. |

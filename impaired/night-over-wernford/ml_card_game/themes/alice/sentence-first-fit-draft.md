@@ -51,7 +51,7 @@ Every Wernford term has exactly one Alice name. Rules not listed here keep their
 | Vis (Troupe, start 2, max 3) | **Riddles** | The Hatter's stock-in-trade; only boosts Nonsense |
 | Intel (0–2 per Situation) | **Hints** | |
 | Effort (0–2) | **Pluck** | |
-| Fatigue (new/old) | **Sleepy** (new/old) | Alice dozing on the bank |
+| Fatigue | **Sleepy** (clears at Dawn) | Alice dozing on the bank |
 | Day actions (4) | **Turns** (4) | |
 | Responses (World, 3 per Night) | **Outbursts** (3) | Each Interruption uses one |
 | Beats (6) | **Minutes** (6) on the Rabbit's watch | |

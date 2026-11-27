@@ -28,7 +28,7 @@ A deployed tool stays at home until selected for the Night. C20 discounts later 
 
 Spend one cue on each Challenge, anchor, Look In, Regroup or Withdraw. On Look In, declare the friend, the mode and its target. On Regroup, declare the committed friend receiving effort. A matching Reply may be invoked before the action's ordinary payment or effect. C15 adds its specified reveal to an eligible Notes-mode Look In. C24 clears Fatigue before Regroup restores effort. C16 gives the other named committed friend a separate restoration within their own cap. Discard the invoked Plan after resolving the action. Home friends can spend effort on Night Look In.
 
-A new Night starts at Approach. The cue on which Securing clears ends the job as a Secure or Salvage. The crew may instead end the job by choosing Withdraw, including on cue six, and applying new Fatigue to one member. Otherwise, if cue six finishes with stages left, record the overrun point, apply new Fatigue to all committed friends and remove every carried helper. A remaining live target will be subject to the ordinary Aftermath rules.
+A new Night starts at Approach. The cue on which Securing clears ends the job as a Secure or Salvage. The crew may instead end the job by choosing Withdraw, including on cue six, and applying Fatigue to one member. Otherwise, if cue six finishes with stages left, record the overrun point, apply Fatigue to all committed friends and remove every carried helper. A remaining live target will be subject to the ordinary Aftermath rules.
 
 ### Intervention and Reply windows
 
@@ -54,7 +54,7 @@ After applying any clause-satisfaction effect, count the missing capabilities. I
 
 ## 6. Fatigue and effort
 
-When taking Fatigue, put one new marker on the friend or refresh the existing marker to new. Keep all effort already available. At Dawn turn all Fatigue old and raise each friend's effort to at least 2, or at least 1 while fatigued. When a cycle closes, remove old markers only. Rest removes either age and then restores 1 effort up to 2. A friend at the Regroup ceiling can still be chosen. Regroup adds up to 1 effort without reducing a higher total. A fatigued friend cannot push.
+When taking Fatigue, put one marker on the friend; a friend who already has one takes no second marker. Keep all effort already available. At Dawn raise each unfatigued friend's effort to at least 2. A fatigued friend gains no effort. Then remove all Fatigue. Rest restores 1 effort up to 2. A friend at the Regroup ceiling can still be chosen. Regroup adds up to 1 effort without reducing a higher total. A fatigued friend cannot push.
 
 ## 7. Powers and anchors
 

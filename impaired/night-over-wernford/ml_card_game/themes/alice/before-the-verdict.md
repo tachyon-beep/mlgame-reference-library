@@ -104,7 +104,7 @@ Each Wernford term has one name here. The one deliberate exception is Objection 
 | Vis | **Mushroom** | Each piece adds 1 to Wonder, the capability that covers changing size at will |
 | Intel | **Hints** | |
 | Effort | **Composure** | |
-| Fatigue (new/old) | **Flustered** (new/old) | |
+| Fatigue | **Flustered** (clears at Dawn) | |
 | Day actions | **Turns** | |
 | Responses / intervention | **Objections** / **raise an Objection** | The one deliberate double use: the allowance and each spending of it share a word. Rules text always says "raise an Objection" for the act |
 | Reply | **Retort** | |

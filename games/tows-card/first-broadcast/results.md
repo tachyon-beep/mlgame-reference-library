@@ -5,7 +5,7 @@ These are designer-run lines through the same public position. Scores below are 
 
 ### A. Cart at library, crew at library
 
-1. **Approach.** Tessa leads. World spends a response on the cart, adding Hands 2. Crew plays The Spare Return for 2 and cancels that clause. Push Tessa to Wiring 3 and use the recorder for Privacy 2. Tessa has 1 effort and new Fatigue. Discard the cart and Reply as this attempt closes.
+1. **Approach.** Tessa leads. World spends a response on the cart, adding Hands 2. Crew plays The Spare Return for 2 and cancels that clause. Push Tessa to Wiring 3 and use the recorder for Privacy 2. Tessa has 1 effort and Fatigue. Discard the cart and Reply as this attempt closes.
 2. **Undertaking.** Devon leads. World spends a response and overdrives Archivist (1 Supply, 1 Strain) for Privacy 1. The recorder has been used. Devon contributes Memory 2, skips the push, and takes a failed attempt. Devon has 1 effort. The added Privacy clause expires. The retry still requires Memory 3.
 3. **Retry.** Push Devon to Memory 3. The Archivist has spent its use. Devon is tired with 0 effort. Stage clears.
 4. **Regroup.** Devon recovers 1 effort.
@@ -37,7 +37,7 @@ All tool uses, effort and unused responses below are **before Dawn**. Supplies a
 | C | 7–5 | Archive Key | 3/2 | both | Tessa 1, Devon 0, Nadia 1 | 2 |
 | D | 5–6 | Call the Club | 5/2 | trolley | Sam 0, Devon 0 | 1 |
 
-**Library finishes (A, C).** The crew takes the tape off the board. No Hold pays. The Archivist enters standby at Strain 2. Club concludes for zero; remove Bench and Audience. On Dawn 9 only the three background jobs remain. For these runs World reposts the Archivist to Weather Desk. In C, secretly assign the unbound cart there and reveal its destination; its next use adds Hands 1. A has no cart left. Tessa and Devon each start Day with 1 effort and old Fatigue; everyone else has 2. Supplies become 6/5.
+**Library finishes (A, C).** The crew takes the tape off the board. No Hold pays. The Archivist enters standby at Strain 2. Club concludes for zero; remove Bench and Audience. On Dawn 9 only the three background jobs remain. For these runs World reposts the Archivist to Weather Desk. In C, secretly assign the unbound cart there and reveal its destination; its next use adds Hands 1. A has no cart left. Tessa and Devon were fatigued and gained no effort, so Tessa starts Day with 1 and Devon with 0; everyone else has 2. Their Fatigue is gone. Supplies become 6/5.
 
 **Studio finishes (B, D).** Remove Bench and Audience. The tape pays its first Hold, survives and advances to IV at Dawn. In B the crew spent the tape’s Notes to inspect the cart, leaving 0 Notes. In D the crew kept it, leaving 1 Note. The fresh Archivist stays there at Strain 0. B's prepaid cart stays there with its identity known and Hands 2 intact; D's is discarded. Four jobs remain. All friends refresh to 2. Supplies become 8/6 in B and 8/5 in D. If the tape concludes later with that Hold paid, its residual World award is 1 before the income cap.
 

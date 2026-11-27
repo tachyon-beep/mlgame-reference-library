@@ -32,7 +32,7 @@ The One Who Stayed is a two-player card game. One seat plays six friends finishi
 - Divide with `rule`. Anything whose edge matters (a chip, a track cell, a token, an art window) takes `rule-strong`.
 - **World:** fill the header band with `world`, set it in `on-world`, and run a `stroke-bar` of `lantern` under it. **Crew:** leave the band open and run a `stroke-rule` of `crew` under it; set the ID and cost ring in `crew`. Backs are the seat colour edge to edge.
 - An outcome takes the colour of whoever scored. Secured is a `crew` stamp. Concluded is a `world` stamp. Salvaged is uncoloured and dashed. There is no green for success and no red for failure.
-- `tally` marks only what is live, due or breaking: new Fatigue, Strain 3, a score of 10. Never use it as an accent, and never put it on a `world` fill.
+- `tally` marks only what is live, due or breaking: Fatigue, Strain 3, a score of 10. Never use it as an accent, and never put it on a `world` fill.
 - `lantern` is a fill. For amber text on paper use `lantern-ink`.
 - The dial ramp is `dial-1` to `dial-5` with its numerals in `on-dial-1` to `on-dial-5`. It steps by lightness, darker with each position on Paper and brighter on After midnight. Use the ramp only for dial positions.
 - Two themes. **Paper** is the game as printed and the default. **After midnight** is for screens. In both, World inverts the ground: dark on Paper, lit on After midnight.

@@ -1,11 +1,11 @@
 /* @ds-bundle: {"format":4,"namespace":"TOWS","components":[{"name":"Glyph"},{"name":"Capability"},{"name":"Route"},{"name":"Dial"},{"name":"Stamp"},{"name":"Token"},{"name":"Track"},{"name":"Card"},{"name":"FriendCard"},{"name":"Piece"},{"name":"ProgrammePanel"},{"name":"PhaseStrip"},{"name":"Wordmark"},{"name":"Slugline"},{"name":"Callout"},{"name":"HostLine"},{"name":"Plate"},{"name":"Chapter"},{"name":"Prose"},{"name":"Endings"},{"name":"IndexList"}]} */
 (() => {
-  // ds/project/components/src/h.js
+  // components/src/h.js
   var h = (...args) => window.React.createElement(...args);
   var Fragment = /* @__PURE__ */ Symbol.for("react.fragment");
   var cx = (...parts) => parts.filter(Boolean).join(" ");
 
-  // ds/project/components/src/glyphs.js
+  // components/src/glyphs.js
   var star = (() => {
     const cx2 = 12, cy = 12.6, R = 10.2, r = 4.3, pts = [];
     for (let i = 0; i < 10; i++) {
@@ -172,7 +172,7 @@
     signal: { code: "Si", name: "Signal" }
   };
 
-  // ds/project/components/src/marks.jsx
+  // components/src/marks.jsx
   var ROMAN = ["", "I", "II", "III", "IV", "V", "VI"];
   var CODE_TO_KIND = Object.fromEntries(Object.entries(CAPS).map(([k, v]) => [v.code.toLowerCase(), k]));
   function capKind(kind) {
@@ -292,7 +292,7 @@
     return /* @__PURE__ */ h("span", { className: cx("tows-track", seat && "tows-track--" + seat, className), role: "img", "aria-label": (label ? label + ": " : "") + value + " of " + max }, label && /* @__PURE__ */ h("span", { className: "tows-track__label slug" }, label), /* @__PURE__ */ h("span", { className: "tows-track__cells" }, cells.map((n) => /* @__PURE__ */ h("span", { key: n, className: cx("tows-track__cell", "code", (mode === "fill" ? n <= value : n === value) && "is-on", alertFrom != null && n >= alertFrom && "is-alert") }, n))));
   }
 
-  // ds/project/components/src/cards.jsx
+  // components/src/cards.jsx
   var DECK = { crew: "People Who Pick Up", world: "Tonight on Channel 47" };
   var WHEN = { tool: "day", day: "day", "day plan": "day", attachment: "day", power: "day", reply: "night", plan: "night", "night plan": "night" };
   var WHAT = { day: "Plan", "day plan": "Plan", "night plan": "Plan" };
@@ -374,7 +374,7 @@
     const caps = parseClauses(capabilities);
     const pips = [];
     for (let i = 0; i < effortMax; i++) pips.push(i < effort);
-    return /* @__PURE__ */ h("article", { className: cx("tows-card", "tows-card--crew", "tows-friend", onTable && "is-on-table", grow && "can-grow", className), style: zoom(scale) }, /* @__PURE__ */ h(Band, { seat: "crew", id: "Friend", title: name, titleClass: "title-panel" }), /* @__PURE__ */ h("div", { className: "tows-card__type slug" }, /* @__PURE__ */ h("span", { className: "tows-card__what" }, ["Crew", ...tags].join(" · ")), /* @__PURE__ */ h("span", { className: "tows-card__tags" }, committed && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew" }, "At the job"), stunned && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "stun" }, "Stunned"), fatigue && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "fatigue", tone: fatigue === "new" ? "live" : "plain" }, fatigue === "new" ? "Fatigue · new" : "Fatigue · old"))), /* @__PURE__ */ h("div", { className: "tows-card__body" }, /* @__PURE__ */ h("div", { className: "tows-friend__caps" }, caps.map((c, i) => /* @__PURE__ */ h(Capability, { key: i, kind: c.kind, level: c.level, size: "lg", name: true, state: stunned ? "suppressed" : "plain" }))), /* @__PURE__ */ h("div", { className: "tows-friend__effort", role: "img", "aria-label": "Effort " + effort + " of " + effortMax }, /* @__PURE__ */ h("span", { className: "slug" }, "Effort"), pips.map((on, i) => /* @__PURE__ */ h("span", { key: i, className: cx("tows-pip", on && "is-on") })))), line2 && /* @__PURE__ */ h("p", { className: "tows-card__lore lore" }, line2), /* @__PURE__ */ h("footer", { className: "tows-card__foot slug" }, /* @__PURE__ */ h("span", null, "The six friends"), /* @__PURE__ */ h("span", null, revision)));
+    return /* @__PURE__ */ h("article", { className: cx("tows-card", "tows-card--crew", "tows-friend", onTable && "is-on-table", grow && "can-grow", className), style: zoom(scale) }, /* @__PURE__ */ h(Band, { seat: "crew", id: "Friend", title: name, titleClass: "title-panel" }), /* @__PURE__ */ h("div", { className: "tows-card__type slug" }, /* @__PURE__ */ h("span", { className: "tows-card__what" }, ["Crew", ...tags].join(" · ")), /* @__PURE__ */ h("span", { className: "tows-card__tags" }, committed && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew" }, "At the job"), stunned && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "stun" }, "Stunned"), fatigue && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "fatigue", tone: "live" }, "Fatigue"))), /* @__PURE__ */ h("div", { className: "tows-card__body" }, /* @__PURE__ */ h("div", { className: "tows-friend__caps" }, caps.map((c, i) => /* @__PURE__ */ h(Capability, { key: i, kind: c.kind, level: c.level, size: "lg", name: true, state: stunned ? "suppressed" : "plain" }))), /* @__PURE__ */ h("div", { className: "tows-friend__effort", role: "img", "aria-label": "Effort " + effort + " of " + effortMax }, /* @__PURE__ */ h("span", { className: "slug" }, "Effort"), pips.map((on, i) => /* @__PURE__ */ h("span", { key: i, className: cx("tows-pip", on && "is-on") })))), line2 && /* @__PURE__ */ h("p", { className: "tows-card__lore lore" }, line2), /* @__PURE__ */ h("footer", { className: "tows-card__foot slug" }, /* @__PURE__ */ h("span", null, "The six friends"), /* @__PURE__ */ h("span", null, revision)));
   }
   var KIND = { power: "Power", specialist: "Specialist", holding: "Holding", helper: "Helper" };
   function Piece({
@@ -448,7 +448,7 @@
     })), (arrivals || reward) && /* @__PURE__ */ h("footer", { className: "tows-panel__foot cell" }, arrivals && /* @__PURE__ */ h("span", null, /* @__PURE__ */ h("b", { className: "slug" }, "Arrivals"), arrivals), reward && /* @__PURE__ */ h("span", null, /* @__PURE__ */ h("b", { className: "slug" }, "Reward"), reward)));
   }
 
-  // ds/project/components/src/table.jsx
+  // components/src/table.jsx
   var PHASES = ["dawn", "day", "dusk", "night", "aftermath"];
   var LABEL = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night", aftermath: "Aftermath" };
   function PhaseStrip({ phase = "dawn", cycle, of = 10, first, className }) {
@@ -457,7 +457,7 @@
     return /* @__PURE__ */ h("div", { className: cx("tows-phases", className), role: "group", "aria-label": "Phase: " + LABEL[phase] + (cycle != null ? ", cycle " + cycle + " of " + of : "") }, /* @__PURE__ */ h("ol", { className: "tows-phases__list" }, PHASES.map((p, i) => /* @__PURE__ */ h("li", { key: p, className: cx("tows-phases__item", "slug", i < at && "is-past", i === at && "is-current"), "aria-current": i === at ? "step" : void 0 }, /* @__PURE__ */ h(Glyph, { name: p, size: 14 }), /* @__PURE__ */ h("span", null, LABEL[p])))), (cycle != null || lead) && /* @__PURE__ */ h("div", { className: "tows-phases__meta slug" }, cycle != null && /* @__PURE__ */ h("span", null, "Cycle ", /* @__PURE__ */ h("b", { className: "code" }, cycle), " / ", of), lead && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: lead, glyph: lead }, lead === "world" ? "World first" : "Crew first")));
   }
 
-  // ds/project/components/src/book.jsx
+  // components/src/book.jsx
   function Wordmark({ size = 72, layout = "pair", ghost = true, tone = "ink", as: Tag = "span", className }) {
     const off = Math.max(1, Math.round(size / 18));
     const stayed = /* @__PURE__ */ h("span", { className: "tows-wordmark__stayed", style: ghost ? { textShadow: off + "px " + off + "px 0 var(--lantern)" } : void 0 }, "Stayed");
@@ -528,7 +528,7 @@
     }));
   }
 
-  // ds/project/components/src/index.jsx
+  // components/src/index.jsx
   var api = {
     Glyph,
     Capability,

@@ -25,7 +25,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Due | At the final printed position. Capture due programs before removing them. | Aftermath |
 | Effort | A friend's available capacity to act. Reserve the leader's effort at declaration and pay it at allocation unless the attempt is Prevented. | Night |
 | External slot | One carried item or one eligible contribution Reply per attempt. Some Replies reserve the slot. | RD-5 |
-| Fatigue | Prevents pushing and ordinarily caps recovered effort at 1. New becomes old at Dawn; old clears at cycle close. | RD-6 |
+| Fatigue | Prevents pushing, caps Regroup at 1 effort and stops Dawn from restoring effort. Clears at Dawn. | RD-6 |
 | Fleeting | A paid intervention or committed contribution consumes the piece. Remove it at attempt close even after cancellation or suppression. | Terms |
 | Hold | One possible World income payment on a live program at or past its Hold mark. Mark it only when paid. | Aftermath |
 | Holding | A place or relationship that permits a paid Hire. Receiving one gives the seat a future action. | Day |
@@ -35,7 +35,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Overrun | Six cues used with stages outstanding. Record a World point, fatigue the party and remove carried helpers. | RD-4 |
 | Potent | A figure's printed +1 addition or raise uses its highest Potent rating, capped at level 3. | RD-12 |
 | Prepared | A prepaid Night Plan. Its marker and location are public. Unbound Plans await placement. | Day |
-| Push | Once in an attempt, take new Fatigue on a fresh contributing friend for +1 to their contribution. | Night |
+| Push | Once in an attempt, take Fatigue on a fresh contributing friend for +1 to their contribution. | Night |
 | Recovery | After a departure, next Dawn's arrivals precede World standby assignments and secret destinations for unbound Plans. | Recovery procedure |
 | Regroup | Spend a cue to restore 1 effort to one committed friend within their cap. | Night |
 | Reply | The crew's opportunity after the World acts or passes. Check the card's printed window before paying. | Night |
@@ -47,4 +47,4 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Suppression | The paid contribution counts as zero at the check. Its costs and commitment events stand. | RD-5 |
 | Tight | Only the starred route of each stage remains open unless a seal overrides it. | RD-2 |
 | Unbound | A prepared Plan awaiting assignment. Its prepayment and known identity survive. | Aftermath |
-| Withdraw | Give one party member new Fatigue and end this Night. Previously recorded concessions stand. | Night |
+| Withdraw | Give one party member Fatigue and end this Night. Previously recorded concessions stand. | Night |
