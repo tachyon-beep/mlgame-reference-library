@@ -319,6 +319,8 @@ A Situation's position changes only by:
 
 A Situation never moves beyond its final position or below I, and a move is only legal if the position actually changes. Reaching a position scores nothing by itself.
 
+The shared engine names the two moves. To **Advance** is to move forward one position, bringing that position's arrivals; Dawn drift advances every survivor. To **Rewind** is to move back one position, bringing nothing at once; Steer and a breaking power rewind.
+
 > **The World never pushes a Situation forward** (restated once here as the controlling rule). No World effect moves a Situation forward. A Situation advances only through Dawn drift or through the Troupe *choosing* to accept the bargain on *Shelter on Their Terms*.
 >
 > **Steer is a daily Day choice.** It costs one Day action and a base price of 1 Supply to move one live Situation above I back one position. The World may Steer only once across the whole board each Day. The same Situation may be Steered again on a later Day. Pay any applicable Cheap/Costly modifiers from the state before movement, then move it. Dawn resets the World's daily allowance. Power breaks and other printed movement do not spend it.
@@ -1054,8 +1056,10 @@ A **keyword** (also called a tag) is a word printed on a card or a reference car
 | **Attach** | This permanent enters on its printed legal host and follows that host. See Attached permanents below. |
 | **Anchor** | A creature's printed weak point. A clean anchor breaks a power with Strain without moving its Situation, or removes a specialist. An earlier Drive break resolves normally; chapter 7 explains continuing that anchor attempt. |
 | **Magus, Crime, factions, domains and details** | Printed words other cards may name. They give no unprinted ability. Magic capability alone does not mean Magus. A detail does not imply its parent domain. |
-| **Arcane / Engineering** | The current panel gives this word to its Situation; only cards that name it care. Engineering appears only in the optional Advanced Situations module (not included in this release), not the base pool. |
+| **Arcane / Engineering** | The current panel gives this word to its Situation; only cards that name it care. Arcane is this game's signature tag in the shared engine. Engineering appears only in the optional Advanced Situations module (not included in this release), not the base pool. |
 | **Spell** | Invoking this Plan records a Cast. Preparing it does not. |
+| **Home** | "Home: …" applies only at a Situation of the piece's own faction. A Troupe card names the faction it is Home at. No card in this release uses it. |
+| **Rerun** | After this Plan resolves, return it face up and sideways to its Situation as a prepared Plan with known identity. It can't be reclaimed, and it is discarded when it next resolves or its Situation departs. No card in this release uses it. |
 | **Stunned / Fatigued** | Stun ends at Dawn. Fatigue limits that Dawn's effort and then ends. See chapters 5–6. |
 
 **Grog keywords.** A grog profile prints **zero or one keyword**: for example Ethereal, Potent 2, Cheap 1, Crime or Magus. Bound for World grogs and Fragile for Troupe grogs are their ordinary lifecycle rules, not extra printed keywords. An attached permanent can add its printed effect without changing the grog profile's keyword count.

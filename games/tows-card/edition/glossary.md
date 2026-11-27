@@ -4,6 +4,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 
 | Term | Meaning in Bellweather | Rule |
 |---|---|---|
+| Advance | Move a live program forward one position with its arrivals, stopping at final. Only Dawn, or a choice the crew accepts, advances a program. | Terms |
 | Allocation | The sources and boost the crew pays for on an attempt. If the requirements change after allocation, keep the same sources and boost. | Night |
 | Anchor | The printed weak point of a face-up World power or specialist. A clean anchor breaks a power or removes a specialist. | RD-7 |
 | Arrival | A free local placement when a program advances into the listed position. A backward move can set up the same arrival on a later forward crossing. | Dawn |
@@ -25,10 +26,12 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Due | At the final printed position. Capture due programs before removing them. | Aftermath |
 | Effort | A friend's available capacity to act. Reserve the leader's effort at declaration and pay it at allocation unless the attempt is Prevented. | Night |
 | External slot | One carried item or one eligible contribution Reply per attempt. Some Replies reserve the slot. | RD-5 |
+| Familiar | A program is Familiar at and after the position its header marks. "At a Familiar program" effects apply only there. A piece printed Familiar is the station itself; the word has no rule. | Terms |
 | Fatigue | Prevents pushing, caps Regroup at 1 effort and stops Dawn from restoring effort. Clears at Dawn. | RD-6 |
 | Fleeting | A paid intervention or committed contribution consumes the piece. Remove it at attempt close even after cancellation or suppression. | Terms |
 | Hold | One possible World income payment on a live program at or past its Hold mark. Mark it only when paid. | Aftermath |
 | Holding | A place or relationship that permits a paid Hire. Receiving one gives the seat a future action. | Day |
+| Home | "Home: …" applies only at a program of the piece's own faction. A crew card names its faction. | Terms |
 | Intervention | One eligible World response to a declared Challenge or anchor attempt. | Night |
 | Negate / Prevent | Negate ends an attempt after allocation. Prevent ends it before allocation and releases the leader's reserved effort. | RD-5 |
 | Notes | Local crew information counters. Spend one in a reveal window to learn a hidden identity at that program. | RD-9 |
@@ -39,6 +42,8 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Recovery | After a departure, next Dawn's arrivals precede World standby assignments and secret destinations for unbound Plans. | Recovery procedure |
 | Regroup | Spend a cue to restore 1 effort to one committed friend within their cap. | Night |
 | Reply | The crew's opportunity after the World acts or passes. Check the card's printed window before paying. | Night |
+| Rerun | The Plan returns face up and sideways to its program after resolving, can't be Reclaimed, and is discarded when it next resolves. | Terms |
+| Rewind | Move a live program above I back one position. Nothing arrives; the arrival comes again on the next forward crossing. Steer is a paid Rewind. | Terms |
 | Salvage / Secure | Clearing Securing completes the job. Any concession makes it a Salvage. A Secure earns the printed award, seal bonuses and any crew reward. | Aftermath |
 | Seal | A Day commitment that fixes which route remains open on one stage and adds one to its Secure award. | RD-2 |
 | Signal reserve | Crew resource spent to add one to a friend's Signal contribution. | Night |
