@@ -680,7 +680,7 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 
 ### Desks, card factions and World fixtures
 
-The cards print eight factions, F1 to F8, because faction matters in play: Home and other card effects check it. Each belongs to one desk: F1 Archive and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7 to the Host. A program card also prints the desk its story belongs to, which can differ from its faction. The World player's Fixtures are further faces of the same desks. The Host has one card of its own, X01, and appears in W34; otherwise it is the story's voice.
+The cards print eight factions, F1 to F8, because faction matters in play: Home and other card effects check it. Each belongs to one desk: F1 Archive and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7 to the Host. A program card prints its desk with its faction number. The World player's Fixtures are further faces of the same desks. The Host has one card of its own, X01, and appears in W34; otherwise it is the story's voice.
 
 | Desk | Fixture | Who or what it is |
 | --- | --- | --- |

@@ -13,7 +13,7 @@ Use labeled counters for these people and places. Multiple counters can share a 
 | Travis | Privacy 2, Wiring 1 | “I could hear you clear down by the stairs. Want me to cut that speaker?” |
 | Mara | Signal 2, Memory 1 | “Would you leave it right there? I’d like to hear this part by myself.” |
 
-Each has printed effort 3. Mara is a crew fixture. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
+Each has printed effort 3. The Host said Mara's name first, and she called the others the next morning; the six of them came back together. All six belong to the crew, have no anchors and start at home, and none of them gives the World an intervention.
 
 ## Fixtures
 
