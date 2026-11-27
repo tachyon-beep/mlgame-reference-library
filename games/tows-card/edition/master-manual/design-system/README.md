@@ -9,7 +9,7 @@ The One Who Stayed is a two-player card game. One seat plays six friends finishi
 
 ## Voice
 
-- Write the way the town talks: plain, present tense, concrete. A person does a small thing with their hands. *“Tessa labels every lead at both ends.”*
+- Write the way the town talks: plain, present tense, concrete. A person does a small thing with their hands. *“Heather labels every lead at both ends.”*
 - The Host is warm and never threatens. It offers; the person asked decides. *“Hello, Mara. We left the kitchen light on for you. You don’t have to tell us where you’ve been.”* Set anything the Host says in `host`.
 - The World is not a villain. Write no menace, gore or jump scares. The unease is an ordinary room where somebody else has already decided for you.
 - The station does real good, and that is why it can ask for more. Give every desk a reason a fair person would accept: a full slot, an answered call, a warning that reached someone.

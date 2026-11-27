@@ -41,7 +41,7 @@ const dir = read("directory.md");
 const section = (title) => dir.split(/^## /m).find((b) => b.startsWith(title)) || "";
 const rows = (text, re) => text.split("\n").filter((l) => re.test(l)).map(cells);
 
-const friends = rows(section("The six friends"), /^\| (Tessa|Devon|Nadia|Sam|Eli|Mara) \|/).map(([name, caps, flavour]) => ({
+const friends = rows(section("The six friends"), /^\| (Heather|Devon|Nadia|Sam|Travis|Mara) \|/).map(([name, caps, flavour]) => ({
   id: "F-" + name.toUpperCase(), name, caps: clean(caps), text: clean(flavour), effort: 2, power: name === "Mara",
 }));
 

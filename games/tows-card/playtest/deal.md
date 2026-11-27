@@ -29,16 +29,16 @@ First Dawn gives 8 Supplies each, 2 effort per friend, C19 and W05. The opening 
 | Prepare W19 at P25 (1). | Play C28 (2), make H16. |
 | Introduce P09 over P19 (1). P09 enters at I and gains temporary H05. | Draw C15. |
 
-At Dusk both seats have 2 Supplies. No hand trim. Crew takes Tessa, Devon and Sam to P25 I with C19. Channel gets three responses.
+At Dusk both seats have 2 Supplies. No hand trim. Crew takes Heather, Devon and Sam to P25 I with C19. Channel gets three responses.
 
 | Cue | Attempt and outcome |
 |---|---|
 | 1 | Approach A, Devon leads. Channel invokes prepaid W12 because the route includes Wiring. Devon pays effort and commits no contribution. Negate ends the attempt. |
-| 2 | Retry Approach A with Tessa leading. Prepaid W19 stops the ready Devon from assisting. Crew replies C14 (1), now eligible after Negate. Tessa contributes Wiring 2 and C14 Memory 2. Clear. |
+| 2 | Retry Approach A with Heather leading. Prepaid W19 stops the ready Devon from assisting. Crew replies C14 (1), now eligible after Negate. Heather contributes Wiring 2 and C14 Memory 2. Clear. |
 | 3 | Undertaking A. Channel Overdrives W05 (1 Supply, to Strain 1), raising Voice 1 to 2. Devon supplies Memory 2, Sam Voice 2. Clear. |
-| 4 | Securing B. Sam supplies Voice 2, Tessa Wiring 2. Clear and Secure for 1. |
+| 4 | Securing B. Sam supplies Voice 2, Heather Wiring 2. Clear and Secure for 1. |
 
-The three responses were used. P25 departs, W05 goes to standby and recovery is due. No Hold pays. P08 uses its funding marker and gives Channel 2 Supplies. Score **1–0**. Effort in friend-sheet order Tessa, Devon, Nadia, Sam, Eli, Mara ends at **0, 0, 1, 0, 2, 2**. Supplies end at **1 / 3**. Crew holds C29 C07 C27 C15, Channel W02 W29 W06. Discards so far are C28 C14 and W12 W19 respectively.
+The three responses were used. P25 departs, W05 goes to standby and recovery is due. No Hold pays. P08 uses its funding marker and gives Channel 2 Supplies. Score **1–0**. Effort in friend-sheet order Heather, Devon, Nadia, Sam, Travis, Mara ends at **0, 0, 1, 0, 2, 2**. Supplies end at **1 / 3**. Crew holds C29 C07 C27 C15, Channel W02 W29 W06. Discards so far are C28 C14 and W12 W19 respectively.
 
 ## Cycle 2
 
@@ -51,12 +51,12 @@ Dawn drifts to P04 II, P18 III, P08 IV, P13 III and P09 II. Five are live, so no
 | Hire from H14 (1). | Prepare W08 at P09 (2). |
 | Draw C25. | Hire an F3 helper at P09 from H05 (1). |
 
-At Dusk Supplies are **1 / 1**. No trim. Crew takes Tessa, Mara and Devon to P09 II, with C19 and the H14 helper. The H16 helper waits. Channel threatens alternate routes by raising one of their clauses or adding a new one.
+At Dusk Supplies are **1 / 1**. No trim. Crew takes Heather, Mara and Devon to P09 II, with C19 and the H14 helper. The H16 helper waits. Channel threatens alternate routes by raising one of their clauses or adding a new one.
 
 | Cue | Attempt and outcome |
 |---|---|
-| 1 | Approach B. Channel spends 1 Supply and one response on the F3 helper, raising Privacy 1 to 2. Crew has 1 Supply, so C07 costs too much. C19 and the affordable C25 each provide only Privacy 1 and compete for the external slot. Tessa pays effort, allocates no sources and fails. |
-| 2 | Retry Approach B. Tessa supplies Wiring 2, C19 Privacy 1. Clear. |
+| 1 | Approach B. Channel spends 1 Supply and one response on the F3 helper, raising Privacy 1 to 2. Crew has 1 Supply, so C07 costs too much. C19 and the affordable C25 each provide only Privacy 1 and compete for the external slot. Heather pays effort, allocates no sources and fails. |
+| 2 | Retry Approach B. Heather supplies Wiring 2, C19 Privacy 1. Clear. |
 | 3 | Undertaking A. Prepaid W10 records a Channel transmission and suppresses any Signal contribution at the transmission step. Mara pays effort and allocates no sources. Fail. |
 | 4 | Retry Undertaking A. Mara spends 1 from the signal reserve to provide Signal 3. Devon provides Memory 2. The base transmission occurs. Clear. |
 | 5 | Securing A. Prepaid W08 adds Voice 1. Only Devon has effort. C25 could cover Voice, but it competes with the H14 helper for the one external slot. Either way a clause would remain uncovered. A retry would require both Regroup and another Challenge. Devon contributes Memory 2 and the H14 helper Hands 1. Crew concedes Voice, recording 1 Channel point, and Salvages P09. |
@@ -74,11 +74,11 @@ Dawn drifts to P04 III, P18 IV and P13 IV. Channel refills P19 I then P07 I. P19
 | Draw W25. | Spend that Note at the start of the turn to reveal W31, then Draw C06. |
 | Gain 2 Supplies. | Gain 2 Supplies. |
 
-At Dusk Supplies are **4 / 3**. No trim. Crew takes Tessa, Devon and Sam to P07 I with both hired helpers.
+At Dusk Supplies are **4 / 3**. No trim. Crew takes Heather, Devon and Sam to P07 I with both hired helpers.
 
 | Cue | Attempt and outcome |
 |---|---|
-| 1 | Approach A. Tessa supplies Wiring 2; C07 replies with Privacy 2 (2 Supplies). Clear. |
+| 1 | Approach A. Heather supplies Wiring 2; C07 replies with Privacy 2 (2 Supplies). Clear. |
 | 2 | Undertaking A. S02 raises Memory 2 to 3 (1 Supply, one response). Devon pushes for Memory 3, taking Fatigue, and Sam assists for Voice 2. Clear. |
 | 3 | Securing B. Prepaid W31 names Voice. Crew chooses to give Channel 1 Supply at resolution. Sam Voice 2 and Devon Memory 2 clear it. Secure for 2. |
 
@@ -95,19 +95,19 @@ Dawn drifts P04 IV, P19 II, P01 II. Channel refills P26 I and P30 I, giving them
 | Deploy C06 (0, discounted by C20). | Draw W13. |
 | Draw C16. | Play W27 for 3 Supplies. |
 
-At Dusk Supplies are **5 / 5**. No trim. Crew takes Eli, Tessa and Nadia to P30 I with H16's helper and C20.
+At Dusk Supplies are **5 / 5**. No trim. Crew takes Travis, Heather and Nadia to P30 I with H16's helper and C20.
 
 | Cue | Attempt and outcome |
 |---|---|
-| 1 | Approach B. Channel activates the F6 helper (1 Supply, one response). Potent 2 raises Privacy 2 to the cap of 3. Eli pushes for Privacy 3, Tessa supplies Wiring 2. Clear. |
-| 2 | Undertaking B. S03 raises Hands 2 to 3 (0 Supplies with W25, one response). Nadia pushes for Hands 3, Eli provides Wiring 1. Clear. |
-| 3 | Securing A. S02 raises Memory 1 to 2 (1 Supply, one response). Tessa covers Wiring 2 and H16's enhanced helper provides Memory 2. Clear and Secure for 3. |
+| 1 | Approach B. Channel activates the F6 helper (1 Supply, one response). Potent 2 raises Privacy 2 to the cap of 3. Travis pushes for Privacy 3, Heather supplies Wiring 2. Clear. |
+| 2 | Undertaking B. S03 raises Hands 2 to 3 (0 Supplies with W25, one response). Nadia pushes for Hands 3, Travis provides Wiring 1. Clear. |
+| 3 | Securing A. S02 raises Memory 1 to 2 (1 Supply, one response). Heather covers Wiring 2 and H16's enhanced helper provides Memory 2. Clear and Secure for 3. |
 
-P30 departs. Discard W06 and W25, remove the F6 helper and send S02 and S03 to standby. P04 concludes for 0 after its paid Hold; W02 is still in hand, and the two F2 helpers end. All three responses were spent. Score **6–5**. Effort **0, 0, 1, 2, 0, 2**. Eli and Nadia have Fatigue. Supplies **5 / 3**. Crew holds C15 C25 C12 C13 C16, Channel W02 W29 W13. New discards C27 and W27 W06 W25.
+P30 departs. Discard W06 and W25, remove the F6 helper and send S02 and S03 to standby. P04 concludes for 0 after its paid Hold; W02 is still in hand, and the two F2 helpers end. All three responses were spent. Score **6–5**. Effort **0, 0, 1, 2, 0, 2**. Travis and Nadia have Fatigue. Supplies **5 / 3**. Crew holds C15 C25 C12 C13 C16, Channel W02 W29 W13. New discards C27 and W27 W06 W25.
 
 ## Cycle 5
 
-Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a power token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Eli and Nadia are fatigued and gain no effort: Eli stays at 0 and Nadia at 1. Then their Fatigue clears. Supplies **8 / 6**.
+Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a power token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Travis and Nadia are fatigued and gain no effort: Travis stays at 0 and Nadia at 1. Then their Fatigue clears. Supplies **8 / 6**.
 
 | Channel first | Crew |
 |---|---|
@@ -137,7 +137,7 @@ Dawn drifts P19 and P01 to IV, P26 to III and P02 to II. Refill P17 I. P19's X04
 | Rest Nadia (1), restoring effort to 2. | Prepare W10 at P01 (2). |
 | Draw C05. | Gain 2 Supplies. |
 
-At Dusk Supplies are **4 / 4**. Crew discards C15, leaving seven cards. Crew takes Devon, Nadia and Tessa to P02 II with H16's helper and C03. Approach B avoids W02's Privacy suppression, and the crew accepts the cost of pushing Nadia to Hands 3.
+At Dusk Supplies are **4 / 4**. Crew discards C15, leaving seven cards. Crew takes Devon, Nadia and Heather to P02 II with H16's helper and C03. Approach B avoids W02's Privacy suppression, and the crew accepts the cost of pushing Nadia to Hands 3.
 
 | Cue | Attempt and outcome |
 |---|---|

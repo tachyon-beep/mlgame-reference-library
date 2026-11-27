@@ -2,7 +2,7 @@
 
 ### C01
 
-Tessa winds the short cables round two fingers. She runs the long one behind the tape player. The program can keep going while she works.
+Heather winds the short cables round two fingers. She runs the long one behind the tape player. The program can keep going while she works.
 
 ### C02
 
@@ -10,11 +10,11 @@ Devon’s episode index falls open at the entry for the little paper window. He�
 
 ### C03
 
-Eli unplugs the cable that carries sound back to the studio. The recorder keeps running on its battery. In the next room the needle on the sound meter stays still.
+Travis unplugs the cable that carries sound back to the studio. The recorder keeps running on its battery. In the next room the needle on the sound meter stays still.
 
 ### C04
 
-Nadia turns the trolley handles sideways at the narrow door. The tape deck can go through with its boxes.
+Nadia turns the cart handles sideways at the narrow door. The tape deck can go through with its boxes.
 
 ### C05
 
@@ -22,7 +22,7 @@ The screen out in the corridor has gone quiet. Switch on the little receiver and
 
 ### C06
 
-Tessa labels every lead at both ends. Years later somebody kneeling under the desk can still tell which machine made the copy.
+Heather labels every lead at both ends. Years later somebody kneeling under the desk can still tell which machine made the copy.
 
 ### C07
 
@@ -98,7 +98,7 @@ The bus is still a few minutes off. A tired friend puts both hands round the cup
 
 ### C25
 
-Kit meets you at the back door and can find a quiet corner or call through to the person you need. You can say which without explaining why.
+Dale meets you at the back door and can find a quiet corner or call through to the person you need. You can say which without explaining why.
 
 ### C26
 
@@ -118,7 +118,7 @@ At a place that already knows you, someone puts down their own work. “Show me 
 
 ### W01
 
-The red light comes on and somebody at the desk wants proof of what’s going out. Tessa can trace the circuit if someone remembers the cue.
+The red light comes on and somebody at the desk wants proof of what’s going out. Heather can trace the circuit if someone remembers the cue.
 
 ### W02
 
@@ -150,7 +150,7 @@ Booking has agreed a lower rate with the people it calls in to help. The sponsor
 
 ### W09
 
-The booth rings. It needs the friend waiting beside you, or the kit you set down. A voice says, “Keep them there for us.”
+The booth calls. It needs the friend waiting beside you, or the kit you set down. A voice says, “Keep them there for us.”
 
 ### W10
 
@@ -266,7 +266,7 @@ The usher holds a place in the row. “Tell me who you’ve come to see, so I ca
 
 ### S02
 
-Archive has found another reel with the same date. What else do you remember about the one you need?
+A library volunteer has found another reel with the same date. The Archive would like to know what else you remember about the one you need.
 
 ### S03
 
@@ -274,11 +274,11 @@ The booked crew needs the cables coiled before the cart moves. The wrangler sets
 
 ### S04
 
-The cataloger can place a clip in the overnight log. When the room rings with it, they may want the frequency written down too.
+A volunteer at the library can place a clip in the overnight log. When the room rings with it, they may want the frequency written down too.
 
 ### S05
 
-Before closing the announcer asks for the last words again, or for the title exactly as it was given.
+He read the farm report on the radio for thirty years. Before sign-off he asks for the last words again, or for the title exactly as it was given.
 
 ### S06
 
@@ -286,35 +286,35 @@ The club secretary has the members’ list and a pencil poised over the margin. 
 
 ### S07
 
-The lines supervisor wants the connection checked all the way back to the socket. The green lamp is only one end of the run.
+He strung phone line across the Basin until the company left. He wants the connection checked all the way back to the socket. The green lamp is only one end of the run.
 
 ### S08
 
-Accounts rings in the middle of the work. By the time they hang up there’s one less supply in the crew’s tin.
+The sponsor’s bookkeeper calls in the middle of the work. By the time she hangs up there’s one less supply in the crew’s tin.
 
 ### S09
 
-The night porter eases the workroom door shut. The next visitor can see the shelves from here if the inner blind stays up.
+The library’s custodian eases the workroom door shut. The next visitor can see the shelves from here if the inner blind stays up.
 
 ### S10
 
-The projectionist can see the closing frames on the studio screen. “Could someone switch on a set and tell me what got through?”
+He ran the drive-in until it closed. From the booth he can see the closing frames on the studio screen. “Could someone switch on a set and tell me what got through?”
 
 ### S11
 
-The inspector holds one piece of kit or one accompanying helper at the sign-in desk while the rest of the crew gets started.
+The volunteer fire marshal was asked to look things over. He holds one piece of gear or one accompanying helper at the sign-in desk while the rest of the crew gets started.
 
 ### S12
 
-There are two jobs on the floor. The observer calls attention to the assistant just as they start one, leaving them to find some other way to help.
+There are two jobs on the floor. Somebody who came to watch points out the assistant just as they start one, leaving them to find some other way to help.
 
 ### S13
 
-The steward keeps a path clear for the equipment. Every load already going through the door now has to go the long way round.
+Someone agreed to mind the door tonight, and keeps a path clear for the equipment. Every load already going through the door now has to go the long way round.
 
 ### S14
 
-The copywriter crosses out one small request and pencils in a harder one. Someone in the booth remembers the words they agreed to use.
+The man who sells ads for the weekly paper crosses out one small request and pencils in a harder one. Someone in the booth remembers the words they agreed to use.
 
 ### S15
 
@@ -322,11 +322,11 @@ The transfer librarian wants either a closer check on who can listen or a better
 
 ### S16
 
-The relief director eyes two cues on the running sheet, crosses out their timings and writes each one in the other’s place.
+The high school drama teacher said she’d look over the running sheet. She eyes two cues, crosses out their timings and writes each one in the other’s place.
 
 ### H01
 
-Applicants at the booking counter can read the timetable for themselves. The Booking sheet is already open at the right hour. “Which one did they promise you?”
+The TV shop owner copied this week’s listings into his window when Booking called. At the Booking Counter his sheet is already open at the right hour. “Which one did they promise you?”
 
 ### H02
 
@@ -338,11 +338,11 @@ From the Studio Bench the Audience can see exactly where a demonstration gets ha
 
 ### H04
 
-The Overnight Phone Room keeps a log for the morning shift. Its Night Operator can ask for a detail while the caller is still there.
+The Overnight Phone Room keeps a log for the morning shift. A Phone Volunteer who can’t sleep anyway can ask for a detail while the caller is still there.
 
 ### H05
 
-Engineering keeps tested equipment in the Cable Shed. A Rigger checks the work already on the sheet against what’s actually installed.
+Engineering keeps tested equipment in the Cable Shed. As a favor, an Off-Duty Electrician checks the work already on the sheet against what’s actually installed.
 
 ### H06
 
@@ -354,7 +354,7 @@ The Advertising Office keeps the receipts. Its Collector takes an outstanding cl
 
 ### H08
 
-Correspondence waits in trays at the Standards Office. A reply slip follows one question back to the stage where it arose.
+Viewers’ letters wait in trays at the Standards Office. One Letter Writer wants a reply, and her question follows the job back to the stage where it arose.
 
 ### H09
 
@@ -370,15 +370,15 @@ The Warm-Up Studio keeps viewers close enough to hear the next cue. Its Warm-Up 
 
 ### H12
 
-The Billing Department keeps what was said beside what was charged. It wants either the words spoken clearly or a fuller account of what people remember.
+The Billing Department keeps what was said beside what was charged. The Church Treasurer agreed to check the figures, and wants either the words spoken clearly or a fuller account of what people remember.
 
 ### H13
 
-The rigging gang have the ropes and the people for a heavy lift. The foreman puts a finger on a job already on the sheet. “We’ll need everybody for that one.”
+The volunteer fire crew have the ropes and the people for a heavy lift. The chief puts a finger on a job already on the sheet. “We’ll need everybody for that one.”
 
 ### H14
 
-Nadia knows who still has a key to the loading door. The rota gives you someone to ask, and a Porter you hire can take one end of the load.
+Nadia knows who still has a key to the loading door. The roster gives you someone to ask, and a Porter you hire can take one end of the load.
 
 ### H15
 
@@ -402,15 +402,15 @@ The clinic has a Waiting Room for people between buses. Its Receptionist knows h
 
 ### H20
 
-The Unlisted Stop gives the crew a dispatch contact. Hire the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is suppressed or the attempt is Negated. At the morning rota meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
+The Unlisted Stop gives the crew a dispatch contact. Hire the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is suppressed or the attempt is Negated. At the morning staff meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
 
 ### H21
 
-The Community Noticeboard gives a meeting a time and a place. Hire the Meeting Chair to put its agreed words to the desk.
+The Community Bulletin Board gives a meeting a time and a place. Hire the Meeting Chair to put its agreed words to the desk.
 
 ### H22
 
-Someone leaves the After-Hours Receiver on long after closedown. The Night Listener can tune in when an ordinary monitor has gone quiet.
+Someone leaves the After-Hours Receiver on long after sign-off. The Night Listener can tune in when an ordinary monitor has gone quiet.
 
 ### H23
 
@@ -418,7 +418,7 @@ A staffed repair bench takes equipment while you wait. Its Bench Technician can 
 
 ### H24
 
-The Service Entrance has a quieter way in and a second set of connections. The Building Porter can help with whichever one the job needs.
+The Service Entrance has a quieter way in and a second set of connections. The Building Custodian can help with whichever one the job needs.
 
 ### H25
 

@@ -20,10 +20,10 @@ The Bellweather art library: 26 paintings by The One Who Stayed project. Use the
 - `plate-16-the-usual-seats.jpg` — Plate 16, The usual seats. Bellweather study 12. CC BY 4.0.
 - `plate-17-crates-for-the-evening.jpg` — Plate 17, Crates for the evening. Bellweather study 13. CC BY 4.0.
 - `plate-18-the-coat-over-his-arm.jpg` — Plate 18, The coat over his arm. Bellweather study 14. CC BY 4.0.
-- `plate-19-did-you-see-our-lad.jpg` — Plate 19, Did you see our lad?. Bellweather study 15. CC BY 4.0.
+- `plate-19-did-you-see-our-lad.jpg` — Plate 19, Did you see our boy?. Bellweather study 15. CC BY 4.0.
 - `plate-20-the-last-address.jpg` — Plate 20, The last address. Bellweather study 16. CC BY 4.0.
 - `plate-21-up-for-the-goodnight.jpg` — Plate 21, Up for the goodnight. Bellweather study 17. CC BY 4.0.
-- `plate-22-before-she-rings-back.jpg` — Plate 22, Before she rings back. Bellweather study 18. CC BY 4.0.
+- `plate-22-before-she-rings-back.jpg` — Plate 22, Before she calls back. Bellweather study 18. CC BY 4.0.
 - `plate-23-same-closing-credits.jpg` — Plate 23, Same closing credits. Bellweather study 19. CC BY 4.0.
 - `plate-24-room-if-you-shift-the-shopping.jpg` — Plate 24, Room if you shift the shopping. Bellweather study 20. CC BY 4.0.
 - `plate-25-episode-two.jpg` — Plate 25, Episode two. Bellweather study 21. CC BY 4.0.

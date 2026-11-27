@@ -6,13 +6,13 @@ Each position below is set up to practice one rule. Put out the named pieces and
 
 Put The Last Clean Copy (P02) at II during a World Day turn. Spend one action and no Supplies to seal Securing A. Both Securing routes are open at II, so closing A is legal. Mark the A route on that stage. At the next Dawn the program advances to III. Now Securing B, Privacy 2 and Signal 1, is the only route open for that stage even though the printed panel normally closes B at III. Approach and Undertaking still use their printed tight routes.
 
-At Dusk take fresh Tessa, Devon and Eli, with the Isolated Recorder (C03) and one Late-Band Receiver (C05) deployed and carried. Start each friend at 2 effort.
+At Dusk take fresh Heather, Devon and Travis, with the Isolated Recorder (C03) and one Late-Band Receiver (C05) deployed and carried. Start each friend at 2 effort.
 
 | Cue | Clean allocation |
 |---|---|
-| 1. Approach A | Tessa pushes for Wiring 3. The recorder supplies Privacy 2 against the level-1 clause. |
+| 1. Approach A | Heather pushes for Wiring 3. The recorder supplies Privacy 2 against the level-1 clause. |
 | 2. Undertaking A | Devon pushes for Memory 3. |
-| 3. Securing B | Eli supplies Privacy 2. The receiver supplies Signal 2 against the level-1 clause and records a crew transmission. |
+| 3. Securing B | Travis supplies Privacy 2. The receiver supplies Signal 2 against the level-1 clause and records a crew transmission. |
 
 At Aftermath the crew records 3 points, the printed 2 plus 1 for the seal, and gains H16 if there is room. The seal leaves with the program.
 
@@ -24,11 +24,11 @@ Had the World waited until III, it could seal the already-closed B route while A
 
 **The Drive makes the break first.** Use the same allocation with X04 starting at Strain 2 and its Drive unused. The Voice commitment immediately breaks it and retreats P19 to III. Keep the declared Voice 3 and Signal 3 anchor and the paid sources. Finish the check and leave X04 broken in its slot. A clean check causes no further movement. A failed check would leave the Drive break and the retreat in place too. If P19 remains at III, it is below final at capture, and its Hold is eligible if unpaid.
 
-**Working a specialist’s anchor.** Sam can meet face-up Cable Wrangler S03’s printed Voice 2 by leading with Voice 2. A nearby Desk Clerk has no anchor. During Day the crew can Call Off the Clerk for 3 Supplies and 1 effort. An unmet anchor stays unresolved without a concession, and a successful check clears no stage. Removing a specialist also discards any attachment on it. A power broken in its slot keeps its attachments.
+**Working a specialist’s anchor.** Sam can meet face-up Cable Wrangler S03’s printed Voice 2 by leading with Voice 2. A nearby TV Shop Owner has no anchor. During Day the crew can Call Off the Clerk for 3 Supplies and 1 effort. An unmet anchor stays unresolved without a concession, and a successful check clears no stage. Removing a specialist also discards any attachment on it. A power broken in its slot keeps its attachments.
 
 ## Breaks during a stage attempt
 
-**A transmission can change the requirement after you pay.** Put P02 at II with The Red Tally Light (W01) face up at Strain 2 and its Drive unused. Commit Tessa and Eli with effort and carry C05. Declare Approach A, Wiring 3 and Privacy 1, with Tessa leading. The World intervenes with W01, paying the safe price to add Signal 1. Allocate Tessa's Wiring 2, Eli's Privacy 2 and C05's Signal 2 without boosting. At the transmission step C05's committed Signal triggers W01's Drive. P02 retreats to I and the broken Light's Signal addition ends. The current Approach A only needs Wiring 2 and Privacy 1. The paid Wiring and Privacy clear it. C05 remains used and the transmission already occurred.
+**A transmission can change the requirement after you pay.** Put P02 at II with The Red Tally Light (W01) face up at Strain 2 and its Drive unused. Commit Heather and Travis with effort and carry C05. Declare Approach A, Wiring 3 and Privacy 1, with Heather leading. The World intervenes with W01, paying the safe price to add Signal 1. Allocate Heather's Wiring 2, Travis's Privacy 2 and C05's Signal 2 without boosting. At the transmission step C05's committed Signal triggers W01's Drive. P02 retreats to I and the broken Light's Signal addition ends. The current Approach A only needs Wiring 2 and Privacy 1. The paid Wiring and Privacy clear it. C05 remains used and the transmission already occurred.
 
 **A commitment can restore a suppressed contribution.** Put P02 at III with The Voices Under the Theme (W04) face up at Strain 2 and its Drive unused. Start this example at Securing, with no seal there, fresh Nadia and Devon each with at least 1 effort. Declare A, Hands 3 and Memory 1. W04 intervenes safely and names Nadia for Hands suppression. Nadia leads and contributes Hands 3 with a push. Devon commits Memory 2. That Memory breaks W04 and moves P02 to II. The suppression ends. Read Securing A again, now Hands 2 and Memory 1. Both paid sources count and the stage clears. An instantaneous Supply transfer already resolved before a break would stay resolved.
 
@@ -63,8 +63,8 @@ Set The Foldout Table at IV with no seal. Commit fresh Nadia and Devon without k
 
 Secure an unsealed Summer Special. At Aftermath record 2 Crew points. Take The Unlisted Stop (H20) if the Crew has room. The Host can pass on a number. With all four holding places filled, discard an existing holding to make room or forgo the contact. Nobody has requested a pickup yet.
 
-On a later Day, with room for a helper and ordinary prices, pay 1 Supply to Hire from H20. Last Passenger starts at home. At Dusk carry the helper to The Last Clean Copy at I. Take fresh Tessa. On Approach A she can give Wiring 2 and Last Passenger can supply Privacy 2 against Privacy 1. Dispatch checks off the anonymous call the first time any Last Passenger is counted in allocation. Record 1 World point at that moment.
+On a later Day, with room for a helper and ordinary prices, pay 1 Supply to Hire from H20. Last Passenger starts at home. At Dusk carry the helper to The Last Clean Copy at I. Take fresh Heather. On Approach A she can give Wiring 2 and Last Passenger can supply Privacy 2 against Privacy 1. Dispatch checks off the anonymous call the first time any Last Passenger is counted in allocation. Record 1 World point at that moment.
 
-Try that cue twice from the same unpaid position. In the first run the World spends one response and 2 Supplies on the unused local Equipment Inspector to suppress Last Passenger at Approach. Allocate the helper anyway. Dispatch gets its check mark, but Privacy falls short. In the second run the World spends one response to invoke The Deck Is Booked, prepared here, on the Wiring route. Its Supply cost was prepaid. Allocate both sources before Negate ends the attempt. In both runs the leader spends effort and the Fleeting helper leaves at attempt close. Dispatch can take that request count to the rota meeting as evidence for keeping the night line staffed. Nobody has learned the passenger’s name or seen a ride completed.
+Try that cue twice from the same unpaid position. In the first run the World spends one response and 2 Supplies on the unused local Fire Marshal to suppress Last Passenger at Approach. Allocate the helper anyway. Dispatch gets its check mark, but Privacy falls short. In the second run the World spends one response to invoke The Deck Is Booked, prepared here, on the Wiring route. Its Supply cost was prepaid. Allocate both sources before Negate ends the attempt. In both runs the leader spends effort and the Fleeting helper leaves at attempt close. Dispatch can take that request count to the staff meeting as evidence for keeping the night line staffed. Nobody has learned the passenger’s name or seen a ride completed.
 
 Play on from either run. The crew can hire again from the same holding on a later Day, carry the new helper and count it on another matching attempt. A check mark is already on the game record, so the World gains no second point. Skipping Hire or leaving the helper at home gives this attempt no passenger to allocate.

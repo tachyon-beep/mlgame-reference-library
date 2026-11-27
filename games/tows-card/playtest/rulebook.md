@@ -14,7 +14,7 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 **Open with the prelude.** Every game starts with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3. Players who know the game can skip it.
 
 1. Shuffle **only the minor programs**. Deal five face up in order. Set their dials to **I, II, III, I, II**. Shuffle the other 25 programs together. Deal 13 face up in a row for the public queue. Both players can see its full order. Put the last 12 away unseen.
-2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Rota. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Before placing a hidden specialist, write its ID privately beside its token number. The location, piece type and price paid are public.
+2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Roster. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Before placing a hidden specialist, write its ID privately beside its token number. The location, piece type and price paid are public.
 3. Each player starts at score 0 with 5 Supplies. The crew starts with 2 signal reserve. All six friends start at home with 0 available effort. Shuffle each draw deck and draw five cards privately. Begin Dawn 1. Drawing from an empty deck gives you nothing. Discards are public. Leave them out of the draw deck.
 
 **Room at each program.** Each program has room for one World power, one World holding and four support pieces. Specialists and local helpers share those four places. Visitors, prepared Plans and attachments take up none of them.
@@ -132,7 +132,7 @@ The crew has **six cues**. Spend one cue per Night action until the Night ends. 
 
 Clear Securing with no concessions for a Secure. With any concession, Salvage: the program pays no further income and grants no crew points or holding. If cue six ends with stages left, record 1 World overrun point, fatigue the party and remove all carried helpers. After withdrawal or overrun, a due target still concludes at Aftermath. Return surviving friends and kit home. Each visit starts at Approach. Keep the work already done. If you found the reel last night, today you might need the key to play it.
 
-**Example.** On The Last Clean Copy at III, Tessa leads with Wiring 2. She pushes for Wiring 3 and uses the Isolated Recorder’s Privacy 2 to meet Privacy 1. That clears Approach. If a live World intervention also demanded Hands, the trolley could not fill it alongside the recorder. A capable assistant, a canceled intervention, or a conceded clause would give this cue a different ending.
+**Example.** On The Last Clean Copy at III, Heather leads with Wiring 2. She pushes for Wiring 3 and uses the Isolated Recorder’s Privacy 2 to meet Privacy 1. That clears Approach. If a live World intervention also demanded Hands, the cart could not fill it alongside the recorder. A capable assistant, a canceled intervention, or a conceded clause would give this cue a different ending.
 
 ### 5. Aftermath
 

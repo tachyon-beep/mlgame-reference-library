@@ -6,14 +6,14 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 
 | ID | Card | × | Cost | Play |
 |---|---|---:|---:|---|
-| C01 | Tessa's Patch Kit | 1 | 2 | Tool. Wiring 2. |
+| C01 | Heather's Patch Kit | 1 | 2 | Tool. Wiring 2. |
 | C02 | The Episode Index | 1 | 2 | Tool. Memory 2. |
 | C03 | Isolated Recorder | 1 | 2 | Tool. Privacy 2. |
-| C04 | Transfer Trolley | 1 | 2 | Tool. Hands 2. |
+| C04 | Transfer Cart | 1 | 2 | Tool. Hands 2. |
 | C05 | Late-Band Receiver | 2 | 2 | Tool. Signal 2. |
 | C06 | Labels at Both Ends | 1 | 1 | Tool. Memory 1 or Wiring 1. |
 | C07 | The Unlisted Extension | 2 | 2 | Reply on any attempt. External Privacy 2 or Wiring 2. |
-| C08 | Call After Closedown | 1 | 2 | Broadcast. Reply on any attempt. External Signal 2. |
+| C08 | Call After Sign-Off | 1 | 2 | Broadcast. Reply on any attempt. External Signal 2. |
 | C09 | The Spare Return | 2 | 2 | Reply to an intervention. Cancel its effect; costs, uses and events stand. Leaves external slot free. |
 | C10 | Stay Through the Credits | 2 | 2 | Broadcast. During Securing only: Reply on the stage or an anchor. External Signal 2 or Memory 2. |
 | C11 | Somebody on the Other Line | 1 | 1 | Reply on Undertaking or Securing to a pending intervention adding or raising a requirement. External Memory 2 or Voice 2; an offered capability must match, counting the pending change. |
@@ -30,7 +30,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C22 | Listen Past the Tone | 1 | 1 | Day. Draw three, then discard one from hand if possible. |
 | C23 | Check Both Monitors | 1 | 2 | Day. Name a face-down piece or prepared Plan at each of two different live programs. Reveal in your chosen order, resolving events between reveals. Skip a vanished target. |
 | C24 | Tea Before the Bus | 1 | 1 | Reply to Regroup targeting a fatigued friend. Remove their Fatigue before restoring the normal effort. |
-| C25 | Ask for Kit at the Back Door | 1 | 1 | Reply on any attempt. External Privacy 1 or Voice 1. |
+| C25 | Ask for Dale at the Back Door | 1 | 1 | Reply on any attempt. External Privacy 1 or Voice 1. |
 | C26 | The Morning Delivery | 2 | 0 | Day. Gain 2 Supplies, then draw one card. |
 | C27 | A Van on Saturdays | 2 | 1 | Day. Gain H15 if you have none. Otherwise hire its helper now. Pay only the Plan cost. Requires a free waiting place for the hire. |
 | C28 | Archive Key | 2 | 0 | Day. Gain H16 if you have none. Otherwise hire its helper now. Pay only the Plan cost. Requires a free waiting place for the hire. |

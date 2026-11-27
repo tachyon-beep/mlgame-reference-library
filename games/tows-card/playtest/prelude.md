@@ -85,17 +85,17 @@ The night bus has had no dispatcher since the depot cut back. Last night a calm 
 
 **The trail.** The driver keeps a little set on the dash, tuned to nothing. The voice is not on any radio band; it comes in down the old cable at the depot. At the station, tonight's route is chalked on the schedule wall. The chalk is still wet.
 
-**Secured.** The crew call around and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his timetable.
+**Secured.** The crew call around and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his route sheet.
 
 **Salvaged.** The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to.
 
-**World conclusion.** The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the timetable.
+**World conclusion.** The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the route sheet.
 
 **Left behind.** Somebody at the depot leaves the old set plugged in, just in case.
 
 ## O3 — The Room with the Light On
 
-The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Tessa wants to know who opened it and who is paying for the power. The club just wants a table.
+The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Heather wants to know who opened it and who is paying for the power. The club just wants a table.
 
 **Opener.** **Desk:** The Archive · F1.
 
@@ -108,7 +108,7 @@ The repair club has met in kitchens since the hall closed. On Tuesday the old st
 
 **The trail.** The meter in the loading bay is turning. The power company has no account for the building. In the tape library, on the newest shelf, is a fresh reel with the club's name on the spine, dated next Tuesday.
 
-**Secured.** Tessa gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper.
+**Secured.** Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper.
 
 **Salvaged.** The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names.
 

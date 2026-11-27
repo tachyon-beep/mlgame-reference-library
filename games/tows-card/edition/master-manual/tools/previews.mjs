@@ -110,7 +110,7 @@ h('div', { className: 'tows-stage tows-stage--col' },
 P.Card = ['group="Cards" height=370 width=1080', `
 h('div', { className: 'tows-stage' },
   h(T.Card, { seat: 'crew', id: 'C03', title: 'Isolated Recorder', cost: 2, type: 'Tool', gives: 'Pr2', copies: 1, revision: 'r13', art: '/_blob/f5873768b2edb5f4e75ac844a634e171', artAlt: 'Two tape reels on a library desk',
-    flavour: 'Eli pulls the return lead and runs the recorder on its battery. Someone in the next room can watch the studio meter sit still.' }),
+    flavour: 'Travis pulls the return lead and runs the recorder on its battery. Someone in the next room can watch the studio meter sit still.' }),
   h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r13',
     flavour: 'A caller stays on air through the closing music. They can listen for the last cue or catch a name just before the picture fades.' },
     'During Securing only: Reply on the stage or an anchor. External {Si2} or {Me2}.'),
@@ -122,7 +122,7 @@ h('div', { className: 'tows-stage' },
 
 P.FriendCard = ['group="Cards" height=370 width=1080', `
 h('div', { className: 'tows-stage' },
-  h(T.FriendCard, { name: 'Tessa', capabilities: 'Wi2 + Si1', line: 'She labels every lead at both ends.', revision: 'r13' }),
+  h(T.FriendCard, { name: 'Heather', capabilities: 'Wi2 + Si1', line: 'She labels every lead at both ends.', revision: 'r13' }),
   h(T.FriendCard, { name: 'Mara', capabilities: 'Si2 + Me1', effort: 1, committed: true, line: 'The Host still answers when she dials the old number.', revision: 'r13' }),
   h(T.FriendCard, { name: 'Devon', capabilities: 'Me2 + Ha1', effort: 0, fatigue: true, line: 'He knows which episode had the paper window.', revision: 'r13' }),
   h(T.Card, { seat: 'crew', faceDown: true }))
@@ -132,11 +132,11 @@ P.Piece = ['group="Cards" height=280 width=1080', `
 h('div', { className: 'tows-stage' },
   h(T.Piece, { kind: 'power', seat: 'world', id: 'X00', name: 'The Archivist', faction: 'F1 Tape Library', strain: 1,
     text: 'Intervention: add {Pr1}. Drive: commit Hands.', anchor: 'Si2 + Me1' }),
-  h(T.Piece, { kind: 'specialist', seat: 'world', id: 'S10', name: 'Overnight Projectionist', faction: 'F5 Night Shift', pay: 1, move: 1,
+  h(T.Piece, { kind: 'specialist', seat: 'world', id: 'S10', name: 'Drive-In Projectionist', faction: 'F5 Night Shift', pay: 1, move: 1,
     text: 'Securing: add {Si1}.', anchor: 'Vo1 + Me1' }),
   h(T.Piece, { kind: 'holding', seat: 'world', id: 'H04', name: 'Overnight Phone Room', faction: 'F5 Night Shift', hire: 1, temporary: true,
-    helper: 'Night Operator', flavour: 'The Overnight Phone Room keeps a log for the morning shift.' }),
-  h(T.Piece, { kind: 'holding', seat: 'crew', id: 'H14', name: 'Loading-Door Rota', hire: 1, helper: 'Porter: {Ha1}',
+    helper: 'Phone Volunteer', flavour: 'The Overnight Phone Room keeps a log for the morning shift.' }),
+  h(T.Piece, { kind: 'holding', seat: 'crew', id: 'H14', name: 'Loading-Door Roster', hire: 1, helper: 'Porter: {Ha1}',
     flavour: 'Nadia knows who still has a key to the loading door.' }),
   h(T.Piece, { seat: 'world', faceDown: true, marker: 1 }))
 `];
@@ -176,7 +176,7 @@ h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretc
 P.Callout = ['group="Book" height=330 width=760', `
 h('div', { className: 'tows-stage tows-stage--col', style: { gap: 'var(--space-6)' } },
   h(T.Callout, { kind: 'example', title: 'The Last Clean Copy at III', reference: 'Night, p. 9' },
-    h('p', null, 'Tessa leads with Wiring 2. She pushes for Wiring 3 and uses the Isolated Recorder’s Privacy 2 to meet Privacy 1. That clears Approach.')),
+    h('p', null, 'Heather leads with Wiring 2. She pushes for Wiring 3 and uses the Isolated Recorder’s Privacy 2 to meet Privacy 1. That clears Approach.')),
   h(T.Callout, { kind: 'variant', title: 'Face-up station personnel' },
     h('p', null, 'Agree before setup. Place all World powers and specialists face up, including free specialists and later deployments.')))
 `];
