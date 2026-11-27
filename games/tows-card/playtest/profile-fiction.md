@@ -206,7 +206,7 @@ The librarian points to the charge for a private line. “Can your crew cover it
 
 ### W23
 
-“Which job is that for?” The clerk has a tool on the counter and a helper waiting with it. Someone has to sort the parts and remember which job each one belongs to.
+“Which job is that for?” Booking has a tool on the counter and a helper waiting with it. Someone has to sort the parts and remember which job each one belongs to.
 
 ### W24
 
@@ -218,7 +218,7 @@ There’s an envelope by the switchboard to pay for the next calls from that des
 
 ### W26
 
-“Sign in yourselves. The kit and anyone hired for the job can wait till you’re through the desk.” The phone behind the clerk still rings.
+“Sign in yourselves. The kit and anyone hired for the job can wait till you’re through the desk.” The phone on the Booking desk still rings.
 
 ### W27
 
@@ -254,7 +254,7 @@ A pledge total stays on screen while the calls keep coming. Somebody who remembe
 
 ### X03
 
-When the crew brings something to light here, Standards opens a file for reply. The clerk wants an answer on the line. On a private extension someone can finally speak to the question.
+When the crew brings something to light here, Standards opens a file for reply. The Call-In Line wants an answer on the line. On a private extension someone can finally speak to the question.
 
 ### X04
 
@@ -266,7 +266,7 @@ The usher holds a place in the row. “Tell me who you’ve come to see, so I ca
 
 ### S02
 
-The accession clerk has found another reel with the same date. What else do you remember about the one you need?
+Archive has found another reel with the same date. What else do you remember about the one you need?
 
 ### S03
 
@@ -326,7 +326,7 @@ The relief director eyes two cues on the running sheet, crosses out their timing
 
 ### H01
 
-Applicants at the booking counter can read the timetable for themselves. The clerk runs a finger down the hours. “Which one did they promise you?”
+Applicants at the booking counter can read the timetable for themselves. The Booking sheet is already open at the right hour. “Which one did they promise you?”
 
 ### H02
 
@@ -354,7 +354,7 @@ The Advertising Office keeps the receipts. Its Collector takes an outstanding cl
 
 ### H08
 
-Correspondence waits in trays at the Standards Office. A Correspondence Clerk follows one question back to the stage where it arose.
+Correspondence waits in trays at the Standards Office. A reply slip follows one question back to the stage where it arose.
 
 ### H09
 
@@ -370,7 +370,7 @@ The Warm-Up Studio keeps viewers close enough to hear the next cue. Its Warm-Up 
 
 ### H12
 
-The Billing Department keeps what was said beside what was charged. The Billing Clerk wants either the words spoken clearly or a fuller account of what people remember.
+The Billing Department keeps what was said beside what was charged. It wants either the words spoken clearly or a fuller account of what people remember.
 
 ### H13
 

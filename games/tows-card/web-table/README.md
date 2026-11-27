@@ -19,6 +19,10 @@ New games start with rule checks on (untick it at setup, or switch it in Bookkee
 
 A refused move comes back with the reason. **Do it anyway** sends it again as an override: it goes through and the log line ends with `[override: …]` (and `extra.override` in the JSONL), so the playtest data shows where the rules and play disagreed. Card effects written as text stay with the players: the World enters what an intervention adds, raises, suppresses or prevents, and the crew enters what a Reply does. Prices can be entered by hand where Cheap or Costly applies.
 
+## Prelude: Before the Schedule
+
+With rule checks on, the setup box **Open with the prelude** (ticked by default) starts the game with the rulebook's prelude instead of the opening deal. The three openers sit at row I with their faction helpers, the World places two more, and both sides start at the prelude resources (World 3 Supplies; crew 0 Supplies, signal 2, friends at 0 effort). There are no decks, queue, powers, Day, Plans, Replies, Look In or anchors; Dusk commits exactly two friends, and the World can intervene only with an unused local helper for 1 Supply. No points are recorded. The guide reads the Sign-On, the Left behind and World conclusion text and the closing. When an opener is Secured or Salvaged, or after Night 2, **End the prelude and deal the match** sets up cycle 1 as normal and applies the Head start (O1 signal 3, O2 one extra card, O3 7 Supplies) or the World's residue helper, which the World places at its first Dawn. The prelude numbers follow `../playtest/prelude.md` and are provisional.
+
 ## Reading the table
 
 - The phase strip sets the phase. Under it, a short guide says what happens now and offers the bookkeeping button that fits (Advance all, Dawn upkeep). Hide it once you know the game.
