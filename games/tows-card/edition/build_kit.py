@@ -219,7 +219,7 @@ def source_manual(art):
         basic = basic.replace("## "+heading+"\n", f"## RP-{number} · {title} {{#rule-{anchor}}}\n")
     basic = basic.replace("## RP-1 · Dawn {#rule-dawn}\n", prelude_cards() + "## RP-1 · Dawn {#rule-dawn}\n")
     manifest = ("**Components.** Two 40-card draw decks. Thirty program draw slips (19 minor, 11 major) "
-                "and 30 matching public panels. Six starting friends, five starting or token-only power profiles "
+                "and 30 matching public panels. Six starting friends, five starting or token-only fixture profiles "
                 "(X00–X04), 16 specialist profiles and 28 holding profiles. Use numbered markers for individual pieces "
                 "and preparations. Keep the crew kit mat, score ledger, counters and a pencil within reach. "
                 "Token supplies are unlimited.")
@@ -269,7 +269,7 @@ def source_manual(art):
     desk = desk.replace("**Recovery.**", "[]{#recovery-procedure}**Recovery.**")
     basic = basic.replace("7. **Check.**", "7. []{#attempt-outcomes}**Check.**")
     guide = guide.replace("Read down the first column", raw(r"\BoardMap") + "Read down the first column")
-    guide = guide.replace("The power card shows", raw(r"\PanelGuide") + "The power card shows")
+    guide = guide.replace("The fixture card shows", raw(r"\PanelGuide") + "The fixture card shows")
     guide = guide.replace("## The last cue •", CUT + "## The last cue •")
     guide = guide.replace("Example table talk at", raw(r"\AttemptMap") + "Example table talk at")
     table_reference = quick().replace("# The One Who Stayed — table reference", "# Setup and table reference", 1)
@@ -432,7 +432,7 @@ Name one leader and reserve 1 effort before World acts. Keep that leader for the
 Crew Supplies \hrulefill\quad World Supplies \hrulefill\par\medskip
 Day actions left: crew \hrulefill\quad World \hrulefill\quad Steer used? \hrulefill\par\medskip
 \textbf{At home.} Holdings \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Waiting helpers \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Carried tonight \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}. Mark each Club Volunteer’s chosen capability.\par\medskip
-\textbf{In each zone.} One power, one holding, four shared support places. Mark strain, use and Drive separately.\par\medskip
+\textbf{In each zone.} One fixture, one holding, four shared support places. Mark strain, use and Drive separately.\par\medskip
 \textbf{Standby / unbound.} Keep World permanents on standby face up; record unbound prepaid slips and any known identities.\par\medskip
 What changed for morning? \hrulefill
 """

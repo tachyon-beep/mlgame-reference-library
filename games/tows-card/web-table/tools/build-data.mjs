@@ -46,7 +46,7 @@ const friends = rows(section("The six friends"), /^\| (Heather|Devon|Nadia|Sam|T
 }));
 
 const powers = {};
-for (const [idName, faction, intervention, drive, anchor] of rows(section("Powers"), /^\| [XW]\d\d /)) {
+for (const [idName, faction, intervention, drive, anchor] of rows(section("Fixtures"), /^\| [XW]\d\d /)) {
   const [id, ...n] = idName.split(" ");
   powers[id] = { id, name: n.join(" "), kind: "power", faction, intervention: clean(intervention), drive: clean(drive), anchor: clean(anchor), tokenOnly: id.startsWith("X") };
 }
@@ -73,11 +73,11 @@ for (const line of read("decks.md").split("\n")) {
   const [id, name, count, cost, play] = cells(line);
   const side = id[0] === "C" ? "crew" : "world";
   let text = clean(play);
-  const type = /^Tool\./.test(play) ? "Tool" : /^Power\./.test(play) ? "Power" : /attachment/i.test(play.split(".")[0]) ? "Attachment"
+  const type = /^Tool\./.test(play) ? "Tool" : /^Fixture\./.test(play) ? "Power" : /attachment/i.test(play.split(".")[0]) ? "Attachment"
     : /^Day\./.test(play) ? "Day Plan" : /Reply/.test(play.split(".")[0] + play.split(".")[1]) ? "Night Plan · Reply" : "Night Plan";
   if (type === "Power" && powers[id]) {
     const p = powers[id];
-    text = `Power (${p.faction}). Intervention: ${p.intervention} Drive: ${p.drive}. Anchor: ${p.anchor}.`;
+    text = `Fixture (${p.faction}). Intervention: ${p.intervention} Drive: ${p.drive}. Anchor: ${p.anchor}.`;
   }
   deckCards[id] = { id, name, side, count: +count, cost: +cost, type, text, fiction: fiction[id] || "" };
   for (let i = 0; i < +count; i++) decks[side].push(id);

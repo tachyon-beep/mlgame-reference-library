@@ -28,7 +28,7 @@ P30 was Secured. Discard both attachments and remove the local helper. S03 and S
 
 ### When does the light take its second Strain? • Cycle 5, The Out-of-Order Sign
 
-P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into standby when the program departed.
+P14 entered with a W01 fixture token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The fixture stayed unbroken and the stage cleared. It carried that Strain into standby when the program departed.
 
 ### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
 

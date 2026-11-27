@@ -107,7 +107,7 @@ P30 departs. Discard W06 and W25, remove the F6 helper and send S02 and S03 to s
 
 ## Cycle 5
 
-Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a power token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Travis and Nadia are fatigued and gain no effort: Travis stays at 0 and Nadia at 1. Then their Fatigue clears. Supplies **8 / 6**.
+Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains a second F3 helper, P01 an F1 helper, and P14 gains W01 as a fixture token. Recover S02 and S03 to P14, and H01 to P02. S05 waits. Draw C03 and W10. Travis and Nadia are fatigued and gain no effort: Travis stays at 0 and Nadia at 1. Then their Fatigue clears. Supplies **8 / 6**.
 
 | Channel first | Crew |
 |---|---|
@@ -158,6 +158,6 @@ These checkpoints use an explicitly arranged state to isolate the listed procedu
 | Tenth-cycle draw | Same terminal state at 6–6. Zero new points leaves a draw at cycle 10. There is no additional Dawn or tiebreak. |
 | Threshold followed by the higher award | Cycle 8 at 9–8. A clean 1-point Secure and a 3-point unpaid-Hold conclusion are captured. Apply both in this Aftermath, producing 10–11 and a Channel win. |
 | Partial cap and deferred Hold | At 4–2, P30 and P17 are due with Holds unpaid, oldest first, and P26 is eligible for its first Hold. P30 has a printed conclusion award of 3 and P17 of 2. Pay 3 and 1, with 0 to P26. Both due programs leave and give their printed holding rewards. P26's Hold stays unused. Score 4–6. |
-| Capacity after income | At 2–2 there are six live programs, none due. Exactly one eligible Hold is paid. Channel bumps that program to return to five. Its paid point stays recorded for the award, and surviving powers and specialists go to standby. A prepared Plan at that program becomes prepaid and unbound. Score 2–3. If the game continues, recovery follows the next Dawn's drift, refill and arrivals. |
+| Capacity after income | At 2–2 there are six live programs, none due. Exactly one eligible Hold is paid. Channel bumps that program to return to five. Its paid point stays recorded for the award, and surviving fixtures and specialists go to standby. A prepared Plan at that program becomes prepaid and unbound. Score 2–3. If the game continues, recovery follows the next Dawn's drift, refill and arrivals. |
 
 The main deal exercises nonfinal Salvage, a paid-Hold deduction down to zero, recovery into refilled zones, and five Nights that each use all three responses. The cap's partial award, step-6 bump and cycle-10 results are covered by the targeted states above.

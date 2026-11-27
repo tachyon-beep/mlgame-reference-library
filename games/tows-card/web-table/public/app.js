@@ -87,8 +87,9 @@
   const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"] };
   function kindLabel(p) {
     if (p.hidden) return p.hiddenKind === "card" ? "card" : "hidden";
-    if (p.kind === "card") return info(p)?.type || "card";
-    return p.kind;
+    const shown = (k) => (/^power$/i.test(k) ? "Fixture" : k); // engine name "power"; the printed word is Fixture
+    if (p.kind === "card") return shown(info(p)?.type || "card");
+    return shown(p.kind);
   }
   function pieceText(p) {
     const i = info(p);
@@ -103,7 +104,7 @@
   }
   function zoneLabel(z) {
     const m = /^p:([^:]+):(\w+)$/.exec(z);
-    if (m) return `${nameOf(P(m[1]))} › ${m[2]}`;
+    if (m) return `${nameOf(P(m[1]))} › ${m[2] === "power" ? "fixture" : m[2]}`;
     return ({
       standby: "Standby", queue: "Queue", resolved: "Resolved pile", board: "Live board", boxed: "Put away",
       "home:friends": "Crew home · friends", "home:tools": "Crew home · tools", "home:helpers": "Crew home · waiting helpers", "home:holdings": "Crew home · holdings",
@@ -373,7 +374,7 @@
   }
   function zoneHtml(z, cls, label, capN) {
     const arr = zoneArr(z);
-    const lab = label ? `<div class="zone-label"><span>${esc(label)}</span>${capN ? `<span class="cap ${arr.length > capN ? "over" : ""}">${arr.length}/${capN}</span>` : ""}</div>` : "";
+    const lab = label ? `<div class="zone-label"><span>${esc(label === "power" ? "fixture" : label)}</span>${capN ? `<span class="cap ${arr.length > capN ? "over" : ""}">${arr.length}/${capN}</span>` : ""}</div>` : "";
     const hint = !arr.length && state.meta.phase === "Dusk" && /:visitors$/.test(z) ? '<span class="zone-hint">Dusk: 1 to 3 friends go here for tonight</span>' : "";
     return `<div class="zone ${cls}" data-zone="${esc(z)}">${lab}${arr.map(pieceHtml).join("") || hint || (label ? "" : '<span class="faint" style="font-size:11px;padding:4px">empty</span>')}</div>`;
   }
@@ -508,7 +509,7 @@
     if (oc === "Concluded") return { crew: 0, world: Math.max(0, d.worldPoints - (p.counters.holdPaid ? 1 : 0)) };
     return { crew: 0, world: 0 };
   }
-  function spawnHint() { return `<p class="soft">Use <b>Add piece</b> in the top bar to create powers, specialists, helpers, holdings or a plain marker.</p>`; }
+  function spawnHint() { return `<p class="soft">Use <b>Add piece</b> in the top bar to create fixtures, specialists, helpers, holdings or a plain marker.</p>`; }
   function toggle(p, key, label) {
     const on = !!p.counters?.[key];
     return `<div class="ctl"><span class="lab">${label}</span><button class="small" data-act="set" data-pid="${p.pid}" data-key="${key}" data-v="${on ? 0 : 1}" aria-pressed="${on}">${on ? "yes" : "no"}</button></div>`;
@@ -736,7 +737,7 @@
     if (key === "challenge") return formDialog(`Challenge route ${x.route}`, `<p>Spends 1 cue.</p>${leaderSel()}`, (d) => ({ type: "nightChallenge", route: x.route, leader: val(d, "g-leader") }));
     if (key === "anchor") {
       const figs = [...zoneArr(`p:${target}:power`), ...zoneArr(`p:${target}:support`)].map(P).filter((q) => q && !q.hidden && (q.faceUp || q.revealed) && (q.kind === "specialist" || q.kind === "power" || typeOf(q) === "Power"));
-      return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up power or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
+      return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up fixture or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
     }
     if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
     if (key === "nlook") return lookInDialog(true);
@@ -812,7 +813,7 @@
     const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)) && planFits(p));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);
     return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
-      ${sel("g-mode", "Power payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
+      ${sel("g-mode", "Fixture payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
       ${changeRows()}
       <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Cut Off after allocation</label>
       <div class="g-row">${sel("g-sup", "Suppress", pieceOpts(party, "(nobody)"))}${sel("g-supcap", "capability", ALL_CAPS.map((c) => opt(c, c)).join(""))}</div>
@@ -879,7 +880,7 @@
       case "dayPlan": return D("Play a Day Plan", `${sel("g-card", "Day Plan", pieceOpts(hand((p) => typeOf(p) === "Day Plan")))}${textBox("g-ct")}${priceField()}<p class="faint">The table pays and discards it. Carry out its text by hand.</p>`, (d) => withPrice(d, { card: val(d, "g-card") }), { wire: (d) => showText(d, "g-card", "g-ct") });
       case "deploy": {
         const figs = Object.values(state.pieces).filter((p) => p && !p.hidden && progOfZone(p.zone) && (p.faceUp || p.revealed) && (["power", "specialist"].includes(p.kind) || (p.kind === "card" && typeOf(p) === "Power")));
-        return D("Deploy", `${sel("g-card", "Card", pieceOpts(hand((p) => ["Tool", "Power", "Attachment"].includes(typeOf(p)))))}${textBox("g-ct")}${progSel()}${sel("g-host", "Host (attachments on a figure)", pieceOpts(figs, "(none)"))}${priceField()}<p class="faint">Tools go to the crew's home; powers to an empty power slot; attachments to their host.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog"), host: val(d, "g-host") || null }), { wire: (d) => showText(d, "g-card", "g-ct") });
+        return D("Deploy", `${sel("g-card", "Card", pieceOpts(hand((p) => ["Tool", "Power", "Attachment"].includes(typeOf(p)))))}${textBox("g-ct")}${progSel()}${sel("g-host", "Host (attachments on a figure)", pieceOpts(figs, "(none)"))}${priceField()}<p class="faint">Tools go to the crew's home; fixtures to an empty fixture slot; attachments to their host.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog"), host: val(d, "g-host") || null }), { wire: (d) => showText(d, "g-card", "g-ct") });
       }
       case "hire": {
         const hs = Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "holding" && DATA.holdings[p.ref]?.owner === seat && (p.zone === "home:holdings" || progOfZone(p.zone)));
@@ -895,11 +896,11 @@
       case "introduce": return D("Introduce", `<p>Pay 1 Supply: bring one of the next two queued programs in at I and resolve its arrivals.</p>${sel("g-prog", "Program", zoneArr("queue").slice(0, 2).map((pid) => opt(pid, nameOf(P(pid)))).join(""))}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
       case "reroute": {
         const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (["power", "specialist"].includes(p.kind) || ["power", "specialist"].includes(p.hiddenKind) || typeOf(p) === "Power"));
-        return D("Reroute", `<p>Pay the directory move price: move a power or specialist to another live program with space.</p>${sel("g-pc", "Piece", pieceOpts(ps))}${progSel()}${priceField()}`, (d) => withPrice(d, { piece: val(d, "g-pc"), pid: val(d, "g-prog") }));
+        return D("Reroute", `<p>Pay the directory move price: move a fixture or specialist to another live program with space.</p>${sel("g-pc", "Piece", pieceOpts(ps))}${progSel()}${priceField()}`, (d) => withPrice(d, { piece: val(d, "g-pc"), pid: val(d, "g-prog") }));
       }
       case "contain": case "demobilise": {
         const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.kind === "power" || typeOf(p) === "Power") && (p.zone === "standby" || progOfZone(p.zone)));
-        return D(act === "contain" ? "Contain" : "Stand Down", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
+        return D(act === "contain" ? "Contain" : "Stand Down", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one fixture's Strain by up to 2, even in standby" : "remove one of your fixtures at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
       }
       case "recruit": return D("Call In", `<p>Pay 2 Supplies: a listed specialist at a program with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
       case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. Each seal adds 1 to the crew's Secure award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
@@ -920,7 +921,7 @@
     const opts = (obj, f) => Object.values(obj).map((x) => `<option value="${x.id}">${x.id} ${esc(f(x))}</option>`).join("");
     const zones = ["standby", "home:tools", "home:helpers", "home:holdings", ...zoneArr("board").flatMap((pid) => ["power", "holding", "support", "attach"].map((s) => `p:${pid}:${s}`))];
     dlg.innerHTML = `<form method="dialog"><h3>Add a piece</h3>
-      <label>Type <select id="sp-kind"><option value="specialist">Station specialist (S)</option><option value="power">Power token (X / W)</option><option value="helper">Helper (from a holding)</option><option value="holding">Holding (H)</option><option value="marker">Plain marker</option></select></label>
+      <label>Type <select id="sp-kind"><option value="specialist">Station specialist (S)</option><option value="power">Fixture token (X / W)</option><option value="helper">Helper (from a holding)</option><option value="holding">Holding (H)</option><option value="marker">Plain marker</option></select></label>
       <label id="sp-ref-l">Which <select id="sp-ref"></select></label>
       <label id="sp-cap-l" hidden>Capability (H18 Club Volunteer) <input id="sp-cap" placeholder="for example Voice 1"></label>
       <label id="sp-label-l" hidden>Marker label <input id="sp-label" placeholder="for example Rigging gang count" maxlength="40"></label>

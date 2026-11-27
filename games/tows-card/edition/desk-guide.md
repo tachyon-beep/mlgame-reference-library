@@ -14,13 +14,13 @@ Turn the program card toward both seats. Put its position marker at the left edg
 
 ## Reading a card and its program panel
 
-The power card shows what you pay to deploy it. The panel shows the job the crew faces after the power is there. Read the dial before choosing a route.
+The fixture card shows what you pay to deploy it. The panel shows the job the crew faces after the fixture is there. Read the dial before choosing a route.
 
 ## Table plan • the opening of the ordinary deal
 
 Read down the first column, oldest program first. Read across a row to find the pieces at that program. Set aside the First Night teaching position. This board shows Day 1 of the recorded six-cycle game, after free placements and before the first Day action. The World wrote the ID for hidden specialist #1 on a private slip at placement. The crew sees the numbered back.
 
-| Program (oldest first) | Dial | World holding | Power | Local support |
+| Program (oldest first) | Dial | World holding | Fixture | Local support |
 |---|---|---|---|---|
 | P04 A Price for the Slot | I | — | — | Booking Desk helper |
 | P18 The Witness Tape | II | — | X00 Archivist | S03 Cable Wrangler |

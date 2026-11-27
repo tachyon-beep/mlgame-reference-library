@@ -68,7 +68,7 @@ function roomProblem(s, data, p, to) {
     if (lim == null) return null;
     const used = zone(s, to).filter((x) => x !== p.pid).length;
     if (used >= lim) return `${zoneLabel(data, s, to)} is full (${lim}).`;
-    if (pm.slot === "power" && !(p.kind === "power" || cardType(data, p) === "Power" || (p.hidden && p.hiddenKind === "power"))) return "Only a World power goes in a power slot.";
+    if (pm.slot === "power" && !(p.kind === "power" || cardType(data, p) === "Power" || (p.hidden && p.hiddenKind === "power"))) return "Only a World fixture goes in a fixture slot.";
     if (pm.slot === "holding" && p.kind !== "holding") return "Only a World holding goes in a holding slot.";
     if (pm.slot === "support" && !["specialist", "helper"].includes(p.kind)) return "Support places are for specialists and local helpers.";
     return null;
@@ -324,8 +324,8 @@ export function applyRule(s, data, seat, a) {
         const fig = P(a.figure);
         need(programmeOf(fig.zone)?.pid === prog.pid, "Work an anchor at tonight's program.");
         need(fig.faceUp || fig.revealed, "The anchor must be face up.");
-        need(fig.kind === "specialist" || (fig.kind === "power" || cardType(data, fig) === "Power"), "Anchors are World powers and specialists.");
-        if (fig.kind !== "specialist") need((fig.counters.strain || 0) < 3, "That power is already broken.");
+        need(fig.kind === "specialist" || (fig.kind === "power" || cardType(data, fig) === "Power"), "Anchors are World fixtures and specialists.");
+        if (fig.kind !== "specialist") need((fig.counters.strain || 0) < 3, "That fixture is already broken.");
         clauses = parseReq(anchorOf(data, fig));
         label = `the anchor on ${name(fig)}`;
         attempt = { kind: "anchor", figure: fig.pid };
@@ -358,7 +358,7 @@ export function applyRule(s, data, seat, a) {
           need(programmeOf(src.zone)?.pid === prog.pid, "Intervene with a piece at tonight's program.");
           need(!src.counters.used, `${name(src)} has already been used tonight.`);
           if (src.kind === "power" || cardType(data, src) === "Power") {
-            need((src.counters.strain || 0) < 3, "A broken power can't intervene.");
+            need((src.counters.strain || 0) < 3, "A broken fixture can't intervene.");
             if (a.mode === "overdrive") { need((src.counters.strain || 0) <= 1, "Overdrive is legal at Strain 0 or 1."); price = 1; src.counters.strain = (src.counters.strain || 0) + 1; desc = `overdrove ${name(src)} (+1 Strain)`; }
             else { price = 2; desc = `used ${name(src)} (safe)`; }
           } else if (src.kind === "specialist") { need(at.kind === "stage", "Specialists intervene only on stage Challenges."); price = data.specialists[src.ref].pay; desc = `used ${name(src)}`; }
@@ -366,7 +366,7 @@ export function applyRule(s, data, seat, a) {
             need(at.kind === "stage", "World helpers only raise stage clauses.");
             price = 1; desc = `used ${name(src)}`;
             if (!a.changes?.length && at.kind === "stage") v.push("A World helper raises an existing stage clause by 1: pick the clause.");
-          } else v.push("Pick a power, specialist, helper or Night Plan.");
+          } else v.push("Pick a fixture, specialist, helper or Night Plan.");
           src.counters.used = 1;
           src.faceUp = true;
         }
@@ -875,7 +875,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       let to, token = null;
       if (t === "Tool") { need(seat === "crew", "Tools are crew cards."); to = "home:tools"; }
       else if (t === "Power") {
-        const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Deploy a power at a live program.");
+        const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Deploy a fixture at a live program.");
         to = slotOf(prog.pid, "power");
         // A power token in this slot can be replaced by its own deck card (r10 Deploy): face, state and attachments carry over.
         token = zone(s, to).map((pid) => s.pieces[pid]).find((q) => q && q.kind === "power" && q.ref === c.ref) || null;
@@ -889,9 +889,9 @@ function dayAction(s, data, seat, a, v, P, name) {
       } else v.push(`${name(c)} is not deployable.`);
       const printed = data.deckCards[c.ref].cost, cost = pay(s, seat, price(printed), v, "Deploying it");
       const faceUpStation = !!s.meta.options?.faceUpStation;
-      if (t === "Power" && !token && a.faceUp === false && faceUpStation) v.push("This game uses face-up station personnel: powers enter face up.");
+      if (t === "Power" && !token && a.faceUp === false && faceUpStation) v.push("This game uses face-up station personnel: fixtures enter face up.");
       const hiddenPower = t === "Power" && (token ? !(token.faceUp || token.revealed) : a.faceUp === false);
-      finish(`deployed ${hiddenPower ? "a face-down power" : name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`, cost);
+      finish(`deployed ${hiddenPower ? "a face-down fixture" : name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`, cost);
       if (hiddenPower) { out.full = `deployed ${name(c)} face down${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`; out.secret = true; }
       out.apply = () => {
         if (!to) return;
@@ -962,7 +962,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "reroute": {
       worldOnly();
       const p = P(a.piece);
-      need(p.owner === "world" && (p.kind === "specialist" || p.kind === "power" || cardType(data, p) === "Power"), "Reroute a World power or specialist.");
+      need(p.owner === "world" && (p.kind === "specialist" || p.kind === "power" || cardType(data, p) === "Power"), "Reroute a World fixture or specialist.");
       need(p.zone === "standby" || programmeOf(p.zone), "Reroute from a live zone or standby.");
       const prog = P(a.pid);
       need(prog.zone === "board", "Reroute to a live program.");
@@ -978,9 +978,9 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "contain": case "demobilise": {
       worldOnly();
       const p = P(a.piece);
-      need(p.kind === "power" || cardType(data, p) === "Power", "Pick one of your powers.");
-      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Stand Down a power at zero Strain.");
-      else need((p.counters.strain || 0) > 0, "Contain a power with Strain.");
+      need(p.kind === "power" || cardType(data, p) === "Power", "Pick one of your fixtures.");
+      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Stand Down a fixture at zero Strain.");
+      else need((p.counters.strain || 0) > 0, "Contain a fixture with Strain.");
       const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Demobilising");
       finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `demobilised ${name(p)}`, cost);
       out.apply = () => { if (a.act === "contain") p.counters.strain = Math.max(0, (p.counters.strain || 0) - 2); else if (p.kind === "card") { discardHosted(s, p.pid); p.faceUp = true; place(s, p.pid, "discard:world"); } else destroy(s, p.pid); };

@@ -294,7 +294,7 @@
 
   // components/src/cards.jsx
   var DECK = { crew: "People Who Pick Up", world: "Tonight on Channel 47" };
-  var WHEN = { tool: "day", day: "day", "day plan": "day", attachment: "day", power: "day", reply: "night", plan: "night", "night plan": "night" };
+  var WHEN = { tool: "day", day: "day", "day plan": "day", attachment: "day", power: "day", fixture: "day", reply: "night", plan: "night", "night plan": "night" };
   var WHAT = { day: "Plan", "day plan": "Plan", "night plan": "Plan" };
   var zoom = (scale) => scale && scale !== 1 ? { zoom: scale } : void 0;
   function Band({ seat, id, cost, costLabel, title, titleClass = "title-card" }) {
@@ -376,7 +376,7 @@
     for (let i = 0; i < effortMax; i++) pips.push(i < effort);
     return /* @__PURE__ */ h("article", { className: cx("tows-card", "tows-card--crew", "tows-friend", onTable && "is-on-table", grow && "can-grow", className), style: zoom(scale) }, /* @__PURE__ */ h(Band, { seat: "crew", id: "Friend", title: name, titleClass: "title-panel" }), /* @__PURE__ */ h("div", { className: "tows-card__type slug" }, /* @__PURE__ */ h("span", { className: "tows-card__what" }, ["Crew", ...tags].join(" · ")), /* @__PURE__ */ h("span", { className: "tows-card__tags" }, committed && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew" }, "At the job"), stunned && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "stun" }, "Called Away"), fatigue && /* @__PURE__ */ h(Stamp, { variant: "tag", glyph: "fatigue", tone: "live" }, "Fatigue"))), /* @__PURE__ */ h("div", { className: "tows-card__body" }, /* @__PURE__ */ h("div", { className: "tows-friend__caps" }, caps.map((c, i) => /* @__PURE__ */ h(Capability, { key: i, kind: c.kind, level: c.level, size: "lg", name: true, state: stunned ? "suppressed" : "plain" }))), /* @__PURE__ */ h("div", { className: "tows-friend__effort", role: "img", "aria-label": "Effort " + effort + " of " + effortMax }, /* @__PURE__ */ h("span", { className: "slug" }, "Effort"), pips.map((on, i) => /* @__PURE__ */ h("span", { key: i, className: cx("tows-pip", on && "is-on") })))), line2 && /* @__PURE__ */ h("p", { className: "tows-card__lore lore" }, line2), /* @__PURE__ */ h("footer", { className: "tows-card__foot slug" }, /* @__PURE__ */ h("span", null, "The six friends"), /* @__PURE__ */ h("span", null, revision)));
   }
-  var KIND = { power: "Power", specialist: "Specialist", holding: "Holding", helper: "Helper" };
+  var KIND = { power: "Fixture", specialist: "Specialist", holding: "Holding", helper: "Helper" };
   function Piece({
     kind = "specialist",
     seat = "world",
