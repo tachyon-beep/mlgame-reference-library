@@ -95,4 +95,16 @@ Every route on every program now has a short description of what the route is in
 
 **Where they print.** Rulebook panels (under each stage heading), kit panel cards (in the column headings), the Card Reference (as the Routes line), and the web table (under each route's requirement). The Rulebook's Take step has one sentence saying the words change no requirement. The P24-only route table and its desk guide read-aloud passage were replaced by the new lines.
 
-**Weak fits, for a decision.** Four routes ask for a capability the program's story does not naturally supply, so the description had to reach: P04 Undertaking B (Hands and Wiring in a fee negotiation), P22 Undertaking B (Wiring at the clinic; the bell is invented), P30 Securing A (Wiring; the story does not say how the desk pays), and P17 Securing B (three capabilities in one line). Privacy is read loosely as "out of public view" on P11 Approach B, P19 Approach B and P26 Approach A.
+**Weak fits.** A few routes ask for a capability the program's story does not naturally supply. John's lens for these (28 Nov): the two routes on a stage can differ as the quick, improvised way and the planned, lasting way, without any change to the requirement. Lines written that way: P04 Undertaking B "do tonight's setup yourselves", P22 Undertaking B "rig a waiting room alarm" (John's wording, shortened to fit), P30 Securing A "fix the modem, pay checked bills". P17 Securing B carries three capabilities in one line. Privacy is read loosely as "out of public view" on P11 Approach B, P19 Approach B and P26 Approach A.
+
+## RC2-09 The Crew win, seen from the station
+
+John passed on an outside write-up of the Crew victory's intent and asked for it to be judged idea by idea, not quoted. Three ideas went into the Lore Guide in fresh wording; the rest were declined.
+
+**Adopted.** *The station never saw a contest.* Section 3, "What a Crew win means", now says the friends held a line for ten evenings while the booth had ten evenings on air, some fuller than others, so it holds no grudge. *The arrangement can come undone without anyone quitting.* The same section says one ordinary change in the town (a roster changing hands, a club losing its room, a shift moving) leaves something undone, and the station picks it up without having changed at all.
+
+**Adapted.** *The station's limits.* The write-up calls the station "not sentient". The guide keeps open whether anything sits at the Host's microphone, so this went in as writer guidance in the design notes: it learns and arranges, never asks why it wants what it wants, and misses what a call means to the people in it; written warm, never cold. The Crew-win design note adds that it doesn't sulk, scheme or grieve, and that a later story needs no stronger station to reopen the trouble.
+
+**Declined.** The dam-and-river image (it makes the win sound like a mistake, and the win is real). A statement of what the game is not about (already implied, and the larger fix stays unprinted). The note on the 11 to 20 arc (already in the guide). The reworded Handover is not applied: it swaps "it has stopped reaching for the town" for rising audience figures and an extra half-hour, which changes John's canon that the station is satisfied. It is offered to John as an option.
+
+The Lore Guide is 66 pages with these additions.

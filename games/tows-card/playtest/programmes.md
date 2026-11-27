@@ -71,7 +71,7 @@ Booking has penciled a fee beside the community group’s slot. Booking needs a 
 
 **Arrivals:** I: F2 helper; II: F2 helper. **Reward:** Crew gains H15 if Secured.
 
-**Routes:** Approach A: question the penciled figure; B: reach Booking on a closed line. Undertaking A: read back whose slot it is; B: rig the set, let Booking watch. Securing A: say why and strike the fee; B: write the rule, leave names off.
+**Routes:** Approach A: question the penciled figure; B: reach Booking on a closed line. Undertaking A: read back whose slot it is; B: do tonight’s setup yourselves. Securing A: say why and strike the fee; B: write the rule, leave names off.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -423,7 +423,7 @@ The night clinic lends its waiting room to callers until the bus comes. Only one
 
 **Arrivals:** I: F4 helper; III: F4 helper. **Reward:** Crew gains H19 if Secured.
 
-**Routes:** Approach A: stack chairs, hear the volunteer; B: read the key rules in private. Undertaking A: speak up for a second keyholder; B: wire a waiting room bell. Securing A: hold the door, press the clinic; B: announce the closing time.
+**Routes:** Approach A: stack chairs, hear the volunteer; B: read the key rules in private. Undertaking A: speak up for a second keyholder; B: rig a waiting room alarm. Securing A: hold the door, press the clinic; B: announce the closing time.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -570,7 +570,7 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 
 ## P30 — Payday
 
-Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
+Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. The payments go out from the old payroll computer in the back office, on the nights its modem connects. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 
 **Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -578,7 +578,7 @@ Payday is circled on the desk calendar. At midnight on that date the desk will p
 
 **Arrivals:** I: F6 helper; II: S08; III: X02. **Reward:** World gains H09 if aired.
 
-**Routes:** Approach A: match second copies to originals. Undertaking A: ring suppliers about each charge. Securing A: key in only the checked invoices.
+**Routes:** Approach A: match second copies to originals. Undertaking A: ring suppliers about each charge. Securing A: fix the modem, pay checked bills.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
