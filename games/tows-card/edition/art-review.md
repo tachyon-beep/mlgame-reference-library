@@ -7,10 +7,10 @@ Page numbers refer to the [Bellweather art library](../../../print-and-play/The-
 | 1 · Set lit after closedown | Composition | The adult chairs suit the reunion reading. A different arrangement in the children’s set needs no repair. |
 | 2 · The Lantern Room set | Set dressing | The puppet is set dressing and suggests someone made props for the children. The camera and lamp can serve different shots. Keep the original concept plate. |
 | 3 · Rill Crossing fire shed | Blocking | Turning the visitor toward the office would choose a different instant in the exchange. Her position by the bay is physically possible. |
-| 4 · Morrow Flat street | Setting | Geography and signage are setting choices. The drier grazing township is part of the original atlas. The surgery can serve the street without its sign facing this viewpoint. |
+| 4 · Morrow Flat street | Setting | Geography and signage are setting choices. The drier grazing township is part of the original atlas. The clinic can serve the street without its sign facing this viewpoint. |
 | 5 · The last clean copy | Equipment · story | Equipment compatibility is a physical issue. Matching labels carry the story reason to check the recording itself. |
 | 6 · After Vee’s goodbye | Story · finish | A spare wheel is possible. An empty truing stand gives a clearer account of the moment after she rode away. The bench can show use without extensive rust. |
-| 7 · Water in the edit suite | Story timing | The severity of the leak changes the apparent deadline. A small spreading stain and a dry work surface fit the programme while the job can still wait. A rescued carton now occupies the booked recording desk beside the microphone. |
+| 7 · Water in the edit suite | Story timing | The severity of the leak changes the apparent deadline. A small spreading stain and a dry work surface fit the program while the job can still wait. A rescued carton now occupies the booked recording desk beside the microphone. |
 | 8 · The back loading step | Equipment | The handset needs a credible termination for its cord. The seat and pose are plausible choices for a private call. |
 | 9 · Before the bus | Blocking · reflection | A volunteer preparing to lock up can have their coat on and key in hand. Rain on glazed doors and reflected chairs allow more than one reading. Keep the night lighting. |
 | 10 · The weather repeat | Broadcast continuity | A radio can function, but depicting it as the primary receiver suggests a simulcast the story never establishes. Use a small television carrying the warning. |
@@ -21,9 +21,9 @@ Page numbers refer to the [Bellweather art library](../../../print-and-play/The-
 | 15 · Only waiting for the detective | Geometry · sightline · finish | Frame, hub and handset connection concern physical construction. His view of Vee’s demonstration and the presence of his bike concern the story. A clean stove shows care for the home. |
 | 16 · The usual seats | Prop choice | Carrying an open mug on the bus is possible and says something about the regular passenger. The blue seatbacks show wear on a shared object. |
 | 17 · Crates for the evening | Casting · stock design | Vary the receiving worker’s age and silhouette. The bulk crate benefits from identical sleeves. The rest of the stock can vary. |
-| 18 · The coat over his arm | Blocking · lighting | The programme establishes access to the microphone. A microphone outside the frame and lingering daylight are compatible with this moment. The man at the door carries the scene. |
+| 18 · The coat over his arm | Blocking · lighting | The program establishes access to the microphone. A microphone outside the frame and lingering daylight are compatible with this moment. The man at the door carries the scene. |
 | 19 · Did you see our lad? | Casting · story | Give the cashier a distinct face. The customer can already be answering her question while she listens. |
-| 20 · The last address | Scale · story | Chair scale and floor contact concern physical staging. A waterproof carrier explains how the blankets arrived dry. The exchange at the doorway carries the recognition between neighbours. |
+| 20 · The last address | Scale · story | Chair scale and floor contact concern physical staging. A waterproof carrier explains how the blankets arrived dry. The exchange at the doorway carries the recognition between neighbors. |
 | 21 · Up for the goodnight | Surface finish | Jacket marks and grip are matters of finish. Keep the small movement toward the television. |
 | 22 · Before she rings back | Physical check | The tap stream enters the visible open mouth of the kettle. Keep the glance at the answering machine and the coat she is still wearing. |
 | 23 · Same closing credits | Blocking · finish | The broad gesture belongs to the imitation. His hand clears the television. Keep the workmates and their teaspoon. |
@@ -44,4 +44,4 @@ For new commissions, check the planting and the buildings together, including vi
 
 Plate 09 shows the keyholder waiting. Plate 26 shows one possible P22 World conclusion from outside the same closed door. The covered stop in the distance matters as much as the rain. The broadcast gave two people a reason to leave it. The manual pairs the exterior with the card and labels it as one possible outcome.
 
-The younger resident checks a smartphone while the older one tries the handle. Allow current objects into ordinary errands alongside the station’s older equipment. When casting a new resident, check their silhouette against neighbouring plates. The listener on 23 already has her own short grey bob. The covered stop, shop, shuttle and school can share familiar faces without establishing anyone’s identity by hairstyle.
+The younger resident checks a smartphone while the older one tries the handle. Allow current objects into ordinary errands alongside the station’s older equipment. When casting a new resident, check their silhouette against neighboring plates. The listener on 23 already has her own short gray bob. The covered stop, shop, shuttle and school can share familiar faces without establishing anyone’s identity by hairstyle.

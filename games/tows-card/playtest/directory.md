@@ -1,6 +1,6 @@
 # Station directory
 
-Use labelled counters for these people and places. Multiple counters can share a specialist or holding profile. Give each piece its own number and use markers for its state. F1 Tape Library, F2 Booking Desk, F3 Engineering, F4 Viewers, F5 Night Shift, F6 Sponsors, F7 Reunion Committee and F8 Standards Office identify the eight interests around the station.
+Use labeled counters for these people and places. Multiple counters can share a specialist or holding profile. Give each piece its own number and use markers for its state. F1 Tape Library, F2 Booking Desk, F3 Engineering, F4 Viewers, F5 Night Shift, F6 Sponsors, F7 the Host and F8 Standards Office identify the eight interests around the station. They are faces of one station: the Host, the Archive (F1, F8), the Schedule (F2, F6), the Line (F4, F5) and the Signal (F3).
 
 ## The six friends
 
@@ -17,7 +17,7 @@ Each has printed effort 2. Mara is a crew power. The other five are crew special
 
 ## Powers
 
-Each World power has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its programme** that adds a Strain. Pay the standard power price for intervention; Reroute costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting power. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
+Each World power has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its program** that adds a Strain. Pay the standard power price for intervention; Reroute costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting power. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
 
 | ID and power | Faction | Intervention | Drive | Anchor |
 |---|---|---|---|---|
@@ -44,9 +44,9 @@ All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on 
 | S01 Reunion Usher | F7 | 1 | 1 | Approach or Securing: add Voice 1. | Voice 1 + Signal 1 |
 | S02 Accession Clerk | F1 | 2 | 1 | Raise existing Memory by 1. | Memory 2 |
 | S03 Cable Wrangler | F2 | 1 | 1 | Add Hands 1. | Voice 2 |
-| S04 Overnight Cataloguer | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
+| S04 Overnight Cataloger | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
 | S05 Closedown Announcer | F5 | 1 | 1 | Raise existing Memory or Voice by 1. | Memory 1 + Voice 1 |
-| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruiting this specialist at an F4 programme is Cheap 1. | Voice 2 |
+| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruiting this specialist at an F4 program is Cheap 1. | Voice 2 |
 | S07 Lines Supervisor | F3 | 1 | 1 | Add Wiring 1. | Wiring 2 |
 | S08 Accounts Caller | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. | Voice 1 + Memory 1 |
 | S09 Library Night Porter | F1 | 1 | 1 | Approach: add Privacy 1. | Wiring 1 + Memory 1 |

@@ -141,7 +141,7 @@ while i < len(B):
     if cur is None: i += 1; continue
     # the programme reference begins with its "Reading the endings" paragraph on source page 53
     if pg == 53 and cur['id'] == 'card-reference' and k == 'p':
-        chapter('programme-reference', 'Programme reference', 'programmes'); section = None
+        chapter('programme-reference', 'Program reference', 'programmes'); section = None
     if cur['id'] == 'programme-reference':
         if k == 'h2' and re.match(r'P\d\d — ', b['text']):
             pid, title = b['text'].split(' — ', 1)
@@ -172,7 +172,7 @@ while i < len(B):
                     m = re.match(r'(I|II|III|IV|V)\. (.*)$', t); assert m, t
                     prog['effects'][ROM[m.group(1)]] = m.group(2)
                 elif mode == 'endings':
-                    if t.startswith('Programme key.'): prog['key'] = t
+                    if t.startswith('Program key.'): prog['key'] = t
                     else:
                         m = re.match(r'(Secure|Salvage(?: · [^.]*)?|World conclusion)\. (.*)$', t, re.S)
                         if m: prog['endings'].append({'kind': {'Se': 'secure', 'Sa': 'salvage', 'Wo': 'conclusion'}[m.group(1)[:2]], 'label': m.group(1), 'text': m.group(2)})
@@ -265,7 +265,7 @@ for n, needle in EXTRA_LORE.items():
             bell['blocks'].insert(0 if n == 16 else j + 1, plate_block(n, '', 'wide' if n == 16 else 'side')); break
     else: raise SystemExit('no home for plate %d' % n)
 heading = next(j for j, b in enumerate(bell['blocks']) if b.get('id') == 'tonight-s-broadcast')
-bell['blocks'].insert(heading + 1, plate_block(9, 'The surgery waiting room before the bus arrives.', 'side'))
+bell['blocks'].insert(heading + 1, plate_block(9, 'The clinic waiting room before the bus arrives.', 'side'))
 for p in programmes:
     if p['id'] in EXTRA_PROG: p['plates'].append(plate_block(EXTRA_PROG[p['id']], '', 'side'))
 progch = next(c for c in chapters if c['id'] == 'programme-reference')
@@ -305,7 +305,7 @@ keys = {p.pop('key') for p in programmes}; assert len(keys) == 1
 # three programmes carry more than a page holds (a long opening, four endings, two plates): their endings open a second page
 for p in programmes: p['spread'] = p['id'] in ('P05', 'P15', 'P24')
 j = next(n for n, blk in enumerate(progch['blocks']) if blk['t'] == 'programme')
-progch['blocks'][j:j] = [{'t': 'p', 'html': re.sub(r'^(Programme key\.)', r'<strong>\1</strong>', html.escape(keys.pop(), quote=False))}, {'t': 'proglist'}]
+progch['blocks'][j:j] = [{'t': 'p', 'html': re.sub(r'^(Program key\.)', r'<strong>\1</strong>', html.escape(keys.pop(), quote=False))}, {'t': 'proglist'}]
 for ch in chapters:
     for blk in ch['blocks']:
         if blk['t'] == 'h2' and blk['text'].split(' • ')[0] in ('Crew deck', 'World deck', 'Holdings and their helpers', 'After a particularly hard game'): blk['fresh'] = True
@@ -313,7 +313,7 @@ for ch in chapters:
 cred = next(c for c in chapters if c['id'] == 'credits-and-edition-record')
 order = [1] + [n for n in used_plates]
 cred['blocks'].append({'t': 'h2', 'id': 'plates', 'text': 'Plates', 'fresh': True})
-cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licence', 'Page'], 'plates': True,
+cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'License', 'Page'], 'plates': True,
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})

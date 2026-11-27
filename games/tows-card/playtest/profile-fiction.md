@@ -2,7 +2,7 @@
 
 ### C01
 
-Tessa winds the short cables round two fingers. She runs the long one behind the tape player. The programme can keep going while she works.
+Tessa winds the short cables round two fingers. She runs the long one behind the tape player. The program can keep going while she works.
 
 ### C02
 
@@ -58,7 +58,7 @@ The first try came to nothing. On the earlier tape, just before somebody gives t
 
 ### C15
 
-While somebody checks the room, a pencilled entry gives them one more booking to look up at this desk.
+While somebody checks the room, a penciled entry gives them one more booking to look up at this desk.
 
 ### C16
 
@@ -130,7 +130,7 @@ Each caller waits through somebody else's answer. When a friend recalls an earli
 
 ### W04
 
-A worker recognises the words under the theme music. Their hands stop moving while the tune goes on.
+A worker recognizes the words under the theme music. Their hands stop moving while the tune goes on.
 
 ### W05
 
@@ -170,7 +170,7 @@ There’s a cart to shift. If it has stood here since the Day crew parked it, th
 
 ### W14
 
-A change on the call sheet sends the same trouble to another live programme. Whatever happened to it earlier comes along.
+A change on the call sheet sends the same trouble to another live program. Whatever happened to it earlier comes along.
 
 ### W15
 
@@ -274,7 +274,7 @@ The booked crew needs the cables coiled before the cart moves. The wrangler sets
 
 ### S04
 
-The cataloguer can place a clip in the overnight log. When the room rings with it, they may want the frequency written down too.
+The cataloger can place a clip in the overnight log. When the room rings with it, they may want the frequency written down too.
 
 ### S05
 
@@ -362,7 +362,7 @@ Sponsors have promised money to keep the station running. The collector at the U
 
 ### H10
 
-The Mobile Booking Desk folds out at the site. Its Stand-In covers one request while the regular staff are elsewhere.
+The Mobile Booking Desk folds out at the site. Its Stand-In covers one request while the desk is busy elsewhere.
 
 ### H11
 
@@ -398,7 +398,7 @@ The club keeps a contact list. Say what you need when you hire a Club Volunteer 
 
 ### H19
 
-The surgery has a Waiting Room for people between buses. Its Receptionist knows how to get a request heard before the desk closes.
+The clinic has a Waiting Room for people between buses. Its Receptionist knows how to get a request heard before the desk closes.
 
 ### H20
 
@@ -426,7 +426,7 @@ The diner keeps the Back Booth away from the counter. The Diner Regular can ask 
 
 ### H26
 
-On Local History Hour, neighbours tell their own stories on air. The oral historian remembers an earlier account and can help the next speaker get heard.
+On Local History Hour, neighbors tell their own stories on air. The oral historian remembers an earlier account and can help the next speaker get heard.
 
 ### H27
 

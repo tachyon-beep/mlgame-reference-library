@@ -1,10 +1,10 @@
 # Rulings and arranged examples
 
-Each position below is set up to practise one rule. Put out the named pieces and markers, give each named friend the stated effort, and assume both players pass on any unlisted intervention or Reply. Set up each example separately from your game in progress.
+Each position below is set up to practice one rule. Put out the named pieces and markers, give each named friend the stated effort, and assume both players pass on any unlisted intervention or Reply. Set up each example separately from your game in progress.
 
 ## Sealing a route before it tightens
 
-Put The Last Clean Copy (P02) at II during a World Day turn. Spend one action and no Supplies to seal Securing A. Both Securing routes are open at II, so closing A is legal. Mark the A route on that stage. At the next Dawn the programme advances to III. Now Securing B, Privacy 2 and Signal 1, is the only route open for that stage even though the printed panel normally closes B at III. Approach and Undertaking still use their printed tight routes.
+Put The Last Clean Copy (P02) at II during a World Day turn. Spend one action and no Supplies to seal Securing A. Both Securing routes are open at II, so closing A is legal. Mark the A route on that stage. At the next Dawn the program advances to III. Now Securing B, Privacy 2 and Signal 1, is the only route open for that stage even though the printed panel normally closes B at III. Approach and Undertaking still use their printed tight routes.
 
 At Dusk take fresh Tessa, Devon and Eli, with the Isolated Recorder (C03) and one Late-Band Receiver (C05) deployed and carried. Start each friend at 2 effort.
 
@@ -14,9 +14,9 @@ At Dusk take fresh Tessa, Devon and Eli, with the Isolated Recorder (C03) and on
 | 2. Undertaking A | Devon pushes for Memory 3. |
 | 3. Securing B | Eli supplies Privacy 2. The receiver supplies Signal 2 against the level-1 clause and records a crew transmission. |
 
-At Aftermath the crew records 3 points, the printed 2 plus 1 for the seal, and gains H16 if there is room. The seal leaves with the programme.
+At Aftermath the crew records 3 points, the printed 2 plus 1 for the seal, and gains H16 if there is room. The seal leaves with the program.
 
-Had the World waited until III, it could seal the already-closed B route while A was open. It could not then seal A, because B would already be closed when checking the action. Closing B at III makes that closure permanent if the programme later retreats to II. A seal applies to a single stage, survives backward movement and is worth a bonus only on Secure.
+Had the World waited until III, it could seal the already-closed B route while A was open. It could not then seal A, because B would already be closed when checking the action. Closing B at III makes that closure permanent if the program later retreats to II. A seal applies to a single stage, survives backward movement and is worth a bonus only on Secure.
 
 ## Working an anchor
 
@@ -45,11 +45,11 @@ Had the World waited until III, it could seal the already-closed B route while A
 ## Movement, permanent pieces and prices
 
 - A paid Steer uses the price before movement. Steer each Day at most once across the board. If a move back changes a global price, that price applies to later payments. Crossing the same position forward on a later Dawn repeats its arrival, subject to capacity and the Unique rule. Contain a power with positive Strain, including one on standby. It can bring a broken power below 3 Strain without moving it or resetting its use and Drive markers.
-- W15 can move a programme forward only through the crew's choice. For example, at P04 I, with W03 there and P16 at I with a free power slot, the World invokes W15 on Approach A (Voice 2 and Memory 1) and names P16. The crew accepts. If W15 survives, at step 4 it lowers Voice to 1 and moves P16 to II. P16 summons W03 immediately, with the same Strain, markers and attachments. Later Memory commitments at the original programme cannot fire W03's Drive. Recheck the declared route at the active programme under W15's surviving effect. There is no second intervention or Reply.
+- W15 can move a program forward only through the crew's choice. For example, at P04 I, with W03 there and P16 at I with a free power slot, the World invokes W15 on Approach A (Voice 2 and Memory 1) and names P16. The crew accepts. If W15 survives, at step 4 it lowers Voice to 1 and moves P16 to II. P16 summons W03 immediately, with the same Strain, markers and attachments. Later Memory commitments at the original program cannot fire W03's Drive. Recheck the declared route at the active program under W15's surviving effect. There is no second intervention or Reply.
 - An exchange by S16 can give C11 its Reply window at Undertaking or Securing because the lower requirement rises. C11 must still offer a matching capability.
-- W13 gets its enhanced addition only when it has stayed at its original preparation location continuously. A departure and recovery, or W29's move to another programme, clears that advantage even if the Plan returns to its original location. The Plan's prepayment still stands. Reclaim ends prepayment and uses a Day action. Revealed Plans keep their known identity throughout these moves.
-- A programme attachment like W26 leaves when its programme departs. A surviving defender keeps its attachments on a Salvage, conclusion or bump and has no active abilities on standby. On a Secure, discard attachments on assigned World figures before they enter standby. An attachment on a surviving visitor follows its host home.
-- A cap of four governs Hold and conclusion points combined. A conclusion can receive a partial payment and still leave with its printed World holding reward granted. Unpaid Holds remain eligible later. Funding at step 4 gives Supplies independently of a Hold payment. A programme can pay a Hold and then be bumped in the same Aftermath. That point stays recorded.
+- W13 gets its enhanced addition only when it has stayed at its original preparation location continuously. A departure and recovery, or W29's move to another program, clears that advantage even if the Plan returns to its original location. The Plan's prepayment still stands. Reclaim ends prepayment and uses a Day action. Revealed Plans keep their known identity throughout these moves.
+- A program attachment like W26 leaves when its program departs. A surviving defender keeps its attachments on a Salvage, conclusion or bump and has no active abilities on standby. On a Secure, discard attachments on assigned World figures before they enter standby. An attachment on a surviving visitor follows its host home.
+- A cap of four governs Hold and conclusion points combined. A conclusion can receive a partial payment and still leave with its printed World holding reward granted. Unpaid Holds remain eligible later. Funding at step 4 gives Supplies independently of a Hold payment. A program can pay a Hold and then be bumped in the same Aftermath. That point stays recorded.
 
 ## What reaches the desk
 
@@ -61,7 +61,7 @@ Set The Foldout Table at IV with no seal. Commit fresh Nadia and Devon without k
 
 ## The call dispatch can count
 
-Secure an unsealed Summer Special. At Aftermath record 2 Crew points. Take The Unlisted Stop (H20) if the Crew has room. The committee can pass on a number. With all four holding places filled, discard an existing holding to make room or forgo the contact. Nobody has requested a pickup yet.
+Secure an unsealed Summer Special. At Aftermath record 2 Crew points. Take The Unlisted Stop (H20) if the Crew has room. The Host can pass on a number. With all four holding places filled, discard an existing holding to make room or forgo the contact. Nobody has requested a pickup yet.
 
 On a later Day, with room for a helper and ordinary prices, pay 1 Supply to Hire from H20. Last Passenger starts at home. At Dusk carry the helper to The Last Clean Copy at I. Take fresh Tessa. On Approach A she can give Wiring 2 and Last Passenger can supply Privacy 2 against Privacy 1. Dispatch ticks the anonymous call the first time any Last Passenger is counted in allocation. Record 1 World point at that moment.
 

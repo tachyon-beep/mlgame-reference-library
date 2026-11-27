@@ -28,7 +28,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C20 | Bench Behind the Laundromat | 1 | 2 | Tool. Wiring 1. While deployed, your tool Deploy payments are Cheap 1. |
 | C21 | Doors Still Open | 2 | 3 | Day. Gain one holding of your choice from H23 through H28. |
 | C22 | Listen Past the Tone | 1 | 1 | Day. Draw three, then discard one from hand if possible. |
-| C23 | Check Both Monitors | 1 | 2 | Day. Name a face-down piece or prepared Plan at each of two different live programmes. Reveal in your chosen order, resolving events between reveals. Skip a vanished target. |
+| C23 | Check Both Monitors | 1 | 2 | Day. Name a face-down piece or prepared Plan at each of two different live programs. Reveal in your chosen order, resolving events between reveals. Skip a vanished target. |
 | C24 | Tea Before the Bus | 1 | 1 | Reply to Regroup targeting a fatigued friend. Remove their Fatigue before restoring the normal effort. |
 | C25 | Ask for Kit at the Back Door | 1 | 1 | Reply on any attempt. External Privacy 1 or Voice 1. |
 | C26 | The Morning Delivery | 2 | 0 | Day. Gain 2 Supplies, then draw one card. |
@@ -46,28 +46,28 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W04 | The Voices Under the Theme | 1 | 2 | Power. See W04. |
 | W05 | The Sponsor's Second Take | 1 | 2 | Power. See W05. |
 | W06 | Priority Circuit | 1 | 2 | Attachment. A face-up figure gains Potent 2. |
-| W07 | The Standing Booking | 1 | 1 | Unique programme attachment. Choose a live F6 programme, or any programme if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
+| W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
 | W08 | Say It on the Air | 1 | 2 | Stage. Add Voice 1. |
 | W09 | Needed in the Booth | 1 | 2 | Stage. Name and Stun a matching nonleader with effort or an unused matching carried item. |
 | W10 | Dead Carrier | 3 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step suppress every Signal contribution. |
 | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |
 | W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Negate after allocation. |
 | W13 | The Outside-Broadcast Cart | 2 | 2 | Stage. Add Hands 1; add Hands 2 instead if this copy was prepared during Day here and has stayed here uninterrupted. |
-| W14 | The Revised Call Sheet | 1 | 1 | Day. Move an assigned power to a different live programme with an empty power slot. Keep its state. |
-| W15 | We'll Keep the Room Open | 3 | 2 | Stage with Voice 1 or 2. Name another live programme below final. Crew chooses before Reply: lower Voice by 1 (floor 1) and advance that programme once with arrivals, or raise Voice by 1. If named programme is gone or final at resolution, do nothing. On an accepted advance, check Voice at resolution. If absent, apply neither effect. At Voice 1, advance normally. A later panel change cannot undo it. |
+| W14 | The Revised Call Sheet | 1 | 1 | Day. Move an assigned power to a different live program with an empty power slot. Keep its state. |
+| W15 | We'll Keep the Room Open | 3 | 2 | Stage with Voice 1 or 2. Name another live program below final. Crew chooses before Reply: lower Voice by 1 (floor 1) and advance that program once with arrivals, or raise Voice by 1. If named program is gone or final at resolution, do nothing. On an accepted advance, check Voice at resolution. If absent, apply neither effect. At Voice 1, advance normally. A later panel change cannot undo it. |
 | W16 | The Line Rental Bill | 1 | 1 | Stage while crew has Supplies. Crew loses up to 2 Supplies at resolution. |
 | W17 | What Was the Last Verse? | 2 | 2 | Stage. Add Memory 1. |
 | W18 | Echo on the Return | 1 | 1 | Broadcast. Any attempt with Signal 1 or 2. Raise Signal by 1. |
 | W19 | Only Room for One at the Desk | 1 | 1 | Approach. Name a nonleader with effort and a positive matching capability. They cannot assist this attempt. |
 | W20 | Somebody Else Reads the Credits | 2 | 2 | Stage requiring Voice. Name a committed friend with Voice. Suppress their Voice this attempt. |
-| W21 | Back After the Break | 1 | 1 | Stage. Choose a power with Strain at another live programme. Remove up to 2 Strain at resolution. Its use and Drive markers stay. |
+| W21 | Back After the Break | 1 | 1 | Stage. Choose a power with Strain at another live program. Remove up to 2 Strain at resolution. Its use and Drive markers stay. |
 | W22 | The Price of a Private Line | 1 | 2 | Power. See W22. |
 | W23 | The Parts Counter | 1 | 2 | Power. See W23. |
 | W24 | A Voice on Both Lines | 1 | 2 | Power. See W24. |
 | W25 | Expenses Envelope | 1 | 2 | Attachment on a face-up figure. Its intervention payments are Cheap 1. |
-| W26 | In-Person Sign-In | 1 | 3 | Programme attachment. Bar tools and carried helpers during Approach stage Challenges here. Replies remain available. |
+| W26 | In-Person Sign-In | 1 | 3 | Program attachment. Bar tools and carried helpers during Approach stage Challenges here. Replies remain available. |
 | W27 | Pledge Night | 1 | 0 | Day. Gain 3 Supplies. |
-| W28 | Keys to the Annex | 1 | 1 | Day. Pick a live programme with an empty holding slot. Install a permanent H10, H11, H12 or H13. |
-| W29 | Send the Van Around | 1 | 1 | Day. Reveal either seat's placed Plan. Make it unbound, then place it face down at a different live programme. Keep marker, identity and prepayment; clear any uninterrupted-preparation benefit. |
+| W28 | Keys to the Annex | 1 | 1 | Day. Pick a live program with an empty holding slot. Install a permanent H10, H11, H12 or H13. |
+| W29 | Send the Van Around | 1 | 1 | Day. Reveal either seat's placed Plan. Make it unbound, then place it face down at a different live program. Keep marker, identity and prepayment; clear any uninterrupted-preparation benefit. |
 | W30 | Keep the Back Door Staffed | 1 | 1 | Anchor attempt. Name an existing requirement below 3 and raise it by 1. |
 | W31 | Friday Costs Extra | 1 | 1 | Securing with an existing Voice clause below 3 and World Supplies below 12 before payment. Crew chooses before Reply: World gains 1 Supply or raise the named Voice requirement by 1. |

@@ -6,9 +6,9 @@ Use the Rules of Play for the ordinary sequence and the Card Reference for the v
 
 Keep each player’s score and the points recorded this cycle where both players can see them. A recorded point joins the score only at the award step of Aftermath. Add both players’ points, then check whether either score has reached 10 or the tenth cycle has ended. If either condition holds, the higher score wins. Equal scores draw. A player who surrenders loses immediately.
 
-## 2. Programmes and their zones
+## 2. Programs and their zones
 
-Number each programme as it enters. That number sets the order for simultaneous arrivals, Drives and income. Reaching its final position makes a programme due. A due programme can still move back, or become the crew’s target, before Aftermath. Whenever you make a rules check, use the panel showing at that moment. Moving forward across a position triggers its arrival entry, separately from the ongoing effects of the panel the programme lands on.
+Number each program as it enters. That number sets the order for simultaneous arrivals, Drives and income. Reaching its final position makes a program due. A due program can still move back, or become the crew’s target, before Aftermath. Whenever you make a rules check, use the panel showing at that moment. Moving forward across a position triggers its arrival entry, separately from the ongoing effects of the panel the program lands on.
 
 **Seals.** Before paying the Day action for a Seal, check that the route which will stay open is open now. You may seal a route that is already closed, as long as the other route is open. From then on, the unsealed route on that stage stays open at every position, even on a tight panel. When declaring a Challenge, check that the route is open at that moment. If the panel then changes, keep the route letter you chose and read that letter on the new panel.
 
@@ -16,13 +16,13 @@ Number each programme as it enters. That number sets the order for simultaneous 
 
 ## 3. Dawn, Day and Dusk
 
-At first Dawn, leave the opening five in place and take the ordinary resets and income. On later Dawns, advance the survivors, then establish the whole refill board before resolving its arrivals. Leave the order of unchosen queue entries intact. A programme that sits at its final position gets no new arrival. Run the single pending recovery after all the arrivals.
+At first Dawn, leave the opening five in place and take the ordinary resets and income. On later Dawns, advance the survivors, then establish the whole refill board before resolving its arrivals. Leave the order of unchosen queue entries intact. A program that sits at its final position gets no new arrival. Run the single pending recovery after all the arrivals.
 
 **Day actions.** Before you spend a Day action, name any choices needed to show it is legal and to set its price. Then spend the action, pay, and resolve it completely, including any compulsory events. A Day Plan resolves beside the play area and then goes to its owner’s public discard. If the Plan prints a later choice, make it at the point shown; this is why C22 chooses its discard after drawing. The crew’s Notes window comes before it chooses an action, even when it has no actions left. Taking an action breaks a run of passes.
 
-A deployed tool stays at home until selected for the Night. C20 discounts later tool Deploy payments while it is deployed, including when left at home. Price its own deployment before putting it in play. A fresh deployed power starts at Strain 0 and unused. Reroute requires a different live destination with room. It keeps the piece’s face, state and attachments, and uses its printed move price. Contain requires a power with positive Strain, including one on standby. Lowering a broken power below 3 Strain makes it eligible again. Its use and Drive markers stay as they are, and a hidden power stays hidden. Demobilise removes an eligible World power, revealing it if hidden and discarding its attachments.
+A deployed tool stays at home until selected for the Night. C20 discounts later tool Deploy payments while it is deployed, including when left at home. Price its own deployment before putting it in play. A fresh deployed power starts at Strain 0 and unused. Reroute requires a different live destination with room. It keeps the piece’s face, state and attachments, and uses its printed move price. Contain requires a power with positive Strain, including one on standby. Lowering a broken power below 3 Strain makes it eligible again. Its use and Drive markers stay as they are, and a hidden power stays hidden. Demobilize removes an eligible World power, revealing it if hidden and discarding its attachments.
 
-**Dusk.** Each player’s seven-card limit at Dusk includes any known Plan kept beside their hand. If the crew has no live programme to go to, or no eligible friend with effort, it must decline. The World still gets its three responses, which expire in Aftermath as usual. A legal commitment fixes the target, the party and the carried kit; no later action can swap them.
+**Dusk.** Each player’s seven-card limit at Dusk includes any known Plan kept beside their hand. If the crew has no live program to go to, or no eligible friend with effort, it must decline. The World still gets its three responses, which expire in Aftermath as usual. A legal commitment fixes the target, the party and the carried kit; no later action can swap them.
 
 ## 4. Night actions
 
@@ -32,9 +32,9 @@ A new Night starts at Approach. The cue on which Securing clears ends the job as
 
 ### Intervention and Reply windows
 
-Use one response for one legal intervention. Figure payments are separate from the response and mark the source used. A prepared Plan must be placed at the active programme. A World hand invocation spends its single hand invocation for the Night. The crew may use one eligible Reply each permitted window and may invoke from hand on separate cues. A reclaim uses a Day action, gives no refund and ends preparation, including prepayment.
+Use one response for one legal intervention. Figure payments are separate from the response and mark the source used. A prepared Plan must be placed at the active program. A World hand invocation spends its single hand invocation for the Night. The crew may use one eligible Reply each permitted window and may invoke from hand on separate cues. A reclaim uses a Day action, gives no refund and ends preparation, including prepayment.
 
-For a contribution Reply, check that it offers a capability answering the requirement as modified by the pending intervention. C11 also requires a pending addition or raise in Undertaking or Securing. A raise during an exchange qualifies. S14 replaces a clause, so it does not open C11’s window. A Hands increase can open C11 while Memory answers a clause already there. Choose the contributions at allocation. For a cancellation Reply, the World must have intervened. When C09 cancels, keep any paid resources, uses, Strain, reveals and transmissions. A bargain choice made before Reply is an instruction for later resolution. If the intervention is cancelled, its chosen effect never happens.
+For a contribution Reply, check that it offers a capability answering the requirement as modified by the pending intervention. C11 also requires a pending addition or raise in Undertaking or Securing. A raise during an exchange qualifies. S14 replaces a clause, so it does not open C11’s window. A Hands increase can open C11 while Memory answers a clause already there. Choose the contributions at allocation. For a cancellation Reply, the World must have intervened. When C09 cancels, keep any paid resources, uses, Strain, reveals and transmissions. A bargain choice made before Reply is an instruction for later resolution. If the intervention is canceled, its chosen effect never happens.
 
 ## 5. Attempt check and disabling effects
 
@@ -60,9 +60,9 @@ When taking Fatigue, put one new marker on the friend or refresh the existing ma
 
 The World powers in the directory carry Strain, a Drive and an anchor. Mara uses her printed crew capabilities and effort. A World power must be local, unbroken and unused to intervene. Safe costs 2 Supplies. Overdrive costs 1 Supply and adds 1 Strain, and starts only at Strain 0 or 1. Show the power if hidden as you select it for activation. Then pay a response and the applicable cost, and mark the activation. A Drive may still fire after that activation or when the power cannot pay to intervene.
 
-On a Drive, reveal the hidden power, mark the event used for the cycle and take the Strain. At 3, leave it broken in its slot and move its programme back one position, stopping at I. Its outstanding obstruction disappears from the unresolved attempt, including a restriction or suppression already applied. Keep paid costs and one-time transfers already resolved.
+On a Drive, reveal the hidden power, mark the event used for the cycle and take the Strain. At 3, leave it broken in its slot and move its program back one position, stopping at I. Its outstanding obstruction disappears from the unresolved attempt, including a restriction or suppression already applied. Keep paid costs and one-time transfers already resolved.
 
-To Work an anchor, choose a face-up World power or specialist at the active programme before spending the cue. A power must be unbroken at declaration. Use the power or specialist’s printed anchor. A legal intervention can modify an anchor, such as W30 raising one named requirement. World helpers and station specialists intervene on stage Challenges only.
+To Work an anchor, choose a face-up World power or specialist at the active program before spending the cue. A power must be unbroken at declaration. Use the power or specialist’s printed anchor. A legal intervention can modify an anchor, such as W30 raising one named requirement. World helpers and station specialists intervene on stage Challenges only.
 
 A clean check on a power puts it at Strain 3 and leaves the panel in place. If that power reaches 3 from a Drive earlier in the attempt, make the Drive's ordinary retreat and continue with the original anchor and any surviving changes. Neither clean nor failed checks move it a second time. A clean check on a specialist removes that host and its attachments, leaving the current stage and panel unchanged.
 
@@ -78,11 +78,11 @@ Spend local Notes in a permitted crew window, one point for one eligible hidden 
 
 ## 10. Aftermath and recovery
 
-Expire responses. Capture the completed target and every other due programme from the actual board at that point. A final withdrawn or overrun target is due; the overrun point is still a separate award. Depict a departure in the resolved pile with its reason. Award a Secure's printed points and seals, even if its Hold paid earlier. Record only the conclusion's adjusted award as capped income. All captured conclusion rewards are placed after all scheduled departures. World rewards go to surviving empty holding slots or into standby when none are free.
+Expire responses. Capture the completed target and every other due program from the actual board at that point. A final withdrawn or overrun target is due; the overrun point is still a separate award. Depict a departure in the resolved pile with its reason. Award a Secure's printed points and seals, even if its Hold paid earlier. Record only the conclusion's adjusted award as capped income. All captured conclusion rewards are placed after all scheduled departures. World rewards go to surviving empty holding slots or into standby when none are free.
 
-List each eligible unpaid Hold for payment in step 5. Then resolve any surviving panel’s printed funding. A programme without a Hold can run funding. Pay adjusted conclusion awards up to the combined four-point cap, oldest first, including a partial award if only part fits. Then pay one point for each eligible Hold, oldest first, marking only paid ones. A zero-point conclusion still departs, gives its printed reward and schedules recovery. If more than five programmes remain, bump the chosen excess simultaneously. Keep points already recorded, including from any programme bumped. Award the recorded points together. If the game continues, close the cycle and clear the job's records. Fill vacancies only at Dawn.
+List each eligible unpaid Hold for payment in step 5. Then resolve any surviving panel’s printed funding. A program without a Hold can run funding. Pay adjusted conclusion awards up to the combined four-point cap, oldest first, including a partial award if only part fits. Then pay one point for each eligible Hold, oldest first, marking only paid ones. A zero-point conclusion still departs, gives its printed reward and schedules recovery. If more than five programs remain, bump the chosen excess simultaneously. Keep points already recorded, including from any program bumped. Award the recorded points together. If the game continues, close the cycle and clear the job's records. Fill vacancies only at Dawn.
 
-**Recovery.** If any programmes departed, recover once at the next Dawn after all arrivals. The World publicly assigns as many standby powers, specialists and permanent holdings as it chooses to live zones with room. These placements are free. Pieces keep their history. Then each player privately chooses where to place each of their unbound Plans, or leaves it unbound. Reveal the placements together. A hidden Plan keeps its identity secret. Plans already placed stay where they are. With no live programme, everything waits.
+**Recovery.** If any programs departed, recover once at the next Dawn after all arrivals. The World publicly assigns as many standby powers, specialists and permanent holdings as it chooses to live zones with room. These placements are free. Pieces keep their history. Then each player privately chooses where to place each of their unbound Plans, or leaves it unbound. Reveal the placements together. A hidden Plan keeps its identity secret. Plans already placed stay where they are. With no live program, everything waits.
 
 ## 11. Factions, arrival entries and holdings
 
@@ -94,11 +94,11 @@ C26 is a Day Plan that gains 2 Supplies and draws one card. Apply those printed 
 
 A World helper has no effort or contribution values. It can use one response and its Supply price to raise an existing eligible stage clause, subject to its profile. A crew helper is a carried item under tool restrictions and Stun. It can occupy the external slot to contribute once per Night, and returns home unless removed. H20 records its first such allocation once across the whole match, even if that contribution is later suppressed or the attempt Negated.
 
-For a named power arrival, check the destination slot first. If empty, move any existing copy there, face up, or create a fresh token when none exists. At Dawn, use the first arrival calling for that ID. Deploying the matching card onto its token at ordinary cost keeps the same markers and attachments. During a W15 move and arrival, a summoned power's current location changes immediately, before later commitment or transmission events, while the declared Challenge remains at its original programme.
+For a named power arrival, check the destination slot first. If empty, move any existing copy there, face up, or create a fresh token when none exists. At Dawn, use the first arrival calling for that ID. Deploying the matching card onto its token at ordinary cost keeps the same markers and attachments. During a W15 move and arrival, a summoned power's current location changes immediately, before later commitment or transmission events, while the declared Challenge remains at its original program.
 
 ## 12. Keywords and attachments
 
-An invoked Broadcast Plan transmits as part of its paid invocation. Fleeting uses the removal procedure below. Potent uses the highest rating that applies to a figure's printed addition or raise, capped at clause level 3. It leaves reductions, exchanges and replacements as printed. Sealed routes, the bound life of a World helper and the overrun rule for crew helpers follow their own procedures. Factions do matter: for example, W07 checks for a live F6 programme. Resonant belongs to the current programme panel.
+An invoked Broadcast Plan transmits as part of its paid invocation. Fleeting uses the removal procedure below. Potent uses the highest rating that applies to a figure's printed addition or raise, capped at clause level 3. It leaves reductions, exchanges and replacements as printed. Sealed routes, the bound life of a World helper and the overrun rule for crew helpers follow their own procedures. Factions do matter: for example, W07 checks for a live F6 program. Resonant belongs to the current program panel.
 
 Choose an attachment's legal host at deployment. Keep the attachment face up and with its own owner and controller as it follows the host. A change of panel or profile does not itself detach it. Several can share a host; check Unique across live zones and standby. An inactive standby host carries inactive attachments. When a host is removed, send each attachment to its own owner's discard. Call Off can remove just the attachment.
 
@@ -114,10 +114,10 @@ A printed target may belong to either seat if it meets the instruction's type, p
 
 - **Look In** pays effort, records its event and resolves applicable Drives before taking Notes or turning up the chosen item. A crew reveal on that action then has its own event.
 - **Notes and other reveals** show the chosen identity and settle all resulting Drives and breaks before the next reveal or step. An already known target gives no second reveal.
-- **Invocation** pays and shows the Plan together. Record invocation, any Broadcast transmission and the crew reveal, where applicable. Then complete the compulsory events before applying the Reply or moving on to any printed bargain choice. A hand Plan is local to the active programme for that invocation. Preparation and Day Plans have no invocation event.
+- **Invocation** pays and shows the Plan together. Record invocation, any Broadcast transmission and the crew reveal, where applicable. Then complete the compulsory events before applying the Reply or moving on to any printed bargain choice. A hand Plan is local to the active program for that invocation. Preparation and Day Plans have no invocation event.
 - **Allocation** records all payments, choices and commitments together. Finish commitment Drives before checking Negate. Then, if any paid friend or carried item supplies Signal, record a base transmission. Resolve its Drives before W10 can suppress Signal. Keep the paid history even when the final contribution is zero.
 
-Simultaneous Drives resolve in programme creation order. Complete each resulting break before continuing. The current action resumes with its original declarations. These events provide no fresh intervention, Reply or allocation window.
+Simultaneous Drives resolve in program creation order. Complete each resulting break before continuing. The current action resumes with its original declarations. These events provide no fresh intervention, Reply or allocation window.
 
 ### Reread the declared requirements
 
@@ -133,14 +133,14 @@ At step 4 and whenever necessary after a panel change, start from the current pr
 
 ### Close attempts and apply host outcomes
 
-On a first paid intervention or committed contribution by a Fleeting source, mark it consumed, even if its effect is cancelled or its contribution suppressed. It stays present until attempt close, so a power may still fire a Drive and lose its obstruction then. A reveal, a Drive, a nomination or carrying it alone does not consume it.
+On a first paid intervention or committed contribution by a Fleeting source, mark it consumed, even if its effect is canceled or its contribution suppressed. It stays present until attempt close, so a power may still fire a Drive and lose its obstruction then. A reveal, a Drive, a nomination or carrying it alone does not consume it.
 
 Resolve the attempt and any immediate end-of-Night consequences, including the effect of a sixth cue, then discard the invoked Plans and remove consumed Fleeting pieces still present. Run that cleanup also on Prevent or Negate. A host that overrun already removed needs no second removal.
 
-During departure, first discard attachments on the departing programme and on any host leaving play. Secure additionally discards attachments on the figures assigned to its zone before those figures move to standby. Returning visitors keep their own attachments if they survive. On other departures, attachments on surviving powers, specialists and permanent holdings follow those hosts to standby. Apply each host's actual outcome once, whether it moved, broke, was removed or remained in place.
+During departure, first discard attachments on the departing program and on any host leaving play. Secure additionally discards attachments on the figures assigned to its zone before those figures move to standby. Returning visitors keep their own attachments if they survive. On other departures, attachments on surviving powers, specialists and permanent holdings follow those hosts to standby. Apply each host's actual outcome once, whether it moved, broke, was removed or remained in place.
 
 ## When the Voice clause disappears
 
-**Confirmed ruling for W15.** When the accepted offer resolves, reread the selected route on the current panel. If it has lost its Voice clause, neither part of the offer takes effect. Leave the other programme at its current position. If Voice is still present at difficulty 1, the advance goes ahead and Voice stays at 1. Once the advance has resolved, a later panel change cannot undo it.
+**Confirmed ruling for W15.** When the accepted offer resolves, reread the selected route on the current panel. If it has lost its Voice clause, neither part of the offer takes effect. Leave the other program at its current position. If Voice is still present at difficulty 1, the advance goes ahead and Voice stays at 1. Once the advance has resolved, a later panel change cannot undo it.
 
 <!-- Original Bellweather reference text, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), The One Who Stayed project. Produced with AI assistance. -->

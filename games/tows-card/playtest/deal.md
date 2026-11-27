@@ -6,7 +6,7 @@ This rules desk test uses the 24 November 2026 baseline and the Bellweather IDs.
 
 ## Reproduce the setup
 
-Use Python 3's `random.Random(25112026)` once. In this order, call `shuffle` on the minor programmes in ascending P order, deal five, then shuffle the other 25 programmes in ascending P order, then shuffle the 40 Crew cards and then the 40 Channel cards. Build each 40-card list in ascending reference ID with copies initially adjacent. The leftmost entry is first to deal or draw.
+Use Python 3's `random.Random(25112026)` once. In this order, call `shuffle` on the minor programs in ascending P order, deal five, then shuffle the other 25 programs in ascending P order, then shuffle the 40 Crew cards and then the 40 Channel cards. Build each 40-card list in ascending reference ID with copies initially adjacent. The leftmost entry is first to deal or draw.
 
 - **Table** — P04 at I, P18 at II, P08 at III, P25 at I, P13 at II.
 - **Visible queue** — P19 P09 P07 P01 P26 P30 P02 P14 P17 P06 P23 P10 P15.
@@ -16,7 +16,7 @@ Use Python 3's `random.Random(25112026)` once. In this order, call `shuffle` on 
 
 Seed X00 is face up at P18. Opening arrivals in order give P04 one F2 helper, P18 S03, P08 temporary H01, and P13 temporary H04 and one F5 helper. P25 is quiet. Crew starts with H14. Before hands are drawn, Channel puts a face-down S14 at P25, a face-up S02 at P08 and a face-up S05 at P13. P25 and P08 offer accessible opening routes. S05 adds a second source of resistance at P13. Each seat starts with 5 Supplies. Crew starts with a signal reserve of 2. Effort, points and Notes start at zero. Each seat draws its first five cards.
 
-The Day tables interleave the columns in initiative order, one row at a time. Each seat spends four actions, then both pass. Costs in parentheses are Supplies unless labelled effort. A dash between scores gives Crew first and Channel second, and an unlisted Reply or intervention was passed. Starting effort is 2 for each friend unless stated. Each named leader and assistant pays 1 effort per attempt, even when the leader contributes nothing. Capabilities listed with an allocation are the values counted at the check. Unlisted items stay in their current zones and unused.
+The Day tables interleave the columns in initiative order, one row at a time. Each seat spends four actions, then both pass. Costs in parentheses are Supplies unless labeled effort. A dash between scores gives Crew first and Channel second, and an unlisted Reply or intervention was passed. Starting effort is 2 for each friend unless stated. Each named leader and assistant pays 1 effort per attempt, even when the leader contributes nothing. Capabilities listed with an allocation are the values counted at the check. Unlisted items stay in their current zones and unused.
 
 ## Cycle 1
 
@@ -61,7 +61,7 @@ At Dusk Supplies are **1 / 1**. No trim. Crew takes Tessa, Mara and Devon to P09
 | 4 | Retry Undertaking A. Mara spends 1 from the signal reserve to provide Signal 3. Devon provides Memory 2. The base transmission occurs. Clear. |
 | 5 | Securing A. Prepaid W08 adds Voice 1. Only Devon has effort. C25 could cover Voice, but it competes with the H14 helper for the one external slot. Either way a clause would remain uncovered. A retry would require both Regroup and another Challenge. Devon contributes Memory 2 and the H14 helper Hands 1. Crew concedes Voice, recording 1 Channel point, and Salvages P09. |
 
-P09 departs, its temporary H05 and F3 helper are removed, and the H14 helper returns home. P08 concludes for 0 and loses its temporary H01. S02 enters standby. The permanent H01 reward goes to P18. P18 and P13 each pay a Hold. Channel gains 2 programme income plus the conceded point. Score **1–3**. Effort **0, 0, 2, 2, 2, 0**. Supplies **1 / 0**, signal reserve 1. Crew holds C07 C27 C15 C20 C25, Channel W02 W29 W06. New discards are C29 and W10 W08.
+P09 departs, its temporary H05 and F3 helper are removed, and the H14 helper returns home. P08 concludes for 0 and loses its temporary H01. S02 enters standby. The permanent H01 reward goes to P18. P18 and P13 each pay a Hold. Channel gains 2 program income plus the conceded point. Score **1–3**. Effort **0, 0, 2, 2, 2, 0**. Supplies **1 / 0**, signal reserve 1. Crew holds C07 C27 C15 C20 C25, Channel W02 W29 W06. New discards are C29 and W10 W08.
 
 ## Cycle 3
 
@@ -82,7 +82,7 @@ At Dusk Supplies are **4 / 3**. No trim. Crew takes Tessa, Devon and Sam to P07 
 | 2 | Undertaking A. S02 raises Memory 2 to 3 (1 Supply, one response). Devon pushes for Memory 3, taking Fatigue, and Sam assists for Voice 2. Clear. |
 | 3 | Securing B. Prepaid W31 names Voice. Crew chooses to give Channel 1 Supply at resolution. Sam Voice 2 and Devon Memory 2 clear it. Secure for 2. |
 
-One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 conclude and go to the resolved pile. P18 yields 1 after deducting its paid Hold. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Hold. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Hold. Two programme-income points are within the cap. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon keeps new Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
+One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 conclude and go to the resolved pile. P18 yields 1 after deducting its paid Hold. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Hold. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Hold. Two program-income points are within the cap. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon keeps new Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
 
 ## Cycle 4
 
@@ -154,10 +154,10 @@ These checkpoints use an explicitly arranged state to isolate the listed procedu
 
 | Case | State and Aftermath result |
 |---|---|
-| Tenth cycle, below threshold | Cycle 10 at 4–6 with a declined Night, no due programme, no payable Hold and no other points recorded. Clear all three unused Channel responses. The score remains 4–6 and Channel wins on the cycle limit. The old Fatigue marker on a friend remains old. |
+| Tenth cycle, below threshold | Cycle 10 at 4–6 with a declined Night, no due program, no payable Hold and no other points recorded. Clear all three unused Channel responses. The score remains 4–6 and Channel wins on the cycle limit. The old Fatigue marker on a friend remains old. |
 | Tenth-cycle draw | Same terminal state at 6–6. Zero new points leaves a draw at cycle 10. There is no additional Dawn or tiebreak. |
 | Threshold followed by the higher award | Cycle 8 at 9–8. A clean 1-point Secure and a 3-point unpaid-Hold conclusion are captured. Apply both in this Aftermath, producing 10–11 and a Channel win. |
-| Partial cap and deferred Hold | At 4–2, P30 and P17 are due with Holds unpaid, oldest first, and P26 is eligible for its first Hold. P30 has a printed conclusion award of 3 and P17 of 2. Pay 3 and 1, with 0 to P26. Both due programmes leave and give their printed holding rewards. P26's Hold stays unused. Score 4–6. |
-| Capacity after income | At 2–2 there are six live programmes, none due. Exactly one eligible Hold is paid. Channel bumps that programme to return to five. Its paid point stays recorded for the award, and surviving powers and specialists go to standby. A prepared Plan at that programme becomes prepaid and unbound. Score 2–3. If the game continues, recovery follows the next Dawn's drift, refill and arrivals. |
+| Partial cap and deferred Hold | At 4–2, P30 and P17 are due with Holds unpaid, oldest first, and P26 is eligible for its first Hold. P30 has a printed conclusion award of 3 and P17 of 2. Pay 3 and 1, with 0 to P26. Both due programs leave and give their printed holding rewards. P26's Hold stays unused. Score 4–6. |
+| Capacity after income | At 2–2 there are six live programs, none due. Exactly one eligible Hold is paid. Channel bumps that program to return to five. Its paid point stays recorded for the award, and surviving powers and specialists go to standby. A prepared Plan at that program becomes prepaid and unbound. Score 2–3. If the game continues, recovery follows the next Dawn's drift, refill and arrivals. |
 
 The main deal exercises nonfinal Salvage, a paid-Hold deduction down to zero, recovery into refilled zones, and five Nights that each use all three responses. The cap's partial award, step-6 bump and cycle-10 results are covered by the targeted states above.

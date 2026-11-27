@@ -1,8 +1,8 @@
 # What happens to the people on Channel 47?
 
-Thirty programmes, each read three ways. These are alternative endings to the same opening. Pick the details that fit what happened at the table. A missed Wiring clause might mean the correction went out live but never made it onto the repeat. Another party on the same job might get the recording right and miss the people who had already set out.
+Thirty programs, each read three ways. These are alternative endings to the same opening. Pick the details that fit what happened at the table. A missed Wiring clause might mean the correction went out live but never made it onto the repeat. Another party on the same job might get the recording right and miss the people who had already set out.
 
-A **Secure** finishes all three stages cleanly and pays the printed Crew award, seal bonuses and any Secure reward. A **Salvage** also finishes the job, after at least one concession. World earns a point per conceded clause, and the Crew takes no points or holding from the job. In each Salvage below, somebody can say what the visit achieved and somebody can say what it cost. A **World conclusion** happens when a programme reaches Aftermath on its final panel and the Crew has neither Secured nor Salvaged it. An unattended programme can still be there tomorrow. A failed attempt can still be retried tonight. Printed Hold payments, conclusion awards, caps, rewards and departure procedures apply as usual. [Programme pool](../playtest/programmes.md) · [Night and Aftermath rules](../playtest/rulebook.md)
+A **Secure** finishes all three stages cleanly and pays the printed Crew award, seal bonuses and any Secure reward. A **Salvage** also finishes the job, after at least one concession. World earns a point per conceded clause, and the Crew takes no points or holding from the job. In each Salvage below, somebody can say what the visit achieved and somebody can say what it cost. A **World conclusion** happens when a program reaches Aftermath on its final panel and the Crew has neither Secured nor Salvaged it. An unattended program can still be there tomorrow. A failed attempt can still be retried tonight. Printed Hold payments, conclusion awards, caps, rewards and departure procedures apply as usual. [Program pool](../playtest/programmes.md) · [Night and Aftermath rules](../playtest/rulebook.md)
 
 Most of these stories end by the next morning, while somebody can still ring the desk or change the listing in the shop. Each ending stands on its own. Either of Cal’s weather reports can be the only one you play. For the shop-window listings, the classmates’ feed and the friends’ own reasons to tune in, see the [Bellweather opening](../edition/bellweather.md).
 
@@ -24,23 +24,23 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 ## P03 — The Unscheduled Reunion
 
-**Secure.** The guests get to say hello on air. As the applause dies the chair reads the name she has kept under her thumb. The next speaker gets the microphone while the neighbours who came to hear her are still in the room.
+**Secure.** The guests get to say hello on air. As the applause dies the chair reads the name she has kept under her thumb. The next speaker gets the microphone while the neighbors who came to hear her are still in the room.
 
-**Salvage.** The chair gets the microphone back and the speaker gets her turn. Half the room is pulling on coats. A man at the door recognises the speaker from the allotments, where they’ve nodded across the fence for years. He’s never heard her take the floor. He puts his coat over his arm.
+**Salvage.** The chair gets the microphone back and the speaker gets her turn. Half the room is pulling on coats. A man at the door recognizes the speaker from the allotments, where they’ve nodded across the fence for years. He’s never heard her take the floor. He puts his coat over his arm.
 
 **World conclusion.** The viewers finally see the old guests together. When the chair looks for her next speaker, the woman’s seat is empty. She had told the babysitter what time she would be home.
 
 ## P04 — A Price for the Slot
 
-**Secure.** The makers go on with the money they brought, which is none. The clerk crosses out the fee and leaves an instruction tomorrow’s clerk can quote when the next group calls.
+**Secure.** The makers go on with the money they brought, which is none. The clerk crosses out the fee and leaves an instruction Booking can quote when the next group calls.
 
-**Salvage.** The clerk went to school with one of tonight’s makers and waves the group through. In the morning another maker rings. She went to school with the clerk too. When he quotes the pencilled fee she says she’ll ring back. It wouldn’t occur to her to ask him for a favour.
+**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker rings. She went to school with that friend too. When the clerk quotes the penciled fee she says she’ll ring back. It wouldn’t occur to her to ask for a favor.
 
-**World conclusion.** The clerk quotes the pencilled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
+**World conclusion.** The clerk quotes the penciled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
-**Secure.** Vee shows her classmates how she got the wheel running true. If the crew kept Booking’s insert off the main feed, the town sees her own goodbye there too. If the shopkeeper agreed to take Friday down, a classmate who asks for help next week knows it’s a favour.
+**Secure.** Vee shows her classmates how she got the wheel running true. If the crew kept Booking’s insert off the main feed, the town sees her own goodbye there too. If the shopkeeper agreed to take Friday down, a classmate who asks for help next week knows it’s a favor.
 
 **Salvage.** Vee gets her show and the Crew gets her off next Friday’s call sheet. Her classmates have already read the shop window. One turns up next week with a buckled wheel. Vee owes him nothing, but she still hates seeing him carry it home.
 
@@ -50,7 +50,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 ## P06 — Water in the Edit Suite
 
-**Secure.** The boxes come off the wet shelf with their labels matched to the catalogue. The edit desk is clear by the booked hour. The maker gets to record the people who came in especially for tonight.
+**Secure.** The boxes come off the wet shelf with their labels matched to the catalog. The edit desk is clear by the booked hour. The maker gets to record the people who came in especially for tonight.
 
 **Salvage.** The recordings stay dry on the edit desk. The maker waits with the people they wanted to record. One of the guests has to leave before the last box moves.
 
@@ -88,7 +88,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve.
 
-On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Ruth and her dad have already heard the answer. Devon can recognise the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
+On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Ruth and her dad have already heard the answer. Devon can recognize the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
 
 ## P11 — Below Studio Three
 
@@ -104,11 +104,11 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The meeting details go out in full after one more frequency test. The next maker has to cut their opening to fit. At home a relative waits for the dedication that was in it.
 
-**World conclusion.** The desk switches over at the allotted time. The people already tuned in catch the end of the message. A woman misses the new address but recognises the voice of the man who puts the chairs out. She usually gives him a wave and takes her seat. Today she waits at the old hall until he comes for the chairs and asks if she can walk over with him.
+**World conclusion.** The desk switches over at the allotted time. The people already tuned in catch the end of the message. A woman misses the new address but recognizes the voice of the man who puts the chairs out. She usually gives him a wave and takes her seat. Today she waits at the old hall until he comes for the chairs and asks if she can walk over with him.
 
 ## P13 — Sleep on the Late Shift
 
-**Secure.** A friend listens on headphones while the shift beds down. They find the feed carrying the lullaby. The staff member who asked for quiet sleeps through the rest of the investigation.
+**Secure.** A friend listens on headphones while the shift beds down. They find the feed carrying the lullaby. The worker who asked for quiet sleeps through the rest of the investigation.
 
 **Salvage.** The Crew quiets the room, but first someone has to turn up the speakers. One worker lies awake long after everyone else drops off, waiting for the tune to start again.
 
@@ -116,17 +116,17 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## P14 — Behind the Sealed Door
 
-**Secure.** Engineering gets the fault log out under controlled access. At handover the technician can point to the faulty unit and tell the cleaner which part of the corridor is safe to use.
+**Secure.** Engineering gets the fault log out under controlled access. At handover the faulty unit is marked, and the repair club knows which part of the corridor is safe to use.
 
-**Salvage.** The Crew gets the readings to Engineering and the door is sealed again. The cleaner still has to take the long way round with a full trolley because nobody can clear the corridor tonight.
+**Salvage.** The Crew gets the readings to Engineering and the door is sealed again. The repair club still has to take the long way round with a full trolley because nobody can clear the corridor tonight.
 
-**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the technician opens the handover book to find the same fault in three different hands.
+**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the handover book shows the same fault written up in three different hands.
 
 ## P15 — The Night Bus
 
-**Secure.** The pickup and route go on screen. Neighbours know where to wait. The passenger takes the seat and gets home without the camera showing who rode in it.
+**Secure.** The pickup and route go on screen. Neighbors know where to wait. The passenger takes the seat and gets home without the camera showing who rode in it.
 
-**Salvage · concede Privacy.** Sam gets the new stop on air before anyone sets out. The van is still sending pictures when the passenger climbs aboard. The driver gets the camera turned away for the ride home. Someone watching has already recognised the coat.
+**Salvage · concede Privacy.** Sam gets the new stop on air before anyone sets out. The van is still sending pictures when the passenger climbs aboard. The driver gets the camera turned away for the ride home. Someone watching has already recognized the coat.
 
 **Salvage · concede Voice.** Sam gets the camera turned aside before the passenger boards. By the time the desk announces the new stop, another viewer has already walked to the old one. On the way back the driver goes round to look for them.
 
@@ -138,9 +138,9 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Secure.** Booking posts a grid the makers can deliver. The viewer who swapped shifts gets home in time for the show. Next morning the woman who opens the shop asks, “Did you see our lad?” Today the viewer lets the next customer go ahead.
 
-**Salvage.** The makers get a replacement slot they can use. The viewer spends their carefully arranged evening watching the programme Booking put in its place. By the time they find the new listing they’re back at work.
+**Salvage.** The makers get a replacement slot they can use. The viewer spends their carefully arranged evening watching the program Booking put in its place. By the time they find the new listing they’re back at work.
 
-**World conclusion.** The grid goes up with the pencilled promise rubbed out. The makers turn up at the hour they were given. The clerk is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
+**World conclusion.** The grid goes up with the penciled promise rubbed out. The makers turn up at the hour they were given. The clerk is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
 
 ## P17 — The Loaned Camera
 
@@ -160,9 +160,9 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## P19 — The Endless Playout
 
-**Secure.** The duty manager signs before the reel restarts. Engineering hands over a working feed and the waiting maker hears their own first cue in the headphones.
+**Secure.** The changeover is signed off before the reel restarts. Engineering hands over a working feed and the waiting maker hears their own first cue in the headphones.
 
-**Salvage.** The manager signs during one last repeat. The maker finally gets on air. At the early shift two workmates can usually get a whole tea break out of the previous night’s show. One stayed up for the new reel. The other only saw the same closing credits three times. They get a fair bit of mileage out of those.
+**Salvage.** The sign-off comes during one last repeat. The maker finally gets on air. At the early shift two workmates can usually get a whole coffee break out of the previous night’s show. One stayed up for the new reel. The other only saw the same closing credits three times. They get a fair bit of mileage out of those.
 
 **World conclusion.** Engineering hands over an uninterrupted feed. The maker sits there with their reel through the same closing credits twice. Eventually they ask for their coat.
 
@@ -176,19 +176,19 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## P21 — Storm on the Line
 
-**Secure.** The line holds long enough for a caller to say which hall needs dry blankets. Across town a woman recognises the voice of the man who weighs her parcels. By the time the staff disconnect, she’s at the hall with two blankets. He introduces himself, then laughs. He’s been handing her receipts for twenty years.
+**Secure.** The line holds long enough for a caller to say which hall needs dry blankets. Across town a woman recognizes the voice of the man who weighs her parcels. By the time the staff disconnect, she’s at the hall with two blankets. He introduces himself, then laughs. He’s been handing her receipts for twenty years.
 
 **Salvage.** The Crew gets one caller’s request through before the line comes down. Another has to ring back about a lift. By the time they reach the driver she has passed their turning and has to come round again.
 
-**World conclusion.** The staff disconnect before the storm can damage the equipment. A neighbour has just offered to fetch someone from the hall. He knows there are two halls along the route and wishes he’d asked which one first.
+**World conclusion.** The staff disconnect before the storm can damage the equipment. A neighbor has just offered to fetch someone from the hall. He knows there are two halls along the route and wishes he’d asked which one first.
 
-## P22 — Keys at the Surgery
+## P22 — Keys at the Clinic
 
-**Secure.** The surgery approves a second keyholder. The first volunteer gets home, and the last caller who heard the announcement finds a warm room with the light on.
+**Secure.** The clinic approves a second keyholder. The first volunteer gets home, and the last caller who heard the announcement finds a warm room with the light on.
 
-**Salvage.** The first volunteer stays until tonight’s bus. The callers get inside, but the volunteer misses their own lift home. Tomorrow the surgery still has a single set of keys.
+**Salvage.** The first volunteer stays until tonight’s bus. The callers get inside, but the volunteer misses their own lift home. Tomorrow the clinic still has a single set of keys.
 
-**World conclusion.** The volunteer locks up at the end of the shift. The announcement keeps doing its job. Two people who would otherwise have waited under cover walk to the surgery and find themselves in the rain.
+**World conclusion.** The volunteer locks up at the end of the shift. The announcement keeps doing its job. Two people who would otherwise have waited under cover walk to the clinic and find themselves in the rain.
 
 ## P23 — The Missing Master
 
@@ -216,7 +216,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## P26 — The Wrong Word
 
-**Secure.** Families hear the correction on Sunday evening and know which building to go to in the morning. The librarian finds the edit that put the closure caption on the wrong programme and makes a clean master for the repeat.
+**Secure.** Families hear the correction on Sunday evening and know which building to go to in the morning. The librarian finds the edit that put the closure caption on the wrong program and makes a clean master for the repeat.
 
 **Salvage.** The next transmission carries the correction. One parent switched off after the mistaken closure announcement. On Monday they take the children to the wrong building and have to get them back across town.
 
@@ -264,4 +264,4 @@ Use this coda only if both players want it. Most Fridays, getting her name off t
 
 ---
 
-Original r13 editorial companion for *The One Who Stayed*. Programme situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Original r13 editorial companion for *The One Who Stayed*. Program situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

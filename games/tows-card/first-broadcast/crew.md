@@ -4,7 +4,7 @@ You can hear Vee ringing the bell on her newly fixed bike through the studio ret
 
 | Friend | Capabilities | What puts them on the job |
 |---|---|---|
-| Tessa | Wiring 2, Signal 1 | She labelled the leads at both ends. |
+| Tessa | Wiring 2, Signal 1 | She labeled the leads at both ends. |
 | Devon | Memory 2, Hands 1 | He knows which episode had the paper window. |
 | Nadia | Hands 2, Voice 1 | She got the transfer trolley through the library loading door. |
 | Sam | Voice 2, Privacy 1 | They can clear a little space around a person trying to speak. |

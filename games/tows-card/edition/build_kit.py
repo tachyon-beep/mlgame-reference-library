@@ -42,7 +42,7 @@ CONTENTS = (
      (("rulings-from-an-ordinary-deal", "Rulings from an ordinary deal"),)),
     ("glossary-and-table-index", "Glossary and table index", ()),
     ("card-reference", "Card reference",
-     (("by-name", "Name index"), ("P01", "Programme reference"))),
+     (("by-name", "Name index"), ("P01", "Program reference"))),
     ("setup-and-table-reference", "Setup and table reference",
      (("night-and-aftermath", "Night and aftermath"),)),
     ("credits-and-edition-record", "Credits and edition record", ()),
@@ -155,7 +155,7 @@ def programme_layout(reference, art):
     entries = (first_entry + programmes).split(CUT)
     formatted = [raw(r"\begin{DeskProgramme}") + entry.replace(refs.PROGRAMME_KEY, "") + raw(r"\end{DeskProgramme}")
                  for entry in entries]
-    legend = ("**Programme key.** ★ marks the hard route. † marks the route closed while tight unless a seal keeps it open. "
+    legend = ("**Program key.** ★ marks the hard route. † marks the route closed while tight unless a seal keeps it open. "
               "Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
     companion = doc(HERE, "programme-endings")
     body, coda = companion.split("## After a particularly hard game\n")
@@ -176,9 +176,9 @@ def programme_layout(reference, art):
                     "Use a printed ending when its events follow from your play. "
                     "Both players can supply a resident’s answer if it fits what you established. "
                     "If you agree the crew reached the shopkeeper but disagree about her answer, keep the call. "
-                    "Leave her answer open and score the programme as usual. "
+                    "Leave her answer open and score the program as usual. "
                     "A score cannot give consent or undo a refusal.\n\n")
-    return (preceding + raw(r"\DeskSection{PROGRAMME REFERENCE}") + reading_note + CUT.join(pages)
+    return (preceding + raw(r"\DeskSection{PROGRAM REFERENCE}") + reading_note + CUT.join(pages)
             + CUT + "## After a particularly hard game\n" + coda.split("\n---")[0])
 
 
@@ -190,14 +190,14 @@ def source_manual(art):
     for number, (heading, anchor) in enumerate(anchors.items()):
         title = re.sub(r"^\d+\. ", "", heading)
         basic = basic.replace("## "+heading+"\n", f"## RP-{number} · {title} {{#rule-{anchor}}}\n")
-    manifest = ("**Components.** Two 40-card draw decks. Thirty programme draw slips (19 minor, 11 major) "
+    manifest = ("**Components.** Two 40-card draw decks. Thirty program draw slips (19 minor, 11 major) "
                 "and 30 matching public panels. Six starting friends, five starting or token-only power profiles "
                 "(X00–X04), 16 specialist profiles and 28 holding profiles. Use numbered markers for individual pieces "
                 "and preparations. Keep the crew kit mat, score ledger, counters and a pencil within reach. "
                 "Token supplies are unlimited.")
     start = basic.index("Print cards.pdf")
     end = basic.index("\n\n", start)
-    basic = (basic[:start] + manifest + " Display each live programme’s panel where both seats can read it. "
+    basic = (basic[:start] + manifest + " Display each live program’s panel where both seats can read it. "
              "Use identical opaque sleeves or folded paper for hidden cards. Track positions, effort, Fatigue, uses, "
              "Strain, Drives, preparation, Notes, seals and previous Hold payments. Keep both Supply totals and "
              "the crew’s signal reserve visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
@@ -236,7 +236,7 @@ def source_manual(art):
         "• Cycle 6, The Last Clean Copy {#cycle-six-calls}\n")
     desk = doc(HERE,"rules-desk").replace("## 11. Factions, arrival entries and holdings\n",
         raw(r"\Needspace{.43\textheight}")+"## 11. Factions, arrival entries and holdings\n\n"+
-        plate(art,4,"The last pickup","Morrow Flat. The general store and the surgery serve people on different shifts. An announcement that reaches every television can still miss the person who needed a lift. With [H18 Call the Club](#H18) at home, pay 2 Supplies to hire the Club Volunteer. Choose their capability when you hire them.", level=3))
+        plate(art,4,"The last pickup","Morrow Flat. The general store and the clinic serve people on different shifts. An announcement that reaches every television can still miss the person who needed a lift. With [H18 Call the Club](#H18) at home, pay 2 Supplies to hire the Club Volunteer. Choose their capability when you hire them.", level=3))
     desk = re.sub(r"^## (\d+)\. (.+)$", r"## RD-\1 · \2 {#rd-\1}", desk, flags=re.M)
     desk = desk.replace("**Recovery.**", "[]{#recovery-procedure}**Recovery.**")
     basic = basic.replace("7. **Check.**", "7. []{#attempt-outcomes}**Check.**")
@@ -250,7 +250,7 @@ def source_manual(art):
     table_reference = table_reference.replace(example + "\n\n", "").replace(
         r"\newpage", example + CUT, 1)
     table_reference = table_reference.replace("## Six cues:", raw(r"\small") + "## Six cues:", 1)
-    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its programme schedule. Each Night the crew can visit one programme. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r13 play kit. Read the Table sheet together and your own seat sheet privately. "
+    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its program schedule. Each Night the crew can visit one program. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r13 play kit. Read the Table sheet together and your own seat sheet privately. "
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
@@ -264,14 +264,14 @@ def source_manual(art):
     rulings = rulings.replace("## The call dispatch can count", "## The call dispatch can count\n" +
         study(art, "09-the-request-count", "Dispatch records the request. The tick gives no passenger’s name."))
     front = front.replace("## The station and the town", CUT + "## The station and the town", 1)
-    opener += ("In the [programme reference](#P01), each panel shares a page with three possible endings. "
+    opener += ("In the [program reference](#P01), each panel shares a page with three possible endings. "
                "Use the one that fits how the Night played out. A World conclusion comes due on the final panel. "
-               "An opening shows what is already in motion. The dial tells you when the deadline falls. An unattended programme can still be running tomorrow.\n\n")
+               "An opening shows what is already in motion. The dial tells you when the deadline falls. An unattended program can still be running tomorrow.\n\n")
     return "".join([
         raw(rf"\DeskCover{{{art / 'plate-000.jpg'}}}{{{subtitle}}}"),
         contents(),
         section("BELLWEATHER", opener + front, new_page=False),
-        section("RULES OF PLAY", "# Rules of play\n\nA match lasts up to ten cycles. Each cycle has five phases. Both players receive income at Dawn. From the second Dawn onward, programmes also advance. During Day the players take turns preparing. At Dusk the crew chooses whether to go out and who will go. At Night the crew can attempt one programme. In Aftermath both seats settle departures and score together.\n\n" + basic + CUT + lookup),
+        section("RULES OF PLAY", "# Rules of play\n\nA match lasts up to ten cycles. Each cycle has five phases. Both players receive income at Dawn. From the second Dawn onward, programs also advance. During Day the players take turns preparing. At Dusk the crew chooses whether to go out and who will go. At Night the crew can attempt one program. In Aftermath both seats settle departures and score together.\n\n" + basic + CUT + lookup),
         section("AT THE BOARD", guide),
         section("RULES DESK", desk),
         section("RULINGS", rulings + CUT + examples),
@@ -290,9 +290,9 @@ def quick():
 def credits():
     return """# Credits and edition record
 
-The Bellweather illustration studies and programme endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
+The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated reading edition r13 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated reading edition r13 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
 Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Recruit discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
@@ -347,7 +347,7 @@ def slips():
     for block in blocks:
         title=block.splitlines()[0]
         tier=re.search(r"\*\*(Minor|Major)\.",block)[1]
-        labels.append(framed(label("CHANNEL 47 / PROGRAMME")+r"\large\bfseries "+cards.tex(title)+r"\par\medskip\normalfont "+tier,35))
+        labels.append(framed(label("CHANNEL 47 / PROGRAM")+r"\large\bfseries "+cards.tex(title)+r"\par\medskip\normalfont "+tier,35))
     return cards.sheets(labels,3,6)
 
 
@@ -366,12 +366,12 @@ def cut_pdf(body, path, paper, work):
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
 \textbf{Edition r13}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
-\small Record each award at Aftermath step 7. When a Hold pays, place its marker on the programme and write the World conclusion points left before the cap (printed award less 1, minimum 0). Keep the marker there until the programme leaves.\par\bigskip
+\small Record each award at Aftermath step 7. When a Hold pays, place its marker on the program and write the World conclusion points left before the cap (printed award less 1, minimum 0). Keep the marker there until the program leaves.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
 Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Conclusion\\points} & Zero-point conclusions (names or IDs) & Holds & \shortstack{Other\\World} & \shortstack{Crew\\total} & \shortstack{World\\total}\\\hline
 """ + "\n".join(str(i)+r" & & & & & & & & \\[3mm]\hline" for i in range(1,11))+r"""\end{tabularx}\endgroup
-\par\medskip\textbf{Aftermath / creation order.} Before departures, write every live programme ID, oldest first. Tick each after checking its outcome and any payment in steps 2--5. Erase for the next Night.\par\smallskip
+\par\medskip\textbf{Aftermath / creation order.} Before departures, write every live program ID, oldest first. Tick each after checking its outcome and any payment in steps 2--5. Erase for the next Night.\par\smallskip
 """ + "\n".join(
         rf"\mbox{{{i}.\,\fbox{{\rule{{0pt}}{{1.5mm}}\hspace{{1.5mm}}}}\,\rule{{10mm}}{{.4pt}}}}"
         + (r"\par\medskip" if i == 5 else r"\quad")
@@ -379,7 +379,7 @@ Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Conclusion\\po
     ) + r"""\par\smallskip
 Still live after departures: \rule{11mm}{.4pt}\qquad Step 6 bumps, if any (IDs): \hrulefill\par
 \section*{Tonight's job}
-Programme \hrulefill\qquad Dial \hrulefill\qquad Placed Plans \hrulefill\par\medskip
+Program \hrulefill\qquad Dial \hrulefill\qquad Placed Plans \hrulefill\par\medskip
 Party \hrulefill\par\medskip
 \textbf{Ready kit} \hrulefill\qquad \textbf{Used this Night} \hrulefill\par
 Use the kit mat on page 2 for cards or numbered markers.\par\medskip
@@ -395,7 +395,7 @@ Day actions left: crew \hrulefill\quad World \hrulefill\quad Steer used? \hrulef
 What changed for morning? \hrulefill
 """
     mat = r"""\section*{Channel 47 / crew kit mat}
-Keep this sheet beside the active programme. At Dusk, put up to two carried tools or helpers in Ready.
+Keep this sheet beside the active program. At Dusk, put up to two carried tools or helpers in Ready.
 Move a piece when you allocate its contribution. You can use a numbered marker in place of a card.\par\medskip
 """
     for title, hint in [

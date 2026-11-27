@@ -28,7 +28,7 @@ P30 was Secured. Discard both attachments and remove the local helper. S03 and S
 
 ### When does the light take its second Strain? • Cycle 5, Behind the Sealed Door
 
-P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into standby when the programme departed.
+P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into standby when the program departed.
 
 ### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
 
@@ -46,7 +46,7 @@ The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S0
 | P26 remains eligible for its first Hold | | +1 |
 | Score at the end check | **10** | **10** |
 
-Three points of programme income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new programme.
+Three points of program income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new program.
 
 ## The first evening home
 

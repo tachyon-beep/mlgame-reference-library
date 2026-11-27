@@ -2,7 +2,7 @@
 
 Sol played Crew and Terra played World on the revised r2 table sheet. Both used the public ledger and submitted their ending independently. Seat packets contained the ordinary rules, public board and each seat’s private information. The moderator carried the ledger between decisions, applied conditional orders and kept the opposing hand, future draws and worked outcomes out of the packets. This was a text-mediated playtest with the rendered sheet.
 
-The deal used seed 3287064980. Opening programmes in creation order were P25 I, P08 II, P04 III, P22 I and P11 II. The thirteen-programme queue was P12 P16 P09 P03 P10 P20 P06 P15 P17 P30 P21 P28 P27.
+The deal used seed 3287064980. Opening programs in creation order were P25 I, P08 II, P04 III, P22 I and P11 II. The thirteen-program queue was P12 P16 P09 P03 P10 P20 P06 P15 P17 P30 P21 P28 P27.
 
 | Night | Crew Secure | World conclusions | World Holds | Score, Crew / World | Supplies, Crew / World |
 |---|---|---|---|---|---|
@@ -15,13 +15,13 @@ The deal used seed 3287064980. Opening programmes in creation order were P25 I, 
 
 ## What tripped the players up
 
-**Counting the final table.** Sol scored it correctly on the first pass. Terra recorded 10–6, missed P20’s Hold and ordered a sacrifice of P21 after counting six survivors. Asked to enumerate all programmes in creation order, Terra found the correct result without being given the missing card or the score. P09 concluded, P20 and P06 paid, P17, P21 and P28 survived without paying, and Crew had Secured P27. Five programmes remained. The error was in checking the seven panels against the ledger. Both players understood how to price the conclusion once they counted it.
+**Counting the final table.** Sol scored it correctly on the first pass. Terra recorded 10–6, missed P20’s Hold and ordered a sacrifice of P21 after counting six survivors. Asked to enumerate all programs in creation order, Terra found the correct result without being given the missing card or the score. P09 concluded, P20 and P06 paid, P17, P21 and P28 survived without paying, and Crew had Secured P27. Five programs remained. The error was in checking the seven panels against the ledger. Both players understood how to price the conclusion once they counted it.
 
 **A conditional order could have spent two Replies.** On Night 3 Sol’s standing order to cancel the Collector on any stage would have conflicted with the C10 Reply already needed for the planned Securing allocation. The Collector intervened on Approach, so the actual play used one Reply on each of two different attempts. This is a risk in taking conditional orders across multiple windows. It did not require a correction at the table.
 
 **What the revised sheet carried.** On Night 1 Terra paid the printed 2 plus the 1-Supply surcharge to play W12 from hand. Sol paid for Nadia’s failed attempt, retried with Tessa as leader, combined Nadia and the Porter on the same Hands clause, and marked the Porter Used. On Night 4 Sol assigned just one capability to each source on each attempt and left both carried pieces Ready. Terra identified committing the last two Supplies to prepare at P06 as a strategic error when Sol chose P27. The public payment record reconciled throughout.
 
-For the next usability test, give the World player a place to tick each public programme once in creation order, through departures, payments and the final survivor count. This one deal supports testing that change. It does not establish a balance trend.
+For the next usability test, give the World player a place to tick each public program once in creation order, through departures, payments and the final survivor count. This one deal supports testing that change. It does not establish a balance trend.
 
 ## Public payment and action record
 
@@ -47,7 +47,7 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - N4 Crew commits Devon Mara Sam, Mic + Night Listener, P27 I. B1 A Devon Memory2 + Sam Privacy1. B2 A Mara Signal2 + Devon Memory2; transmission. B3 A Sam Voice2 + Mara Memory1. World passes all windows. No Replies, boosts or kit used. Clean Secure. No concessions/overrun; roll into Aftermath on the actual Dusk board.
 
-- Night 4 Aftermath closed at 10/7 with five programmes remaining. Final Supplies were 5/0. Play ended at step 7.
+- Night 4 Aftermath closed at 10/7 with five programs remaining. Final Supplies were 5/0. Play ended at step 7.
 
 ## Voices After Sign-off ledger replay
 
@@ -60,7 +60,7 @@ Sol led Approach with Devon, Undertaking with Mara and Securing with Sam. Both p
 | ☑ P09 | Concluded for 1 after its earlier Hold. |
 | ☑ P20 | Survived and paid its first Hold for 1. |
 | ☑ P06 | Survived and paid its first Hold for 1. |
-| ☑ P17, ☑ P21, ☑ P28 | Three surviving programmes with no award this Night. |
+| ☑ P17, ☑ P21, ☑ P28 | Three surviving programs with no award this Night. |
 | ☑ P27 | Secured for 2 Crew points and departed. |
 | Boxes 8 and 9 | Left unticked. |
 
