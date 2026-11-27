@@ -9,7 +9,9 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 ### Put the town on the table
 
-Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World and 11–25 for the programs. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals, previous Hold payments and scores with pencil or counters. Keep each player's Supplies and the crew's signal reserve visible.
+Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals, previous Hold payments and scores with pencil or counters. Keep each player's Supplies and the crew's signal reserve visible.
+
+**Open with the prelude.** Every game starts with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3. Players who know the game can skip it.
 
 1. Shuffle **only the minor programs**. Deal five face up in order. Set their dials to **I, II, III, I, II**. Shuffle the other 25 programs together. Deal 13 face up in a row for the public queue. Both players can see its full order. Put the last 12 away unseen.
 2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Rota. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Before placing a hidden specialist, write its ID privately beside its token number. The location, piece type and price paid are public.
@@ -22,6 +24,30 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 **Standby.** Standby is a public waiting area for World permanents. Pieces there keep their history. Their abilities are inactive.
 
 **Playtest variant · face-up station personnel.** Agree before setup. Place all World powers and specialists face up, including free specialists and later deployments. Public entry is not a crew reveal. Prepared Plans and hands keep their usual secrecy. Notes and Look In can still reveal prepared Plans. In this variant C23 reveals one or two prepared Plans, each at a different live program, in the chosen order. Ordinary play uses the visibility rules below.
+
+### Before the Schedule
+
+Channel 47 has been back for one night and nobody knows why. Before its schedule is dealt, two friends follow one of three small mysteries: the opener cards O1–O3. Every trail leads to the station. The prelude uses the Night rules below with almost everything else left out. It lasts one or two Nights and scores no points.
+
+**Set up the prelude.** Read O0 Sign-On aloud. Put O1, O2 and O3 face up at I and give each its arriving helper. The World places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The World takes 3 prelude Supplies. The crew takes 2 signal reserve and no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
+
+**Play a prelude Night.** Run Dawn, Dusk, Night and Aftermath. Skip the Day.
+
+- **Dawn.** On the second Night move each opener to II and reset helper uses. Raise each friend's effort to 2, or to 1 if fatigued. Nobody gains Supplies or draws.
+- **Dusk.** The crew commits **exactly two friends** to one opener, or declines. The World gets three responses.
+- **Night.** The crew has six cues to Challenge, Regroup or Withdraw. Openers are never tight, so both routes stay open. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. There is no Look In and no anchor.
+- **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
+
+**End the prelude** at the Aftermath of the first Night in which the crew Secures or Salvages an opener. Otherwise end it at the Aftermath of the second Night.
+
+1. Read the outcome of the opener the crew finished, if any.
+2. If the crew Secured an opener, read *Left behind* on the others. The crew takes that opener's **Head start**.
+3. If the crew Secured none, read *World conclusion* on every opener it did not Salvage. The World takes the **residue**: one free helper.
+4. Read the closing text on O0. Clear all prelude Supplies, effort, Fatigue and helpers, and reset signal reserve to 2. Put the openers away.
+
+Now carry out setup steps 1–3 as printed, then apply the result. Add a Head start to the crew's starting position. For the residue, the World places the faction helper of any one of the five opening programs at that program, within its room. Something followed the crew home. It follows the ordinary helper rules.
+
+Prelude Nights are not cycles. Cycle 1 begins at Dawn 1. If you skip the prelude there is no Head start and no residue.
 
 ### 1. Dawn
 
