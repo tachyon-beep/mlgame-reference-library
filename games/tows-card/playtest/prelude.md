@@ -51,7 +51,7 @@ Channel 47 went dark in 1997. Nobody ever pulled the cable out of the walls, and
 
 At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lantern Room theme, on a slightly stretched tape. Then a recording: "You're through to Channel 47. Please hold. Someone will be with you shortly." Nobody came. The caller-ID box shows the station's switchboard number, disconnected in 1997. Mara wants to know who is calling her.
 
-**Opener.** The Line · **Faction:** F4.
+**Opener.** **Desk:** The Call-In Line · F4.
 
 **Arrivals:** I: F4 helper. **Head start if Secured:** the crew starts the match with 3 signal reserve.
 
@@ -74,7 +74,7 @@ At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lan
 
 The night bus has had no dispatcher since the depot cut back. Last night a calm voice on Channel 47 read out where riders were waiting, and it was right every time. The driver wants a list he can trust. He would also quite like the voice to keep going.
 
-**Opener.** The Schedule · **Faction:** F2.
+**Opener.** **Desk:** Booking · F2.
 
 **Arrivals:** I: F2 helper. **Head start if Secured:** the crew draws 1 extra card when opening hands are drawn.
 
@@ -97,7 +97,7 @@ The night bus has had no dispatcher since the depot cut back. Last night a calm 
 
 The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Tessa wants to know who opened it and who is paying for the power. The club just wants a table.
 
-**Opener.** The Archive · **Faction:** F1.
+**Opener.** **Desk:** The Archive · F1.
 
 **Arrivals:** I: F1 helper. **Head start if Secured:** the crew starts the match with 7 Supplies.
 

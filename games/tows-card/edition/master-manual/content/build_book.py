@@ -107,7 +107,7 @@ def piece_props(c):
         caps = field(c, 'Capabilities')
         return {'kind': 'friend', 'name': c['title'], 'capabilities': ' + '.join(CODE[x.split()[0]] + x.split()[1] for x in caps.split(', ')), 'caps_text': caps, 'line': field(c, 'At the table'), 'src': c['page']}
     p = {'kind': kind, 'id': c['id'], 'name': c['title'], 'flavour': c['flavour'] or None, 'src': c['page']}
-    fac = field(c, 'Faction') or field(c, 'Owner/faction')
+    fac = field(c, 'Desk') or field(c, 'Faction') or field(c, 'Owner/faction')
     p['seat'] = 'crew' if fac == 'Crew' else 'world'
     p['faction'] = fac
     if kind == 'power':
@@ -163,8 +163,8 @@ while i < len(B):
                     m = re.match(r'(Minor|Major)\. Final position (\w+) · (Hold at (\w+)|Hold: none) · tight from (\w+) · Secured (\d) points? · World conclusion (\d) points? · hard routes: (.*)\.$', t)
                     if m:
                         prog.update(tier=m.group(1), final=ROM[m.group(2)], hold=ROM[m.group(4)] if m.group(4) else None, tightFrom=ROM[m.group(5)], secure=int(m.group(6)), conclusion=int(m.group(7)), meta=t)
-                    elif t.startswith('Faction: '):
-                        m = re.fullmatch(r'Faction: (F\d) · (.*)\.', t); prog['faction'] = m.group(1) + ' ' + m.group(2); prog['faction_text'] = t
+                    elif t.startswith('Desk: '):
+                        m = re.fullmatch(r'Desk: (.*) · (F\d)\.', t); prog['faction'] = m.group(1) + ' · ' + m.group(2); prog['faction_text'] = t
                     elif t.startswith('Arrivals: '):
                         m = re.fullmatch(r'Arrivals: (.*?)\. Reward: (.*?)\.?', t); prog['arrivals'] = m.group(1); prog['reward'] = m.group(2); prog['arrivals_text'] = t
                     else: prog['intro'].append(b['html'])
