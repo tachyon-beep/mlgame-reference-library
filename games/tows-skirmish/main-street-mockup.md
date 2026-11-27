@@ -10,7 +10,32 @@
 
 This supersedes one line of the earlier concept note, which allowed a world to leave mechanics unused or change how a game is won. Under this brief it may not.
 
-## The one idea that carries the rest
+## First half: fitting the concept to the engine
+
+The engine cannot change, so TOWS has to. This is what the concept gains and gives up to fit. The second half, renaming terms and pieces, is everything after this section.
+
+**Extended**
+
+- **The station gets people on the street.** In the card game the station is one opposing seat. Here each desk fields a Circle of townspeople who do things for it. That is already canon (the woman at the TV shop), but now there are six of them walking about with ratings.
+- **The Crew can press back.** In the card game the crew answer programs. Here they have the same Lines, the same Words and the same sign-up sheet as the other side.
+- **One street, one evening.** The card game works at the level of a schedule. This works at the level of who is standing where at twenty to eight.
+- **A season of evenings.** Rosters, Goodwill, Regular Things and Standing Commitments give TOWS a campaign it doesn't otherwise have.
+- **Desks against each other.** Legal here, and consistent with desks being separate drives.
+
+**Trimmed**
+
+- **The station itself is offstage.** No Host, no ghosts, no schedule, no World track on the board. The station appears only as what its people say ("It was on 47"), what is in the window, and what a desk holds between games.
+- **The asymmetry.** Crew against World becomes Circle against Circle with identical rules. The difference between the sides is roster and flavor only.
+- **The endings.** World 10 and the Crew's canon win don't happen in an evening. They are echoed (Goes Around You, the one who stayed) and not played.
+- **Neutral townspeople.** Anyone on the board belongs to a side. The unaligned town is trimmed to the patrol procedure.
+- **Anything supernatural.** Nothing here needs the station to do more than be believed.
+
+**Does TOWS need literal combat to fit? No.** Every combat rule has a reading as speech, pressure, attention or leaving, and the full sequence runs in the sample round below without a blow being struck. The closest calls are the finishing action and captives, and both read more uncomfortably as paperwork and favors than they would as violence.
+
+## Second half: rewiring terms and pieces
+
+### The one idea that carries the rest
+
 
 **An attack is something said to someone that they now have to answer.**
 
