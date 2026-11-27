@@ -347,7 +347,7 @@ test("review fixes 3: power Reroute costs 2, and One More Clean Take fixes a cla
   assert.equal(s.night.attempt.result.gaps.length, 0);
 });
 
-test("review fixes 4: hidden token replacement stays secret, face-up variant, Negate stops transmission", () => {
+test("review fixes 4: hidden token replacement stays secret, face-up variant, Cut Off stops transmission", () => {
   const t = fresh();
   apply(t, data, "crew", { type: "dawnUpkeep" });
   const prog = board(t).find((p) => zone(t, `p:${p.pid}:power`).length === 0);

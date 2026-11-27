@@ -30,14 +30,14 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
 | W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. On a reread, only if both changes are still possible. | Commit Voice | Memory 2 + Privacy 1 |
-| X01 The Last Reunion Guest | F7 | Familiar. Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
+| X01 The Last Reunion Guest | F7 | Familiar. Add Signal 1. Once Only. | Look In | Voice 2 + Memory 1 |
 | X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
-| X04 The Transmitter Below the Dam | F3 | Add Hands 1. Potent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
+| X04 The Transmitter Below the Dam | F3 | Add Hands 1. Insistent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
 
 ## Station specialists
 
-All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on a local stage Challenge, once per Night, for one response plus the Supply price listed. Move is the Day Reroute price. An effect that names no stage works on all three stages. A requirement increase must change the route to be legal.
+All are World tokens. Call In costs 2 before modifiers. Each intervenes only on a local stage Challenge, once per Night, for one response plus the Supply price listed. Move is the Day Reroute price. An effect that names no stage works on all three stages. A requirement increase must change the route to be legal.
 
 | ID and role | Faction | Move | Pay | Stage and effect | Anchor |
 |---|---|---:|---:|---|---|
@@ -46,44 +46,44 @@ All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on 
 | S03 Cable Wrangler | F2 | 1 | 1 | Add Hands 1. | Voice 2 |
 | S04 Volunteer Cataloger | F1 | 1 | 1 | Add Memory 1. At a Familiar program, may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
 | S05 Sign-Off Announcer | F5 | 1 | 1 | Raise existing Memory or Voice by 1. | Memory 1 + Voice 1 |
-| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Home: Recruit Cheap 1. | Voice 2 |
+| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Home: Call In Cheap 1. | Voice 2 |
 | S07 Lines Supervisor | F3 | 1 | 1 | Add Wiring 1. | Wiring 2 |
 | S08 Sponsor's Bookkeeper | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. | Voice 1 + Memory 1 |
 | S09 Library Custodian | F1 | 1 | 1 | Approach: add Privacy 1. | Wiring 1 + Memory 1 |
 | S10 Overnight Projectionist | F5 | 1 | 1 | Securing: add Signal 1. | Voice 1 + Memory 1 |
 | S11 Equipment Inspector | F8 | 2 | 2 | Approach: suppress one named unused carried tool/helper with a matching positive capability. | Voice 1 + Wiring 1 |
 | S12 Booth Observer | F4 | 1 | 1 | Undertaking with at least two clauses. Name a required capability an eligible committed nonleader could contribute. Block the assistant from supplying that capability. | Voice 2 |
-| S13 Stage Door Steward | F2 | 2 | 1 | Raise existing Hands by 1. Potent 2 makes the increase 2. | Privacy 1 + Memory 1 |
+| S13 Stage Door Steward | F2 | 2 | 1 | Raise existing Hands by 1. Insistent 2 makes the increase 2. | Privacy 1 + Memory 1 |
 | S14 Ad Man from the Weekly | F6 | 2 | 2 | Replace a named level-1 clause with a named absent capability at level 2. On a reread, only if that clause is still at 1 and that capability still absent. | Memory 1 + Signal 1 |
 | S15 Transfer Librarian | F1 | 2 | 1 | Raise existing Privacy or Signal by 1. Own intervention Cheap 1. | Hands 2 |
 | S16 Relief Director | F3 | 1 | 1 | Name two clauses with different levels. Exchange their levels for this attempt. On a reread, exchange their current levels; if they are now equal, nothing happens. | Voice 1 + Memory 1 |
 
 ## Holdings and their helpers
 
-Pay the Hire price as a Day action. Each hire produces one named helper. For a faction arrival use its base row H01–H08, even when no holding is present. Each World helper increases one existing stage clause by 1 before tags; H12 has a targeting restriction. Crew helpers contribute one listed capability. Alternatives are choices. H07 and H09 both produce the same helper profile.
+Pay the asking price as a Day action. Each Ask produces one named helper. For a faction arrival use its base row H01–H08, even when no holding is present. Each World helper increases one existing stage clause by 1 before tags; H12 has a targeting restriction. Crew helpers contribute one listed capability. Alternatives are choices. H07 and H09 both produce the same helper profile.
 
-| ID and holding | Owner/faction | Hire | Helper and profile |
+| ID and holding | Owner/faction | Ask | Helper and profile |
 |---|---|---:|---|
 | H01 Booking Counter | F2 | 1 | TV Shop Owner |
 | H02 Tape Library | F1 | 1 | Tape Runner |
 | H03 Studio Bench | F4 | 1 | Audience |
 | H04 Overnight Phone Room | F5 | 1 | Night Operator |
 | H05 Cable Shed | F3 | 1 | Rigger |
-| H06 Reunion Hall | F7 | 1 | Drop-In Guest, Fleeting |
+| H06 Reunion Hall | F7 | 1 | Drop-In Guest, Once Only |
 | H07 Advertising Office | F6 | 1 | Collector |
 | H08 Standards Office | F8 | 1 | Letter Writer |
 | H09 Underwriters' Desk | F6 | 1 | Collector |
-| H10 Mobile Booking Desk | F2 | 1 | Stand-In, Fleeting |
+| H10 Mobile Booking Desk | F2 | 1 | Stand-In, Once Only |
 | H11 Warm-Up Studio | F4 | 3 | Warm-Up Audience, intervention Cheap 1 |
-| H12 Billing Department | F6 | 2 | Church Treasurer, Potent 2, can raise only Voice or Memory |
-| H13 Transmission Annex | F3 | 3 | Rigging Gang, Potent 2 |
+| H12 Billing Department | F6 | 2 | Church Treasurer, Insistent 2, can raise only Voice or Memory |
+| H13 Transmission Annex | F3 | 3 | Rigging Gang, Insistent 2 |
 | H14 Loading-Door Roster | Crew | 1 | Porter, Hands 1 |
 | H15 A Van on Saturdays | Crew | 2 | Van Driver, Hands 2 |
 | H16 Archive Key | Crew | 1 | Indexer, Memory 1 |
 | H17 Private Handset | Crew | 1 | Switchboard Friend, Privacy 1 |
 | H18 Call the Club | Crew | 2 | Club Volunteer, any one capability at 1 fixed when hired |
 | H19 Waiting Room | Crew | 1 | Receptionist, Voice 1 |
-| H20 The Unlisted Stop | Crew | 1 | Last Passenger, Privacy 2, Fleeting. The first time any Last Passenger is counted in an allocation this game record 1 World point. |
+| H20 The Unlisted Stop | Crew | 1 | Last Passenger, Privacy 2, Once Only. The first time any Last Passenger is counted in an allocation this game record 1 World point. |
 | H21 Community Bulletin Board | Crew | 2 | Meeting Chair, Voice 2 |
 | H22 The After-Hours Receiver | Crew | 2 | Night Listener, Signal 2 |
 | H23 Repairs While You Wait | Crew | 2 | Bench Technician, Wiring 2 |
@@ -91,4 +91,4 @@ Pay the Hire price as a Day action. Each hire produces one named helper. For a f
 | H25 The Back Booth | Crew | 2 | Diner Regular, Voice 1 or Privacy 1 |
 | H26 Local History Hour | Crew | 2 | Oral Historian, Memory 1 or Signal 1 |
 | H27 Parts Exchange | Crew | 3 | Spares Volunteer, Hands 1 or Wiring 1 or Memory 1 |
-| H28 The Open Line | Crew | 2 | Unscheduled Caller, Signal 3, Fleeting |
+| H28 The Open Line | Crew | 2 | Unscheduled Caller, Signal 3, Once Only |

@@ -33,8 +33,8 @@ At Dusk both seats have 2 Supplies. No hand trim. Crew takes Heather, Devon and 
 
 | Cue | Attempt and outcome |
 |---|---|
-| 1 | Approach A, Devon leads. Channel invokes prepaid W12 because the route includes Wiring. Devon pays effort and commits no contribution. Negate ends the attempt. |
-| 2 | Retry Approach A with Heather leading. Prepaid W19 stops the ready Devon from assisting. Crew replies C14 (1), now eligible after Negate. Heather contributes Wiring 2 and C14 Memory 2. Clear. |
+| 1 | Approach A, Devon leads. Channel invokes prepaid W12 because the route includes Wiring. Devon pays effort and commits no contribution. Cut Off ends the attempt. |
+| 2 | Retry Approach A with Heather leading. Prepaid W19 stops the ready Devon from assisting. Crew replies C14 (1), now eligible after Cut Off. Heather contributes Wiring 2 and C14 Memory 2. Clear. |
 | 3 | Undertaking A. Channel Overdrives W05 (1 Supply, to Strain 1), raising Voice 1 to 2. Devon supplies Memory 2, Sam Voice 2. Clear. |
 | 4 | Securing B. Sam supplies Voice 2, Heather Wiring 2. Clear and Secure for 1. |
 
@@ -47,9 +47,9 @@ Dawn drifts to P04 II, P18 III, P08 IV, P13 III and P09 II. Five are live, so no
 | Crew first | Channel |
 |---|---|
 | Play C29 (1), raise H16's fixed Memory from 1 to 2. | Draw W08. |
-| Hire from H16 (1). | Prepare W10 at P09 (2). |
-| Hire from H14 (1). | Prepare W08 at P09 (2). |
-| Draw C25. | Hire an F3 helper at P09 from H05 (1). |
+| Ask at H16 (1). | Prepare W10 at P09 (2). |
+| Ask at H14 (1). | Prepare W08 at P09 (2). |
+| Draw C25. | Ask for an F3 helper at P09 from H05 (1). |
 
 At Dusk Supplies are **1 / 1**. No trim. Crew takes Heather, Mara and Devon to P09 II, with C19 and the H14 helper. The H16 helper waits. Channel threatens alternate routes by raising one of their clauses or adding a new one.
 
@@ -99,7 +99,7 @@ At Dusk Supplies are **5 / 5**. No trim. Crew takes Travis, Heather and Nadia to
 
 | Cue | Attempt and outcome |
 |---|---|
-| 1 | Approach B. Channel activates the F6 helper (1 Supply, one response). Potent 2 raises Privacy 2 to the cap of 3. Travis pushes for Privacy 3, Heather supplies Wiring 2. Clear. |
+| 1 | Approach B. Channel activates the F6 helper (1 Supply, one response). Insistent 2 raises Privacy 2 to the cap of 3. Travis pushes for Privacy 3, Heather supplies Wiring 2. Clear. |
 | 2 | Undertaking B. S03 raises Hands 2 to 3 (0 Supplies with W25, one response). Nadia pushes for Hands 3, Travis provides Wiring 1. Clear. |
 | 3 | Securing A. S02 raises Memory 1 to 2 (1 Supply, one response). Heather covers Wiring 2 and H16's enhanced helper provides Memory 2. Clear and Secure for 3. |
 
@@ -111,7 +111,7 @@ Dawn drifts P19 and P01 to III and P26 to II. Refill P02 I and P14 I. P19 gains 
 
 | Channel first | Crew |
 |---|---|
-| Draw W17. | Hire at H15 (2). |
+| Draw W17. | Ask at H15 (2). |
 | Prepare W13 at P02 (2). | Draw C11. |
 | Deploy W02 at P02 (2). | Deploy C03 (1 after C20). |
 | Gain 2 Supplies. | Rest Nadia (1), restoring her to 2 effort. |

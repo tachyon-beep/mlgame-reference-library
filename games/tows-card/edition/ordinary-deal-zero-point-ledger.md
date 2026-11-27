@@ -20,7 +20,7 @@ Scores and closing Supplies are in Crew / World order. The linked image shows th
 
 On Nights 1 and 2 Terra failed an Approach without spending either carried piece, then retried. On Night 4 the retry left just enough time for two Regroups and a clean Secure on beat six. Terra played C11 when the Rigger raised Voice. Both seats independently recorded P01’s single conclusion point and named P04 in the adjacent zero-point column.
 
-On Night 6 Sol used two different Ad Man from the Weeklys on successive attempts. Each replaced Hands 1 with Signal 2. Each activation cost 2 Supplies. Terra’s party at P22 could not meet the new Signal clause, kept both items ready, and withdrew on beat three. On Night 7 Sol spent 3 Supplies on W09 to Stun Devon at P23. Travis could supply Privacy. The rest of the available party and kit could not supply the required Memory on Approach. Terra failed the attempt and withdrew. P22 departed for zero after its earlier Hold. P09 and P23 paid their first Holds for the two winning points. Neither withdrawal awarded a point in itself.
+On Night 6 Sol used two different Ad Man from the Weeklys on successive attempts. Each replaced Hands 1 with Signal 2. Each activation cost 2 Supplies. Terra’s party at P22 could not meet the new Signal clause, kept both items ready, and withdrew on beat three. On Night 7 Sol spent 3 Supplies on W09 to Call Devon Away at P23. Travis could supply Privacy. The rest of the available party and kit could not supply the required Memory on Approach. Terra failed the attempt and withdrew. P22 departed for zero after its earlier Hold. P09 and P23 paid their first Holds for the two winning points. Neither withdrawal awarded a point in itself.
 
 ## Where decisions needed checking
 
@@ -127,9 +127,9 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - D7 C Disperse #3 at P22, Mara1 −3 →7/3; W Take +2 →7/5; C Rest Sam −1 →6/5; W Take +2 →6/7; C deploy second C05 −2 →4/7. No discards; hands3/5. Crew's projected 6 omitted the final 2; actual four costs 2+3+1+2 =8, from 12 to4.
 
-- N7 B1 P23. W09 from hand, pay3 →4/4, names Devon to Stun. Two responses left. Crew Reply window before Stun takes effect.
+- N7 B1 P23. W09 from hand, pay3 →4/4, names Devon to Call Away. Two responses left. Crew Reply window before Called Away takes effect.
 
-- N7 B1 no Reply. Devon Stunned. Travis spends1 Pr2, missing Memory; fail without concession, no item. B2 withdraw, Travis new Fatigue. C01/C03 return unused. No overrun, no concessions, no Supply payment. Resolve Aftermath from the public board.
+- N7 B1 no Reply. Devon Called Away. Travis spends1 Pr2, missing Memory; fail without concession, no item. B2 withdraw, Travis new Fatigue. C01/C03 return unused. No overrun, no concessions, no Supply payment. Resolve Aftermath from the public board.
 
 - Night 7 scoring closed at 9/11, Supplies 4/4. Stop at Aftermath step 7.
 

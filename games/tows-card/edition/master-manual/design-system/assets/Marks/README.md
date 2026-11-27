@@ -9,5 +9,5 @@ Route marks and table marks, in `ink` (#1c1a17). The star and the dagger replace
 - `intel.svg` — Notes. The eye: Notes, reveals, anything brought to light.
 - `effort.svg` — Effort. A full pip: one available effort.
 - `fatigue.svg` — Fatigue. A half pip: Fatigue.
-- `stun.svg` — Stun. The bolt: Stun.
+- `stun.svg` — Called Away. The bolt: Called Away.
 - `used.svg` — Used. The tick: used this Night, paid, done.

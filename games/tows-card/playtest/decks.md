@@ -19,7 +19,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C11 | Somebody on the Other Line | 1 | 1 | Reply on Undertaking or Securing to a pending intervention adding or raising a requirement. External Memory 2 or Voice 2; an offered capability must match, counting the pending change. |
 | C12 | Six People and a Van | 1 | 2 | Reply on any attempt. External Hands 2 or Voice 2. |
 | C13 | Listen to the Leader Tape | 1 | 1 | Reply on Approach or an anchor. External Memory 2. At a Familiar program, Memory 3 instead. |
-| C14 | The First Copy Had It | 1 | 1 | Reply on any attempt after an earlier stage attempt this Night ended without clearing, including Prevent or Negate. External Wiring 2 or Memory 2. |
+| C14 | The First Copy Had It | 1 | 1 | Reply on any attempt after an earlier stage attempt this Night ended without clearing, including Prevent or Cut Off. External Wiring 2 or Memory 2. |
 | C15 | A Note in the Switchboard Book | 2 | 1 | Reply to Look In for Notes. Name one face-down prepared Plan here. On resolution also reveal it if still here. |
 | C16 | I'll Take the Phone | 1 | 1 | Reply to Regroup. Name another committed friend. If Regroup resolves, that friend also restores 1 effort within their cap. |
 | C17 | One More Clean Take | 2 | 3 | Reply on a stage. Uses the external slot. At allocation, name one required capability: its clause counts as met. |
@@ -34,7 +34,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C26 | The Morning Delivery | 2 | 0 | Day. Gain 2 Supplies, then draw one card. |
 | C27 | A Van on Saturdays | 2 | 1 | Day. Gain H15. If you already have it, hire its helper now at no extra cost instead (needs a free waiting place). |
 | C28 | Archive Key | 2 | 0 | Day. Gain H16. If you already have it, hire its helper now at no extra cost instead (needs a free waiting place). |
-| C29 | Show Somebody Once | 2 | 1 | Day. Hire the helper of one of your holdings at no extra cost (needs a free waiting place). |
+| C29 | Show Somebody Once | 2 | 1 | Day. Ask the helper of one of your holdings at no extra cost (needs a free waiting place). |
 
 ## World • Tonight on Channel 47
 
@@ -45,13 +45,13 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W03 | The Call-In Line | 1 | 2 | Power. See W03. |
 | W04 | Words to the Theme Tune | 1 | 2 | Power. See W04. |
 | W05 | The Sponsor's Second Take | 1 | 2 | Power. See W05. |
-| W06 | Priority Circuit | 1 | 2 | Attachment. A face-up figure gains Potent 2. |
+| W06 | Priority Circuit | 1 | 2 | Attachment. A face-up figure gains Insistent 2. |
 | W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
 | W08 | Say It on the Air | 1 | 2 | Stage. Add Voice 1. |
-| W09 | Needed in the Booth | 1 | 2 | Stage. Name and Stun a matching nonleader with effort or an unused matching carried item. |
+| W09 | Needed in the Booth | 1 | 2 | Stage. Name and Call Away a matching nonleader with effort or an unused matching carried item. |
 | W10 | Dead Carrier | 2 | 2 | Broadcast. Rerun. Any attempt requiring Signal. At the transmission step suppress every Signal contribution. |
 | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |
-| W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Negate after allocation. |
+| W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Cut Off after allocation. |
 | W13 | The Outside-Broadcast Cart | 2 | 2 | Stage. Add Hands 1, or Hands 2 if invoked from preparation. |
 | W14 | The Revised Call Sheet | 1 | 1 | Day. Move an assigned power to a different live program with an empty power slot. Keep its state. |
 | W15 | We'll Keep the Room Open | 1 | 2 | Stage with Voice 1 or 2. Name another live program below final. Crew chooses before Reply: Advance the named program and lower Voice by 1 (floor 1), or raise Voice by 1. At resolution, if the named program is gone or final, or Voice is absent, do nothing. |

@@ -32,8 +32,8 @@ export const parseReq = (req) => String(req || "").split(" + ").map((c) => c.tri
 const cardType = (data, p) => (p?.kind === "card" ? data.deckCards[p.ref]?.type || "" : "");
 const isNightPlan = (data, p) => /Night Plan/.test(cardType(data, p));
 const isReply = (data, p) => /Reply/.test(cardType(data, p));
-// Fleeting helpers and power tokens leave play when the attempt that used them closes.
-const isFleeting = (data, p) => (p?.kind === "helper" && /Fleeting/.test(data.holdings[p.ref]?.helperText || "")) || (p?.kind === "power" && /Fleeting/.test(data.powers[p.ref]?.intervention || ""));
+// Once Only helpers and power tokens leave play when the attempt that used them closes.
+const isFleeting = (data, p) => (p?.kind === "helper" && /Once Only/.test(data.holdings[p.ref]?.helperText || "")) || (p?.kind === "power" && /Once Only/.test(data.powers[p.ref]?.intervention || ""));
 // Attachments go to their owner's discard when their host card is discarded.
 function discardHosted(s, pid) { for (const q of Object.values(s.pieces)) if (q?.host === pid && q.kind === "card") { q.faceUp = true; q.host = null; place(s, q.pid, `discard:${q.owner}`); } }
 const friendInfo = (data, p) => data.friends.find((f) => f.id === p.ref);
@@ -310,7 +310,7 @@ export function applyRule(s, data, seat, a) {
       const leader = P(a.leader);
       need(n.party.includes(leader.pid) && leader.zone === slotOf(prog.pid, "visitors"), "The leader must be a committed friend.");
       need((leader.counters.effort || 0) >= 1, `${name(leader)} has no effort to reserve.`);
-      need(!leader.counters.stun, `${name(leader)} is Stunned.`);
+      need(!leader.counters.stun, `${name(leader)} is Called Away.`);
       let clauses, label, attempt;
       if (a.type === "nightChallenge") {
         const stage = STAGES[prog.counters.stage];
@@ -375,7 +375,7 @@ export function applyRule(s, data, seat, a) {
       if (a.price != null && +a.price !== price) { desc += ` (price ${+a.price}, printed ${price})`; price = +a.price; }
       pay(s, "world", price, v, "That intervention");
       applyChanges(at, a.changes || [], v);
-      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Negate after allocation" : ""}${a.suppress?.length ? `; suppressed ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
+      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; suppressed ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
       spend(s, "world", price);
       s.players.world.responses--;
       if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
@@ -618,7 +618,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   if (assistant) {
     need(assistant.pid !== leader.pid && n.party.includes(assistant.pid), "The assistant must be another committed friend.");
     need((assistant.counters.effort || 0) >= 1, `${name(assistant)} has no effort.`);
-    need(!assistant.counters.stun, `${name(assistant)} is Stunned.`);
+    need(!assistant.counters.stun, `${name(assistant)} is Called Away.`);
     const ac = contribs.find((c) => c.source === assistant.pid);
     need(ac, "An assistant must make a positive matching contribution.");
     if (ac && at.blockAssist.includes(ac.cap)) v.push(`The assistant is blocked from supplying ${ac.cap}.`);
@@ -633,12 +633,12 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     need(!seen.has(c.source), `${name(c.p)} supplies one capability per attempt.`); seen.add(c.source);
     if (c.p.kind === "friend") {
       need(c.source === leader.pid || c.source === assistant?.pid, `${name(c.p)} is neither the leader nor the assistant.`);
-      if (c.p.counters.stun) v.push(`${name(c.p)} is Stunned.`);
+      if (c.p.counters.stun) v.push(`${name(c.p)} is Called Away.`);
     } else if (c.p.kind === "card" && isReply(data, c.p)) need(at.reply?.card === c.source && at.reply.contribution, "Only this attempt's contribution Reply can contribute.");
     else {
       need(n.kit.includes(c.source) && c.p.zone === slotOf(prog.pid, "visitors"), `${name(c.p)} is not carried tonight.`);
       need(!c.p.counters.used, `${name(c.p)} was already used tonight.`);
-      if (c.p.counters.stun) v.push(`${name(c.p)} is Stunned.`);
+      if (c.p.counters.stun) v.push(`${name(c.p)} is Called Away.`);
     }
     const caps = sourceCaps(data, c.p);
     need(caps[c.cap] > 0, `${name(c.p)} has no ${c.cap}.`);
@@ -670,7 +670,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   if (fixed) lines.push(`${fixed} fixed by ${name(s.pieces[at.reply.card])}`);
   const negated = at.intervention?.negate && !at.intervention.cancelled;
-  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
+  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Cut Off after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
   if (v.length && !a.override) return res; // caller throws
   // Pay: leader 1 effort, assistant 1 effort, mark the external source used, boosts.
   leader.counters.effort = Math.max(0, (leader.counters.effort || 0) - 1);
@@ -691,7 +691,7 @@ function lookIn(s, data, a, v, need, P, name, progPid, done) {
   const f = P(a.friend);
   need(f.kind === "friend", "Pick a friend.");
   need((f.counters.effort || 0) >= 1, `${name(f)} has no effort.`);
-  need(!f.counters.stun, `${name(f)} is Stunned.`);
+  need(!f.counters.stun, `${name(f)} is Called Away.`);
   const prog = P(progPid || a.pid);
   need(prog.kind === "programme" && prog.zone === "board", "Look In at a live program.");
   let what;
@@ -804,7 +804,7 @@ export function replyWindowProblem(text, at, n, prog) {
 }
 function closeAttempt(s, data, n) {
   for (const pid of n.attempt?.invoked || []) { const c = s.pieces[pid]; if (c) { c.faceUp = true; place(s, pid, `discard:${c.owner}`); } }
-  // Fleeting pieces are consumed by a paid intervention or committed contribution, even if cancelled or suppressed.
+  // Once Only pieces are consumed by a paid intervention or committed contribution, even if cancelled or suppressed.
   for (const pid of n.attempt?.fleeting || []) if (s.pieces[pid]) { destroy(s, pid); n.kit = (n.kit || []).filter((k) => k !== pid); }
   n.attempt = null;
 }
@@ -918,7 +918,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     }
     case "hire": {
       const h = P(a.holding), info = data.holdings[h.ref];
-      need(h.kind === "holding" && info.owner === seat, "Hire from one of your holdings.");
+      need(h.kind === "holding" && info.owner === seat, "Ask at one of your holdings.");
       let to;
       if (seat === "crew") { need(h.zone === "home:holdings", "Crew holdings hire from home."); to = "home:helpers"; }
       else { const pm = programmeOf(h.zone); need(pm, "World holdings hire at their program."); to = pm ? slotOf(pm.pid, "support") : null; }
@@ -1004,7 +1004,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const p = P(a.piece);
       need(p.kind === "power" || cardType(data, p) === "Power", "Pick one of your powers.");
-      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Demobilize a power at zero Strain.");
+      if (a.act === "demobilise") need((p.counters.strain || 0) === 0, "Stand Down a power at zero Strain.");
       else need((p.counters.strain || 0) > 0, "Contain a power with Strain.");
       const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Demobilising");
       finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `demobilised ${name(p)}`, cost);
@@ -1015,11 +1015,11 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const prog = P(a.pid), spec = data.specialists[a.ref];
       need(spec, "Pick a specialist.");
-      need(prog.zone === "board", "Recruit at a live program.");
-      need(zone(s, slotOf(prog.pid, "holding")).some((pid) => s.pieces[pid]?.owner === "world"), "Recruit only where the World has a holding.");
+      need(prog.zone === "board", "Call In at a live program.");
+      need(zone(s, slotOf(prog.pid, "holding")).some((pid) => s.pieces[pid]?.owner === "world"), "Call In only where the World has a holding.");
       const prob = roomProblem(s, data, { kind: "specialist" }, slotOf(prog.pid, "support")); if (prob) v.push(prob);
       if (a.faceDown && s.meta.options?.faceUpStation) v.push("This game uses face-up station personnel: specialists enter face up.");
-      const cost = pay(s, seat, price(2), v, "Recruiting");
+      const cost = pay(s, seat, price(2), v, "Calling In");
       finish(`recruited ${a.faceDown ? "a face-down specialist" : spec?.name} at ${name(prog)}`, cost);
       out.full = `recruited ${spec?.name} (${a.ref})${a.faceDown ? " face down" : ""} at ${name(prog)}`;
       out.apply = () => { create(s, { kind: "specialist", ref: a.ref, owner: "world", faceUp: !a.faceDown, counters: { used: 0 } }, slotOf(prog.pid, "support")); };

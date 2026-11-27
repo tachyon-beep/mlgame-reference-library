@@ -4,7 +4,7 @@ These calls arose in the six-cycle Bellweather desk game. Each starts from the r
 
 ### Who pays when the deck is booked? • Cycle 1, Weather Desk
 
-Devon led Approach A at P25. The route required Wiring, so the World could invoke its prepaid **The Deck Is Booked (W12)** even though Devon himself had no Wiring. The World spent a response. With the Negate still pending after the Reply window, the crew knew that allocating a tool would spend its use on an attempt already lost. Devon paid his leader effort, the crew committed nothing else, and the attempt ended before the base transmission. Cue one was gone. Discard W12.
+Devon led Approach A at P25. The route required Wiring, so the World could invoke its prepaid **The Deck Is Booked (W12)** even though Devon himself had no Wiring. The World spent a response. With the Cut Off still pending after the Reply window, the crew knew that allocating a tool would spend its use on an attempt already lost. Devon paid his leader effort, the crew committed nothing else, and the attempt ended before the base transmission. Cue one was gone. Discard W12.
 
 On cue two Heather led another Approach A. The World used W19 to keep Devon from assisting. The failed first stage attempt now made **The First Copy Had It (C14)** eligible. The crew paid 1 Supply and committed its Memory 2 alongside Heather’s Wiring 2. The stage cleared. W19 had closed off an assistant; the external slot remained available.
 

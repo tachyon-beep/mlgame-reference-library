@@ -9,7 +9,7 @@
 | Which player chooses a bargain, and can the crew cancel it after choosing? | Night, steps 2–4; The Signed Release example (RD-4) |
 | A stage is tight or sealed. Which printed requirements do we actually use? | Sealing a route before it tightens; program dial in the Card Reference (RD-2) |
 | Why did the attempt end before the Signal transmission? | Night, steps 4–6; Weather Desk and Red Tally Light examples (RD-5) |
-| Who may hire, what does the helper contribute, and what survives a departure? | Day, Hire; Helpers and holdings; Payday example (RD-11) |
+| Who may hire, what does the helper contribute, and what survives a departure? | Day, Ask; Helpers and holdings; Payday example (RD-11) |
 | Does the World score for an abandoned job? | Aftermath, steps 2–5; simultaneous award example (RD-10) |
 | A card is set aside, unbound or on standby. Can anybody use it here? | Object and zone definitions below; Aftermath, Recovery (Zones) |
 
@@ -28,7 +28,7 @@ A **figure** is a friend, power, specialist or helper. A **permanent** is a prog
 | Record | Place and duration |
 |---|---|
 | Public identities | Number matching tokens and preparation slips. A publicly learned identity stays known through reassignment or reclaim. |
-| Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue and any Stun. |
+| Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue and anyone Called Away. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
 | Local state | Position, place in the row (left is oldest), point tokens and Hold token, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
 | A power or holding | Strain 0–3, broken/used/Drive on powers; temporary or permanent status on holdings. Keep attachments with hosts. |

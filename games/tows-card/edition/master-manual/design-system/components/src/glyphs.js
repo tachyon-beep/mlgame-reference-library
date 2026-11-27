@@ -50,7 +50,7 @@ export const GLYPHS = {
     body: `<path d="${disc(12, 12, 7)}"/>` },
   fatigue: { group: 'Marks', label: 'Fatigue', note: 'A half pip: Fatigue.',
     body: `<path d="${disc(12, 12, 8.2)}${disc(12, 12, 6.2)}M12 5.8a6.2 6.2 0 0 0 0 12.4z"/>` },
-  stun: { group: 'Marks', label: 'Stun', note: 'The bolt: Stun.', rule: 'nonzero',
+  stun: { group: 'Marks', label: 'Called Away', note: 'The bolt: Called Away.', rule: 'nonzero',
     body: `<path d="M13.6 2L5 13.6h5.3L9.4 22 19 10.2h-5.6z"/>` },
   used: { group: 'Marks', label: 'Used', note: 'The tick: used this Night, paid, done.', rule: 'nonzero',
     body: line('M4.8 12.8l4.7 4.7L19.4 6.6', 2.8) },
