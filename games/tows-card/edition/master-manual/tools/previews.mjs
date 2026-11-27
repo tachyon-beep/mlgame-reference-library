@@ -170,7 +170,7 @@ h('div', { className: 'tows-stage', style: { alignItems: 'flex-end', gap: 'var(-
 P.Slugline = ['group="Book" height=110 width=760', `
 h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch', gap: 'var(--space-6)' } },
   h(T.Slugline, { right: 'Rules of play' }),
-  h(T.Slugline, { position: 'foot', left: '27 November 2026 / r13 RC1', right: '6' }))
+  h(T.Slugline, { position: 'foot', left: '27 November 2026 / r13', right: '6' }))
 `];
 
 P.Callout = ['group="Book" height=330 width=760', `

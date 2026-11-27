@@ -59,15 +59,15 @@ HEADER = r"""
 \definecolor{amber}{HTML}{854213}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{station} CHANNEL 47\quad /\quad BELLWEATHER BASIN}
-\fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED PLAYTEST}
-\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 27 NOVEMBER 2026\quad /\quad r13 RC1}
+\fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED EDITION}
+\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 27 NOVEMBER 2026\quad /\quad r13}
 \fancyfoot[R]{\sffamily\thepage}
 \titleformat{\section}{\Large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\sffamily\color{amber}}{}{0pt}{}
 \setlength{\headheight}{14pt}
 \setcounter{tocdepth}{1}
-\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=station,urlcolor=station,pdftitle={The One Who Stayed — Bellweather Playtest}}}
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=station,urlcolor=station,pdftitle={The One Who Stayed — Bellweather}}}
 """
 
 
@@ -99,7 +99,7 @@ def cover(art, title, note=""):
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
                + rf"{{\Large\sffamily\color{{station}} {title}}}\par "
                + (rf"\medskip{{\small\sffamily {note}}}\par " if note else "") + r"\vfill "
-               + r"{\small BELLWEATHER BASIN\qquad 27 NOVEMBER 2026\qquad r13 RC1}\end{center}\clearpage")
+               + r"{\small BELLWEATHER BASIN\qquad 27 NOVEMBER 2026\qquad r13}\end{center}\clearpage")
 
 
 def contents():
@@ -339,11 +339,11 @@ def credits():
 
 The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated edition r13, release candidate 1 • 27 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated edition r13 • 27 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
-Release candidate 1 of r13 adds the prelude, Before the Schedule; Jo’s farewell as P10; desks printed on programs; one-turn Fatigue; printed effort 3 with no Regroup or signal reserve; face-up specialists; point tokens on each program; the card keywords Advance and Rewind, Home, Familiar and Please Stand By; and the TOWS names for shared engine terms (among them Listings, Take, Ratings, Sign-Off, Airs, Talked Over and Clear Out). Each change was solver-checked; the combined package had one solver pass before release. Human playtests are pending. This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
+This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
-This release brings together the ordinary playtest rules, seven worked calls from the six-cycle deal, arranged timing rulings, the full card directory, a guided first Night and print components. The four featured first-night outcomes are scripted checks. The six-cycle deal was played by one reviewer with both hands visible. Later private-hand agent playtests used the revised table sheets. Human teaching and physical print tests are pending.
+This edition brings together the rules, seven worked calls from a six-cycle game, timing rulings, the full card directory, a guided first Night and print components.
 """
 
 

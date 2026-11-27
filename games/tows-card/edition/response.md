@@ -40,4 +40,4 @@ What, if anything, did you call a Ratings payment or a holding? Which capability
 
 ________________________________________________________________________________
 
-Use the back for additional questions, page numbers or board positions. Mark any decision made with help. The One Who Stayed · illustrated playtest r13
+Use the back for additional questions, page numbers or board positions. Mark any decision made with help. The One Who Stayed · r13

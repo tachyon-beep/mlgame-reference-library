@@ -385,4 +385,4 @@ It’s a good arrangement. It holds for as long as somebody keeps it.
 
 ---
 
-Original r13 editorial companion for *The One Who Stayed*. Program situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Program endings for *The One Who Stayed*, r13. Program situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are original to this edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

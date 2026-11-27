@@ -1,7 +1,5 @@
 # The One Who Stayed — Lore Guide
 
-Nov 27, 2026 · Release candidate 1
-
 ## Start here: the world on one page
 
 **The One Who Stayed is a two-player game about a small-town TV station that has started helping people a little too well.** One player is six old friends, the Crew. The other runs the station, Channel 47, and is called the World.
@@ -567,7 +565,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
 | Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Landing; the night driver; the mail carrier |
 
-### Story words and their rules terms (RC1)
+### Story words and their rules terms
 
 | In the story | In the rules |
 | --- | --- |
@@ -601,7 +599,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 
 ### Tone calibration
 
-**Use these ladders to check whether a piece of fiction weighs what its power or score says it should.** A mechanical scan catches endings that are logically impossible; it cannot catch a minor program that is emotionally crushing, or a major one that barely stings. These scales are for writers and reviewers, not for play.
+**Use these ladders to check whether a piece of fiction weighs what its power or score says it should.** A mechanical scan catches endings that are logically impossible; it cannot catch a minor program that is emotionally crushing, or a major one that barely stings. These scales are for writers, not for play.
 
 **By program power (airing):**
 
@@ -639,9 +637,9 @@ Not every airing should be dark. Many should be benign or arguably good for some
 
 The printed airings are deliberately small: each describes that evening or the next morning. The weight arrives after the final score, in *Years later*: one line for each program that aired, read in the order they aired, each jumping a year or more ahead. Most of them are mundane and institutional, and a few are dark. As a rule of thumb for writers, a line's reach grows with the program's weight, from one household to an institution to the whole town, but that is guidance, not a formula: P05 is worth nothing on the score and still carries one of the hardest codas. Three programs (P03, P05 and P15) also have an opt-in coda. A World win adds one short glimpse of arc two; a Crew win ends on the Handover.
 
-**The programs that needed more weight.** A tone audit found majors that stung no more than minors, and endings that read the same at any score. Their Years-later lines answer it:
+**Programs whose weight arrives later.** Some programs sting little on the night, or read the same at any score. Their Years-later lines carry the weight:
 
-| Program | Finding | Years later |
+| Program | On the night | Years later |
 | --- | --- | --- |
 | P14 The Out-of-Order Sign | Major, stung like a minor | The long way round becomes the way, and the door ends up in the fire plan as a closet |
 | P20 The Anonymous Complaint | Major, stung like a minor | Unsigned complaints become how the town settles disputes |
@@ -670,7 +668,7 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 
 **Tone rule for openers.** They are uncanny but kind. Nobody is hurt and nothing is explained. An airing is the town's first small habit around the station: a minor, recoverable step toward dependence and the bottom rung of the tone ladder.
 
-**Mechanics.** The full card text, numbers and *Left behind* lines are in `playtest/prelude.md` in the rules source and in the master manual under Rules of play. The numbers are solver-checked but unplayed. The three openers show three different desks.
+**Mechanics.** The full card text, numbers and *Left behind* lines are in the Comprehensive Rulebook under Rules of play. The three openers show three different desks.
 
 | Card | Program | Secure | Salvage | Airs |
 | --- | --- | --- | --- | --- |

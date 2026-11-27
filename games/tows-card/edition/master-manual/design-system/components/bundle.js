@@ -470,7 +470,7 @@
   function Slugline({ left = "Channel 47 / Bellweather Basin", right, position = "head", className }) {
     return /* @__PURE__ */ h("div", { className: cx("tows-slug", "tows-slug--" + position, "slug", className) }, /* @__PURE__ */ h("span", null, left), /* @__PURE__ */ h("span", null, right));
   }
-  var CALLOUT = { example: "Example", ruling: "Ruling", variant: "Playtest variant", note: "Note" };
+  var CALLOUT = { example: "Example", ruling: "Ruling", variant: "Variant", note: "Note" };
   function Callout({ kind = "example", title, reference, children, className }) {
     return /* @__PURE__ */ h("aside", { className: cx("tows-callout", "tows-callout--" + kind, className) }, /* @__PURE__ */ h("div", { className: "tows-callout__head slug" }, /* @__PURE__ */ h("span", null, CALLOUT[kind] || kind), reference && /* @__PURE__ */ h("span", null, reference)), title && /* @__PURE__ */ h("h4", { className: "tows-callout__title heading" }, title), /* @__PURE__ */ h("div", { className: "tows-callout__body body" }, children));
   }
