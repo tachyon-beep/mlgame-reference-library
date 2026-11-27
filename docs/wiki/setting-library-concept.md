@@ -4,6 +4,24 @@
 
 **Concept note · exploratory · 27 November 2026.** Nothing here changes the corpus, the gym or any published book. It records an idea so it isn't lost: one library of worlds that can be projected onto either engine, a reading of the skirmish primitives that has nothing to do with fighting, and a first skin for *The One Who Stayed* (TOWS) with the C64 game *Shogun* (1986) as its touchstone.
 
+## The method: putting a setting onto an engine it wasn't made for
+
+Abstracted from the Main Street sprint (28 November 2026). The job is odd: take a setting, fit it onto another game's rules without changing them, and still deliver a different experience.
+
+1. **Fix the invariants first.** Write down what cannot change: the rules, the numbers, how a game ends. Everything else is available.
+2. **Bend the concept, not the engine.** Extend and trim the setting until it has what the engine needs: sides, pieces, something to contest. Record what it gained and what it gave up.
+3. **Add the engine's native subject only as a last resort.** If the engine is about fighting, the setting gains fighting only when no other reading works.
+4. **Work backwards from the ending.** Take the fixed end condition as given and ask what it has to mean for the game before it to be worth playing.
+5. **Find the one idea that carries the rest.** Reinterpret the engine's central verb once, well, and let the other rules follow from it.
+6. **Rewire every rule and drop none.** Give each rule family a reading. The rules that land suspiciously well tell you the central idea is right.
+7. **Reach for presentation before anything else.** What a state does is fixed. What it is called, how it is drawn and where the piece is shown are free.
+8. **Decide who the sides are late, and question the obvious answer.** The setting's antagonist need not be a team. It can be where the pieces end up.
+9. **Make the setting the consequence of play.** If the story happens beside the game and not because of it, the setting is doing no work.
+10. **Test for a different experience.** Narrate one round with real dice in the new terms. If it reads as the old game with the nouns swapped, go back to steps 4 and 5.
+11. **Prove it with zero changes.** Rename an existing roster and item list without touching a number, and play it.
+12. **List the strains honestly.** Say where a reading only works by squinting.
+13. **Leave sibling games alone.** Two games can share a setting without sharing mechanics, and neither edits the other.
+
 ## What already exists
 
 The idea extends two patterns the projects already use, rather than adding a new architecture.
