@@ -24,7 +24,7 @@ Both constructed games run on one engine. A term defined here works the same way
 | `FLEETING` | The piece is consumed by its first paid intervention or committed contribution, even if canceled or suppressed, and is removed at attempt close. | Ethereal | Once Only |
 | `HIRE` | Day action: pay a listed price at one of your active holdings to create its named helper. | Hire | Ask |
 | `RECRUIT` | Opposing-seat Day action: pay 2 Supplies for a listed specialist at a problem card where that seat has a holding and a support vacancy. | Recruit | Call In |
-| `POWER` | An opposing-seat figure in a problem card's one power slot. It carries Strain, one local intervention per Night, a Drive and an anchor, and breaks at Strain 3. A defending seat may also have one (its lead character). | Power | Fixture |
+| `POWER` | An opposing-seat figure in a problem card's one power slot. It carries Strain, one local intervention per Night, a Drive and an anchor, and breaks at Strain 3. A defending seat may also have one (its lead character). | Power | Fixture (World pieces only; the crew's, Mara, is printed simply as one of the friends) |
 | `DEMOBILIZE` | Opposing-seat Day action: pay 1 Supply to remove one of your own `POWER` pieces at zero Strain. | Demobilize | Stand Down |
 
 A game's local name is language only. Renaming never changes the rule in the second column; the web table and build tools keep the engine reference as their internal name.

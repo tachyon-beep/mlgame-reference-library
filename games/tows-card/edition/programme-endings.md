@@ -379,7 +379,7 @@ Read the World’s program lines first. Then, for each of these programs the Cre
 
 **P27 Messages After Sign-off.** Anything recorded after sign-off goes on a separate reel for the caller to hear first. Devon checks the reel every night. Nobody else has offered to.
 
-**The Handover.** A Friday, some months on. Channel 47 signs on at seven, the way it does every night. The six have a rota now, taped inside the booth door, and somebody’s name is on every night of it. It filled up one evening at a time, because somebody always had to be there. Every guest’s goodbye goes out the way they asked for it. At sign-off the Host reads next week’s schedule, and then, the way a station thanks its crew, next week’s rota. It sounds pleased. It has stopped reaching for the town. It doesn’t need to; the work is getting done. Nobody in the Basin has found another way to do it yet, and until somebody does, the six of them are what the town has.
+**The Handover.** A Friday, some months on. Channel 47 signs on at seven, the way it does every night. The six have a rota now, taped inside the booth door, and somebody’s name is on every night of it. It filled up one evening at a time, because somebody always had to be there. Every guest’s goodbye goes out the way they asked for it. At sign-off the Host reads next week’s schedule, and then, the way a station thanks its crew, next week’s rota. It sounds pleased. It has stopped reaching for the town. It doesn’t need to; the work is getting done. The late bus is still cut, and the library still heats one room. Nobody in the Basin has found another way to do the work, and until somebody does, the six of them are what the town has.
 
 It’s a good arrangement. It holds for as long as somebody keeps it.
 

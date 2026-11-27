@@ -1,6 +1,6 @@
 # Program pool
 
-Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names. Its desk is the part of the station the story belongs to; its faction is what Home and other card effects check, and the two can differ.
+Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names. Its desk is the part of the station the story belongs to; its faction, one of that desk's, is what Home and other card effects check.
 
 Arrivals use reference IDs: H = holding, S = specialist, W = deck fixture, X = seed or token-only fixture; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
@@ -78,7 +78,7 @@ Vee’s repair club has the studio for one booking. She has fixed the wheel she 
 
 **Minor.** Final position **IV** · Ratings: **none** · tight from **III** · Secured **0 points** · Airs **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F4 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
+**Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
 **Arrivals:** I: H03 (temporary); III: F4 helper. **Reward:** Crew gains H18 if Secured.
 
@@ -169,7 +169,7 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 
 **Major.** Final position **V** · Ratings at **IV** · tight from **II** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing B.
 
-**Faction:** F3 · **Desk:** The Host · **Sector:** D1 · **Detail:** T01.
+**Faction:** F7 · **Desk:** The Host · **Sector:** D1 · **Detail:** T01.
 
 **Arrivals:** I: F3 helper; III: H05 (temporary). **Reward:** Crew gains H22 if Secured.
 
@@ -274,7 +274,7 @@ The new TV schedule fits on the page if Booking rubs out one penciled-in show. A
 
 **Major.** Final position **III** · Ratings at **II** · tight from **II** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F4 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
+**Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
 **Arrivals:** I: F4 helper; II: W03. **Reward:** none.
 
@@ -360,7 +360,7 @@ In wet weather the library’s shared call-in line starts to crackle. With a sto
 
 **Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F1 · **Desk:** The Call-In Line · **Sector:** D3 · **Detail:** T13.
+**Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D3 · **Detail:** T13.
 
 **Arrivals:** I: F1 helper. **Reward:** none.
 
