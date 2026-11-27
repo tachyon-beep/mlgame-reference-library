@@ -532,7 +532,7 @@ At twenty, each voice no longer works only through people's choices. It changes 
 
 Suppose the station can do more. The person on the steps has a heart condition, and the attack was coming. Channel 47 picks the minute it starts. The hospital's cardiology unit is reviewed twice a year, and Channel 47 scheduled the review for this afternoon. When the patient arrives, the visiting cardiologist puts down her paperwork to help. Later the family talks about how lucky they were that she was there.
 
-Or perhaps the intervention was never about you. The person on the steps was the one the station meant to save, and it made your appointment run late so that you wouldn't be waiting at home for a parcel that didn't arrive.
+Now look at your side of it. You didn't want to be late. But the station needed the mail carrier at the other house, and it wasn't willing to leave you waiting on a package either, so it made your appointment run over and you got home just as the van pulled up. Everything came out even. You were never asked, and your afternoon was one of the things it spent.
 
 The whole Basin has become the studio floor. The mail carrier still makes the stop and the doctor still treats the patient, but across all four towns, the people doing the work have come to rely on one desk to tell them where they're needed.
 
