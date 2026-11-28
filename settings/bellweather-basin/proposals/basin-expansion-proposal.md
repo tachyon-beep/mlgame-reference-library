@@ -113,6 +113,8 @@ Each entry ends with tags.
 
 **2.11 Fifteen minutes.** Plenty of people in the Basin over thirty-five once had a slot in the street-door studio: a recipe, a school band, a man explaining his bees, a council candidate. Most never saw it back. A few have it on a cassette, usually taped over (6.11). People remember who froze and who would not stop. *Town and Lantern. Echo: Booking, which also offers anyone a slot. Risk: low. It makes having been on Channel 47 an ordinary thing that happened to people, which is the fact the station's invitations lean on.*
 
+**2.12 The mast and the site.** *Proposed in answer to John's suggestion that the out-of-town site could be the relay station another town already has, so that one town holds the station's face and another its brain.* The literal version does not fit what is printed: a card puts the old transmitter below the low dam, the dam is at Bellweather, and the bible has people driving home from an evening at the working studio to the Bellweather diner. Garnet Crossing is up the road that freezes. What does fit, and gives the same tie between towns: the mast above the Garnet Crossing fire station was the old station's link to the outside. Regional news, network feeds and the emergency band came in at the mast and went down to the site below the dam, and the valley's own picture went back up. So Bellweather had the face, the site below the dam did the work, and Garnet Crossing was how the station heard the world. The dish on the mast that pointed down the valley is still bolted there. *Station and Township. Echo: Breaking News, which the bible already calls "a gate as well as a scanner" for what reaches the valley. Risk: medium. It is new history joining two towns, so it is John's call. It must not become a lever: nothing here says the link still carries anything, or that anyone could cut it.*
+
 **Held for the setting lane, not proposed here:** where the depot is and whose it is, and which town has which clinic. The cards use both words in more than one way, and each needs reading against the program text before anything is fixed.
 
 ## Module 3. The calendar and the clock
@@ -314,6 +316,7 @@ Main Street invented six town Circles and asked whether the setting really conta
 11. **Whether "circle" and the Main Street block become setting vocabulary** (2.4, 4.1).
 12. **Whether Bellweather was the township seat** (1.1). It quietly answers which town is biggest.
 13. **New institutions.** The Water Board, the Cemetery Board, the Winter Line agreement and the day-room four are structure under ADR-0003, not color, so they are yours and not the setting lane's. The second review also asks why these survive when three other boards were declined. And the counts (forty poles, eighty chairs, seven marks, "a couple of hundred" letters) need your nod as facts that are not limits.
+14. **The mast and the site** (2.12). Your face-and-brain idea, moved so it fits the printed transmitter below the dam: Garnet Crossing's mast as the old station's link to the outside. Accept, or say you would sooner move the site itself and have the card and bible reconciled.
 
 ## What happens next
 
