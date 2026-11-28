@@ -270,7 +270,7 @@ The RC2-18 capture left its conflicts for a ruling in [lore-audit-2026-11-28.md]
 | Item | Ruling |
 |---|---|
 | A. Hands and keys | The invariant is refined, not dropped: **no hands outside its own building.** Inside the main building the desks work their own equipment (lights, the loading door, a chalk mark, a sealed room). Anything that leaves the building leaves with a person, and every van, camera and cable outside it is driven or carried by someone who said yes. The station holds no keys to anything in town; the keys to its own desks and rooms are its own. |
-| B. Station money | New canon, in "Inside the main building". The station handles money: sponsors, fees, rates, an Advertising Office, Billing, Accounts, an Underwriters' Desk and a payroll computer. All of it comes from Basin people and goes back to Basin people. None of it is wages or rent, so "nobody signed a lease and nobody is on a payroll" stands. Sponsors are another face of Booking. Whether the station needs the money, and who pays its power, is an open hook. |
+| B. Station money | New canon, in "Inside the main building". The station handles money: sponsors, fees, rates, an Advertising Office, Billing, Accounts, an Underwriters' Desk and a payroll computer. All of it comes from Basin people and goes back to Basin people. None of it is wages or rent, so "nobody signed a lease and nobody is on a payroll" stands. Sponsors are another face of Booking. Whether the station needs the money, and who pays its power, is an open hook. *(Revised the same evening, see below.)* |
 | C. Pledge drive | Both stand. The board belongs to the Ledger and the slot belongs to Booking. |
 | D. Saturday bus | There is no public bus on Saturday. Noel's company bus makes a Saturday run down the valley and stops at the laundromat, and that is what people now mean by the Saturday bus. |
 | E. TV shop | Print wins. The shop stands at the far end of Main Street, where the street bends, so its window faces back down the block. |
@@ -295,3 +295,8 @@ The RC2-18 capture left its conflicts for a ruling in [lore-audit-2026-11-28.md]
 - P14's chapter text says the loop has run "ever since" 1997; soften to match the open hook.
 
 The bible and Setting Companion PDFs need one rebuild from this version.
+
+**Revised by John the same evening (A and B).**
+
+- *Favors.* In town the station runs on favors and nothing else. In the early stages they are small. Later it can draw on them for large results, such as the bus being there, but it is always somebody's own bus and somebody's own evening. The station does not mind who does it or why, only that it gets done with Channel 47 involved. The bible gains a paragraph, "It runs on favors", and an invariant, "Favors, not purchases". "No hands outside its own building" stands unchanged: it was checked against this and the two agree.
+- *Money.* The books are kept because a station keeps books, and the money was never the point. Sponsors pay or don't, and the ads run either way. The station's own bills are always paid, because the transmitter needs power, and the desks can make and move money from inside the building through their own equipment. The earlier line that all station money comes from and returns to Basin people is withdrawn. The open hook is now which desk keeps the money moving: one desk's whole job, or shared between a desk that keeps records and a desk that works them.
