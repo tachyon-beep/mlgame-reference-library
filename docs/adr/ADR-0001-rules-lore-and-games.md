@@ -66,7 +66,7 @@ This also changes what counts as effort well spent. The project is not only prod
 10. **If nothing fits, the game is not made.** When a game cannot be built without changing an engine rule or a lore invariant, the answer is a different slice of the setting, a proposed addition to it, a change proposed upstream, or no game at that crossing. A crossing that fails is written up with the reason. A documented failure is a result.
 11. **Rules and game data are different things.** An engine holds fixed rules that every game on it keeps, and it declares what a game may author within them: which rosters, cards, items or scenarios a game may write, and in what shape. The freedom is whatever the engine declares, never whatever the game assumes. Where an engine has not yet said, the game treats its existing data as fixed and asks. Story wrappers that change no state (an epilogue, a coda, a flavor prompt) belong freely to the game chapter. Anything that changes the starting state or the sequence of play, such as a prelude or a tutorial setup, is only allowed where the engine provides for it.
 12. **What happens in play is not canon.** The setting bible says what is true of the world and what can coherently happen in it. The outcome of a match or a campaign is one possible history. It has no authority over any other game unless it is separately accepted as a setting addition.
-13. **Every game names its parents.** A game records which version of its engine and which revision of its setting it was built and checked against. Games pin to a named parent version and move to a newer one deliberately. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
+13. **Every game names its parents.** A game records the serial of the engine reference and the serial of the setting bible it was built and checked against. Both kinds of parent are therefore issued under serials. Games pin to a named parent version and move to a newer one deliberately. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
 
 ### What travels back up
 
@@ -82,7 +82,7 @@ The design wiki is a record of what has been learned, with the kind of evidence 
 
 ### Which gives way
 
-**Duplication is permitted, but authority is never in doubt.** A game's book repeats the rules it plays by and the part of the setting it uses, because a player should not need three books open. Repeating them gives the game no say over them. The parent engine is the authority on mechanics. The parent setting bible is the authority on the setting. A game's book is the authority only on its own choices: its names, its presentation, its selection and its game data. If a reader ever has to ask which book is right, the answer is already fixed and is the parent.
+**Duplication is permitted, but authority is never in doubt.** A game's book repeats the rules it plays by and the part of the setting it uses, because a player should not need three books open. Repeating them gives the game no say over them. The parent engine is the authority on mechanics. The parent setting bible is the authority on the setting. A game's book is the authority only on its own choices: its names, its presentation, its selection and its game data. Even there it speaks only for the pairing of parents it names, as set out below. If a reader ever has to ask which book is right, the answer is already fixed and is the parent.
 
 Further documents may be made where they help: a game companion that brings the wide setting down to what one game uses, a primer, a quick reference. Each one says on its first page what it is derived from and that the parent wins. A derived document never becomes a place where a rule or a fact is decided.
 
@@ -90,7 +90,8 @@ Further documents may be made where they help: a game companion that brings the 
 - On **what is true in the world**, the setting bible wins.
 - The **game chapter** is the only place that bends. It may rename, re-present, select and interpret. It may not alter either parent.
 - Where a game's book states a rule or a fact of the world differently from its parent, the parent is right and the game's book is corrected at its next revision.
-- Where an engine's reference book, its executable checks and its formal spec disagree, that is a defect that blocks release. Nobody resolves it by picking the reading that suits the work in hand. It goes to the engine's owner.
+- Where an engine's reference book, its executable checks and its formal spec disagree, that is a defect that blocks release. Nobody resolves it by picking the reading that suits the work in hand. It goes to the engine's owner. The owner settles it in a fixed order. The formal spec is the authority. The engine's reference book comes next and is corrected to the spec. Executable checks come after both and are corrected to them. Where an engine has no formal spec yet, its reference book stands first until one exists.
+- **A game's book has no authority of its own.** It carries two serials: the serial of the engine reference it was built on and the serial of the setting bible it draws from. Each ties back to the exact book that fed it. The game's book is the authority for that pairing and for nothing else, and it holds that authority only through its two parents. Read against any other serial of either parent, it decides nothing.
 
 ### Who decides what
 
@@ -152,7 +153,7 @@ The record is accepted with these questions still open. They are tracked, with a
 
 1. ~~Where ADRs, the list of engines and settings, and the one copy of each setting bible live.~~ Settled 28 November 2026: this library. ADRs are in `docs/adr/`, each setting bible in `settings/<setting>/`, and no engine owns project-wide policy.
 2. ~~Whether a setting's lore invariants are printed in its bible.~~ **Settled by John, 28 November 2026:** yes, as a formal list. See rule 5.
-3. When an engine's reference book, executable checks and formal spec disagree, which one is taken as right once the defect is raised.
+3. ~~When an engine's reference book, executable checks and formal spec disagree, which one is taken as right.~~ **Settled by John, 28 November 2026:** the formal spec, then the reference book. A game's book is authoritative only for the pairing of serials it names. See "Which gives way".
 
 4. Who writes down what each engine lets a game configure. Neither the Skirmish book nor the card engine states it in one place.
 5. What the two kinds of book are called. "Engine reference" and "setting reference" have been suggested, alongside the game and the design wiki. This record says "engine", "setting" and "setting bible" until John names them.
