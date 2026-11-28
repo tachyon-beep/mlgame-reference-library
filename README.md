@@ -83,4 +83,4 @@ The wall check on its own:
 python3 tools/wall_check.py
 ```
 
-It validates every manifest and fails if encumbered names appear outside `impaired/`. CI runs it on every push and pull request (`.github/workflows/wall-check.yml`). Each engine and game adds its own path-filtered workflow as it is imported.
+It validates every manifest and fails if encumbered names appear outside `impaired/`. CI runs it on every push and pull request (`.github/workflows/wall-check.yml`; until CI is enabled these are parked in `tools/ci/workflows/`, see its README). Each engine and game adds its own path-filtered workflow as it is imported.
