@@ -58,3 +58,7 @@ The card game's column is described fully in the Lore Guide and the Comprehensiv
 2. **Stage names.** Novelty, habit, first call and indispensable are the Lore Guide's own words, used in the bible as the names for the arc.
 
 Settled by John on 28 November: settings and engines are separate axes, so the bible stays free of any game's rules, and the Lore Guide split goes to the card game's release thread.
+
+## Source and status (28 November 2026)
+
+Drafts 0.1 to 0.3 were taken from the Lore Guide on the card game's `main` (e387841). Draft 0.4 is reconciled with the `rc2` branch (43bb0b7): the origin and Host passages, the three ways the town can go, why the friends go back, the friends' success as the station sees it, the far end ("counts by the town, never by the person") and the two writer notes on the station's limits. The bible has no score numbers, program numbers or card terms. Two things in rc2 were left for the card-game chapter: the three productions the station saves to one side (reunion, Jo's farewell, payday), which is schedule machinery, and the worked evenings. The RC2 lane's own map of the Lore Guide is in `rc2/CHANGES.md` under RC2-10 and agrees with the sorting table above.

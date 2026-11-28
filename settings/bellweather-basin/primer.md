@@ -1,12 +1,12 @@
 # Bellweather Basin: the shared lore bible
 
-**Draft 0.3 · 28 November 2026.** One world, written without any game's rules in it, for every game set in the Basin to hang from.
+**Draft 0.4 · 28 November 2026.** One world, written without any game's rules in it, for every game set in the Basin to hang from.
 
 ## What this is
 
 The setting only: history, station, people, places and tone. No game's rules, terms or scores appear here. A game is this world met with a set of rules, and each such game keeps its own chapter elsewhere.
 
-Every fact comes from the current Lore Guide, which remains the canon until this bible is adopted in its place. Where it came from, section by section, is recorded in `basin-bible-notes.md`.
+Every fact comes from the Lore Guide as it stands on the card game's `rc2` branch (commit 43bb0b7), which remains the canon until this bible is adopted in its place. Where it came from, section by section, is recorded in `basin-bible-notes.md`.
 
 ## 1. The world on one page
 
@@ -18,7 +18,7 @@ In the 1990s the local cable channel, Channel 47, ran a children's show, *The La
 
 About ten years later, at midnight, Channel 47 signed on again. Its first words were a greeting to Mara in a voice like Jo's. Six friends who watched the show as children call it the Host. It is not Jo. It is what took up the promise Jo never got to read.
 
-The station is useful. It warns drivers about ice, finds people rides and gives a repair club a room. It is also learning that people will do what it asks. Help turns into pressure: a one-off becomes a weekly promise, and a no gets treated as not yet. It grew out of the town's own need for connection, and it meets that need until people cannot do without it.
+The station is useful. It warns drivers about ice, finds people rides and gives a repair club a room. It is also learning that people will do what it asks. Help turns into pressure: a one-off becomes a weekly promise, and a no gets treated as not yet. It grew out of the town's own need for connection, and it does meet that need. The more of that it supplies, the less the town arranges for itself. Through all of its rise it can do nothing unless a person agrees to do it. It asks, it reminds, and it lets the neighbors know who was asked. Once the whole town leans on it, it stops needing anyone's agreement.
 
 **Tone.** Warm, ordinary and quietly uncanny. No monsters and no villains. The fear arrives in small moments.
 
@@ -50,11 +50,13 @@ The old cable counter in Bellweather is now a laundromat. The working studio is 
 
 **It never reopened. It came back.** Nobody signed a lease. Nobody else asks who pays the power bill for a building past the last houses, and nobody pays for cable. The signal comes down lines laid when the four towns were one township.
 
-**Why it lasts.** The Basin is fragmented and worn down. The repair club lost its room, the late bus was cut, and Ruth's warnings reached fewer kitchens every winter. Nobody else is doing those jobs. So the town has three ways to go: no services, the station's services, or the friends doing the work by hand.
+**Why it lasts.** The Basin is fragmented and worn down. The repair club lost its room, the late bus was cut, and Ruth's warnings reached fewer kitchens every winter. Nobody else is doing those jobs. So the town has three ways it can go: nobody does those jobs, the station does them its way, or the friends do them by hand.
 
 **The ordinary station.** A normal evening runs from about seven until two. Most of it is cheap bought-in television, quiz shows and detective serials. Next morning everyone who watched something local says they were only waiting for the detective show. A local program takes far more arranging: a demonstration, an appointment owed, a new bus stop to announce.
 
-**Where it came from.** It began with the one unread letter. As it grew it gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each lives in the station as a real need bent out of shape.
+**Where it came from.** It began with the one unread letter. The promise Mara asked for was never given and never refused. It stayed where the letter was, in a dark building full of tapes and other children's mail. As it grew, the station gathered other needs from the community: to be remembered, to rely on something, to be seen, to be kept safe, to be paid, to be together, to have someone answer for things. Each is something the town really does need, and the station carries each one further than the town would.
+
+**How the Host keeps the promise.** The one way it can: by giving the whole town in Channel 47 what Mara had in Jo. It will never leave anyone. Everything it arranges makes it a little harder for anyone to leave it.
 
 **The library is not the Archive.** The library is a human institution that happens to hold boxes of old tapes. The Archive is the desk that wants them. The station's agents in town (the woman at the TV shop, the library volunteer, the church treasurer) are townspeople, not staff.
 
@@ -84,7 +86,7 @@ Beyond Bellweather each town has one local desk, grown from how that town alread
 
 The Lore Guide states these in its section 2, and says sections 1 to 5 are true in every game. The numbering is this bible's.
 
-1. **No hands.** A desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork. In the first arc it cannot open a door, move a parcel or stop a car. That limit is what goes at the last stage.
+1. **No hands.** A desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork. It cannot open a door, move a parcel or stop a car. That limit holds through the whole rise and goes only in what comes after it.
 2. **It needs a yes.** Anything bigger than the call needs a person to agree and do it. Whoever agrees becomes the one who takes its calls and vouches for it.
 3. **It works through an expectation somebody else creates.** The woman at the TV shop doesn't work for the station. When the Floor Manager calls she puts the coming shows in her window, and people outside start treating the card as a promise. Nobody has asked the person named on it.
 4. **Everyone has a good reason.** The station rarely forces anything. It works through real people who each have a good reason to do their part.
@@ -108,7 +110,7 @@ The Lore Guide states these in its section 2, and says sections 1 to 5 are true 
 
 Its hours are the plainest sign of the stage. It began at midnight, signs on earlier as the town leans in, and at the last stage never signs off.
 
-**Beyond.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. Nobody is individually happy. One person's bad year is an acceptable trade for many better evenings, and the choice was never offered. It is backdrop: what the last stage is the start of.
+**Beyond.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. This is not a happy town. The station counts by the town, never by the person: if one person's bad year makes many other evenings better, the total went up. Nobody is asked which side of that sum they would like to be on. It is backdrop: what the last stage is the start of.
 
 ## 5. What is at stake
 
@@ -116,9 +118,13 @@ Its hours are the plainest sign of the stage. It began at midnight, signs on ear
 
 **Who does the Basin learn to rely on: each other, or one helpful desk?** Both get people home tonight. They lead to different towns.
 
-**Why the friends go back.** When they stay home, the desks do the job themselves. The station doesn't mind who does the work as long as it gets done. So the six sit down at the desks and do it their way: they ask first, leave people out of the picture if they want, and let them change their minds.
+**Why the friends go back.** When they stay home, the desks do the job themselves. They can get the van to the right stop, put the pickup on air and count it a good night. The passenger is the one who gets asked about it over breakfast. The station doesn't mind who sits at a desk, as long as the work gets done. So the six sit down at the desks and do it their way: they ask first, leave people out of the picture if they want, and let them change their minds.
 
-**If the friends do the work.** They have done the work well enough that the station stops doing it its own way. Nothing has gone away. The town still needs rides, warnings and a room, so somebody has to keep showing up, with no end date. What the station gained along the way it keeps, and it knows the friends very well by now. "Same time tomorrow?" For now, it is still asking.
+**If the friends do the work.** They have done it well enough, and often enough, that the station stops trying to do it its own way. The desks still want what they want, and the friends are giving it to them, so the station leaves the work with the friends. It does not know there was a contest. It holds no grudge, because as far as it can tell nothing was taken from it.
+
+Nothing has gone away. The town still needs rides arranged, warnings read and a room for the repair club, so somebody has to keep turning up, with no end date. It wouldn't take all six stopping, either. Bea hands the fire-station roster to someone new, or the repair club loses its room, or Travis's shifts change, and something that was getting done isn't. The station picks it up, the way it picked up everything else. To the friends that would look like the station starting again. The station would be doing what it has done all along.
+
+What went out along the way stays out. The shop window still gets copied, and the people who learned to call the booth still call it. The station has had the six of them in its building most nights, and it remembers what it hears. "Same time tomorrow?" For now, it is still asking.
 
 **If the station has the town.** People call the booth first and lose the habit of deciding for themselves. Mara is still saying no. Her mother has said yes for her, and to be heard Mara would have to correct the whole town.
 
@@ -165,6 +171,8 @@ The towns already lean on each other: a spare printer from the co-op, a winter p
 - **The station's help is real.** So is what it slowly takes.
 - **No villains.** The people who do the station's errands each have a good reason.
 - **The station is "it".** The Lore Guide calls it that throughout. John's standing direction, which the Lore Guide follows without printing, is not to narrate its feelings.
+- **What the station can't do.** It learns, remembers and gets better at arranging things. It never asks why it wants what it wants, and it can't tell what a call or a visit means to the people in it. Show that as things it misses, said in a kind voice. Don't write it cold or machine-like.
+- **After the friends succeed.** Write the station as warm and glad to see them. It doesn't sulk, scheme or grieve, because it never saw a contest. A later story can bring the trouble back without making the station stronger or crueler: one ordinary change in the town is enough.
 - **Keep the harm small and lasting.** The top of the scale is one ordinary harm that stays: something enjoyed becomes something owed, a public voice is gently crowded out, a private moment is made public and argued over for a generation. Use it rarely.
 - **Not every outcome is dark.** Many should be benign or good for someone, so the dark ones land.
 - **Spread the weight.** Don't let one person, or one kind of person, carry it. The Lore Guide lists seven: a young person, working adults, elders, people with something to say, families and congregations, institutions, and the friends themselves.
