@@ -15,7 +15,19 @@ Each published change to the rules text between releases is a version of the cur
 | 0001.20261128T1103Z | 87c52ac | Serial 0001 issued after the reconciliation and confirmation passes |
 | 0001.20261128T1121Z | e546a3d | Authority order stated (formal specification, engine rules, game book through its two parents). Wording only |
 | 0001.20261128T1122Z | 4d3360b | Section 16 marks fixed engine versus game data, and how the engine changes. Wording only |
-| 0001.20261128T1123Z | the commit carrying this row | Serials become deliberate releases; versions get time stamps; a release may leave a game pinned to an older serial. Wording only |
+| 0001.20261128T1123Z | 8f10caa | Serials become deliberate releases; versions get time stamps; a release may leave a game pinned to an older serial. Wording only |
+| 0001.20261128T1132Z | the commit carrying this row | Errata rule (AU-03): fixes found by testing or formal verification go in as versions of 0001, applied to the rules and the conforming books together. Wording only |
+
+## Errata
+
+Playtesting and the formal model will turn up places where these rules and a conforming game book disagree because one is misworded: a typo, a dropped condition, a number copied wrong. These are errata, not new releases.
+
+1. Decide which text carries the reconciled meaning. If neither does, or the fix would change how the game plays, it is an engine change (section 16, GD-04) and goes to John.
+2. Fix the engine rules and every affected conforming book in the same change, so they never disagree in a published state.
+3. Add a version row above (`0001.<UTC time stamp>`, "Erratum" plus the rule IDs), update the version in the rules header, and move each conforming product's pin and hashes to the new version.
+4. A model or test that found it cites the rule ID, so the trace table records why.
+
+Errata never need a new serial, and a serial's earlier versions stay in this table unchanged.
 
 ## Authority order
 
@@ -37,4 +49,4 @@ Other rulesets on this engine have no serial until they conform to a tracked ver
 
 ## Issuing a new serial
 
-A new serial is a formal release, cut deliberately (by John's decision), never automatically. Accepted engine changes, including mechanic changes, are made as new versions of the current serial until the next release is cut. Each release records its source and reconciliation here. A conforming ruleset is reconciled again before it moves to the new serial; until then it stays on the old one and names the version it was reconciled against. A release may deliberately leave a game behind: if a change is judged worth losing that game's support, the game stays pinned to its last serial (for example, one game on 0001 while the rest move to 0002). Released serials are never edited, so a pinned game stays playable.
+A new serial is a formal release, cut deliberately (by John's decision), never automatically. Accepted engine changes, including mechanic changes, are made as new versions of the current serial until the next release is cut. Each release records its source and reconciliation here. A conforming ruleset is reconciled again before it moves to the new serial; until then it stays on the old one and names the version it was reconciled against. A release may deliberately leave a game behind: if a change is judged worth losing that game's support, the game stays pinned to its last serial (for example, one game on 0001 while the rest move to 0002). A serial's published versions are never edited, so a pinned game stays playable; errata add a new version instead.

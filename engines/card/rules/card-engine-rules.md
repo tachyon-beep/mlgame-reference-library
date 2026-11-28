@@ -1,6 +1,6 @@
 # Card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1123Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1132Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -18,7 +18,7 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 
 **AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) lists the references. Each game keeps its own words for them in its conformance record.
 
-**AU-03 Serials, versions and conformance.** A **serial** (0001, 0002 and so on) is a formal release of these rules, cut deliberately. Between releases, each published change to the text is a **version** of the current serial, named by its UTC time stamp (for example 0001.20261128T1103Z). Both are listed in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md).
+**AU-03 Serials, versions and conformance.** A **serial** (0001, 0002 and so on) is a formal release of these rules, cut deliberately. Between releases, each published change to the text is a **version** of the current serial, named by its UTC time stamp (for example 0001.20261128T1103Z). Both are listed in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md). **Errata.** Testing and formal verification will find places where these rules and a conforming game book disagree because one of them is misworded. Such a fix restores the reconciled meaning and changes no mechanic, so it is a new version of the current serial, never a new serial. It is applied to these rules and to every affected conforming book in the same change, and each conformance record moves its pin to the new version. A fix that would change a mechanic is an engine change (GD-04), not an erratum.
 
 **AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 marks what is fixed engine and what is game data, and how the engine changes.
 
