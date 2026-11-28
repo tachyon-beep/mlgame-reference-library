@@ -17,7 +17,7 @@ date: "Design assessment · 25 November 2026"
 | The investigator gradually becomes part of the institution | Plausible in individual deals. An office in a shuffled queue can remain unseen. Use the nameplate as one possible ending. In other deals, ordinary courtesies can leave the players wondering how independent their inquiry was. |
 | A reproducible ML task | Strong for evaluating decisions under limited information. Conditional for evaluating attribution. The standard score rewards closure, cost and denial. It assigns no intrinsic value to blaming one party over another. |
 
-The source is John Morrissey’s supplied 18-page [world bible](hromada-1-world-bible.pdf) (25 November 2026). Pages 1–6 establish the institution and the team, 7–12 the incidents and records, 13–16 the later audience and the Turn, and 16–18 the proposed mapping. This is a design reading with an independent Terra review and a second mechanics review. The Wheel hearing below is an invented comparison position. No Inquiry play session was run.
+The source is John Morrissey’s supplied 18-page [world bible](hromada-1-world-bible.pdf) (25 November 2026), also split into a [setting bible](hromada-1-setting-bible.md) and a [preliminary engine mapping](hromada-1-engine-mapping.md). Pages 1–6 establish the institution and the team, 7–12 the incidents and records, 13–16 the later audience and the Turn, and 16–18 the proposed mapping. This is a design reading with an independent Terra review and a second mechanics review. The Wheel hearing below is an invented comparison position. No Inquiry play session was run.
 
 ## What the two seats would actually do
 
