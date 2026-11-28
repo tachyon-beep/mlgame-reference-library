@@ -134,3 +134,5 @@ About a quarter of the guide (roughly 5,000 words) is card-game chapter. The res
 **Checked.** No card-game term is left in the bible (scanned for score, points, Crew, World, card, player, Rulebook, program numbers and the counts). The bible builds as a 50-page proof with the Lore Guide tools. The chapter is Markdown only so far.
 
 **Two bibles exist.** The skirmish work has a 3,400-word digest of the same setting; this one is the Lore Guide's full setting text. John chose (28 Nov): the full text is the bible, and the short one becomes its primer.
+
+**No fixed sides (John, 28 Nov).** The settings are reference settings for any kind of game, from match-3 to grand strategy, so the bible must not assume cards, a board or two opponents. The bible's opening now says so, "what each side wants" became what the station wants and what the friends want, "the win" became "what they have done", and the writer notes gained "No fixed sides": the town is not a prize either holds, and a game may put its player with the friends, one townsperson, the station, or above all of it. "If the friends hold" and "if the station has the town" stay, as two ways the world can go.
