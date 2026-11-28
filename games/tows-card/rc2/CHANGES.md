@@ -248,3 +248,7 @@ John made the setting bible's owner the adjudicator of lore changes from other g
 **Writer notes added:** the laundromat stays small and its people are never witnesses or clues; small private facts never add up to a mystery; left out with care.
 
 Bible 68 pages, Setting Companion 83, Rulebook 103.
+
+### RC2-19 · Invariants formalised (John, 28 Nov)
+
+John's ruling: every setting bible lists its invariants formally, and invariants have no exceptions; anything not listed has room for maneuver. The Basin bible takes the single-list form, in the Reference chapter, so there is one place to check. "What every game keeps" becomes "Invariants: what every game keeps", grouped as the station, the people, and the place and time, and it now states the rule. Added to the list: the station's staff are not people; the Host came first; no desk works against another; its feelings are never told; no off switch; the six by name; Jo never worked for the station; the town is never to blame; four towns and three sites; 1997. Chapter 8 is deliberately not on the list: it is detail, true but with room in it.

@@ -488,26 +488,41 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
 | Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Landing; the night driver; the mail carrier |
 
-### What every game keeps
+### Invariants: what every game keeps
 
-A game set in the Basin can change scale, cast and subject. These it does not contradict.
+**These always hold, in every game set in the Basin, with no exceptions.** Everything else in this book is true but has room in it. A game can say the librarian is away this week, or that the hall key is with somebody's cousin. It cannot do that with anything on this list. If a game needs one of these to bend, the game changes, not the list.
+
+**The station**
 
 - **The help is real.** The station does warn drivers, find rides and give the club a room. What it slowly takes is real too.
 - **It came back by itself.** Nobody owns it, runs it or is employed by it. There is no lease, no payroll and no manager.
-- **The Host and four desks,** and one local desk in each town beyond Bellweather. Each desk has one thing left undone and one thing it wants.
+- **Its staff are not people.** The Floor Manager, the Archivist, the announcer and the rest are the station. None is a former employee returned.
+- **The Host came first,** from Mara's unread letter, and the other desks gathered to it afterward. The Host and four desks, and one local desk in each town beyond Bellweather. Each desk has one thing left undone and one thing it wants.
+- **No desk works against another.** They can pull different ways about how. They never differ about what the town should become.
 - **No hands.** In the first arc a desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork.
 - **It needs a yes.** Anything bigger than the call needs a person to agree and do it, one thing at a time.
-- **Everyone has a good reason.** There are no villains and no monsters. The people who run its errands are neighbors.
 - **It accepts the word no.** It never shouts, threatens or punishes. What changes as it climbs is what it does next.
-- **It is not Jo.** Jo is alive, lives elsewhere and has never seen the letter. Mara does not know it went unread.
-- **Mara has said no to the reunion.**
-- **A person's answer belongs to that person,** however the evening comes out.
-- **The harm is small, ordinary and lasting,** and it is rare. Poverty is not the menace.
-- **There is no cure.** Nothing switches the station off or drives it out. If the friends hold, it is still there and the work is still owed.
-- **Only the friends say it out loud.** The rest of the Basin treats Channel 47 as a strange neighbor it has stopped asking about.
+- **Its feelings are never told.** What it wants shows in what it does and asks.
+- **There is no cure and no off switch.** Nothing switches the station off or drives it out. If the friends hold, it is still there and the work is still owed.
 - **The far end is not happiness.** The station counts by the town, never by the person.
-- **The open questions stay open.** See "Deliberately left open".
-- **The time and place.** A declined farming and mining basin in the mid-2000s: landlines, answering machines, patchy cell signal, no social media.
+
+**The people**
+
+- **It is not Jo.** Jo is alive, lives elsewhere, never worked for the station and has never seen the letter. Mara does not know it went unread.
+- **Mara has said no to the reunion.**
+- **The six friends** are Mara, Devon, Nadia, Heather, Sam and Travis, about twenty-two, each with the town and the job this book gives them.
+- **A person's answer belongs to that person,** however the evening comes out.
+- **Everyone has a good reason.** There are no villains and no monsters. The people who run the station's errands are neighbors, and none of them knows more about it than the rest of the town.
+- **Only the friends say it out loud.** The rest of the Basin treats Channel 47 as a strange neighbor it has stopped asking about.
+- **The harm is small, ordinary and lasting,** and it is rare. Poverty is not the menace, and the town is never to blame for what the station does with its habits.
+
+**The place and the time**
+
+- **Four towns:** Bellweather by the low dam, Garnet Crossing up the upper road past the high bend, Alder Landing downstream, Morrow Flat upstream by the mine. They were once one township.
+- **Three sites:** the town studio behind what is now the Bellweather laundromat, where *The Lantern Room* was made; the main building below the low dam, which is the one with its lights on; and the mast at Garnet Crossing.
+- **1997.** The station closed early that year, before the farewell show and before Jo read the letter. It signed on again about ten years later, at midnight.
+- **The time.** A declined farming and mining basin in the mid-2000s: landlines, answering machines, patchy cell signal, no social media.
+- **The open questions stay open.** See "Deliberately left open". No game answers one.
 
 ### Tone
 
