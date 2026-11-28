@@ -20,12 +20,11 @@ Source: [`adr/ADR-0001-rules-lore-and-games.md`](adr/ADR-0001-rules-lore-and-gam
 
 | # | The call | Why it matters | Recommendation |
 |---|---|---|---|
-| B2 | Whether a setting's lore invariants are printed in its bible. | The Basin bible already prints "What every game keeps". Some invariants are writers' limits a reader should not see stated. | Keep every invariant in the bible's source, each marked public, writers only, deliberately open, or tone. Print the public ones. |
 | B3 | When an engine's reference book, its executable checks and its formal spec disagree, which is taken as right once the defect is raised. | Today nobody may pick the convenient reading, which is right, but the engine's owner still needs a default. | The reference book, because it is the thing people cite. The checks and the spec are corrected to it, unless the book contradicts itself. |
 | B4 | Who writes down what each engine lets a game configure. | Neither engine states in one place what is a rule and what is game data. ADR-0001's line between them depends on it. | The engine's owner lane, as a section of each engine reference titled for what a game may set. |
 | B5 | What the kinds of book are called. | The names appear on every cover. | "Engine reference", "setting bible" and "game", with companions and primers named as such. |
 
-Decided already: B1 where the ADRs and bibles live (this library).
+Decided already: B1 where the ADRs and bibles live (this library). B2 invariants are listed in the bible (see Decided).
 
 ## C. Main Street
 
@@ -53,3 +52,4 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 | 28 Nov 2026 | A9 the township's papers | Yes. Stated as a principle: a reasonable change that breaks nothing else is permitted and becomes canon for every game. The lore is as universal as the rules (ADR-0003). |
 | 28 Nov 2026 | All remaining lore changes | Reviewed against that test and handed to the setting's owner, who ruled the same day (rc2 commit 1cce0d5, RC2-17). Accepted items are chapter 8 of the setting bible. Declined: the Cemetery Board, the paper having stopped, cell reception on the forecourt, streets turning blue, the small chairs in a church hall. |
 | 28 Nov 2026 | C5 the Wednesday supper | Settled by the setting's owner: weekly in Bellweather, not Sam's kitchen. |
+| 28 Nov 2026 | B2 invariants in the bible | Every setting bible formally lists its invariants, either as a closing chapter or as a section closing each chapter: everything that will always hold for that setting. Anything not on the list has room for maneuver (someone can be out of town for a few days). An invariant has no exceptions (ADR-0001, rule 5). Which of the two forms the Basin bible takes is for the setting's owner. |
