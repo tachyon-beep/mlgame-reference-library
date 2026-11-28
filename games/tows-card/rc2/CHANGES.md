@@ -183,3 +183,15 @@ Lore Guide and setting bible only. No card or rule text changes, and no printed 
 - **The Lantern Room was made at the town studio** (John ruled, same day), and the obligation began there. The split is professional work at the dam site, amateur and public-access work in town. Mara's letter is now left on the desk in the town studio (timeline, origin paragraphs). Squared with the laundromat: the room behind the painted fire door was never let and nobody has a key, and the Host is heard on that block more than anywhere, including on the set over the dryers. The unlet room is my call.
 - **The two arcs and the sites.** New paragraph in the second-arc section: in the first arc the station works where people can be met (the laundromat set, the shop window, a studio chair) because every step needs a yes; after ten it has less reason to be met, and the work is done below the dam and sent from the mast.
 - **The reunion's seats.** Knock-on from the town-studio ruling: the reunion is "back on the set" (was "back in the studio"), and the Lore Guide now says the town room never held more than a dozen chairs, so the Host is laying out the reunion at the main building. Guests still drive out, as printed.
+
+### RC2-13 · One setting bible (John, 28 Nov)
+
+John's direction: three primary documents. Neutral rules, one setting bible, and the game that combines them. The setting had several documents doing one job, and this entry reduces them to one. It completes RC2-10, which had drafted the split without adopting it.
+
+- **The source.** `constructed-games/settings/bellweather-basin/setting-bible.md` is now the only setting manuscript and is edited directly.
+- **Retired.** `edition/lore-guide/lore-guide.md` and `rc2/tools/split_lore.py` are removed from rc2. The last Lore Guide manuscript is on `main` and in history. RC1's published Lore Guide is untouched.
+- **Kept, as part of the game.** `edition/lore-guide/card-game-chapter.md`, which joins the setting to the card game and states no fact about the world.
+- **Print.** `Bellweather-Basin-Setting-Bible.pdf` (55 pages) is the setting book. `TOWS-Lore-Guide.pdf` keeps its file name for the pipeline and is now the bible with the card-game chapter bound in (70 pages).
+- **Build.** The Rulebook build read the Lore Guide manuscript for its word list; it now reads the bible and the chapter. The Rulebook is still 103 pages.
+- **Outside this repository.** The skirmish game's short primer (`basin-bible.md` on the necro branch) is the remaining duplicate and is with its owner to redirect.
+- **Open with John.** Where the card-game chapter prints (bound behind the setting as now, or inside the game book), and the Lore Guide's new name.

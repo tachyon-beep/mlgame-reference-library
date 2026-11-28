@@ -97,7 +97,7 @@ def publish():
         work = Path(directory)
         art_library(work)
     # The Lore Guide is a lead document beside the rulebook. Its PDF is typeset from
-    # lore-guide/lore-guide.md outside this pipeline and committed beside it.
+    # the Bellweather Basin setting bible and the card-game chapter outside this pipeline and committed beside it.
     shutil.copyfile(kit.HERE / "lore-guide" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
     # The kit folder persists between builds, and the release copies every PDF in
     # it, so remove books published under earlier names.

@@ -1,10 +1,17 @@
-# Lore Guide
+# The setting book for the card game
 
-The Lore Guide is one of the two lead documents for The One Who Stayed. It is authoritative for the world and for the full shape of the game, including parts that are not implemented and may never be, such as the township expansions. It never creates a rule: the Comprehensive Rulebook is authoritative for how to play and for how the narrative and the rules engage. Where the two differ on a shared fact, the Lore Guide is canon and the Rulebook is corrected at its next revision.
+The Lore Guide manuscript is retired. The world now has one source:
+`constructed-games/settings/bellweather-basin/setting-bible.md`. Change the world there.
 
-- `lore-guide.md` is the manuscript, exported from the working document on 27 November 2026.
-- `TOWS-Lore-Guide.pdf` is the illustrated edition typeset from that manuscript. The player book comes first and the designer appendix follows it.
+- `card-game-chapter.md` joins that setting to the card game: who the two players are, what a
+  point means, what the cards stand for. It belongs to the game, and it never creates a rule;
+  the Comprehensive Rulebook is authoritative for how to play.
+- `TOWS-Lore-Guide.pdf` keeps its file name for the publication pipeline. It is now the setting
+  bible with the card-game chapter bound in as chapter 8, typeset with the manual's design system.
+  `edition/publish.py` copies it into the kit folder as is.
 
-The PDF is typeset outside the master publication pipeline, using the manual's design system and plates. `edition/publish.py` copies it into the kit folder as is. When the manuscript changes, replace both files together and update the checksum in the print-and-play folder.
+To rebuild the PDF, run `tools/prep.py` and `tools/md2book.py` on the bible (with the chapter
+inserted before its Credits), then the manual's `build_pdf.mjs`.
 
-It was first published as the World Guide, and it replaces the earlier expanded concept bible, which told a superseded origin for the station. The original concept bible v2.1 remains under `externalities/` only as the source of four paintings.
+Where the bible and the Rulebook differ on a shared fact, the bible is canon and the Rulebook is
+corrected at its next revision. The last Lore Guide manuscript is on `main` and in this branch's history.
