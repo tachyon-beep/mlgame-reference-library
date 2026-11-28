@@ -6,6 +6,15 @@ A **serial** is a formal release of the [card engine rules](card-engine-rules.md
 |---|---|---|---|---|
 | 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
 
+## What each serial means
+
+| Serial | Meaning (John, 28 November 2026) |
+|---|---|
+| 0001 | The line in the sand: the rules are complete and settled enough to write a formal specification against |
+| 0002 | Refined enough, through playtesting and the formal model, to be useful and defensible; later serials build on it |
+
+The formal model is expected to keep finding bugs and inconsistencies for several releases, probably until 0004 or 0005. Each release cycle runs the model against the current serial, fixes what it finds (errata as versions, mechanic changes as engine changes), and cuts the next serial when John decides.
+
 ## Versions
 
 Each published change to the rules text between releases is a version of the current serial, named `<serial>.<UTC time stamp>`. The version the text carries is in its header line.
