@@ -4,7 +4,7 @@
 
 **What this is.** The shared engine's rules in Wonderland's words, plus enough card data to set up a prelude and read a night: the six Alices, the cast, a first handful of cards for each deck, six sample doors and the three Trials. The full pool of 27 doors and two 40-card decks is listed by title in the design notes and is not yet written.
 
-**What it is not.** It changes no rule. Every number, window and price is the engine's as printed in the *The One Who Stayed* r13 rulebook, and that book settles any timing question this summary leaves open. The Trial uses `FINALE`, which exists only on the `rc2` branch. There is no formal model of the engine, and nothing here claims one.
+**What it is not.** It changes no rule. Every number, window and price is the engine's as printed in the *The One Who Stayed* r13 rulebook, and that book settles any timing question this summary leaves open. The Trial is the engine's `FINALE` rule, which John confirmed on 28 November as part of the canonical engine rules for every game on the engine. Where this summary and the neutral engine rules differ, the engine rules win. There is no formal model of the engine, and nothing here claims one.
 
 ---
 
@@ -339,7 +339,7 @@ What this does and does not show. Every sample door can be won clean when fresh 
 
 Nothing here needs an engine change. These are the places to check before building anything:
 
-1. **`FINALE` is on `rc2` only.** The Trial uses it exactly as the station game does: three cards, the trigger on a tagged door finished by the defending seat, entry from the third Morning and the fifth-Morning backstop.
+1. **`FINALE` is canonical.** The Trial supplies only data to it: three cards, the trigger on a tagged door finished by the defending seat, entry from the third Morning and the fifth-Morning backstop.
 2. **Six quarters, not eight.** The rules never count factions, but the build tools and web table may assume eight.
 3. **No transmissions.** The station game's Signal step has no counterpart here, and no card uses it.
 4. **Pet Peeves use only events the engine already watches:** a capability committed, a carried thing committed, a Peek, Wonderland using a Notion, and the defending seat going through.

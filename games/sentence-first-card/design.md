@@ -2,7 +2,7 @@
 
 **Status:** working draft, 27 November 2026. Exploratory. Nothing here has been played.
 
-This is a fresh design for the Alice game on the shared engine, written for Wonderland and not translated from another game's cards. It takes what worked from *Before the Verdict*, an earlier fit check (walled; see impaired/README.md), and replaces what that draft could not fix without leaving its brief. The engine reference is [ENGINE-TERMS.md](../../engines/card/ENGINE-TERMS.md) and the *The One Who Stayed* r13 rulebook. Nothing here asks for an engine change. One piece depends on the `FINALE` term, which is on the unmerged `rc2` branch.
+This is a fresh design for the Alice game on the shared engine, written for Wonderland and not translated from another game's cards. It takes what worked from *Before the Verdict*, an earlier fit check (walled; see impaired/README.md), and replaces what that draft could not fix without leaving its brief. The engine reference is [ENGINE-TERMS.md](../../engines/card/ENGINE-TERMS.md) and the *The One Who Stayed* r13 rulebook. Nothing here asks for an engine change. The Trial uses the engine's `FINALE` rule, which the neutral engine rules now carry for every game on the engine.
 
 **Source.** Carroll's *Alice's Adventures in Wonderland* (1865) only, with Tenniel. Quotation marks mark Carroll's words. Nothing comes from *Through the Looking-Glass* or from any later adaptation.
 
@@ -84,13 +84,13 @@ The cap on sentences per Prize-Giving stays as the Queen's patience.
 
 The book ends in a courtroom. In a shuffled pool the courtroom cards can be among the ones put away unseen. The older draft's answer was to call whatever the last scoring was "the Trial", which means nobody plays it.
 
-**Recommendation: use the finale rule as it stands on `rc2`, with the Trial as the finale.** Three Trial doors sit face up beside the hall from setup: *Who Stole the Tarts?*, *Alice's Evidence* and *Sentence First*. The first time Alice finishes a ♥ door, cleanly or not, the White Rabbit blows three blasts and Wonderland picks which Trial is called; the other two leave the game. It comes in at the first empty place from the third morning. If no Trial has been called by the fifth morning, it begins anyway.
+**Decided (John, 28 November): the engine's finale rule is canonical, and the Trial is this game's finale.** Three Trial doors sit face up beside the hall from setup: *Who Stole the Tarts?*, *Alice's Evidence* and *Sentence First*. The first time Alice finishes a ♥ door, cleanly or not, the White Rabbit blows three blasts and Wonderland picks which Trial is called; the other two leave the game. It comes in at the first empty place from the third morning. If no Trial has been called by the fifth morning, it begins anyway.
 
 The backstop is the book's version. Alice is on the shore listening to the Mock Turtle when a cry of "The trial's beginning!" comes from the distance and the Gryphon runs her off to it. The early trigger is ours: cross the Queen at her own business and she brings it forward.
 
 The Trial's last stage should want her tall. In the book she starts growing in the courtroom and is full size when she says the line.
 
-This is a better fit than the same rule in the station game, where it had to be justified. It does make this game depend on a term that is not on `main` yet.
+This is a better fit than the same rule in the station game, where it had to be justified.
 
 ### Vocabulary: doors, not cases
 
@@ -140,7 +140,7 @@ The Schoolroom quarter from the older draft was its best idea and has no place o
 
 ### The doors
 
-Twenty-seven doors are shuffled and three Trials are kept apart. Eighteen are minor and nine major. Setup deals five minors, lays thirteen of the rest face up as the Hall and puts nine away, the same counts as the station game's `rc2` setup. Most early-book doors are minor, so the opening board usually looks like the first chapters without a rule to make it so.
+Twenty-seven doors are shuffled and three Trials are kept apart. Eighteen are minor and nine major. Setup deals five minors, lays thirteen of the rest face up as the Hall and puts nine away, the same counts as the station game's setup with finales. Most early-book doors are minor, so the opening board usually looks like the first chapters without a rule to make it so.
 
 | # | Door | Quarter | Size | ♥ | Clean finish also gives |
 |---|---|---|---|---|---|
