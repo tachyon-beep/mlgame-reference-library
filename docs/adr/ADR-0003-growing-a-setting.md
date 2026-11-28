@@ -24,7 +24,7 @@ Two things keep that from becoming a burden:
 - **Detail is not invariant.** The lore invariants stay a short list, and they are what a game may never contradict without the setting's owner. Everything else in the bible is true of the world but ordinary: it can be filled in, corrected or adjusted by the steps below at a cost that matches how many games lean on it. A long bible must not mean a long list of things nobody may touch.
 - **Detail obeys the setting's tone.** More detail does not mean more going on. The Basin is four thinning towns, so its detail is mostly of what has shrunk, closed or stopped being asked for.
 
-The full bible is the reference. A short primer sits in front of it so that someone starting a game does not have to read all of it first.
+The bible is one document with one copy. A shorter way in, if one is wanted, is a section of that document or is generated from it. A separately written digest is a second copy and will drift.
 
 ### What an addition is
 

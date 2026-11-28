@@ -1,5 +1,7 @@
 # Basin primer: provenance and handoff notes
 
+**Superseded 28 November 2026.** The primer these notes sat beside is retired, and the one setting bible is on the card game's `rc2` branch. Kept for the record of how the digest was sourced.
+
 **28 November 2026.** Working notes that sit beside `basin-bible.md`. The bible itself is setting only. Everything about particular games is kept here.
 
 ## The grid
