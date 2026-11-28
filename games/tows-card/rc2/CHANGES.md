@@ -252,3 +252,7 @@ Bible 68 pages, Setting Companion 83, Rulebook 103.
 ### RC2-19 · Invariants formalised (John, 28 Nov)
 
 John's ruling: every setting bible lists its invariants formally, and invariants have no exceptions; anything not listed has room for maneuver. The Basin bible takes the single-list form, in the Reference chapter, so there is one place to check. "What every game keeps" becomes "Invariants: what every game keeps", grouped as the station, the people, and the place and time, and it now states the rule. Added to the list: the station's staff are not people; the Host came first; no desk works against another; its feelings are never told; no off switch; the six by name; Jo never worked for the station; the town is never to blame; four towns and three sites; 1997. Chapter 8 is deliberately not on the list: it is detail, true but with room in it.
+
+### RC2-20 · Lore serial 0001 (John, 28 Nov)
+
+John's ruling on authority: each game book carries an engine serial and a lore serial tying it to the exact parent books, and is authoritative only for that pairing. The Basin setting bible now has a register, `settings/bellweather-basin/SERIALS.md`, and serial 0001 is issued for the bible as it stood after RC2-19. TOWS RC2 is paired with lore 0001 and card engine rules 0001. Not yet done: printing both serials in the front matter of the Rulebook and the Setting Companion, which waits for the engine rules branch to merge so the two can be stated together.
