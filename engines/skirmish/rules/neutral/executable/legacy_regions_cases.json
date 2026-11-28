@@ -1,0 +1,1053 @@
+[
+  {
+    "rule": "m.legacy_region_assignment",
+    "inputs": {
+      "rosters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "expected": {
+      "multiple_regions_recommended": false,
+      "assignments": {
+        "A": "region_1",
+        "B": "region_1",
+        "C": "region_1",
+        "D": "region_1",
+        "E": "region_1",
+        "F": "region_1",
+        "G": "region_1",
+        "H": "region_1"
+      },
+      "sizes": {
+        "region_1": 8
+      }
+    },
+    "pages": [
+      435,
+      436
+    ]
+  },
+  {
+    "rule": "m.legacy_region_assignment",
+    "inputs": {
+      "rosters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ]
+    },
+    "expected": {
+      "multiple_regions_recommended": true,
+      "request": "manager_assigns_regions",
+      "ideal_size": [
+        4,
+        8
+      ]
+    },
+    "pages": [
+      435
+    ]
+  },
+  {
+    "rule": "m.legacy_region_assignment",
+    "inputs": {
+      "rosters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "assignments": {
+        "A": "region_1",
+        "B": "region_1",
+        "C": "region_1",
+        "D": "region_1",
+        "E": "region_1",
+        "F": "region_1",
+        "G": "region_1",
+        "H": "region_1",
+        "I": "region_2"
+      }
+    },
+    "expected": {
+      "multiple_regions_recommended": true,
+      "assignments": {
+        "A": "region_1",
+        "B": "region_1",
+        "C": "region_1",
+        "D": "region_1",
+        "E": "region_1",
+        "F": "region_1",
+        "G": "region_1",
+        "H": "region_1",
+        "I": "region_2"
+      },
+      "sizes": {
+        "region_1": 8,
+        "region_2": 1
+      }
+    },
+    "pages": [
+      435
+    ]
+  },
+  {
+    "rule": "m.legacy_interregion_battle",
+    "inputs": {
+      "assignments": {
+        "A": "region_1",
+        "B": "region_1",
+        "C": "region_1",
+        "D": "region_1",
+        "E": "region_1",
+        "F": "region_1",
+        "G": "region_1",
+        "H": "region_1",
+        "I": "region_2"
+      },
+      "first": "A",
+      "second": "B"
+    },
+    "expected": {
+      "battle_permitted": true,
+      "can_expand_area": true,
+      "standing_effect": "local"
+    },
+    "pages": [
+      435
+    ]
+  },
+  {
+    "rule": "m.legacy_interregion_battle",
+    "inputs": {
+      "assignments": {
+        "A": "region_1",
+        "B": "region_1",
+        "C": "region_1",
+        "D": "region_1",
+        "E": "region_1",
+        "F": "region_1",
+        "G": "region_1",
+        "H": "region_1",
+        "I": "region_2"
+      },
+      "first": "A",
+      "second": "I"
+    },
+    "expected": {
+      "battle_permitted": true,
+      "can_expand_area": false,
+      "standing_effect": "reduced"
+    },
+    "pages": [
+      435
+    ]
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "inputs": {
+      "cycle": 1,
+      "area_size": 3,
+      "already_collected": false
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    },
+    "pages": [
+      436,
+      437
+    ]
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "already_collected": false
+    },
+    "expected": {
+      "collect_now": true,
+      "base_income": 30
+    },
+    "pages": [
+      436,
+      437
+    ]
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "already_collected": true
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    },
+    "pages": [
+      436,
+      437
+    ]
+  },
+  {
+    "rule": "m.legacy_pre_battle",
+    "inputs": {
+      "completed": [
+        "advancements_then_hires",
+        "scenario",
+        "board"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "cards",
+      "complete": false
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_pre_battle",
+    "inputs": {
+      "completed": [],
+      "both_present": false
+    },
+    "expected": {
+      "waiting_for_both_participants": true
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_buying_order",
+    "inputs": {
+      "ratings": [
+        20,
+        30
+      ],
+      "interested": [
+        true,
+        true
+      ],
+      "stage": "hire"
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_buying_order",
+    "inputs": {
+      "ratings": [
+        20,
+        30
+      ],
+      "interested": [
+        true,
+        true
+      ],
+      "stage": "advancement"
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_buying_order",
+    "inputs": {
+      "ratings": [
+        20,
+        20
+      ],
+      "interested": [
+        true,
+        true
+      ],
+      "stage": "hire"
+    },
+    "expected": {
+      "unresolved": "equal_rating_hire_priority"
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_buying_order",
+    "inputs": {
+      "ratings": [
+        20,
+        20
+      ],
+      "interested": [
+        true,
+        true
+      ],
+      "stage": "advancement",
+      "pairs": [
+        [
+          3,
+          1
+        ]
+      ],
+      "winner_goes_first": false
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        1,
+        1
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "participant_choice",
+      "chooser": 0,
+      "attacker": 0
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        2,
+        1
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "participant_choice",
+      "chooser": 0,
+      "attacker": 0
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        2,
+        2
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "scenario.open_presence",
+      "chooser": null
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        3,
+        3
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "scenario.open_presence",
+      "chooser": null
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        3,
+        4
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "participant_choice",
+      "chooser": 1,
+      "attacker": 1
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_scenario",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "ratings": [
+        20,
+        15
+      ],
+      "asymmetric": true
+    },
+    "expected": {
+      "scenario": "participant_choice",
+      "chooser": 1,
+      "attacker": 1
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_chosen_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "experience": 6,
+      "advancements": 1,
+      "choice": "t.movement_allowance",
+      "base": 5,
+      "current": 5,
+      "value": 80
+    },
+    "expected": {
+      "applied": false,
+      "reason": "insufficient_experience"
+    },
+    "pages": [
+      438
+    ]
+  },
+  {
+    "rule": "m.legacy_chosen_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "experience": 7,
+      "advancements": 1,
+      "choice": "t.movement_allowance",
+      "base": 5,
+      "current": 5,
+      "value": 80
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 0,
+      "value": 90,
+      "advancements": 2,
+      "rating": "t.movement_allowance",
+      "new_rating": 6
+    },
+    "pages": [
+      438
+    ]
+  },
+  {
+    "rule": "m.legacy_chosen_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "experience": 5,
+      "advancements": 1,
+      "choice": "t.movement_allowance",
+      "base": 5,
+      "current": 5,
+      "value": 80
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.trainee",
+      "experience": 0,
+      "value": 90,
+      "advancements": 2,
+      "rating": "t.movement_allowance",
+      "new_rating": 6
+    },
+    "pages": [
+      438
+    ]
+  },
+  {
+    "rule": "m.legacy_line_upgrade",
+    "inputs": {
+      "editorial": true,
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        1,
+        2
+      ],
+      "ratings": {
+        "t.resolve": 5,
+        "t.reasoning": 5
+      },
+      "base_ratings": {
+        "t.resolve": 5,
+        "t.reasoning": 5
+      },
+      "selected_rating": "t.resolve"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 75,
+      "rating": "t.resolve",
+      "new_rating": 4
+    },
+    "pages": [
+      439
+    ]
+  },
+  {
+    "rule": "m.legacy_line_upgrade",
+    "inputs": {
+      "editorial": true,
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        4,
+        4
+      ],
+      "ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "base_ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "selected_rating": "t.contact_accuracy"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 90,
+      "rating": "t.contact_accuracy",
+      "new_rating": 4
+    },
+    "pages": [
+      439
+    ]
+  },
+  {
+    "rule": "m.legacy_line_upgrade",
+    "inputs": {
+      "editorial": false,
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        1,
+        2
+      ],
+      "ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "base_ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "selected_rating": "t.contact_accuracy"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 75,
+      "rating": "t.contact_accuracy",
+      "new_rating": 4
+    },
+    "pages": [
+      439
+    ]
+  },
+  {
+    "rule": "m.legacy_line_upgrade",
+    "inputs": {
+      "editorial": false,
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        4,
+        4
+      ],
+      "ratings": {
+        "t.resolve": 5,
+        "t.reasoning": 5
+      },
+      "base_ratings": {
+        "t.resolve": 5,
+        "t.reasoning": 5
+      },
+      "selected_rating": "t.resolve"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 90,
+      "rating": "t.resolve",
+      "new_rating": 4
+    },
+    "pages": [
+      439
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [],
+      "faces": [
+        1,
+        1
+      ],
+      "reward_faces": null
+    },
+    "expected": {
+      "total": 2,
+      "must_remove_one_of": [
+        "trainee",
+        "line_member"
+      ]
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [],
+      "faces": [
+        2,
+        3
+      ],
+      "reward_faces": null
+    },
+    "expected": {
+      "total": 5,
+      "award": null
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [],
+      "faces": [
+        4,
+        4
+      ],
+      "reward_faces": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "total": 8,
+      "founding_list_equipment_budget": 80
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [],
+      "faces": [
+        4,
+        5
+      ],
+      "reward_faces": null
+    },
+    "expected": {
+      "total": 9,
+      "optional_free_recruit": "trainee",
+      "equipment_paid_normally": true
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [],
+      "faces": [
+        5,
+        6
+      ],
+      "reward_faces": null
+    },
+    "expected": {
+      "total": 11,
+      "apply": "m.assistance_training"
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_assistance",
+    "inputs": {
+      "first_battle_of_cycle": true,
+      "petition": true,
+      "own_rating": 1,
+      "other_ratings": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "faces": [
+        5,
+        5
+      ],
+      "reward_faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "total": 13,
+      "optional_free_recruit": "deputy",
+      "equipment_budget": 150,
+      "experience": 3
+    },
+    "pages": [
+      443
+    ]
+  },
+  {
+    "rule": "m.legacy_chosen_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "experience": 5,
+      "value": 80,
+      "advancements": 1,
+      "founding_skill_recorded": true,
+      "choice": "t.movement_allowance",
+      "base": 5,
+      "current": 5
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 0,
+      "value": 90,
+      "advancements": 2,
+      "rating": "t.movement_allowance",
+      "new_rating": 6
+    },
+    "pages": [
+      438
+    ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": false,
+      "recommended_participation": false,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0",
+        "1": "r1"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": true,
+      "recommended_participation": false,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0",
+        "1": "r1",
+        "2": "r2",
+        "3": "r3",
+        "4": "r4",
+        "5": "r5"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": true,
+      "recommended_participation": true,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_schedule",
+    "inputs": {
+      "cycles": 7,
+      "duration": "eight days",
+      "boundaries_announced": true
+    },
+    "expected": {
+      "ready": true,
+      "within_suggested_initial_range": false,
+      "target_battles_per_participant_per_cycle": [
+        1,
+        2
+      ],
+      "after_last_cycle": "regional_final_then_break"
+    },
+    "pages": [
+      436
+    ]
+  },
+  {
+    "rule": "m.legacy_founding",
+    "inputs": {
+      "members": {
+        "x": {
+          "role": "commander",
+          "equipped_value": 150
+        }
+      },
+      "equipment_spend": 40,
+      "initial_member_spend": 110
+    },
+    "expected": {
+      "eligible": true,
+      "members": {
+        "x": {
+          "experience": 0,
+          "advancements": 1,
+          "founding_skill_recorded": true,
+          "recovering": false,
+          "held_by": null
+        }
+      },
+      "rating": 150,
+      "standing": 1,
+      "area": 1,
+      "special_sites": [],
+      "reserve_currency": 850
+    },
+    "pages": [
+      437
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "command",
+      "listed_tier": "other"
+    },
+    "expected": {
+      "eligible": true,
+      "tier": "secondary"
+    },
+    "pages": [
+      440
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.commander",
+      "group": "patrol",
+      "listed_tier": "primary"
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      440
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.line_member",
+      "group": "resolve",
+      "listed_tier": "primary"
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      440
+    ]
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "overview",
+      "event": "first_battle_settlement"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "first_battle_settlement"
+    },
+    "expected": {
+      "collect_now": true,
+      "base_income": 30
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "later_battle_settlement"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "cycle_start"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
+  }
+]

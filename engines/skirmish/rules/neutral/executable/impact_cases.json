@@ -1,0 +1,1336 @@
+[
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_free",
+      "cover": "partial",
+      "long_band": false,
+      "band_modifier": 1,
+      "other_modifier": 0,
+      "hit_die": 4
+    },
+    "expected": {
+      "required": 4,
+      "exceptional": false,
+      "hit": true,
+      "dice_used": 1
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_engaged",
+      "cover": "full",
+      "long_band": false,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 6,
+      "confirmation_die": 3
+    },
+    "expected": {
+      "required": 7,
+      "exceptional": true,
+      "hit": false,
+      "dice_used": 2
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.incapacitated",
+      "cover": "open",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4
+    },
+    "expected": {
+      "required": 5,
+      "exceptional": false,
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.suppressed",
+      "cover": "open",
+      "long_band": false,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4
+    },
+    "expected": {
+      "required": 4,
+      "exceptional": false,
+      "hit": true,
+      "dice_used": 1
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_free",
+      "cover": "full",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": -2,
+      "hit_die": 6,
+      "confirmation_die": 4
+    },
+    "expected": {
+      "required": 8,
+      "exceptional": true,
+      "hit": true,
+      "dice_used": 2
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_free",
+      "cover": "full",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": -2,
+      "hit_die": 5
+    },
+    "expected": {
+      "required": 8,
+      "exceptional": true,
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      7,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_unlikely",
+    "inputs": {
+      "accuracy": 4,
+      "gate_die": 5,
+      "confirmation_die": null
+    },
+    "expected": {
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_unlikely",
+    "inputs": {
+      "accuracy": 4,
+      "gate_die": 6,
+      "confirmation_die": 3
+    },
+    "expected": {
+      "hit": false,
+      "dice_used": 2
+    },
+    "pages": [
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_unlikely",
+    "inputs": {
+      "accuracy": 4,
+      "gate_die": 6,
+      "confirmation_die": 4
+    },
+    "expected": {
+      "hit": true,
+      "dice_used": 2
+    },
+    "pages": [
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_pin",
+    "inputs": {
+      "posture": "t.upright_free",
+      "suppression_prevented": false
+    },
+    "expected": {
+      "posture": "t.suppressed",
+      "newly_suppressed": true
+    },
+    "pages": [
+      15,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_pin",
+    "inputs": {
+      "posture": "t.upright_free",
+      "suppression_prevented": true
+    },
+    "expected": {
+      "posture": "t.upright_free",
+      "newly_suppressed": false
+    },
+    "pages": [
+      15,
+      43,
+      86
+    ]
+  },
+  {
+    "rule": "m.shot_pin",
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "suppression_prevented": false
+    },
+    "expected": {
+      "posture": "t.upright_engaged",
+      "newly_suppressed": false
+    },
+    "pages": [
+      15,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_pin",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "suppression_prevented": false
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "newly_suppressed": false
+    },
+    "pages": [
+      15,
+      43
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 6,
+      "resistance": 3,
+      "die": 2
+    },
+    "expected": {
+      "required": 2,
+      "wounded": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 5,
+      "resistance": 3,
+      "die": 2
+    },
+    "expected": {
+      "required": 3,
+      "wounded": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 4,
+      "resistance": 3,
+      "die": 3
+    },
+    "expected": {
+      "required": 3,
+      "wounded": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 5,
+      "resistance": 5,
+      "die": 3
+    },
+    "expected": {
+      "required": 4,
+      "wounded": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 5,
+      "resistance": 5,
+      "die": 4
+    },
+    "expected": {
+      "required": 4,
+      "wounded": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 3,
+      "resistance": 5,
+      "die": 5
+    },
+    "expected": {
+      "required": 5,
+      "wounded": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 2,
+      "resistance": 4,
+      "die": 5
+    },
+    "expected": {
+      "required": 6,
+      "wounded": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_wound",
+    "inputs": {
+      "strength": 1,
+      "resistance": 3,
+      "die": 6
+    },
+    "expected": {
+      "required": 6,
+      "wounded": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": 4,
+      "penetration": -1,
+      "bonus": 0,
+      "forbidden": false,
+      "die": 5
+    },
+    "expected": {
+      "required": 5,
+      "roll_available": true,
+      "saved": true
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": 4,
+      "penetration": -2,
+      "bonus": 0,
+      "forbidden": false,
+      "die": 5
+    },
+    "expected": {
+      "required": 6,
+      "roll_available": true,
+      "saved": false
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": 5,
+      "penetration": -2,
+      "bonus": 0,
+      "forbidden": false,
+      "die": null
+    },
+    "expected": {
+      "required": null,
+      "roll_available": false,
+      "saved": false
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": null,
+      "penetration": 0,
+      "bonus": 2,
+      "forbidden": false,
+      "die": 5
+    },
+    "expected": {
+      "required": 5,
+      "roll_available": true,
+      "saved": true
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": null,
+      "penetration": -1,
+      "bonus": 1,
+      "forbidden": false,
+      "die": null
+    },
+    "expected": {
+      "required": null,
+      "roll_available": false,
+      "saved": false
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_save",
+    "inputs": {
+      "armour_target": 3,
+      "penetration": 0,
+      "bonus": 1,
+      "forbidden": true,
+      "die": null
+    },
+    "expected": {
+      "required": null,
+      "roll_available": false,
+      "saved": false
+    },
+    "pages": [
+      9,
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 3,
+      "damage": 1,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": []
+    },
+    "expected": {
+      "reserve": 2,
+      "injury_dice_used": 0,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 2,
+      "damage": 2,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": [
+        2
+      ]
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 1,
+      "posture": "t.upright_free",
+      "resistance": 3,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 2,
+      "damage": 3,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 0,
+      "damage": 2,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": null,
+      "resistance": 4,
+      "minor_faces": 0,
+      "removed": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 1,
+      "damage": 2,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": "t.upright_free",
+      "resistance": 2,
+      "minor_faces": 2,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 0,
+      "damage": 0,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "injury_dice": []
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 0,
+      "posture": "t.upright_free",
+      "resistance": 4,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.impact_direct_injury",
+    "inputs": {
+      "reserve": 2,
+      "posture": "t.upright_free",
+      "resistance": 3,
+      "injury_dice": [
+        5
+      ]
+    },
+    "expected": {
+      "reserve": 2,
+      "injury_dice_used": 1,
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48
+    ]
+  },
+  {
+    "rule": "m.impact_direct_injury",
+    "inputs": {
+      "reserve": 2,
+      "posture": "t.suppressed",
+      "resistance": 1,
+      "injury_dice": [
+        1
+      ]
+    },
+    "expected": {
+      "reserve": 2,
+      "injury_dice_used": 1,
+      "posture": null,
+      "resistance": 0,
+      "minor_faces": 1,
+      "removed": true
+    },
+    "pages": [
+      47,
+      48
+    ]
+  },
+  {
+    "rule": "m.injury_outcome",
+    "inputs": {
+      "posture": "t.suppressed",
+      "resistance": 3,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "posture": "t.suppressed",
+      "resistance": 1,
+      "minor_faces": 2,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.injury_outcome",
+    "inputs": {
+      "posture": "t.suppressed",
+      "resistance": 2,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 0,
+      "minor_faces": 2,
+      "removed": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.injury_outcome",
+    "inputs": {
+      "posture": "t.suppressed",
+      "resistance": 4,
+      "dice": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 4,
+      "minor_faces": 0,
+      "removed": true
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.injury_outcome",
+    "inputs": {
+      "posture": "t.suppressed",
+      "resistance": 3,
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": true,
+      "distance_inches": 1,
+      "helper_used": false,
+      "patient_has_helper": false,
+      "offer": true
+    },
+    "expected": {
+      "eligible": true,
+      "extra_dice": 1,
+      "helper_used": true,
+      "patient_has_helper": true
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": true,
+      "distance_inches": 1.01,
+      "helper_used": false,
+      "patient_has_helper": false,
+      "offer": true
+    },
+    "expected": {
+      "eligible": false,
+      "extra_dice": 0,
+      "helper_used": false,
+      "patient_has_helper": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": true,
+      "distance_inches": 0.2,
+      "helper_used": true,
+      "patient_has_helper": false,
+      "offer": true
+    },
+    "expected": {
+      "eligible": false,
+      "extra_dice": 0,
+      "helper_used": true,
+      "patient_has_helper": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": true,
+      "distance_inches": 0.2,
+      "helper_used": false,
+      "patient_has_helper": true,
+      "offer": true
+    },
+    "expected": {
+      "eligible": false,
+      "extra_dice": 0,
+      "helper_used": false,
+      "patient_has_helper": true
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.suppressed",
+      "friendly": true,
+      "distance_inches": 0.5,
+      "helper_used": false,
+      "patient_has_helper": false,
+      "offer": true
+    },
+    "expected": {
+      "eligible": false,
+      "extra_dice": 0,
+      "helper_used": false,
+      "patient_has_helper": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": false,
+      "distance_inches": 0.5,
+      "helper_used": false,
+      "patient_has_helper": false,
+      "offer": true
+    },
+    "expected": {
+      "eligible": false,
+      "extra_dice": 0,
+      "helper_used": false,
+      "patient_has_helper": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_assist",
+    "inputs": {
+      "helper_posture": "t.upright_free",
+      "friendly": true,
+      "distance_inches": 0.5,
+      "helper_used": false,
+      "patient_has_helper": false,
+      "offer": false
+    },
+    "expected": {
+      "eligible": true,
+      "extra_dice": 0,
+      "helper_used": false,
+      "patient_has_helper": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_outcome",
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 1
+    },
+    "expected": {
+      "posture": "t.suppressed",
+      "resistance": 2,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      47,
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_outcome",
+    "inputs": {
+      "resistance": 1,
+      "selected_face": 2
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 0,
+      "minor_faces": 1,
+      "removed": true
+    },
+    "pages": [
+      47,
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_outcome",
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 5
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47,
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_outcome",
+    "inputs": {
+      "resistance": 4,
+      "selected_face": 6
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 4,
+      "minor_faces": 0,
+      "removed": true
+    },
+    "pages": [
+      47,
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_roll",
+    "inputs": {
+      "resistance": 3,
+      "dice": [
+        3
+      ],
+      "selected_index": 0,
+      "assisted": false,
+      "other_extra_dice": 0
+    },
+    "expected": {
+      "selected_face": 3,
+      "discarded_faces": [],
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_roll",
+    "inputs": {
+      "resistance": 2,
+      "dice": [
+        6,
+        1
+      ],
+      "selected_index": 1,
+      "assisted": true,
+      "other_extra_dice": 0
+    },
+    "expected": {
+      "selected_face": 1,
+      "discarded_faces": [
+        6
+      ],
+      "posture": "t.suppressed",
+      "resistance": 1,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_roll",
+    "inputs": {
+      "resistance": 1,
+      "dice": [
+        1,
+        3
+      ],
+      "selected_index": 1,
+      "assisted": true,
+      "other_extra_dice": 0
+    },
+    "expected": {
+      "selected_face": 3,
+      "discarded_faces": [
+        1
+      ],
+      "posture": "t.incapacitated",
+      "resistance": 1,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_roll",
+    "inputs": {
+      "resistance": 3,
+      "dice": [
+        6,
+        5,
+        1
+      ],
+      "selected_index": 0,
+      "assisted": true,
+      "other_extra_dice": 1
+    },
+    "expected": {
+      "selected_face": 6,
+      "discarded_faces": [
+        5,
+        1
+      ],
+      "posture": null,
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": true
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.recovery_roll",
+    "inputs": {
+      "resistance": 2,
+      "dice": [
+        2,
+        2
+      ],
+      "selected_index": 1,
+      "assisted": false,
+      "other_extra_dice": 1
+    },
+    "expected": {
+      "selected_face": 2,
+      "discarded_faces": [
+        2
+      ],
+      "posture": "t.suppressed",
+      "resistance": 1,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      49
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_engaged",
+      "cover": "partial",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4,
+      "cover_modifier": 0
+    },
+    "expected": {
+      "required": 5,
+      "exceptional": false,
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      43,
+      62,
+      95
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_engaged",
+      "cover": "full",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4,
+      "cover_modifier": -1,
+      "engagement_modifier": 0
+    },
+    "expected": {
+      "required": 5,
+      "exceptional": false,
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      43,
+      62,
+      95
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.upright_engaged",
+      "cover": "partial",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4,
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "expected": {
+      "required": 4,
+      "exceptional": false,
+      "hit": true,
+      "dice_used": 1
+    },
+    "pages": [
+      43,
+      62,
+      95
+    ]
+  },
+  {
+    "rule": "m.shot_roll",
+    "inputs": {
+      "accuracy": 4,
+      "target_posture": "t.suppressed",
+      "cover": "open",
+      "long_band": true,
+      "band_modifier": 0,
+      "other_modifier": 0,
+      "hit_die": 4,
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "expected": {
+      "required": 5,
+      "exceptional": false,
+      "hit": false,
+      "dice_used": 1
+    },
+    "pages": [
+      43,
+      62,
+      95
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 1,
+      "damage": 2,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [
+        4
+      ],
+      "has_injury_pool_skill": true,
+      "keep_index": null
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 1,
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 1,
+      "damage": 1,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [
+        6,
+        1
+      ],
+      "has_injury_pool_skill": true,
+      "keep_index": 1
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": "t.upright_engaged",
+      "resistance": 2,
+      "minor_faces": 1,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 1,
+      "damage": 1,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        6
+      ],
+      "has_injury_pool_skill": true,
+      "keep_index": 1
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": null,
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": true
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 2,
+      "damage": 1,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [],
+      "has_injury_pool_skill": true,
+      "keep_index": null
+    },
+    "expected": {
+      "reserve": 1,
+      "injury_dice_used": 0,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 2,
+      "damage": 2,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [],
+      "has_injury_pool_skill": true,
+      "keep_index": null
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 0,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  },
+  {
+    "rule": "m.impact_damage",
+    "inputs": {
+      "reserve": 0,
+      "damage": 3,
+      "posture": "t.upright_engaged",
+      "resistance": 3,
+      "injury_dice": [
+        2,
+        1
+      ],
+      "has_injury_pool_skill": true,
+      "keep_index": null
+    },
+    "expected": {
+      "reserve": 0,
+      "injury_dice_used": 2,
+      "posture": "t.upright_engaged",
+      "resistance": 1,
+      "minor_faces": 2,
+      "removed": false
+    },
+    "pages": [
+      47,
+      48,
+      92
+    ]
+  }
+]

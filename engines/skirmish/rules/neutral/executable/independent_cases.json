@@ -1,0 +1,255 @@
+[
+  {
+    "rule": "m.independent_profile_catalog",
+    "pages": [
+      406
+    ],
+    "inputs": {
+      "kind": "ordinary_bystander"
+    },
+    "expected": {
+      "profile_rule": "m.crowd_profile",
+      "loadout": "moderator_choice_prefer_common_inexpensive"
+    }
+  },
+  {
+    "rule": "m.independent_profile_catalog",
+    "pages": [
+      406
+    ],
+    "inputs": {
+      "kind": "protected_agent"
+    },
+    "expected": {
+      "profile_rule": "m.protected_profile",
+      "loadout": "usual_protection_field_and_sidearm"
+    }
+  },
+  {
+    "rule": "m.independent_profile_catalog",
+    "pages": [
+      406
+    ],
+    "inputs": {
+      "kind": "independent_pursuer"
+    },
+    "expected": {
+      "profile_rule": "m.surrounded_setup",
+      "loadout": "unarmed"
+    }
+  },
+  {
+    "rule": "m.independent_profile_catalog",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "kind": "recruitable_unit"
+    },
+    "expected": {
+      "profile_rule": "m.recruit_setup",
+      "loadout": "agree_on_depicted_items_before_play"
+    }
+  },
+  {
+    "rule": "m.civilian_control",
+    "pages": [
+      406
+    ],
+    "inputs": {
+      "number": 3,
+      "controller": "third_player"
+    },
+    "expected": {
+      "count": 3,
+      "controller": "third_player",
+      "activation": "final_phase",
+      "placement": "moderator_choice",
+      "actions": "controller_choice",
+      "ratings_rule": "m.crowd_profile"
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "agreed": true,
+      "deployed_crews": true,
+      "nearest_unit": 6,
+      "defender": 1,
+      "rolloff_winner": null
+    },
+    "expected": {
+      "permitted": false,
+      "placer": 1
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "agreed": true,
+      "deployed_crews": true,
+      "nearest_unit": 6.01,
+      "defender": null,
+      "rolloff_winner": 0
+    },
+    "expected": {
+      "permitted": true,
+      "placer": 0
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "agreed": true,
+      "deployed_crews": true,
+      "nearest_unit": null
+    },
+    "expected": {
+      "request": "rolloff_winner"
+    }
+  },
+  {
+    "rule": "m.proximity_trigger",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "gap": 6.1,
+      "face": null
+    },
+    "expected": {
+      "attacks": false
+    }
+  },
+  {
+    "rule": "m.proximity_trigger",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "gap": 6,
+      "face": 6
+    },
+    "expected": {
+      "attacks": true,
+      "count": 1,
+      "contact_accuracy": 4,
+      "strength": 6,
+      "penetration": -2,
+      "damage": 3,
+      "reach": 6,
+      "displacement": true
+    }
+  },
+  {
+    "rule": "m.proximity_trigger",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "gap": 4,
+      "face": 4
+    },
+    "expected": {
+      "attacks": false
+    }
+  },
+  {
+    "rule": "m.proximity_trigger",
+    "pages": [
+      407
+    ],
+    "inputs": {
+      "gap": 3.99,
+      "face": 4
+    },
+    "expected": {
+      "attacks": true,
+      "count": 1,
+      "contact_accuracy": 4,
+      "strength": 6,
+      "penetration": -2,
+      "damage": 3,
+      "reach": 6,
+      "displacement": true
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "contact",
+      "damage": 0
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 3,
+      "remove_now": false,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "ranged",
+      "damage": 1
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 2,
+      "remove_now": false,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "contact",
+      "damage": 4
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 0,
+      "remove_now": true,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
+  }
+]

@@ -1,0 +1,1252 @@
+[
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "ordinary",
+      "die": 5,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 6,
+      "triggered": false,
+      "emits_until": null
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "ordinary",
+      "die": 6,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 6,
+      "triggered": true,
+      "emits_until": 4
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "industrial_environment",
+      "die": 3,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 4,
+      "triggered": false,
+      "emits_until": null
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "industrial_environment",
+      "die": 4,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 4,
+      "triggered": true,
+      "emits_until": 4
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "three_site_encounter",
+      "die": 2,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 3,
+      "triggered": false,
+      "emits_until": null
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "three_site_encounter",
+      "die": 3,
+      "emits_until": 3
+    },
+    "expected": {
+      "threshold": 3,
+      "triggered": true,
+      "emits_until": 4
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "die": 1,
+      "emits_until": 4
+    },
+    "expected": {
+      "threshold": 6,
+      "triggered": false,
+      "emits_until": 4
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "industrial_environment"
+    },
+    "expected": {
+      "threshold": 4,
+      "emits_until": null,
+      "request": "one_d6_for_this_stack"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides"
+    },
+    "expected": {
+      "emits_until": null,
+      "request": "table_choice_of_replacement_threshold"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides",
+      "die": 2
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false,
+      "possible_thresholds": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides",
+      "die": 4
+    },
+    "expected": {
+      "emits_until": 4,
+      "triggered": true,
+      "possible_thresholds": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides",
+      "die": 3
+    },
+    "expected": {
+      "emits_until": null,
+      "request": "table_choice_of_replacement_threshold"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides",
+      "threshold_ruling": "three_site_encounter",
+      "die": 3
+    },
+    "expected": {
+      "emits_until": 4,
+      "threshold": 3,
+      "triggered": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "activation_context": "both_overrides",
+      "threshold_ruling": "industrial_environment",
+      "die": 3
+    },
+    "expected": {
+      "emits_until": null,
+      "threshold": 4,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "shutdown_until": 4
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "module_enabled": false
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "shutdown_until": 3
+    },
+    "expected": {
+      "emits_until": null,
+      "request": "order_restart_and_stack_check"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "shutdown_until": 3,
+      "expiry_order": "check_first",
+      "die": 6
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "automatic",
+      "round_number": 3,
+      "shutdown_until": 3,
+      "expiry_order": "restart_first",
+      "die": 6
+    },
+    "expected": {
+      "emits_until": 4,
+      "threshold": 6,
+      "triggered": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "state",
+      "round_number": 3,
+      "emits_until": 3
+    },
+    "expected": {
+      "emits_until": 3,
+      "stack_active": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "state",
+      "round_number": 3,
+      "emits_until": 2
+    },
+    "expected": {
+      "emits_until": null,
+      "stack_active": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "state",
+      "round_number": 3,
+      "emits_until": 3,
+      "shutdown_until": 4
+    },
+    "expected": {
+      "emits_until": 3,
+      "stack_active": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      31
+    ],
+    "inputs": {
+      "stage": "panel",
+      "round_number": 3
+    },
+    "expected": {
+      "emits_until": null,
+      "request": "linked_panel_access"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      31
+    ],
+    "inputs": {
+      "stage": "panel",
+      "round_number": 3,
+      "shutdown_until": 3
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      31,
+      34
+    ],
+    "inputs": {
+      "stage": "panel",
+      "round_number": 3,
+      "panel": {
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 5,
+        "faces": [
+          3,
+          4
+        ]
+      }
+    },
+    "expected": {
+      "emits_until": 4,
+      "triggered": true,
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_smoke_vent"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "total": 5,
+          "threshold": 5,
+          "passed": true,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_smoke_vent"
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      31,
+      34
+    ],
+    "inputs": {
+      "stage": "panel",
+      "round_number": 3,
+      "panel": {
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 5,
+        "faces": [
+          3,
+          3
+        ]
+      }
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false,
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_smoke_vent"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "total": 4,
+          "threshold": 5,
+          "passed": false,
+          "dice_used": 2
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      31,
+      34
+    ],
+    "inputs": {
+      "stage": "panel",
+      "round_number": 3,
+      "panel": {
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1.01,
+        "reasoning": 5,
+        "faces": [
+          3,
+          4
+        ]
+      }
+    },
+    "expected": {
+      "emits_until": null,
+      "triggered": false,
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_smoke_vent"
+        ],
+        "legal": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 6
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": true,
+      "blocks_this_line": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 6.01
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": true,
+      "blocks_this_line": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 2,
+      "attacking_with_smoke_optic": true
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": true,
+      "request": "whether_cloud_optic_applies_to_vent_terrain"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 2,
+      "attacking_with_smoke_optic": true,
+      "optic_applies_to_vent": true
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": true,
+      "blocks_this_line": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 2,
+      "attacking_with_smoke_optic": true,
+      "optic_applies_to_vent": false
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": true,
+      "blocks_this_line": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 5,
+      "shutdown_until": 3
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": false,
+      "request": "whether_emitted_smoke_remains_during_shutdown"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 5,
+      "shutdown_until": 3,
+      "prior_smoke_persists": false
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": false,
+      "blocks_this_line": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "sight",
+      "round_number": 3,
+      "emits_until": 4,
+      "minimum_sight_gap": 5,
+      "shutdown_until": 3,
+      "prior_smoke_persists": true
+    },
+    "expected": {
+      "emits_until": 4,
+      "stack_active": false,
+      "blocks_this_line": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6,
+      "ordinary_move": true,
+      "moves_this_turn": 1
+    },
+    "expected": {
+      "blocked_by_vent": true
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6,
+      "ordinary_move": true,
+      "moves_this_turn": 0
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6.01,
+      "ordinary_move": true,
+      "moves_this_turn": 1
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6,
+      "ordinary_move": true,
+      "moves_this_turn": 1,
+      "respirator": true
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6,
+      "ordinary_move": true,
+      "moves_this_turn": 1,
+      "ignore_air_effect": true
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 6,
+      "ordinary_move": false,
+      "moves_this_turn": 1
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": false,
+      "unit_gap": 6,
+      "ordinary_move": true,
+      "moves_this_turn": 1
+    },
+    "expected": {
+      "blocked_by_vent": false
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_move",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "unit_gap": 7,
+      "ordinary_move": true,
+      "moves_this_turn": 1,
+      "enters_during_move": true
+    },
+    "expected": {
+      "request": "table_ruling_on_entry_during_second_move"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": true
+    },
+    "expected": {
+      "strength": 4,
+      "modifier": 1
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6.01,
+      "strength": 3,
+      "burning_property": true
+    },
+    "expected": {
+      "strength": 3,
+      "modifier": 0
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": false
+    },
+    "expected": {
+      "strength": 3,
+      "modifier": 0
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": false,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": true
+    },
+    "expected": {
+      "strength": 3,
+      "modifier": 0
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": true,
+      "additional_qualifying_stacks": 1
+    },
+    "expected": {
+      "request": "table_ruling_for_overlapping_strength_bonuses"
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": true,
+      "additional_qualifying_stacks": 1,
+      "overlap_ruling": "once"
+    },
+    "expected": {
+      "strength": 4,
+      "modifier": 1
+    }
+  },
+  {
+    "rule": "m.terrain_smoke_vent_hits",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stack_active": true,
+      "target_gap": 6,
+      "strength": 3,
+      "burning_property": true,
+      "additional_qualifying_stacks": 2,
+      "overlap_ruling": "per_stack"
+    },
+    "expected": {
+      "strength": 6,
+      "modifier": 3
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": true
+    },
+    "expected": {
+      "concealed": true
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": false
+    },
+    "expected": {
+      "concealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": true,
+      "burning": true
+    },
+    "expected": {
+      "concealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": true,
+      "burnout_field": true
+    },
+    "expected": {
+      "concealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": true,
+      "illuminated": true
+    },
+    "expected": {
+      "concealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": true,
+      "revealed": true
+    },
+    "expected": {
+      "concealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "condition",
+      "inside": null
+    },
+    "expected": {
+      "request": "table_area_occupancy"
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "ranged",
+      "inches": 3,
+      "enhanced_ranged_sight": false,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": true,
+      "darkness_limit": 3
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "ranged",
+      "inches": 3.01,
+      "enhanced_ranged_sight": false,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 3
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "ranged",
+      "inches": 12,
+      "enhanced_ranged_sight": true,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": true,
+      "darkness_limit": 12
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "ranged",
+      "inches": 12.01,
+      "enhanced_ranged_sight": true,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 12
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "charge",
+      "inches": 3.01,
+      "enhanced_ranged_sight": true,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 3
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": false,
+      "action": "ranged",
+      "inches": 30,
+      "enhanced_ranged_sight": false,
+      "ordinary_legal": true
+    },
+    "expected": {
+      "target_eligible": true,
+      "darkness_limit": null
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "target",
+      "inside": true,
+      "action": "ranged",
+      "inches": 2,
+      "enhanced_ranged_sight": false,
+      "ordinary_legal": false
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 3
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "attack",
+      "inside": true,
+      "attack": "ranged",
+      "silent": false,
+      "powered": false
+    },
+    "expected": {
+      "replace_concealment_with_revealed": true
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "attack",
+      "inside": true,
+      "attack": "ranged",
+      "silent": true,
+      "powered": false
+    },
+    "expected": {
+      "replace_concealment_with_revealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "attack",
+      "inside": true,
+      "attack": "contact",
+      "silent": false,
+      "powered": true
+    },
+    "expected": {
+      "replace_concealment_with_revealed": true
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "attack",
+      "inside": true,
+      "attack": "contact",
+      "silent": false,
+      "powered": false
+    },
+    "expected": {
+      "replace_concealment_with_revealed": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "end_phase",
+      "inside": true,
+      "burning": false,
+      "revealed": true
+    },
+    "expected": {
+      "restore_concealment": true
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "end_phase",
+      "inside": false,
+      "burning": false,
+      "revealed": true
+    },
+    "expected": {
+      "restore_concealment": false
+    }
+  },
+  {
+    "rule": "m.terrain_local_darkness",
+    "pages": [
+      42,
+      328
+    ],
+    "inputs": {
+      "stage": "end_phase",
+      "inside": true,
+      "burning": true,
+      "revealed": true
+    },
+    "expected": {
+      "restore_concealment": false
+    }
+  }
+]

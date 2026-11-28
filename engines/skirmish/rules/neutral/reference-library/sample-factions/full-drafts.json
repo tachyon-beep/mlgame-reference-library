@@ -1,0 +1,217 @@
+{
+  "faction_1": {
+    "faction": "faction_1",
+    "members": [
+      {
+        "role": "commander",
+        "equipment": [
+          "positive_armour_contact",
+          "long_displacement_accuracy",
+          "custody_escape_item",
+          "compact_multi_hit",
+          "aim_optic"
+        ],
+        "skills": [
+          "skill.physical.1"
+        ],
+        "hosts": {
+          "4": 1
+        }
+      },
+      {
+        "role": "deputy",
+        "equipment": [
+          "long_repeater_options",
+          "throw_small_displacement",
+          "rear_contact_penetration",
+          "platform_descent_gear"
+        ],
+        "skills": [
+          "skill.physical.4"
+        ]
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "sidearm_reduced_supply_burst",
+          "positive_armour_contact",
+          "light_area_armour",
+          "sidearm_variable_strength"
+        ],
+        "skills": []
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "strength_suppress_reaction",
+          "disposable_gas_protection",
+          "sidearm_reduced_supply_burst",
+          "five_plus_armour"
+        ],
+        "skills": []
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "rear_contact_penetration",
+          "platform_descent_gear",
+          "positive_armour_contact",
+          "sidearm_variable_strength"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "rear_contact_penetration",
+          "contact_burst_pair",
+          "custody_escape_item"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "positive_armour_contact",
+          "boosted_reaction_penalty"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "twohand_strong",
+          "positive_armour_contact",
+          "throw_cloud"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "strength_four_template",
+          "positive_armour_contact",
+          "access_bonus_kit"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "contact_area_pair",
+          "compact_multi_hit",
+          "low_light_goggles"
+        ],
+        "skills": []
+      }
+    ],
+    "format": "full"
+  },
+  "faction_2": {
+    "faction": "faction_2",
+    "members": [
+      {
+        "role": "commander",
+        "equipment": [
+          "sidearm_variable_output",
+          "mixed_spread_supply",
+          "long_displacement_accuracy",
+          "cover_optic"
+        ],
+        "skills": [
+          "skill.mobility.5"
+        ],
+        "hosts": {
+          "3": 0
+        }
+      },
+      {
+        "role": "deputy",
+        "equipment": [
+          "extended_auto",
+          "sidearm_variable_strength",
+          "direct_injury"
+        ],
+        "skills": [
+          "skill.ranged.1"
+        ]
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "sidearm_variable_strength",
+          "low_light_goggles",
+          "ordinary_breathing_protection",
+          "custody_escape_item"
+        ],
+        "skills": []
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "supply",
+          "low_light_goggles"
+        ],
+        "skills": []
+      },
+      {
+        "role": "trainee",
+        "equipment": [
+          "supply",
+          "quiet_attachment",
+          "throw_flash"
+        ],
+        "skills": [],
+        "hosts": {
+          "1": 0
+        }
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "auxiliary_three_inch_reach",
+          "mixed_spread_supply",
+          "binding_recovery_item",
+          "throw_reflex"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "burst",
+          "custody_escape_item",
+          "auxiliary_three_inch_reach",
+          "throw_gas"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "bind_rear",
+          "patrol_sensor",
+          "direct_injury"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "long_displacement_accuracy",
+          "silent"
+        ],
+        "skills": []
+      },
+      {
+        "role": "line member",
+        "equipment": [
+          "burning",
+          "disposable_gas_protection"
+        ],
+        "skills": []
+      }
+    ],
+    "format": "full"
+  }
+}

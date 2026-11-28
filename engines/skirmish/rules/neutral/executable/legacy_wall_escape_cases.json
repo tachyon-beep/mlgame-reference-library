@@ -1,0 +1,1256 @@
+[
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "open",
+      "edge_gap": 6,
+      "space_behind": true,
+      "impassable_line": true,
+      "central_gate_closed_locked": true
+    },
+    "expected": {
+      "legal": true,
+      "sparse_strip_depth": 12,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_gate",
+        "m.scenario_scale_wall"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "open",
+      "edge_gap": 6.01,
+      "space_behind": true,
+      "impassable_line": true,
+      "central_gate_closed_locked": true
+    },
+    "expected": {
+      "legal": false,
+      "sparse_strip_depth": 12,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_gate",
+        "m.scenario_scale_wall"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "open",
+      "edge_gap": 6,
+      "space_behind": true,
+      "impassable_line": true,
+      "central_gate_closed_locked": false
+    },
+    "expected": {
+      "legal": false,
+      "sparse_strip_depth": 12,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_gate",
+        "m.scenario_scale_wall"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "open",
+      "edge_gap": 6,
+      "space_behind": false,
+      "impassable_line": true,
+      "central_gate_closed_locked": true
+    },
+    "expected": {
+      "legal": false,
+      "sparse_strip_depth": 12,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_gate",
+        "m.scenario_scale_wall"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "open",
+      "edge_gap": 6,
+      "space_behind": true,
+      "impassable_line": true,
+      "central_gate_closed_locked": true,
+      "strip_depth": 11
+    },
+    "expected": {
+      "legal": false,
+      "sparse_strip_depth": 12,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_gate",
+        "m.scenario_scale_wall"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "walled",
+      "wall_tiles": 3,
+      "connecting_tunnels": 1,
+      "locked_tunnel_ends": 2,
+      "other_access_blocked": true,
+      "outer_rows": 1
+    },
+    "expected": {
+      "legal": true,
+      "intervening_open_row": 1,
+      "open_areas_if_possible": true,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_both_doors",
+        "passage_card_duct"
+      ],
+      "firing_openings": "all_doors_and_solid_barriers_blocking_wall_access"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "walled",
+      "wall_tiles": 2,
+      "connecting_tunnels": 1,
+      "locked_tunnel_ends": 2,
+      "other_access_blocked": true,
+      "outer_rows": 1
+    },
+    "expected": {
+      "legal": false,
+      "intervening_open_row": 1,
+      "open_areas_if_possible": true,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_both_doors",
+        "passage_card_duct"
+      ],
+      "firing_openings": "all_doors_and_solid_barriers_blocking_wall_access"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "walled",
+      "wall_tiles": 3,
+      "connecting_tunnels": 1,
+      "locked_tunnel_ends": 2,
+      "other_access_blocked": true,
+      "outer_rows": 0
+    },
+    "expected": {
+      "legal": false,
+      "intervening_open_row": 1,
+      "open_areas_if_possible": true,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_both_doors",
+        "passage_card_duct"
+      ],
+      "firing_openings": "all_doors_and_solid_barriers_blocking_wall_access"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "walled",
+      "wall_tiles": 3,
+      "connecting_tunnels": 1,
+      "locked_tunnel_ends": 1,
+      "other_access_blocked": true,
+      "outer_rows": 1
+    },
+    "expected": {
+      "legal": false,
+      "intervening_open_row": 1,
+      "open_areas_if_possible": true,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_both_doors",
+        "passage_card_duct"
+      ],
+      "firing_openings": "all_doors_and_solid_barriers_blocking_wall_access"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_layout",
+    "inputs": {
+      "board": "walled",
+      "wall_tiles": 3,
+      "connecting_tunnels": 1,
+      "locked_tunnel_ends": 2,
+      "other_access_blocked": true,
+      "outer_rows": 1,
+      "intervening_rows": 0
+    },
+    "expected": {
+      "legal": false,
+      "intervening_open_row": 1,
+      "open_areas_if_possible": true,
+      "outer_setup": "m.legacy_setup_layout",
+      "routes": [
+        "breach_both_doors",
+        "passage_card_duct"
+      ],
+      "firing_openings": "all_doors_and_solid_barriers_blocking_wall_access"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_deploy",
+    "inputs": {
+      "attacker_gaps_from_farthest_edge": [
+        0,
+        6
+      ],
+      "defender_positions": [
+        "on_wall",
+        "behind_wall"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "crew_selection": "chosen"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_deploy",
+    "inputs": {
+      "attacker_gaps_from_farthest_edge": [
+        6.1
+      ],
+      "defender_positions": [
+        "on_wall"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "crew_selection": "chosen"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_deploy",
+    "inputs": {
+      "attacker_gaps_from_farthest_edge": [
+        5
+      ],
+      "defender_positions": [
+        "ahead_of_wall"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "crew_selection": "chosen"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_defence",
+    "inputs": {
+      "position": "using_opening_directly_behind",
+      "attack": "ranged",
+      "gap": 12,
+      "circular_area": false
+    },
+    "expected": {
+      "may_be_engaged": false,
+      "incoming_attack_allowed": true,
+      "incoming_ranged_accuracy": -3,
+      "outgoing_ranged_allowed": true
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_defence",
+    "inputs": {
+      "position": "using_opening_directly_behind",
+      "attack": "ranged",
+      "gap": 12.1,
+      "circular_area": false
+    },
+    "expected": {
+      "may_be_engaged": false,
+      "incoming_attack_allowed": true,
+      "incoming_ranged_accuracy": -3,
+      "outgoing_ranged_allowed": false
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_defence",
+    "inputs": {
+      "position": "using_opening_directly_behind",
+      "attack": "contact",
+      "gap": 5,
+      "circular_area": true
+    },
+    "expected": {
+      "may_be_engaged": false,
+      "incoming_attack_allowed": false,
+      "incoming_ranged_accuracy": -3,
+      "outgoing_ranged_allowed": false
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_defence",
+    "inputs": {
+      "position": "on_top"
+    },
+    "expected": {
+      "cover": "full"
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_edge_setup",
+    "inputs": {
+      "board": "walled"
+    },
+    "expected": {
+      "board": "walled",
+      "layout": "m.legacy_setup_layout",
+      "crew_selection": "chosen",
+      "deployment": "m.legacy_setup_deploy",
+      "exit_edge": "opposite_attacker_zone",
+      "suggested_terrain": "tunnel_chokepoints"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_edge_setup",
+    "inputs": {
+      "board": "open"
+    },
+    "expected": {
+      "board": "open",
+      "layout": "m.legacy_setup_layout",
+      "crew_selection": "chosen",
+      "deployment": "m.legacy_setup_deploy",
+      "exit_edge": "opposite_attacker_zone",
+      "suggested_terrain": "gaps_between_impassable_features"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_moderation",
+    "inputs": {
+      "encounter": "wall",
+      "attacking_sides": 1
+    },
+    "expected": {
+      "defender": "moderator_created_roster",
+      "optional_defences": [
+        "m.harvest_defences",
+        "thermal_trap",
+        "fragmentation_trap",
+        "gas_trap"
+      ],
+      "trap_area": "sparse_strip",
+      "optional_rival_race": false,
+      "expanded_layout_options": []
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_moderation",
+    "inputs": {
+      "encounter": "wall",
+      "attacking_sides": 2
+    },
+    "expected": {
+      "defender": "moderator_created_roster",
+      "optional_defences": [
+        "m.harvest_defences",
+        "thermal_trap",
+        "fragmentation_trap",
+        "gas_trap"
+      ],
+      "trap_area": "sparse_strip",
+      "optional_rival_race": true,
+      "expanded_layout_options": [
+        "several_gates",
+        "separate_wall_boards"
+      ]
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_moderation",
+    "inputs": {
+      "encounter": "escape"
+    },
+    "expected": {
+      "recommended_guarded_exits_min": 3,
+      "options": [
+        "covered_sentries",
+        "fixed_defences",
+        "patrols",
+        "reserves",
+        "guard_companions",
+        "stealth_before_alarm"
+      ]
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true
+    },
+    "expected": {
+      "exits": true,
+      "casualty": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": false,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true
+    },
+    "expected": {
+      "exits": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": false
+    },
+    "expected": {
+      "exits": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": false,
+      "touches_defender_edge": true,
+      "choose_exit": true
+    },
+    "expected": {
+      "exits": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": false,
+      "choose_exit": true
+    },
+    "expected": {
+      "exits": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true,
+      "engaged": true
+    },
+    "expected": {
+      "request": "reflex_check"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true,
+      "engaged": true,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "exits": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "escape",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true,
+      "engaged": true,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "exits": true,
+      "casualty": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_unit",
+    "inputs": {
+      "encounter": "wall",
+      "attacker": true,
+      "start_final_phase": true,
+      "touches_defender_edge": true,
+      "choose_exit": true,
+      "engaged": true
+    },
+    "expected": {
+      "exits": true,
+      "casualty": false,
+      "remove_from_morale_starting_count": true,
+      "set_aside_for_loot": true
+    },
+    "pages": [
+      466
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_pressure",
+    "inputs": {
+      "attacker": true,
+      "start_gap": 1,
+      "end_gap": 0
+    },
+    "expected": {
+      "tested": false
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_pressure",
+    "inputs": {
+      "attacker": true,
+      "start_gap": 2,
+      "end_gap": 2
+    },
+    "expected": {
+      "request": "nearby_casualty_panic_check",
+      "rule": "m.panic_nearby"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_pressure",
+    "inputs": {
+      "attacker": true,
+      "start_gap": 2,
+      "end_gap": 3
+    },
+    "expected": {
+      "request": "nearby_casualty_panic_check",
+      "rule": "m.panic_nearby"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_pressure",
+    "inputs": {
+      "attacker": true,
+      "start_gap": 3,
+      "end_gap": 3,
+      "composure": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 0,
+      "total": 6,
+      "panicked": true,
+      "newly_panicked": true
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        500,
+        599
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        500,
+        599
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        500,
+        600
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        500,
+        600
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        850,
+        500
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        0,
+        3
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_cards",
+    "inputs": {
+      "fighter_values": [
+        850,
+        500
+      ]
+    },
+    "expected": {
+      "base_chosen": [
+        2,
+        0
+      ],
+      "base_random": [
+        0,
+        2
+      ],
+      "extra_chosen_up_to": [
+        0,
+        3
+      ]
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": false,
+      "winner": null
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": false,
+      "winner": null
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "exited": 2
+    },
+    "expected": {
+      "ends": true,
+      "winner": "defender"
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": true,
+      "winner": "attacker"
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "exited": 4
+    },
+    "expected": {
+      "ends": true,
+      "winner": "attacker"
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": false,
+      "winner": null
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": false,
+      "winner": null
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "exited": 2
+    },
+    "expected": {
+      "ends": true,
+      "winner": "defender"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "exited": 3
+    },
+    "expected": {
+      "ends": true,
+      "winner": "attacker"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "exited": 4
+    },
+    "expected": {
+      "ends": true,
+      "winner": "attacker"
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_income",
+    "inputs": {
+      "exited": 2,
+      "currency_faces": [
+        3
+      ],
+      "area_face": null
+    },
+    "expected": {
+      "currency": [
+        0,
+        30
+      ],
+      "attacker_area_gain": 0
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_wall_income",
+    "inputs": {
+      "exited": 3,
+      "currency_faces": [
+        1,
+        4,
+        6
+      ],
+      "area_face": 2
+    },
+    "expected": {
+      "currency": [
+        110,
+        0
+      ],
+      "attacker_area_gain": 2
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_experience",
+    "inputs": {
+      "encounter": "wall",
+      "participants": [
+        "a",
+        "b",
+        "d"
+      ],
+      "escaped": [
+        "a"
+      ],
+      "bonus_faces": {
+        "a": 2
+      }
+    },
+    "expected": {
+      "experience": {
+        "a": 3,
+        "b": 1,
+        "d": 1
+      }
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_experience",
+    "inputs": {
+      "encounter": "escape",
+      "participants": [
+        "a",
+        "b",
+        "d"
+      ],
+      "escaped": [
+        "a"
+      ],
+      "bonus_faces": null
+    },
+    "expected": {
+      "experience": {
+        "a": 2,
+        "b": 1,
+        "d": 1
+      }
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_standing",
+    "inputs": {
+      "encounter": "wall",
+      "escaped": [],
+      "crossed": [],
+      "roster_values": [
+        1100,
+        1199
+      ],
+      "failed_morale": [
+        false,
+        false
+      ],
+      "defender_face": 5
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        5
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_standing",
+    "inputs": {
+      "encounter": "wall",
+      "escaped": [],
+      "crossed": [
+        "x"
+      ],
+      "roster_values": [
+        1100,
+        1200
+      ],
+      "failed_morale": [
+        true,
+        true
+      ],
+      "defender_face": 2
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_standing",
+    "inputs": {
+      "encounter": "wall",
+      "escaped": [
+        "x"
+      ],
+      "crossed": [
+        "x",
+        "y"
+      ],
+      "roster_values": [
+        1350,
+        1100
+      ],
+      "failed_morale": [
+        true,
+        false
+      ],
+      "defender_face": null
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      467
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_standing",
+    "inputs": {
+      "encounter": "escape",
+      "escaped": [],
+      "crossed": null,
+      "roster_values": [
+        1100,
+        1100
+      ],
+      "failed_morale": [
+        false,
+        true
+      ],
+      "defender_face": 3
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      468
+    ]
+  },
+  {
+    "rule": "m.legacy_exit_standing",
+    "inputs": {
+      "encounter": "escape",
+      "escaped": [
+        "a",
+        "b"
+      ],
+      "crossed": null,
+      "roster_values": [
+        1100,
+        1350
+      ],
+      "failed_morale": [
+        false,
+        false
+      ],
+      "defender_face": null
+    },
+    "expected": {
+      "standing_change": [
+        4,
+        0
+      ]
+    },
+    "pages": [
+      468
+    ]
+  }
+]

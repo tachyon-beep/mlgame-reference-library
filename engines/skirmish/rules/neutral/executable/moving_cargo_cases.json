@@ -1,0 +1,666 @@
+[
+  {
+    "rule": "m.cargo_setup",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "passable_route": true,
+      "touches_start_edge": true,
+      "defender_distances": [
+        12
+      ],
+      "attacker_distances": [
+        6
+      ],
+      "campaign_absences": 2
+    },
+    "expected": {
+      "legal": true,
+      "chosen_per_side": 10,
+      "free_defender_hires_max": 2
+    }
+  },
+  {
+    "rule": "m.cargo_setup",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "passable_route": false,
+      "touches_start_edge": true,
+      "defender_distances": [
+        12
+      ],
+      "attacker_distances": [
+        6
+      ],
+      "campaign_absences": 2
+    },
+    "expected": {
+      "legal": false,
+      "chosen_per_side": 10,
+      "free_defender_hires_max": 2
+    }
+  },
+  {
+    "rule": "m.cargo_setup",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "passable_route": true,
+      "touches_start_edge": true,
+      "defender_distances": [
+        12.01
+      ],
+      "attacker_distances": [
+        6
+      ],
+      "campaign_absences": 2
+    },
+    "expected": {
+      "legal": false,
+      "chosen_per_side": 10,
+      "free_defender_hires_max": 2
+    }
+  },
+  {
+    "rule": "m.cargo_setup",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "passable_route": true,
+      "touches_start_edge": true,
+      "defender_distances": [
+        0
+      ],
+      "attacker_distances": [
+        6.01
+      ],
+      "campaign_absences": 2
+    },
+    "expected": {
+      "legal": false,
+      "chosen_per_side": 10,
+      "free_defender_hires_max": 2
+    }
+  },
+  {
+    "rule": "m.cargo_move",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "distance": 6,
+      "toward_far_edge": true,
+      "stays_at_ground_level": true,
+      "avoids_blockers": true,
+      "riders": [
+        "r"
+      ],
+      "units_in_path": [
+        "u"
+      ],
+      "obstacles": [
+        "b"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "carry": [
+        "r"
+      ],
+      "displace_minimally": [
+        "u"
+      ],
+      "remove_obstacles": [
+        "b"
+      ],
+      "targetable": false,
+      "blocks_sight": true,
+      "rider_cover": "partial"
+    }
+  },
+  {
+    "rule": "m.cargo_move",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "distance": 0,
+      "toward_far_edge": true,
+      "stays_at_ground_level": true,
+      "avoids_blockers": true,
+      "riders": [
+        "r"
+      ],
+      "units_in_path": [
+        "u"
+      ],
+      "obstacles": [
+        "b"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "carry": [
+        "r"
+      ],
+      "displace_minimally": [
+        "u"
+      ],
+      "remove_obstacles": [
+        "b"
+      ],
+      "targetable": false,
+      "blocks_sight": true,
+      "rider_cover": "partial"
+    }
+  },
+  {
+    "rule": "m.cargo_move",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "distance": 6.1,
+      "toward_far_edge": true,
+      "stays_at_ground_level": true,
+      "avoids_blockers": true,
+      "riders": [
+        "r"
+      ],
+      "units_in_path": [
+        "u"
+      ],
+      "obstacles": [
+        "b"
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.cargo_move",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "distance": 2,
+      "toward_far_edge": true,
+      "stays_at_ground_level": true,
+      "avoids_blockers": false,
+      "riders": [
+        "r"
+      ],
+      "units_in_path": [
+        "u"
+      ],
+      "obstacles": [
+        "b"
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.cargo_options",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "moderated": true,
+      "runs_defenders": false,
+      "supplies_defender_allies": true,
+      "controls_transport": true,
+      "is_rider": true,
+      "mounted_profile_present": true,
+      "allow_mounted_use": true
+    },
+    "expected": {
+      "moderator_defender_roster": false,
+      "moderator_defender_allies": true,
+      "movement_controller": "moderator",
+      "mounted_shot_permitted": true,
+      "ignore_heavy_handling": true
+    }
+  },
+  {
+    "rule": "m.cargo_options",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "moderated": false,
+      "runs_defenders": false,
+      "supplies_defender_allies": false,
+      "controls_transport": false,
+      "is_rider": true,
+      "mounted_profile_present": true,
+      "allow_mounted_use": false
+    },
+    "expected": {
+      "moderator_defender_roster": false,
+      "moderator_defender_allies": false,
+      "movement_controller": "defender",
+      "mounted_shot_permitted": false,
+      "ignore_heavy_handling": false
+    }
+  },
+  {
+    "rule": "m.scenario_board_transport",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "aboard": true,
+      "elect_change": true
+    },
+    "expected": {
+      "aboard": false,
+      "slots_spent": 1,
+      "partial_cover_as_rider": false
+    }
+  },
+  {
+    "rule": "m.scenario_board_transport",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "aboard": false,
+      "elect_change": true
+    },
+    "expected": {
+      "aboard": true,
+      "slots_spent": 1,
+      "partial_cover_as_rider": true
+    }
+  },
+  {
+    "rule": "m.scenario_board_transport",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "aboard": true,
+      "elect_change": false
+    },
+    "expected": {
+      "aboard": true,
+      "slots_spent": 0,
+      "partial_cover_as_rider": true
+    }
+  },
+  {
+    "rule": "m.scenario_collect_transport_cargo",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "markers": 3,
+      "attacker_upright_free": true,
+      "distance": 1,
+      "elect": true,
+      "casualty": false
+    },
+    "expected": {
+      "markers": 4,
+      "slots_spent": 1
+    }
+  },
+  {
+    "rule": "m.scenario_collect_transport_cargo",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "markers": 3,
+      "attacker_upright_free": true,
+      "distance": 1.01,
+      "elect": true,
+      "casualty": false
+    },
+    "expected": {
+      "markers": 3,
+      "slots_spent": 0
+    }
+  },
+  {
+    "rule": "m.scenario_collect_transport_cargo",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "markers": 3,
+      "attacker_upright_free": false,
+      "distance": 0,
+      "elect": true,
+      "casualty": false
+    },
+    "expected": {
+      "markers": 3,
+      "slots_spent": 0
+    }
+  },
+  {
+    "rule": "m.scenario_collect_transport_cargo",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "markers": 3,
+      "attacker_upright_free": true,
+      "distance": 0,
+      "elect": true,
+      "casualty": true
+    },
+    "expected": {
+      "markers": 0,
+      "slots_spent": 0
+    }
+  },
+  {
+    "rule": "m.cargo_result",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "touched_far_edge": false,
+      "round_end": false,
+      "on_board": [
+        1,
+        1
+      ],
+      "retained_markers": 10,
+      "withdrew": null,
+      "eligible_attackers": [
+        "u"
+      ],
+      "extra_d3": null
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.cargo_result",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "touched_far_edge": true,
+      "round_end": false,
+      "on_board": [
+        2,
+        2
+      ],
+      "retained_markers": 9,
+      "withdrew": null,
+      "eligible_attackers": [
+        "u"
+      ],
+      "extra_d3": null
+    },
+    "expected": {
+      "ended": true,
+      "winner": "defender",
+      "retained_markers": 9
+    }
+  },
+  {
+    "rule": "m.cargo_result",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "touched_far_edge": false,
+      "round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "retained_markers": 10,
+      "withdrew": null,
+      "eligible_attackers": [
+        "u"
+      ],
+      "extra_d3": null
+    },
+    "expected": {
+      "ended": true,
+      "winner": "attacker",
+      "retained_markers": 10
+    }
+  },
+  {
+    "rule": "m.cargo_result",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "touched_far_edge": false,
+      "round_end": false,
+      "on_board": [
+        2,
+        2
+      ],
+      "retained_markers": 15,
+      "withdrew": "attacker",
+      "eligible_attackers": [
+        "u"
+      ],
+      "extra_d3": null
+    },
+    "expected": {
+      "ended": true,
+      "winner": "defender",
+      "retained_markers": 15
+    }
+  },
+  {
+    "rule": "m.cargo_result",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "touched_far_edge": false,
+      "round_end": false,
+      "on_board": [
+        2,
+        2
+      ],
+      "retained_markers": 3,
+      "withdrew": "defender",
+      "eligible_attackers": [
+        "u"
+      ],
+      "extra_d3": {
+        "u": 3
+      }
+    },
+    "expected": {
+      "ended": true,
+      "winner": "attacker",
+      "extra_markers": {
+        "u": 3
+      },
+      "retained_markers": 6
+    }
+  },
+  {
+    "rule": "m.cargo_income",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "carriers": [
+        {
+          "markers": 4,
+          "casualty": false
+        },
+        {
+          "markers": 3,
+          "casualty": true
+        }
+      ],
+      "attacker_dice": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "defender_dice": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "retained_markers": 4,
+      "currency": [
+        40,
+        100
+      ]
+    }
+  },
+  {
+    "rule": "m.cargo_income",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "carriers": [
+        {
+          "markers": 5,
+          "casualty": false
+        },
+        {
+          "markers": 3,
+          "casualty": true
+        }
+      ],
+      "attacker_dice": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "defender_dice": [
+        6
+      ]
+    },
+    "expected": {
+      "retained_markers": 5,
+      "currency": [
+        50,
+        60
+      ]
+    }
+  },
+  {
+    "rule": "m.cargo_experience",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "participated": true,
+      "gathered_marker": true,
+      "casualty": false,
+      "defender_removed_loaded_enemy": false
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.cargo_experience",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "participated": true,
+      "gathered_marker": true,
+      "casualty": true,
+      "defender_removed_loaded_enemy": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.cargo_experience",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "participated": true,
+      "gathered_marker": false,
+      "casualty": true,
+      "defender_removed_loaded_enemy": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.cargo_standing",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "ten_recovered": true,
+      "exited_before_ten": false,
+      "attacker_d3": 3,
+      "defender_d3": null
+    },
+    "expected": {
+      "standing_delta": [
+        5,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.cargo_standing",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "ten_recovered": false,
+      "exited_before_ten": true,
+      "attacker_d3": null,
+      "defender_d3": 1
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "rule": "m.cargo_standing",
+    "pages": [
+      351
+    ],
+    "inputs": {
+      "ten_recovered": false,
+      "exited_before_ten": false,
+      "attacker_d3": null,
+      "defender_d3": null
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        1
+      ]
+    }
+  }
+]

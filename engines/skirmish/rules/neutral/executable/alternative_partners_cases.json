@@ -1,0 +1,311 @@
+[
+  {
+    "rule": "m.alternative_partner_offer",
+    "pages": [
+      295
+    ],
+    "inputs": {
+      "classification": 2,
+      "partner": "workshop"
+    },
+    "expected": {
+      "eligible": true
+    }
+  },
+  {
+    "rule": "m.alternative_mandated_scenario",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "partner": "sponsors",
+      "has_choice": true,
+      "face": 3
+    },
+    "expected": {
+      "restriction": [
+        "container_raid",
+        "container_collection",
+        "moving_cargo"
+      ],
+      "required_role": null
+    }
+  },
+  {
+    "rule": "m.alternative_mandated_scenario",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "partner": "importers",
+      "has_choice": true,
+      "face": 3
+    },
+    "expected": {
+      "restriction": [
+        "designated_commander",
+        "protected_unit",
+        "central_defence"
+      ],
+      "required_role": "attacker"
+    }
+  },
+  {
+    "rule": "m.alternative_mandated_scenario",
+    "pages": [
+      299
+    ],
+    "inputs": {
+      "partner": "distributors",
+      "has_choice": true,
+      "face": 4
+    },
+    "expected": {
+      "restriction": null,
+      "required_role": null
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "partner": "sponsors",
+      "encounter": "moving_cargo",
+      "elected": false
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": false
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "partner": "sponsors",
+      "encounter": "narrow_approach",
+      "elected": false
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "partner": "importers",
+      "encounter": "central_defence",
+      "elected": false
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": false
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "partner": "importers",
+      "encounter": "central_defence",
+      "elected": false,
+      "imposed_by_partner": true
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "partner": "workshop",
+      "encounter": "unrestricted",
+      "elected": false,
+      "roster_has_substitute": true
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    }
+  },
+  {
+    "rule": "m.alternative_contingent",
+    "pages": [
+      299
+    ],
+    "inputs": {
+      "partner": "distributors",
+      "encounter": "crowded_board",
+      "elected": true,
+      "count_face": 3
+    },
+    "expected": {
+      "include": true,
+      "fee": 0,
+      "crew_slots": 5,
+      "override_random_selection": true,
+      "as_group": false
+    }
+  },
+  {
+    "rule": "m.alternative_trade_access",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "partner": "importers",
+      "item_type": "imported_legality",
+      "listed_score": 12
+    },
+    "expected": {
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.alternative_commander_gift",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "active": true,
+      "market_candidates": [
+        "a",
+        "b"
+      ],
+      "selected": "b"
+    },
+    "expected": {
+      "add_to_commander_card": "b"
+    }
+  },
+  {
+    "rule": "m.alternative_investigation",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "fielded": true,
+      "available": [
+        "a",
+        "b"
+      ],
+      "drawn": "b"
+    },
+    "expected": {
+      "miss_next_game": "b"
+    }
+  },
+  {
+    "rule": "m.alternative_weekly_protection",
+    "pages": [
+      297
+    ],
+    "inputs": {
+      "event": "would_be_reclassified",
+      "protected_side": "a",
+      "acting_side": "a",
+      "used": true
+    },
+    "expected": {
+      "may_ignore": false
+    }
+  },
+  {
+    "rule": "m.alternative_workshop",
+    "pages": [
+      298
+    ],
+    "inputs": {
+      "event": "choose_crew",
+      "crew_has_substitute": true
+    },
+    "expected": {
+      "opponent_may_hire_free_specialist": true
+    }
+  },
+  {
+    "rule": "m.alternative_partner_tithe",
+    "pages": [
+      299
+    ],
+    "inputs": {
+      "partner": "dissidents",
+      "scenario_currency": 0,
+      "reserve": 10,
+      "pay": true,
+      "face": 2
+    },
+    "expected": {
+      "test_partnership": true
+    }
+  },
+  {
+    "rule": "m.alternative_opposition",
+    "pages": [
+      299
+    ],
+    "inputs": {
+      "event": "victory",
+      "designated": true,
+      "won": true,
+      "faces": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "currency": 50,
+      "standing": 1
+    }
+  },
+  {
+    "rule": "m.alternative_power_grant",
+    "pages": [
+      300
+    ],
+    "inputs": {
+      "stage": "break",
+      "value": 90,
+      "reserve": 85,
+      "pay": true
+    },
+    "expected": {
+      "remove_member": true,
+      "paid": 0
+    }
+  },
+  {
+    "rule": "m.alternative_power_risk",
+    "pages": [
+      300
+    ],
+    "inputs": {
+      "stage": "settlement",
+      "available": [
+        "x"
+      ],
+      "drawn": "x",
+      "power_used": true,
+      "unlicensed_count": 2,
+      "face": 5
+    },
+    "expected": {
+      "unit": "x",
+      "lasting_rolls": 1
+    }
+  }
+]

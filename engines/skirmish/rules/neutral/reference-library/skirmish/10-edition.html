@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter X · Edition and revision history | ML Game Reference Library</title>
+<style>:root{--ink:#202823;--green:#305448;--line:#c4cdc6;--paper:#fcfbf6;--quiet:#4d5a53;font-family:"Source Sans 3","Liberation Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main,.bar{max-width:58rem;margin:auto;padding:0 3.5rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:.86rem}.bar i{color:#829087;padding:0 .5em}.bar a{margin-left:1em}
+article{padding:2.25rem 0 5rem}p,li{font:1.07rem/1.56 "Source Serif 4","Liberation Serif",Georgia,serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{color:#142b22}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover{border-top:.65rem solid var(--green);border-bottom:1px solid var(--green);padding:1.1rem 0 1.3rem;margin-bottom:2.4rem}.series,.imprint,.number,.spec{font:600 .78rem/1.5 "IBM Plex Mono","Liberation Mono",monospace;letter-spacing:.07em}.series{display:flex;justify-content:space-between}.series span,.number,.spec{text-transform:uppercase;color:var(--green)}.titleblock{padding:5.6rem 0 4rem}.titleblock h1{font:normal clamp(4.4rem,10vw,7.2rem)/1 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.055em;margin:0}.titleblock p{font:1.35rem/1.3 "Source Sans 3",Arial,sans-serif;margin:.7rem 0}.imprint{display:flex;justify-content:space-between;gap:1em;font-size:.72rem;letter-spacing:0;font-weight:normal}
+.chapter{border-top:5px solid var(--green);padding-top:1.25rem}.chapter h1{font:normal 3.5rem/1.06 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.035em;max-width:18em;margin:1.15rem 0 2rem}.topics{font-size:.85rem;line-height:1.8;border-block:1px solid var(--line);padding:.9rem 0}
+h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-top:1px solid var(--green);padding-top:.65em;margin:2.1em 0 .6em}h3{font-size:1.2rem}.spec{border-left:4px solid var(--green);padding:.55em .9em;background:#e8ede7;margin:1.6em 0 .7em}h4{font-size:1.22rem;margin:1.6em 0 .65em}p strong{font:600 .92em/1.3 "Source Sans 3",Arial,sans-serif}.identifier,.refs{font:normal .82rem/1.55 "Source Sans 3",Arial,sans-serif;color:var(--quiet)}code{font-family:"IBM Plex Mono","Liberation Mono",monospace;overflow-wrap:anywhere}.identifier{border-bottom:1px solid var(--line);padding-bottom:1em}
+.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.37;font-variant-numeric:tabular-nums}td,th{padding:.42em .55em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8ede7;border-top:1px solid var(--green);font-weight:600}.wide{font-size:.79rem}tr:nth-child(even){background:#f4f5ef}
+@media(max-width:640px){main,.bar{padding-inline:1.1rem}.chapter h1{font-size:2.5rem}.titleblock{padding:4rem 0}.imprint{flex-direction:column}.bar a{margin-left:.6em}}
+@page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
+@media print{.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+.series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
+@media print{:root{background:white}}
+
+caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
+.deployment{break-inside:avoid;margin:1.25em 0}.deployment svg{display:block;width:54mm;max-width:100%;font:2.6px sans-serif;fill:currentColor}
+.deployment figcaption{font-size:.88em;margin-top:.5em}
+@media print{
+  .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
+  .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
+  .print-topics li>a{min-width:0}
+  .print-topics .folio{flex:none;white-space:nowrap}
+  caption{break-after:avoid}
+}
+
+.reference-table{font-size:.94rem;overflow-wrap:normal;word-break:normal}
+.reference-table caption{color:var(--green);font-size:.98em}
+.fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
+.fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.fields col:first-child{width:28%}
+.reference-table .table-context th{width:auto;text-align:left;border-bottom:0;background:white;color:var(--green)}
+.roles th:first-child{width:34%}.roles th:last-child{width:19%}
+.faces th:first-child{width:12%}.faces th:last-child{width:18%}
+.cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
+.revisions th:first-child{width:13%}
+@media print{
+  .reference-table{font-size:9.5pt;line-height:1.32}
+  .reference-table th,.reference-table td{padding:.29em .45em}
+}
+
+.action-menu,.encounter-finder{table-layout:fixed}
+.action-menu th:nth-child(1){width:18%}.action-menu th:nth-child(2){width:16%}
+.action-menu th:nth-child(3){width:38%}
+.encounter-finder th:first-child{width:25%}.encounter-finder th:nth-child(2){width:13%}
+@media print{.action-lookup,.roster-finder{break-inside:avoid}}
+@media print{
+  .print-finder th:first-child{width:21%}
+  .print-finder th:nth-child(2){width:11%}
+  .print-finder th:nth-child(3){width:11%}
+}
+@media print{.revision-register{break-before:page}h5{break-after:avoid}}
+.page-reference{white-space:nowrap}
+h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
+.boxed-setups{table-layout:fixed}.boxed-setups th:nth-child(1){width:6%}.boxed-setups th:nth-child(2){width:37%}.boxed-setups th:nth-child(3){width:23%}.boxed-setups th:nth-child(4){width:19%}
+@media print{.rank-profiles,.boxed-setups,.boxed-setup-lookup{break-inside:avoid}}
+@media print{[id="01-battle--play-one-round"]{break-before:page}}
+
+.deployment svg{width:78mm;font-size:2.2px}
+@media print{.glossary-entry,.replay-step,.boundary-examples{break-inside:avoid}}
+.deck-lookup,.glossary-finder{table-layout:fixed}
+.deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
+.glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
+@media print{.faces{break-inside:avoid}}
+
+@media print{[id="appendix-d-example--fixed-replay"]{break-before:page}.play-step{break-inside:avoid}.play-step .print-topics ul{margin-block:.4em .8em}}
+
+h4:has(+.identifier){margin-bottom:.25em}
+h4+.identifier{margin-top:0;border-bottom:0;padding-bottom:0}
+@media print{
+  h4+.identifier,.table-intro{break-after:avoid}
+  p:has(>strong:only-child):has(+ul){break-after:avoid}
+}
+
+/* Front matter */
+.cover .series{display:block;font:600 1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:.015em}
+.cover .series strong{margin-right:.25em}
+.titleblock .purpose{max-width:34em;margin-top:1.3em;font:1.1rem/1.45 "Source Serif 4","Liberation Serif",serif}
+.cover .imprint{display:flex;justify-content:flex-start;gap:3em;flex-wrap:wrap;margin-top:0}
+.imprint dt,.directory-heading .column-label{font:600 .86rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.imprint dd{margin:.3em 0 0;font:1rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.book-directory .directory-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+.book-directory h3{margin:.7em 0 .3em}
+.book-directory ul{list-style:none;padding:0;margin:.3em 0 .8em}
+.book-directory li{font:1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;padding:.28em 0}
+#contents .book-directory li a{display:flex;gap:.7em;align-items:baseline}
+#contents .book-directory a:has(.folio)::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.citation{break-inside:avoid}
+@media print{
+  #contents .book-directory li{display:block;font:10.5pt/1.35 "Source Sans 3","Liberation Sans",sans-serif}
+  #contents h2{margin:.2em 0 .5em;font-size:23pt}
+  #contents h2[id$="open-board"]{break-before:page}
+  #contents h2[id$="read-a-rule"]{font-size:17pt;margin-top:.8em}
+  #contents .reference-table{table-layout:fixed}
+  #contents .reference-table th:first-child{width:20%}
+  #contents .reference-table th:last-child{width:29%}
+  .book-directory .folio{font-size:9pt}
+  .cover .series{font-size:12pt}
+  .cover .purpose{font-size:13pt}
+}
+
+.attack-ratings,.attack-properties {font-variant-numeric:tabular-nums}
+.attack-ratings :is(td,th):nth-child(n+5),.attack-ratings :is(td,th):nth-child(2),
+.attack-properties :is(td,th):nth-child(2) {text-align:right}
+@media print {
+  .attack-ratings :is(th,td) {padding-inline:.31em}
+  .attack-properties th:first-child {width:16%}
+  .attack-properties th:nth-child(2) {width:9%}
+}
+
+.deployment-coordinates :is(th,td):not(:first-child) {text-align:right}
+
+@media print, (min-width: 700px) {
+  .deployment-setup {display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; break-inside:avoid}
+  .deployment-setup .table-wrap,.deployment-setup figure {margin:.5em 0}
+}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html#directory">Contents</a> <a href="09-historical.html">Previous</a> <a href="appendix-a-glossary.html">Next</a></div></nav><main><article id="10-edition"><header class="chapter"><div class="number">Chapter X</div><h1>Edition and revision history</h1></header><p>This book follows <strong>revision 7.03 of the supplied compilation, dated 26 November 2019</strong>. “Current” here means current within that copy. The edition numbers below track changes to the compilation. A revision number alone cannot tell you which rule applies to a particular battle.</p>
+<h2>Choosing the applicable rule</h2>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Game format</th><th scope="col">Where to begin</th><th scope="col">How to apply the rules</th></tr></thead><tbody><tr><td>Current within compilation 7.03</td><td><a href="01-battle.html">Battle</a> · <a href="03-campaigns.html">Campaigns</a> · <a href="06-encounters.html">Encounters</a></td><td>Use Chapters I–VIII. Choose the format, campaign if any, and encounter. Apply additions such as campaigns and card packs only when the game uses them.</td></tr><tr><td>Historical campaign or boxed encounter</td><td><a href="09-historical.html">Historical procedures</a></td><td>Use Chapter IX. Source p. 434 identifies these procedures as superseded. Revision 4.27 restored the material removed in 4.24.</td></tr></tbody></table></div>
+<p><strong>Check the scope of a cross-reference.</strong> Source p. 26 restricts the <a href="01-battle.html#m.scenario_scale_wall">wall-scaling action</a> to the historical encounter on Source p. 466.</p>
+<p><strong>Check the underlying rule.</strong> Revision 3.13 records a change to the falling tables. Use the <a href="01-battle.html#topic-27">battle procedures</a> for the thresholds in this edition. Reconstructing the earlier values may require an earlier compilation.</p>
+<h2>Source and page references</h2>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Evidence</th><th scope="col">How to use it</th></tr></thead><tbody><tr><td>Cover and title information, Source pp. 1–2</td><td>Source p. 1 retains an earlier revision line, 6.02.5 dated 27 October 2019. The title information on Source p. 2 gives 7.03 and its date. The latest row on Source p. 490 corroborates the number.</td></tr><tr><td>Provenance statement, Source p. 2</td><td>The editors combined published rules, official corrections and answers, and separately marked unofficial community answers. Keep that distinction when citing an interpretation. The editors also describe correcting obvious errors and flagging uncertainty around other proposed corrections.</td></tr><tr><td>Contents, Source p. 5, and section openings, Source pp. 434 and 490</td><td>Book references give the location in this volume. Source references use the page printed in the compilation, which matches its one-based PDF position. The compilation contents gives Source p. 489 for the revision register. The register begins on Source p. 490.</td></tr></tbody></table></div>
+<h2 class="revision-register">Specification · Revision register</h2>
+<p>Every numbered entry on Source p. 490 appears below, in the source’s newest-first order. These are neutral summaries of the changes the editors recorded. Use them to locate the affected subject. The register supplies no independent play procedure.</p>
+<div class="table-wrap"><table class="reference-table revisions"><thead><tr><th scope="col">Source revision</th><th scope="col">Recorded change</th></tr></thead><tbody><tr><td>7.03</td><td>Added encounters from two supplements and a section on independent creatures.</td></tr><tr><td>7.02</td><td>Added the crisis campaign framework, initially without its encounters, plus new campaign favours and hazards.</td></tr><tr><td>7.01</td><td>A new compiler took over and reorganized the material. Added a roster family, two corruption variants, a named recruit and cards for two roster families. Updated equipment and market entries, hired units and support staff. Renamed an existing roster family.</td></tr></tbody></table></div>
+<h3>Compiler handover</h3>
+<p>The unnumbered divider marks the change of compiler between 6.02 and 7.01.</p>
+<div class="table-wrap"><table class="reference-table revisions"><thead><tr><th scope="col">Source revision</th><th scope="col">Recorded change</th></tr></thead><tbody><tr><td>6.02</td><td>Added cards for the weaker side and for a particular roster family.</td></tr><tr><td>6.01</td><td>Added individual hired-unit profiles.</td></tr><tr><td>6.00</td><td>Added support staff, an illicit market, equipment, companion creatures, heavy recruits and a weapon reference chart.</td></tr><tr><td>5.04</td><td>Added illicit alliances and a campaign about control of enterprises. Corrected a typographical error in a raid encounter.</td></tr><tr><td>5.03</td><td>Added a roster family with its weapons, equipment and weapon properties.</td></tr><tr><td>5.02</td><td>Corrected typographical errors and reorganized sections.</td></tr><tr><td>5.01</td><td>Added an individual executioner profile.</td></tr><tr><td>5.00</td><td>Added hazardous-environment encounters and individual character profiles.</td></tr><tr><td>4.30</td><td>Added hazardous terrain and battlefield rules.</td></tr><tr><td>4.29</td><td>Added equipment, a companion creature, ammunition rules and market pricing. Restored a door interaction.</td></tr><tr><td>4.28</td><td>Revised the custom hunter roster and added commercial alliances.</td></tr><tr><td>4.27</td><td>Restored previously removed historical material.</td></tr><tr><td>4.26</td><td>Added an independent creature, a hunting encounter and general tactical cards.</td></tr><tr><td>4.25</td><td>Added continuing campaigns and an escape encounter.</td></tr><tr><td>4.24</td><td>Revised a hazardous tile set and its obstacle-course encounter, corrected errors and missing references, and removed historical material.</td></tr><tr><td>4.23</td><td>Completed the review of narrative encounters. At this point the compiler reported coverage of the full 2018 rulebook.</td></tr><tr><td>4.22</td><td>Incorporated official corrections and added tools for moderated games.</td></tr><tr><td>4.21</td><td>Updated walled-board and open-board encounters, reorganized other encounters still awaiting review, and corrected typographical errors.</td></tr><tr><td>4.20</td><td>Updated the core battle rules, standalone games, the territory campaign and battlefield setup. Changed typefaces and made page links more prominent.</td></tr><tr><td>4.11</td><td>Updated hired units, support staff, heavy recruits, companion creatures and skills.</td></tr><tr><td>4.10</td><td>Updated roster lists, the market, weapons, weapon properties and equipment rules. Shortened the contents.</td></tr><tr><td>4.03</td><td>Corrected a typographical error and the price of a roster unit.</td></tr><tr><td>4.02</td><td>Corrected formatting. Added an individual unit’s special rules and abilities, with the abilities grouped in the relevant rules section. Added naming guidance for one roster family.</td></tr><tr><td>4.01</td><td>Added hired hunters and an individual character profile. Corrected typographical errors.</td></tr><tr><td>4.00</td><td>Added all encounters from the fourth instalment of an earlier supplement series.</td></tr><tr><td>3.18</td><td>Updated earlier core and supplement encounters using a later accessory pack.</td></tr><tr><td>3.17</td><td>Revised the ritual roster from its separate rules document.</td></tr><tr><td>3.16</td><td>Added the territory campaign and its holdings, and reorganized chapters.</td></tr><tr><td>3.15</td><td>Added rules for units with mental abilities and revised skills. Most skill changes affected wording. One escape skill became less effective.</td></tr><tr><td>3.14</td><td>Revised the hybrid roster from its separate rules document.</td></tr><tr><td>3.13</td><td>Changed the controlled-descent and falling tables to match a supplement. Added standalone games, a companion creature and heavy recruits for the main roster families.</td></tr><tr><td>3.12</td><td>Added prosthetic replacements and moved the existing battlefield flight text to the end-phase chapter.</td></tr><tr><td>3.11</td><td>Added one roster family’s card text and rules for a charge-delivering creature and a roster emblem.</td></tr><tr><td>3.10</td><td>Added a roster family and its weapons.</td></tr><tr><td>3.09</td><td>Added a linked summary of close-combat modifiers.</td></tr><tr><td>3.08</td><td>Updated the burning condition to the version in a later supplement.</td></tr><tr><td>3.07</td><td>Moved standalone games and two roster creation sections ahead of equipment and market rules.</td></tr><tr><td>3.06</td><td>Corrected typographical errors and incorporated the community questions and answers dated 11 June 2018.</td></tr></tbody></table></div>
+</article></main></body></html>

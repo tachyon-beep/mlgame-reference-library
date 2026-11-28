@@ -1,0 +1,1089 @@
+{
+  "cards": [
+    {
+      "card_id": "card.p419.r01",
+      "source_lookup": "...Click",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p419.r02",
+      "source_lookup": "A Good Day",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p419.r03",
+      "source_lookup": "Adrenaline Surge",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p419.r04",
+      "source_lookup": "Bait and Switch",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p419.r05",
+      "source_lookup": "Battle Madness",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r06",
+      "source_lookup": "Beast Lure",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r07",
+      "source_lookup": "Beast Repellent",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p419.r08",
+      "source_lookup": "Blackout",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r09",
+      "source_lookup": "Blazing Fury",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r10",
+      "source_lookup": "Blood Debt",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p419.r11",
+      "source_lookup": "Breach and Clear",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p419.r12",
+      "source_lookup": "Bullet Magnet",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p419.r13",
+      "source_lookup": "Burst of Courage",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r14",
+      "source_lookup": "Chain Attacks",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p419.r15",
+      "source_lookup": "Close to Retirement",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p419.r16",
+      "source_lookup": "Combat Drugs",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p419.r17",
+      "source_lookup": "Counter-Assault",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p420.r01",
+      "source_lookup": "Crossfire",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p420.r02",
+      "source_lookup": "Cut Their Supply",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p420.r03",
+      "source_lookup": "Dangerous Footing",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p420.r04",
+      "source_lookup": "Deadlock",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p420.r05",
+      "source_lookup": "Death Trap",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p420.r06",
+      "source_lookup": "Dedicated to Duty",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p420.r07",
+      "source_lookup": "Desperate Effort",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p420.r08",
+      "source_lookup": "Disorienting Shadows",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p420.r09",
+      "source_lookup": "Distraction",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p420.r10",
+      "source_lookup": "Double Time",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p420.r11",
+      "source_lookup": "Double-Fisted",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p420.r12",
+      "source_lookup": "Duck and Cover",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p420.r13",
+      "source_lookup": "Emergency Seal",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p420.r14",
+      "source_lookup": "Fall Back",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p420.r15",
+      "source_lookup": "Fearsome Reputation",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p420.r16",
+      "source_lookup": "Fire Discipline",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p420.r17",
+      "source_lookup": "Forward Planning",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p420.r18",
+      "source_lookup": "Frag Trap",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p421.r01",
+      "source_lookup": "Got Your Back",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r02",
+      "source_lookup": "Grenade Bouquet",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p421.r03",
+      "source_lookup": "Group Tactics",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p421.r04",
+      "source_lookup": "Hard Stop",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r05",
+      "source_lookup": "Having a Bad Day",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p421.r06",
+      "source_lookup": "Healthy Paranoia",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p421.r07",
+      "source_lookup": "Hidden Blade",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p421.r08",
+      "source_lookup": "Hidden Passage",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p421.r09",
+      "source_lookup": "History of Violence",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p421.r10",
+      "source_lookup": "Hive Tremors",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p421.r11",
+      "source_lookup": "Just Add Nails",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p421.r12",
+      "source_lookup": "Last Gasp",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p421.r13",
+      "source_lookup": "Last Round",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p421.r14",
+      "source_lookup": "Long Arm",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r15",
+      "source_lookup": "Look the Other Way",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r16",
+      "source_lookup": "Loose cannon",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r17",
+      "source_lookup": "Loud and Clear",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p421.r18",
+      "source_lookup": "Lucky Find",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p422.r01",
+      "source_lookup": "Lucky Lho-stick Case",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p422.r02",
+      "source_lookup": "Lucky Shot",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p422.r03",
+      "source_lookup": "Machine Curse",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p422.r04",
+      "source_lookup": "Makeshift Armour",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p422.r05",
+      "source_lookup": "Makeshift Cover",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p422.r06",
+      "source_lookup": "Master Switch",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p422.r07",
+      "source_lookup": "Melta Trap",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p422.r08",
+      "source_lookup": "Nerves of Steel",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p422.r09",
+      "source_lookup": "Opening Volley",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p422.r10",
+      "source_lookup": "Point-Blank Shot",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p422.r11",
+      "source_lookup": "Preemptive Measures",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p422.r12",
+      "source_lookup": "Proper Preparation",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p422.r13",
+      "source_lookup": "Quick Time",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p422.r14",
+      "source_lookup": "Rapid Fire",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p422.r15",
+      "source_lookup": "Rapid Healing",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p422.r16",
+      "source_lookup": "Reaction Fire",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p422.r17",
+      "source_lookup": "Reckless Charge",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p422.r18",
+      "source_lookup": "Rejuve Stimm",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p422.r19",
+      "source_lookup": "Reload!",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p423.r01",
+      "source_lookup": "Ricochet",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p423.r02",
+      "source_lookup": "Rigged Door",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p423.r03",
+      "source_lookup": "Roger That !",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p423.r04",
+      "source_lookup": "Sacrifice",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p423.r05",
+      "source_lookup": "Secret Cache",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p423.r06",
+      "source_lookup": "Seize the Initiative",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p423.r07",
+      "source_lookup": "Service Tunnels",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p423.r08",
+      "source_lookup": "Shield Wall",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p423.r09",
+      "source_lookup": "Slippery",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p423.r10",
+      "source_lookup": "Snap Fire",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p423.r11",
+      "source_lookup": "Speedy Recovery",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p423.r12",
+      "source_lookup": "Spiked Drinks",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p423.r13",
+      "source_lookup": "Spreading Conflagration",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p423.r14",
+      "source_lookup": "Stand Firm",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p423.r15",
+      "source_lookup": "Steel Fury",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p423.r16",
+      "source_lookup": "Sterner Stuff",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p423.r17",
+      "source_lookup": "Stop Resisting",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p423.r18",
+      "source_lookup": "Sump Slump",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p423.r19",
+      "source_lookup": "Suppressing Fire",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p423.r20",
+      "source_lookup": "Swift Justice",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p423.r21",
+      "source_lookup": "Tactical Deployment",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p424.r01",
+      "source_lookup": "Take the Initiative",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p424.r02",
+      "source_lookup": "Tech Override",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p424.r03",
+      "source_lookup": "They’re Everywhere !",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p424.r04",
+      "source_lookup": "Thundering Charge",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p424.r05",
+      "source_lookup": "Trap Chute",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p424.r06",
+      "source_lookup": "Trapped Console",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p424.r07",
+      "source_lookup": "Trusty Backup",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p424.r08",
+      "source_lookup": "Unstable Energy",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p424.r09",
+      "source_lookup": "Vacuum Chamber",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p424.r10",
+      "source_lookup": "Violent-Minded",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p424.r11",
+      "source_lookup": "What’s a few Teeth ?",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p424.r12",
+      "source_lookup": "Wrong Again",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p424.r13",
+      "source_lookup": "You !",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p424.r14",
+      "source_lookup": "You’re coming with Me !",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p425.r01",
+      "source_lookup": "Decoy",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r02",
+      "source_lookup": "Giant Killer",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r03",
+      "source_lookup": "Grateful Trader",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r04",
+      "source_lookup": "Hard Training",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r05",
+      "source_lookup": "Miraculous Recovery",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r06",
+      "source_lookup": "Old Wound",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r07",
+      "source_lookup": "Paid in Full",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r08",
+      "source_lookup": "Secret Stash",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r09",
+      "source_lookup": "Sudden Death",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r10",
+      "source_lookup": "Survivalist",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r11",
+      "source_lookup": "Wandering Doc",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r12",
+      "source_lookup": "Welcome Stranger",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p425.r13",
+      "source_lookup": "Welcome Stranger",
+      "pack_code": "U"
+    },
+    {
+      "card_id": "card.p426.r01",
+      "source_lookup": "Blessed Visions",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r02",
+      "source_lookup": "Call the Faithful",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p426.r03",
+      "source_lookup": "Deadmen Walking",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r04",
+      "source_lookup": "Divine Motivation",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r05",
+      "source_lookup": "Effigy of the Damned",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r06",
+      "source_lookup": "Faith Through Fear",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r07",
+      "source_lookup": "Faith Through Fire",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r08",
+      "source_lookup": "For The Lost!",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r09",
+      "source_lookup": "Let It Burn!",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r10",
+      "source_lookup": "No Prisoners!",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r11",
+      "source_lookup": "Redemption",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r12",
+      "source_lookup": "Righteous Day",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p426.r13",
+      "source_lookup": "Stirring Oration",
+      "pack_code": "C"
+    },
+    {
+      "card_id": "card.p427.r01",
+      "source_lookup": "Blessed by Death",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r02",
+      "source_lookup": "Blood Surge",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r03",
+      "source_lookup": "Bountiful Feast",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r04",
+      "source_lookup": "Frenzy",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r05",
+      "source_lookup": "Rend and Tear",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r06",
+      "source_lookup": "Scent of Blood",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r07",
+      "source_lookup": "Visions of Slaughter",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p427.r08",
+      "source_lookup": "Whirlwind of Blows",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p428.r01",
+      "source_lookup": "Assassins",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r02",
+      "source_lookup": "Dancing Shadows",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r03",
+      "source_lookup": "Darkness Descends",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r04",
+      "source_lookup": "Dirt on You",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r05",
+      "source_lookup": "Eyes in the Dark",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r06",
+      "source_lookup": "Faceless",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r07",
+      "source_lookup": "Friend or Foe?",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r08",
+      "source_lookup": "Ghostly",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r09",
+      "source_lookup": "Labyrinth",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r10",
+      "source_lookup": "Mass Infiltration",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p428.r11",
+      "source_lookup": "Over Here...",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r12",
+      "source_lookup": "Perfect Disguises",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p428.r13",
+      "source_lookup": "Vanish",
+      "pack_code": "D"
+    },
+    {
+      "card_id": "card.p429.r01",
+      "source_lookup": "Ankle Holster",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r02",
+      "source_lookup": "Appropriate Force",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r03",
+      "source_lookup": "Big Red Key",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p429.r04",
+      "source_lookup": "Crackdown",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p429.r05",
+      "source_lookup": "“Don’t Trip!”",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r06",
+      "source_lookup": "Extra Vest",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r07",
+      "source_lookup": "Excellent Reconnaissance",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r08",
+      "source_lookup": "Informant",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p429.r09",
+      "source_lookup": "Jaded Veteran",
+      "pack_code": "En"
+    },
+    {
+      "card_id": "card.p429.r10",
+      "source_lookup": "Lockdown",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r11",
+      "source_lookup": "Shock and Awe",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p429.r12",
+      "source_lookup": "Stop and Search",
+      "pack_code": "DA"
+    },
+    {
+      "card_id": "card.p430.r01",
+      "source_lookup": "A New Strain",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r02",
+      "source_lookup": "Counter-Charge",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p430.r03",
+      "source_lookup": "Gas Trap",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p430.r04",
+      "source_lookup": "Not so Easy...",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r05",
+      "source_lookup": "Put Them Down !",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r06",
+      "source_lookup": "Scrag",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p430.r07",
+      "source_lookup": "Side by Side",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r08",
+      "source_lookup": "Siren Howls",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r09",
+      "source_lookup": "Stealthy Advance",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p430.r10",
+      "source_lookup": "Swift Redeployment",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p430.r11",
+      "source_lookup": "Three-Point Landing",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r12",
+      "source_lookup": "Tunnel Runners",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p430.r13",
+      "source_lookup": "Ultra-Violence",
+      "pack_code": "E"
+    },
+    {
+      "card_id": "card.p431.r01",
+      "source_lookup": "Cult Ambush",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p431.r02",
+      "source_lookup": "Anything’s a Weapon",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r03",
+      "source_lookup": "Blade Breaker",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r04",
+      "source_lookup": "Brutal Charge",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p431.r05",
+      "source_lookup": "Ceramite Skin",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r06",
+      "source_lookup": "Inhuman Resilience",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p431.r07",
+      "source_lookup": "Ironhide",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r08",
+      "source_lookup": "Knockout Blow",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r09",
+      "source_lookup": "Not Done Yet",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r10",
+      "source_lookup": "Second Wind",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r11",
+      "source_lookup": "Steel Constitution",
+      "pack_code": "G"
+    },
+    {
+      "card_id": "card.p431.r12",
+      "source_lookup": "Stimm Overload",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p431.r13",
+      "source_lookup": "Stimm Surge",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p431.r14",
+      "source_lookup": "Unstoppable Behemoth",
+      "pack_code": "B"
+    },
+    {
+      "card_id": "card.p431.r15",
+      "source_lookup": "Dark Blessings",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p432.r01",
+      "source_lookup": "Ambition",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r02",
+      "source_lookup": "Beat Down",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r03",
+      "source_lookup": "Bond of Brotherhood",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r04",
+      "source_lookup": "Die Trying",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r05",
+      "source_lookup": "For Close Encounters",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r06",
+      "source_lookup": "Intimidation",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r07",
+      "source_lookup": "Last Gap",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p432.r08",
+      "source_lookup": "Lead by Example",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p432.r09",
+      "source_lookup": "Solidarity",
+      "pack_code": "O"
+    },
+    {
+      "card_id": "card.p433.r01",
+      "source_lookup": "Auto-Healer",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r02",
+      "source_lookup": "Blood Cleansers",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r03",
+      "source_lookup": "Comm Burst",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r04",
+      "source_lookup": "Cortical Stimulants",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r05",
+      "source_lookup": "Enhanced Auspexes",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r06",
+      "source_lookup": "Experimental Rig",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r07",
+      "source_lookup": "Hyper Auto-Loader",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r08",
+      "source_lookup": "Medical Protocols",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r09",
+      "source_lookup": "Mesh Underlay",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r10",
+      "source_lookup": "Overcharge",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r11",
+      "source_lookup": "Pneumatic Injectors",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r12",
+      "source_lookup": "Rapid Fire",
+      "pack_code": "W"
+    },
+    {
+      "card_id": "card.p433.r13",
+      "source_lookup": "Warforge",
+      "pack_code": "V"
+    },
+    {
+      "card_id": "card.p433.r14",
+      "source_lookup": "Blood Money",
+      "pack_code": "W"
+    }
+  ]
+}

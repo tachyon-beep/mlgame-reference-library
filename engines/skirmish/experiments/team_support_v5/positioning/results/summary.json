@@ -1,0 +1,46 @@
+{
+  "games": 512,
+  "decisions": 46854,
+  "action_menus": 44781,
+  "outside_menus": 1776,
+  "checked_move_rows": 3385,
+  "qualifying_menus": 376,
+  "sampled_games": 183,
+  "seeds_with_sample": 149,
+  "acting_policy_counts": {
+    "veteran": 36,
+    "reference": 147
+  },
+  "chosen_qualifies": 42,
+  "by_replica": {
+    "516101": {
+      "initial": 0.1805487310473609,
+      "trained": 0.2091743241077941,
+      "delta": 0.02862559306043319
+    },
+    "516103": {
+      "initial": 0.175888242838857,
+      "trained": 0.16060812606863234,
+      "delta": -0.015280116770224672
+    },
+    "516107": {
+      "initial": 0.28202290959536935,
+      "trained": 0.3533727125509162,
+      "delta": 0.07134980295554683
+    }
+  },
+  "initial": 0.21281996116052912,
+  "trained": 0.2410517209091142,
+  "delta": 0.028231759748585116,
+  "delta_ci95": [
+    0.011026851682835785,
+    0.04575085669832277
+  ],
+  "omitted_bootstrap_draws": 0,
+  "actor_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "sampling_weight_digests": {
+    "reference": "a2e338ffc3788c26b4b695c492011f79ce7b79639a2c3a6fac82a2c4667d41a7",
+    "veteran": "9a9c204897c39cd35ea69d2486000e26d2592c1421ad187be75eb206af400a72"
+  },
+  "protocol_sha256": "2fda7b83f0e4a35c48ae27ec48566614540f39b5705d7ac949dc91281261fdbc"
+}

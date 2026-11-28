@@ -1,0 +1,146 @@
+{
+  "A": {
+    "policy": "Calibrated",
+    "seed": 978260000,
+    "reference_side": 0,
+    "selected_action": "B1 takes aim.",
+    "legal": [
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "hold",
+          "target": null
+        },
+        "probability": 0.11291586670632675
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "dock"
+        },
+        "probability": 0.17287341331699446
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "stair"
+        },
+        "probability": 0.17287341331699446
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        "probability": 0.12777401331818153
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "hold",
+          "target": null
+        },
+        "probability": 0.11291586670632675
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "move",
+          "target": "dock"
+        },
+        "probability": 0.17287341331699446
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "aim",
+          "target": null
+        },
+        "probability": 0.12777401331818153
+      }
+    ],
+    "entropy": 0.9911209986015179,
+    "outcome": "D",
+    "verified": "Verified 104 decisions from seed 978260000.",
+    "west_east_model_sha256": [
+      "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0"
+    ],
+    "replay_sha256": "0a177a08b5f76a9ae6adcb8d6a151d07793a3d5271fd54ef6875850aca1face0"
+  },
+  "B": {
+    "policy": "scale_0",
+    "seed": 978260000,
+    "reference_side": 0,
+    "selected_action": "B1 takes aim.",
+    "legal": [
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "hold",
+          "target": null
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "dock"
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "stair"
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "hold",
+          "target": null
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "move",
+          "target": "dock"
+        },
+        "probability": 0.14285714285714285
+      },
+      {
+        "action": {
+          "fighter": 3,
+          "kind": "aim",
+          "target": null
+        },
+        "probability": 0.14285714285714285
+      }
+    ],
+    "entropy": 1.0,
+    "outcome": "D",
+    "verified": "Verified 97 decisions from seed 978260000.",
+    "west_east_model_sha256": [
+      "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4"
+    ],
+    "replay_sha256": "aec399b2f96d85b9fc5dddcc84a6088253b3e4a27b67e69de9b2cf4def6bef3a"
+  }
+}

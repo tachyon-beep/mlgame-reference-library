@@ -1,0 +1,74 @@
+{
+  "games": 512,
+  "recovery_menus": 1857,
+  "optional_menus": 222,
+  "solo_only_menus": 1635,
+  "eligible_games": 137,
+  "eligible_seeds": 114,
+  "acting_policies": {
+    "veteran": 55,
+    "reference": 82
+  },
+  "by_replica": {
+    "516101": {
+      "initial": 0.5108997439627148,
+      "trained": 0.5294855136409022,
+      "delta": 0.01858576967818748
+    },
+    "516103": {
+      "initial": 0.5249464696911349,
+      "trained": 0.5145454208297375,
+      "delta": -0.010401048861397366
+    },
+    "516107": {
+      "initial": 0.5270561577093137,
+      "trained": 0.4964935610748498,
+      "delta": -0.030562596634463868
+    }
+  },
+  "initial": 0.5209674571210544,
+  "trained": 0.5135081651818298,
+  "delta": -0.007459291939224584,
+  "delta_cluster_percentile_95": [
+    -0.008321184512967681,
+    -0.006602346111615103
+  ],
+  "verified_example": {
+    "seed": 4187600002,
+    "reference_side": 0,
+    "decision": 23,
+    "replay_decisions": 83,
+    "side": 1,
+    "actions": [
+      {
+        "fighter": 3,
+        "kind": "recover",
+        "target": null
+      },
+      {
+        "fighter": 3,
+        "kind": "recover",
+        "target": 2
+      }
+    ],
+    "chosen_by_shipped_policy": {
+      "fighter": 3,
+      "kind": "recover",
+      "target": null
+    },
+    "feature_columns_differing_between_legal_rows": [
+      "assisted"
+    ],
+    "helper_probabilities": {
+      "516101_initial": 0.5152066760973242,
+      "516101_trained": 0.5408228286552818,
+      "516103_initial": 0.5200877849961437,
+      "516103_trained": 0.5134398248540712,
+      "516107_initial": 0.5183712706648663,
+      "516107_trained": 0.48813542296147344
+    },
+    "inspected_observation_sha256": "5724f711d26ad12216085b857f7105967871b75fd5c6c4273fe85efdefecb7f1"
+  },
+  "actors_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "protocol_sha256": "5971ab7bca2b9dc4b4a95dac5b022b7c4f5dccc8ef243b2beed68a4f31fa26b5"
+}

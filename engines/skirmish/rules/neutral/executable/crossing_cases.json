@@ -1,0 +1,430 @@
+[
+  {
+    "rule": "m.hostile_layout_option",
+    "pages": [
+      365
+    ],
+    "inputs": {
+      "use_environment": true,
+      "objectives_reachable": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "use_environment_and_events": true,
+      "objectives_accessible": false
+    }
+  },
+  {
+    "rule": "m.hostile_layout_option",
+    "pages": [
+      365
+    ],
+    "inputs": {
+      "use_environment": false,
+      "objectives_reachable": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "use_environment_and_events": false,
+      "objectives_accessible": true
+    }
+  },
+  {
+    "rule": "m.crossing_setup",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "edge_clearances": [
+        8,
+        10,
+        11,
+        8
+      ],
+      "first_placer": 1,
+      "moderator_controls": true
+    },
+    "expected": {
+      "legal": true,
+      "chosen_per_side": 10,
+      "placing_sides": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "environment_and_events": "moderator_choice"
+    }
+  },
+  {
+    "rule": "m.crossing_setup",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "edge_clearances": [
+        8,
+        10,
+        11,
+        7.99
+      ],
+      "first_placer": 1,
+      "moderator_controls": false
+    },
+    "expected": {
+      "legal": false,
+      "chosen_per_side": 10,
+      "placing_sides": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "environment_and_events": "scenario_generation"
+    }
+  },
+  {
+    "rule": "m.edge_extract",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "final_phase": true,
+      "engaged": false,
+      "edge_distance": 1,
+      "take_exit": true,
+      "container_distance": 1,
+      "take_container": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": true,
+      "container_extracted": true,
+      "crew_size_delta_for_morale": -1,
+      "casualties_added_for_morale": 0
+    }
+  },
+  {
+    "rule": "m.edge_extract",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "final_phase": true,
+      "engaged": false,
+      "edge_distance": 1,
+      "take_exit": true,
+      "container_distance": 1.1,
+      "take_container": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": true,
+      "container_extracted": false,
+      "crew_size_delta_for_morale": -1,
+      "casualties_added_for_morale": 0
+    }
+  },
+  {
+    "rule": "m.edge_extract",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "final_phase": true,
+      "engaged": true,
+      "edge_distance": 0,
+      "take_exit": true,
+      "container_distance": 0,
+      "take_container": true
+    },
+    "expected": {
+      "eligible": false,
+      "escaped": false,
+      "container_extracted": false,
+      "crew_size_delta_for_morale": 0,
+      "casualties_added_for_morale": 0
+    }
+  },
+  {
+    "rule": "m.edge_extract",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "final_phase": true,
+      "engaged": false,
+      "edge_distance": 1.01,
+      "take_exit": true,
+      "container_distance": 0,
+      "take_container": true
+    },
+    "expected": {
+      "eligible": false,
+      "escaped": false,
+      "container_extracted": false,
+      "crew_size_delta_for_morale": 0,
+      "casualties_added_for_morale": 0
+    }
+  },
+  {
+    "rule": "m.event_expiry_override",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "rounds_applied": 0,
+      "ordinary_discard_trigger": false
+    },
+    "expected": {
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.event_expiry_override",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "rounds_applied": 0,
+      "ordinary_discard_trigger": true
+    },
+    "expected": {
+      "discard": true
+    }
+  },
+  {
+    "rule": "m.event_expiry_override",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "rounds_applied": 1,
+      "ordinary_discard_trigger": false
+    },
+    "expected": {
+      "discard": true
+    }
+  },
+  {
+    "rule": "m.edge_extract_result",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "escapes": [
+        3,
+        1
+      ],
+      "failed_and_fled": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "escapes": [
+        3,
+        3
+      ],
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.edge_extract_result",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        3
+      ],
+      "escapes": [
+        1,
+        0
+      ],
+      "failed_and_fled": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "escapes": [
+        1,
+        3
+      ],
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.edge_extract_result",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "escapes": [
+        2,
+        1
+      ],
+      "failed_and_fled": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "escapes": [
+        2,
+        1
+      ],
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.edge_extract_result",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "escapes": [
+        1,
+        1
+      ],
+      "failed_and_fled": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.crossing_income",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "containers": 2,
+      "pairs": [
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "currency": 140
+    }
+  },
+  {
+    "rule": "m.crossing_income",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "containers": 0,
+      "pairs": []
+    },
+    "expected": {
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.crossing_experience",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "participated": true,
+      "escaped": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.crossing_experience",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "participated": true,
+      "escaped": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.crossing_standing",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "starting_crew": 10,
+      "escaped": 5,
+      "failed_morale": true,
+      "face": 3
+    },
+    "expected": {
+      "standing_delta": 2
+    }
+  },
+  {
+    "rule": "m.crossing_standing",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "starting_crew": 9,
+      "escaped": 4,
+      "failed_morale": true,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": -1
+    }
+  },
+  {
+    "rule": "m.crossing_standing",
+    "pages": [
+      366
+    ],
+    "inputs": {
+      "starting_crew": 9,
+      "escaped": 5,
+      "failed_morale": false,
+      "face": 1
+    },
+    "expected": {
+      "standing_delta": 1
+    }
+  }
+]

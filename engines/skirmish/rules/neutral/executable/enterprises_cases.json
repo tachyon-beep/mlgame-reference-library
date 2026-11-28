@@ -1,0 +1,1950 @@
+[
+  {
+    "rule": "m.enterprise_card_h1",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h1"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "common_items": [
+          "synthesis_aid",
+          "medical_kit",
+          "physical_booster"
+        ],
+        "common_weapon_properties": [
+          "gas",
+          "toxin"
+        ]
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h1",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h1",
+        "h2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "common_items": [
+          "synthesis_aid",
+          "medical_kit",
+          "physical_booster"
+        ],
+        "common_weapon_properties": [
+          "gas",
+          "toxin"
+        ]
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h1",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "common_items": [
+          "synthesis_aid",
+          "medical_kit",
+          "physical_booster"
+        ],
+        "common_weapon_properties": [
+          "gas",
+          "toxin"
+        ]
+      },
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h2",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {},
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h2",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h2",
+        "h3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {},
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h2",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {},
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h3",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_doses_per_battle": 3,
+        "per_recipient": 1,
+        "item": "temporary_power_dose"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h3",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h3",
+        "h2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_doses_per_battle": 3,
+        "per_recipient": 1,
+        "item": "temporary_power_dose"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h3",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h3",
+        "h2",
+        "c9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_doses_per_battle": 3,
+        "per_recipient": 1,
+        "item": "temporary_power_dose"
+      },
+      "income_dice": 4
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h4",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h4"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "common_section": "imported_weapons"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h4",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h4",
+        "h2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "common_section": "imported_weapons"
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h4",
+    "pages": [
+      188
+    ],
+    "inputs": {
+      "controlled": [
+        "h4",
+        "h2",
+        "c6"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "common_section": "imported_weapons"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h5",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_equipped_contract_options": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h5",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h5",
+        "h7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_equipped_contract_options": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h5",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h5",
+        "h7",
+        "h8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_equipped_contract_options": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "all_members_skill": "charge_deterrence"
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h6",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h6"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_commander_choice": [
+          "capture_bird",
+          "power_linked_feline"
+        ],
+        "choices_common": true
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h6",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h6",
+        "h2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_commander_choice": [
+          "capture_bird",
+          "power_linked_feline"
+        ],
+        "choices_common": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h6",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h6",
+        "h2",
+        "c5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_commander_choice": [
+          "capture_bird",
+          "power_linked_feline"
+        ],
+        "choices_common": true
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h7",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "extra_chosen_cards": "D3"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h7",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h7",
+        "h5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "extra_chosen_cards": "D3",
+        "challenged_side_may_choose_stake": true
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h7",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h7",
+        "h5",
+        "c13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "extra_chosen_cards": "D3",
+        "challenged_side_may_choose_stake": true,
+        "defending_own_reasoning_pass": "may_choose_ambush_as_attacker"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h8",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "controlled": [
+        "h8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "exclusive_group": "partnership",
+        "class_one_delegation_page": 292,
+        "contract_specialist": 1,
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h9",
+    "pages": [
+      190
+    ],
+    "inputs": {
+      "controlled": [
+        "h9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "exclusive_group": "partnership",
+        "class_one_delegation_page": 293,
+        "contract_specialist": 1,
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h10",
+    "pages": [
+      190
+    ],
+    "inputs": {
+      "controlled": [
+        "h10"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "exclusive_group": "partnership",
+        "class_one_delegation_page": 291,
+        "contract_specialist": 1,
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h11",
+    "pages": [
+      190
+    ],
+    "inputs": {
+      "controlled": [
+        "h11"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "exclusive_group": "partnership",
+        "class_one_delegation_page": 294,
+        "contract_specialist": 1,
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h12",
+    "pages": [
+      190
+    ],
+    "inputs": {
+      "controlled": [
+        "h12"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "exclusive_group": "partnership",
+        "class_one_delegation_page": 290,
+        "contract_specialist": 1,
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h13",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "h13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "section": "central_authority_weapons"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h13",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "h13",
+        "c3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "section": "central_authority_weapons"
+      },
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_h13",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "h13",
+        "c3",
+        "h4"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_items": 1,
+        "recipients": 1,
+        "section": "central_authority_weapons"
+      },
+      "income_dice": 4
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c1",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c1"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_electrical_contact_weapon_per_member": 1
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c1",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c1",
+        "c2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_electrical_contact_weapon_per_member": 1,
+        "power_user_bounty_multiplier": 2
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c1",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c1",
+        "c2",
+        "h9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_electrical_contact_weapon_per_member": 1,
+        "power_user_bounty_multiplier": 2,
+        "identify_captive_reasoning_pass_multiplier": 2
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c2"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "supply_retry": "ignition_weapons"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c2",
+        "h10"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "supply_retry": "ignition_weapons"
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c2",
+        "h10",
+        "c1"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "supply_retry": "ignition_weapons"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c3",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "supply_retry": "all",
+        "common_section": "artificial_replacements"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c3",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c3",
+        "h13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "supply_retry": "all",
+        "common_section": "artificial_replacements"
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c3",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c3",
+        "h13",
+        "h10"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "supply_retry": "all",
+        "common_section": "artificial_replacements",
+        "one_weapon_per_member": [
+          "electrical",
+          "seismic"
+        ],
+        "also_add": "unstable",
+        "later_purchases": true
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c4",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c4"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "card_income": "m.enterprise_suit_draw"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c4",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c4",
+        "c5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "card_income": "m.enterprise_suit_draw",
+        "exclude_one_enemy_except": [
+          "t.commander",
+          "t.deputy"
+        ]
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c4",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c4",
+        "c5",
+        "h7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "card_income": "m.enterprise_suit_draw",
+        "exclude_one_enemy_except": [
+          "t.commander",
+          "t.deputy"
+        ]
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c5",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "basic_contract_max": 2,
+        "equipment_included": true
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c5",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c5",
+        "h9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "basic_contract_max": 2,
+        "equipment_included": true,
+        "training": "m.enterprise_arena_check"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c5",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c5",
+        "h9",
+        "h6"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "basic_contract_max": 2,
+        "equipment_included": true,
+        "training": "m.enterprise_arena_check"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c6",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c6"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {},
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c6",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c6",
+        "c3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "per_officer_choice": [
+          "weapon_finish",
+          "fur",
+          "jewellery",
+          "formal_outfit"
+        ]
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c6",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "controlled": [
+        "c6",
+        "c3",
+        "c5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "per_officer_choice": [
+          "weapon_finish",
+          "fur",
+          "jewellery",
+          "formal_outfit"
+        ],
+        "commander_companion": "prestige",
+        "stays_after_standing_loss": true
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c7",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "supply_retry": "all",
+        "rarity_to_common_max": 9,
+        "markets": [
+          "standard",
+          "restricted"
+        ]
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c7",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c7",
+        "c3"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "supply_retry": "all",
+        "rarity_to_common_max": 9,
+        "markets": [
+          "standard",
+          "restricted"
+        ]
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c7",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c7",
+        "c3",
+        "c5"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "supply_retry": "all",
+        "rarity_to_common_max": 9,
+        "markets": [
+          "standard",
+          "restricted"
+        ]
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c8",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "free_support_choice": 1
+      },
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c8",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c8",
+        "h8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "free_support_choice": 1
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c8",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c8",
+        "h8",
+        "c7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "free_support_choice": 1
+      },
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c9",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {},
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c9",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c9",
+        "h11"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {},
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c9",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c9",
+        "h11",
+        "h4"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {},
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c10",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c10"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "common_item": "temporary_power_dose"
+      },
+      "income_dice": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c10",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c10",
+        "c13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "common_item": "temporary_power_dose"
+      },
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c10",
+    "pages": [
+      193
+    ],
+    "inputs": {
+      "controlled": [
+        "c10",
+        "c13",
+        "h7"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "common_item": "temporary_power_dose"
+      },
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c11",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c11"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {},
+      "income_dice": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c11",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c11",
+        "c9"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {},
+      "income_dice": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c11",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c11",
+        "c9",
+        "h8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {},
+      "income_dice": 3
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c12",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c12"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "replace_one_critical_or_lethal_per_battle": "recovery"
+      },
+      "income_dice": 0,
+      "unresolved_link_threshold": {
+        "paid_restoration": "m.enterprise_restore_member"
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c12",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c12",
+        "h8"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "replace_one_critical_or_lethal_per_battle": "recovery"
+      },
+      "income_dice": 2,
+      "unresolved_link_threshold": {
+        "paid_restoration": "m.enterprise_restore_member"
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c12",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c12",
+        "h8",
+        "c13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "replace_one_critical_or_lethal_per_battle": "recovery"
+      },
+      "income_dice": 2,
+      "unresolved_link_threshold": {
+        "paid_restoration": "m.enterprise_restore_member"
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c13",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c13"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 0,
+      "benefits": {
+        "reroll_priority": true
+      },
+      "income_dice": 0,
+      "unresolved_link_threshold": {
+        "officer_save": 4,
+        "ignore_penetration": true
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c13",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c13",
+        "c10"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 1,
+      "benefits": {
+        "reroll_priority": true
+      },
+      "income_dice": 2,
+      "unresolved_link_threshold": {
+        "officer_save": 4,
+        "ignore_penetration": true
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c13",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "controlled": [
+        "c13",
+        "c10",
+        "c12"
+      ],
+      "classification": 1
+    },
+    "expected": {
+      "active": true,
+      "links": 2,
+      "benefits": {
+        "reroll_priority": true
+      },
+      "income_dice": 2,
+      "unresolved_link_threshold": {
+        "officer_save": 4,
+        "ignore_penetration": true
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_link_effects",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "card": "c1",
+      "controlled": [
+        "c1"
+      ],
+      "classification": 2
+    },
+    "expected": {
+      "replace_with": "c10"
+    }
+  },
+  {
+    "rule": "m.enterprise_link_effects",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "card": "c2",
+      "controlled": [
+        "c2"
+      ],
+      "classification": 1,
+      "roster": "roster_132"
+    },
+    "expected": {
+      "active": false
+    }
+  },
+  {
+    "rule": "m.enterprise_link_income",
+    "pages": [
+      189
+    ],
+    "inputs": {
+      "card": "h8",
+      "controlled": [
+        "h8",
+        "c9"
+      ],
+      "classification": 1,
+      "faces": [
+        4
+      ],
+      "won": false
+    },
+    "expected": {
+      "income": 50
+    }
+  },
+  {
+    "rule": "m.enterprise_link_income",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "card": "h13",
+      "controlled": [
+        "h13",
+        "h4"
+      ],
+      "classification": 1,
+      "faces": [
+        4,
+        2,
+        4
+      ],
+      "won": false
+    },
+    "expected": {
+      "income": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_link_income",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "card": "c6",
+      "controlled": [
+        "c6"
+      ],
+      "classification": 1,
+      "faces": [],
+      "won": false
+    },
+    "expected": {
+      "income": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_link_income",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "card": "c6",
+      "controlled": [
+        "c6"
+      ],
+      "classification": 1,
+      "faces": [
+        5,
+        3
+      ],
+      "won": true
+    },
+    "expected": {
+      "income": 80
+    }
+  },
+  {
+    "rule": "m.enterprise_arena_check",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "role": "t.deputy",
+      "rating": 4,
+      "face": 1
+    },
+    "expected": {
+      "permanent_random_skill_from_contact_or_strength": false,
+      "lasting_injury_rolls": 1,
+      "eligible_groups": []
+    }
+  },
+  {
+    "rule": "m.enterprise_arena_check",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "role": "t.deputy",
+      "rating": 4,
+      "face": 3
+    },
+    "expected": {
+      "permanent_random_skill_from_contact_or_strength": false,
+      "lasting_injury_rolls": 0,
+      "eligible_groups": []
+    }
+  },
+  {
+    "rule": "m.enterprise_arena_check",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "role": "t.deputy",
+      "rating": 4,
+      "face": 5
+    },
+    "expected": {
+      "permanent_random_skill_from_contact_or_strength": true,
+      "lasting_injury_rolls": 0,
+      "eligible_groups": [
+        "contact",
+        "physical"
+      ]
+    }
+  },
+  {
+    "rule": "m.enterprise_restore_member",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "value_with_equipment": 180,
+      "faces": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "pay_holder": 280,
+      "restored": false,
+      "resilience_change": 0,
+      "grant_charge_deterrence_if_missing": false
+    }
+  },
+  {
+    "rule": "m.enterprise_restore_member",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "value_with_equipment": 180,
+      "faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "pay_holder": 280,
+      "restored": true,
+      "resilience_change": -1,
+      "grant_charge_deterrence_if_missing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_restore_member",
+    "pages": [
+      194
+    ],
+    "inputs": {
+      "value_with_equipment": 180,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "pay_holder": 280,
+      "restored": true,
+      "resilience_change": 0,
+      "grant_charge_deterrence_if_missing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_suit_draw",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "chosen": "hearts",
+      "drawn": "hearts",
+      "rank": 11
+    },
+    "expected": {
+      "income": 110
+    }
+  },
+  {
+    "rule": "m.enterprise_suit_draw",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "chosen": "hearts",
+      "drawn": "diamonds",
+      "rank": 13
+    },
+    "expected": {
+      "income": 65
+    }
+  },
+  {
+    "rule": "m.enterprise_suit_draw",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "chosen": "hearts",
+      "drawn": "clubs",
+      "rank": 10
+    },
+    "expected": {
+      "income": 0
+    }
+  },
+  {
+    "rule": "m.enterprise_suit_draw",
+    "pages": [
+      192
+    ],
+    "inputs": {
+      "chosen": "hearts",
+      "drawn": "hearts",
+      "rank": 1
+    },
+    "expected": {
+      "unresolved": "ace_value_unspecified",
+      "multiplier": 10
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_122"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_125"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_132"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_109"
+    },
+    "expected": {
+      "may_claim": true
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c1",
+    "pages": [
+      187,
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c1",
+        "c2",
+        "h9"
+      ],
+      "classification": 1,
+      "event": "claim_bounty",
+      "bounty": 75,
+      "power_user": true,
+      "commander_reasoning": 7,
+      "reasoning_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "payment": 150
+    }
+  }
+]

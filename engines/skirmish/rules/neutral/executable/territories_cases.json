@@ -1,0 +1,1476 @@
+[
+  {
+    "rule": "m.territory_item_traits",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_grant_traits",
+          "choices": 1
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_item_traits",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "roster_107"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_grant_traits",
+          "choices": 2
+        },
+        "standing": 2
+      }
+    }
+  },
+  {
+    "rule": "m.territory_variable_donations",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 2,
+          "sides": 6,
+          "multiplier": 5
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_variable_donations",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "roster_097"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 4,
+          "sides": 6,
+          "multiplier": 5
+        },
+        "standing": 2
+      }
+    }
+  },
+  {
+    "rule": "m.territory_risky_salvage",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "rule": "m.holding_risky_income"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_removal_income",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10,
+          "per": "preceding_roster_deletion"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_removal_income",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "roster": "roster_097"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 2,
+          "sides": 6,
+          "multiplier": 10,
+          "per": "preceding_roster_deletion"
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_composure_reroll",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "standing": 1,
+        "special": {
+          "rule": "m.territory_composure_retry"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_composure_reroll",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "active_benefits": {
+        "standing": 2,
+        "special": {
+          "rule": "m.holding_impose_impairment"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_contract_pair",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "recruit": {
+          "kind": "ordinary_contract",
+          "count": 2,
+          "includes_equipment": true
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_contract_pair",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "roster_103"
+    },
+    "expected": {
+      "active_benefits": {
+        "recruit": {
+          "kind": "ordinary_contract",
+          "count": 2,
+          "includes_equipment": true
+        },
+        "standing": 2
+      }
+    }
+  },
+  {
+    "rule": "m.territory_suit_income",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "standing": 1,
+        "income": {
+          "rule": "m.holding_card_income"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_suit_income",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "active_benefits": {
+        "standing": 2,
+        "income": {
+          "rule": "m.holding_card_income"
+        },
+        "special": {
+          "rule": "m.territory_exclude_enemy"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_power_control",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_blackout"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_power_control",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "roster_107"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_blackout"
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_captive_work",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10,
+          "extra_die_per": "assigned_captive"
+        },
+        "special": {
+          "rule": "m.territory_assign_captives"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_captive_work",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "roster_105"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10,
+          "extra_die_per": "assigned_captive"
+        },
+        "special": {
+          "rule": "m.territory_assign_captives"
+        },
+        "standing": 2
+      }
+    }
+  },
+  {
+    "rule": "m.territory_linked_distribution",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_linked_distribution",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "roster": "roster_101"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5,
+          "linked": "chemical_market",
+          "linked_multiplier": 10
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_delayed_deployment",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_arrival_point",
+          "groups": 1
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_delayed_deployment",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_arrival_point",
+          "groups": 2
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_guided_salvage",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 3,
+          "multiplier": 10,
+          "add_before_scaling": "attached_guides"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_ignition_supply",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "equipment": {
+          "kind": "ignition_throwable",
+          "recipients": 3
+        },
+        "special": {
+          "rule": "m.territory_supply_retry"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_salvage_absence",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 2,
+          "sides": 6,
+          "multiplier": 5,
+          "duplicate": "random_next_battle_absence"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_salvage_absence",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "roster_097"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 2,
+          "sides": 6,
+          "multiplier": 5
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_medical_support",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "recruit": {
+          "kind": "medical_support",
+          "count": 1
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_protected_home",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10
+        },
+        "standing": 1,
+        "recruit": {
+          "rule": "m.territory_recruit_roll"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_secondary_recruit",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_secondary_recruit",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "roster_103"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        },
+        "standing": 2,
+        "recruit": {
+          "rule": "m.territory_recruit_roll"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_gas_supply",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "equipment": {
+          "kind": "gas_throwable",
+          "recipients": 3
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_linked_production",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_linked_production",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "roster_103"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5,
+          "linked": "secondary_recruit",
+          "linked_multiplier": 10
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_chemical_market",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_chemical_price",
+          "discount": false
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_chemical_market",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": "roster_101"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_chemical_price",
+          "discount": true
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_injury_care",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_injury_choice",
+          "enhanced": false
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_injury_care",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "roster_101"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_injury_choice",
+          "enhanced": true
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_discount_market",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10
+        },
+        "equipment": {
+          "rule": "m.territory_bargain"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_discount_market",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "roster_107"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 10,
+          "linked": "item_traits",
+          "linked_dice": 2
+        },
+        "equipment": {
+          "rule": "m.territory_bargain"
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_priority_trade",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_priority_trade",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "roster": "roster_105"
+    },
+    "expected": {
+      "active_benefits": {
+        "income": {
+          "dice": 1,
+          "sides": 6,
+          "multiplier": 5
+        },
+        "special": {
+          "rule": "m.territory_priority_payment"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_edge_entry",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_edge_reserve",
+          "maximum": 3
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_edge_entry",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "roster": "roster_105"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_edge_reserve",
+          "maximum": 6
+        },
+        "standing": 1
+      }
+    }
+  },
+  {
+    "rule": "m.territory_stake_override",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "special": {
+          "rule": "m.territory_challenge_override"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_supply_support",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "roster": "other"
+    },
+    "expected": {
+      "active_benefits": {
+        "recruit": {
+          "kind": "supply_support",
+          "count": 1
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.territory_protected_home",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "roster": null,
+      "held": false
+    },
+    "expected": {
+      "active_benefits": {}
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "holding": "variable_donations",
+      "roster": "roster_097",
+      "faces": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "currency": 50,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "holding": "removal_income",
+      "roster": "roster_097",
+      "faces": [
+        1,
+        6,
+        2,
+        4
+      ],
+      "preceding_deletions": 2
+    },
+    "expected": {
+      "currency": 130,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "holding": "captive_work",
+      "roster": null,
+      "faces": [
+        2,
+        4,
+        6
+      ],
+      "assigned_captives": 2
+    },
+    "expected": {
+      "currency": 120,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "holding": "guided_salvage",
+      "roster": null,
+      "faces": [
+        2
+      ],
+      "attached_guides": 2
+    },
+    "expected": {
+      "currency": 40,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "holding": "salvage_absence",
+      "roster": null,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "currency": 30,
+      "random_absences": 1
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "holding": "salvage_absence",
+      "roster": "roster_097",
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "currency": 30,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "holding": "linked_distribution",
+      "roster": "roster_101",
+      "faces": [
+        4
+      ],
+      "controlled": [
+        "chemical_market"
+      ]
+    },
+    "expected": {
+      "currency": 40,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "holding": "linked_production",
+      "roster": "roster_103",
+      "faces": [
+        4
+      ],
+      "controlled": [
+        "secondary_recruit"
+      ]
+    },
+    "expected": {
+      "currency": 40,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_yield",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "holding": "discount_market",
+      "roster": "roster_107",
+      "faces": [
+        4,
+        2
+      ],
+      "controlled": [
+        "item_traits"
+      ]
+    },
+    "expected": {
+      "currency": 60,
+      "random_absences": 0
+    }
+  },
+  {
+    "rule": "m.territory_grant_traits",
+    "pages": [
+      155
+    ],
+    "inputs": {
+      "choices": 2,
+      "selected": [
+        "ignition",
+        "shock"
+      ],
+      "controlled": true
+    },
+    "expected": {
+      "traits_for_each_selected_item": [
+        "ignition",
+        "shock",
+        "unstable"
+      ],
+      "applies_to_later_purchases": true
+    }
+  },
+  {
+    "rule": "m.territory_composure_retry",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "failed": true,
+      "elect": true,
+      "already_marked": true
+    },
+    "expected": {
+      "reroll": true,
+      "marked": true,
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.holding_impose_impairment",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "enemies": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "marked": [
+        "a",
+        "b",
+        "c"
+      ],
+      "test_and_check_modifier": -1,
+      "expires": "battle_end"
+    }
+  },
+  {
+    "rule": "m.territory_exclude_enemy",
+    "pages": [
+      156
+    ],
+    "inputs": {
+      "nominee": "x"
+    },
+    "expected": {
+      "misses_battle": "x"
+    }
+  },
+  {
+    "rule": "m.territory_blackout",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "stage": "before_final_phase_morale",
+      "active": true,
+      "face": 4
+    },
+    "expected": {
+      "darkness": true
+    }
+  },
+  {
+    "rule": "m.territory_blackout",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "stage": "before_final_phase_morale",
+      "active": true,
+      "face": 5
+    },
+    "expected": {
+      "darkness": false
+    }
+  },
+  {
+    "rule": "m.territory_assign_captives",
+    "pages": [
+      157
+    ],
+    "inputs": {
+      "assigned": [
+        "x"
+      ]
+    },
+    "expected": {
+      "remaining_with_holding_on_transfer": [
+        "x"
+      ],
+      "ineligible_for_sale": [
+        "x"
+      ],
+      "may_attempt_rescue_any_time": true
+    }
+  },
+  {
+    "rule": "m.territory_arrival_point",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "groups": 2,
+      "selected_groups": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "crew": [
+        "a",
+        "b"
+      ],
+      "gaps": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    "expected": {
+      "legal": true,
+      "arrival": "end_round_one",
+      "point_level": "ground"
+    }
+  },
+  {
+    "rule": "m.territory_arrival_point",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "groups": 2,
+      "selected_groups": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "crew": [
+        "a",
+        "b"
+      ],
+      "gaps": {
+        "a": 1,
+        "b": 2.01
+      }
+    },
+    "expected": {
+      "legal": false,
+      "arrival": "end_round_one",
+      "point_level": "ground"
+    }
+  },
+  {
+    "rule": "m.territory_supply_retry",
+    "pages": [
+      158
+    ],
+    "inputs": {
+      "ignition_trait": true,
+      "elect": true
+    },
+    "expected": {
+      "retry_supply_check": true
+    }
+  },
+  {
+    "rule": "m.territory_recruit_roll",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "elect": true,
+      "faces": [
+        1,
+        5
+      ]
+    },
+    "expected": {
+      "offer": null
+    }
+  },
+  {
+    "rule": "m.territory_recruit_roll",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "elect": true,
+      "faces": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "offer": "trainee"
+    }
+  },
+  {
+    "rule": "m.territory_recruit_roll",
+    "pages": [
+      159
+    ],
+    "inputs": {
+      "elect": true,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "offer": "line_member"
+    }
+  },
+  {
+    "rule": "m.territory_chemical_price",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "item": "other",
+      "traits": [
+        "toxin"
+      ],
+      "price": 51,
+      "discount": true
+    },
+    "expected": {
+      "treat_as_common": true,
+      "price": 26
+    }
+  },
+  {
+    "rule": "m.territory_injury_choice",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "enhanced": false,
+      "action": "reroll_new",
+      "exceptional_death": true
+    },
+    "expected": {
+      "permitted": false,
+      "maximum_injuries": 0
+    }
+  },
+  {
+    "rule": "m.territory_injury_choice",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "enhanced": true,
+      "action": "reroll_new",
+      "exceptional_death": true
+    },
+    "expected": {
+      "permitted": true,
+      "maximum_injuries": 1
+    }
+  },
+  {
+    "rule": "m.territory_bargain",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "dice": [
+        1,
+        2
+      ],
+      "prestige_garment": false,
+      "item_price": 51,
+      "rarity": null,
+      "common": true
+    },
+    "expected": {
+      "acquire": false
+    }
+  },
+  {
+    "rule": "m.territory_bargain",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "dice": [
+        1,
+        2
+      ],
+      "prestige_garment": true,
+      "item_price": 51,
+      "rarity": null,
+      "common": true
+    },
+    "expected": {
+      "acquire": true,
+      "price": 25,
+      "common_only": true,
+      "exact_rarity": null
+    }
+  },
+  {
+    "rule": "m.territory_bargain",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "dice": [
+        3,
+        4
+      ],
+      "prestige_garment": false,
+      "item_price": 51,
+      "rarity": 6,
+      "common": false
+    },
+    "expected": {
+      "acquire": false,
+      "price": null,
+      "common_only": false,
+      "exact_rarity": 7
+    }
+  },
+  {
+    "rule": "m.territory_priority_payment",
+    "pages": [
+      160
+    ],
+    "inputs": {
+      "holder": "c",
+      "battle_sides": [
+        "a",
+        "b"
+      ],
+      "payers": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "first_round_priority": null,
+      "payments": {
+        "a": 20,
+        "b": 20
+      },
+      "holder_income": 40
+    }
+  },
+  {
+    "rule": "m.territory_edge_reserve",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "maximum": 3,
+      "selected": [
+        "a"
+      ],
+      "crew": [
+        "a",
+        "b"
+      ],
+      "stage": "priority",
+      "face": 3
+    },
+    "expected": {
+      "arrived": [],
+      "may_group_activate": false,
+      "must_use_one_entrance": false
+    }
+  },
+  {
+    "rule": "m.territory_edge_reserve",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "maximum": 3,
+      "selected": [
+        "a"
+      ],
+      "crew": [
+        "a",
+        "b"
+      ],
+      "stage": "priority",
+      "face": 4
+    },
+    "expected": {
+      "arrived": [
+        "a"
+      ],
+      "may_group_activate": true,
+      "must_use_one_entrance": true
+    }
+  },
+  {
+    "rule": "m.territory_challenge_override",
+    "pages": [
+      161
+    ],
+    "inputs": {
+      "phase": "contest",
+      "challenged": true,
+      "defending_own": true,
+      "elect": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "override": "choose_ambush_as_attacker"
+    }
+  },
+  {
+    "rule": "m.territory_optional_features",
+    "pages": [
+      154
+    ],
+    "inputs": {
+      "holding": "risky_salvage",
+      "moderator_elects": true,
+      "suitable_terrain": true
+    },
+    "expected": {
+      "features": [
+        "m.cross_pit",
+        "m.terrain_local_darkness",
+        "m.water_casualty"
+      ]
+    }
+  }
+]

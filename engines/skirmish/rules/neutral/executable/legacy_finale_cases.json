@@ -1,0 +1,626 @@
+[
+  {
+    "rule": "m.legacy_final_morale",
+    "inputs": {
+      "standings": [
+        2,
+        3,
+        3
+      ],
+      "side": 0,
+      "faces": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "morale_die": 2
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_morale",
+    "inputs": {
+      "standings": [
+        2,
+        3,
+        3
+      ],
+      "side": 1,
+      "faces": [
+        6
+      ]
+    },
+    "expected": {
+      "morale_die": 6
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_morale",
+    "inputs": {
+      "standings": [
+        2,
+        3,
+        3
+      ],
+      "side": 2,
+      "faces": [
+        5
+      ]
+    },
+    "expected": {
+      "morale_die": 5
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_consolidation",
+    "inputs": {
+      "area": 1,
+      "lost": true
+    },
+    "expected": {
+      "area": 1
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_consolidation",
+    "inputs": {
+      "area": 2,
+      "lost": true
+    },
+    "expected": {
+      "area": 1
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_consolidation",
+    "inputs": {
+      "area": 3,
+      "lost": true
+    },
+    "expected": {
+      "area": 2
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_standing",
+    "inputs": {
+      "winner_standing": 2,
+      "loser_standing": 3
+    },
+    "expected": {
+      "winner_adjustment": 1,
+      "loser_adjustment": -1
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_standing",
+    "inputs": {
+      "winner_standing": 3,
+      "loser_standing": 3
+    },
+    "expected": {
+      "winner_adjustment": 0,
+      "loser_adjustment": 0
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_standing",
+    "inputs": {
+      "winner_standing": 4,
+      "loser_standing": 3
+    },
+    "expected": {
+      "winner_adjustment": 0,
+      "loser_adjustment": 0
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_finalists",
+    "inputs": {
+      "region_rosters": {
+        "a": {
+          "standing": 4,
+          "rating": 6,
+          "area": 2
+        },
+        "b": {
+          "standing": 4,
+          "rating": 4,
+          "area": 3
+        },
+        "c": {
+          "standing": 3,
+          "rating": 9,
+          "area": 4
+        }
+      }
+    },
+    "expected": {
+      "qualified": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_finalists",
+    "inputs": {
+      "region_rosters": {
+        "a": {
+          "standing": 4,
+          "rating": 6,
+          "area": 2
+        },
+        "b": {
+          "standing": 4,
+          "rating": 4,
+          "area": 3
+        },
+        "c": {
+          "standing": 3,
+          "rating": 9,
+          "area": 4
+        },
+        "d": {
+          "standing": 4,
+          "rating": 4,
+          "area": 3
+        }
+      }
+    },
+    "expected": {
+      "qualified": [
+        "a"
+      ],
+      "unresolved_cutoff": [
+        "b",
+        "d"
+      ],
+      "places_left": 1
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_prepare",
+    "inputs": {
+      "completed": [
+        "first_battle_income",
+        "post_battle_duties"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "update_roster_without_recovery",
+      "complete": false
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_final_morale",
+    "inputs": {
+      "voluntary_failure": false
+    },
+    "expected": {
+      "passed": true
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_final_morale",
+    "inputs": {
+      "voluntary_failure": true
+    },
+    "expected": {
+      "passed": false
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_title",
+    "inputs": {
+      "sides": {
+        "a": {
+          "standing": 4,
+          "rating": 6,
+          "area": 2
+        },
+        "b": {
+          "standing": 4,
+          "rating": 4,
+          "area": 3
+        }
+      }
+    },
+    "expected": {
+      "title_holder": "a"
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_title",
+    "inputs": {
+      "sides": {
+        "a": {
+          "standing": 4,
+          "rating": 6,
+          "area": 2
+        },
+        "b": {
+          "standing": 4,
+          "rating": 6,
+          "area": 2
+        }
+      }
+    },
+    "expected": {
+      "unresolved": "all_tiebreakers_equal"
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_downtime",
+    "inputs": {
+      "completed": [
+        "clear_recovery"
+      ]
+    },
+    "expected": {
+      "next": "release_captives",
+      "complete": false
+    },
+    "pages": [
+      451,
+      452
+    ]
+  },
+  {
+    "rule": "m.legacy_final_clear_recovery",
+    "inputs": {
+      "recovering": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "clear_recovery_for": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      451
+    ]
+  },
+  {
+    "rule": "m.legacy_final_release",
+    "inputs": {
+      "captive_values": {
+        "a": 11,
+        "b": 15,
+        "c": 20
+      }
+    },
+    "expected": {
+      "released": [
+        "a",
+        "b",
+        "c"
+      ],
+      "captor_income": 30
+    },
+    "pages": [
+      452
+    ]
+  },
+  {
+    "rule": "m.legacy_final_promote",
+    "inputs": {
+      "role": "trainee",
+      "advancements": 5
+    },
+    "expected": {
+      "role": "deputy"
+    },
+    "pages": [
+      452
+    ]
+  },
+  {
+    "rule": "m.legacy_final_promote",
+    "inputs": {
+      "role": "trainee",
+      "advancements": 4
+    },
+    "expected": {
+      "role": "trainee"
+    },
+    "pages": [
+      452
+    ]
+  },
+  {
+    "rule": "m.legacy_final_promote",
+    "inputs": {
+      "role": "line_member",
+      "advancements": 6
+    },
+    "expected": {
+      "role": "line_member"
+    },
+    "pages": [
+      452
+    ]
+  },
+  {
+    "rule": "m.legacy_next_registration",
+    "inputs": {
+      "returning": false,
+      "route": "continue"
+    },
+    "expected": {
+      "eligible": false,
+      "routes": [
+        "new"
+      ],
+      "founding_budget": null
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_continuation",
+    "inputs": {
+      "title_holder": false,
+      "area": 4,
+      "area_face": 6,
+      "rating": 2000,
+      "retired_values": {}
+    },
+    "expected": {
+      "area": 1,
+      "rating": 2000,
+      "archive_member_cards": []
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_continuation",
+    "inputs": {
+      "title_holder": false,
+      "area": 4,
+      "area_face": 6,
+      "rating": 2050,
+      "retired_values": {
+        "a": 50
+      }
+    },
+    "expected": {
+      "request": "retire_members",
+      "rating_must_be_below": 2000
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_continuation",
+    "inputs": {
+      "title_holder": false,
+      "area": 4,
+      "area_face": 6,
+      "rating": 2050,
+      "retired_values": {
+        "a": 51
+      }
+    },
+    "expected": {
+      "area": 1,
+      "rating": 1999,
+      "archive_member_cards": [
+        "a"
+      ]
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_rehire",
+    "inputs": {
+      "in_next_season_market": true,
+      "archived_member": {
+        "value": 120,
+        "experience": 7,
+        "advancements": 3
+      },
+      "funds": 125
+    },
+    "expected": {
+      "eligible": true,
+      "funds": 5,
+      "restored_member": {
+        "value": 120,
+        "experience": 0,
+        "advancements": 3
+      }
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_offshoot",
+    "inputs": {
+      "former_members": {
+        "a": {
+          "value": 200,
+          "role": "deputy"
+        },
+        "b": {
+          "value": 75,
+          "role": "line_member"
+        },
+        "c": {
+          "value": 85,
+          "role": "specialist"
+        },
+        "d": {
+          "value": 40,
+          "role": "trainee"
+        }
+      },
+      "commander": "a",
+      "followers": [
+        "b",
+        "d"
+      ],
+      "recruits_cost": 100
+    },
+    "expected": {
+      "eligible": true,
+      "transferred": {
+        "a": {
+          "value": 200,
+          "role": "commander"
+        },
+        "b": {
+          "value": 75,
+          "role": "line_member"
+        },
+        "d": {
+          "value": 40,
+          "role": "trainee"
+        }
+      },
+      "remove_from_former": [
+        "a",
+        "b",
+        "d"
+      ],
+      "former_roster_active_this_season": false,
+      "funds": 585
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_offshoot",
+    "inputs": {
+      "former_members": {
+        "a": {
+          "value": 200,
+          "role": "deputy"
+        },
+        "b": {
+          "value": 75,
+          "role": "line_member"
+        },
+        "c": {
+          "value": 85,
+          "role": "specialist"
+        },
+        "d": {
+          "value": 40,
+          "role": "trainee"
+        }
+      },
+      "commander": "a",
+      "followers": [
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "follower_composition"
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_season_regions",
+    "inputs": {
+      "assignments": {
+        "a": "east"
+      },
+      "returning_title_regions": {
+        "a": "west"
+      },
+      "registration_closed": true,
+      "all_submitted": true
+    },
+    "expected": {
+      "eligible": false,
+      "must_restore_prior_region": [
+        "a"
+      ]
+    },
+    "pages": [
+      453
+    ]
+  },
+  {
+    "rule": "m.legacy_next_start",
+    "inputs": {
+      "all_ready": true,
+      "start_date": "day 1",
+      "cycle_length": "two weeks",
+      "cycles": 5
+    },
+    "expected": {
+      "start": "day 1",
+      "cycle_length": "two weeks",
+      "cycles": 5
+    },
+    "pages": [
+      453
+    ]
+  }
+]

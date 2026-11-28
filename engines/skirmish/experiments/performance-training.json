@@ -1,0 +1,24 @@
+{
+  "workers": 2,
+  "python": "3.14.4",
+  "stages": {
+    "fit": {
+      "wall_seconds": 27.568387539009564,
+      "process_tree_cpu_seconds": 54.82,
+      "training_games": 23040,
+      "calibration_games": 2304
+    },
+    "evaluate": {
+      "wall_seconds": 4.127311030053534,
+      "process_tree_cpu_seconds": 7.360000000000002,
+      "held_out_games": 3072,
+      "demo_games": 256
+    }
+  },
+  "identical_files_sha256": {
+    "training.json": "5b313506008d0221b382ff8780d75df7e9cb3bfbb9498893dedf06b9b87f06e8",
+    "policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "evaluation.json": "f4552dd395486f26cae3a1455547cdcea0c20a4866df65e9f8fa8c35516acbed",
+    "demo-audit.json": "65d80585a0d28a4a5d700af21df88a170e85f0c9f10c3f2fb3a25ae910871cdc"
+  }
+}

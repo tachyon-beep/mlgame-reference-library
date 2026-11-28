@@ -1,0 +1,2310 @@
+[
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.contact_accuracy",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": true,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.contact_accuracy",
+      "current": 2,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": false,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.ranged_accuracy",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": true,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.ranged_accuracy",
+      "current": 2,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": false,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reflex",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": true,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reflex",
+      "current": 2,
+      "base": 6
+    },
+    "expected": {
+      "limit": 2,
+      "allowed": false,
+      "improved": 2
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.command",
+      "current": 4,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.command",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.composure",
+      "current": 4,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.composure",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reasoning",
+      "current": 4,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reasoning",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.resolve",
+      "current": 4,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.resolve",
+      "current": 3,
+      "base": 6
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.movement_allowance",
+      "current": 6,
+      "base": 5
+    },
+    "expected": {
+      "limit": 7,
+      "allowed": true,
+      "improved": 7
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.movement_allowance",
+      "current": 7,
+      "base": 5
+    },
+    "expected": {
+      "limit": 7,
+      "allowed": false,
+      "improved": 7
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.strength",
+      "current": 4,
+      "base": 3
+    },
+    "expected": {
+      "limit": 5,
+      "allowed": true,
+      "improved": 5
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.strength",
+      "current": 5,
+      "base": 3
+    },
+    "expected": {
+      "limit": 5,
+      "allowed": false,
+      "improved": 5
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.resistance",
+      "current": 4,
+      "base": 3
+    },
+    "expected": {
+      "limit": 5,
+      "allowed": true,
+      "improved": 5
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.resistance",
+      "current": 5,
+      "base": 3
+    },
+    "expected": {
+      "limit": 5,
+      "allowed": false,
+      "improved": 5
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reserve_points",
+      "current": 2,
+      "base": 2
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.reserve_points",
+      "current": 3,
+      "base": 2
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.attack_count",
+      "current": 2,
+      "base": 2
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": true,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_stat_caps",
+    "inputs": {
+      "rating": "t.attack_count",
+      "current": 3,
+      "base": 2
+    },
+    "expected": {
+      "limit": 3,
+      "allowed": false,
+      "improved": 3
+    },
+    "pages": [
+      144
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.reasoning"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 3,
+      "experience_cost": 3,
+      "value_increase": 5
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.command"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 4,
+      "experience_cost": 4,
+      "value_increase": 10
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.movement_allowance"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 5,
+      "experience_cost": 5,
+      "value_increase": 10
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.contact_accuracy"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 6,
+      "experience_cost": 6,
+      "value_increase": 20
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "random_primary_skill"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 6,
+      "experience_cost": 6,
+      "value_increase": 20
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.resistance"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 8,
+      "experience_cost": 8,
+      "value_increase": 30
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "chosen_primary_skill"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 9,
+      "experience_cost": 9,
+      "value_increase": 20
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "random_secondary_skill"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 9,
+      "experience_cost": 9,
+      "value_increase": 35
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "t.attack_count"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 12,
+      "experience_cost": 12,
+      "value_increase": 45
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "specialist_to_deputy_plus_random_primary_skill"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 12,
+      "experience_cost": 12,
+      "value_increase": 40
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.upgrade_price_table",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "random_skill_any_set"
+    },
+    "expected": {
+      "eligible": true,
+      "base_experience": 15,
+      "experience_cost": 15,
+      "value_increase": 50
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "choice": "t.movement_allowance",
+      "experience": 7,
+      "value": 95,
+      "advancements": 3,
+      "previous_purchases": 1,
+      "current": 5,
+      "base": 5
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 0,
+      "value": 105,
+      "advancements": 4,
+      "rating": "t.movement_allowance",
+      "new_rating": 6,
+      "purchases_for_rating": 2
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "t.movement_allowance",
+      "experience": 5,
+      "value": 95,
+      "advancements": 3,
+      "previous_purchases": 1,
+      "current": 5,
+      "base": 5
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.trainee",
+      "experience": 0,
+      "value": 105,
+      "advancements": 4,
+      "rating": "t.movement_allowance",
+      "new_rating": 6,
+      "purchases_for_rating": 2
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "choice": "t.movement_allowance",
+      "experience": 6,
+      "value": 95,
+      "advancements": 3,
+      "previous_purchases": 1,
+      "current": 5,
+      "base": 5
+    },
+    "expected": {
+      "applied": false,
+      "reason": "insufficient_experience"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "choice": "t.movement_allowance",
+      "experience": 9,
+      "value": 95,
+      "advancements": 3,
+      "previous_purchases": 2,
+      "current": 7,
+      "base": 5
+    },
+    "expected": {
+      "applied": false,
+      "reason": "rating_at_cap"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.commander",
+      "choice": "specialist_to_deputy_plus_random_primary_skill",
+      "experience": 12,
+      "value": 95,
+      "advancements": 3
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_role"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.line_member",
+      "choice": "specialist_to_deputy_plus_random_primary_skill",
+      "experience": 12,
+      "value": 95,
+      "advancements": 3
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_role"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "specialist_to_deputy_plus_random_primary_skill",
+      "experience": 12,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "owned_skills": [
+        "skill.mobility.2"
+      ],
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 0,
+      "value": 135,
+      "advancements": 4,
+      "skill": "skill.mobility.6",
+      "effects": [
+        "m.skill_second_move"
+      ],
+      "dice_used": 2
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.commander",
+      "choice": "random_primary_skill",
+      "experience": 8,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "owned_skills": [
+        "skill.mobility.2"
+      ],
+      "dice": [
+        2
+      ]
+    },
+    "expected": {
+      "applied": false,
+      "reason": "needs_skill_roll"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.commander",
+      "choice": "random_skill_any_set",
+      "experience": 15,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "other",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "dice": [
+        1
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 0,
+      "value": 145,
+      "advancements": 4,
+      "skill": "skill.mobility.1",
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ],
+      "dice_used": 1
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "random_secondary_skill",
+      "experience": 9,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "secondary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "dice": [
+        5
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.trainee",
+      "experience": 0,
+      "value": 130,
+      "advancements": 4,
+      "skill": "skill.mobility.5",
+      "effects": [
+        "m.skill_stand_offer"
+      ],
+      "dice_used": 1
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "chosen_primary_skill",
+      "experience": 9,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "chosen_skill": "skill.mobility.4"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.trainee",
+      "experience": 0,
+      "value": 115,
+      "advancements": 4,
+      "skill": "skill.mobility.4",
+      "effects": [
+        "m.skill_reduce_gap_distance"
+      ]
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "chosen_primary_skill",
+      "experience": 9,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "chosen_skill": "skill.mobility.4",
+      "owned_skills": [
+        "skill.mobility.4"
+      ]
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_skill"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "random_secondary_skill",
+      "experience": 9,
+      "value": 95,
+      "advancements": 3,
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
+        ]
+      },
+      "dice": [
+        1
+      ]
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 2,
+      "value": 60
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        6,
+        6
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 2,
+      "value": 60
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        2
+      ],
+      "base_ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "selected_rating": "t.contact_accuracy"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 80,
+      "rating": "t.contact_accuracy",
+      "new_rating": 4
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        4
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "ratings": {
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "selected_rating": "t.strength"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 90,
+      "rating": "t.strength",
+      "new_rating": 4
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        4,
+        3
+      ],
+      "base_ratings": {
+        "t.movement_allowance": 4,
+        "t.reflex": 4
+      },
+      "ratings": {
+        "t.movement_allowance": 4,
+        "t.reflex": 4
+      },
+      "selected_rating": "t.movement_allowance"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 70,
+      "rating": "t.movement_allowance",
+      "new_rating": 5
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        3,
+        6
+      ],
+      "base_ratings": {
+        "t.resolve": 6,
+        "t.reasoning": 6
+      },
+      "ratings": {
+        "t.resolve": 6,
+        "t.reasoning": 6
+      },
+      "selected_rating": "t.resolve"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 65,
+      "rating": "t.resolve",
+      "new_rating": 5
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        5,
+        6
+      ],
+      "base_ratings": {
+        "t.command": 6,
+        "t.composure": 6
+      },
+      "ratings": {
+        "t.command": 6,
+        "t.composure": 6
+      },
+      "selected_rating": "t.command"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 70,
+      "rating": "t.command",
+      "new_rating": 5
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 5,
+        "t.resistance": 6
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 2,
+      "value": 60
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 5,
+        "t.resistance": 5
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 2,
+      "value": 90,
+      "rating": "t.resistance",
+      "new_rating": 6
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "choose_eligible_rating",
+      "choices": [
+        "t.strength",
+        "t.resistance"
+      ]
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 5,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": false,
+      "reason": "insufficient_experience"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {},
+      "role": "t.specialist"
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_role"
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 0,
+      "value": 60
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        6,
+        6
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 0,
+      "value": 60
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        2
+      ],
+      "base_ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "ratings": {
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5
+      },
+      "selected_rating": "t.contact_accuracy"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 80,
+      "rating": "t.contact_accuracy",
+      "new_rating": 4
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        4
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "ratings": {
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "selected_rating": "t.strength"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 90,
+      "rating": "t.strength",
+      "new_rating": 4
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        4,
+        3
+      ],
+      "base_ratings": {
+        "t.movement_allowance": 4,
+        "t.reflex": 4
+      },
+      "ratings": {
+        "t.movement_allowance": 4,
+        "t.reflex": 4
+      },
+      "selected_rating": "t.movement_allowance"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 70,
+      "rating": "t.movement_allowance",
+      "new_rating": 5
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        3,
+        6
+      ],
+      "base_ratings": {
+        "t.resolve": 6,
+        "t.reasoning": 6
+      },
+      "ratings": {
+        "t.resolve": 6,
+        "t.reasoning": 6
+      },
+      "selected_rating": "t.resolve"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 65,
+      "rating": "t.resolve",
+      "new_rating": 5
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        5,
+        6
+      ],
+      "base_ratings": {
+        "t.command": 6,
+        "t.composure": 6
+      },
+      "ratings": {
+        "t.command": 6,
+        "t.composure": 6
+      },
+      "selected_rating": "t.command"
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 70,
+      "rating": "t.command",
+      "new_rating": 5
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 5,
+        "t.resistance": 6
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 0,
+      "value": 60
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 5,
+        "t.resistance": 5
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 0,
+      "value": 90,
+      "rating": "t.resistance",
+      "new_rating": 6
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        2,
+        3
+      ],
+      "base_ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      },
+      "ratings": {
+        "t.strength": 3,
+        "t.resistance": 4
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "choose_eligible_rating",
+      "choices": [
+        "t.strength",
+        "t.resistance"
+      ]
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 5,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {}
+    },
+    "expected": {
+      "applied": false,
+      "reason": "insufficient_experience"
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 60,
+      "dice": [
+        1,
+        1
+      ],
+      "base_ratings": {},
+      "ratings": {},
+      "role": "t.specialist"
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_role"
+    },
+    "pages": [
+      169,
+      170,
+      204,
+      205
+    ]
+  },
+  {
+    "rule": "m.campaign_experience_direct",
+    "inputs": {
+      "removed_roles": [
+        "t.line_member",
+        "t.commander",
+        "t.deputy"
+      ]
+    },
+    "expected": {
+      "experience_gained": 5
+    },
+    "pages": [
+      142
+    ]
+  },
+  {
+    "rule": "m.campaign_experience_direct",
+    "inputs": {
+      "removed_roles": []
+    },
+    "expected": {
+      "experience_gained": 0
+    },
+    "pages": [
+      142
+    ]
+  },
+  {
+    "rule": "m.campaign_standing_change",
+    "inputs": {
+      "standing": 1,
+      "gained": 2,
+      "lost": 3
+    },
+    "expected": {
+      "standing": 1
+    },
+    "pages": [
+      140,
+      149
+    ]
+  },
+  {
+    "rule": "m.campaign_standing_change",
+    "inputs": {
+      "standing": 1,
+      "gained": 3,
+      "lost": 1
+    },
+    "expected": {
+      "standing": 3
+    },
+    "pages": [
+      140,
+      149
+    ]
+  },
+  {
+    "rule": "m.campaign_resale",
+    "inputs": {
+      "value": 45,
+      "die": 6
+    },
+    "expected": {
+      "currency_gained": 5
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.campaign_resale",
+    "inputs": {
+      "value": 60,
+      "die": 3
+    },
+    "expected": {
+      "currency_gained": 30
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.support_resale_service",
+    "inputs": {
+      "value": 28,
+      "die": 3
+    },
+    "expected": {
+      "currency_gained": 5
+    },
+    "pages": [
+      247
+    ]
+  },
+  {
+    "rule": "m.support_resale_service",
+    "inputs": {
+      "value": 65,
+      "die": 2
+    },
+    "expected": {
+      "currency_gained": 45
+    },
+    "pages": [
+      247
+    ]
+  },
+  {
+    "rule": "m.market_standing_discount",
+    "inputs": {
+      "standing": 9,
+      "price": 105
+    },
+    "expected": {
+      "price": 105,
+      "discount_percent": 0
+    },
+    "pages": [
+      179
+    ]
+  },
+  {
+    "rule": "m.market_standing_discount",
+    "inputs": {
+      "standing": 10,
+      "price": 105
+    },
+    "expected": {
+      "price": 90,
+      "discount_percent": 10
+    },
+    "pages": [
+      179
+    ]
+  },
+  {
+    "rule": "m.market_standing_discount",
+    "inputs": {
+      "standing": 19,
+      "price": 105
+    },
+    "expected": {
+      "price": 90,
+      "discount_percent": 10
+    },
+    "pages": [
+      179
+    ]
+  },
+  {
+    "rule": "m.market_standing_discount",
+    "inputs": {
+      "standing": 20,
+      "price": 105
+    },
+    "expected": {
+      "price": 75,
+      "discount_percent": 25
+    },
+    "pages": [
+      179
+    ]
+  },
+  {
+    "rule": "m.partnership_discount_substitute",
+    "inputs": {
+      "price": 120,
+      "rarity": 11,
+      "contact_trait": true
+    },
+    "expected": {
+      "price": 95,
+      "rarity": 9,
+      "restricted_rating": 9,
+      "added_trait": "contact_risk"
+    },
+    "pages": [
+      298
+    ]
+  },
+  {
+    "rule": "m.partnership_discount_substitute",
+    "inputs": {
+      "price": 120,
+      "rarity": 11,
+      "contact_trait": false
+    },
+    "expected": {
+      "price": 95,
+      "rarity": 9,
+      "restricted_rating": 9,
+      "added_trait": "item_instability"
+    },
+    "pages": [
+      298
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 1
+    },
+    "expected": {
+      "capacity": 1
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 9
+    },
+    "expected": {
+      "capacity": 1
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 10
+    },
+    "expected": {
+      "capacity": 2
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 14
+    },
+    "expected": {
+      "capacity": 2
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 15
+    },
+    "expected": {
+      "capacity": 3
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.roster_template_support_cap",
+    "inputs": {
+      "standing": 25
+    },
+    "expected": {
+      "capacity": 5
+    },
+    "pages": [
+      133
+    ]
+  },
+  {
+    "rule": "m.campaign_support_capacity",
+    "inputs": {
+      "standing": 4,
+      "counted_members": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "type_limits": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "event_standing_loss": false
+    },
+    "expected": {
+      "capacity": 1,
+      "remove_at_least": 1,
+      "type_removal_minimums": {}
+    },
+    "pages": [
+      243,
+      320
+    ]
+  },
+  {
+    "rule": "m.campaign_support_capacity",
+    "inputs": {
+      "standing": 5,
+      "counted_members": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "type_limits": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "event_standing_loss": false
+    },
+    "expected": {
+      "capacity": 2,
+      "remove_at_least": 0,
+      "type_removal_minimums": {}
+    },
+    "pages": [
+      243,
+      320
+    ]
+  },
+  {
+    "rule": "m.campaign_support_capacity",
+    "inputs": {
+      "standing": 4,
+      "counted_members": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "type_limits": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      },
+      "event_standing_loss": true
+    },
+    "expected": {
+      "capacity": 1,
+      "remove_at_least": 0,
+      "type_removal_minimums": {}
+    },
+    "pages": [
+      243,
+      320
+    ]
+  },
+  {
+    "rule": "m.campaign_support_capacity",
+    "inputs": {
+      "standing": 25,
+      "counted_members": {
+        "support_a": 2,
+        "auxiliary_a": 3
+      },
+      "type_limits": {
+        "support_a": 1,
+        "auxiliary_a": 2
+      },
+      "event_standing_loss": false
+    },
+    "expected": {
+      "capacity": 6,
+      "remove_at_least": 2,
+      "type_removal_minimums": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      }
+    },
+    "pages": [
+      243,
+      320
+    ]
+  },
+  {
+    "rule": "m.campaign_support_capacity",
+    "inputs": {
+      "standing": 5,
+      "counted_members": {
+        "support_a": 3,
+        "auxiliary_a": 2
+      },
+      "type_limits": {
+        "support_a": 2,
+        "auxiliary_a": 1
+      },
+      "event_standing_loss": false
+    },
+    "expected": {
+      "capacity": 2,
+      "remove_at_least": 3,
+      "type_removal_minimums": {
+        "support_a": 1,
+        "auxiliary_a": 1
+      }
+    },
+    "pages": [
+      243,
+      320
+    ]
+  },
+  {
+    "rule": "m.campaign_availability",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ],
+      "standing": 9,
+      "commander_trading": true,
+      "deputies_trading": 1,
+      "modifier": -1,
+      "balance": 65,
+      "purchases": [
+        {
+          "item": "sample_a",
+          "rarity": 10,
+          "price": 40
+        },
+        {
+          "item": "sample_b",
+          "rarity": 7,
+          "price": 25
+        }
+      ]
+    },
+    "expected": {
+      "ceiling": 9,
+      "applied": false,
+      "reason": "rarity_above_ceiling"
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.campaign_availability",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ],
+      "standing": 10,
+      "commander_trading": true,
+      "deputies_trading": 1,
+      "modifier": -1,
+      "balance": 64,
+      "purchases": [
+        {
+          "item": "sample_a",
+          "rarity": 10,
+          "price": 40
+        },
+        {
+          "item": "sample_b",
+          "rarity": 7,
+          "price": 25
+        }
+      ]
+    },
+    "expected": {
+      "ceiling": 10,
+      "applied": false,
+      "reason": "insufficient_currency"
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.campaign_availability",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ],
+      "standing": 10,
+      "commander_trading": true,
+      "deputies_trading": 1,
+      "modifier": -1,
+      "balance": 65,
+      "purchases": [
+        {
+          "item": "sample_a",
+          "rarity": 10,
+          "price": 40
+        },
+        {
+          "item": "sample_b",
+          "rarity": 7,
+          "price": 25
+        }
+      ]
+    },
+    "expected": {
+      "ceiling": 10,
+      "applied": true,
+      "balance": 0,
+      "add_to_reserve": [
+        "sample_a",
+        "sample_b"
+      ]
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.campaign_availability",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ],
+      "standing": 20,
+      "commander_trading": true,
+      "deputies_trading": 1,
+      "modifier": -1,
+      "balance": 0,
+      "purchases": []
+    },
+    "expected": {
+      "ceiling": 11,
+      "applied": true,
+      "balance": 0,
+      "add_to_reserve": []
+    },
+    "pages": [
+      150
+    ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5",
+          "x6"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.6",
+          "skill.mobility.5",
+          "skill.mobility.4",
+          "skill.mobility.3",
+          "skill.mobility.2",
+          "skill.mobility.1"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "group": "mobility",
+        "skills": [
+          "skill.concealment.1",
+          "skill.concealment.2",
+          "skill.concealment.3",
+          "skill.concealment.4",
+          "skill.concealment.5",
+          "skill.concealment.6"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "group": "concealment"
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 11,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.concealment.2",
+      "effects": [
+        "m.skill_retreat_reflex",
+        "m.skill_custody_escape_bonus"
+      ]
+    }
+  }
+]

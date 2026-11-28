@@ -1,0 +1,366 @@
+{
+  "protocol_sha256": "482eb0baf360758668e2810c2e176e7d727b8e339ea4b7647ae6c962e7162818",
+  "ledger_sha256": "34afa7343706ce4e303d7cf2aee7dce1fc956578f81b12e5e3c00b40f9d910d6",
+  "perspective": "scaled Gym opponent",
+  "scales": [
+    "0",
+    "0.25",
+    "0.5",
+    "0.75",
+    "1"
+  ],
+  "bootstrap_replicates": 10000,
+  "lower_quantile": 0.0125,
+  "demo": {
+    "games": 5120,
+    "matched_seeds": 512,
+    "resampling_unit": "seed",
+    "clusters": 512,
+    "bootstrap_seed": 914372000,
+    "pooled": {
+      "0": {
+        "games": 1024,
+        "wins": 46,
+        "draws": 694,
+        "losses": 284,
+        "score": 0.3837890625,
+        "win_rate": 0.044921875
+      },
+      "0.25": {
+        "games": 1024,
+        "wins": 69,
+        "draws": 685,
+        "losses": 270,
+        "score": 0.40185546875,
+        "win_rate": 0.0673828125
+      },
+      "0.5": {
+        "games": 1024,
+        "wins": 123,
+        "draws": 688,
+        "losses": 213,
+        "score": 0.4560546875,
+        "win_rate": 0.1201171875
+      },
+      "0.75": {
+        "games": 1024,
+        "wins": 147,
+        "draws": 673,
+        "losses": 204,
+        "score": 0.47216796875,
+        "win_rate": 0.1435546875
+      },
+      "1": {
+        "games": 1024,
+        "wins": 200,
+        "draws": 633,
+        "losses": 191,
+        "score": 0.50439453125,
+        "win_rate": 0.1953125
+      }
+    },
+    "adjacent_contrasts": [
+      {
+        "from_scale": "0",
+        "to_scale": "0.25",
+        "score_difference": 0.01806640625,
+        "one_sided_simultaneous_lower_95": -0.00537109375,
+        "clears_zero": false
+      },
+      {
+        "from_scale": "0.25",
+        "to_scale": "0.5",
+        "score_difference": 0.05419921875,
+        "one_sided_simultaneous_lower_95": 0.029290771484375006,
+        "clears_zero": true
+      },
+      {
+        "from_scale": "0.5",
+        "to_scale": "0.75",
+        "score_difference": 0.01611328125,
+        "one_sided_simultaneous_lower_95": -0.009765625,
+        "clears_zero": false
+      },
+      {
+        "from_scale": "0.75",
+        "to_scale": "1",
+        "score_difference": 0.0322265625,
+        "one_sided_simultaneous_lower_95": 0.0058532714843750056,
+        "clears_zero": true
+      }
+    ],
+    "five_step_order_supported": false,
+    "by_reference_seat": {
+      "0": {
+        "0": {
+          "games": 512,
+          "wins": 16,
+          "draws": 339,
+          "losses": 157,
+          "score": 0.3623046875,
+          "win_rate": 0.03125
+        },
+        "0.25": {
+          "games": 512,
+          "wins": 31,
+          "draws": 333,
+          "losses": 148,
+          "score": 0.3857421875,
+          "win_rate": 0.060546875
+        },
+        "0.5": {
+          "games": 512,
+          "wins": 46,
+          "draws": 337,
+          "losses": 129,
+          "score": 0.4189453125,
+          "win_rate": 0.08984375
+        },
+        "0.75": {
+          "games": 512,
+          "wins": 63,
+          "draws": 329,
+          "losses": 120,
+          "score": 0.4443359375,
+          "win_rate": 0.123046875
+        },
+        "1": {
+          "games": 512,
+          "wins": 83,
+          "draws": 317,
+          "losses": 112,
+          "score": 0.4716796875,
+          "win_rate": 0.162109375
+        }
+      },
+      "1": {
+        "0": {
+          "games": 512,
+          "wins": 30,
+          "draws": 355,
+          "losses": 127,
+          "score": 0.4052734375,
+          "win_rate": 0.05859375
+        },
+        "0.25": {
+          "games": 512,
+          "wins": 38,
+          "draws": 352,
+          "losses": 122,
+          "score": 0.41796875,
+          "win_rate": 0.07421875
+        },
+        "0.5": {
+          "games": 512,
+          "wins": 77,
+          "draws": 351,
+          "losses": 84,
+          "score": 0.4931640625,
+          "win_rate": 0.150390625
+        },
+        "0.75": {
+          "games": 512,
+          "wins": 84,
+          "draws": 344,
+          "losses": 84,
+          "score": 0.5,
+          "win_rate": 0.1640625
+        },
+        "1": {
+          "games": 512,
+          "wins": 117,
+          "draws": 316,
+          "losses": 79,
+          "score": 0.537109375,
+          "win_rate": 0.228515625
+        }
+      }
+    }
+  },
+  "workshop": {
+    "games": 3840,
+    "matched_seeds": 384,
+    "resampling_unit": "layout",
+    "clusters": 24,
+    "bootstrap_seed": 914372001,
+    "pooled": {
+      "0": {
+        "games": 768,
+        "wins": 36,
+        "draws": 518,
+        "losses": 214,
+        "score": 0.3841145833333333,
+        "win_rate": 0.046875
+      },
+      "0.25": {
+        "games": 768,
+        "wins": 55,
+        "draws": 506,
+        "losses": 207,
+        "score": 0.4010416666666667,
+        "win_rate": 0.07161458333333333
+      },
+      "0.5": {
+        "games": 768,
+        "wins": 94,
+        "draws": 504,
+        "losses": 170,
+        "score": 0.4505208333333333,
+        "win_rate": 0.12239583333333333
+      },
+      "0.75": {
+        "games": 768,
+        "wins": 150,
+        "draws": 449,
+        "losses": 169,
+        "score": 0.4876302083333333,
+        "win_rate": 0.1953125
+      },
+      "1": {
+        "games": 768,
+        "wins": 166,
+        "draws": 470,
+        "losses": 132,
+        "score": 0.5221354166666666,
+        "win_rate": 0.21614583333333334
+      }
+    },
+    "adjacent_contrasts": [
+      {
+        "from_scale": "0",
+        "to_scale": "0.25",
+        "score_difference": 0.016927083333333332,
+        "one_sided_simultaneous_lower_95": -0.008463541666666666,
+        "clears_zero": false,
+        "layout_directions": {
+          "ahead": 15,
+          "tied": 2,
+          "behind": 7
+        }
+      },
+      {
+        "from_scale": "0.25",
+        "to_scale": "0.5",
+        "score_difference": 0.049479166666666664,
+        "one_sided_simultaneous_lower_95": 0.024739583333333332,
+        "clears_zero": true,
+        "layout_directions": {
+          "ahead": 19,
+          "tied": 1,
+          "behind": 4
+        }
+      },
+      {
+        "from_scale": "0.5",
+        "to_scale": "0.75",
+        "score_difference": 0.037109375,
+        "one_sided_simultaneous_lower_95": 0.0032552083333333335,
+        "clears_zero": true,
+        "layout_directions": {
+          "ahead": 14,
+          "tied": 3,
+          "behind": 7
+        }
+      },
+      {
+        "from_scale": "0.75",
+        "to_scale": "1",
+        "score_difference": 0.034505208333333336,
+        "one_sided_simultaneous_lower_95": 0.005208333333333333,
+        "clears_zero": true,
+        "layout_directions": {
+          "ahead": 15,
+          "tied": 3,
+          "behind": 6
+        }
+      }
+    ],
+    "five_step_order_supported": false,
+    "by_reference_seat": {
+      "0": {
+        "0": {
+          "games": 384,
+          "wins": 15,
+          "draws": 270,
+          "losses": 99,
+          "score": 0.390625,
+          "win_rate": 0.0390625
+        },
+        "0.25": {
+          "games": 384,
+          "wins": 30,
+          "draws": 254,
+          "losses": 100,
+          "score": 0.4088541666666667,
+          "win_rate": 0.078125
+        },
+        "0.5": {
+          "games": 384,
+          "wins": 51,
+          "draws": 254,
+          "losses": 79,
+          "score": 0.4635416666666667,
+          "win_rate": 0.1328125
+        },
+        "0.75": {
+          "games": 384,
+          "wins": 76,
+          "draws": 225,
+          "losses": 83,
+          "score": 0.4908854166666667,
+          "win_rate": 0.19791666666666666
+        },
+        "1": {
+          "games": 384,
+          "wins": 80,
+          "draws": 241,
+          "losses": 63,
+          "score": 0.5221354166666666,
+          "win_rate": 0.20833333333333334
+        }
+      },
+      "1": {
+        "0": {
+          "games": 384,
+          "wins": 21,
+          "draws": 248,
+          "losses": 115,
+          "score": 0.3776041666666667,
+          "win_rate": 0.0546875
+        },
+        "0.25": {
+          "games": 384,
+          "wins": 25,
+          "draws": 252,
+          "losses": 107,
+          "score": 0.3932291666666667,
+          "win_rate": 0.06510416666666667
+        },
+        "0.5": {
+          "games": 384,
+          "wins": 43,
+          "draws": 250,
+          "losses": 91,
+          "score": 0.4375,
+          "win_rate": 0.11197916666666667
+        },
+        "0.75": {
+          "games": 384,
+          "wins": 74,
+          "draws": 224,
+          "losses": 86,
+          "score": 0.484375,
+          "win_rate": 0.19270833333333334
+        },
+        "1": {
+          "games": 384,
+          "wins": 86,
+          "draws": 229,
+          "losses": 69,
+          "score": 0.5221354166666666,
+          "win_rate": 0.22395833333333334
+        }
+      }
+    }
+  }
+}

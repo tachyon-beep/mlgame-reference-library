@@ -1,0 +1,356 @@
+[
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "variant": "reverse"
+    },
+    "expected": {
+      "phases": [
+        "late",
+        "break",
+        "early"
+      ],
+      "factions": 2,
+      "allegiance_changes": "ordinary",
+      "additional_award": "highest_class_two_rating"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "variant": "open_war"
+    },
+    "expected": {
+      "phases": [
+        "early",
+        "break",
+        "late"
+      ],
+      "factions": 2,
+      "allegiance_changes": "fixed",
+      "additional_award": "most_destroyed"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "variant": "four_factions"
+    },
+    "expected": {
+      "phases": [
+        "late",
+        "break",
+        "late"
+      ],
+      "factions": 4,
+      "allegiance_changes": "fixed",
+      "additional_award": "highest_rating_per_faction"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "variant": "hunger"
+    },
+    "expected": {
+      "phases": [
+        "early",
+        "break",
+        "late"
+      ],
+      "factions": 2,
+      "allegiance_changes": "ordinary",
+      "additional_award": "most_consumed_holdings"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "variant": "survival"
+    },
+    "expected": {
+      "phases": [
+        "late",
+        "break",
+        "late"
+      ],
+      "factions": 0,
+      "allegiance_changes": "none",
+      "additional_award": "most_improved_holdings"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_setup",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "variant": "conversion"
+    },
+    "expected": {
+      "phases": [
+        "early",
+        "break",
+        "late"
+      ],
+      "factions": 2,
+      "allegiance_changes": "one_way",
+      "additional_award": "most_enemy_members_marked"
+    }
+  },
+  {
+    "rule": "m.scarcity_reverse_sequence",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "stage": "early_week_close",
+      "holdings": [
+        "a",
+        "b"
+      ],
+      "ruined": [
+        "a"
+      ],
+      "first_faction_leading": true,
+      "chosen": "a"
+    },
+    "expected": {
+      "restore": "a"
+    }
+  },
+  {
+    "rule": "m.scarcity_reverse_subsidy",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "faction": "one",
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 80
+    }
+  },
+  {
+    "rule": "m.conflict_open_war",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "faction": "two",
+      "market": "standard",
+      "captured": true,
+      "destroy": true
+    },
+    "expected": {
+      "side_fixed": true,
+      "same_faction_battle_allowed": true,
+      "all_items_common_and_available_at_founding": true,
+      "remove_captured_holding": true
+    }
+  },
+  {
+    "rule": "m.conflict_four_factions",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "stage": "week_end",
+      "wins_or_weeks": {
+        "u": 2,
+        "v": 1,
+        "w": 3,
+        "x": 0
+      }
+    },
+    "expected": {
+      "scenario_choice_faction": "w"
+    }
+  },
+  {
+    "rule": "m.conflict_four_factions",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "stage": "campaign_end",
+      "wins_or_weeks": {
+        "u": 2,
+        "v": 1,
+        "w": 3,
+        "x": 0
+      }
+    },
+    "expected": {
+      "campaign_winner": "w"
+    }
+  },
+  {
+    "rule": "m.conflict_variant_hunger",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "stage": "purchase",
+      "phase": "late",
+      "portions": 2,
+      "members": 3,
+      "already_bought": 1,
+      "price_faces": [
+        1,
+        3
+      ],
+      "rarity_score": 10
+    },
+    "expected": {
+      "permitted": true,
+      "currency_cost": 40
+    }
+  },
+  {
+    "rule": "m.conflict_variant_hunger",
+    "pages": [
+      223
+    ],
+    "inputs": {
+      "stage": "capture",
+      "phase": "early"
+    },
+    "expected": {
+      "remove_captured_holding": true,
+      "exempt_from_feeding_until_week_end": true
+    }
+  },
+  {
+    "rule": "m.conflict_variant_survival",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "stage": "improve",
+      "salvage": 10,
+      "ruined": true
+    },
+    "expected": {
+      "permitted": true,
+      "salvage_spent": 10,
+      "new_ration_multiplier": 2
+    }
+  },
+  {
+    "rule": "m.conflict_variant_survival",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "stage": "needs_food",
+      "hungry": true,
+      "fed": false,
+      "resistance": 3,
+      "face": 3
+    },
+    "expected": {
+      "remove_member": false,
+      "clear_hunger": false
+    }
+  },
+  {
+    "rule": "m.conflict_variant_survival",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "stage": "needs_food",
+      "hungry": true,
+      "fed": false,
+      "resistance": 3,
+      "face": 4
+    },
+    "expected": {
+      "remove_member": true,
+      "clear_hunger": false
+    }
+  },
+  {
+    "rule": "m.conflict_variant_conversion",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "stage": "week_end",
+      "aligned": false,
+      "marked_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "resolve": 8,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "convert_roster_and_lock_allegiance": true
+    }
+  },
+  {
+    "rule": "m.conflict_variant_conversion",
+    "pages": [
+      224
+    ],
+    "inputs": {
+      "stage": "week_start",
+      "aligned": true,
+      "every_side_converted": true
+    },
+    "expected": {
+      "end_campaign_and_score": true
+    }
+  },
+  {
+    "rule": "m.conflict_variant_awards",
+    "pages": [
+      222
+    ],
+    "inputs": {
+      "variant": "reverse",
+      "scores": {
+        "a": 800,
+        "b": 600,
+        "c": 600
+      },
+      "factions": {
+        "a": "one",
+        "b": "two",
+        "c": "two"
+      }
+    },
+    "expected": {
+      "highest": [
+        "b",
+        "c"
+      ],
+      "measure": "highest_class_two_rating"
+    }
+  }
+]

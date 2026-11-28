@@ -1,0 +1,841 @@
+[
+  {
+    "rule": "m.conflict_cycle",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "stage": "prepare",
+      "completed": [],
+      "both_present": true
+    },
+    "expected": {
+      "next": "challenge",
+      "complete": false
+    }
+  },
+  {
+    "rule": "m.conflict_cycle",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "stage": "settle",
+      "completed": [
+        "end_events"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "transfer_territory",
+      "complete": false
+    }
+  },
+  {
+    "rule": "m.conflict_cycle",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "stage": "update_roster",
+      "completed": [
+        "delete_or_retire",
+        "resupply",
+        "allocate_equipment"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "update_rating",
+      "complete": false
+    }
+  },
+  {
+    "rule": "m.conflict_battle_roles",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "first": "unaligned",
+      "second": "one",
+      "roll_pairs": [],
+      "unaligned_choice": null
+    },
+    "expected": {
+      "battle_roles": [
+        "two",
+        "one"
+      ]
+    }
+  },
+  {
+    "rule": "m.conflict_battle_roles",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "first": "two",
+      "second": "two",
+      "roll_pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "unaligned_choice": null
+    },
+    "expected": {
+      "battle_roles": [
+        "one",
+        "two"
+      ]
+    }
+  },
+  {
+    "rule": "m.conflict_battle_roles",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "first": "unaligned",
+      "second": "unaligned",
+      "roll_pairs": [
+        [
+          6,
+          5
+        ]
+      ],
+      "unaligned_choice": "two"
+    },
+    "expected": {
+      "battle_roles": [
+        "two",
+        "one"
+      ]
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        2,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        3,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.bystander_collection"
+      ],
+      "choosing_side": null
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        4,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.bystander_collection"
+      ],
+      "choosing_side": null
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        5,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        1
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        2
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.area_clearance"
+      ],
+      "choosing_side": null
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        3
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "scenario.area_clearance"
+      ],
+      "choosing_side": null
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        4
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        5
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "pages": [
+      208
+    ],
+    "inputs": {
+      "dice": [
+        6,
+        6
+      ],
+      "battle_roles": [
+        "two",
+        "one"
+      ],
+      "leading_faction": "one"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 1
+    }
+  },
+  {
+    "rule": "m.conflict_capture_check",
+    "pages": [
+      207
+    ],
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "u": [
+          41
+        ]
+      },
+      "capture_bonus_hires": 1,
+      "dice": [
+        5,
+        5
+      ],
+      "drawn_unit": "u"
+    },
+    "expected": {
+      "rolled": true,
+      "capture": null,
+      "total": 12
+    }
+  },
+  {
+    "rule": "m.conflict_capture_check",
+    "pages": [
+      207
+    ],
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "u": [
+          41
+        ]
+      },
+      "capture_bonus_hires": 2,
+      "dice": [
+        5,
+        5
+      ],
+      "drawn_unit": "u"
+    },
+    "expected": {
+      "rolled": true,
+      "capture": "u",
+      "total": 13
+    }
+  },
+  {
+    "rule": "m.conflict_rescue_choice",
+    "pages": [
+      207
+    ],
+    "inputs": {
+      "still_held": true,
+      "sides_meet": true,
+      "owner_declares": true
+    },
+    "expected": {
+      "replace_challenge_and_scenario": "timed_release"
+    }
+  },
+  {
+    "rule": "m.conflict_rescue_choice",
+    "pages": [
+      207
+    ],
+    "inputs": {
+      "still_held": true,
+      "sides_meet": true,
+      "owner_declares": false
+    },
+    "expected": {
+      "may_execute_after_battle": true,
+      "sale_allowed": false
+    }
+  },
+  {
+    "rule": "m.conflict_captive_duty",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "phase": "early",
+      "captives": [
+        "u"
+      ],
+      "eligible": [
+        "u"
+      ],
+      "faces": [
+        2
+      ]
+    },
+    "expected": {
+      "delete_and_notify": [
+        "u"
+      ],
+      "currency": 20
+    }
+  },
+  {
+    "rule": "m.conflict_captive_duty",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "phase": "late",
+      "captives": [
+        "u"
+      ],
+      "eligible": [
+        "u"
+      ],
+      "late_reading": "phase_summary"
+    },
+    "expected": {
+      "delete_and_notify": [
+        "u"
+      ],
+      "rations": 1
+    }
+  },
+  {
+    "rule": "m.conflict_captive_duty",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "phase": "late",
+      "captives": [
+        "u"
+      ],
+      "eligible": [
+        "u"
+      ],
+      "late_reading": "execution_duty",
+      "choices": {
+        "u": "salvage"
+      }
+    },
+    "expected": {
+      "delete_and_notify": [
+        "u"
+      ],
+      "rations": 0,
+      "salvage": 2
+    }
+  },
+  {
+    "rule": "m.conflict_transfer",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "won": true,
+      "inflicted": 3,
+      "suffered": 1,
+      "holdings": [
+        "h",
+        "x"
+      ],
+      "protected": [
+        "h"
+      ],
+      "drawn": "x"
+    },
+    "expected": {
+      "transfer": "x"
+    }
+  },
+  {
+    "rule": "m.conflict_transfer",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "won": true,
+      "inflicted": 2,
+      "suffered": 1,
+      "holdings": [
+        "h",
+        "x"
+      ],
+      "protected": [
+        "h"
+      ],
+      "drawn": "x"
+    },
+    "expected": {
+      "transfer": null
+    }
+  },
+  {
+    "rule": "m.conflict_transfer",
+    "pages": [
+      209
+    ],
+    "inputs": {
+      "won": true,
+      "inflicted": 4,
+      "suffered": 1,
+      "holdings": [
+        "h",
+        "x"
+      ],
+      "protected": [
+        "h"
+      ],
+      "drawn": "x"
+    },
+    "expected": {
+      "unresolved": "exact_or_at_least_tripled_and_zero_denominator"
+    }
+  },
+  {
+    "rule": "m.conflict_resupply",
+    "pages": [
+      210
+    ],
+    "inputs": {
+      "phase": "late",
+      "action": "sell_stored"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.conflict_resupply",
+    "pages": [
+      210
+    ],
+    "inputs": {
+      "phase": "late",
+      "action": "allocate"
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.conflict_resupply",
+    "pages": [
+      210
+    ],
+    "inputs": {
+      "phase": "early",
+      "action": "template_hire"
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.conflict_resupply",
+    "pages": [
+      210
+    ],
+    "inputs": {
+      "phase": "early",
+      "action": "salvage"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.conflict_report",
+    "pages": [
+      211
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b"
+      ],
+      "winner": null,
+      "transfer": null,
+      "ruined": [],
+      "removals": {
+        "a": 1,
+        "b": 2
+      },
+      "ratings": {
+        "a": 100,
+        "b": 120
+      },
+      "wealth": {
+        "a": 130,
+        "b": 140
+      }
+    },
+    "expected": {
+      "sides": [
+        "a",
+        "b"
+      ],
+      "winner": null,
+      "holding_transferred": null,
+      "newly_ruined": [],
+      "enemy_removals": {
+        "a": 1,
+        "b": 2
+      },
+      "final_ratings": {
+        "a": 100,
+        "b": 120
+      },
+      "final_wealth": {
+        "a": 130,
+        "b": 140
+      }
+    }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 0
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        3,
+        3
+      ],
+      "battle_roles": [
+        "f1",
+        "f3"
+      ],
+      "scenario_choice_faction": "f3",
+      "leading_faction": "two"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 1
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f1"
+      ],
+      "leading_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 0
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        3,
+        3
+      ],
+      "battle_roles": [
+        "f2",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": null,
+      "needs_chooser_ruling": true,
+      "representatives_of_winning_faction": []
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f3"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": null,
+      "needs_chooser_ruling": true,
+      "representatives_of_winning_faction": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        3
+      ],
+      "battle_roles": [
+        "f2",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "scenario.bystander_collection"
+      ],
+      "choosing_side": null
+    },
+    "pages": [
+      208
+    ]
+  }
+]

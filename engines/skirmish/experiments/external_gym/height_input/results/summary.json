@@ -1,0 +1,108 @@
+{
+  "archive_sha256": "ddf9784d56002162f2e85a00382bee66b4d35ee62d293455abe2aee54f448c6d",
+  "roster": {
+    "original": {
+      "type": "numpy_tanh_v1",
+      "model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+      "replica_seed": 516101,
+      "stage": "trained"
+    },
+    "ablated": {
+      "type": "numpy_tanh_v1",
+      "model_sha256": "db90eb36005d344adad3aa48c590c5091d90d1b36ea642f97bebfa609be0e64c",
+      "checkpoint_sha256": "74608ae232ed68de7b5d39c75d69d8878937ea2f2bae3f0a7dcd747815d08e7f",
+      "replica_seed": 516101,
+      "stage": "trained"
+    },
+    "scale_0": {
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": null
+    }
+  },
+  "cells": {
+    "original_0": {
+      "games": 128,
+      "with_elevated": 122,
+      "wdl": {
+        "D": 85,
+        "W": 39,
+        "L": 4
+      },
+      "elevated": 5.3125,
+      "ascents": 2.1796875,
+      "moves": 19.3984375,
+      "player_decisions": 53.03125,
+      "length": 101.6484375
+    },
+    "original_1": {
+      "games": 128,
+      "with_elevated": 126,
+      "wdl": {
+        "L": 7,
+        "D": 97,
+        "W": 24
+      },
+      "elevated": 5.734375,
+      "ascents": 2.3359375,
+      "moves": 21.1328125,
+      "player_decisions": 54.9453125,
+      "length": 104.828125
+    },
+    "ablated_0": {
+      "games": 128,
+      "with_elevated": 120,
+      "wdl": {
+        "D": 96,
+        "W": 29,
+        "L": 3
+      },
+      "elevated": 4.890625,
+      "ascents": 2.15625,
+      "moves": 20.84375,
+      "player_decisions": 54.671875,
+      "length": 103.25
+    },
+    "ablated_1": {
+      "games": 128,
+      "with_elevated": 120,
+      "wdl": {
+        "L": 3,
+        "D": 104,
+        "W": 21
+      },
+      "elevated": 4.4609375,
+      "ascents": 2.1640625,
+      "moves": 21.0234375,
+      "player_decisions": 55.203125,
+      "length": 108.1953125
+    }
+  },
+  "primary": {
+    "original_minus_ablated": 0.84765625,
+    "west": 0.421875,
+    "east": 1.2734375,
+    "ci95": [
+      0.43359375,
+      1.2734375
+    ]
+  },
+  "menus": {
+    "eligible_by_side": [
+      128,
+      128
+    ],
+    "original_mass": 0.20693158197042277,
+    "ablated_mass": 0.16672811503000667,
+    "mean_difference": 0.0402034669404161,
+    "changed_actions": 16,
+    "changed_categories": {
+      "low->low": 3,
+      "high->low": 7,
+      "low->other": 3,
+      "high->other": 2,
+      "other->other": 1
+    }
+  }
+}

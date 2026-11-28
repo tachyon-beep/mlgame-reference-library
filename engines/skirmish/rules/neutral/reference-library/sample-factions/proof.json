@@ -1,0 +1,80 @@
+{
+  "volume": "Sample factions",
+  "pdf": "ML Game - Sample Factions.pdf",
+  "text_edition": "SF-317f9322bf2a",
+  "pdf_sha256": "7069fff5359d6dbdb3be09f28eb7961449abc7d675b39e44b9eb0c9ad57d2ad3",
+  "pages": 41,
+  "automated_proof_at": "2026-11-23T18:42:08+11:00",
+  "browser_preflight": [
+    "A4 equipment table, scoped headers, minimum type size"
+  ],
+  "finished_pdf": {
+    "directories": {
+      "faction-2-full-roster": 41,
+      "mobility-skills": 29,
+      "properties-p07-to-p12": 35,
+      "skills-and-rank-procedures": 7,
+      "sample-faction-1": 4,
+      "logistics-skills": 33,
+      "specialist-ranged-profiles": 20,
+      "faction-2-specialist-and-heavy-weapons": 15,
+      "heavy-ranged-profiles": 21,
+      "standard-ranged-profiles": 17,
+      "sample-faction-2": 5,
+      "concealment-skills": 30,
+      "contact-skills": 28,
+      "command-skills": 26,
+      "sidearm-profiles": 18,
+      "physical-skills": 27,
+      "ranged-skills": 31,
+      "properties-p31-to-p33": 39,
+      "contact-profiles": 19,
+      "thrown-profiles": 22,
+      "ammunition-profiles": 23,
+      "faction-1-full-roster": 40,
+      "properties-p01-to-p06": 34,
+      "properties-p13-to-p18": 36,
+      "game-agreement": 3,
+      "faction-1-specialist-and-heavy-weapons": 12,
+      "equipment-register": 6,
+      "properties-p19-to-p24": 37,
+      "resolve-skills": 32,
+      "faction-2-thrown-items-and-equipment": 16,
+      "faction-2-ordinary-weapons": 14,
+      "protection-and-personal-equipment": 24,
+      "faction-1-thrown-items-and-equipment": 13,
+      "build-a-team": 8,
+      "faction-1-skill-access": 9,
+      "attachments-and-unit-equipment": 25,
+      "faction-2-skill-access": 10,
+      "properties-p25-to-p30": 38,
+      "faction-1-ordinary-weapons": 11
+    },
+    "printed_lookup_links": 49,
+    "unit_cards": 12,
+    "option_table_rows_with_headers": 301,
+    "embedded_images": 0
+  },
+  "roster_credits": [
+    460,
+    460
+  ],
+  "skirmish_rule_citations": 208,
+  "cited_skirmish": {
+    "text_edition": "SK-0556f6c1a0a2",
+    "pdf_sha256": "8f469ffe076412d69c9a35381c2f4c76731b7da7d94cf1da77223b19b9db7fc1"
+  },
+  "team_catalogue": {
+    "file": "team-catalogue.json",
+    "sha256": "e96932d03c30053ad8fdb94f6f8ce80561392917bbe3d990452fe5c3c86af067",
+    "equipment": 64,
+    "skills": 48,
+    "perks": 108,
+    "validated_starters": 2,
+    "validated_full_drafts": 2,
+    "founding_offers": {
+      "faction_1": 39,
+      "faction_2": 39
+    }
+  }
+}

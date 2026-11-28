@@ -1,0 +1,86 @@
+[
+  {
+    "rule": "m.distance",
+    "pages": [
+      14
+    ],
+    "inputs": {
+      "board": "open",
+      "called_for": true,
+      "for_action": true,
+      "declared": true,
+      "nominees_complete": false
+    },
+    "expected": {
+      "may_measure": false,
+      "prior_decisions_binding": false
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14
+    ],
+    "inputs": {
+      "board": "walled",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "wall"
+      ],
+      "prior_die_roll": true
+    },
+    "expected": {
+      "may_measure": false,
+      "prior_decisions_binding": true
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14
+    ],
+    "inputs": {
+      "board": "open",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "solid"
+      ],
+      "override_obstruction": true
+    },
+    "expected": {
+      "request": "nearest_points_using_upright_base_or_object_outline"
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14
+    ],
+    "inputs": {
+      "board": "open",
+      "called_for": true,
+      "for_action": true,
+      "declared": true,
+      "nominees_complete": true,
+      "closest_points": [
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          2,
+          7,
+          7
+        ]
+      ]
+    },
+    "expected": {
+      "may_measure": true,
+      "inches": 5.0,
+      "prior_decisions_binding": true
+    }
+  }
+]

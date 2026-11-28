@@ -1,0 +1,344 @@
+--- a/rules/neutral/wiki/README.md
++++ b/rules/neutral/wiki/README.md
+@@ -11,3 +11,7 @@
+ Every complete mechanic must match the digest of a passing expression review and have a completed mechanical review. The builder projects parameters into play values, translates encounter lookups into neutral names, and excludes private row positions, document references and traced map coordinates. It reads only the neutral mechanics and audit ledger from outside this directory.
+ 
+ The table digest pins the complete set of publishable table values. When a table changes, inspect the difference in projected keys and values against the prior wiki, including nested records and labels. Update the projection for any private fields. Only after that review, record the new digest returned by `parameters.table_digest` in `approved-tables.sha256` and rebuild. Both publication gates run before the page is replaced.
++
++The reader also applies reviewed prose substitutions for document locators and four market item labels. Contract profiles have searchable H-codes shared by their titles and references. Stable mechanic IDs continue to identify articles. The source ambiguity marker remains visible wherever the original approval included a qualification.
++
++`approved-reader-wording.sha256` pins both the input and output text of every affected field, by mechanic ID and field position. The projection rejects unrecognized locator wording. If a gate fails, compare the old and proposed readings, including exceptions, numeric thresholds, profile identities and disagreements, before accepting a new digest. The item aliases replace only selected item-name cells. The existing play-table gate still covers the full result.
+--- a/rules/neutral/wiki/build.py
++++ b/rules/neutral/wiki/build.py
+@@ -9,8 +9,10 @@
+ 
+ if __package__:
+     from .parameters import play_table, table_digest
++    from .reader_projection import ReaderProjection
+ else:
+     from parameters import play_table, table_digest
++    from reader_projection import ReaderProjection
+ 
+ HERE = Path(__file__).resolve().parent
+ CORPUS = HERE.parent
+@@ -40,7 +42,9 @@
+                 raise ValueError("Duplicate review ID")
+             reviews[row["id"]] = row
+     rules = json.loads((CORPUS / "mechanics.json").read_text(encoding="utf-8"))["mechanics"]
+-    entries = [approved_entry(rule, reviews.get(rule["id"])) for rule in rules]
++    reader = ReaderProjection()
++    entries = [reader.apply(approved_entry(rule, reviews.get(rule["id"]))) for rule in rules]
++    reader.validate()
+     if table_digest(entries) != (HERE / "approved-tables.sha256").read_text().strip():
+         raise ValueError("Play tables changed. Inspect the neutral projection before publishing.")
+     ids = {entry["id"] for entry in entries}
+--- /dev/null
++++ b/rules/neutral/wiki/reader_projection.py
+@@ -0,0 +1,62 @@
++"""Project only reviewed reader-facing prose and item labels. Never edit the canonical rule."""
++from collections import Counter
++import hashlib
++import json
++from pathlib import Path
++import re
++
++HERE = Path(__file__).resolve().parent
++# The registry uses explicit page references, short pNNN pointers, indexed hire
++# profiles and commercial offering/party numbers. Mechanical numeric values stay in place.
++LOCATOR = re.compile(
++    r"\bpages?\b|\bpp?\.?\s*\d|\b[1-4]\d{2}/\d{2}\b|"
++    r"\brosters?[, ]+\d{2,3}\b|\bdelegation \d{3}\b|"
++    r"\b(?:offerings?|party|groups?)\s+(?:28[3-8]|29[0-4])\b", re.I)
++PROSE = ("label", "timing", "conditions", "choice", "check", "effect", "exceptions")
++
++
++def digest(text):
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++class ReaderProjection:
++    def __init__(self):
++        self.phrases = [line.split("\t") for line in (HERE / "reader-phrases.tsv").read_text(encoding="utf-8").splitlines()]
++        self.labels = json.loads((HERE / "reader-item-labels.json").read_text(encoding="utf-8"))
++        self.edits = []
++        self.label_hits = Counter()
++
++    def prose(self, key, field, text):
++        if not isinstance(text, str) or not LOCATOR.search(text):
++            return text
++        rendered = text
++        for original, replacement in self.phrases:
++            rendered = rendered.replace(original, replacement)
++        if LOCATOR.search(rendered):
++            raise ValueError(f"Unreviewed reader locator in {key}.{field}")
++        self.edits.append([key, field, digest(text), digest(rendered)])
++        return rendered
++
++    def apply(self, entry):
++        for field in PROSE:
++            value = entry[field]
++            if isinstance(value, list):
++                entry[field] = [self.prose(entry["id"], f"{field}[{i}]", text) for i, text in enumerate(value)]
++            else:
++                entry[field] = self.prose(entry["id"], field, value)
++        for offer in entry.get("table", {}).get("offers", []):
++            if isinstance(offer, dict) and isinstance(offer.get("item"), str):
++                fingerprint = digest(offer["item"])
++                if fingerprint in self.labels:
++                    self.label_hits[fingerprint] += 1
++                    offer["item"] = self.labels[fingerprint]
++        return entry
++
++    def wording_digest(self):
++        return digest(json.dumps(sorted(self.edits), ensure_ascii=False, separators=(",", ":")))
++
++    def validate(self):
++        if self.label_hits != Counter({key: 1 for key in self.labels}):
++            raise ValueError("The reviewed item labels no longer match their expected cells")
++        if self.wording_digest() != (HERE / "approved-reader-wording.sha256").read_text().strip():
++            raise ValueError("Reader wording has changed. Review the affected source and projected fields.")
+--- /dev/null
++++ b/rules/neutral/wiki/reader-phrases.tsv
+@@ -0,0 +1,224 @@
++The cited external-rulebook page is not a local page locator. Page 349 supplies the collection’s ordinary narrow-approach encounter	The event points to a separate rulebook. The local procedure supplies the ordinary narrow-approach encounter
++The recruitment paragraph points to page 134. The named profile and its restrictions appear on page 135.	The recruitment rule points to the wrong profile group. The specified recruit and its restrictions appear in the specialist profiles.
++The historical page refers to a table below that the compilation does not supply there	The historical procedure refers to a table missing from its own rules
++points to the event table on page 307; ordinary environment generation is on page 305	points to the event table instead of the ordinary environment table
++the native roster whose commander and members are listed on page 129	the native ritual roster
++Offerings 283–287 use representative groups 290–294 respectively.	The recovery support, supply support, injury support, skill training and currency bonus agreements each use their matching representative party.
++Field the commercial representative party on page 290	Field the recovery support representative party
++Field the commercial representative party on page 291	Field the supply support representative party
++Field the commercial representative party on page 292	Field the injury support representative party
++Field the commercial representative party on page 293	Field the skill training representative party
++Field the commercial representative party on page 294	Field the currency bonus representative party
++The native templates introduced on pages 122 and 125	The ranked and ritual rosters
++The table spans two pages. The source does not state	The holding table does not state
++mandatory starting affiliations stated on page 197	mandatory starting affiliations in the campaign setup rules
++Default recruitment form is described on page 132.	The contact roster’s founding rules define the default recruitment form.
++points to page 242, where the partner has no entry	points to a contract listing that omits the partner
++the native rosters introduced on pages 122 or 125	the native ranked or ritual roster
++the defender-specific morale rule on p333 or p350	the tiled raider or moving-cargo defender morale rule
++the six ordinary affiliation rosters, 109 and 132	the six ordinary affiliation rosters, the flexible roster and the contact roster
++optional adaptation block beginning on page 410	optional independent-unit adaptations module
++cross-referenced on p413 and expanded on p128	referenced by the catalogue profile and detailed in the ritual roster
++p356 starting population and setup exclusions	independent-unit encounter’s starting population and setup exclusions
++Look up restricted market offers on page 229	Restricted market offers, list 1
++Look up restricted market offers on page 230	Restricted market offers, list 2
++Look up restricted market offers on page 231	Restricted market offers, list 3
++general charge-deterrence skill on page 92	general charge-deterrence skill
++Look up standard market offers on page 225	Standard market offers, list 1
++Look up standard market offers on page 226	Standard market offers, list 2
++Look up standard market offers on page 227	Standard market offers, list 3
++Look up standard market offers on page 228	Standard market offers, list 4
++Exclusive partnership with delegation 290	Exclusive partnership with the recovery support delegation
++Exclusive partnership with delegation 291	Exclusive partnership with the supply support delegation
++Exclusive partnership with delegation 292	Exclusive partnership with the injury support delegation
++Exclusive partnership with delegation 293	Exclusive partnership with the skill training delegation
++Exclusive partnership with delegation 294	Exclusive partnership with the currency bonus delegation
++Page 437 uses cycle start. Page 447 uses	The historical campaign overview uses cycle start. The post-battle income procedure uses
++corresponding catalogue entry on page 63	corresponding catalogue entry
++independent template listed on page 129	ritual roster
++converted ordinary template on page 119	converted ordinary template with a patron
++Templates indexed by pages 113 and 132	The patrol and contact rosters
++Templates indexed by pages 122 and 125	The ranked and ritual rosters
++specific rare-item formula on page 177	specific rare-item formula
++p270 expands the p415 short-form table	The detailed ability-user profile expands the shorter catalogue table
++structural collapse entry on page 315	structural collapse event
++roster pattern referenced on page 125	ritual roster pattern
++full affiliation packages on page 120	full patron affiliation packages
++native templates on pages 122 and 125	native ranked and ritual rosters
++general duty description on page 175	general market duty description
++rosters 122, 125 and altered rosters	ranked, ritual and altered rosters
++page 298’s illustrative explanation	the partnership group’s illustrative explanation
++Page 166’s total rating instruction	The roster rating instruction
++page 178’s per-member recorded cost	the post-battle per-member recorded cost
++also includes two restricted groups	also include two restricted groups
++A template from page 122, page 125	A ranked or ritual roster
++named post-battle duty on page 209	late-phase captive-exchange duty
++independent-unit table on page 268	independent-unit classification table
++the previous page’s observer label	the other specialist’s observer label
++named late-phase duty on page 209	late-phase captive-exchange duty
++two-six holding award on page 133	two-six holding award for the native contact roster
++the field introduction on page 68	the protective-field rule
++action-limiting trait on page 234	predefined contract’s action-limiting trait
++The p128 ordinary retention check	The roster’s ordinary retention check
++independent template on page 132	contact roster
++a fixed party from pages 290–294	one of the five fixed commercial representative parties
++The rosters on pages 131 and 132	The ordinary roster converted to the contact faction and the native contact roster
++The rosters on pages 122 and 125	The ranked and ritual rosters
++Pages 326 and 368 do not specify	Neither the ordinary crew-selection rule nor the transport encounter specifies
++configurable roster on page 109	flexible roster
++independent profile on page 417	independent-unit catalogue profile
++p369 placement count and radius	spreading-area encounter’s placement count and radius
++base profile on the listed page	listed base profile
++two-die form rule on this page	two-die form rule for that holding
++duplicate printing on page 242	duplicate contract listing
++the encounter text on page 358	the concealed-unit encounter rules
++converted template on page 119	ordinary roster converted to a patron
++p364 makes companions optional	The encounter makes companions optional
++selected p38–39 hazard profile	selected spreading-hazard profile
++Page 132 separately restricts	The contact roster inventory rule separately restricts
++the six-entry set on page 136	the six-entry contact ability set
++explicit page 303 composition	explicit workshop group composition
++the p39 destruction procedure	the hazard’s destruction procedure
++special template on page 114	patrol roster
++page 140 explicitly includes	the starting wealth procedure explicitly includes
++The general skill on page 92	The general charge-deterrence skill
++detailed profile on page 417	detailed catalogue profile
++p270 says to move the target	The ability-user profile specifies movement of the target
++While offering 284 is active	While the supply support agreement is active
++Ordinary deployment on p327	Ordinary deployment
++The price line at page 249	The flight specialist's price line
++worked profile on page 272	worked custom-build profile
++the distinction on page 68	the distinction between ordinary armour and protective fields
++detailed timing on page 22	detailed panic action timing
++Page 209 separately offers	The late-phase captive-exchange rule separately offers
++the delegation on page 290	the recovery support delegation
++the delegation on page 291	the supply support delegation
++the delegation on page 292	the injury support delegation
++the delegation on page 293	the skill training delegation
++the delegation on page 294	the currency bonus delegation
++While offering 283 applies	While the recovery support agreement applies
++hybrid roster on page 132	native contact roster
++patrol roster on page 113	patrol roster
++claw procedure on page 32	claw procedure for mobile terrain
++the page does not specify	the procedure does not specify
++The generic terrain pages	The generic terrain rules
++The page does not explain	The procedure does not explain
++offerings 283 through 287	the recovery support, supply support, injury support, skill training and currency bonus agreements
++offerings 283 through 288	the recovery support, supply support, injury support, skill training, currency bonus and market discount agreements
++The template on page 113	The patrol template
++general page 320 minimum	general event minimum
++page 181 expressly names	the deck procedure expressly names
++The template on page 122	The ranked roster
++The template on page 109	The flexible roster
++current strength on p413	current strength in that catalogue profile
++the p356 unarmed profile	the encounter’s unarmed independent-unit profile
++confirmed from this page	confirmed from the historical procedure
++The page does not define	The procedure does not define
++offering 283, 284 or 287	the recovery support, supply support or currency bonus agreement
++Rosters 122, 125 and 132	The ranked, ritual and contact rosters
++Page 140 also describes	The roster valuation rule also describes
++its profile on page 356	its encounter profile
++p394 moderator guidance	general moderator guidance
++The page does not state	The procedure does not state
++hires from offering 288	hires from the market discount agreement
++When offering 287 earns	When the currency bonus agreement earns
++the roster on page 105	standard roster E
++the roster on page 107	standard roster F
++the roster on page 109	the flexible roster
++the page 131 procedure	the contact conversion procedure
++Pages 326 and 347 give	Neither the general card-dealing rule nor the crowded-board encounter gives
++page 199 distinguishes	the advantage determination rule distinguishes
++climbing build on p414	climbing build
++the page 272 creature	the worked independent creature profile
++the page 248 platform	the mobile heavy-item platform
++The page 253 platform	The cargo-mounted ranged platform
++Page 142 abbreviates	The roster update procedure abbreviates
++The same page limits	The custom-build rules limit
++Page 47 counts saves	The damage procedure counts saves
++The p364 alternative	The encounter alternative
++The recruitment page	The recruitment procedure
++The alternative page	The alternative profile
++rules on these pages	holding purchase rules
++Offering 288 instead	The market discount agreement instead
++Page 318’s footnote	The trainee entry’s footnote
++Its page 56 profile	Its light slug sidearm profile
++table on both pages	access tables
++Page 23 also states	The panel action also states
++rosters 122 and 125	the ranked and ritual rosters
++the page 97 roster	standard roster A
++page 181 describes	the deck procedure describes
++Page 298 describes	The partnership group explanation describes
++page 129 instructs	the ritual deputy’s advancement rule instructs
++Page 144 describes	The general advancement rule describes
++Page 396 refers to	The transfer encounter directs players to
++Page 354 describes	The vault encounter describes
++under offering 286	under the skill training agreement
++under offering 285	under the injury support agreement
++the page 80 table	the consumable ability table
++The p333 defender	The tiled raider defender
++The p350 defender	The moving-cargo defender
++p413 requires two	the fixed catalogue profile requires two
++or budget on p355	or budget in the protected-unit encounter
++The page supplies	The procedure supplies
++Page 379 repeats	The series encounter summary repeats
++Page 174 directs	The general card-dealing procedure directs
++Page 174 permits	The general card-dealing procedure permits
++The p.23 heading	The conditional-action heading
++For offering 288	For the market discount agreement
++Page 137 allows	The campaign setup rule allows
++Page 358 leaves	The concealed-unit encounter leaves
++Page 475 allows	The historical ambush setup allows
++page 144 grants	the general advancement rule grants
++page 110 gives	the flexible roster rule gives
++Page 116 gives	The patrol roster matrix gives
++Page 144 gives	The general advancement rule gives
++The page gives	The procedure gives
++the page gives	the procedure gives
++Page 198 says	The weekly deterioration rule says
++p266 suggests	the moderated encounter guidance suggests
++p398 supplies	the temporary-equipment encounter supplies
++p92 handles	The injury skill handles
++p91 grants	The defensive skill grants
++roster 113	the patrol roster
++roster 122	the ranked roster
++roster 125	the ritual roster
++party 291	the supply support party
++party 294	the currency bonus party
++234/01	H01
++234/02	H02
++234/03	H03
++234/04	H04
++234/05	H05
++235/01	H06
++235/02	H07
++235/03	H08
++235/04	H09
++235/05	H10
++236/01	H11
++236/02	H12
++237/01	H13
++237/02	H14
++237/03	H15
++237/04	H16
++238/01	H17
++238/02	H18
++238/03	H19
++238/04	H20
++238/05	H21
++238/06	H22
++239/01	H23
++239/02	H24
++239/03	H25
++239/04	H26
++240/01	H27
++240/02	H28
++240/03	H29
++240/04	H30
++241/01	H31
++241/02	H32
++241/03	H33
++241/04	H34
++242/01	H35
++242/03	H36
++242/04	H37
++242/05	H38
+--- /dev/null
++++ b/rules/neutral/wiki/reader-item-labels.json
+@@ -0,0 +1,6 @@
++{
++  "6f3c4e984dbfabc28163c689f516650b3abf9e9681d2c18ebd54e7aba311f3bf": "gas_release_device",
++  "9d6ddeb1b45ff5f77d5feb25d8ebb398970a8721869a50d905a3eec4ae66c611": "electrical_discharge_long_arm",
++  "b678680bcd22589e7e4422703ee4a894e5786d2a042426b8026780467e7fd8f6": "breathing_filter_inserts",
++  "f37f1ef1462c179e86b8851facfa275fa3ce5ec548de47f209e7b3d5562b1e77": "improvised_carried_shield"
++}
+--- /dev/null
++++ b/rules/neutral/wiki/approved-reader-wording.sha256
+@@ -0,0 +1 @@
++37e9f3d23d13fe3b93304e2a22eb8fd99701bc30541d8008531e1a5429102d38
+--- a/rules/neutral/wiki/approved-tables.sha256
++++ b/rules/neutral/wiki/approved-tables.sha256
+@@ -1 +1 @@
+-9419187636d3e0e33e9fc626299b66b2124a78672380a2d735f0308603e5e95d
++cd2c8c0342081ea0c073c9c8528247bbcd2c7b5d629f7d94707f34476e20881a

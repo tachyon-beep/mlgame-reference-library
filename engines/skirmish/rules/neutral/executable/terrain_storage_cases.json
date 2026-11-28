@@ -1,0 +1,164 @@
+[
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": false},
+    "expected": {"check_due": false},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "active": false},
+    "expected": {"check_due": false},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "source": "other"},
+    "expected": {"check_due": false},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true},
+    "expected": {"unresolved": "hit_profile_has_no_resolved_numeric_strength"},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4},
+    "expected": {"request": "d6_plus_attack_strength"},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 4},
+    "expected": {"total": 8, "triggered": false},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "request": "board_point_hit"},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a"},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "request": "observed_bases"},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "source": "contact", "units": [{"id": "ready", "overlapped": true, "screened_from_origin": false, "face": 3, "reflex": 4, "ready": true}, {"id": "spent", "overlapped": true, "screened_from_origin": false, "face": 2, "reflex": 3, "ready": false}, {"id": "passes", "overlapped": true, "screened_from_origin": false, "face": 4, "reflex": 4}, {"id": "off", "overlapped": false, "screened_from_origin": false}]},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "units": {"ready": {"reflex_check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "sensory": {"wound_roll": false, "disrupted": true, "ready": false, "skip_next_round_readiness": false, "attacks_before_next_activation": "reaction_only", "required_natural_reaction_hit": 6}}, "spent": {"reflex_check": {"total": 2, "threshold": 3, "passed": false, "dice_used": 1}, "sensory": {"wound_roll": false, "disrupted": true, "ready": false, "skip_next_round_readiness": true, "attacks_before_next_activation": "reaction_only", "required_natural_reaction_hit": 6}}, "passes": {"reflex_check": {"total": 4, "threshold": 4, "passed": true, "dice_used": 1}}}},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "units": [{"id": "mod", "overlapped": true, "screened_from_origin": false, "face": 4, "reflex": 4, "reflex_modifier": -1}]},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "units": {"mod": {"reflex_check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "request": "readiness_before_disruption"}}},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "units": [{"id": "other", "overlapped": false, "screened_from_origin": false}, {"id": "screen", "overlapped": true, "screened_from_origin": true}]},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "unresolved": "screened_base_touched_by_fixture_marker"},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "units": [{"id": "other", "overlapped": false, "screened_from_origin": false}, {"id": "screen", "overlapped": true, "screened_from_origin": true}], "screening_ruling": "ordinary_screening"},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "units": {}},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "units": [{"id": "other", "overlapped": false, "screened_from_origin": false}, {"id": "screen", "overlapped": true, "screened_from_origin": true}], "screening_ruling": "all_touched"},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "m.flash_effect", "centre": "tile-a", "reflex_checks_due": ["screen"]},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "source": "stray", "burning_property": true, "units": [{"id": "near", "overlapped": true, "screened_from_origin": false, "reflex": 4, "face": 2, "after_hit": {"on_board": true, "face": 4}}, {"id": "gone", "overlapped": true, "screened_from_origin": false, "reflex": 4, "face": 3, "after_hit": {"on_board": false}}, {"id": "pass", "overlapped": true, "screened_from_origin": false, "reflex": 4, "face": 4}]},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "one_burning_hit", "centre": "tile-a", "units": {"near": {"reflex_check": {"total": 2, "threshold": 4, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 4, "penetration": -1, "damage": 1, "property": "m.burn_condition_apply", "shape": "template"}, "place_additional_template": false, "burning_token": {"tested": true, "applied": true, "burning": true}}, "gone": {"reflex_check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 4, "penetration": -1, "damage": 1, "property": "m.burn_condition_apply", "shape": "template"}, "place_additional_template": false, "burning_token": {"tested": false, "applied": false, "burning": false}}, "pass": {"reflex_check": {"total": 4, "threshold": 4, "passed": true, "dice_used": 1}}}},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_pipe_breach",
+    "inputs": {"hit": true, "strength": 4, "face": 5, "point": "tile-a", "burning_property": true, "units": [{"id": "f", "overlapped": true, "screened_from_origin": false, "reflex": 6, "face": 1}]},
+    "expected": {"total": 9, "triggered": true, "marker_diameter": 5, "failed_check_effect": "one_burning_hit", "centre": "tile-a", "units": {"f": {"reflex_check": {"total": 1, "threshold": 6, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 4, "penetration": -1, "damage": 1, "property": "m.burn_condition_apply", "shape": "template"}, "place_additional_template": false}}},
+    "pages": [33]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"detonated": true, "source": "circle", "hit": true},
+    "expected": {"targetable": false, "triggered_now": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "contact", "hit": true},
+    "expected": {"targetable": true, "tested": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "other", "hit": true},
+    "expected": {"targetable": true, "tested": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "template", "hit": false},
+    "expected": {"targetable": true, "tested": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "stray", "hit": true},
+    "expected": {"request": "d6_minus_signed_penetration"},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "ranged", "hit": true, "penetration": -1, "face": 3},
+    "expected": {"targetable": true, "total": 4, "triggered_now": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "template", "hit": true, "penetration": 0, "face": 4},
+    "expected": {"targetable": true, "total": 4, "triggered_now": false},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "circle", "hit": true, "penetration": -1, "face": 2},
+    "expected": {"targetable": false, "total": 3, "triggered_now": true, "detonated": true, "affected_radius": 3, "profile": {"strength": 5, "penetration": 0, "damage": 2, "property": "m.burn_condition_apply"}, "burning_until": "battle_end", "entry_rule": "m.terrain_fuel_storage_afterburn", "burning_footprint": ["former_storage_regions", "spill_regions"], "request": "measured_units"},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "circle", "hit": true, "penetration": -1, "face": 2, "units": [{"id": "one", "storage_gaps": [3, 1], "posture": "t.upright_free", "after_hit": {"on_board": true, "face": 3}}, {"id": "two", "storage_gaps": [4, 3], "posture": "t.upright_engaged", "after_hit": {"on_board": true, "face": 3, "already_burning": true}}, {"id": "three", "storage_gaps": [0, 5], "posture": "t.incapacitated", "after_hit": {"on_board": true, "coated": true, "face": 2}}, {"id": "four", "storage_gaps": [3.001, 4.1]}], "storage_regions": ["west", "east"], "spill_regions": ["east", "spill"]},
+    "expected": {"targetable": false, "total": 3, "triggered_now": true, "detonated": true, "affected_radius": 3, "profile": {"strength": 5, "penetration": 0, "damage": 2, "property": "m.burn_condition_apply"}, "burning_until": "battle_end", "entry_rule": "m.terrain_fuel_storage_afterburn", "burning_regions": ["west", "east", "spill"], "units": {"one": {"suppression_triggered": true, "posture_before_hit": "t.suppressed", "hits": 1, "burning_token": {"tested": true, "applied": false, "burning": false}}, "two": {"suppression_triggered": true, "posture_before_hit": "t.upright_engaged", "hits": 1, "burning_token": {"tested": true, "applied": false, "burning": true}}, "three": {"suppression_triggered": true, "posture_before_hit": "t.incapacitated", "hits": 1, "burning_token": {"tested": true, "applied": true, "burning": true, "coated": false}}}},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "circle", "hit": true, "penetration": -1, "face": 2, "units": [{"id": "unit", "storage_gaps": [3.001]}]},
+    "expected": {"targetable": false, "total": 3, "triggered_now": true, "detonated": true, "affected_radius": 3, "profile": {"strength": 5, "penetration": 0, "damage": 2, "property": "m.burn_condition_apply"}, "burning_until": "battle_end", "entry_rule": "m.terrain_fuel_storage_afterburn", "burning_footprint": ["former_storage_regions", "spill_regions"], "units": {}},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "circle", "hit": true, "penetration": -1, "face": 2, "units": [{"id": "unit", "storage_gaps": [3], "posture": "t.suppressed", "after_hit": {"on_board": true}}]},
+    "expected": {"targetable": false, "total": 3, "triggered_now": true, "detonated": true, "affected_radius": 3, "profile": {"strength": 5, "penetration": 0, "damage": 2, "property": "m.burn_condition_apply"}, "burning_until": "battle_end", "entry_rule": "m.terrain_fuel_storage_afterburn", "burning_footprint": ["former_storage_regions", "spill_regions"], "units": {"unit": {"suppression_triggered": true, "posture_before_hit": "t.suppressed", "hits": 1, "burning_token": {"request": "burning_d6", "required": 4}}}},
+    "pages": [37, 44, 85]
+  },
+  {
+    "rule": "m.terrain_fuel_storage_breach",
+    "inputs": {"source": "template", "hit": true, "face": 4, "penetration": 1, "units": []},
+    "expected": {"targetable": false, "total": 3, "triggered_now": true, "detonated": true, "affected_radius": 3, "profile": {"strength": 5, "penetration": 0, "damage": 2, "property": "m.burn_condition_apply"}, "burning_until": "battle_end", "entry_rule": "m.terrain_fuel_storage_afterburn", "burning_footprint": ["former_storage_regions", "spill_regions"], "units": {}},
+    "pages": [37, 44, 85]
+  }
+]

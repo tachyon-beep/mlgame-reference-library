@@ -1,0 +1,392 @@
+{
+  "id": "example.board_presence",
+  "title": "Two sides on an open board",
+  "purpose": "A playable instance of the board-presence scenario. Coordinates, decisions and dice below are original example inputs. Use the cited procedures with other legal choices and fresh rolls to play another battle.",
+  "procedure": [
+    {
+      "id": "setup",
+      "instruction": "Assemble two equally valued crews and deploy them.",
+      "refs": [
+        "m.presence_setup",
+        "m.terrain_open_board",
+        "m.default_containers",
+        "m.crew_choose",
+        "m.card_deck",
+        "m.card_hand",
+        "m.deploy_halves"
+      ]
+    },
+    {
+      "id": "order",
+      "instruction": "Roll for first side and mark every unit on the board ready.",
+      "refs": [
+        "m.round_order",
+        "m.priority_duel",
+        "m.ready_board"
+      ]
+    },
+    {
+      "id": "flight",
+      "instruction": "Before any unit activates, resolve flight for sides whose morale failed.",
+      "refs": [
+        "m.side_morale_test",
+        "m.flight_checks",
+        "m.flight_command"
+      ]
+    },
+    {
+      "id": "activate",
+      "instruction": "Alternate units. Spend their available slots and obey their posture.",
+      "refs": [
+        "m.alternate",
+        "m.action_budget",
+        "m.turn_facing",
+        "m.ordinary_move",
+        "m.distance",
+        "m.enemy_spacing",
+        "m.suppressed_stand",
+        "m.prone_crawl",
+        "m.suppressed_fire"
+      ]
+    },
+    {
+      "id": "ranged",
+      "instruction": "Declare a target, apply visibility and range, resolve supply, hit and protection; record injury and local panic.",
+      "refs": [
+        "m.shot_declare",
+        "m.shot_sight",
+        "m.shot_cover",
+        "m.shot_hidden",
+        "m.shot_priority",
+        "m.shot_range",
+        "m.shot_aim",
+        "m.shot_roll",
+        "m.shot_unlikely",
+        "m.shot_supply",
+        "m.supply_check",
+        "m.automatic_reload",
+        "m.shot_stray",
+        "m.shot_pin",
+        "m.impact_wound",
+        "m.impact_save",
+        "m.impact_damage",
+        "m.injury_outcome",
+        "m.panic_nearby",
+        "m.panic_trigger"
+      ]
+    },
+    {
+      "id": "contact",
+      "instruction": "For an engagement use attack allocation and permit each eligible remaining opponent to respond.",
+      "refs": [
+        "m.charge_in",
+        "m.suppressed_contact",
+        "m.contact_select",
+        "m.contact_dice",
+        "m.contact_hit",
+        "m.contact_reaction",
+        "m.contact_followup",
+        "m.finish_injured",
+        "m.break_contact"
+      ]
+    },
+    {
+      "id": "closure",
+      "instruction": "Test collective morale before recovery. Resolve rally after recovery.",
+      "refs": [
+        "m.side_morale_test",
+        "m.recovery_roll",
+        "m.recovery_assist",
+        "m.recovery_outcome",
+        "m.panic_rally"
+      ]
+    },
+    {
+      "id": "result",
+      "instruction": "Apply objective points when departures occur. After closure test presence, then repeat or decide the result.",
+      "refs": [
+        "m.presence_points",
+        "m.presence_end",
+        "m.presence_result"
+      ]
+    }
+  ],
+  "setup": {
+    "pages": [
+      6,
+      57,
+      66,
+      87,
+      101,
+      102,
+      325,
+      326,
+      327,
+      337,
+      419
+    ],
+    "rosters": "Each side fields ten eligible ordinary line members from an already formed roster. The commander stays off-board. The example begins at crew selection; funding and recruitment are a separate procedure.",
+    "sides": [
+      "A",
+      "B"
+    ],
+    "unit_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "unit_profile": {
+      "t.movement_allowance": 5,
+      "t.contact_accuracy": 4,
+      "t.ranged_accuracy": 4,
+      "t.strength": 3,
+      "t.resistance": 3,
+      "t.reserve_points": 1,
+      "t.reflex": 3,
+      "t.attack_count": 1,
+      "t.command": 7,
+      "t.composure": 8,
+      "t.resolve": 7,
+      "t.reasoning": 7
+    },
+    "unit_value": 55,
+    "crew_value_per_side": 550,
+    "loadout": [
+      "m.item_mode_example",
+      "m.sample_defense"
+    ],
+    "status": "All enter upright and free with full supply, one reserve point and no panic.",
+    "board": {
+      "width_in": 48,
+      "depth_in": 48,
+      "divider_x_in": 24,
+      "base_diameter_in": 1,
+      "base_center_x_in": {
+        "A": 10,
+        "B": 39
+      },
+      "base_center_y_in_for_unit_numbers": [
+        3.75,
+        8.25,
+        12.75,
+        17.25,
+        21.75,
+        26.25,
+        30.75,
+        35.25,
+        39.75,
+        44.25
+      ],
+      "facing": {
+        "A": "positive x",
+        "B": "negative x"
+      },
+      "objective_container_centers_in": [
+        [
+          24,
+          10.5
+        ],
+        [
+          24,
+          37.5
+        ]
+      ],
+      "geometry": "Players stop adding optional structures and obstacles. Both containers fit between firing lanes, each with a footprint one inch across. The paired pieces in each row see one another."
+    },
+    "cards_per_side": [
+      "m.card_extra_action",
+      "m.card_empty_weapon"
+    ],
+    "chosen_card_copies": [
+      "card.p419.r03",
+      "card.p419.r01"
+    ],
+    "card_choices": "Both sides select these eligible general cards and keep them unplayed. Equal crew values give no extra draws."
+  },
+  "worked_play": [
+    {
+      "when": "Setup",
+      "choice": "A wins the deployment roll-off and places first, using the indicated halves.",
+      "dice": {
+        "A": 5,
+        "B": 2
+      },
+      "expected": "All bases clear the dividing line by at least 12 inches. Opposing footprints in the same lane are 28 inches apart.",
+      "refs": [
+        "m.rolloff",
+        "m.deploy_halves",
+        "m.presence_setup"
+      ]
+    },
+    {
+      "when": "Round 1, priority",
+      "choice": "Both roll for priority.",
+      "dice": {
+        "A": 5,
+        "B": 3
+      },
+      "expected": "A holds priority. All twenty units are ready; neither side starts with a morale failure.",
+      "refs": [
+        "m.priority_duel",
+        "m.ready_board",
+        "m.flight_checks"
+      ]
+    },
+    {
+      "when": "Round 1, first five A activations",
+      "choice": "A1 through A5 each move 5 inches toward its matching B unit. Each then declares a shot at that unit. B alternates using B10, B9, B8, B7 and B6, choosing zero actions each time.",
+      "dice": {
+        "per_shot": {
+          "supply": 2,
+          "hit": 4,
+          "wound": 4,
+          "save": 3
+        },
+        "injury_by_target": {
+          "B1": 6,
+          "B2": 6,
+          "B3": 6,
+          "B4": 6,
+          "B5": 3
+        }
+      },
+      "expected": "Range now 23 inches, within the long band with no accuracy modifier. Each target is the closest eligible opponent to its attacker. All five are suppressed before wounding. Four leave as casualties; B5 remains prone and incapacitated at zero reserve. The nearest ally is 3.5 inches away edge-to-edge, outside local panic range. A has four points.",
+      "refs": [
+        "m.alternate",
+        "m.action_budget",
+        "m.ordinary_move",
+        "m.distance",
+        "m.shot_declare",
+        "m.shot_priority",
+        "m.shot_range",
+        "m.shot_supply",
+        "m.shot_roll",
+        "m.shot_pin",
+        "m.impact_wound",
+        "m.impact_save",
+        "m.impact_damage",
+        "m.injury_outcome",
+        "m.panic_nearby",
+        "m.presence_points"
+      ]
+    },
+    {
+      "when": "Round 1, remaining activations",
+      "choice": "A6 spends no actions. B5, still ready and incapacitated, chooses no action. A7 through A10 then finish with zero actions.",
+      "dice": {},
+      "expected": "Both sides exhaust readiness. Six B units and all ten A units remain.",
+      "refs": [
+        "m.alternate",
+        "m.action_budget",
+        "m.prone_crawl"
+      ]
+    },
+    {
+      "when": "Round 1, closure",
+      "choice": "B tests side morale and then rolls recovery for B5. No ally can assist.",
+      "dice": {
+        "B_morale": 6,
+        "B5_recovery": 2
+      },
+      "expected": "6 + 4 removals + 1 incapacitation = 11, above the initial crew of 10. B fails. B5 loses one resistance (3 to 2) and becomes suppressed with zero reserve. No unit needs rally. Both sides are present, so play continues.",
+      "refs": [
+        "m.side_morale_test",
+        "m.recovery_roll",
+        "m.recovery_assist",
+        "m.recovery_outcome",
+        "m.presence_end"
+      ]
+    },
+    {
+      "when": "Round 2, priority and flight",
+      "choice": "The sides tie. B tests all six remaining units before any activation.",
+      "dice": {
+        "priority": {
+          "A": 3,
+          "B": 3
+        },
+        "B_flight_2d6": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "expected": "The priority marker passes from A to B. All six B units fail composure 8 and flee, including suppressed B5. Each flight scores one for A. The board is empty on B’s side during the action phase.",
+      "refs": [
+        "m.priority_duel",
+        "m.ready_board",
+        "m.flight_checks",
+        "m.presence_points"
+      ]
+    },
+    {
+      "when": "Round 2, closure and verdict",
+      "choice": "A activates its ten units without actions. Complete the end phase and apply the scenario check.",
+      "dice": {
+        "B_end_morale_if_retested": 3
+      },
+      "expected": "A has ten on the board and B has zero. No eligible recovery or rally remains. A wins at round end. Objective points are A 10 and B 0.",
+      "refs": [
+        "m.alternate",
+        "m.action_budget",
+        "m.round_order",
+        "m.presence_end",
+        "m.presence_result"
+      ]
+    }
+  ],
+  "boundary_checks": [
+    {
+      "given": "A side has one incapacitated unit on the board.",
+      "expected": "Count it as present. Continue if its opponent also has a unit.",
+      "refs": [
+        "m.presence_end"
+      ]
+    },
+    {
+      "given": "Both sides have zero units when closure is complete, with unequal objective scores.",
+      "expected": "The board result is a draw.",
+      "refs": [
+        "m.presence_points",
+        "m.presence_end",
+        "m.presence_result"
+      ]
+    },
+    {
+      "given": "Two units oppose an ability; an eligible responder ties the user’s successful non-extreme total.",
+      "expected": "The effect stands. The responder must exceed that total except for the special double-six result.",
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_react"
+      ]
+    }
+  ]
+}

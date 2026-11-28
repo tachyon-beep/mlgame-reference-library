@@ -1,0 +1,1372 @@
+[
+  {
+    "rule": "m.temporary_arms_crew",
+    "inputs": {
+      "eligible_costs": {
+        "a": 10,
+        "b": 18,
+        "c": 18,
+        "d": 18,
+        "e": 25
+      },
+      "selected_units": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "third_lowest_cost": 18
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_crew",
+    "inputs": {
+      "eligible_costs": {
+        "a": 10,
+        "b": 18,
+        "c": 18,
+        "d": 18,
+        "e": 25
+      },
+      "selected_units": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "third_lowest_cost": 18
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_crew",
+    "inputs": {
+      "eligible_costs": {
+        "a": 10,
+        "b": 18,
+        "c": 18,
+        "d": 18,
+        "e": 25
+      },
+      "selected_units": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "third_lowest_cost": 18
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_crew",
+    "inputs": {
+      "eligible_costs": {
+        "a": 10,
+        "b": 18,
+        "c": 18,
+        "d": 18,
+        "e": 25
+      },
+      "selected_units": [
+        "a",
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "third_lowest_cost": 18
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_crew",
+    "inputs": {
+      "eligible_costs": {
+        "a": 1,
+        "b": 2
+      },
+      "selected_units": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "unresolved": "fewer_than_three_eligible_units"
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_setup",
+    "inputs": {
+      "board": "tile",
+      "crew_ratings": [
+        190,
+        130,
+        130
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "opening_random_max": [
+        2,
+        2,
+        2
+      ],
+      "extra_random_max": [
+        0,
+        1,
+        1
+      ]
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_setup",
+    "inputs": {
+      "board": "open",
+      "crew_ratings": [
+        100,
+        100,
+        100
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.terrain_open_board",
+        "m.deploy_halves"
+      ],
+      "opening_random_max": [
+        2,
+        2,
+        2
+      ],
+      "extra_random_max": [
+        1,
+        1,
+        1
+      ]
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_kit",
+    "inputs": {
+      "existing_skill_ids": [],
+      "assigned_gear": [
+        "item1",
+        "item2"
+      ]
+    },
+    "expected": {
+      "items_temporarily_in_stash": [
+        "item1",
+        "item2"
+      ],
+      "items_carried_initially": [],
+      "temporarily_added_skills": [
+        "m.skill_reduce_injury_pool",
+        "m.skill_unarmed_defense",
+        "m.skill_prepare_recovery"
+      ],
+      "ignore_usual_item_access": true
+    },
+    "pages": [
+      91,
+      92,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_kit",
+    "inputs": {
+      "existing_skill_ids": [
+        "m.skill_reduce_injury_pool",
+        "another"
+      ],
+      "assigned_gear": [
+        "item1",
+        "item2"
+      ]
+    },
+    "expected": {
+      "items_temporarily_in_stash": [
+        "item1",
+        "item2"
+      ],
+      "items_carried_initially": [],
+      "temporarily_added_skills": [
+        "m.skill_unarmed_defense",
+        "m.skill_prepare_recovery"
+      ],
+      "ignore_usual_item_access": true
+    },
+    "pages": [
+      91,
+      92,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sites",
+    "inputs": {
+      "participant_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "priority_holder": "c",
+      "counts_by_side": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "nearest_unit_gap": 10,
+      "nearest_prior_site_gap": null
+    },
+    "expected": {
+      "complete": false,
+      "placer": "c",
+      "legal": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sites",
+    "inputs": {
+      "participant_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "priority_holder": "c",
+      "counts_by_side": {
+        "a": 0,
+        "b": 0,
+        "c": 1
+      },
+      "nearest_unit_gap": 10.1,
+      "nearest_prior_site_gap": 4
+    },
+    "expected": {
+      "complete": false,
+      "placer": "a",
+      "legal": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sites",
+    "inputs": {
+      "participant_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "priority_holder": "c",
+      "counts_by_side": {
+        "a": 1,
+        "b": 0,
+        "c": 1
+      },
+      "nearest_unit_gap": 10.01,
+      "nearest_prior_site_gap": 4.01
+    },
+    "expected": {
+      "complete": false,
+      "placer": "b",
+      "legal": true
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sites",
+    "inputs": {
+      "participant_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "priority_holder": "c",
+      "counts_by_side": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "nearest_unit_gap": 11,
+      "nearest_prior_site_gap": 5
+    },
+    "expected": {
+      "complete": false,
+      "placer": "c",
+      "legal": true
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sites",
+    "inputs": {
+      "participant_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "priority_holder": "c",
+      "counts_by_side": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "nearest_unit_gap": 11,
+      "nearest_prior_site_gap": 5
+    },
+    "expected": {
+      "complete": true
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "table_total": 2,
+      "profile_page": 61,
+      "profiles": [
+        {
+          "range_inches": [
+            20,
+            40
+          ],
+          "accuracy_modifiers": [
+            0,
+            -1
+          ],
+          "strength": 4,
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": 4,
+          "traits": [
+            "m.shot_variable_hits",
+            "m.profile_cumbersome_use"
+          ],
+          "max_variable_hit_dice": 2
+        }
+      ]
+    },
+    "pages": [
+      61,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "table_total": 3,
+      "profile_page": 59,
+      "profiles": [
+        {
+          "range": "taper",
+          "accuracy_modifiers": [
+            null,
+            null
+          ],
+          "strength": 4,
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": 5,
+          "traits": [
+            "m.area_taper_place",
+            "m.burn_condition_apply"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      59,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "table_total": 4,
+      "profile_page": 57,
+      "profiles": [
+        {
+          "range_inches": [
+            8,
+            24
+          ],
+          "accuracy_modifiers": [
+            1,
+            0
+          ],
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_target": 4,
+          "traits": [
+            "m.shot_variable_hits"
+          ],
+          "max_variable_hit_dice": 1
+        }
+      ]
+    },
+    "pages": [
+      57,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "table_total": 5,
+      "profile_page": 58,
+      "profiles": [
+        {
+          "range_inches": [
+            8,
+            16
+          ],
+          "accuracy_modifiers": [
+            1,
+            0
+          ],
+          "strength": 4,
+          "penetration": 0,
+          "damage": 2,
+          "supply_target": 4,
+          "traits": [
+            "m.impact_displacement_trait"
+          ]
+        },
+        {
+          "range_inches": [
+            4,
+            8
+          ],
+          "accuracy_modifiers": [
+            2,
+            0
+          ],
+          "strength": 2,
+          "penetration": 0,
+          "damage": 1,
+          "supply_target": 4,
+          "traits": [
+            "m.profile_random_wound_count"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      58,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        5
+      ]
+    },
+    "expected": {
+      "table_total": 6,
+      "profile_page": 55,
+      "profiles": [
+        {
+          "range_inches": [
+            4,
+            12
+          ],
+          "accuracy_modifiers": [
+            1,
+            0
+          ],
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_target": 4,
+          "traits": [
+            "m.shot_variable_hits",
+            "m.contact_select"
+          ],
+          "max_variable_hit_dice": 1
+        }
+      ]
+    },
+    "pages": [
+      55,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 7,
+      "profile_page": 56,
+      "profiles": [
+        {
+          "range_inches": [
+            6,
+            12
+          ],
+          "accuracy_modifiers": [
+            2,
+            0
+          ],
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_target": 4,
+          "traits": [
+            "m.automatic_reload",
+            "m.contact_select"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      56,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 8,
+      "profile_page": 64,
+      "profiles": [
+        {
+          "range": "contact",
+          "accuracy_modifier": 0,
+          "strength_add": 1,
+          "penetration": 0,
+          "damage": 1,
+          "supply_target": null,
+          "traits": [
+            "m.reaction_equipment_trait"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      64,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 9,
+      "profile_page": 65,
+      "profiles": [
+        {
+          "range": "contact",
+          "accuracy_modifier": 0,
+          "strength_add": null,
+          "penetration": 0,
+          "damage": null,
+          "supply_target": null,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      65,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 10,
+      "profile_page": 65,
+      "profiles": [
+        {
+          "range": "contact",
+          "accuracy_modifier": 1,
+          "strength_add": 0,
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "traits": [
+            "m.contact_deflection_trait"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      65,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 11,
+      "profile_page": 64,
+      "profiles": [
+        {
+          "range": "contact",
+          "accuracy_modifier": 0,
+          "strength_add": 2,
+          "penetration": -2,
+          "damage": 1,
+          "supply_target": null,
+          "traits": [
+            "m.reaction_equipment_trait",
+            "m.profile_powered_contact_hit"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      64,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_table",
+    "inputs": {
+      "rolls": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "table_total": 12,
+      "profile_page": 64,
+      "profiles": [
+        {
+          "range": "contact",
+          "accuracy_modifier": 0,
+          "strength_add": 4,
+          "penetration": -4,
+          "damage": 3,
+          "supply_target": null,
+          "traits": [
+            "m.profile_cumbersome_use"
+          ]
+        }
+      ]
+    },
+    "pages": [
+      64,
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": true,
+      "basic_action_available": true,
+      "marker_kind": "unopened"
+    },
+    "expected": {
+      "request": "two_d6"
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": true,
+      "basic_action_available": true,
+      "marker_kind": "unopened",
+      "rolls": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "remove_marker": true,
+      "item": {
+        "table_total": 5,
+        "profile_page": 58,
+        "profiles": [
+          {
+            "range_inches": [
+              8,
+              16
+            ],
+            "accuracy_modifiers": [
+              1,
+              0
+            ],
+            "strength": 4,
+            "penetration": 0,
+            "damage": 2,
+            "supply_target": 4,
+            "traits": [
+              "m.impact_displacement_trait"
+            ]
+          },
+          {
+            "range_inches": [
+              4,
+              8
+            ],
+            "accuracy_modifiers": [
+              2,
+              0
+            ],
+            "strength": 2,
+            "penetration": 0,
+            "damage": 1,
+            "supply_target": 4,
+            "traits": [
+              "m.profile_random_wound_count"
+            ]
+          }
+        ]
+      }
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": false,
+      "basic_action_available": true,
+      "marker_kind": "unopened"
+    },
+    "expected": {
+      "permitted": false,
+      "remove_marker": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": true,
+      "basic_action_available": false,
+      "marker_kind": "unopened"
+    },
+    "expected": {
+      "permitted": false,
+      "remove_marker": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": true,
+      "basic_action_available": true,
+      "marker_kind": "absent"
+    },
+    "expected": {
+      "permitted": false,
+      "remove_marker": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_pickup",
+    "inputs": {
+      "base_contact": true,
+      "basic_action_available": true,
+      "marker_kind": "dropped",
+      "recorded_item": {
+        "table_total": 7,
+        "depleted": true
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "remove_marker": true,
+      "item": {
+        "table_total": 7,
+        "depleted": true
+      }
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_supply",
+    "inputs": {
+      "used": false,
+      "table_total": 2
+    },
+    "expected": {
+      "automatic_supply_failure": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_supply",
+    "inputs": {
+      "used": true,
+      "table_total": 3
+    },
+    "expected": {
+      "automatic_supply_failure": true,
+      "depleted": true
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_supply",
+    "inputs": {
+      "used": true,
+      "table_total": 5
+    },
+    "expected": {
+      "automatic_supply_failure": true,
+      "depleted": true
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_supply",
+    "inputs": {
+      "used": true,
+      "table_total": 8
+    },
+    "expected": {
+      "automatic_supply_failure": true,
+      "unresolved": "no_contact_supply_or_reload_value"
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_drop",
+    "inputs": {
+      "casualty": true,
+      "carried_items": [
+        {
+          "table_total": 7,
+          "depleted": true
+        }
+      ],
+      "casualty_position": "q"
+    },
+    "expected": {
+      "drop_marker": true,
+      "position": "q",
+      "recorded_item": {
+        "table_total": 7,
+        "depleted": true
+      }
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_drop",
+    "inputs": {
+      "casualty": false,
+      "carried_items": [
+        {
+          "table_total": 7,
+          "depleted": true
+        }
+      ],
+      "casualty_position": "z"
+    },
+    "expected": {
+      "drop_marker": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_drop",
+    "inputs": {
+      "casualty": true,
+      "carried_items": [],
+      "casualty_position": "z"
+    },
+    "expected": {
+      "drop_marker": false
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_drop",
+    "inputs": {
+      "casualty": true,
+      "carried_items": [
+        {
+          "table_total": 7,
+          "depleted": true
+        },
+        2
+      ],
+      "casualty_position": "x"
+    },
+    "expected": {
+      "unresolved": "multiple_items_one_casualty",
+      "items": [
+        {
+          "table_total": 7,
+          "depleted": true
+        },
+        2
+      ]
+    },
+    "pages": [
+      398
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        0,
+        2,
+        0
+      ],
+      "round_end": true,
+      "concluded_externally": false,
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        0,
+        2,
+        0
+      ],
+      "round_end": false,
+      "concluded_externally": false,
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "ongoing"
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        0,
+        0,
+        0
+      ],
+      "round_end": true,
+      "concluded_externally": false,
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "ongoing"
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        1,
+        0,
+        2
+      ],
+      "round_end": true,
+      "concluded_externally": true,
+      "series_campaign": false,
+      "advantaged": [
+        true,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        1,
+        0,
+        2
+      ],
+      "round_end": true,
+      "concluded_externally": true,
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        1,
+        0,
+        2
+      ],
+      "round_end": true,
+      "concluded_externally": true,
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "surviving_advantaged": [
+        0,
+        2
+      ],
+      "all_advantaged": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        1,
+        0,
+        2
+      ],
+      "round_end": true,
+      "concluded_externally": true,
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "surviving_advantaged": [],
+      "all_advantaged": [
+        1
+      ]
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_result",
+    "inputs": {
+      "on_board": [
+        0,
+        0,
+        0
+      ],
+      "round_end": true,
+      "concluded_externally": true,
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sale",
+    "inputs": {
+      "phase": "ordinary",
+      "won": true,
+      "sell": true,
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 80,
+      "retain_scavenged_items": false
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sale",
+    "inputs": {
+      "phase": "early",
+      "won": true,
+      "sell": true,
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "currency": 20,
+      "retain_scavenged_items": false
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sale",
+    "inputs": {
+      "phase": "late",
+      "won": true,
+      "sell": true,
+      "dice": null
+    },
+    "expected": {
+      "currency": 0,
+      "retain_scavenged_items": false
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sale",
+    "inputs": {
+      "phase": "ordinary",
+      "won": true,
+      "sell": false,
+      "dice": null
+    },
+    "expected": {
+      "currency": 0,
+      "retain_scavenged_items": false
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_sale",
+    "inputs": {
+      "phase": "ordinary",
+      "won": false,
+      "sell": false,
+      "dice": null
+    },
+    "expected": {
+      "currency": 0,
+      "retain_scavenged_items": false
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_experience",
+    "inputs": {
+      "participated": false,
+      "present_at_end": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_experience",
+    "inputs": {
+      "participated": true,
+      "present_at_end": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      399
+    ]
+  },
+  {
+    "rule": "m.temporary_arms_experience",
+    "inputs": {
+      "participated": true,
+      "present_at_end": true
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      399
+    ]
+  }
+]

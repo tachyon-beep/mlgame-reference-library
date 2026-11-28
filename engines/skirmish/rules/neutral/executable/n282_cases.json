@@ -1,0 +1,2949 @@
+[
+  {
+    "rule": "m.campaign_partner_contract",
+    "inputs": {
+      "event": "form",
+      "start_or_prebattle": true,
+      "eligible_offer": true,
+      "selected_partner": "a",
+      "duties": [
+        "d"
+      ],
+      "benefits": [
+        "b"
+      ]
+    },
+    "expected": {
+      "formed": true,
+      "partner": "a",
+      "benefits": [
+        "b"
+      ],
+      "obligations": [
+        "d"
+      ],
+      "private_objectives": false,
+      "ordinary_assistance": false
+    },
+    "pages": [
+      282,
+      295
+    ]
+  },
+  {
+    "rule": "m.campaign_partner_contract",
+    "inputs": {
+      "event": "form",
+      "start_or_prebattle": true,
+      "eligible_offer": true,
+      "selected_partner": "a",
+      "phase_lock": true
+    },
+    "expected": {
+      "formed": false
+    },
+    "pages": [
+      282,
+      295
+    ]
+  },
+  {
+    "rule": "m.campaign_partner_contract",
+    "inputs": {
+      "event": "side_break",
+      "organizer_override": true
+    },
+    "expected": {
+      "active": false,
+      "phase_lock": false
+    },
+    "pages": [
+      282,
+      295
+    ]
+  },
+  {
+    "rule": "m.campaign_partner_test",
+    "inputs": {
+      "prior_tests_this_cycle": 1,
+      "die": 4
+    },
+    "expected": {
+      "total": 5,
+      "status": "active",
+      "benefits": "suspended_next_battle",
+      "obligations": "active"
+    },
+    "pages": [
+      282
+    ]
+  },
+  {
+    "rule": "m.campaign_partner_test",
+    "inputs": {
+      "prior_tests_this_cycle": 1,
+      "die": 6
+    },
+    "expected": {
+      "total": 7,
+      "status": "ended",
+      "new_agreement_from": "next_cycle"
+    },
+    "pages": [
+      282
+    ]
+  },
+  {
+    "rule": "m.commercial_package_283",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_recovery_support",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_currency_levy"
+      ],
+      "max_support_total": 10,
+      "delegation_page": 290,
+      "ordinary_hires": 0
+    },
+    "pages": [
+      283
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 283,
+      "standing": 7,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 290
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 283,
+      "standing": 6,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 290
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 283,
+      "standing": 7,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_package_284",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_supply",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_currency_levy"
+      ],
+      "max_support_total": 11,
+      "delegation_page": 291,
+      "ordinary_hires": 0
+    },
+    "pages": [
+      284
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 284,
+      "standing": 8,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 12,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 291
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 284,
+      "standing": 7,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 291
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 284,
+      "standing": 8,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 12,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_package_285",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_injury_retry",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_critical_levy"
+      ],
+      "max_support_total": 9,
+      "delegation_page": 292,
+      "ordinary_hires": 0
+    },
+    "pages": [
+      285
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 285,
+      "standing": 6,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 292
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 285,
+      "standing": 5,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 9,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 292
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 285,
+      "standing": 6,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_package_286",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_primary_skill",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_captive_levy"
+      ],
+      "max_support_total": 10,
+      "delegation_page": 293,
+      "ordinary_hires": 0
+    },
+    "pages": [
+      286
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 286,
+      "standing": 7,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 293
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 286,
+      "standing": 6,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 293
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 286,
+      "standing": 7,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_package_287",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_reward_die",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_currency_levy"
+      ],
+      "max_support_total": 11,
+      "delegation_page": 294,
+      "ordinary_hires": 0
+    },
+    "pages": [
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 287,
+      "standing": 8,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 12,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 294
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 287,
+      "standing": 7,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 11,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 0,
+      "delegation_page": 294
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 287,
+      "standing": 8,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 12,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_package_288",
+    "inputs": {},
+    "expected": {
+      "benefits": [
+        "m.commercial_market_discount",
+        "m.commercial_support"
+      ],
+      "obligations": [
+        "m.commercial_defence_duty",
+        "m.commercial_dead_equipment"
+      ],
+      "max_support_total": 9,
+      "delegation_page": null,
+      "ordinary_hires": "D3+2"
+    },
+    "pages": [
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 288,
+      "standing": 6,
+      "defending": true,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": true,
+      "strain_test": true,
+      "mandatory": true,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 4,
+      "delegation_page": null
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 288,
+      "standing": 5,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 9,
+      "join": true,
+      "strain_test": false,
+      "mandatory": false,
+      "hire_cost": 0,
+      "include_even_in_random_crew": true,
+      "ordinary_hires": 4,
+      "delegation_page": null
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_support",
+    "inputs": {
+      "offering": 288,
+      "standing": 6,
+      "defending": false,
+      "scenario": "scenario.protected_unit",
+      "request": true,
+      "die": 4,
+      "ordinary_count_face": 2
+    },
+    "expected": {
+      "total": 10,
+      "join": false,
+      "strain_test": false,
+      "mandatory": false
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_defence_duty",
+    "inputs": {
+      "side_chooses": true,
+      "bypass": true
+    },
+    "expected": {
+      "restricted": false,
+      "strain_test": true
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_defence_duty",
+    "inputs": {
+      "side_chooses": true,
+      "die": 3
+    },
+    "expected": {
+      "restricted": true,
+      "strain_test": false,
+      "must_defend": true,
+      "scenarios": [
+        "scenario.container_raid",
+        "scenario.guarded_supplies",
+        "scenario.moving_cargo",
+        "scenario.protected_unit"
+      ]
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_defence_duty",
+    "inputs": {
+      "side_chooses": true,
+      "die": 4
+    },
+    "expected": {
+      "restricted": false,
+      "strain_test": false,
+      "must_defend": false,
+      "scenarios": null
+    },
+    "pages": [
+      283,
+      284,
+      285,
+      286,
+      287,
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_currency_levy",
+    "inputs": {
+      "reward": 20,
+      "refuse": false,
+      "face": 2
+    },
+    "expected": {
+      "pay": 20,
+      "retain": 0,
+      "strain_test": false
+    },
+    "pages": [
+      283,
+      284,
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_currency_levy",
+    "inputs": {
+      "reward": 19,
+      "refuse": false,
+      "face": 2
+    },
+    "expected": {
+      "pay": 19,
+      "retain": 0,
+      "strain_test": true
+    },
+    "pages": [
+      283,
+      284,
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_currency_levy",
+    "inputs": {
+      "reward": 100,
+      "refuse": true,
+      "face": null
+    },
+    "expected": {
+      "pay": 0,
+      "retain": 100,
+      "strain_test": true
+    },
+    "pages": [
+      283,
+      284,
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_currency_levy",
+    "inputs": {
+      "reward": 0,
+      "refuse": false,
+      "face": null
+    },
+    "expected": {
+      "pay": 0,
+      "retain": 0,
+      "strain_test": false
+    },
+    "pages": [
+      283,
+      284,
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_recovery_support",
+    "inputs": {
+      "already_employs": true,
+      "end_experience_step": true,
+      "absent": true,
+      "die": 5
+    },
+    "expected": {
+      "free_support_member": false,
+      "recovery_target": 5,
+      "clear_absence": true
+    },
+    "pages": [
+      247,
+      283
+    ]
+  },
+  {
+    "rule": "m.commercial_recovery_support",
+    "inputs": {
+      "already_employs": false,
+      "end_experience_step": true,
+      "absent": true,
+      "die": 5
+    },
+    "expected": {
+      "free_support_member": true,
+      "recovery_target": 6,
+      "clear_absence": false
+    },
+    "pages": [
+      247,
+      283
+    ]
+  },
+  {
+    "rule": "m.commercial_supply",
+    "inputs": {
+      "has_burning": true,
+      "scarce": true
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": false
+    },
+    "pages": [
+      284
+    ]
+  },
+  {
+    "rule": "m.commercial_supply",
+    "inputs": {
+      "combination_includes_family": true
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true
+    },
+    "pages": [
+      284
+    ]
+  },
+  {
+    "rule": "m.commercial_supply",
+    "inputs": {
+      "scarce": true
+    },
+    "expected": {
+      "scarce": true,
+      "plentiful": false
+    },
+    "pages": [
+      284
+    ]
+  },
+  {
+    "rule": "m.commercial_injury_retry",
+    "inputs": {
+      "first_code": 14,
+      "retry": true,
+      "replacement": 66
+    },
+    "expected": {
+      "injury_code": 66
+    },
+    "pages": [
+      285
+    ]
+  },
+  {
+    "rule": "m.commercial_critical_levy",
+    "inputs": {
+      "casualty_codes": {
+        "a": [
+          14,
+          61
+        ],
+        "b": [
+          66
+        ],
+        "c": [
+          65
+        ],
+        "d": [
+          54
+        ]
+      }
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "a",
+        "c"
+      ]
+    },
+    "pages": [
+      285
+    ]
+  },
+  {
+    "rule": "m.commercial_critical_levy",
+    "inputs": {
+      "casualty_codes": {
+        "a": [
+          14,
+          61
+        ],
+        "b": [
+          66
+        ],
+        "c": [
+          65
+        ],
+        "d": [
+          54
+        ]
+      },
+      "drawn": "c",
+      "escort": true
+    },
+    "expected": {
+      "remove": null,
+      "eligible_for_medical_escort": "c",
+      "strain_test": true
+    },
+    "pages": [
+      285
+    ]
+  },
+  {
+    "rule": "m.commercial_primary_skill",
+    "inputs": {
+      "rank": "deputy",
+      "available": true,
+      "permitted_primary_slots": [
+        "skill.contact.2"
+      ],
+      "chosen_slot": "skill.contact.2"
+    },
+    "expected": {
+      "granted": "skill.contact.2",
+      "duration": "this_battle"
+    },
+    "pages": [
+      286
+    ]
+  },
+  {
+    "rule": "m.commercial_primary_skill",
+    "inputs": {
+      "rank": "line",
+      "available": true,
+      "permitted_primary_slots": [
+        "skill.contact.2"
+      ],
+      "chosen_slot": "skill.contact.2"
+    },
+    "expected": {
+      "granted": null
+    },
+    "pages": [
+      286
+    ]
+  },
+  {
+    "rule": "m.commercial_captive_levy",
+    "inputs": {
+      "disposition": "ransom_instead_of_rescue",
+      "value": 105
+    },
+    "expected": {
+      "disposition": "release",
+      "ransom": 55,
+      "strain_test": false,
+      "break_immediately": true
+    },
+    "pages": [
+      286
+    ]
+  },
+  {
+    "rule": "m.commercial_captive_levy",
+    "inputs": {
+      "disposition": "ordinary_sale",
+      "value": 120
+    },
+    "expected": {
+      "disposition": "ordinary_sale",
+      "strain_test": true,
+      "break_immediately": false
+    },
+    "pages": [
+      286
+    ]
+  },
+  {
+    "rule": "m.commercial_reward_die",
+    "inputs": {
+      "base_d6": [
+        3,
+        6
+      ],
+      "multiplier": 10,
+      "extra_face": 2
+    },
+    "expected": {
+      "currency": 110
+    },
+    "pages": [
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_reward_die",
+    "inputs": {
+      "base_d6": [],
+      "multiplier": 1,
+      "fixed_reward": 100
+    },
+    "expected": {
+      "unresolved": "no_multiplier_for_fixed_reward",
+      "fixed_currency": 100
+    },
+    "pages": [
+      287
+    ]
+  },
+  {
+    "rule": "m.commercial_market_discount",
+    "inputs": {
+      "standard_market_ranged": true,
+      "price": 30,
+      "rarity": 9,
+      "stronger": true,
+      "face": 2
+    },
+    "expected": {
+      "price": 5,
+      "rarity": 7,
+      "strain_test": true
+    },
+    "pages": [
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_market_discount",
+    "inputs": {
+      "standard_market_ranged": false,
+      "price": 30,
+      "rarity": 9,
+      "stronger": true
+    },
+    "expected": {
+      "price": 30,
+      "rarity": 9,
+      "strain_test": false
+    },
+    "pages": [
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_dead_equipment",
+    "inputs": {
+      "dead_in_battle_or_critical": true,
+      "carried_items": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "transfer": [
+        "a",
+        "b"
+      ],
+      "strain_test": false
+    },
+    "pages": [
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_dead_equipment",
+    "inputs": {
+      "dead_in_battle_or_critical": true,
+      "carried_items": [
+        "a"
+      ],
+      "retain": true
+    },
+    "expected": {
+      "transfer": [],
+      "strain_test": true
+    },
+    "pages": [
+      288
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "selection",
+      "page": 290,
+      "selected": [
+        "leader",
+        "deputy",
+        "guard_1"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "crew_slots": 1,
+      "full_party": [
+        "leader",
+        "deputy",
+        "guard_1"
+      ]
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "selection",
+      "page": 291,
+      "selected": [
+        "leader",
+        "deputy",
+        "guard_1"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "crew_slots": null,
+      "full_party": [
+        "leader",
+        "deputy",
+        "guard_1",
+        "guard_2"
+      ]
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "command",
+      "page": 294,
+      "group_lead_role": "leader",
+      "own_party": true,
+      "purpose": "order"
+    },
+    "expected": {
+      "applies": true
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "command",
+      "page": 294,
+      "group_lead_role": "deputy",
+      "own_party": true,
+      "purpose": "order"
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "command",
+      "page": 294,
+      "group_lead_role": "deputy",
+      "own_party": true,
+      "purpose": "group_activation"
+    },
+    "expected": {
+      "applies": true
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "command",
+      "page": 294,
+      "group_lead_role": "leader",
+      "own_party": false,
+      "purpose": "flight_example"
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "guard_morale",
+      "page": 291,
+      "leader_gone": true,
+      "deputy_gone": true
+    },
+    "expected": {
+      "guards_treated_as_side_failed": true
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_representatives",
+    "inputs": {
+      "event": "casualty",
+      "page": 292,
+      "removed_role": "guard_2"
+    },
+    "expected": {
+      "lasting_roll": false,
+      "lasting_code_band": [
+        12,
+        26
+      ]
+    },
+    "pages": [
+      20,
+      49,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_shield",
+    "inputs": {
+      "leader_hit_by_ranged": true,
+      "chosen_guard": "g",
+      "guard_distances": {
+        "g": 2
+      }
+    },
+    "expected": {
+      "transfer_hit_and_effects": "g"
+    },
+    "pages": [
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 285
+    },
+    "expected": {
+      "added_crew_rating": 0,
+      "editorial": false
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 283,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 600,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 284,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 700,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 285,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 600,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 286,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 800,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 287,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 550,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_rating_option",
+    "inputs": {
+      "offering": 288,
+      "editorial": true,
+      "ordinary_equipment_values": [
+        10,
+        50
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 120,
+      "editorial": true
+    },
+    "pages": [
+      232,
+      289
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_290",
+    "inputs": {},
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 7,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_injection",
+            "m.profile_catalogue_direct_injury",
+            "m.protection_fixed_targets",
+            "m.injury_buffer",
+            "m.equipment_temporary_round_boost"
+          ],
+          "skills": [
+            "skill.contact.5",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_contact_evade_hit",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "five_plus",
+            "m.profile_catalogue_injection": "standard"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 2,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_nine_inch_direct_injury",
+            "m.profile_catalogue_direct_injury",
+            "m.protection_fixed_targets",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.mobility.3"
+          ],
+          "skill_effects": [
+            "m.skill_avoid_wound"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "five_plus",
+            "m.profile_catalogue_nine_inch_direct_injury": "direct injury"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 5,
+            "strength": 5,
+            "resistance": 5,
+            "reserve_points": 3,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 6,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_companion_contact_displacement",
+            "m.protection_hazard_suit",
+            "m.protection_armoured_underlayer"
+          ],
+          "skills": [
+            "skill.resolve.1"
+          ],
+          "skill_effects": [
+            "m.skill_charge_extra_die"
+          ],
+          "equipment_variants": {
+            "m.protection_armoured_underlayer": "undersuit"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      290
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_291",
+    "inputs": {
+      "guard_choices": [
+        "club",
+        "club"
+      ],
+      "flash_reading": "three_individuals",
+      "three_members": [
+        "leader",
+        "guard_1",
+        "guard_2"
+      ]
+    },
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_extended_auto",
+            "m.profile_catalogue_supply",
+            "m.field_burnout",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.concealment.3",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_open_target_penalty",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.field_burnout": "burnout_field",
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_strength_four_template",
+            "m.profile_catalogue_sidearm_variable_strength",
+            "m.field_burnout",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.resolve.4"
+          ],
+          "skill_effects": [
+            "m.skill_waive_suppression"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_sidearm_variable_strength": "standard",
+            "m.field_burnout": "burnout_field"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_291",
+    "inputs": {
+      "guard_choices": [
+        "club",
+        "club"
+      ]
+    },
+    "expected": {
+      "unresolved": "three_profiles_or_three_individuals",
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_extended_auto",
+            "m.profile_catalogue_supply",
+            "m.field_burnout"
+          ],
+          "skills": [
+            "skill.concealment.3",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_open_target_penalty",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.field_burnout": "burnout_field",
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_strength_four_template",
+            "m.profile_catalogue_sidearm_variable_strength",
+            "m.field_burnout",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.resolve.4"
+          ],
+          "skill_effects": [
+            "m.skill_waive_suppression"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_sidearm_variable_strength": "standard",
+            "m.field_burnout": "burnout_field"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_291",
+    "inputs": {
+      "guard_choices": [
+        "club",
+        "club"
+      ],
+      "flash_reading": "all_profiles"
+    },
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_extended_auto",
+            "m.profile_catalogue_supply",
+            "m.field_burnout",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.concealment.3",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_open_target_penalty",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.field_burnout": "burnout_field",
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_strength_four_template",
+            "m.profile_catalogue_sidearm_variable_strength",
+            "m.field_burnout",
+            "m.equipment_group_command_emblem",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.resolve.4"
+          ],
+          "skill_effects": [
+            "m.skill_waive_suppression"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_sidearm_variable_strength": "standard",
+            "m.field_burnout": "burnout_field"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_positive_armour_contact",
+            "m.profile_catalogue_throw_flash"
+          ],
+          "skills": [
+            "skill.mobility.5"
+          ],
+          "skill_effects": [
+            "m.skill_stand_offer"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_292",
+    "inputs": {},
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 8,
+            "resolve": 7,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_rear_contact_penetration",
+            "m.status_item_marker_recovery",
+            "m.equipment_breathing_protection",
+            "m.protection_fixed_targets"
+          ],
+          "skills": [
+            "skill.resolve.3",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_charge_gate",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "five_plus",
+            "m.profile_catalogue_supply": "standard",
+            "m.equipment_breathing_protection": "ordinary"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 5,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 8,
+            "resolve": 8,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_direct_injury",
+            "m.status_item_marker_shot",
+            "m.equipment_breathing_protection",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.resolve.3"
+          ],
+          "skill_effects": [
+            "m.skill_charge_gate"
+          ],
+          "equipment_variants": {
+            "m.equipment_breathing_protection": "ordinary"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 5,
+            "strength": 4,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 8
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers"
+          ],
+          "skills": [
+            "skill.physical.3"
+          ],
+          "skill_effects": [
+            "m.skill_contact_nominated_die"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 5,
+            "strength": 4,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 8
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers"
+          ],
+          "skills": [
+            "skill.physical.3"
+          ],
+          "skill_effects": [
+            "m.skill_contact_nominated_die"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      292
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_293",
+    "inputs": {
+      "leader_choice": "reach"
+    },
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 6,
+            "strength": 4,
+            "resistance": 4,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 7,
+            "composure": 6,
+            "resolve": 7,
+            "reasoning": 9
+          },
+          "equipment": [
+            "m.protection_fixed_targets",
+            "m.injury_buffer",
+            "m.equipment_temporary_round_boost",
+            "m.profile_catalogue_twohand_penetrating_reach"
+          ],
+          "skills": [
+            "skill.physical.5",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_contact_relocate",
+            "m.skill_relocation_collision",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "four_plus"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 8
+          },
+          "equipment": [
+            "m.profile_catalogue_extended_auto",
+            "m.profile_catalogue_pull_through_target",
+            "m.protection_area_layers",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.contact.3"
+          ],
+          "skill_effects": [
+            "m.skill_contact_strip_items"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 6,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 10
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers",
+            "m.equipment_temporary_round_boost"
+          ],
+          "skills": [
+            "skill.contact.6"
+          ],
+          "skill_effects": [
+            "m.skill_repeat_contact"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 6,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 10
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers",
+            "m.equipment_temporary_round_boost"
+          ],
+          "skills": [
+            "skill.contact.6"
+          ],
+          "skill_effects": [
+            "m.skill_repeat_contact"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      293
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_293",
+    "inputs": {
+      "leader_choice": "pair"
+    },
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 6,
+            "strength": 4,
+            "resistance": 4,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 7,
+            "composure": 6,
+            "resolve": 7,
+            "reasoning": 9
+          },
+          "equipment": [
+            "m.protection_fixed_targets",
+            "m.injury_buffer",
+            "m.equipment_temporary_round_boost",
+            "m.profile_catalogue_long_auto",
+            "m.profile_catalogue_boosted_contact_deflect_disarm"
+          ],
+          "skills": [
+            "skill.physical.5",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_contact_relocate",
+            "m.skill_relocation_collision",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "four_plus"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 8
+          },
+          "equipment": [
+            "m.profile_catalogue_extended_auto",
+            "m.profile_catalogue_pull_through_target",
+            "m.protection_area_layers",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.contact.3"
+          ],
+          "skill_effects": [
+            "m.skill_contact_strip_items"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 6,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 10
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers",
+            "m.equipment_temporary_round_boost"
+          ],
+          "skills": [
+            "skill.contact.6"
+          ],
+          "skill_effects": [
+            "m.skill_repeat_contact"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 6,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 8,
+            "reasoning": 10
+          },
+          "equipment": [
+            "m.profile_catalogue_twohand_penetrating_reach",
+            "m.protection_area_layers",
+            "m.equipment_temporary_round_boost"
+          ],
+          "skills": [
+            "skill.contact.6"
+          ],
+          "skill_effects": [
+            "m.skill_repeat_contact"
+          ],
+          "equipment_variants": {
+            "m.protection_area_layers": "ordinary_area_layer"
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      293
+    ]
+  },
+  {
+    "rule": "m.commercial_delegation_294",
+    "inputs": {
+      "guard_choices": [
+        "spread",
+        "long"
+      ]
+    },
+    "expected": {
+      "crew_slots": 1,
+      "members": {
+        "leader": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 3,
+            "attack_count": 1,
+            "command": 6,
+            "composure": 5,
+            "resolve": 7,
+            "reasoning": 5
+          },
+          "equipment": [
+            "m.profile_catalogue_supply",
+            "m.profile_catalogue_rear_power",
+            "m.field_displace",
+            "m.status_item_marker_shot"
+          ],
+          "skills": [
+            "skill.concealment.2",
+            "skill.command.5"
+          ],
+          "skill_effects": [
+            "m.skill_retreat_reflex",
+            "m.skill_custody_escape_bonus",
+            "m.direct_actions"
+          ],
+          "equipment_variants": {
+            "m.profile_catalogue_supply": "standard"
+          }
+        },
+        "deputy": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 7,
+            "composure": 6,
+            "resolve": 7,
+            "reasoning": 6
+          },
+          "equipment": [
+            "m.profile_catalogue_sidearm_variable_output",
+            "m.profile_catalogue_rear_contact_penetration",
+            "m.protection_fixed_targets",
+            "m.equipment_group_command_emblem"
+          ],
+          "skills": [
+            "skill.concealment.5"
+          ],
+          "skill_effects": [
+            "m.skill_short_target_only"
+          ],
+          "equipment_variants": {
+            "m.protection_fixed_targets": "five_plus"
+          }
+        },
+        "guard_1": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 6,
+            "resolve": 8,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_rear_contact_penetration",
+            "m.profile_catalogue_mixed_spread_supply"
+          ],
+          "skills": [
+            "skill.concealment.5"
+          ],
+          "skill_effects": [
+            "m.skill_short_target_only"
+          ],
+          "optional_modes": {
+            "spread": [
+              "solid",
+              "spread"
+            ],
+            "long": [
+              "standard"
+            ]
+          }
+        },
+        "guard_2": {
+          "ratings": {
+            "movement_allowance": 5,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attack_count": 1,
+            "command": 8,
+            "composure": 6,
+            "resolve": 8,
+            "reasoning": 7
+          },
+          "equipment": [
+            "m.profile_catalogue_rear_contact_penetration",
+            "m.profile_catalogue_long_displacement_accuracy"
+          ],
+          "skills": [
+            "skill.concealment.5"
+          ],
+          "skill_effects": [
+            "m.skill_short_target_only"
+          ],
+          "optional_modes": {
+            "spread": [
+              "solid",
+              "spread"
+            ],
+            "long": [
+              "standard"
+            ]
+          }
+        }
+      }
+    },
+    "pages": [
+      289,
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_capture_bonus",
+    "inputs": {
+      "leader_casualty": false,
+      "other_members_casualties": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "capture_modifier": 2
+    },
+    "pages": [
+      290
+    ]
+  },
+  {
+    "rule": "m.commercial_immediate_redemption",
+    "inputs": {
+      "captured": true,
+      "sell": true,
+      "owner_pays": true,
+      "value": 95
+    },
+    "expected": {
+      "ordinary_custody": false,
+      "owner_regains_unit": true,
+      "source_of_payment": "owner",
+      "owner_debit": 95,
+      "currency_to_holder": 95,
+      "available_for_rescue": false
+    },
+    "pages": [
+      290
+    ]
+  },
+  {
+    "rule": "m.commercial_immediate_redemption",
+    "inputs": {
+      "captured": true,
+      "sell": true,
+      "owner_pays": false,
+      "value": 95
+    },
+    "expected": {
+      "ordinary_custody": false,
+      "owner_regains_unit": false,
+      "source_of_payment": "buyer",
+      "owner_debit": 0,
+      "currency_to_holder": 95,
+      "available_for_rescue": false
+    },
+    "pages": [
+      290
+    ]
+  },
+  {
+    "rule": "m.commercial_darkness",
+    "inputs": {
+      "event": "after_crew_before_deployment",
+      "enable": true
+    },
+    "expected": {
+      "dark": true
+    },
+    "pages": [
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_darkness",
+    "inputs": {
+      "event": "end_phase",
+      "end": true,
+      "already_dark": true
+    },
+    "expected": {
+      "dark": false
+    },
+    "pages": [
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_exit_flash",
+    "inputs": {
+      "member_removed": true
+    },
+    "expected": {
+      "attack_at_piece_before_removal": "m.profile_catalogue_throw_flash"
+    },
+    "pages": [
+      291
+    ]
+  },
+  {
+    "rule": "m.commercial_critical_conversion",
+    "inputs": {
+      "casualty_during_battle": true,
+      "injury_code": 65,
+      "carried_items": [
+        "x",
+        "y"
+      ],
+      "die": 6
+    },
+    "expected": {
+      "injury_code": 66,
+      "reserve_items": [
+        "x",
+        "y"
+      ]
+    },
+    "pages": [
+      292
+    ]
+  },
+  {
+    "rule": "m.commercial_critical_conversion",
+    "inputs": {
+      "casualty_during_battle": true,
+      "injury_code": 56,
+      "carried_items": [
+        "x",
+        "y"
+      ],
+      "die": 6
+    },
+    "expected": {
+      "injury_code": 56,
+      "reserve_items": []
+    },
+    "pages": [
+      292
+    ]
+  },
+  {
+    "rule": "m.commercial_junior_reward",
+    "inputs": {
+      "candidates": {
+        "a": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "contact"
+        },
+        "b": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "finish"
+        },
+        "c": {
+          "counts_as_line_or_trainee": false,
+          "enemy_removed_by": "contact"
+        },
+        "d": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "shot"
+        }
+      }
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      293
+    ]
+  },
+  {
+    "rule": "m.commercial_junior_reward",
+    "inputs": {
+      "candidates": {
+        "a": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "contact"
+        },
+        "b": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "finish"
+        },
+        "c": {
+          "counts_as_line_or_trainee": false,
+          "enemy_removed_by": "contact"
+        },
+        "d": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "shot"
+        }
+      },
+      "drawn": "a",
+      "die": 1
+    },
+    "expected": {
+      "delete_unit_and_equipment": "a",
+      "currency": 0
+    },
+    "pages": [
+      293
+    ]
+  },
+  {
+    "rule": "m.commercial_junior_reward",
+    "inputs": {
+      "candidates": {
+        "a": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "contact"
+        },
+        "b": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "finish"
+        },
+        "c": {
+          "counts_as_line_or_trainee": false,
+          "enemy_removed_by": "contact"
+        },
+        "d": {
+          "counts_as_line_or_trainee": true,
+          "enemy_removed_by": "shot"
+        }
+      },
+      "drawn": "b",
+      "die": 6,
+      "reward_face": 3
+    },
+    "expected": {
+      "delete_unit_and_equipment": null,
+      "currency": 30
+    },
+    "pages": [
+      293
+    ]
+  },
+  {
+    "rule": "m.commercial_reverse_roles",
+    "inputs": {
+      "defending": true,
+      "between_steps_two_and_three": true,
+      "attempt": true,
+      "command": 6,
+      "faces": [
+        3,
+        3
+      ],
+      "selected_scenario": "scenario.central_ambush"
+    },
+    "expected": {
+      "changed": true,
+      "allied_side_attacks": true,
+      "scenario": "scenario.central_ambush",
+      "stake_change": false
+    },
+    "pages": [
+      294
+    ]
+  },
+  {
+    "rule": "m.commercial_reverse_roles",
+    "inputs": {
+      "defending": true,
+      "between_steps_two_and_three": true,
+      "attempt": true,
+      "command": 6,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "changed": false
+    },
+    "pages": [
+      294
+    ]
+  }
+]

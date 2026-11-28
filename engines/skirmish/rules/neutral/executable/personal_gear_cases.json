@@ -1,0 +1,503 @@
+[
+  {
+    "rule": "m.equipment_participant_income",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "reserve": 1,
+      "participated": true,
+      "incapacitated": false,
+      "casualty": false,
+      "already_claimed": false,
+      "faces": [
+        6,
+        2,
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "reserve": 15,
+      "income": 14,
+      "claimed": true
+    }
+  },
+  {
+    "rule": "m.equipment_participant_income",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "reserve": 1,
+      "participated": true,
+      "incapacitated": false,
+      "casualty": false,
+      "already_claimed": true,
+      "faces": [
+        6,
+        2,
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "reserve": 1,
+      "income": 0,
+      "claimed": true
+    }
+  },
+  {
+    "rule": "m.equipment_stationary_concealment",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "moved_in_activation": true,
+      "ranged": true
+    },
+    "expected": {
+      "hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.equipment_stationary_concealment",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "moved_in_activation": false,
+      "ranged": true
+    },
+    "expected": {
+      "hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.equipment_ability_charm_profile",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "face": 1,
+      "resale_faces": [
+        2,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "targeting_resolve_modifier": 0,
+      "may_resell": true,
+      "resale": 9
+    }
+  },
+  {
+    "rule": "m.equipment_ability_charm_profile",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "face": 6
+    },
+    "expected": {
+      "targeting_resolve_modifier": -3,
+      "may_resell": false
+    }
+  },
+  {
+    "rule": "m.equipment_accuracy_field",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "attack": "contact",
+      "powered": true,
+      "darkness": true,
+      "face": 1,
+      "retains_penalty_on_drain": true
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "powered_after": false,
+      "revealed_after": false
+    }
+  },
+  {
+    "rule": "m.equipment_accuracy_field",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "attack": "contact",
+      "powered": true,
+      "darkness": true,
+      "face": 1,
+      "retains_penalty_on_drain": false
+    },
+    "expected": {
+      "hit_modifier": 0,
+      "powered_after": false,
+      "revealed_after": false
+    }
+  },
+  {
+    "rule": "m.equipment_access_bonus",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "reasoning": 8,
+      "dice": [
+        3,
+        3
+      ],
+      "operation": "container_bypass"
+    },
+    "expected": {
+      "total": 8,
+      "threshold": 8,
+      "passed": true,
+      "dice_used": 2
+    }
+  },
+  {
+    "rule": "m.equipment_apply_restraint",
+    "pages": [
+      26,
+      74
+    ],
+    "inputs": {
+      "in_base_contact": true,
+      "enemy": true,
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "legal": true,
+      "restrained": true,
+      "may_move_or_shoot": false,
+      "contact_hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.equipment_apply_restraint",
+    "pages": [
+      26,
+      74
+    ],
+    "inputs": {
+      "in_base_contact": true,
+      "enemy": true,
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "legal": true,
+      "restrained": false,
+      "may_move_or_shoot": true,
+      "contact_hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.equipment_escape_restraint",
+    "pages": [
+      23,
+      74
+    ],
+    "inputs": {
+      "strength": 3,
+      "friendly_base_contacts": 1,
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "threshold": 5,
+      "freed": true,
+      "may_move_or_shoot": true,
+      "contact_hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.equipment_escape_restraint",
+    "pages": [
+      23,
+      74
+    ],
+    "inputs": {
+      "strength": 3,
+      "friendly_base_contacts": 1,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "threshold": 5,
+      "freed": false,
+      "may_move_or_shoot": false,
+      "contact_hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.equipment_borrow_composure",
+    "pages": [
+      74
+    ],
+    "inputs": {
+      "friendly": true,
+      "visible": true,
+      "distance": 6,
+      "reasoning_target": 8,
+      "own_composure": 8,
+      "bearer_composure": 5,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "composure": 5
+    }
+  },
+  {
+    "rule": "m.equipment_borrow_composure",
+    "pages": [
+      74
+    ],
+    "inputs": {
+      "friendly": true,
+      "visible": true,
+      "distance": 6.1,
+      "reasoning_target": 8,
+      "own_composure": 8,
+      "bearer_composure": 5,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "composure": 8
+    }
+  },
+  {
+    "rule": "m.equipment_convert_holding",
+    "pages": [
+      74
+    ],
+    "inputs": {
+      "territory": "t1",
+      "elect": true
+    },
+    "expected": {
+      "territory": "t1",
+      "new_type": "settlement",
+      "consume_item": true
+    }
+  },
+  {
+    "rule": "m.equipment_increase_carry_capacity",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "bounty_specialist": false,
+      "slot_costs": [
+        2,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "slot_limit": 4,
+      "slots_used": 5,
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.equipment_capture_escape_item",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "elect": true,
+      "face": 2
+    },
+    "expected": {
+      "captured": true,
+      "roll_persistent_injury": false,
+      "consume_item": false
+    }
+  },
+  {
+    "rule": "m.equipment_capture_escape_item",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "elect": true,
+      "face": 3
+    },
+    "expected": {
+      "captured": false,
+      "roll_persistent_injury": true,
+      "consume_item": true
+    }
+  },
+  {
+    "rule": "m.equipment_capture_escape_item",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "elect": true,
+      "face": 5
+    },
+    "expected": {
+      "captured": false,
+      "roll_persistent_injury": false,
+      "consume_item": true
+    }
+  },
+  {
+    "rule": "m.equipment_random_event_exemption",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "bearer": "a",
+      "eligible": [
+        "a"
+      ]
+    },
+    "expected": {
+      "random_pool": [
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.equipment_random_event_exemption",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "bearer": "a",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "random_pool": [
+        "b"
+      ]
+    }
+  },
+  {
+    "rule": "m.equipment_safe_vertical_drop",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "falls_or_jumps_down": true
+    },
+    "expected": {
+      "ignore_descent_damage": true,
+      "skip_descent_dice": true
+    }
+  },
+  {
+    "rule": "m.equipment_platform_descent",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "upright_free": true,
+      "edge_gap": 1,
+      "horizontal": 3,
+      "downward": 12
+    },
+    "expected": {
+      "permitted": true,
+      "slot_cost": 1
+    }
+  },
+  {
+    "rule": "m.equipment_platform_descent",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "upright_free": true,
+      "edge_gap": 1,
+      "horizontal": 3.01,
+      "downward": 12
+    },
+    "expected": {
+      "permitted": false,
+      "slot_cost": 0
+    }
+  },
+  {
+    "rule": "m.equipment_market_document",
+    "pages": [
+      72,
+      73
+    ],
+    "inputs": {
+      "rarity": 10,
+      "listed_price": 30,
+      "price_dice": [
+        1,
+        1,
+        2
+      ],
+      "classified_as": 1
+    },
+    "expected": {
+      "request": "discovery_price_reading",
+      "listed": 30,
+      "reduced": 26
+    }
+  },
+  {
+    "rule": "m.equipment_market_document",
+    "pages": [
+      72,
+      73
+    ],
+    "inputs": {
+      "rarity": 10,
+      "listed_price": 30,
+      "price_dice": [
+        6,
+        6,
+        2
+      ],
+      "classified_as": 1,
+      "discovery_price": "reduced"
+    },
+    "expected": {
+      "rarity": 8,
+      "price": 16,
+      "remove_document": true,
+      "classification": 2
+    }
+  },
+  {
+    "rule": "m.equipment_accuracy_field",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "attack": "ranged",
+      "powered": true,
+      "darkness": true,
+      "conflicting_concealment": true
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "incompatible_concealment_equipment"
+    }
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "example": "prone-move-01",
+  "policy": "example-policy-v1",
+  "rules": {
+    "m.alternate": "96cdc9f196b30dd3c3aa6493bc77cc152911ac2442e56e09216b5fdad84aee74",
+    "m.action_budget": "3a25a247e63a44d87c53c691c13068bfdfbd643418e82fc7732f686dccafb4f9",
+    "m.prone_crawl": "9c4a127cb812ea11eaa4b518825e5058cf2270f6ceb73a6cbb75dfa32c4a12bf"
+  },
+  "observation": {
+    "phase": "action",
+    "side_to_act": "A",
+    "ready_units": {
+      "A": [
+        "A1"
+      ],
+      "B": [
+        "B1"
+      ]
+    },
+    "unit": "A1",
+    "posture": "prone",
+    "condition": "incapacitated",
+    "panic": false,
+    "compulsory_action": false,
+    "movement_inches": 6,
+    "position_inches": [
+      0,
+      0
+    ],
+    "route": "clear, level, straight along positive x",
+    "ordinary_slots_on_activation": 2
+  },
+  "decisions": [
+    {
+      "select_unit": "A1"
+    },
+    {
+      "offered_by_example_policy_interface": [
+        "end without acting",
+        "crawl 2 inches along positive x"
+      ],
+      "selected": "crawl 2 inches along positive x"
+    }
+  ],
+  "resolution": {
+    "distance_limit_inches": 3,
+    "slots_spent": 2,
+    "dice": []
+  },
+  "outcome": {
+    "position_inches": [
+      2,
+      0
+    ],
+    "posture": "prone",
+    "condition": "incapacitated",
+    "ready_units": {
+      "A": [],
+      "B": [
+        "B1"
+      ]
+    },
+    "slots_remaining": 0,
+    "next_side": "B"
+  },
+  "measurement": {
+    "displacement_inches": 2
+  }
+}

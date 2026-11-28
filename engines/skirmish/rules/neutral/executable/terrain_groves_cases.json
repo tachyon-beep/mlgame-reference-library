@@ -1,0 +1,1939 @@
+[
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": false,
+      "minimum_branch_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3.01,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": true,
+      "request": "reflex_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 4,
+        "threshold": 4,
+        "passed": true,
+        "dice_used": 1
+      },
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "request": "recipient_resistance_and_protection"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "unresolved": "order_of_terrain_save_and_binding_wound",
+      "readings": [
+        "before_wound",
+        "after_wound",
+        "decline_save"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "request": "wound_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "wound_die": 3
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "wound_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "binding": {
+        "bound": true,
+        "posture": "t.incapacitated",
+        "reserve_loss": 0,
+        "injury_dice": 0
+      },
+      "next": "m.binding_recovery"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "before_wound"
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "request": "unmodified_armour_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "before_wound",
+      "save_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "save": {
+        "required": 4,
+        "roll_available": true,
+        "saved": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "before_wound",
+      "save_die": 3,
+      "wound_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "save": {
+        "required": 4,
+        "roll_available": true,
+        "saved": false
+      },
+      "binding": {
+        "bound": true,
+        "posture": "t.incapacitated",
+        "reserve_loss": 0,
+        "injury_dice": 0
+      },
+      "next": "m.binding_recovery"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "after_wound",
+      "wound_die": 3
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "after_wound",
+      "wound_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "request": "unmodified_armour_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "after_wound",
+      "save_die": 4,
+      "wound_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "save": {
+        "required": 4,
+        "roll_available": true,
+        "saved": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_snare_contact",
+    "pages": [
+      38,
+      89
+    ],
+    "inputs": {
+      "movement_complete": true,
+      "minimum_branch_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3,
+      "resistance": 3,
+      "posture": "t.upright_free",
+      "armour_target": 4,
+      "armour_order": "decline_save",
+      "wound_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "attrition": "m.terrain_snare_attrition",
+      "profile": {
+        "strength": 3,
+        "damage": 1,
+        "binding": true
+      },
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "binding": {
+        "bound": true,
+        "posture": "t.incapacitated",
+        "reserve_loss": 0,
+        "injury_dice": 0
+      },
+      "next": "m.binding_recovery"
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": false,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ]
+    },
+    "expected": {
+      "due": false
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": false,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ]
+    },
+    "expected": {
+      "due": false
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ]
+    },
+    "expected": {
+      "due": true,
+      "targets": []
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ]
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "A"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "request": "one_contact_d6_per_target"
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ],
+      "hit_faces": {
+        "A": 1
+      }
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "A"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "attacks": {
+        "A": {
+          "hit": false
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ],
+      "hit_faces": {
+        "A": 2
+      }
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "A"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "attacks": {
+        "A": {
+          "hit": true,
+          "deflection_permitted": false,
+          "reaction_modifier": 0,
+          "next": "m.impact_wound"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 3.01
+        }
+      ],
+      "hit_faces": {
+        "A": 6
+      }
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "A"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "attacks": {
+        "A": {
+          "hit": true,
+          "deflection_permitted": false,
+          "reaction_modifier": -2,
+          "next": "m.impact_wound"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 1
+        }
+      ]
+    },
+    "expected": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "unresolved": "one_recipient_or_one_attack_each"
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 1
+        }
+      ],
+      "multiple_reading": "one"
+    },
+    "expected": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "request": "table_selected_recipient"
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 1
+        }
+      ],
+      "multiple_reading": "one",
+      "chosen": "B",
+      "hit_faces": {
+        "B": 6
+      }
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "B"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "attacks": {
+        "B": {
+          "hit": true,
+          "deflection_permitted": false,
+          "reaction_modifier": -2,
+          "next": "m.impact_wound"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_pursuer_attack",
+    "pages": [
+      38,
+      64,
+      86
+    ],
+    "inputs": {
+      "end_phase": true,
+      "after_move": true,
+      "units": [
+        {
+          "id": "A",
+          "branch_gap": 3
+        },
+        {
+          "id": "B",
+          "branch_gap": 1
+        }
+      ],
+      "multiple_reading": "each",
+      "hit_faces": {
+        "B": 1,
+        "A": 2
+      }
+    },
+    "expected": {
+      "due": true,
+      "targets": [
+        "A",
+        "B"
+      ],
+      "engaged_by_grove": false,
+      "profile": {
+        "contact_accuracy": 3,
+        "hit_modifier": 1,
+        "strength": 4,
+        "penetration": 0,
+        "damage": 1
+      },
+      "attacks": {
+        "A": {
+          "hit": true,
+          "deflection_permitted": false,
+          "reaction_modifier": 0,
+          "next": "m.impact_wound"
+        },
+        "B": {
+          "hit": false
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": false,
+      "trigger_face": 4
+    },
+    "expected": {
+      "due": false
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": null
+    },
+    "expected": {
+      "due": true,
+      "request": "one_trigger_d6_for_this_grove"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 3
+    },
+    "expected": {
+      "fires": false
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4
+    },
+    "expected": {
+      "request": "observed_eligible_fighters"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 12.01,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ]
+    },
+    "expected": {
+      "fires": false
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        },
+        {
+          "id": "B",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ]
+    },
+    "expected": {
+      "request": "resolve_equal_nearest",
+      "candidates": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        },
+        {
+          "id": "B",
+          "gap": 6,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "request": "hit_d6_with_confirmation_if_required"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        },
+        {
+          "id": "B",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "chosen": "B"
+    },
+    "expected": {
+      "fires": true,
+      "primary": "B",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "request": "hit_d6_with_confirmation_if_required"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 12,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 0,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 4,
+        "exceptional": false,
+        "hit": false,
+        "dice_used": 1
+      },
+      "request": "one_firepower_die"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 12,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 0,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 4,
+        "exceptional": false,
+        "hit": false,
+        "dice_used": 1
+      },
+      "hits": 0,
+      "supply_alert": false
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 1
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 1,
+      "supply_alert": true,
+      "eligible_recipients": [
+        "A"
+      ],
+      "required_distinct": 1,
+      "legal_allocation": true,
+      "hits_by_target": {
+        "A": 1
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 12,
+          "cover": "full",
+          "posture": "t.upright_free"
+        }
+      ],
+      "other_modifier": -1,
+      "hit_die": 6,
+      "confirmation_die": 4,
+      "firepower_face": 1
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 0,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 7,
+        "exceptional": true,
+        "hit": true,
+        "dice_used": 2
+      },
+      "hits": 1,
+      "supply_alert": true,
+      "eligible_recipients": [
+        "A"
+      ],
+      "required_distinct": 1,
+      "legal_allocation": true,
+      "hits_by_target": {
+        "A": 1
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "request": "measured_secondary_recipients"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {}
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A"
+      ],
+      "required_distinct": 1,
+      "legal_allocation": true,
+      "hits_by_target": {
+        "A": 3
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "C": {
+          "gap_in": 2,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "D": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        },
+        "E": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "F": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "G": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        }
+      }
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B",
+        "C"
+      ],
+      "required_distinct": 3,
+      "request": "allocate_all_hits"
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "C": {
+          "gap_in": 2,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "D": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        },
+        "E": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "F": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "G": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B",
+        "C"
+      ],
+      "required_distinct": 3,
+      "legal_allocation": false,
+      "hits_by_target": {}
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "C": {
+          "gap_in": 2,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "D": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        },
+        "E": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "F": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "G": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B",
+        "C"
+      ],
+      "required_distinct": 3,
+      "legal_allocation": false,
+      "hits_by_target": {}
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "C": {
+          "gap_in": 2,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "D": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        },
+        "E": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "F": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "G": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "B",
+        "G"
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B",
+        "C"
+      ],
+      "required_distinct": 3,
+      "legal_allocation": false,
+      "hits_by_target": {}
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "C": {
+          "gap_in": 2,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "D": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        },
+        "E": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "F": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "G": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B",
+        "C"
+      ],
+      "required_distinct": 3,
+      "legal_allocation": true,
+      "hits_by_target": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_grove_ranged_burst",
+    "pages": [
+      39,
+      55,
+      88
+    ],
+    "inputs": {
+      "end_phase": true,
+      "trigger_face": 4,
+      "targets": [
+        {
+          "id": "A",
+          "gap": 4,
+          "cover": "open",
+          "posture": "t.upright_free"
+        }
+      ],
+      "hit_die": 3,
+      "firepower_face": 6,
+      "secondaries": {
+        "B": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    "expected": {
+      "fires": true,
+      "primary": "A",
+      "depleted": false,
+      "profile": {
+        "ranged_accuracy": 4,
+        "band_modifier": 1,
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "hit_roll": {
+        "required": 3,
+        "exceptional": false,
+        "hit": true,
+        "dice_used": 1
+      },
+      "hits": 3,
+      "supply_alert": false,
+      "eligible_recipients": [
+        "A",
+        "B"
+      ],
+      "required_distinct": 2,
+      "legal_allocation": true,
+      "hits_by_target": {
+        "A": 1,
+        "B": 2
+      }
+    }
+  }
+]

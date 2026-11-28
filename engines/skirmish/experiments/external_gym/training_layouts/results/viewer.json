@@ -1,0 +1,16 @@
+{
+  "one": {
+    "viewer_verified": "Verified 39 decisions from seed 3628400000.",
+    "replay_sha256": "b2cc68f466a34d5fd8ce418d667e60d6fab6cc1c568fdacc69a30f4ef687c6ef",
+    "outcome": "l",
+    "decision_count": 39,
+    "first_event": "A2 holds position."
+  },
+  "four": {
+    "viewer_verified": "Verified 109 decisions from seed 3628400000.",
+    "replay_sha256": "44b9f1e8d24aa10dafb38c27e4c971ea0a00e5482f4452bbad6de8605f6fcdf2",
+    "outcome": "w",
+    "decision_count": 109,
+    "first_event": "A2 holds position."
+  }
+}

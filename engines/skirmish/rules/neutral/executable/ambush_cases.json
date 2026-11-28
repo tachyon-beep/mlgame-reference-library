@@ -1,0 +1,706 @@
+[
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "campaign",
+      "chooser": 1
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 2
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "request": "choose_role",
+      "chooser": 1,
+      "pairs_used": 1
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "expected": {
+      "request": "roll_off_pair",
+      "pairs_used": 1
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_setup",
+    "inputs": {
+      "defender_places_barricades": false
+    },
+    "expected": {
+      "central_tile_placer": "defender",
+      "outer_tiles_per_side": 2,
+      "outer_tiles_alternate": true,
+      "layout": "cross_adjacent_to_centre",
+      "defender_places_all_barricades": false,
+      "crew_rule": "m.crew_choose",
+      "chosen_units_per_side": 10
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_setup",
+    "inputs": {
+      "defender_places_barricades": true
+    },
+    "expected": {
+      "central_tile_placer": "defender",
+      "outer_tiles_per_side": 2,
+      "outer_tiles_alternate": true,
+      "layout": "cross_adjacent_to_centre",
+      "defender_places_all_barricades": true,
+      "crew_rule": "m.crew_choose",
+      "chosen_units_per_side": 10
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_first_group",
+    "inputs": {
+      "crew": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "groups": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "first_group_index": 0,
+      "central_unit": "1",
+      "distances_to_first": {
+        "0": 2
+      }
+    },
+    "expected": {
+      "legal": true,
+      "outside_radius": [],
+      "anchor": "1",
+      "anchor_location": "centre_of_central_tile",
+      "next": "deploy_attackers"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_first_group",
+    "inputs": {
+      "crew": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "groups": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "first_group_index": 0,
+      "central_unit": "1",
+      "distances_to_first": {
+        "0": 2.001
+      }
+    },
+    "expected": {
+      "legal": false,
+      "outside_radius": [
+        "0"
+      ],
+      "anchor": "1",
+      "anchor_location": "centre_of_central_tile",
+      "next": "revise_group_positions"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_outer",
+    "inputs": {
+      "on_outer_tile": true,
+      "distance_from_edge": 6
+    },
+    "expected": {
+      "legal": true
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_outer",
+    "inputs": {
+      "on_outer_tile": true,
+      "distance_from_edge": 6.01
+    },
+    "expected": {
+      "legal": false
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_outer",
+    "inputs": {
+      "on_outer_tile": false,
+      "distance_from_edge": 2
+    },
+    "expected": {
+      "legal": false
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_later_group",
+    "inputs": {
+      "die": 1,
+      "placements": [
+        {
+          "unit": "a",
+          "nearest_deployed_central_defender": 1
+        },
+        {
+          "unit": "b",
+          "nearest_deployed_central_defender": 2
+        }
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "invalid_units": [],
+      "placement": "inside_friendly_radius"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_later_group",
+    "inputs": {
+      "die": 5,
+      "placements": [
+        {
+          "unit": "a",
+          "nearest_deployed_central_defender": 2.01
+        },
+        {
+          "unit": "b",
+          "nearest_deployed_central_defender": null
+        }
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "invalid_units": [
+        "a",
+        "b"
+      ],
+      "placement": "inside_friendly_radius"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_later_group",
+    "inputs": {
+      "die": 6,
+      "placements": [
+        {
+          "unit": "a",
+          "nearest_enemy": 2
+        },
+        {
+          "unit": "b",
+          "nearest_enemy": 3
+        }
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "invalid_units": [
+        "a"
+      ],
+      "placement": "outside_enemy_radius"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_later_group",
+    "inputs": {
+      "die": 6,
+      "placements": [
+        {
+          "unit": "a",
+          "nearest_enemy": 2.01
+        },
+        {
+          "unit": "b",
+          "nearest_enemy": null
+        }
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "invalid_units": [],
+      "placement": "outside_enemy_radius"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_priority",
+    "inputs": {
+      "die": 6,
+      "outside_zone_count": 0
+    },
+    "expected": {
+      "total": 6,
+      "holder": "attacker"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_priority",
+    "inputs": {
+      "die": 6,
+      "outside_zone_count": 1
+    },
+    "expected": {
+      "total": 7,
+      "holder": "defender"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_priority",
+    "inputs": {
+      "die": 3,
+      "outside_zone_count": 4
+    },
+    "expected": {
+      "total": 7,
+      "holder": "defender"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_priority",
+    "inputs": {
+      "die": 2,
+      "outside_zone_count": 4
+    },
+    "expected": {
+      "total": 6,
+      "holder": "attacker"
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.ambush_limit",
+    "inputs": {
+      "round_number": 1,
+      "composure": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "scenario_limit": 1,
+      "dice_used": 2
+    },
+    "pages": [
+      331,
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_limit",
+    "inputs": {
+      "round_number": 1,
+      "composure": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "scenario_limit": null,
+      "dice_used": 2
+    },
+    "pages": [
+      331,
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_limit",
+    "inputs": {
+      "round_number": 2,
+      "composure": 7,
+      "dice": null
+    },
+    "expected": {
+      "scenario_limit": null,
+      "dice_used": 0
+    },
+    "pages": [
+      331,
+      339
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_points",
+    "inputs": {
+      "current_score": 5,
+      "opposing_rank": "commander",
+      "departure": "casualty",
+      "counts_as_scenario_casualty": null
+    },
+    "expected": {
+      "added_points": 3,
+      "score": 8
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_points",
+    "inputs": {
+      "current_score": 5,
+      "opposing_rank": "deputy",
+      "departure": "side_morale_flight",
+      "counts_as_scenario_casualty": null
+    },
+    "expected": {
+      "added_points": 2,
+      "score": 7
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_points",
+    "inputs": {
+      "current_score": 5,
+      "opposing_rank": "commander",
+      "departure": "scenario_exit",
+      "counts_as_scenario_casualty": null
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 5
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_points",
+    "inputs": {
+      "current_score": 5,
+      "opposing_rank": "deputy",
+      "departure": "other_flight",
+      "counts_as_scenario_casualty": false
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 5
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_points",
+    "inputs": {
+      "current_score": 5,
+      "opposing_rank": "line_member",
+      "departure": "other_flight",
+      "counts_as_scenario_casualty": true
+    },
+    "expected": {
+      "added_points": 1,
+      "score": 6
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ],
+      "points": [
+        8,
+        5
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null,
+      "points": [
+        8,
+        5
+      ]
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "points": [
+        0,
+        1
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null,
+      "points": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "points": [
+        8,
+        5
+      ],
+      "bonus_d3": 3
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "points": [
+        8,
+        8
+      ]
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "points": [
+        8,
+        5
+      ],
+      "bonus_d3": 1
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "points": [
+        8,
+        6
+      ]
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "points": [
+        5,
+        6
+      ],
+      "bonus_d3": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "points": [
+        7,
+        6
+      ]
+    },
+    "pages": [
+      331
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "points": [
+        4,
+        5
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "status": "unresolved",
+      "winner": null,
+      "unresolved": "bonus_recipient",
+      "points": [
+        4,
+        5
+      ]
+    },
+    "pages": [
+      331
+    ]
+  }
+]

@@ -1,0 +1,916 @@
+[
+  {
+    "rule": "m.sabotage_setup",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "campaign": true,
+      "selected_target": "specific_holding",
+      "width": 2,
+      "depth": 1
+    },
+    "expected": {
+      "target": "specific_holding",
+      "meets_recommended_size": false,
+      "placement_order": [
+        "defender_places_target",
+        "m.terrain_open_board"
+      ],
+      "recommended_location": "near_centre"
+    }
+  },
+  {
+    "rule": "m.sabotage_setup",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "campaign": true,
+      "selected_target": "specific_holding",
+      "width": 2,
+      "depth": 2
+    },
+    "expected": {
+      "target": "specific_holding",
+      "meets_recommended_size": true,
+      "placement_order": [
+        "defender_places_target",
+        "m.terrain_open_board"
+      ],
+      "recommended_location": "near_centre"
+    }
+  },
+  {
+    "rule": "m.sabotage_setup",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "campaign": true,
+      "selected_target": "specific_holding",
+      "width": 2,
+      "depth": 4
+    },
+    "expected": {
+      "target": "specific_holding",
+      "meets_recommended_size": true,
+      "placement_order": [
+        "defender_places_target",
+        "m.terrain_open_board"
+      ],
+      "recommended_location": "near_centre"
+    }
+  },
+  {
+    "rule": "m.open_patrol_deploy",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "defender_positions_legal": true,
+      "attacker_edge_distances": [
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "attackers_outside_band": []
+    }
+  },
+  {
+    "rule": "m.open_patrol_deploy",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "defender_positions_legal": true,
+      "attacker_edge_distances": [
+        2.1
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "attackers_outside_band": [
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.alarm_reserves",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "alarm_round": null,
+      "current_round": 3,
+      "die": null,
+      "randomized_pool": [
+        "u"
+      ]
+    },
+    "expected": {
+      "arrivals": [],
+      "remaining": [
+        "u"
+      ]
+    }
+  },
+  {
+    "rule": "m.alarm_reserves",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "alarm_round": 2,
+      "current_round": 2,
+      "die": 3,
+      "randomized_pool": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "arrivals": [
+        "a",
+        "b"
+      ],
+      "remaining": []
+    }
+  },
+  {
+    "rule": "m.alarm_reserves",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "alarm_round": 2,
+      "current_round": 3,
+      "die": 1,
+      "randomized_pool": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "arrivals": [
+        "b"
+      ],
+      "remaining": [
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.alarm_reserves",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "alarm_round": 2,
+      "current_round": 4,
+      "die": null,
+      "randomized_pool": []
+    },
+    "expected": {
+      "arrivals": [],
+      "remaining": []
+    }
+  },
+  {
+    "rule": "m.sabotage_target",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "wounds_before": 0,
+      "wounds_inflicted": 2,
+      "campaign": true
+    },
+    "expected": {
+      "resistance": 6,
+      "protection": 5,
+      "ranged_hit_modifier": 2,
+      "contact_auto_hit": true,
+      "wounds": 2,
+      "destroyed": false,
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.sabotage_target",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "wounds_before": 2,
+      "wounds_inflicted": 2,
+      "campaign": true
+    },
+    "expected": {
+      "resistance": 6,
+      "protection": 5,
+      "ranged_hit_modifier": 2,
+      "contact_auto_hit": true,
+      "wounds": 4,
+      "destroyed": true,
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.sabotage_target",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "wounds_before": 3,
+      "wounds_inflicted": 1,
+      "campaign": true
+    },
+    "expected": {
+      "resistance": 6,
+      "protection": 5,
+      "ranged_hit_modifier": 2,
+      "contact_auto_hit": true,
+      "wounds": 4,
+      "destroyed": true,
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.sabotage_target",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "wounds_before": 1,
+      "wounds_inflicted": 0,
+      "campaign": true
+    },
+    "expected": {
+      "resistance": 6,
+      "protection": 5,
+      "ranged_hit_modifier": 2,
+      "contact_auto_hit": true,
+      "wounds": 1,
+      "destroyed": false,
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.sabotage_escape",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "destroyed": true,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 1,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "departed": true,
+      "count_for_side_morale": true
+    }
+  },
+  {
+    "rule": "m.sabotage_escape",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "destroyed": true,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 1.01,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "departed": false,
+      "count_for_side_morale": false
+    }
+  },
+  {
+    "rule": "m.sabotage_escape",
+    "pages": [
+      341
+    ],
+    "inputs": {
+      "destroyed": true,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 0,
+      "elect": false
+    },
+    "expected": {
+      "eligible": true,
+      "departed": false,
+      "count_for_side_morale": false
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 2,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 1,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "departed": true,
+      "count_for_side_morale": true
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 2,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 1.01,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "departed": false,
+      "count_for_side_morale": false
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 2,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 0,
+      "elect": false
+    },
+    "expected": {
+      "eligible": true,
+      "departed": false,
+      "count_for_side_morale": false
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 1,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 0,
+      "elect": true,
+      "release_threshold": null
+    },
+    "expected": {
+      "unresolved": "partial_release_unlocks_departure"
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 1,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 0,
+      "elect": true,
+      "release_threshold": "first"
+    },
+    "expected": {
+      "eligible": true,
+      "departed": true,
+      "count_for_side_morale": true
+    }
+  },
+  {
+    "rule": "m.rescue_escape",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "original_detainees": 2,
+      "freed": 1,
+      "attacker": true,
+      "final_phase_start": true,
+      "edge_distance": 0,
+      "elect": true,
+      "release_threshold": "all"
+    },
+    "expected": {
+      "eligible": false,
+      "departed": false,
+      "count_for_side_morale": false
+    }
+  },
+  {
+    "rule": "m.sabotage_income",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": true,
+      "die": 3
+    },
+    "expected": {
+      "currency": [
+        30,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.sabotage_income",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": false,
+      "die": 3
+    },
+    "expected": {
+      "currency": [
+        0,
+        30
+      ]
+    }
+  },
+  {
+    "rule": "m.sabotage_experience",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": true,
+      "participated": false,
+      "attacking_commander": true
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.sabotage_experience",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": true,
+      "participated": true,
+      "attacking_commander": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.sabotage_experience",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": false,
+      "participated": true,
+      "attacking_commander": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.sabotage_standing",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": true,
+      "first_meeting": [
+        true,
+        true
+      ],
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        4,
+        -1
+      ]
+    }
+  },
+  {
+    "rule": "m.sabotage_standing",
+    "pages": [
+      342
+    ],
+    "inputs": {
+      "destroyed": false,
+      "first_meeting": [
+        true,
+        true
+      ],
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.rescue_setup",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "mode": "standalone",
+      "held_ids": [],
+      "standalone_candidates": [
+        "a",
+        "b"
+      ],
+      "sampled_unit": "b"
+    },
+    "expected": {
+      "available": true,
+      "detainees": [
+        "b"
+      ],
+      "targetable": false,
+      "can_activate": false,
+      "gain_readiness": false
+    }
+  },
+  {
+    "rule": "m.rescue_setup",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "mode": "campaign",
+      "held_ids": [
+        "a",
+        "b"
+      ],
+      "standalone_candidates": [
+        "a",
+        "b"
+      ],
+      "sampled_unit": null
+    },
+    "expected": {
+      "available": true,
+      "detainees": [
+        "a",
+        "b"
+      ],
+      "targetable": false,
+      "can_activate": false,
+      "gain_readiness": false
+    }
+  },
+  {
+    "rule": "m.rescue_setup",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "mode": "campaign",
+      "held_ids": [],
+      "standalone_candidates": [
+        "a",
+        "b"
+      ],
+      "sampled_unit": null
+    },
+    "expected": {
+      "available": false,
+      "detainees": [],
+      "targetable": false,
+      "can_activate": false,
+      "gain_readiness": false
+    }
+  },
+  {
+    "rule": "m.rescue_assisted",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "attacker_free": true,
+      "distance": 1,
+      "elect": true,
+      "campaign": true,
+      "die": 3,
+      "experience_die": 2
+    },
+    "expected": {
+      "freed": true,
+      "slots_spent": 1,
+      "rescuer_experience": 2
+    }
+  },
+  {
+    "rule": "m.rescue_assisted",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "attacker_free": true,
+      "distance": 1,
+      "elect": true,
+      "campaign": true,
+      "die": 2,
+      "experience_die": null
+    },
+    "expected": {
+      "freed": false,
+      "slots_spent": 1,
+      "rescuer_experience": 0
+    }
+  },
+  {
+    "rule": "m.rescue_assisted",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "attacker_free": true,
+      "distance": 1.1,
+      "elect": true,
+      "campaign": true,
+      "die": null,
+      "experience_die": null
+    },
+    "expected": {
+      "freed": false,
+      "slots_spent": 0,
+      "rescuer_experience": 0
+    }
+  },
+  {
+    "rule": "m.rescue_self",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "strength": 3,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "freed": false,
+      "minor_injuries": 1
+    }
+  },
+  {
+    "rule": "m.rescue_self",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "strength": 3,
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "total": 7,
+      "freed": false,
+      "minor_injuries": 0
+    }
+  },
+  {
+    "rule": "m.rescue_self",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "strength": 3,
+      "dice": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "total": 12,
+      "freed": false,
+      "minor_injuries": 0
+    }
+  },
+  {
+    "rule": "m.rescue_self",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "strength": 3,
+      "dice": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "total": 13,
+      "freed": true,
+      "minor_injuries": 0
+    }
+  },
+  {
+    "rule": "m.rescue_return",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "released": true,
+      "stage": "release"
+    },
+    "expected": {
+      "equipment_returned": true,
+      "grant_ready": false
+    }
+  },
+  {
+    "rule": "m.rescue_return",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "released": true,
+      "stage": "following_priority"
+    },
+    "expected": {
+      "equipment_returned": false,
+      "grant_ready": true
+    }
+  },
+  {
+    "rule": "m.rescue_return",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "released": false,
+      "stage": "following_priority"
+    },
+    "expected": {
+      "equipment_returned": false,
+      "grant_ready": false
+    }
+  },
+  {
+    "rule": "m.rescue_experience",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "participated": true,
+      "this_detainee_extracted": true,
+      "attacking_commander": false,
+      "detained": 2,
+      "freed_and_extracted": 1
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.rescue_experience",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "participated": false,
+      "this_detainee_extracted": false,
+      "attacking_commander": true,
+      "detained": 2,
+      "freed_and_extracted": 2
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.rescue_experience",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "participated": true,
+      "this_detainee_extracted": false,
+      "attacking_commander": true,
+      "detained": 2,
+      "freed_and_extracted": 1
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.rescue_experience",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "participated": true,
+      "this_detainee_extracted": true,
+      "attacking_commander": true,
+      "detained": 2,
+      "freed_and_extracted": 2
+    },
+    "expected": {
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.rescue_standing",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "freed_count": 0,
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        0,
+        -1
+      ]
+    }
+  },
+  {
+    "rule": "m.rescue_standing",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "freed_count": 1,
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        -2
+      ]
+    }
+  },
+  {
+    "rule": "m.rescue_standing",
+    "pages": [
+      343
+    ],
+    "inputs": {
+      "freed_count": 3,
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        6,
+        -4
+      ]
+    }
+  }
+]

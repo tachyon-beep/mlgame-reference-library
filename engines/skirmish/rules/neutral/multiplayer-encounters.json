@@ -1,0 +1,58 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.commander_meeting",
+      "pages": [
+        392
+      ],
+      "setup": [
+        "m.conference_setup",
+        "m.conference_deploy",
+        "m.multiplayer_moderator"
+      ],
+      "during_battle": [
+        "m.parley_alert",
+        "m.parley_reposition",
+        "m.multiplayer_moderator"
+      ],
+      "ending": [
+        "m.conference_result"
+      ],
+      "campaign_rewards": [
+        "m.conference_experience",
+        "m.conference_standing"
+      ],
+      "arguments": {
+        "m.multiplayer_moderator": {
+          "encounter": "conference"
+        }
+      }
+    },
+    {
+      "id": "scenario.deputy_contest",
+      "pages": [
+        393
+      ],
+      "setup": [
+        "m.arena_setup",
+        "m.multiplayer_moderator"
+      ],
+      "during_battle": [
+        "m.arena_injury",
+        "m.arena_item",
+        "m.multiplayer_moderator"
+      ],
+      "ending": [
+        "m.arena_result"
+      ],
+      "campaign_rewards": [
+        "m.arena_awards"
+      ],
+      "arguments": {
+        "m.multiplayer_moderator": {
+          "encounter": "arena"
+        }
+      }
+    }
+  ]
+}

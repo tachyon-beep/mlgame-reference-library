@@ -1,0 +1,533 @@
+{
+  "lookup_pages": [
+    90,
+    144,
+    170,
+    205
+  ],
+  "extended_groups": [
+    "patrol",
+    "momentum"
+  ],
+  "role_access": {
+    "commander": {
+      "command": "primary"
+    },
+    "deputy": {
+      "command": "secondary"
+    }
+  },
+  "groups": {
+    "mobility": [
+      {
+        "id": "skill.mobility.1",
+        "face": 1,
+        "refs": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "effect_page": 90
+      },
+      {
+        "id": "skill.mobility.2",
+        "face": 2,
+        "refs": [
+          "m.skill_climb"
+        ],
+        "effect_page": 90
+      },
+      {
+        "id": "skill.mobility.3",
+        "face": 3,
+        "refs": [
+          "m.skill_avoid_wound"
+        ],
+        "effect_page": 90
+      },
+      {
+        "id": "skill.mobility.4",
+        "face": 4,
+        "refs": [
+          "m.skill_reduce_gap_distance"
+        ],
+        "effect_page": 90
+      },
+      {
+        "id": "skill.mobility.5",
+        "face": 5,
+        "refs": [
+          "m.skill_stand_offer"
+        ],
+        "effect_page": 90
+      },
+      {
+        "id": "skill.mobility.6",
+        "face": 6,
+        "refs": [
+          "m.skill_second_move"
+        ],
+        "effect_page": 90
+      }
+    ],
+    "physical": [
+      {
+        "id": "skill.physical.1",
+        "face": 1,
+        "refs": [
+          "m.skill_charge_contact_bonus"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.physical.2",
+        "face": 2,
+        "refs": [
+          "m.skill_heavy_grip"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.physical.3",
+        "face": 3,
+        "refs": [
+          "m.skill_contact_nominated_die"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.physical.4",
+        "face": 4,
+        "refs": [
+          "m.skill_contact_impact"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.physical.5",
+        "face": 5,
+        "refs": [
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.physical.6",
+        "face": 6,
+        "refs": [
+          "m.skill_unarmed_defense"
+        ],
+        "effect_page": 91
+      }
+    ],
+    "contact": [
+      {
+        "id": "skill.contact.1",
+        "face": 1,
+        "refs": [
+          "m.skill_contact_crowd"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.contact.2",
+        "face": 2,
+        "refs": [
+          "m.skill_reply_to_misses"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.contact.3",
+        "face": 3,
+        "refs": [
+          "m.skill_contact_strip_items"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.contact.4",
+        "face": 4,
+        "refs": [
+          "m.skill_contact_deflect"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.contact.5",
+        "face": 5,
+        "refs": [
+          "m.skill_contact_evade_hit"
+        ],
+        "effect_page": 91
+      },
+      {
+        "id": "skill.contact.6",
+        "face": 6,
+        "refs": [
+          "m.skill_repeat_contact"
+        ],
+        "effect_page": 91
+      }
+    ],
+    "concealment": [
+      {
+        "id": "skill.concealment.1",
+        "face": 1,
+        "refs": [
+          "m.skill_rear_strength"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.concealment.2",
+        "face": 2,
+        "refs": [
+          "m.skill_retreat_reflex",
+          "m.skill_custody_escape_bonus"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.concealment.3",
+        "face": 3,
+        "refs": [
+          "m.skill_open_target_penalty"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.concealment.4",
+        "face": 4,
+        "refs": [
+          "m.skill_deferred_deployment"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.concealment.5",
+        "face": 5,
+        "refs": [
+          "m.skill_short_target_only"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.concealment.6",
+        "face": 6,
+        "refs": [
+          "m.skill_interrupt_visible_action"
+        ],
+        "effect_page": 92
+      }
+    ],
+    "resolve": [
+      {
+        "id": "skill.resolve.1",
+        "face": 1,
+        "refs": [
+          "m.skill_charge_extra_die"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.resolve.2",
+        "face": 2,
+        "refs": [
+          "m.skill_long_followup"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.resolve.3",
+        "face": 3,
+        "refs": [
+          "m.skill_charge_gate"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.resolve.4",
+        "face": 4,
+        "refs": [
+          "m.skill_waive_suppression"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.resolve.5",
+        "face": 5,
+        "refs": [
+          "m.skill_reduce_injury_pool"
+        ],
+        "effect_page": 92
+      },
+      {
+        "id": "skill.resolve.6",
+        "face": 6,
+        "refs": [
+          "m.skill_prepare_recovery"
+        ],
+        "effect_page": 92
+      }
+    ],
+    "command": [
+      {
+        "id": "skill.command.1",
+        "face": 1,
+        "refs": [
+          "m.skill_group_capacity"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.command.2",
+        "face": 2,
+        "refs": [
+          "m.skill_composure_rescue"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.command.3",
+        "face": 3,
+        "refs": [
+          "m.skill_side_morale_bonus"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.command.4",
+        "face": 4,
+        "refs": [
+          "m.skill_nearby_experience"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.command.5",
+        "face": 5,
+        "refs": [
+          "m.direct_actions"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.command.6",
+        "face": 6,
+        "refs": [
+          "m.skill_rally_nearby"
+        ],
+        "effect_page": 93
+      }
+    ],
+    "patrol": [
+      {
+        "id": "skill.patrol.1",
+        "face": 1,
+        "refs": [
+          "m.skill_interrupt_charge_shot"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.patrol.2",
+        "face": 2,
+        "refs": [
+          "m.skill_choose_finisher_injury"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.patrol.3",
+        "face": 3,
+        "refs": [
+          "m.signal_arc"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.patrol.4",
+        "face": 4,
+        "refs": [
+          "m.skill_record_restraint"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.patrol.5",
+        "face": 5,
+        "refs": [
+          "m.skill_rank_group_activation"
+        ],
+        "effect_page": 93
+      },
+      {
+        "id": "skill.patrol.6",
+        "face": 6,
+        "refs": [
+          "m.skill_react_after_charge_move"
+        ],
+        "effect_page": 93
+      }
+    ],
+    "momentum": [
+      {
+        "id": "skill.momentum.1",
+        "face": 1,
+        "refs": [
+          "m.skill_contact_minor_repair"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.momentum.2",
+        "face": 2,
+        "refs": [
+          "m.skill_follow_finisher"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.momentum.3",
+        "face": 3,
+        "refs": [
+          "m.skill_engaged_panic"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.momentum.4",
+        "face": 4,
+        "refs": [
+          "m.skill_charge_variable_attacks"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.momentum.5",
+        "face": 5,
+        "refs": [
+          "m.skill_single_contact_strike"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.momentum.6",
+        "face": 6,
+        "refs": [
+          "m.skill_contact_speed_growth"
+        ],
+        "effect_page": 94
+      }
+    ],
+    "logistics": [
+      {
+        "id": "skill.logistics.1",
+        "face": 1,
+        "refs": [
+          "m.skill_aim_reasoning"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.logistics.2",
+        "face": 2,
+        "refs": [
+          "m.skill_bonus_market_duty"
+        ],
+        "effect_page": 94,
+        "scarcity_replaces_refs": [
+          "m.skill_bonus_salvage_duty"
+        ]
+      },
+      {
+        "id": "skill.logistics.3",
+        "face": 3,
+        "refs": [
+          "m.skill_available_member_income"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.logistics.4",
+        "face": 4,
+        "refs": [
+          "m.skill_assist_retry_removal"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.logistics.5",
+        "face": 5,
+        "refs": [
+          "m.skill_supply_retry_nearby"
+        ],
+        "effect_page": 94
+      },
+      {
+        "id": "skill.logistics.6",
+        "face": 6,
+        "refs": [
+          "m.skill_rare_visit_bonus",
+          "m.skill_single_purchase_discount"
+        ],
+        "effect_page": 94,
+        "scarcity_replaces_refs": [
+          "m.skill_salvage_result_adjustment"
+        ]
+      }
+    ],
+    "ranged": [
+      {
+        "id": "skill.ranged.1",
+        "face": 1,
+        "refs": [
+          "m.skill_repeat_shot"
+        ],
+        "effect_page": 95
+      },
+      {
+        "id": "skill.ranged.2",
+        "face": 2,
+        "refs": [
+          "m.skill_paired_sidearms"
+        ],
+        "effect_page": 95
+      },
+      {
+        "id": "skill.ranged.3",
+        "face": 3,
+        "refs": [
+          "m.skill_mobile_shot"
+        ],
+        "effect_page": 95
+      },
+      {
+        "id": "skill.ranged.4",
+        "face": 4,
+        "refs": [
+          "m.skill_ignore_target_priority",
+          "m.skill_first_critical_hit"
+        ],
+        "effect_page": 95
+      },
+      {
+        "id": "skill.ranged.5",
+        "face": 5,
+        "refs": [
+          "m.skill_natural_six_save"
+        ],
+        "effect_page": 95
+      },
+      {
+        "id": "skill.ranged.6",
+        "face": 6,
+        "refs": [
+          "m.skill_cover_accuracy"
+        ],
+        "effect_page": 95
+      }
+    ]
+  }
+}

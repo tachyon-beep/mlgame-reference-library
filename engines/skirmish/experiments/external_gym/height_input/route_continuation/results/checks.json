@@ -1,0 +1,125 @@
+{
+  "snapshot_sha256": "184f60f7ad2930fae061d03e6d7b7a6ae38f85a4907303c39aa685bfcc02db0f",
+  "menu_sha256": "c6939fdaed063fa06559428f8c668c7a5f41238eb1c2cbfa501df00942ae7bf4",
+  "model_provenance": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "numpy_tanh_v1",
+      "model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+      "replica_seed": 516101,
+      "stage": "trained",
+      "file": "actors.json",
+      "key": "516101:trained"
+    },
+    "scale_0": {
+      "id": "scale_0",
+      "label": "Veteran \u00d70",
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    }
+  },
+  "prefix": [
+    "A2 takes aim.",
+    "A2 holds position.",
+    "B1 moves to East stairwell via walk."
+  ],
+  "rng_state_sha256_before_choice": [
+    "629f3608cee5b69637eeaaecede3e46fddf7f54c09a20d81b1d1b2a1ad71d34a",
+    "887990fdee96a812e3b9786752e4f082b36953a348f1823c3686422cb2bf0b36",
+    "207767e838e8297afbbba43e3d76b545e34a87b73c7fde20b95a7a483879931d"
+  ],
+  "east_rng_sha256_after_native_choice": "2584ad6715c1d95e7d888f08ea1ee6ac485099bc5d7de87cec903c39ec376cd6",
+  "choices": [
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "hold",
+        "target": null
+      },
+      "probability": 0.15061681705704139
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "b0"
+      },
+      "probability": 0.14465588851200145
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "east"
+      },
+      "probability": 0.28297324650635414
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "perch"
+      },
+      "probability": 0.23966158811348723
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "aim",
+        "target": null
+      },
+      "probability": 0.1820924598111158
+    }
+  ],
+  "ordinary_fixture": {
+    "outcome": {
+      "outcome": "D",
+      "decisions": 89,
+      "rounds": 18,
+      "reason": "round_limit"
+    },
+    "trace_sha256": "74c4d7974f78c1f1291be3e9a8820c0999cccc102449d81d33293146031ed408"
+  },
+  "native_replay_verification": "Verified 89 decisions from seed 974830023.",
+  "randomized_trace_checks": {
+    "967150000/stairs": {
+      "outcome": {
+        "outcome": "D",
+        "decisions": 98,
+        "rounds": 18,
+        "reason": "round_limit"
+      },
+      "trace_sha256": "6c24e38d02cd3d0e08f2c085c104d64c17d3036e978a8ed67d611ef901552f21"
+    },
+    "967150000/barricade": {
+      "outcome": {
+        "outcome": "D",
+        "decisions": 109,
+        "rounds": 18,
+        "reason": "round_limit"
+      },
+      "trace_sha256": "482147d913706af8bf6829d9d8033a88766dda9e06946a929088706d894bc225"
+    },
+    "967150001/stairs": {
+      "outcome": {
+        "outcome": "D",
+        "decisions": 104,
+        "rounds": 18,
+        "reason": "round_limit"
+      },
+      "trace_sha256": "c08d845aeff5dd6a4a7f740f1da85f09f2d25197e1723d70e6bc923ffca0f764"
+    },
+    "967150001/barricade": {
+      "outcome": {
+        "outcome": "W",
+        "decisions": 119,
+        "rounds": 18,
+        "reason": "elimination"
+      },
+      "trace_sha256": "a3a4c3304225173a310f937e6397a08ac862beab5e94cb025b95a1432877b340"
+    }
+  }
+}

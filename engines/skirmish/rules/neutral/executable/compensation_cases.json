@@ -1,0 +1,572 @@
+[
+  {
+    "rule": "m.compensation_deck_build",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "shuffled": [
+        "m.card_hire_allowance",
+        "m.card_hire_allowance",
+        "m.card_medical_waiver",
+        "m.card_survivor_xp",
+        "m.card_command_credit",
+        "m.card_survivor_income",
+        "m.card_outcome_income",
+        "m.card_start_injury",
+        "m.card_clear_absence",
+        "m.card_first_training",
+        "m.card_market_loan",
+        "m.card_bonus_removal_xp",
+        "m.card_assignee_bounty"
+      ]
+    },
+    "expected": {
+      "deck": [
+        "m.card_hire_allowance",
+        "m.card_hire_allowance",
+        "m.card_medical_waiver",
+        "m.card_survivor_xp",
+        "m.card_command_credit",
+        "m.card_survivor_income",
+        "m.card_outcome_income",
+        "m.card_start_injury",
+        "m.card_clear_absence",
+        "m.card_first_training",
+        "m.card_market_loan",
+        "m.card_bonus_removal_xp",
+        "m.card_assignee_bounty"
+      ]
+    }
+  },
+  {
+    "rule": "m.compensation_draw",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "own_rating": 100,
+      "opposing_rating": 499,
+      "regular_draws": 2,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "ordinary_draws": 2,
+      "compensation_draws": 0
+    }
+  },
+  {
+    "rule": "m.compensation_draw",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "own_rating": 100,
+      "opposing_rating": 500,
+      "regular_draws": 1,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "ordinary_draws": 1,
+      "compensation_draws": 0
+    }
+  },
+  {
+    "rule": "m.compensation_draw",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "own_rating": 100,
+      "opposing_rating": 500,
+      "regular_draws": 2,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "ordinary_draws": 0,
+      "compensation_draws": 1
+    }
+  },
+  {
+    "rule": "m.compensation_draw",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "own_rating": 100,
+      "opposing_rating": 501,
+      "regular_draws": 3,
+      "elect": false
+    },
+    "expected": {
+      "eligible": true,
+      "ordinary_draws": 3,
+      "compensation_draws": 0
+    }
+  },
+  {
+    "rule": "m.card_assignee_bounty",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "enemy_remover": true,
+      "remover_rank": "deputy",
+      "experience_die": 3,
+      "currency_dice": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "experience": 3,
+      "currency": 80
+    }
+  },
+  {
+    "rule": "m.card_assignee_bounty",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "enemy_remover": true,
+      "remover_rank": "line_member",
+      "experience_die": 3,
+      "currency_dice": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "experience": 0,
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.card_bonus_removal_xp",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "enemy_casualties": 3
+    },
+    "expected": {
+      "extra_experience": 3
+    }
+  },
+  {
+    "rule": "m.card_market_loan",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "market_gear": true,
+      "value": 60,
+      "rarity": 10,
+      "price_dice": [
+        1,
+        2,
+        3
+      ],
+      "won": true
+    },
+    "expected": {
+      "limit": 60,
+      "can_equip_this_battle": true,
+      "may_keep": true
+    }
+  },
+  {
+    "rule": "m.card_market_loan",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "market_gear": true,
+      "value": 60,
+      "rarity": 10,
+      "price_dice": [
+        1,
+        2,
+        3
+      ],
+      "won": false
+    },
+    "expected": {
+      "limit": 60,
+      "can_equip_this_battle": true,
+      "may_keep": false
+    }
+  },
+  {
+    "rule": "m.card_market_loan",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "market_gear": true,
+      "value": 61,
+      "rarity": 10,
+      "price_dice": [
+        1,
+        2,
+        3
+      ],
+      "won": true
+    },
+    "expected": {
+      "limit": 60,
+      "can_equip_this_battle": false,
+      "may_keep": false
+    }
+  },
+  {
+    "rule": "m.card_market_loan",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "market_gear": true,
+      "value": 60,
+      "rarity": 11,
+      "price_dice": [
+        1,
+        2,
+        3
+      ],
+      "won": true
+    },
+    "expected": {
+      "limit": 60,
+      "can_equip_this_battle": false,
+      "may_keep": false
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "skill.ranged.4",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [
+        "skill.contact.3",
+        "skill.ranged.4"
+      ],
+      "expires": "battle_end"
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": false,
+      "elect": false
+    },
+    "expected": {
+      "reveal": false
+    }
+  },
+  {
+    "rule": "m.card_clear_absence",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "in_recovery": true,
+      "elect_swap": true
+    },
+    "expected": {
+      "eligible": true,
+      "clear_absence": true,
+      "swap_one_crew_member": true
+    }
+  },
+  {
+    "rule": "m.card_clear_absence",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "in_recovery": true,
+      "elect_swap": false
+    },
+    "expected": {
+      "eligible": true,
+      "clear_absence": true,
+      "swap_one_crew_member": false
+    }
+  },
+  {
+    "rule": "m.card_start_injury",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "opposing": true
+    },
+    "expected": {
+      "minor_injuries_at_start": 1
+    }
+  },
+  {
+    "rule": "m.card_outcome_income",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "casualties": 2,
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 80
+    }
+  },
+  {
+    "rule": "m.card_survivor_income",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "survivors_without_removal": 0,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.card_survivor_income",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "survivors_without_removal": 2,
+      "dice": [
+        2,
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 120
+    }
+  },
+  {
+    "rule": "m.card_command_credit",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "enemy_removed_by_assignee": true,
+      "enemy_rank": "commander"
+    },
+    "expected": {
+      "standing": 6
+    }
+  },
+  {
+    "rule": "m.card_command_credit",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "enemy_removed_by_assignee": true,
+      "enemy_rank": "line_member"
+    },
+    "expected": {
+      "standing": 0
+    }
+  },
+  {
+    "rule": "m.card_survivor_xp",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "removed": false,
+      "succumbed": false,
+      "face": 6
+    },
+    "expected": {
+      "experience": 6
+    }
+  },
+  {
+    "rule": "m.card_survivor_xp",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "removed": false,
+      "succumbed": true,
+      "face": 6
+    },
+    "expected": {
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.card_survivor_xp",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "removed": true,
+      "succumbed": false,
+      "face": 6
+    },
+    "expected": {
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.card_medical_waiver",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "elect": true
+    },
+    "expected": {
+      "fee_waivers": 1,
+      "currency_paid": 0
+    }
+  },
+  {
+    "rule": "m.card_hire_allowance",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "model_available": true,
+      "eligible_contract": true,
+      "value": 200
+    },
+    "expected": {
+      "may_hire": true,
+      "add_before_deployment": true,
+      "fee": 0
+    }
+  },
+  {
+    "rule": "m.card_hire_allowance",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "model_available": true,
+      "eligible_contract": true,
+      "value": 201
+    },
+    "expected": {
+      "may_hire": false,
+      "add_before_deployment": false,
+      "fee": 0
+    }
+  },
+  {
+    "rule": "m.card_hire_allowance",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "model_available": false,
+      "eligible_contract": true,
+      "value": 100
+    },
+    "expected": {
+      "discard": true,
+      "replacement_draws": 1
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "bogus",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "ineligible_skill"
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.ranged.5",
+      "chosen_secondary": "skill.ranged.4",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "ineligible_skill"
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "skill.contact.3",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "contact"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "duplicate_skill"
+    }
+  }
+]

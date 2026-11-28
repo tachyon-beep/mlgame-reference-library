@@ -1,0 +1,1210 @@
+[
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": true
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": false,
+      "ignore_restriction": true
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3.01,
+      "burning_profile": true,
+      "scarce": true
+    },
+    "expected": {
+      "scarce": true,
+      "plentiful": false,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      31,
+      33
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": true,
+      "feature_available": false
+    },
+    "expected": {
+      "scarce": true,
+      "plentiful": false,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": false
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": false,
+      "scarce": true
+    },
+    "expected": {
+      "scarce": true,
+      "plentiful": false,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": false,
+      "scarce": false
+    },
+    "expected": {
+      "unresolved": "whether_second_sentence_includes_nonburning_profiles"
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": false,
+      "scarce": false,
+      "nonburning_receives_plentiful": false
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": false,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": false,
+      "scarce": false,
+      "nonburning_receives_plentiful": true
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 4,
+      "burning_profile": false,
+      "scarce": false,
+      "plentiful": true
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true,
+      "ignore_restriction": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": true,
+      "reload_action": {
+        "profiles": {
+          "A": "restricted_empty"
+        },
+        "selected": "A",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": [
+          4
+        ]
+      }
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": false,
+      "ignore_restriction": true,
+      "reload": {
+        "eligible": true,
+        "slot_cost": 1,
+        "passed": true,
+        "profiles": {
+          "A": "ready"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": true,
+      "reload_action": {
+        "profiles": {
+          "A": "restricted_empty"
+        },
+        "selected": "A",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": [
+          3
+        ]
+      }
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": false,
+      "ignore_restriction": true,
+      "reload": {
+        "eligible": true,
+        "slot_cost": 1,
+        "passed": false,
+        "profiles": {
+          "A": "restricted_empty"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3.01,
+      "burning_profile": true,
+      "scarce": true,
+      "reload_action": {
+        "profiles": {
+          "A": "restricted_empty"
+        },
+        "selected": "A",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": []
+      }
+    },
+    "expected": {
+      "scarce": true,
+      "plentiful": false,
+      "ignore_restriction": false,
+      "reload": {
+        "eligible": false,
+        "slot_cost": 0,
+        "passed": null,
+        "profiles": {
+          "A": "restricted_empty"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": false,
+      "reload_action": {
+        "profiles": {
+          "A": "depleted"
+        },
+        "selected": "A",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": []
+      }
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true,
+      "ignore_restriction": false,
+      "reload": {
+        "eligible": true,
+        "slot_cost": 1,
+        "passed": true,
+        "profiles": {
+          "A": "ready"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_supply",
+    "pages": [
+      33,
+      87,
+      88
+    ],
+    "inputs": {
+      "gap": 3,
+      "burning_profile": true,
+      "scarce": false,
+      "reload_action": {
+        "profiles": {
+          "A": "spent"
+        },
+        "selected": "A",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": []
+      }
+    },
+    "expected": {
+      "scarce": false,
+      "plentiful": true,
+      "ignore_restriction": false,
+      "reload": {
+        "eligible": false,
+        "slot_cost": 0,
+        "passed": null,
+        "profiles": {
+          "A": "spent"
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase"
+    },
+    "expected": {
+      "request": "one_d6_for_this_feature",
+      "required": 6
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "industrial": true
+    },
+    "expected": {
+      "request": "one_d6_for_this_feature",
+      "required": 4
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "industrial": false,
+      "face": 5
+    },
+    "expected": {
+      "triggered": false,
+      "slick": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "industrial": false,
+      "face": 6
+    },
+    "expected": {
+      "triggered": true,
+      "slick": true
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "industrial": true,
+      "face": 3
+    },
+    "expected": {
+      "triggered": false,
+      "slick": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "industrial": true,
+      "face": 4
+    },
+    "expected": {
+      "triggered": true,
+      "slick": true
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "slick": true,
+      "face": 5
+    },
+    "expected": {
+      "triggered": false,
+      "unresolved": "duration_of_preexisting_slick"
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "slick": true,
+      "face": 5,
+      "retain_after_failed_roll": false
+    },
+    "expected": {
+      "triggered": false,
+      "slick": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "slick": true,
+      "face": 5,
+      "retain_after_failed_roll": true
+    },
+    "expected": {
+      "triggered": false,
+      "slick": true
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "end_phase",
+      "feature_available": false,
+      "slick": true
+    },
+    "expected": {
+      "slick": true,
+      "effect_available": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "panel",
+      "panel_triggered": true
+    },
+    "expected": {
+      "slick": true,
+      "triggered": true
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "panel",
+      "panel_triggered": false
+    },
+    "expected": {
+      "slick": false,
+      "triggered": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "crawl",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": false,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3.1,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": true,
+      "slick": false,
+      "minimum_path_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "check_due": true,
+      "request": "reflex_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4,
+      "reflex_die": 4
+    },
+    "expected": {
+      "check": {
+        "total": 4,
+        "threshold": 4,
+        "passed": true,
+        "dice_used": 1
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "move",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_slick",
+    "pages": [
+      31,
+      33,
+      305
+    ],
+    "inputs": {
+      "event": "movement",
+      "action": "charge",
+      "movement_complete": true,
+      "slick": true,
+      "minimum_path_gap": 3,
+      "reflex": 4,
+      "reflex_die": 3
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "posture": "t.suppressed",
+      "engaged": false,
+      "end_gap_from_enemies": 1
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": false,
+      "battle_ongoing": true,
+      "entered_footprint": true
+    },
+    "expected": {
+      "active": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": false,
+      "entered_footprint": true
+    },
+    "expected": {
+      "active": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": false
+    },
+    "expected": {
+      "active": true,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "resolve": [
+        "m.impact_wound",
+        "m.impact_save",
+        "m.impact_damage",
+        "m.burn_condition_apply"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      }
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "request": "wound_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 2
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": false
+          }
+        ]
+      },
+      "request": "burning_d6",
+      "required": 4
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 2,
+      "burning_die": 4
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": false
+          }
+        ]
+      },
+      "condition": {
+        "tested": true,
+        "applied": true,
+        "burning": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 3,
+      "save_die": 4,
+      "burning_die": 3
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": true,
+            "saved": true
+          }
+        ]
+      },
+      "condition": {
+        "tested": true,
+        "applied": false,
+        "burning": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 3,
+      "save_die": 4,
+      "burning_die": 3,
+      "already_burning": true
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": true,
+            "saved": true
+          }
+        ]
+      },
+      "condition": {
+        "tested": true,
+        "applied": false,
+        "burning": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 3,
+      "save_die": 2,
+      "injury_dice": [
+        6
+      ]
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": null,
+            "reserve": 0,
+            "armour_target": 4,
+            "departure": "casualty"
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": true,
+            "saved": false,
+            "removed": true
+          }
+        ]
+      },
+      "condition": {
+        "tested": false,
+        "applied": false,
+        "burning": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85,
+      87
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 2,
+      "coated": true,
+      "burning_die": 1
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": false
+          }
+        ]
+      },
+      "condition": {
+        "tested": true,
+        "applied": false,
+        "burning": false,
+        "clear_coating": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fuel_storage_afterburn",
+    "pages": [
+      37,
+      85,
+      87
+    ],
+    "inputs": {
+      "detonated": true,
+      "battle_ongoing": true,
+      "entered_footprint": true,
+      "recipient": {
+        "id": "A",
+        "resistance": 3,
+        "posture": "t.upright_free",
+        "reserve": 2,
+        "armour_target": 4
+      },
+      "wound_die": 2,
+      "coated": true,
+      "burning_die": 2
+    },
+    "expected": {
+      "active": true,
+      "hits": 1,
+      "profile": {
+        "strength": 5,
+        "penetration": 0,
+        "damage": 2,
+        "burning": true
+      },
+      "impact": {
+        "recipients": [
+          {
+            "id": "A",
+            "resistance": 3,
+            "posture": "t.upright_free",
+            "reserve": 2,
+            "armour_target": 4
+          }
+        ],
+        "hits": [
+          {
+            "target": "A",
+            "wounded": false
+          }
+        ]
+      },
+      "condition": {
+        "tested": true,
+        "applied": true,
+        "burning": true,
+        "clear_coating": true
+      }
+    }
+  }
+]

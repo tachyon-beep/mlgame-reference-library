@@ -1,0 +1,320 @@
+[
+  {
+    "rule": "m.collapse_setup",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "crew_values": [
+        205,
+        100,
+        100
+      ]
+    },
+    "expected": {
+      "chosen_crew_size": 6,
+      "structure_at_centre": true,
+      "resistance": 9,
+      "reserve_points": 10,
+      "chosen_cards_max": [
+        2,
+        2,
+        2
+      ],
+      "optional_random": [
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.structure_damage",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "attack": "ranged",
+      "gap": 12.1,
+      "ranged_attack_hit": true,
+      "reserve": 2,
+      "damage_inflicted": 2
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.structure_damage",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "attack": "ranged",
+      "gap": 12,
+      "ranged_attack_hit": false,
+      "reserve": 2,
+      "damage_inflicted": 4
+    },
+    "expected": {
+      "hit": false,
+      "credit_damage": 0,
+      "reserve": 2,
+      "destroyed": false,
+      "trigger_shock": false
+    }
+  },
+  {
+    "rule": "m.structure_damage",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "attack": "contact",
+      "gap": null,
+      "ranged_attack_hit": null,
+      "reserve": 2,
+      "damage_inflicted": 3
+    },
+    "expected": {
+      "hit": true,
+      "credit_damage": 2,
+      "reserve": 0,
+      "destroyed": true,
+      "trigger_shock": true
+    }
+  },
+  {
+    "rule": "m.structure_shock",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "reflex": 4,
+      "face": 1,
+      "ledge_distance": 1,
+      "modifier": 5
+    },
+    "expected": {
+      "suppressed": true,
+      "hit_strength": 3,
+      "test_fall": true
+    }
+  },
+  {
+    "rule": "m.structure_shock",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "reflex": 4,
+      "face": 3,
+      "ledge_distance": 1.1,
+      "modifier": 0
+    },
+    "expected": {
+      "suppressed": true,
+      "hit_strength": null,
+      "test_fall": false
+    }
+  },
+  {
+    "rule": "m.structure_shock",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "reflex": 4,
+      "face": 4,
+      "ledge_distance": 1,
+      "modifier": 0
+    },
+    "expected": {
+      "suppressed": false,
+      "hit_strength": null,
+      "test_fall": false
+    }
+  },
+  {
+    "rule": "m.collapse_expand",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "destroyed": true,
+      "completed_expansions": 0,
+      "distances": {
+        "x": 6,
+        "y": 6.1
+      },
+      "farthest_board_point": 12
+    },
+    "expected": {
+      "radius": 6,
+      "removed_roll_injury": [
+        "x"
+      ],
+      "full_board_lost": false
+    }
+  },
+  {
+    "rule": "m.collapse_expand",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "destroyed": true,
+      "completed_expansions": 1,
+      "distances": {
+        "x": 6,
+        "y": 6.1
+      },
+      "farthest_board_point": 12
+    },
+    "expected": {
+      "radius": 12,
+      "removed_roll_injury": [
+        "x",
+        "y"
+      ],
+      "full_board_lost": true
+    }
+  },
+  {
+    "rule": "m.collapse_escape",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "destroyed": false,
+      "moved_off_edge": true
+    },
+    "expected": {
+      "escaped": false,
+      "counts_as_casualty": false,
+      "roll_lasting_injury": false
+    }
+  },
+  {
+    "rule": "m.collapse_escape",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "destroyed": true,
+      "moved_off_edge": true
+    },
+    "expected": {
+      "escaped": true,
+      "counts_as_casualty": true,
+      "roll_lasting_injury": false
+    }
+  },
+  {
+    "rule": "m.collapse_victory",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "escapes": [
+        2,
+        1
+      ],
+      "structure_damage": [
+        0,
+        5
+      ]
+    },
+    "expected": {
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.collapse_victory",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "escapes": [
+        1,
+        1,
+        0
+      ],
+      "structure_damage": [
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.collapse_victory",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "escapes": [
+        1,
+        1
+      ],
+      "structure_damage": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.collapse_victory",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "escapes": [
+        0,
+        0
+      ],
+      "structure_damage": [
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.collapse_experience",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "participated": true,
+      "damaged_structure": true,
+      "escaped": true
+    },
+    "expected": {
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.collapse_standing",
+    "pages": [
+      400
+    ],
+    "inputs": {
+      "won": true,
+      "escaped_units": 2,
+      "failed_morale": true,
+      "face": 3
+    },
+    "expected": {
+      "standing": 3
+    }
+  }
+]

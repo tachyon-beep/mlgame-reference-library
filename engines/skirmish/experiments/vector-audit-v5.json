@@ -1,0 +1,107 @@
+{
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.5",
+  "id": "gymnasium_env:Underhive/StandOff-v0",
+  "lanes": [
+    [
+      0,
+      "regular",
+      4
+    ],
+    [
+      1,
+      "veteran",
+      null
+    ],
+    [
+      0,
+      "rookie",
+      null
+    ]
+  ],
+  "ticks_per_vector": 200,
+  "backends": [
+    "SyncVectorEnv",
+    "AsyncVectorEnv (spawn, shared memory)",
+    "AsyncVectorEnv (spawn, pipe observations)"
+  ],
+  "modes": {
+    "NextStep": {
+      "counts": {
+        "learner_steps": 553,
+        "game_events_on_steps": 1186,
+        "bootstrap_live_final_masks": 40,
+        "training_cutoff": 40,
+        "reset_only_transitions": 47,
+        "terminal_empty_masks": 7,
+        "round_limit": 5,
+        "elimination": 2,
+        "terminal_winner_fields": 2
+      },
+      "layouts": [
+        "foundry",
+        "workshop-v1-183",
+        "workshop-v2-512056"
+      ],
+      "trace_sha256": "7e2d04e89d5fc91b933b4432d9ac51c48d21131c349c3ab02b6993396add1b61"
+    },
+    "SameStep": {
+      "counts": {
+        "learner_steps": 600,
+        "game_events_on_steps": 1282,
+        "bootstrap_live_final_masks": 50,
+        "training_cutoff": 50,
+        "final_info_and_obs_checked": 57,
+        "terminal_empty_masks": 7,
+        "round_limit": 5,
+        "elimination": 2,
+        "terminal_winner_fields": 2
+      },
+      "layouts": [
+        "foundry",
+        "workshop-v1-183",
+        "workshop-v2-512056"
+      ],
+      "trace_sha256": "7ce47f2ebe6bbaa1eacf8644368471a640d509a5cf4c175f27892e2a112872ca"
+    },
+    "Disabled": {
+      "counts": {
+        "learner_steps": 600,
+        "game_events_on_steps": 1282,
+        "bootstrap_live_final_masks": 50,
+        "training_cutoff": 50,
+        "explicit_lane_resets": 57,
+        "terminal_empty_masks": 7,
+        "round_limit": 5,
+        "elimination": 2,
+        "terminal_winner_fields": 2
+      },
+      "layouts": [
+        "foundry",
+        "workshop-v1-183",
+        "workshop-v2-512056"
+      ],
+      "trace_sha256": "4a7468821e61759cafa5b841d2d4640f6d83e2b46a9e71372fdbfe93cb412d15"
+    }
+  },
+  "explicit_reset_during_next_step": {
+    "gymnasium_env:Underhive/StandOff-v0": {
+      "shared_memory_true": {
+        "first_post_reset_action_truncated": true,
+        "learner_steps": 1
+      },
+      "shared_memory_false": {
+        "first_post_reset_action_truncated": false,
+        "learner_steps": 0
+      }
+    },
+    "CartPole-v1": {
+      "shared_memory_true": {
+        "first_post_reset_action_truncated": true
+      },
+      "shared_memory_false": {
+        "first_post_reset_action_truncated": false
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "notes": [
+    {
+      "id": "m.panic_escape",
+      "pages": [
+        22
+      ],
+      "source_label": "YAQ",
+      "explanation": "After a successful compulsory escape check, resolve reaction attacks before moving the panicked unit. If those reactions incapacitate it, still use the upright escape distance of 2D6 inches for this move."
+    },
+    {
+      "id": "m.attachment_cover_optic",
+      "pages": [
+        62
+      ],
+      "source_label": "YAQ",
+      "explanation": "The cover adjustment from the fitted optic cannot be combined with the cover adjustment from the corresponding accuracy skill.",
+      "source_heading": "Infra-Sight",
+      "related_source_term": "Trick Shot"
+    },
+    {
+      "id": "m.profile_direct_condition",
+      "pages": [
+        86
+      ],
+      "source_label": "YAQ",
+      "explanation": "Against an inorganic target, such as a door, use the ordinary wound check with the attack profile’s strength in place of the direct-injury check."
+    },
+    {
+      "id": "m.shot_sight",
+      "pages": [
+        11
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Vision Arc",
+      "explanation": "For vertical visibility, the annotation gives the unit a 180-degree span in front of it, extending upward and downward."
+    },
+    {
+      "id": "m.profile_expendable_stock",
+      "pages": [
+        87
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Limited",
+      "explanation": "When the purchased supply type is deleted, subtract its cost from the fighter’s value. Each fighter may carry at most one dose of the same supply type at a time."
+    },
+    {
+      "id": "m.profile_posthit_minor_injury",
+      "pages": [
+        88
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Rad-Phage",
+      "explanation": "Make the additional minor-injury check after resolving the hit, whatever outcome the hit produced."
+    },
+    {
+      "id": "m.area_taper_place",
+      "pages": [
+        89
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Template",
+      "explanation": "The marked interpretation permits this area attack to affect a prone target hidden by cover. Placing the template bypasses ordinary target priority and the cover penalty to hit. Ordinary cover bonuses on protection rolls are a separate step."
+    },
+    {
+      "id": "m.profile_reserve_bypassing_injury",
+      "pages": [
+        89
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Toxin",
+      "explanation": "The note permits an armoured target to save after an incapacitation or removal result; success cancels that result. Reserve points remain intact even if the target is incapacitated. Against an inorganic object such as a door, resolve an ordinary wound check using the profile’s strength. The note’s save timing differs from the ordinary pre-injury procedure on page 47."
+    },
+    {
+      "id": "m.attack_connector",
+      "pages": [
+        21
+      ],
+      "source_heading": "Fire through ductway",
+      "source_label": "YAQ",
+      "explanation": "For a circular area marker choose a fighter within 1 inch of the far opening and centre on it, or choose a board point within that radius. Roll D6: on 5 or 6 the marker stays there; otherwise apply ordinary scatter."
+    },
+    {
+      "id": "m.break_contact",
+      "pages": [
+        22
+      ],
+      "source_heading": "Retreat / Running for cover",
+      "source_label": "YAQ",
+      "explanation": "Resolve the qualifying enemy reactions before moving. If those reactions seriously injure the withdrawing unit, it still moves as upright for this withdrawal. Ordinary voluntary withdrawal permits up to the rolled D6 inches. The separate compulsory escape uses its 2D6-inch upright distance."
+    },
+    {
+      "id": "m.attachment_exclusion",
+      "pages": [
+        62
+      ],
+      "source_label": "YAQ",
+      "source_heading": "YAQ guidance on attachments",
+      "explanation": "The compilation excludes the thrown-blade item and any profile for which an attachment has no benefit or has a negative effect. With multiple profiles, at least one must qualify and ineligible profiles ignore the attachment. Classify a combined ranged item as standard/specialist and a pole-mounted item as contact/standard for this test. Sidearms must qualify under both sidearm and their second class. The six designated standard sidearms are the ordinary and reclaimed repeating models, the high-damage model, the replenishing model, its short repeating variant, and the basic stub model. Other sidearms use the specialist class."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "seed": 878460001,
+  "reference_side": 0,
+  "decision": 33,
+  "legal_actions": 8,
+  "helper": "B1",
+  "helper_station": "east",
+  "patient": "B2",
+  "patient_station": "b1",
+  "candidates": [
+    "East quay"
+  ],
+  "actual": {
+    "fighter": 2,
+    "kind": "shoot",
+    "target": 1
+  },
+  "masses": {
+    "516101_initial": 0.16083858038039162,
+    "516101_trained": 0.04121497775191725,
+    "516103_initial": 0.16276633629548634,
+    "516103_trained": 0.06019613441637012,
+    "516107_initial": 0.17412478852809787,
+    "516107_trained": 0.01142640388262236
+  },
+  "observation_sha256": "132ffcea4f30f7470156fc214f38efc1ad9fe832c19c2d2404c97f3d2870cc01"
+}

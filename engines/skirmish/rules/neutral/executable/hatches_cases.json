@@ -1,0 +1,1374 @@
+[
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "take",
+      "posture": "t.upright_free",
+      "hatch_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "hatch_partial_cover": true
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "take",
+      "posture": "t.upright_engaged",
+      "hatch_gap": 0.5
+    },
+    "expected": {
+      "legal": true,
+      "hatch_partial_cover": true
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "take",
+      "posture": "t.suppressed",
+      "hatch_gap": 0.25
+    },
+    "expected": {
+      "legal": false,
+      "hatch_partial_cover": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "take",
+      "posture": "t.upright_free",
+      "hatch_gap": 1.01
+    },
+    "expected": {
+      "legal": false,
+      "hatch_partial_cover": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "update",
+      "has_cover": true,
+      "moved": true
+    },
+    "expected": {
+      "hatch_partial_cover": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "update",
+      "has_cover": true,
+      "moved": false
+    },
+    "expected": {
+      "hatch_partial_cover": true
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "hatch": "west",
+      "movement_ended": true,
+      "hatch_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "on_board": false,
+      "mark": "west"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "hatch": "west",
+      "movement_ended": true,
+      "hatch_gap": 1.01
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "hatch": "west",
+      "movement_ended": false,
+      "hatch_gap": 0.5
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "hatch": "west",
+      "attack_gap": 3
+    },
+    "expected": {
+      "may_act": false,
+      "hatch_blocks_ranged_targeting": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "hatch": "west",
+      "attack_gap": 3.01
+    },
+    "expected": {
+      "may_act": false,
+      "hatch_blocks_ranged_targeting": true
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "engage",
+      "hatch": "west",
+      "opponent_movement": "charge",
+      "touching_marker": true
+    },
+    "expected": {
+      "engaged_from_hatch": true,
+      "on_board": true,
+      "place_in_contact_with": "engager",
+      "resolve": "normal_contact_combat"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "engage",
+      "hatch": "west",
+      "opponent_movement": "move",
+      "touching_marker": true
+    },
+    "expected": {
+      "engaged_from_hatch": true,
+      "on_board": true,
+      "place_in_contact_with": "engager",
+      "resolve": "normal_contact_combat"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "engage",
+      "hatch": "west",
+      "opponent_movement": "move",
+      "touching_marker": false
+    },
+    "expected": {
+      "engaged_from_hatch": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "engage",
+      "hatch": "west",
+      "opponent_movement": "other",
+      "touching_marker": true
+    },
+    "expected": {
+      "engaged_from_hatch": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": true,
+      "at_marked_hatch": true,
+      "placement": {
+        "nearest_enemy_gap": 1.01,
+        "overlaps_friendly": false,
+        "overlaps_obstacle": false
+      }
+    },
+    "expected": {
+      "legal": true,
+      "on_board": true,
+      "emerge_from": "west"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": false,
+      "at_marked_hatch": true,
+      "placement": {
+        "nearest_enemy_gap": null,
+        "overlaps_friendly": false,
+        "overlaps_obstacle": false
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": true,
+      "at_marked_hatch": false,
+      "placement": {
+        "nearest_enemy_gap": null,
+        "overlaps_friendly": false,
+        "overlaps_obstacle": false
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": true,
+      "at_marked_hatch": true,
+      "placement": {
+        "nearest_enemy_gap": 1,
+        "overlaps_friendly": false,
+        "overlaps_obstacle": false
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": true,
+      "at_marked_hatch": true,
+      "placement": {
+        "nearest_enemy_gap": null,
+        "overlaps_friendly": true,
+        "overlaps_obstacle": false
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_hide",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "emerge",
+      "hatch": "west",
+      "final_phase": true,
+      "at_marked_hatch": true,
+      "placement": {
+        "nearest_enemy_gap": null,
+        "overlaps_friendly": false,
+        "overlaps_obstacle": true
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "round_number": 1,
+      "movement": "ordinary_move_finished",
+      "hatch": "west",
+      "hatch_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "on_board": false,
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "round_number": 1,
+      "movement": "ordinary_move_finished",
+      "hatch": "west",
+      "hatch_gap": 1.01
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "enter",
+      "round_number": 1,
+      "movement": "charge_finished",
+      "hatch": "west",
+      "hatch_gap": 0.5
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 1,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "due_now": false,
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": false,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "due_now": false,
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "valid",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": 1.01,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "close",
+          "hatch": "north",
+          "gap": 0.5,
+          "placement": {
+            "nearest_enemy_gap": 1,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "far",
+          "hatch": "east",
+          "gap": 1.1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_friend",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": true,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_obstacle",
+          "hatch": "east",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "chooser": "controller",
+      "destinations": [
+        "valid"
+      ],
+      "disputed_destinations": []
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "valid",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": 1.01,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "close",
+          "hatch": "north",
+          "gap": 0.5,
+          "placement": {
+            "nearest_enemy_gap": 1,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "far",
+          "hatch": "east",
+          "gap": 1.1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_friend",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": true,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_obstacle",
+          "hatch": "east",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": true
+          }
+        }
+      ],
+      "chosen": "same"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "valid",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": 1.01,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "close",
+          "hatch": "north",
+          "gap": 0.5,
+          "placement": {
+            "nearest_enemy_gap": 1,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "far",
+          "hatch": "east",
+          "gap": 1.1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_friend",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": true,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_obstacle",
+          "hatch": "east",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": true
+          }
+        }
+      ],
+      "chosen": "valid"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "legal": true,
+      "on_board": true,
+      "destination": "valid",
+      "posture": "standing"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        }
+      ]
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "unresolved": "no_legal_exit_supplied"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "request": "opponent_places_or_defers"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "opponent_choice": "defer"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "on_board": false,
+      "journey": {
+        "entry": "west",
+        "due": 3,
+        "retry": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "opponent_choice": "place",
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "valid",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": 1.01,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "close",
+          "hatch": "north",
+          "gap": 0.5,
+          "placement": {
+            "nearest_enemy_gap": 1,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "far",
+          "hatch": "east",
+          "gap": 1.1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_friend",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": true,
+            "overlaps_obstacle": false
+          }
+        },
+        {
+          "id": "over_obstacle",
+          "hatch": "east",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "chooser": "opponent",
+      "destinations": [
+        "same",
+        "valid"
+      ],
+      "disputed_destinations": [
+        "close",
+        "over_friend",
+        "over_obstacle"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "opponent_choice": "place",
+      "exits": [
+        {
+          "id": "same",
+          "hatch": "west",
+          "gap": 0,
+          "placement": {
+            "nearest_enemy_gap": null,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        }
+      ],
+      "chosen": "same"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "legal": true,
+      "on_board": true,
+      "destination": "same",
+      "posture": "unspecified"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 2,
+        "retry": false
+      },
+      "round_number": 2,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "opponent_choice": "place",
+      "exits": [
+        {
+          "id": "close",
+          "hatch": "north",
+          "gap": 0.5,
+          "placement": {
+            "nearest_enemy_gap": 1,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        }
+      ],
+      "chosen": "close"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "unresolved": "failed_check_placement_restrictions"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 3,
+        "retry": true
+      },
+      "round_number": 3,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "due_now": true,
+      "passed": false,
+      "unresolved": "failed_repeat_check"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 3,
+        "retry": true
+      },
+      "round_number": 3,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exits": [
+        {
+          "id": "valid",
+          "hatch": "east",
+          "gap": 1,
+          "placement": {
+            "nearest_enemy_gap": 1.01,
+            "overlaps_friendly": false,
+            "overlaps_obstacle": false
+          }
+        }
+      ],
+      "chosen": "valid"
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "legal": true,
+      "on_board": true,
+      "destination": "valid",
+      "posture": "standing"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_transit",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "stage": "resolve",
+      "journey": {
+        "entry": "west",
+        "due": 3,
+        "retry": true
+      },
+      "round_number": 3,
+      "final_phase": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "decline_retry_return": true
+    },
+    "expected": {
+      "due_now": true,
+      "passed": true,
+      "unresolved": "declining_successful_repeat_placement"
+    }
+  },
+  {
+    "rule": "m.presence_points",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "current_score": 4,
+      "opposing_rank": "commander",
+      "departure": "hatch_journey"
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 4
+    }
+  },
+  {
+    "rule": "m.presence_points",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "current_score": 4,
+      "opposing_rank": "commander",
+      "departure": "hatch_hiding"
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 4
+    }
+  },
+  {
+    "rule": "m.course_hidden_turn",
+    "pages": [
+      361
+    ],
+    "inputs": {
+      "operation": "enter",
+      "state": "hidden",
+      "enemy_distances": [
+        2.99
+      ]
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.course_hidden_turn",
+    "pages": [
+      361
+    ],
+    "inputs": {
+      "operation": "enter",
+      "state": "hidden",
+      "enemy_distances": [
+        3
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "on_board": true,
+      "ready": false,
+      "refresh": "next_round"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0.01,
+      "attacker": "west"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "hatch_between_unit_and_this_attacker"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "east",
+      "angled_between": false
+    },
+    "expected": {
+      "attacker": "east",
+      "can_angle": true,
+      "angled_between": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "attacker_view_or_flat_tile_geometry"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "flat_tile"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "reachable_base_fraction"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "obscured_model_fraction"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "open"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0.4
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "partial"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0.5
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "full"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "flat_tile",
+      "fraction": 0.5
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "partial"
+    }
+  }
+]

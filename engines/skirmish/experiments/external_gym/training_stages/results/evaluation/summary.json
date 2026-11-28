@@ -1,0 +1,108 @@
+{
+  "stages": {
+    "initial": {
+      "games": 4096,
+      "wins": 76,
+      "draws": 3082,
+      "losses": 938,
+      "outright_win_rate": 0.0185546875,
+      "score": 0.394775390625,
+      "by_reference_seat": {
+        "west": {
+          "games": 2048,
+          "wins": 31,
+          "draws": 1522,
+          "losses": 495,
+          "outright_win_rate": 0.01513671875,
+          "score": 0.38671875
+        },
+        "east": {
+          "games": 2048,
+          "wins": 45,
+          "draws": 1560,
+          "losses": 443,
+          "outright_win_rate": 0.02197265625,
+          "score": 0.40283203125
+        }
+      }
+    },
+    "midpoint": {
+      "games": 4096,
+      "wins": 379,
+      "draws": 2937,
+      "losses": 780,
+      "outright_win_rate": 0.092529296875,
+      "score": 0.4510498046875,
+      "by_reference_seat": {
+        "west": {
+          "games": 2048,
+          "wins": 181,
+          "draws": 1426,
+          "losses": 441,
+          "outright_win_rate": 0.08837890625,
+          "score": 0.4365234375
+        },
+        "east": {
+          "games": 2048,
+          "wins": 198,
+          "draws": 1511,
+          "losses": 339,
+          "outright_win_rate": 0.0966796875,
+          "score": 0.465576171875
+        }
+      }
+    },
+    "final": {
+      "games": 4096,
+      "wins": 611,
+      "draws": 2874,
+      "losses": 611,
+      "outright_win_rate": 0.149169921875,
+      "score": 0.5,
+      "by_reference_seat": {
+        "west": {
+          "games": 2048,
+          "wins": 262,
+          "draws": 1437,
+          "losses": 349,
+          "outright_win_rate": 0.1279296875,
+          "score": 0.478759765625
+        },
+        "east": {
+          "games": 2048,
+          "wins": 349,
+          "draws": 1437,
+          "losses": 262,
+          "outright_win_rate": 0.17041015625,
+          "score": 0.521240234375
+        }
+      }
+    }
+  },
+  "adjacent_contrasts": {
+    "midpoint_minus_initial": {
+      "difference": 0.073974609375,
+      "simultaneous_interval": [
+        0.0629852294921875,
+        0.08544921875
+      ]
+    },
+    "final_minus_midpoint": {
+      "difference": 0.056640625,
+      "simultaneous_interval": [
+        0.042236328125,
+        0.071044921875
+      ]
+    }
+  },
+  "both_lower_bounds_above_three_points": true,
+  "verified_mirror_pairs": 2048,
+  "model_sha256": {
+    "initial": "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453",
+    "midpoint": "423f20dd2305b3557ced36fcc8bddca992186e940d043e86ab9b65a44750717f",
+    "final": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+  },
+  "archive_sha256": "2f7f4d84b128ae3470dc28a9de52e903a068cbe3673739ed9fd129328bb6ed56",
+  "protocol_sha256": "45ec174c7706b10808ad73e6d9b0ea0a415197dccf3ad278d8ff8c17b24889bf",
+  "ledger_sha256": "c241913f8007a2d3692852a93ff7eecf65de7b3cf080bd722ce2ee467dac24f7"
+}

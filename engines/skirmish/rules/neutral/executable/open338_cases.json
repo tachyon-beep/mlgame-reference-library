@@ -1,0 +1,1472 @@
+[
+  {
+    "rule": "m.raid_initial_crews",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "chosen_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "shuffled_defenders": [
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "j",
+        "p",
+        "q"
+      ],
+      "count_d3": 3
+    },
+    "expected": {
+      "attacking_crew": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "defending_crew": [
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "j",
+        "p"
+      ],
+      "defender_reserves": [
+        "q"
+      ],
+      "home_side": "defender",
+      "board": "m.terrain_open_board",
+      "deployment": "m.raid_initial_placement"
+    }
+  },
+  {
+    "rule": "m.raid_initial_crews",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "chosen_attackers": [
+        "f",
+        "b"
+      ],
+      "shuffled_defenders": [
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "j",
+        "p",
+        "q"
+      ],
+      "count_d3": 1
+    },
+    "expected": {
+      "attacking_crew": [
+        "f",
+        "b"
+      ],
+      "defending_crew": [
+        "k",
+        "l",
+        "m",
+        "n",
+        "o"
+      ],
+      "defender_reserves": [
+        "j",
+        "p",
+        "q"
+      ],
+      "home_side": "defender",
+      "board": "m.terrain_open_board",
+      "deployment": "m.raid_initial_placement"
+    }
+  },
+  {
+    "rule": "m.raid_roster_cards",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "roster_ratings": [
+        750,
+        750
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 2,
+      "defender_random": 2,
+      "optional_random_max": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_roster_cards",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "roster_ratings": [
+        351,
+        450
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 2,
+      "defender_random": 2,
+      "optional_random_max": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_roster_cards",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "roster_ratings": [
+        500,
+        300
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 2,
+      "defender_random": 2,
+      "optional_random_max": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_roster_cards",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "roster_ratings": [
+        300,
+        499
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 2,
+      "defender_random": 2,
+      "optional_random_max": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_initial_placement",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "defenders_to_containers": {
+        "d1": {
+          "u": 12,
+          "v": 3,
+          "w": 20,
+          "x": 8
+        }
+      },
+      "escape_edge": "west",
+      "attackers_to_edge": {
+        "a1": 6
+      },
+      "other_placement_legal": true
+    },
+    "expected": {
+      "legal": true,
+      "defenders_ok": true,
+      "attackers_ok": true,
+      "escape_edge": "west"
+    }
+  },
+  {
+    "rule": "m.raid_initial_placement",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "defenders_to_containers": {
+        "d1": {
+          "u": 12,
+          "v": 3.1,
+          "w": 20,
+          "x": 8
+        }
+      },
+      "escape_edge": "west",
+      "attackers_to_edge": {
+        "a1": 6
+      },
+      "other_placement_legal": true
+    },
+    "expected": {
+      "legal": false,
+      "defenders_ok": false,
+      "attackers_ok": true,
+      "escape_edge": "west"
+    }
+  },
+  {
+    "rule": "m.raid_initial_placement",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "defenders_to_containers": {
+        "d1": {
+          "u": 12,
+          "v": 2,
+          "w": 20,
+          "x": 8
+        }
+      },
+      "escape_edge": "west",
+      "attackers_to_edge": {
+        "a1": 6.1
+      },
+      "other_placement_legal": true
+    },
+    "expected": {
+      "legal": false,
+      "defenders_ok": true,
+      "attackers_ok": false,
+      "escape_edge": "west"
+    }
+  },
+  {
+    "rule": "m.raid_initial_placement",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "defenders_to_containers": {
+        "d1": {
+          "u": 12,
+          "v": 2.5,
+          "w": 20,
+          "x": 8
+        }
+      },
+      "escape_edge": "west",
+      "attackers_to_edge": {
+        "a1": 5.9
+      },
+      "other_placement_legal": false
+    },
+    "expected": {
+      "legal": false,
+      "defenders_ok": true,
+      "attackers_ok": true,
+      "escape_edge": "west"
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "u",
+      "status": "closed",
+      "edge_distance_in": 1,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": true,
+      "remove_from_board": true
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "v",
+      "status": "opened",
+      "edge_distance_in": 0,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": true,
+      "remove_from_board": true
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "w",
+      "status": "supply",
+      "edge_distance_in": 0.5,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": true,
+      "remove_from_board": true
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "w",
+      "status": "exhausted_supply",
+      "edge_distance_in": 0,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": false,
+      "remove_from_board": false
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "u",
+      "status": "removed",
+      "edge_distance_in": 0,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": false,
+      "remove_from_board": false
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "y",
+      "status": "opened",
+      "edge_distance_in": 0,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": false,
+      "remove_from_board": false
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "x",
+      "status": "closed",
+      "edge_distance_in": 1.01,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "claimed": false,
+      "remove_from_board": false
+    }
+  },
+  {
+    "rule": "m.raid_claim",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "objective_ids": [
+        "u",
+        "v",
+        "w",
+        "x"
+      ],
+      "object_id": "x",
+      "status": "supply",
+      "edge_distance_in": 1,
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "claimed": false,
+      "remove_from_board": false
+    }
+  },
+  {
+    "rule": "m.raid_escape",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "side": "attacker",
+      "posture": "t.incapacitated",
+      "edge_distance_in": 1,
+      "elects_escape": true,
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": true,
+      "counts_as_morale_casualty": true
+    }
+  },
+  {
+    "rule": "m.raid_escape",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "side": "attacker",
+      "posture": "t.upright_engaged",
+      "edge_distance_in": 0.5,
+      "elects_escape": true,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": true,
+      "counts_as_morale_casualty": true
+    }
+  },
+  {
+    "rule": "m.raid_escape",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "side": "attacker",
+      "posture": "t.suppressed",
+      "edge_distance_in": 1,
+      "elects_escape": false,
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": false,
+      "counts_as_morale_casualty": false
+    }
+  },
+  {
+    "rule": "m.raid_escape",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "side": "attacker",
+      "posture": "t.upright_free",
+      "edge_distance_in": 1.001,
+      "elects_escape": true,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "eligible": false,
+      "escaped": false,
+      "counts_as_morale_casualty": false
+    }
+  },
+  {
+    "rule": "m.raid_escape",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "side": "defender",
+      "posture": "t.upright_free",
+      "edge_distance_in": 0,
+      "elects_escape": true,
+      "attacker_failed_morale": false
+    },
+    "expected": {
+      "eligible": false,
+      "escaped": false,
+      "counts_as_morale_casualty": false
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "p",
+        "q"
+      ],
+      "placement_die": 1
+    },
+    "expected": {
+      "entering": [
+        "p"
+      ],
+      "reserve_deck": [
+        "q"
+      ],
+      "placer": "opponent",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 2,
+      "reserve_deck": [
+        "q",
+        "r",
+        "s"
+      ],
+      "placement_die": 2
+    },
+    "expected": {
+      "entering": [
+        "q",
+        "r"
+      ],
+      "reserve_deck": [
+        "s"
+      ],
+      "placer": "opponent",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 3,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 3
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 4,
+      "reserve_deck": [],
+      "placement_die": null
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [],
+      "placer": null,
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "r",
+        "q"
+      ]
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [
+        "q"
+      ],
+      "request": "placement_d6"
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            6.01
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": true
+      }
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            6
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": false,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            7
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": false,
+          "enemy_distances_in": []
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.reserve_deploy",
+    "pages": [
+      327
+    ],
+    "inputs": {
+      "count": 2,
+      "reserve_deck": [
+        "r1",
+        "r2"
+      ],
+      "placement_die": 3,
+      "positions": {
+        "r1": {
+          "edge": "east",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            7
+          ],
+          "enclosed_by_walls": true,
+          "has_traversable_wall_duct": false
+        },
+        "r2": {
+          "edge": "east",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            7
+          ],
+          "enclosed_by_walls": true,
+          "has_traversable_wall_duct": true
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r1",
+        "r2"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r1": false,
+        "r2": true
+      }
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "p",
+        "q"
+      ],
+      "placement_die": 1
+    },
+    "expected": {
+      "entering": [
+        "p"
+      ],
+      "reserve_deck": [
+        "q"
+      ],
+      "placer": "opponent",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 2,
+      "reserve_deck": [
+        "q",
+        "r",
+        "s"
+      ],
+      "placement_die": 2
+    },
+    "expected": {
+      "entering": [
+        "q",
+        "r"
+      ],
+      "reserve_deck": [
+        "s"
+      ],
+      "placer": "opponent",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 3,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 3
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 4,
+      "reserve_deck": [],
+      "placement_die": null
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [],
+      "placer": null,
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "r",
+        "q"
+      ]
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [
+        "q"
+      ],
+      "request": "placement_d6"
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            6.01
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": true
+      }
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            6
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": false,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            7
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.raid_increasing_reserve",
+    "pages": [
+      327,
+      338
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reserve_deck": [
+        "r"
+      ],
+      "placement_die": 6,
+      "positions": {
+        "r": {
+          "edge": "south",
+          "on_edge": true,
+          "otherwise_legal": false,
+          "enemy_distances_in": []
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": {
+        "r": false
+      }
+    }
+  },
+  {
+    "rule": "m.raid_experience",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "participated": true,
+      "attacking_commander": false,
+      "claimed": 0
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.raid_experience",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "claimed": 1
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.raid_experience",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "participated": false,
+      "attacking_commander": true,
+      "claimed": 2
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.raid_experience",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "claimed": 4
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.raid_experience",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "participated": false,
+      "attacking_commander": false,
+      "claimed": 3
+    },
+    "expected": {
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.raid_standing",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "first_meeting": [
+        false,
+        false
+      ],
+      "claimed": 4,
+      "remaining": 0
+    },
+    "expected": {
+      "standing_delta": [
+        4,
+        -2
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_standing",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "first_meeting": [
+        false,
+        true
+      ],
+      "claimed": 0,
+      "remaining": 4
+    },
+    "expected": {
+      "standing_delta": [
+        -2,
+        5
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_standing",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "first_meeting": [
+        true,
+        true
+      ],
+      "claimed": 1,
+      "remaining": 1
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_standing",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "first_meeting": [
+        false,
+        false
+      ],
+      "claimed": 2,
+      "remaining": 2
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.raid_standing",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "first_meeting": [
+        false,
+        false
+      ],
+      "claimed": 1,
+      "remaining": 2,
+      "introduced_containers_remaining": 1
+    },
+    "expected": {
+      "status": "unresolved",
+      "source_question": "defender_standing_for_added_containers",
+      "counting_originals": [
+        1,
+        2
+      ],
+      "counting_all_remaining": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 2
+    }
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "mode": "campaign",
+      "chooser": 0
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 0
+    }
+  },
+  {
+    "rule": "m.raid_result",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        3
+      ],
+      "claimed": 2,
+      "remaining": 2
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.raid_result",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        3
+      ],
+      "claimed": 2,
+      "remaining": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "claimed": 2,
+      "currency_transfer": 0
+    }
+  },
+  {
+    "rule": "m.raid_result",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "claimed": 1,
+      "remaining": 0,
+      "defender_funds": 15,
+      "reward_d3": [
+        3
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 1,
+      "currency_transfer": 15
+    }
+  },
+  {
+    "rule": "m.raid_result",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "claimed": 0,
+      "remaining": 4,
+      "defender_withdrew": true,
+      "claim_remaining": true,
+      "defender_funds": 200,
+      "reward_d3": [
+        3,
+        2,
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 4,
+      "currency_transfer": 90
+    }
+  },
+  {
+    "rule": "m.raid_result",
+    "pages": [
+      338
+    ],
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        2,
+        3
+      ],
+      "claimed": 0,
+      "remaining": 4,
+      "defender_withdrew": true,
+      "claim_remaining": false
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 0,
+      "currency_transfer": 0
+    }
+  }
+]

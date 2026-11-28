@@ -1,0 +1,137 @@
+{
+  "scope": "Independent source review after the initial English inventory and four-family executable integration.",
+  "source_sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+  "terminology_review": {
+    "scope": {
+      "terms": 149,
+      "relationships": 63,
+      "mechanics": 2208,
+      "pdf_pages": 490
+    },
+    "method": "Compared case- and punctuation-normalized word windows from nested record strings and parameter keys with text decoded from the PDF. Reviewed source headings, setting labels and preferred glossary terms separately.",
+    "observed_before_corrections": {
+      "eight_or_more_matching_words": 0,
+      "fields_with_seven_word_match": 48,
+      "mechanics_with_seven_word_match": 47
+    },
+    "assessment": "The seven-word matches were short operational or timing language. The reviewer found no material copied prose or setting fiction. Phrase matching alone cannot establish originality or legal clearance.",
+    "corrected_examples": [
+      "t.ability_effect",
+      "m.skill_reduce_injury_pool",
+      "m.ritual_roster_ability_list",
+      "m.roster_standard_a_profiles",
+      "m.shot_sight",
+      "m.attachment_pack",
+      "m.event_example_roster"
+    ],
+    "changes": "Clarified which controller chooses the injury die, linked the ability-user status rule, and aligned the vocabulary for resolve checks, equipment, supply checks, forward arcs, roster standing and unit identifiers. Existing price-row credits fields retain their numeric unit meaning.",
+    "post_correction_overlap_check": {
+      "normalized_eight_word_windows": 83976,
+      "source_pages": 490,
+      "matching_windows": 0
+    }
+  },
+  "behavior_review": {
+    "source_regression_set": "whole-book-review.json / scope_review / computational_source_comparisons",
+    "probes_replayed": 19,
+    "matching": 19,
+    "coverage": "Historical independent probes span all eight active parts. New focused reviews cover founding, loadouts, hired units and combat skill interactions.",
+    "status": "completed; targeted fixes retested",
+    "combat": {
+      "source_pages": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "corrected": [
+        "Extended movement at the end of contact and optional movement after finishing.",
+        "Apply the defensive injury skill to the actual injury pool in composed attacks.",
+        "Preserve per-hit armour and damage modifiers across recipients in ranged resolution."
+      ],
+      "added_cases": 22,
+      "extra_rejections_checked": 5
+    },
+    "roster": {
+      "ordinary_profiles_compared": 24,
+      "ratings_per_profile": 12,
+      "founding_list_prices_compared": 234,
+      "skill_access_cells_compared": 192,
+      "source_pages": [
+        62,
+        77,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        151,
+        232,
+        233
+      ],
+      "corrected": [
+        "Named recruits exchange only their own issued gear. Attachments and ammunition require an eligible host in their assigned set, in either purchase order.",
+        "Canonical rank IDs work in equipment assignment, valuation, campaign duties and succession."
+      ],
+      "added_cases": 41,
+      "input_boundary": "Anonymous purchase rows accept caller-supplied eligibility. Named rows validate ownership and assignment from the roster."
+    }
+  },
+  "source_index_review": {
+    "page_heading_pairs_checked": 20,
+    "mechanics": 13,
+    "method": "Verified each added lookup heading against the indicated physical PDF page and regenerated the source index."
+  },
+  "verification": {
+    "pages_inventoried": 490,
+    "active_ranges": 86,
+    "historical_ranges": 5,
+    "reference_ranges": 3,
+    "terms": 149,
+    "relationships": 63,
+    "mechanics": 2208,
+    "mechanical_passes": 1884,
+    "mechanical_qualifications": 324,
+    "terminology_passes": 2208,
+    "unaudited": 0,
+    "registered_procedures": 2208,
+    "english_only": 0,
+    "passing_cases": 10712,
+    "tactical_card_rows_checked": 217,
+    "worked_battle": {
+      "rounds": 2,
+      "winner": "A",
+      "points": [
+        10,
+        0
+      ]
+    },
+    "collection_sha256": {
+      "terms.json": "9c9691a4912b3422f78fd6509cfc9f1cdce057bad568d9eb0b96745d15bd2c16",
+      "relationships.json": "1ca3710a4ec67c296852e765f93e07d09da10166d24bca60b54f73c614147ac6",
+      "mechanics.json": "6d2ea9c4ee7289d85e92f0e51735194b05b989289d028b0d87a8ad2295c7c774",
+      "rule-audit.csv": "5b0a8040d2f035e12fc68a1f2c711ef3d602040f810a5fa00731e205c46e3dd2",
+      "coverage.csv": "d4f67086254ad76ab331866f063db97d750e6c02b41772fa9fad100345c01011",
+      "source-index.csv": "bcfc248310508ab0f1bc1e3ce20f8c0bc315311d0d6d9161cbb5fa571584975a"
+    }
+  }
+}

@@ -1,0 +1,424 @@
+[
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 1
+    },
+    "expected": {
+      "code": 11,
+      "encounter": "witnessed_removal",
+      "first_page": 373,
+      "multiplayer": false,
+      "encounter_id": "scenario.witnessed_removal"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 2
+    },
+    "expected": {
+      "code": 12,
+      "encounter": "quick_raid",
+      "first_page": 374,
+      "multiplayer": false,
+      "encounter_id": "scenario.quick_raid"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 3
+    },
+    "expected": {
+      "code": 13,
+      "encounter": "area_clearance",
+      "first_page": 376,
+      "multiplayer": false,
+      "encounter_id": "scenario.area_clearance"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 4
+    },
+    "expected": {
+      "code": 14,
+      "encounter": "bystander_collection",
+      "first_page": 378,
+      "multiplayer": false,
+      "encounter_id": "scenario.bystander_collection"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 5
+    },
+    "expected": {
+      "code": 15,
+      "encounter": "recruitment_contest",
+      "first_page": 380,
+      "multiplayer": false,
+      "encounter_id": "scenario.recruitment_contest"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 1,
+      "units": 6
+    },
+    "expected": {
+      "code": 16,
+      "encounter": "supply_search",
+      "first_page": 382,
+      "multiplayer": false,
+      "encounter_id": "scenario.supply_search"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 1
+    },
+    "expected": {
+      "code": 21,
+      "encounter": "timed_release",
+      "first_page": 383,
+      "multiplayer": false,
+      "encounter_id": "scenario.timed_release"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 2
+    },
+    "expected": {
+      "code": 22,
+      "encounter": "landmark_control",
+      "first_page": 385,
+      "multiplayer": false,
+      "encounter_id": "scenario.landmark_control"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 3
+    },
+    "expected": {
+      "code": 23,
+      "encounter": "corridor_pursuit",
+      "first_page": 386,
+      "multiplayer": false,
+      "encounter_id": "scenario.corridor_pursuit"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 4
+    },
+    "expected": {
+      "code": 24,
+      "encounter": "breach_creation",
+      "first_page": 388,
+      "multiplayer": false,
+      "encounter_id": "scenario.breach_creation"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 5
+    },
+    "expected": {
+      "code": 25,
+      "encounter": "offering_contest",
+      "first_page": 390,
+      "multiplayer": false,
+      "encounter_id": "scenario.offering_contest"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 2,
+      "units": 6
+    },
+    "expected": {
+      "code": 26,
+      "encounter": "close_engagement",
+      "first_page": 391,
+      "multiplayer": false,
+      "encounter_id": "scenario.close_engagement"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 1
+    },
+    "expected": {
+      "code": 31,
+      "encounter": "surrounded_groups",
+      "first_page": 395,
+      "multiplayer": true,
+      "encounter_id": "scenario.surrounded_groups"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 2
+    },
+    "expected": {
+      "code": 32,
+      "encounter": "transferred_host",
+      "first_page": 396,
+      "multiplayer": true,
+      "encounter_id": "scenario.transferred_host"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 3
+    },
+    "expected": {
+      "code": 33,
+      "encounter": "lowest_cost_crew",
+      "first_page": 398,
+      "multiplayer": true,
+      "encounter_id": "scenario.lowest_cost_crew"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 4
+    },
+    "expected": {
+      "code": 34,
+      "encounter": "structure_collapse",
+      "first_page": 400,
+      "multiplayer": true,
+      "encounter_id": "scenario.structure_collapse"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 5
+    },
+    "expected": {
+      "code": 35,
+      "encounter": "advance_units",
+      "first_page": 401,
+      "multiplayer": true,
+      "encounter_id": "scenario.advance_units"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "random",
+      "tens": 3,
+      "units": 6
+    },
+    "expected": {
+      "code": 36,
+      "encounter": "terminal_evacuation",
+      "first_page": 402,
+      "multiplayer": true,
+      "encounter_id": "scenario.terminal_evacuation"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "choice",
+      "either_may_choose_any": false,
+      "selected": "quick_raid"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "choice",
+      "either_may_choose_any": true,
+      "selected": "quick_raid"
+    },
+    "expected": {
+      "code": 12,
+      "encounter": "quick_raid",
+      "first_page": 374,
+      "multiplayer": false,
+      "encounter_id": "scenario.quick_raid"
+    }
+  },
+  {
+    "rule": "m.multiparticipant_setup_option",
+    "pages": [
+      394
+    ],
+    "inputs": {
+      "enabled": true,
+      "stronger": true,
+      "position": "farther_from_objective",
+      "vary_selection": true
+    },
+    "expected": {
+      "position": "farther_from_objective",
+      "crew_method": "random"
+    }
+  },
+  {
+    "rule": "m.multiparticipant_setup_option",
+    "pages": [
+      394
+    ],
+    "inputs": {
+      "enabled": true,
+      "stronger": false,
+      "position": "ordinary",
+      "vary_selection": true
+    },
+    "expected": {
+      "position": "ordinary",
+      "crew_method": "chosen"
+    }
+  },
+  {
+    "rule": "m.multiparticipant_setup_option",
+    "pages": [
+      394
+    ],
+    "inputs": {
+      "enabled": false,
+      "stronger": true,
+      "position": "exposed",
+      "vary_selection": true
+    },
+    "expected": {
+      "position": "ordinary",
+      "crew_method": "ordinary"
+    }
+  },
+  {
+    "rule": "m.campaign_encounter_select",
+    "pages": [
+      372
+    ],
+    "inputs": {
+      "method": "choice",
+      "either_may_choose_any": true,
+      "selected": "scenario.quick_raid"
+    },
+    "expected": {
+      "code": 12,
+      "encounter": "quick_raid",
+      "first_page": 374,
+      "multiplayer": false,
+      "encounter_id": "scenario.quick_raid"
+    }
+  }
+]

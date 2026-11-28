@@ -1,0 +1,782 @@
+[
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "placement",
+      "nominated": false
+    },
+    "expected": {
+      "enabled": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "placement",
+      "at_centre": true,
+      "deployment_gaps": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "available_to": [
+        0,
+        1
+      ],
+      "recommended_position": true
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "placement",
+      "at_centre": false,
+      "deployment_gaps": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "available_to": [
+        0,
+        1
+      ],
+      "recommended_position": true
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "placement",
+      "at_centre": false,
+      "deployment_gaps": [
+        2.5,
+        3
+      ]
+    },
+    "expected": {
+      "available_to": [
+        0,
+        1
+      ],
+      "recommended_position": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36,
+      355
+    ],
+    "inputs": {
+      "stage": "substitution",
+      "scenario": "extraction"
+    },
+    "expected": {
+      "may_replace_subject_of": "m.protected_profile",
+      "unresolved": "how_unit_specific_scenario_rules_apply_to_the_piece"
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36,
+      356
+    ],
+    "inputs": {
+      "stage": "substitution",
+      "scenario": "retrieval"
+    },
+    "expected": {
+      "may_replace_subject_of": "m.injured_search_state",
+      "unresolved": "how_unit_specific_scenario_rules_apply_to_the_piece"
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "drag",
+      "carrier": {
+        "posture": "t.upright_free",
+        "gap": 1,
+        "movement": 4,
+        "segments": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "facing": 90
+      }
+    },
+    "expected": {
+      "legal": true,
+      "move": {
+        "segment_distances": [
+          1,
+          1.5
+        ],
+        "distance": 2.5,
+        "remaining": 0,
+        "reached_destination": false,
+        "facing": 90
+      },
+      "place_in_base_contact_at_move_end": "prize"
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "drag",
+      "carrier": {
+        "posture": "t.suppressed",
+        "gap": 1,
+        "movement": 4,
+        "segments": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "facing": 90
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "drag",
+      "carrier": {
+        "posture": "t.upright_free",
+        "gap": 1.01,
+        "movement": 4,
+        "segments": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "facing": 90
+      }
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "claim",
+      "side": 0,
+      "final_phase": false,
+      "brought_to_own_deployment": true,
+      "claim": true
+    },
+    "expected": {
+      "claimed": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "claim",
+      "side": 0,
+      "final_phase": true,
+      "brought_to_own_deployment": false,
+      "claim": true
+    },
+    "expected": {
+      "claimed": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "claim",
+      "side": 0,
+      "final_phase": true,
+      "brought_to_own_deployment": true,
+      "claim": false
+    },
+    "expected": {
+      "claimed": false
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "claim",
+      "side": 0,
+      "final_phase": true,
+      "brought_to_own_deployment": true,
+      "claim": true,
+      "standing_face": 1,
+      "currency_faces": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "claimed": true,
+      "side": 0,
+      "side_standing_gain": 1,
+      "side_currency_gain": 20
+    }
+  },
+  {
+    "rule": "m.terrain_bonus_delivery",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "stage": "claim",
+      "side": 1,
+      "final_phase": true,
+      "brought_to_own_deployment": true,
+      "claim": true,
+      "standing_face": 6,
+      "currency_faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "claimed": true,
+      "side": 1,
+      "side_standing_gain": 6,
+      "side_currency_gain": 120
+    }
+  },
+  {
+    "rule": "m.terrain_resolve_landmark",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "gap": 6,
+      "opposed": false,
+      "resolve": 7,
+      "faces": [
+        2,
+        3
+      ],
+      "other_roll_modifier": 0
+    },
+    "expected": {
+      "landmark_modifier": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_resolve_landmark",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "gap": 6,
+      "opposed": true,
+      "resolve": 7,
+      "faces": [
+        2,
+        3
+      ],
+      "other_roll_modifier": 0
+    },
+    "expected": {
+      "landmark_modifier": -2,
+      "check": {
+        "total": 3,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_resolve_landmark",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "gap": 6.01,
+      "opposed": false,
+      "resolve": 7,
+      "faces": [
+        2,
+        3
+      ],
+      "other_roll_modifier": 0
+    },
+    "expected": {
+      "landmark_modifier": 0,
+      "check": {
+        "total": 5,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_resolve_landmark",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "gap": 0,
+      "opposed": true,
+      "resolve": 7,
+      "faces": [
+        2,
+        3
+      ],
+      "other_roll_modifier": 4
+    },
+    "expected": {
+      "landmark_modifier": -2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": true,
+      "gap": 1,
+      "available_actions": 2
+    },
+    "expected": {
+      "legal": false,
+      "inert": true
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1.01,
+      "available_actions": 2
+    },
+    "expected": {
+      "legal": false,
+      "inert": false
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 1
+    },
+    "expected": {
+      "legal": false,
+      "inert": false
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 6,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      },
+      "side_standing_gain": 0,
+      "side_currency_gain": 0,
+      "unit_experience_gain": 0
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        3,
+        6
+      ],
+      "reward_band": 1,
+      "reward_face": 1
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 1,
+      "side_currency_gain": 0,
+      "unit_experience_gain": 0
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        5,
+        5
+      ],
+      "reward_band": 2,
+      "reward_face": 6,
+      "bonus_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 8,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 6,
+      "side_currency_gain": 70,
+      "unit_experience_gain": 0
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        3,
+        6
+      ],
+      "reward_band": 3,
+      "reward_face": 6
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 0,
+      "side_currency_gain": 60,
+      "unit_experience_gain": 0
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        6,
+        6
+      ],
+      "reward_band": 4,
+      "reward_face": 1,
+      "bonus_faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 10,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 0,
+      "side_currency_gain": 130,
+      "unit_experience_gain": 0
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        5,
+        5
+      ],
+      "reward_band": 5,
+      "reward_face": 1,
+      "bonus_faces": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 8,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 0,
+      "side_currency_gain": 20,
+      "unit_experience_gain": 1
+    }
+  },
+  {
+    "rule": "m.terrain_single_use_terminal",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "inert": false,
+      "gap": 1,
+      "available_actions": 2,
+      "reasoning": 7,
+      "check_faces": [
+        4,
+        5
+      ],
+      "reward_band": 6,
+      "reward_face": 6
+    },
+    "expected": {
+      "legal": true,
+      "inert": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "side_standing_gain": 0,
+      "side_currency_gain": 0,
+      "unit_experience_gain": 6
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": false,
+      "nearest_by_side": [
+        0.1,
+        null
+      ]
+    },
+    "expected": {
+      "awarded_to": null,
+      "additional_currency": 0
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": true,
+      "nearest_by_side": [
+        null,
+        null
+      ]
+    },
+    "expected": {
+      "awarded_to": null,
+      "additional_currency": 0
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": true,
+      "nearest_by_side": [
+        1.01,
+        1.02
+      ]
+    },
+    "expected": {
+      "awarded_to": null,
+      "additional_currency": 0
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": true,
+      "nearest_by_side": [
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "awarded_to": null,
+      "additional_currency": 0
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": true,
+      "nearest_by_side": [
+        1,
+        1.01
+      ],
+      "currency_face": 6
+    },
+    "expected": {
+      "awarded_to": 0,
+      "additional_currency": 60
+    }
+  },
+  {
+    "rule": "m.terrain_uncontested_salvage",
+    "pages": [
+      36
+    ],
+    "inputs": {
+      "battle_end": true,
+      "nearest_by_side": [
+        null,
+        1
+      ],
+      "currency_face": 1
+    },
+    "expected": {
+      "awarded_to": 1,
+      "additional_currency": 10
+    }
+  }
+]

@@ -1,0 +1,1957 @@
+{
+  "rules_version": 5,
+  "policy_file_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "fixture_count": 768,
+  "families": {
+    "demo": {
+      "games": 384,
+      "round_limit": 218,
+      "elimination": 166,
+      "tail_activity": {
+        "shot_injury": 92,
+        "shots_without_injury": 109,
+        "movement_without_shots": 17,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 3073,
+        "offered_shot": 1348,
+        "shots": 723,
+        "moves": 1115,
+        "aims": 399,
+        "aim_as_last_action": 205,
+        "hits": 244,
+        "recovery_decisions": 159,
+        "recovery_injuries": 154,
+        "shot_injuries": 128,
+        "shot_repeated_serious_injury": 6,
+        "aims_followed_by_shot": 23,
+        "aims_offering_shot": 49,
+        "removals": 38,
+        "recovery_removals": 19,
+        "shot_removals": 19
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 1594,
+          "offered_shot": 611,
+          "shots": 363,
+          "hits": 132,
+          "moves": 633,
+          "aims": 193,
+          "aim_as_last_action": 107,
+          "aims_followed_by_shot": 9,
+          "recovery_decisions": 75,
+          "recovery_injuries": 73,
+          "removals": 16,
+          "recovery_removals": 7,
+          "aims_offering_shot": 15,
+          "shot_injuries": 64,
+          "shot_removals": 9,
+          "shot_repeated_serious_injury": 2
+        },
+        "opponent": {
+          "decisions": 1479,
+          "offered_shot": 737,
+          "shots": 360,
+          "hits": 112,
+          "moves": 482,
+          "aims": 206,
+          "aim_as_last_action": 98,
+          "aims_followed_by_shot": 14,
+          "recovery_decisions": 84,
+          "shot_injuries": 64,
+          "removals": 22,
+          "shot_removals": 10,
+          "shot_repeated_serious_injury": 4,
+          "recovery_injuries": 81,
+          "recovery_removals": 12,
+          "aims_offering_shot": 34
+        }
+      },
+      "tail_recovery": 77,
+      "tail_any_removal": 37,
+      "no_shot_tail": {
+        "games": 17,
+        "ever_lane": 13,
+        "ever_offered_shot": 9,
+        "all_decisions_out_of_range": 2,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 185,
+        "out_of_range": 25,
+        "blocked": 8
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 31,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 70,
+        "1v2": 55,
+        "2v2": 38,
+        "1v1": 55
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 25,
+        "12": 16,
+        "13": 22,
+        "14": 16,
+        "17": 30,
+        "2": 1,
+        "9": 7,
+        "18": 34,
+        "16": 28,
+        "3": 4,
+        "6": 3,
+        "11": 16,
+        "7": 3,
+        "8": 2,
+        "10": 5,
+        "0": 4,
+        "4": 2
+      }
+    },
+    "workshop": {
+      "games": 384,
+      "round_limit": 215,
+      "elimination": 169,
+      "tail_activity": {
+        "shot_injury": 100,
+        "shots_without_injury": 96,
+        "movement_without_shots": 19,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 3075,
+        "shots": 703,
+        "hits": 221,
+        "moves": 1186,
+        "aims": 380,
+        "recovery_decisions": 127,
+        "recovery_injuries": 124,
+        "offered_shot": 1265,
+        "shot_injuries": 132,
+        "aim_as_last_action": 174,
+        "aims_offering_shot": 40,
+        "shot_repeated_serious_injury": 5,
+        "removals": 35,
+        "shot_removals": 16,
+        "recovery_removals": 19,
+        "aims_followed_by_shot": 12
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 1588,
+          "shots": 344,
+          "hits": 122,
+          "moves": 669,
+          "aims": 174,
+          "aim_as_last_action": 85,
+          "aims_followed_by_shot": 9,
+          "recovery_decisions": 45,
+          "recovery_injuries": 45,
+          "removals": 16,
+          "recovery_removals": 6,
+          "offered_shot": 603,
+          "shot_injuries": 76,
+          "shot_removals": 10,
+          "shot_repeated_serious_injury": 2,
+          "aims_offering_shot": 17
+        },
+        "opponent": {
+          "decisions": 1487,
+          "offered_shot": 662,
+          "shots": 359,
+          "hits": 99,
+          "moves": 517,
+          "aims": 206,
+          "aim_as_last_action": 89,
+          "aims_followed_by_shot": 3,
+          "recovery_decisions": 82,
+          "recovery_injuries": 79,
+          "removals": 19,
+          "recovery_removals": 13,
+          "shot_injuries": 56,
+          "shot_removals": 6,
+          "aims_offering_shot": 23,
+          "shot_repeated_serious_injury": 3
+        }
+      },
+      "tail_recovery": 78,
+      "tail_any_removal": 35,
+      "no_shot_tail": {
+        "games": 19,
+        "ever_lane": 13,
+        "ever_offered_shot": 9,
+        "all_decisions_out_of_range": 5,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 183,
+        "out_of_range": 16,
+        "blocked": 16
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 35,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v2": 56,
+        "1v1": 52,
+        "2v1": 73,
+        "2v2": 34
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "18": 41,
+        "15": 20,
+        "16": 23,
+        "8": 4,
+        "9": 9,
+        "17": 36,
+        "5": 5,
+        "13": 13,
+        "7": 4,
+        "11": 6,
+        "14": 16,
+        "12": 18,
+        "10": 8,
+        "6": 4,
+        "3": 2,
+        "2": 1,
+        "4": 4,
+        "0": 1
+      }
+    }
+  },
+  "strata": [
+    {
+      "family": "demo",
+      "tier": "rookie",
+      "reference_side": null,
+      "games": 192,
+      "round_limit": 123,
+      "elimination": 69,
+      "tail_activity": {
+        "shot_injury": 51,
+        "shots_without_injury": 61,
+        "movement_without_shots": 11,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 1834,
+        "offered_shot": 915,
+        "shots": 385,
+        "moves": 727,
+        "aims": 229,
+        "aim_as_last_action": 106,
+        "hits": 138,
+        "aims_followed_by_shot": 23,
+        "aims_offering_shot": 49,
+        "shot_injuries": 77,
+        "recovery_decisions": 91,
+        "removals": 23,
+        "recovery_injuries": 87,
+        "recovery_removals": 11,
+        "shot_removals": 12,
+        "shot_repeated_serious_injury": 4
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 980,
+          "offered_shot": 423,
+          "shots": 252,
+          "hits": 93,
+          "moves": 385,
+          "aims": 110,
+          "aim_as_last_action": 56,
+          "aims_followed_by_shot": 9,
+          "recovery_decisions": 29,
+          "aims_offering_shot": 15,
+          "shot_injuries": 48,
+          "removals": 10,
+          "shot_removals": 7,
+          "recovery_injuries": 27,
+          "recovery_removals": 3,
+          "shot_repeated_serious_injury": 2
+        },
+        "opponent": {
+          "decisions": 854,
+          "offered_shot": 492,
+          "shots": 133,
+          "hits": 45,
+          "moves": 342,
+          "aims": 119,
+          "aim_as_last_action": 50,
+          "aims_followed_by_shot": 14,
+          "recovery_decisions": 62,
+          "aims_offering_shot": 34,
+          "shot_injuries": 29,
+          "removals": 13,
+          "shot_removals": 5,
+          "recovery_injuries": 60,
+          "recovery_removals": 8,
+          "shot_repeated_serious_injury": 2
+        }
+      },
+      "tail_recovery": 42,
+      "tail_any_removal": 22,
+      "no_shot_tail": {
+        "games": 11,
+        "ever_lane": 9,
+        "ever_offered_shot": 8,
+        "all_decisions_out_of_range": 2,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 103,
+        "out_of_range": 17,
+        "blocked": 3
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 14,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 43,
+        "1v2": 25,
+        "2v2": 30,
+        "1v1": 25
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 15,
+        "13": 11,
+        "14": 12,
+        "9": 6,
+        "16": 18,
+        "3": 3,
+        "12": 5,
+        "6": 1,
+        "11": 10,
+        "17": 17,
+        "7": 1,
+        "8": 1,
+        "10": 3,
+        "18": 16,
+        "0": 3,
+        "4": 1
+      }
+    },
+    {
+      "family": "demo",
+      "tier": "rookie",
+      "reference_side": 0,
+      "games": 96,
+      "round_limit": 56,
+      "elimination": 40,
+      "tail_activity": {
+        "shot_injury": 22,
+        "shots_without_injury": 29,
+        "movement_without_shots": 5,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 818,
+        "offered_shot": 401,
+        "shots": 164,
+        "hits": 56,
+        "moves": 340,
+        "aims": 93,
+        "shot_injuries": 31,
+        "aim_as_last_action": 43,
+        "aims_followed_by_shot": 8,
+        "aims_offering_shot": 20,
+        "recovery_decisions": 35,
+        "recovery_injuries": 35,
+        "removals": 9,
+        "recovery_removals": 6,
+        "shot_repeated_serious_injury": 3,
+        "shot_removals": 3
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 454,
+          "offered_shot": 176,
+          "shots": 108,
+          "hits": 36,
+          "moves": 188,
+          "aims": 51,
+          "aim_as_last_action": 31,
+          "aims_followed_by_shot": 3,
+          "recovery_decisions": 9,
+          "shot_injuries": 23,
+          "removals": 5,
+          "shot_removals": 3,
+          "recovery_injuries": 9,
+          "recovery_removals": 2,
+          "shot_repeated_serious_injury": 2,
+          "aims_offering_shot": 3
+        },
+        "opponent": {
+          "decisions": 364,
+          "offered_shot": 225,
+          "shots": 56,
+          "hits": 20,
+          "moves": 152,
+          "aims": 42,
+          "aim_as_last_action": 12,
+          "aims_followed_by_shot": 5,
+          "recovery_decisions": 26,
+          "aims_offering_shot": 17,
+          "shot_injuries": 8,
+          "removals": 4,
+          "shot_removals": 0,
+          "recovery_injuries": 26,
+          "recovery_removals": 4,
+          "shot_repeated_serious_injury": 1
+        }
+      },
+      "tail_recovery": 19,
+      "tail_any_removal": 8,
+      "no_shot_tail": {
+        "games": 5,
+        "ever_lane": 5,
+        "ever_offered_shot": 5,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 47,
+        "out_of_range": 8,
+        "blocked": 1
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 6,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v2": 8,
+        "2v1": 23,
+        "2v2": 10,
+        "1v1": 15
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "13": 6,
+        "16": 9,
+        "12": 2,
+        "15": 9,
+        "11": 3,
+        "17": 5,
+        "9": 3,
+        "10": 2,
+        "14": 6,
+        "18": 8,
+        "0": 1,
+        "4": 1,
+        "3": 1
+      }
+    },
+    {
+      "family": "demo",
+      "tier": "rookie",
+      "reference_side": 1,
+      "games": 96,
+      "round_limit": 67,
+      "elimination": 29,
+      "tail_activity": {
+        "shot_injury": 29,
+        "shots_without_injury": 32,
+        "movement_without_shots": 6,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 1016,
+        "offered_shot": 514,
+        "shots": 221,
+        "moves": 387,
+        "aims": 136,
+        "aim_as_last_action": 63,
+        "hits": 82,
+        "aims_followed_by_shot": 15,
+        "aims_offering_shot": 29,
+        "recovery_decisions": 56,
+        "shot_injuries": 46,
+        "removals": 14,
+        "recovery_injuries": 52,
+        "recovery_removals": 5,
+        "shot_removals": 9,
+        "shot_repeated_serious_injury": 1
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 526,
+          "offered_shot": 247,
+          "shots": 144,
+          "hits": 57,
+          "moves": 197,
+          "aims": 59,
+          "aim_as_last_action": 25,
+          "aims_followed_by_shot": 6,
+          "recovery_decisions": 20,
+          "aims_offering_shot": 12,
+          "shot_injuries": 25,
+          "removals": 5,
+          "shot_removals": 4,
+          "recovery_injuries": 18,
+          "recovery_removals": 1
+        },
+        "opponent": {
+          "decisions": 490,
+          "offered_shot": 267,
+          "shots": 77,
+          "hits": 25,
+          "moves": 190,
+          "aims": 77,
+          "aim_as_last_action": 38,
+          "aims_followed_by_shot": 9,
+          "recovery_decisions": 36,
+          "aims_offering_shot": 17,
+          "recovery_injuries": 34,
+          "removals": 9,
+          "recovery_removals": 4,
+          "shot_injuries": 21,
+          "shot_removals": 5,
+          "shot_repeated_serious_injury": 1
+        }
+      },
+      "tail_recovery": 23,
+      "tail_any_removal": 14,
+      "no_shot_tail": {
+        "games": 6,
+        "ever_lane": 4,
+        "ever_offered_shot": 3,
+        "all_decisions_out_of_range": 2,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 56,
+        "out_of_range": 9,
+        "blocked": 2
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 8,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 20,
+        "2v2": 20,
+        "1v2": 17,
+        "1v1": 10
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 6,
+        "14": 6,
+        "9": 3,
+        "3": 2,
+        "6": 1,
+        "12": 3,
+        "17": 12,
+        "16": 9,
+        "7": 1,
+        "8": 1,
+        "13": 5,
+        "18": 8,
+        "10": 1,
+        "11": 7,
+        "0": 2
+      }
+    },
+    {
+      "family": "demo",
+      "tier": "veteran",
+      "reference_side": null,
+      "games": 192,
+      "round_limit": 95,
+      "elimination": 97,
+      "tail_activity": {
+        "shot_injury": 41,
+        "shots_without_injury": 48,
+        "movement_without_shots": 6,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 1239,
+        "offered_shot": 433,
+        "shots": 338,
+        "moves": 388,
+        "aims": 170,
+        "aim_as_last_action": 99,
+        "hits": 106,
+        "recovery_decisions": 68,
+        "recovery_injuries": 67,
+        "shot_injuries": 51,
+        "shot_repeated_serious_injury": 2,
+        "removals": 15,
+        "shot_removals": 7,
+        "recovery_removals": 8
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 614,
+          "offered_shot": 188,
+          "shots": 111,
+          "hits": 39,
+          "moves": 248,
+          "aims": 83,
+          "aim_as_last_action": 51,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 46,
+          "recovery_injuries": 46,
+          "removals": 6,
+          "recovery_removals": 4,
+          "shot_injuries": 16,
+          "shot_removals": 2
+        },
+        "opponent": {
+          "decisions": 625,
+          "offered_shot": 245,
+          "shots": 227,
+          "hits": 67,
+          "moves": 140,
+          "aims": 87,
+          "aim_as_last_action": 48,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 22,
+          "shot_injuries": 35,
+          "removals": 9,
+          "shot_removals": 5,
+          "shot_repeated_serious_injury": 2,
+          "recovery_injuries": 21,
+          "recovery_removals": 4
+        }
+      },
+      "tail_recovery": 35,
+      "tail_any_removal": 15,
+      "no_shot_tail": {
+        "games": 6,
+        "ever_lane": 4,
+        "ever_offered_shot": 1,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 82,
+        "out_of_range": 8,
+        "blocked": 5
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 17,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 27,
+        "1v2": 30,
+        "1v1": 30,
+        "2v2": 8
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "12": 11,
+        "17": 13,
+        "2": 1,
+        "18": 18,
+        "3": 1,
+        "6": 2,
+        "15": 10,
+        "16": 10,
+        "13": 11,
+        "11": 6,
+        "14": 4,
+        "8": 1,
+        "7": 2,
+        "4": 1,
+        "0": 1,
+        "10": 2,
+        "9": 1
+      }
+    },
+    {
+      "family": "demo",
+      "tier": "veteran",
+      "reference_side": 0,
+      "games": 96,
+      "round_limit": 49,
+      "elimination": 47,
+      "tail_activity": {
+        "shot_injury": 20,
+        "shots_without_injury": 24,
+        "movement_without_shots": 5,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 645,
+        "offered_shot": 219,
+        "shots": 174,
+        "hits": 56,
+        "moves": 206,
+        "aims": 88,
+        "aim_as_last_action": 45,
+        "recovery_decisions": 27,
+        "recovery_injuries": 27,
+        "shot_injuries": 28,
+        "shot_repeated_serious_injury": 2,
+        "removals": 9,
+        "shot_removals": 6,
+        "recovery_removals": 3
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 317,
+          "offered_shot": 104,
+          "shots": 69,
+          "hits": 29,
+          "moves": 122,
+          "aims": 42,
+          "aim_as_last_action": 22,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 15,
+          "recovery_injuries": 15,
+          "removals": 3,
+          "recovery_removals": 1,
+          "shot_injuries": 11,
+          "shot_removals": 2
+        },
+        "opponent": {
+          "decisions": 328,
+          "offered_shot": 115,
+          "shots": 105,
+          "hits": 27,
+          "moves": 84,
+          "aims": 46,
+          "aim_as_last_action": 23,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 12,
+          "shot_injuries": 17,
+          "removals": 6,
+          "shot_removals": 4,
+          "shot_repeated_serious_injury": 2,
+          "recovery_injuries": 12,
+          "recovery_removals": 2
+        }
+      },
+      "tail_recovery": 16,
+      "tail_any_removal": 9,
+      "no_shot_tail": {
+        "games": 5,
+        "ever_lane": 3,
+        "ever_offered_shot": 1,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 44,
+        "out_of_range": 3,
+        "blocked": 2
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 5,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v2": 17,
+        "2v1": 15,
+        "1v1": 14,
+        "2v2": 3
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "17": 8,
+        "18": 8,
+        "3": 1,
+        "6": 1,
+        "15": 5,
+        "13": 7,
+        "14": 2,
+        "12": 4,
+        "8": 1,
+        "11": 4,
+        "7": 2,
+        "16": 4,
+        "4": 1,
+        "9": 1
+      }
+    },
+    {
+      "family": "demo",
+      "tier": "veteran",
+      "reference_side": 1,
+      "games": 96,
+      "round_limit": 46,
+      "elimination": 50,
+      "tail_activity": {
+        "shot_injury": 21,
+        "shots_without_injury": 24,
+        "movement_without_shots": 1,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 594,
+        "offered_shot": 214,
+        "shots": 164,
+        "moves": 182,
+        "aims": 82,
+        "aim_as_last_action": 54,
+        "hits": 50,
+        "recovery_decisions": 41,
+        "recovery_injuries": 40,
+        "shot_injuries": 23,
+        "removals": 6,
+        "recovery_removals": 5,
+        "shot_removals": 1
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 297,
+          "offered_shot": 84,
+          "shots": 42,
+          "hits": 10,
+          "moves": 126,
+          "aims": 41,
+          "aim_as_last_action": 29,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 31,
+          "recovery_injuries": 31,
+          "removals": 3,
+          "recovery_removals": 3,
+          "shot_injuries": 5,
+          "shot_removals": 0
+        },
+        "opponent": {
+          "decisions": 297,
+          "offered_shot": 130,
+          "shots": 122,
+          "hits": 40,
+          "moves": 56,
+          "aims": 41,
+          "aim_as_last_action": 25,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 10,
+          "shot_injuries": 18,
+          "removals": 3,
+          "shot_removals": 1,
+          "recovery_injuries": 9,
+          "recovery_removals": 2
+        }
+      },
+      "tail_recovery": 19,
+      "tail_any_removal": 6,
+      "no_shot_tail": {
+        "games": 1,
+        "ever_lane": 1,
+        "ever_offered_shot": 0,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 38,
+        "blocked": 3,
+        "out_of_range": 5
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 12,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 12,
+        "1v2": 13,
+        "1v1": 16,
+        "2v2": 5
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "12": 7,
+        "2": 1,
+        "18": 10,
+        "17": 5,
+        "16": 6,
+        "13": 4,
+        "15": 5,
+        "11": 2,
+        "14": 2,
+        "0": 1,
+        "10": 2,
+        "6": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "rookie",
+      "reference_side": null,
+      "games": 192,
+      "round_limit": 122,
+      "elimination": 70,
+      "tail_activity": {
+        "shot_injury": 61,
+        "shots_without_injury": 46,
+        "movement_without_shots": 15,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 1828,
+        "shots": 345,
+        "hits": 125,
+        "moves": 767,
+        "aims": 241,
+        "recovery_decisions": 82,
+        "recovery_injuries": 79,
+        "offered_shot": 820,
+        "shot_injuries": 80,
+        "aim_as_last_action": 115,
+        "aims_offering_shot": 37,
+        "shot_repeated_serious_injury": 2,
+        "removals": 20,
+        "shot_removals": 9,
+        "recovery_removals": 11,
+        "aims_followed_by_shot": 12
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 1020,
+          "shots": 243,
+          "hits": 95,
+          "moves": 431,
+          "aims": 118,
+          "aim_as_last_action": 58,
+          "aims_followed_by_shot": 9,
+          "recovery_decisions": 14,
+          "recovery_injuries": 14,
+          "removals": 7,
+          "recovery_removals": 1,
+          "offered_shot": 430,
+          "shot_injuries": 58,
+          "shot_removals": 6,
+          "shot_repeated_serious_injury": 2,
+          "aims_offering_shot": 14
+        },
+        "opponent": {
+          "decisions": 808,
+          "offered_shot": 390,
+          "shots": 102,
+          "hits": 30,
+          "moves": 336,
+          "aims": 123,
+          "aim_as_last_action": 57,
+          "aims_followed_by_shot": 3,
+          "recovery_decisions": 68,
+          "recovery_injuries": 65,
+          "removals": 13,
+          "recovery_removals": 10,
+          "shot_injuries": 22,
+          "shot_removals": 3,
+          "aims_offering_shot": 23
+        }
+      },
+      "tail_recovery": 51,
+      "tail_any_removal": 20,
+      "no_shot_tail": {
+        "games": 15,
+        "ever_lane": 12,
+        "ever_offered_shot": 9,
+        "all_decisions_out_of_range": 2,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 105,
+        "out_of_range": 8,
+        "blocked": 9
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 15,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v2": 19,
+        "2v1": 55,
+        "1v1": 25,
+        "2v2": 23
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "18": 24,
+        "16": 15,
+        "8": 2,
+        "15": 12,
+        "17": 22,
+        "5": 3,
+        "7": 3,
+        "12": 9,
+        "13": 6,
+        "10": 5,
+        "9": 5,
+        "11": 4,
+        "14": 9,
+        "6": 1,
+        "2": 1,
+        "4": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "rookie",
+      "reference_side": 0,
+      "games": 96,
+      "round_limit": 63,
+      "elimination": 33,
+      "tail_activity": {
+        "shot_injury": 31,
+        "shots_without_injury": 24,
+        "movement_without_shots": 8,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 960,
+        "shots": 180,
+        "hits": 62,
+        "moves": 419,
+        "aims": 132,
+        "recovery_decisions": 35,
+        "recovery_injuries": 34,
+        "offered_shot": 426,
+        "shot_injuries": 37,
+        "aim_as_last_action": 66,
+        "aims_offering_shot": 16,
+        "removals": 11,
+        "shot_removals": 6,
+        "aims_followed_by_shot": 6,
+        "recovery_removals": 5,
+        "shot_repeated_serious_injury": 1
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 514,
+          "shots": 119,
+          "hits": 46,
+          "moves": 235,
+          "aims": 56,
+          "aim_as_last_action": 28,
+          "aims_followed_by_shot": 5,
+          "recovery_decisions": 7,
+          "recovery_injuries": 7,
+          "removals": 4,
+          "recovery_removals": 0,
+          "offered_shot": 203,
+          "shot_injuries": 26,
+          "shot_removals": 4,
+          "aims_offering_shot": 5,
+          "shot_repeated_serious_injury": 1
+        },
+        "opponent": {
+          "decisions": 446,
+          "offered_shot": 223,
+          "shots": 61,
+          "hits": 16,
+          "moves": 184,
+          "aims": 76,
+          "aim_as_last_action": 38,
+          "aims_followed_by_shot": 1,
+          "recovery_decisions": 28,
+          "recovery_injuries": 27,
+          "removals": 7,
+          "recovery_removals": 5,
+          "shot_injuries": 11,
+          "shot_removals": 2,
+          "aims_offering_shot": 11
+        }
+      },
+      "tail_recovery": 21,
+      "tail_any_removal": 11,
+      "no_shot_tail": {
+        "games": 8,
+        "ever_lane": 6,
+        "ever_offered_shot": 4,
+        "all_decisions_out_of_range": 2,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 52,
+        "blocked": 6,
+        "out_of_range": 5
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 4,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v2": 13,
+        "2v1": 25,
+        "1v1": 14,
+        "2v2": 11
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "18": 12,
+        "16": 11,
+        "15": 5,
+        "7": 2,
+        "12": 5,
+        "17": 8,
+        "10": 3,
+        "9": 5,
+        "8": 1,
+        "14": 5,
+        "13": 3,
+        "11": 1,
+        "6": 1,
+        "5": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "rookie",
+      "reference_side": 1,
+      "games": 96,
+      "round_limit": 59,
+      "elimination": 37,
+      "tail_activity": {
+        "shot_injury": 30,
+        "shots_without_injury": 22,
+        "movement_without_shots": 7,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 868,
+        "moves": 348,
+        "aims": 109,
+        "aim_as_last_action": 49,
+        "offered_shot": 394,
+        "shots": 165,
+        "hits": 63,
+        "recovery_decisions": 47,
+        "shot_injuries": 43,
+        "shot_repeated_serious_injury": 1,
+        "recovery_injuries": 45,
+        "aims_offering_shot": 21,
+        "removals": 9,
+        "recovery_removals": 6,
+        "aims_followed_by_shot": 6,
+        "shot_removals": 3
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 506,
+          "shots": 124,
+          "hits": 49,
+          "moves": 196,
+          "aims": 62,
+          "aim_as_last_action": 30,
+          "aims_followed_by_shot": 4,
+          "recovery_decisions": 7,
+          "offered_shot": 227,
+          "shot_injuries": 32,
+          "removals": 3,
+          "shot_removals": 2,
+          "shot_repeated_serious_injury": 1,
+          "recovery_injuries": 7,
+          "recovery_removals": 1,
+          "aims_offering_shot": 9
+        },
+        "opponent": {
+          "decisions": 362,
+          "offered_shot": 167,
+          "shots": 41,
+          "hits": 14,
+          "moves": 152,
+          "aims": 47,
+          "aim_as_last_action": 19,
+          "aims_followed_by_shot": 2,
+          "recovery_decisions": 40,
+          "recovery_injuries": 38,
+          "removals": 6,
+          "recovery_removals": 5,
+          "aims_offering_shot": 12,
+          "shot_injuries": 11,
+          "shot_removals": 1
+        }
+      },
+      "tail_recovery": 30,
+      "tail_any_removal": 9,
+      "no_shot_tail": {
+        "games": 7,
+        "ever_lane": 6,
+        "ever_offered_shot": 5,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 53,
+        "out_of_range": 3,
+        "blocked": 3
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 11,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "2v1": 30,
+        "2v2": 12,
+        "1v1": 11,
+        "1v2": 6
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "8": 1,
+        "17": 14,
+        "5": 2,
+        "18": 12,
+        "15": 7,
+        "13": 3,
+        "12": 4,
+        "16": 4,
+        "11": 3,
+        "10": 2,
+        "14": 4,
+        "2": 1,
+        "7": 1,
+        "4": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "veteran",
+      "reference_side": null,
+      "games": 192,
+      "round_limit": 93,
+      "elimination": 99,
+      "tail_activity": {
+        "shot_injury": 39,
+        "shots_without_injury": 50,
+        "movement_without_shots": 4,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 1247,
+        "shots": 358,
+        "hits": 96,
+        "offered_shot": 445,
+        "moves": 419,
+        "aims": 139,
+        "aim_as_last_action": 59,
+        "recovery_decisions": 45,
+        "recovery_injuries": 45,
+        "shot_injuries": 52,
+        "shot_repeated_serious_injury": 3,
+        "removals": 15,
+        "shot_removals": 7,
+        "aims_offering_shot": 3,
+        "recovery_removals": 8
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 568,
+          "shots": 101,
+          "hits": 27,
+          "moves": 238,
+          "aims": 56,
+          "aim_as_last_action": 27,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 31,
+          "offered_shot": 173,
+          "recovery_injuries": 31,
+          "removals": 9,
+          "recovery_removals": 5,
+          "shot_injuries": 18,
+          "shot_removals": 4,
+          "aims_offering_shot": 3
+        },
+        "opponent": {
+          "decisions": 679,
+          "offered_shot": 272,
+          "shots": 257,
+          "hits": 69,
+          "moves": 181,
+          "aims": 83,
+          "aim_as_last_action": 32,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 14,
+          "shot_injuries": 34,
+          "removals": 6,
+          "shot_removals": 3,
+          "shot_repeated_serious_injury": 3,
+          "recovery_injuries": 14,
+          "recovery_removals": 3
+        }
+      },
+      "tail_recovery": 27,
+      "tail_any_removal": 15,
+      "no_shot_tail": {
+        "games": 4,
+        "ever_lane": 1,
+        "ever_offered_shot": 0,
+        "all_decisions_out_of_range": 3,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 78,
+        "blocked": 7,
+        "out_of_range": 8
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 20,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v1": 27,
+        "2v1": 18,
+        "1v2": 37,
+        "2v2": 11
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 8,
+        "9": 4,
+        "13": 7,
+        "11": 2,
+        "14": 7,
+        "12": 9,
+        "17": 14,
+        "18": 17,
+        "10": 3,
+        "6": 3,
+        "3": 2,
+        "16": 8,
+        "8": 2,
+        "4": 3,
+        "5": 2,
+        "0": 1,
+        "7": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "veteran",
+      "reference_side": 0,
+      "games": 96,
+      "round_limit": 49,
+      "elimination": 47,
+      "tail_activity": {
+        "shot_injury": 19,
+        "shots_without_injury": 29,
+        "movement_without_shots": 1,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 681,
+        "shots": 203,
+        "hits": 51,
+        "offered_shot": 251,
+        "moves": 230,
+        "aims": 61,
+        "recovery_decisions": 29,
+        "recovery_injuries": 29,
+        "shot_injuries": 27,
+        "shot_repeated_serious_injury": 1,
+        "aim_as_last_action": 23,
+        "removals": 10,
+        "recovery_removals": 6,
+        "shot_removals": 4
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 323,
+          "shots": 57,
+          "hits": 15,
+          "moves": 127,
+          "aims": 29,
+          "aim_as_last_action": 13,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 19,
+          "offered_shot": 97,
+          "recovery_injuries": 19,
+          "removals": 6,
+          "recovery_removals": 4,
+          "shot_injuries": 10,
+          "shot_removals": 2
+        },
+        "opponent": {
+          "decisions": 358,
+          "offered_shot": 154,
+          "shots": 146,
+          "hits": 36,
+          "moves": 103,
+          "aims": 32,
+          "aim_as_last_action": 10,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 10,
+          "shot_injuries": 17,
+          "removals": 4,
+          "shot_removals": 2,
+          "shot_repeated_serious_injury": 1,
+          "recovery_injuries": 10,
+          "recovery_removals": 2
+        }
+      },
+      "tail_recovery": 17,
+      "tail_any_removal": 10,
+      "no_shot_tail": {
+        "games": 1,
+        "ever_lane": 1,
+        "ever_offered_shot": 0,
+        "all_decisions_out_of_range": 0,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 46,
+        "out_of_range": 1,
+        "blocked": 2
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 13,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v1": 10,
+        "2v1": 13,
+        "2v2": 6,
+        "1v2": 20
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 4,
+        "9": 4,
+        "11": 1,
+        "17": 9,
+        "18": 9,
+        "12": 4,
+        "10": 1,
+        "6": 2,
+        "13": 3,
+        "3": 2,
+        "8": 1,
+        "14": 6,
+        "4": 1,
+        "5": 1,
+        "16": 1
+      }
+    },
+    {
+      "family": "workshop",
+      "tier": "veteran",
+      "reference_side": 1,
+      "games": 96,
+      "round_limit": 44,
+      "elimination": 52,
+      "tail_activity": {
+        "shot_injury": 20,
+        "shots_without_injury": 21,
+        "movement_without_shots": 3,
+        "no_moves_or_shots": 0
+      },
+      "tail_decisions": {
+        "decisions": 566,
+        "shots": 155,
+        "hits": 45,
+        "moves": 189,
+        "aims": 78,
+        "aim_as_last_action": 36,
+        "offered_shot": 194,
+        "recovery_decisions": 16,
+        "recovery_injuries": 16,
+        "shot_injuries": 25,
+        "removals": 5,
+        "shot_removals": 3,
+        "aims_offering_shot": 3,
+        "recovery_removals": 2,
+        "shot_repeated_serious_injury": 2
+      },
+      "tail_by_model": {
+        "reference": {
+          "decisions": 245,
+          "shots": 44,
+          "hits": 12,
+          "moves": 111,
+          "aims": 27,
+          "aim_as_last_action": 14,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 12,
+          "offered_shot": 76,
+          "recovery_injuries": 12,
+          "removals": 3,
+          "recovery_removals": 1,
+          "shot_injuries": 8,
+          "shot_removals": 2,
+          "aims_offering_shot": 3
+        },
+        "opponent": {
+          "decisions": 321,
+          "offered_shot": 118,
+          "shots": 111,
+          "hits": 33,
+          "moves": 78,
+          "aims": 51,
+          "aim_as_last_action": 22,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 4,
+          "shot_injuries": 17,
+          "removals": 2,
+          "shot_removals": 1,
+          "shot_repeated_serious_injury": 2,
+          "recovery_injuries": 4,
+          "recovery_removals": 1
+        }
+      },
+      "tail_recovery": 10,
+      "tail_any_removal": 5,
+      "no_shot_tail": {
+        "games": 3,
+        "ever_lane": 0,
+        "ever_offered_shot": 0,
+        "all_decisions_out_of_range": 3,
+        "all_decisions_blocked": 0
+      },
+      "terminal_geometry": {
+        "lane": 32,
+        "blocked": 5,
+        "out_of_range": 7
+      },
+      "no_reachable_firing_station": 0,
+      "tail_any_equal_tactical_state": 7,
+      "tail_two_consecutive_equal_cycles": 0,
+      "terminal_fighters_reference_vs_opponent": {
+        "1v1": 17,
+        "1v2": 17,
+        "2v2": 5,
+        "2v1": 5
+      },
+      "last_shot_injury_round_zero_means_none": {
+        "15": 4,
+        "13": 4,
+        "14": 1,
+        "12": 5,
+        "17": 5,
+        "18": 8,
+        "11": 1,
+        "16": 7,
+        "10": 2,
+        "8": 1,
+        "0": 1,
+        "6": 1,
+        "5": 1,
+        "4": 2,
+        "7": 1
+      }
+    }
+  ],
+  "by_layout": [
+    {
+      "arena": "demo",
+      "tier": "rookie",
+      "games": 192,
+      "draws": 123,
+      "activity": {
+        "shots_without_injury": 61,
+        "movement_without_shots": 11,
+        "shot_injury": 51
+      }
+    },
+    {
+      "arena": "demo",
+      "tier": "veteran",
+      "games": 192,
+      "draws": 95,
+      "activity": {
+        "shots_without_injury": 48,
+        "shot_injury": 41,
+        "movement_without_shots": 6
+      }
+    },
+    {
+      "arena": "workshop-v1-286100",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 11,
+      "activity": {
+        "shot_injury": 7,
+        "movement_without_shots": 1,
+        "shots_without_injury": 3
+      }
+    },
+    {
+      "arena": "workshop-v1-286100",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 6,
+      "activity": {
+        "shots_without_injury": 6
+      }
+    },
+    {
+      "arena": "workshop-v1-286101",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 12,
+      "activity": {
+        "shots_without_injury": 3,
+        "shot_injury": 6,
+        "movement_without_shots": 3
+      }
+    },
+    {
+      "arena": "workshop-v1-286101",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 6,
+      "activity": {
+        "shots_without_injury": 2,
+        "shot_injury": 4
+      }
+    },
+    {
+      "arena": "workshop-v1-286102",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 11,
+      "activity": {
+        "shot_injury": 6,
+        "shots_without_injury": 3,
+        "movement_without_shots": 2
+      }
+    },
+    {
+      "arena": "workshop-v1-286102",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shots_without_injury": 5,
+        "shot_injury": 3,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286103",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shot_injury": 4,
+        "shots_without_injury": 4,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286103",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shot_injury": 6,
+        "shots_without_injury": 2,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286104",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 8,
+      "activity": {
+        "shots_without_injury": 4,
+        "shot_injury": 3,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286104",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 8,
+      "activity": {
+        "shots_without_injury": 4,
+        "shot_injury": 4
+      }
+    },
+    {
+      "arena": "workshop-v1-286105",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 8,
+      "activity": {
+        "movement_without_shots": 2,
+        "shots_without_injury": 1,
+        "shot_injury": 5
+      }
+    },
+    {
+      "arena": "workshop-v1-286105",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 6,
+      "activity": {
+        "shots_without_injury": 4,
+        "shot_injury": 2
+      }
+    },
+    {
+      "arena": "workshop-v1-286106",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 10,
+      "activity": {
+        "shots_without_injury": 7,
+        "shot_injury": 3
+      }
+    },
+    {
+      "arena": "workshop-v1-286106",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 8,
+      "activity": {
+        "shot_injury": 4,
+        "shots_without_injury": 4
+      }
+    },
+    {
+      "arena": "workshop-v1-286107",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shots_without_injury": 3,
+        "shot_injury": 4,
+        "movement_without_shots": 2
+      }
+    },
+    {
+      "arena": "workshop-v1-286107",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 8,
+      "activity": {
+        "shots_without_injury": 6,
+        "shot_injury": 1,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286108",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 10,
+      "activity": {
+        "shot_injury": 5,
+        "shots_without_injury": 5
+      }
+    },
+    {
+      "arena": "workshop-v1-286108",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 10,
+      "activity": {
+        "shots_without_injury": 5,
+        "shot_injury": 4,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286109",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 11,
+      "activity": {
+        "shot_injury": 8,
+        "shots_without_injury": 2,
+        "movement_without_shots": 1
+      }
+    },
+    {
+      "arena": "workshop-v1-286109",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shot_injury": 4,
+        "shots_without_injury": 5
+      }
+    },
+    {
+      "arena": "workshop-v1-286110",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 12,
+      "activity": {
+        "shot_injury": 5,
+        "shots_without_injury": 5,
+        "movement_without_shots": 2
+      }
+    },
+    {
+      "arena": "workshop-v1-286110",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 5,
+      "activity": {
+        "shot_injury": 2,
+        "shots_without_injury": 3
+      }
+    },
+    {
+      "arena": "workshop-v1-286111",
+      "tier": "rookie",
+      "games": 16,
+      "draws": 11,
+      "activity": {
+        "shots_without_injury": 6,
+        "shot_injury": 5
+      }
+    },
+    {
+      "arena": "workshop-v1-286111",
+      "tier": "veteran",
+      "games": 16,
+      "draws": 9,
+      "activity": {
+        "shots_without_injury": 4,
+        "shot_injury": 5
+      }
+    }
+  ],
+  "examples": {
+    "active": {
+      "arena": "demo",
+      "tier": "veteran",
+      "reference_side": 0,
+      "seed": 287000001,
+      "end": "round_limit",
+      "activity": "shot_injury",
+      "stats": {
+        "reference": {
+          "decisions": 4,
+          "offered_shot": 1,
+          "shots": 1,
+          "hits": 0,
+          "moves": 2,
+          "aims": 0,
+          "aim_as_last_action": 0,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 3,
+          "recovery_injuries": 3,
+          "removals": 0,
+          "recovery_removals": 0
+        },
+        "opponent": {
+          "decisions": 12,
+          "offered_shot": 4,
+          "shots": 4,
+          "hits": 4,
+          "moves": 4,
+          "aims": 3,
+          "aim_as_last_action": 3,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 0,
+          "shot_injuries": 3,
+          "removals": 0,
+          "shot_removals": 0,
+          "shot_repeated_serious_injury": 2
+        }
+      },
+      "totals": {
+        "decisions": 16,
+        "offered_shot": 5,
+        "shots": 5,
+        "hits": 4,
+        "moves": 6,
+        "aims": 3,
+        "aim_as_last_action": 3,
+        "recovery_decisions": 3,
+        "recovery_injuries": 3,
+        "shot_injuries": 3,
+        "shot_repeated_serious_injury": 2
+      },
+      "geo": {
+        "lane": 16
+      },
+      "terminal_geometry": "lane",
+      "structural_lane": true,
+      "revisit": false,
+      "repeated_cycles": false,
+      "final_live": "1v2",
+      "last_shot_injury_round": 17,
+      "tail_first": 104,
+      "final_decision": 122,
+      "injuries": [
+        {
+          "decision": 106,
+          "round": 16,
+          "source": "shot",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        },
+        {
+          "decision": 108,
+          "round": 16,
+          "source": "shot",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        },
+        {
+          "decision": 110,
+          "round": 16,
+          "source": "recovery",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        },
+        {
+          "decision": 112,
+          "round": 17,
+          "source": "shot",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        },
+        {
+          "decision": 116,
+          "round": 17,
+          "source": "recovery",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        },
+        {
+          "decision": 122,
+          "round": 18,
+          "source": "recovery",
+          "result": "serious_injury",
+          "removed": false,
+          "fighter": 0
+        }
+      ]
+    },
+    "quiet": {
+      "arena": "demo",
+      "tier": "veteran",
+      "reference_side": 0,
+      "seed": 287000003,
+      "end": "round_limit",
+      "activity": "movement_without_shots",
+      "stats": {
+        "reference": {
+          "decisions": 5,
+          "shots": 0,
+          "hits": 0,
+          "moves": 3,
+          "aims": 0,
+          "aim_as_last_action": 0,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 0,
+          "offered_shot": 1
+        },
+        "opponent": {
+          "decisions": 6,
+          "shots": 0,
+          "hits": 0,
+          "moves": 4,
+          "aims": 2,
+          "aim_as_last_action": 1,
+          "aims_followed_by_shot": 0,
+          "recovery_decisions": 0
+        }
+      },
+      "totals": {
+        "decisions": 11,
+        "moves": 7,
+        "aims": 2,
+        "aim_as_last_action": 1,
+        "offered_shot": 1
+      },
+      "geo": {
+        "blocked": 4,
+        "out_of_range": 6,
+        "lane": 1
+      },
+      "terminal_geometry": "out_of_range",
+      "structural_lane": true,
+      "revisit": false,
+      "repeated_cycles": false,
+      "final_live": "1v1",
+      "last_shot_injury_round": 3,
+      "tail_first": 63,
+      "final_decision": 73,
+      "injuries": []
+    }
+  }
+}

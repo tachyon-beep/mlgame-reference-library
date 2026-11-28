@@ -1,0 +1,342 @@
+{
+  "rules_version": 5,
+  "arena": "demo",
+  "policy_file_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "tiers": [
+    "rookie",
+    "veteran"
+  ],
+  "first_seed": 269000000,
+  "last_seed": 269000255,
+  "games": 1024,
+  "strata": [
+    {
+      "opponent": "rookie",
+      "reference_side": 0,
+      "role": "opponent",
+      "model": "rookie",
+      "side": 1,
+      "games": 256,
+      "games_with": {
+        "stairs": 167,
+        "ladder": 188,
+        "flat": 256,
+        "hold": 256,
+        "whole_hold": 255,
+        "any_fighter_never_moved": 1,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 22,
+        "stairs_without_ladder": 46,
+        "ladder_without_stairs": 67,
+        "both_stairs_first": 42,
+        "both_ladder_first": 79
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7727022058823529
+    },
+    {
+      "opponent": "rookie",
+      "reference_side": 0,
+      "role": "reference",
+      "model": "reference",
+      "side": 0,
+      "games": 256,
+      "games_with": {
+        "stairs": 201,
+        "ladder": 182,
+        "flat": 256,
+        "hold": 255,
+        "whole_hold": 249,
+        "any_fighter_never_moved": 0,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 13,
+        "stairs_without_ladder": 61,
+        "ladder_without_stairs": 42,
+        "both_stairs_first": 62,
+        "both_ladder_first": 78
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7652267156862745
+    },
+    {
+      "opponent": "rookie",
+      "reference_side": 1,
+      "role": "opponent",
+      "model": "rookie",
+      "side": 0,
+      "games": 256,
+      "games_with": {
+        "stairs": 176,
+        "ladder": 182,
+        "flat": 256,
+        "hold": 256,
+        "whole_hold": 256,
+        "any_fighter_never_moved": 2,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 27,
+        "stairs_without_ladder": 47,
+        "ladder_without_stairs": 53,
+        "both_stairs_first": 49,
+        "both_ladder_first": 80
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7810661764705882
+    },
+    {
+      "opponent": "rookie",
+      "reference_side": 1,
+      "role": "reference",
+      "model": "reference",
+      "side": 1,
+      "games": 256,
+      "games_with": {
+        "stairs": 177,
+        "ladder": 198,
+        "flat": 256,
+        "hold": 256,
+        "whole_hold": 253,
+        "any_fighter_never_moved": 0,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 23,
+        "stairs_without_ladder": 35,
+        "ladder_without_stairs": 56,
+        "both_stairs_first": 47,
+        "both_ladder_first": 95
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7569240196078432
+    },
+    {
+      "opponent": "veteran",
+      "reference_side": 0,
+      "role": "opponent",
+      "model": "veteran",
+      "side": 1,
+      "games": 256,
+      "games_with": {
+        "stairs": 126,
+        "ladder": 156,
+        "flat": 256,
+        "hold": 254,
+        "whole_hold": 235,
+        "any_fighter_never_moved": 0,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 32,
+        "stairs_without_ladder": 68,
+        "ladder_without_stairs": 98,
+        "both_stairs_first": 16,
+        "both_ladder_first": 42
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7393382352941177
+    },
+    {
+      "opponent": "veteran",
+      "reference_side": 0,
+      "role": "reference",
+      "model": "reference",
+      "side": 0,
+      "games": 256,
+      "games_with": {
+        "stairs": 161,
+        "ladder": 179,
+        "flat": 256,
+        "hold": 256,
+        "whole_hold": 250,
+        "any_fighter_never_moved": 0,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 26,
+        "stairs_without_ladder": 51,
+        "ladder_without_stairs": 69,
+        "both_stairs_first": 53,
+        "both_ladder_first": 57
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.7879901960784313
+    },
+    {
+      "opponent": "veteran",
+      "reference_side": 1,
+      "role": "opponent",
+      "model": "veteran",
+      "side": 0,
+      "games": 256,
+      "games_with": {
+        "stairs": 156,
+        "ladder": 117,
+        "flat": 256,
+        "hold": 252,
+        "whole_hold": 221,
+        "any_fighter_never_moved": 0,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 19,
+        "stairs_without_ladder": 120,
+        "ladder_without_stairs": 81,
+        "both_stairs_first": 8,
+        "both_ladder_first": 28
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.6643075980392157
+    },
+    {
+      "opponent": "veteran",
+      "reference_side": 1,
+      "role": "reference",
+      "model": "reference",
+      "side": 1,
+      "games": 256,
+      "games_with": {
+        "stairs": 123,
+        "ladder": 174,
+        "flat": 256,
+        "hold": 255,
+        "whole_hold": 249,
+        "any_fighter_never_moved": 2,
+        "gang_never_moved": 0
+      },
+      "patterns": {
+        "stationary": 0,
+        "flat_only": 40,
+        "stairs_without_ladder": 42,
+        "ladder_without_stairs": 93,
+        "both_stairs_first": 28,
+        "both_ladder_first": 53
+      },
+      "observed_pattern_count": 5,
+      "probability_two_games_differ": 0.764859068627451
+    }
+  ],
+  "same_tier_presenter_pair": {
+    "tier": "veteran",
+    "reference_side": 0,
+    "fighter": 2,
+    "games": [
+      {
+        "seed": 269000061,
+        "decision": 2,
+        "round": 1,
+        "fighter": 2,
+        "route": "stairs",
+        "path": [
+          {
+            "decision": 1,
+            "from": "b0",
+            "to": "stair",
+            "route": "walk"
+          },
+          {
+            "decision": 2,
+            "from": "stair",
+            "to": "perch",
+            "route": "stairs"
+          }
+        ]
+      },
+      {
+        "seed": 269000068,
+        "decision": 2,
+        "round": 1,
+        "fighter": 2,
+        "route": "ladder",
+        "path": [
+          {
+            "decision": 1,
+            "from": "b0",
+            "to": "dock",
+            "route": "walk"
+          },
+          {
+            "decision": 2,
+            "from": "dock",
+            "to": "south",
+            "route": "ladder"
+          }
+        ]
+      }
+    ]
+  },
+  "matched_seed_policy_difference": {
+    "seed": 269000028,
+    "decision": 2,
+    "round": 1,
+    "reference_side": 0,
+    "identical_preceding_events": 1,
+    "initial_priority_rolls": [
+      [
+        3,
+        4
+      ]
+    ],
+    "verified_same_state_mask_and_random_streams": true,
+    "choices": {
+      "rookie": {
+        "action": {
+          "fighter": 3,
+          "kind": "move",
+          "target": "south"
+        },
+        "event": {
+          "round": 1,
+          "kind": "move",
+          "fighter": 3,
+          "target": "south",
+          "from": "dock",
+          "to": "south",
+          "team": 1,
+          "rolls": [],
+          "removed": null,
+          "route": "ladder",
+          "new_round": null,
+          "injuries": [],
+          "text": "B2 moves to East gantry via ladder."
+        },
+        "choice_probability": 0.20794529183942384
+      },
+      "veteran": {
+        "action": {
+          "fighter": 3,
+          "kind": "move",
+          "target": "east"
+        },
+        "event": {
+          "round": 1,
+          "kind": "move",
+          "fighter": 3,
+          "target": "east",
+          "from": "dock",
+          "to": "east",
+          "team": 1,
+          "rolls": [],
+          "removed": null,
+          "route": "walk",
+          "new_round": null,
+          "injuries": [],
+          "text": "B2 moves to East barricade via walk."
+        },
+        "choice_probability": 0.8142389449783607
+      }
+    }
+  },
+  "game_csv_sha256": "fe472b48aa03b1d82e70878782a3827268b85926716196b580aa46eda971388f"
+}

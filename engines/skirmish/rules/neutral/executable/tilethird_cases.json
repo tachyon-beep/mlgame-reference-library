@@ -1,0 +1,1153 @@
+[
+  {
+    "rule": "m.tile_raider_setup",
+    "inputs": {
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "chosen_attackers": [
+        "g",
+        "b",
+        "c",
+        "d",
+        "e",
+        "a"
+      ],
+      "defender_deck": [
+        "v3",
+        "v5",
+        "v2",
+        "v1",
+        "v4",
+        "v6"
+      ],
+      "defender_size_d3": 1
+    },
+    "expected": {
+      "tiles": 6,
+      "attacking_crew": [
+        "g",
+        "b",
+        "c",
+        "d",
+        "e",
+        "a"
+      ],
+      "defending_crew": [
+        "v3",
+        "v5",
+        "v2"
+      ],
+      "defender_reserves": [
+        "v1",
+        "v4",
+        "v6"
+      ],
+      "home_side": "defender",
+      "board_rule": "m.tile_place",
+      "deployment_rule": "m.tile_deploy"
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_setup",
+    "inputs": {
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "chosen_attackers": [
+        "g",
+        "b",
+        "c",
+        "d",
+        "e",
+        "a"
+      ],
+      "defender_deck": [
+        "v3",
+        "v5",
+        "v2",
+        "v1",
+        "v4",
+        "v6"
+      ],
+      "defender_size_d3": 3
+    },
+    "expected": {
+      "tiles": 6,
+      "attacking_crew": [
+        "g",
+        "b",
+        "c",
+        "d",
+        "e",
+        "a"
+      ],
+      "defending_crew": [
+        "v3",
+        "v5",
+        "v2",
+        "v1",
+        "v4"
+      ],
+      "defender_reserves": [
+        "v6"
+      ],
+      "home_side": "defender",
+      "board_rule": "m.tile_place",
+      "deployment_rule": "m.tile_deploy"
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_objective",
+    "inputs": {
+      "die": 1
+    },
+    "expected": {
+      "objective": "rank_bonus",
+      "nominee": null
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_objective",
+    "inputs": {
+      "die": 2
+    },
+    "expected": {
+      "objective": "designated_target",
+      "request": "nominate_after_deployment"
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_objective",
+    "inputs": {
+      "die": 2,
+      "defending_starting_crew": [
+        "v2",
+        "v1"
+      ],
+      "nominee": "v1"
+    },
+    "expected": {
+      "objective": "designated_target",
+      "nominee": "v1"
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_objective",
+    "inputs": {
+      "die": 3
+    },
+    "expected": {
+      "objective": "qualified_exit",
+      "nominee": null
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "casualty",
+      "victim_rank": "commander"
+    },
+    "expected": {
+      "added": 3,
+      "points": 7
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "casualty",
+      "victim_rank": "deputy"
+    },
+    "expected": {
+      "added": 2,
+      "points": 6
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "casualty"
+    },
+    "expected": {
+      "added": 1,
+      "points": 5
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "designated_target",
+      "departure": "casualty",
+      "is_nominee": true
+    },
+    "expected": {
+      "added": 2,
+      "points": 6
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "designated_target",
+      "departure": "casualty",
+      "is_nominee": true,
+      "finishing_action": true
+    },
+    "expected": {
+      "added": 3,
+      "points": 7
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "designated_target",
+      "departure": "casualty",
+      "is_nominee": false,
+      "finishing_action": true
+    },
+    "expected": {
+      "added": 1,
+      "points": 5
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "qualified_exit",
+      "departure": "casualty",
+      "victim_rank": "commander"
+    },
+    "expected": {
+      "added": 1,
+      "points": 5
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "casualty",
+      "victim_rank": "commander",
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "added": 0,
+      "points": 4
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "defender",
+      "objective": "rank_bonus",
+      "departure": "casualty",
+      "victim_rank": "commander",
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "added": 1,
+      "points": 5
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "defender",
+      "objective": "qualified_exit",
+      "departure": "qualified_exit",
+      "counts_as_scenario_casualty": true
+    },
+    "expected": {
+      "added": 0,
+      "points": 4
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "flight",
+      "counts_as_scenario_casualty": true,
+      "victim_rank": "deputy"
+    },
+    "expected": {
+      "added": 2,
+      "points": 6
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_casualty_points",
+    "inputs": {
+      "points": 4,
+      "scorer": "attacker",
+      "objective": "rank_bonus",
+      "departure": "other"
+    },
+    "expected": {
+      "added": 0,
+      "points": 4
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": true,
+      "departed": true,
+      "added": 1,
+      "counts_as_casualty_for_side_morale": true
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": true,
+      "inflicted_severe_injury": false,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": true,
+      "departed": true,
+      "added": 1,
+      "counts_as_casualty_for_side_morale": true
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": false,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": false,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": false
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": true,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1.01,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": false,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": false,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": false,
+      "eligible": false,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true,
+      "attacker_failed_morale": true
+    },
+    "expected": {
+      "qualified": true,
+      "eligible": true,
+      "departed": true,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": true
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "qualified_exit",
+      "is_attacker": false,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": false,
+      "eligible": false,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_raider_qualified_exit",
+    "inputs": {
+      "objective": "rank_bonus",
+      "is_attacker": true,
+      "previously_qualified": false,
+      "inflicted_severe_injury": true,
+      "at_action_end": true,
+      "short_edge_distance_in": 1,
+      "take_exit": true
+    },
+    "expected": {
+      "qualified": false,
+      "eligible": false,
+      "departed": false,
+      "added": 0,
+      "counts_as_casualty_for_side_morale": false
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reserves",
+    "inputs": {
+      "reserve_deck": [
+        "x",
+        "y",
+        "z"
+      ],
+      "count_d3": 2
+    },
+    "expected": {
+      "entering": [
+        "x",
+        "y"
+      ],
+      "reserve_deck": [
+        "z"
+      ],
+      "placer": "defender"
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reserves",
+    "inputs": {
+      "reserve_deck": [
+        "y"
+      ],
+      "count_d3": 3
+    },
+    "expected": {
+      "entering": [
+        "y"
+      ],
+      "reserve_deck": [],
+      "placer": "defender"
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reserves",
+    "inputs": {
+      "reserve_deck": [],
+      "count_d3": 1
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [],
+      "placer": "defender"
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reentry",
+    "inputs": {
+      "edge_distance_in": 1,
+      "attacker_distances_in": [
+        12.01
+      ],
+      "otherwise_legal": true
+    },
+    "expected": {
+      "legal": true
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reentry",
+    "inputs": {
+      "edge_distance_in": 1,
+      "attacker_distances_in": [
+        12,
+        13
+      ],
+      "otherwise_legal": true
+    },
+    "expected": {
+      "legal": false
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reentry",
+    "inputs": {
+      "edge_distance_in": 1.01,
+      "attacker_distances_in": [
+        14
+      ],
+      "otherwise_legal": true
+    },
+    "expected": {
+      "legal": false
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reentry",
+    "inputs": {
+      "edge_distance_in": 0,
+      "attacker_distances_in": [],
+      "otherwise_legal": true
+    },
+    "expected": {
+      "legal": true
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.tile_defender_reentry",
+    "inputs": {
+      "edge_distance_in": 0,
+      "attacker_distances_in": [
+        12.5
+      ],
+      "otherwise_legal": false
+    },
+    "expected": {
+      "legal": false
+    },
+    "pages": [
+      327,
+      333,
+      334
+    ]
+  },
+  {
+    "rule": "m.defender_withdraw_override",
+    "inputs": {
+      "encounter": "raider",
+      "elect_withdrawal": false
+    },
+    "expected": {
+      "ordinary_test": "automatic_pass",
+      "voluntary_failure": false,
+      "dice_used": 0
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.defender_withdraw_override",
+    "inputs": {
+      "encounter": "raider",
+      "elect_withdrawal": true
+    },
+    "expected": {
+      "ordinary_test": "automatic_pass",
+      "voluntary_failure": true,
+      "dice_used": 0
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.defender_withdraw_override",
+    "inputs": {
+      "encounter": "moving_objective",
+      "elect_withdrawal": false
+    },
+    "expected": {
+      "ordinary_test": "exempt",
+      "voluntary_failure": false,
+      "dice_used": 0
+    },
+    "pages": [
+      350
+    ]
+  },
+  {
+    "rule": "m.defender_withdraw_override",
+    "inputs": {
+      "encounter": "moving_objective",
+      "elect_withdrawal": true
+    },
+    "expected": {
+      "ordinary_test": "exempt",
+      "voluntary_failure": true,
+      "dice_used": 0
+    },
+    "pages": [
+      350
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "campaign",
+      "chooser": 1
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 2
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "inputs": {
+      "crew_values": [
+        305,
+        192
+      ],
+      "scenario": "variable_objective"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ],
+      "chosen_pool": "eligible"
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        1,
+        0
+      ],
+      "points": [
+        4,
+        4
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null,
+      "points": [
+        4,
+        4
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "points": [
+        4,
+        7
+      ],
+      "bonus_d3": 3
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "points": [
+        7,
+        7
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "points": [
+        9,
+        4
+      ],
+      "bonus_d3": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "points": [
+        9,
+        6
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "points": [
+        9,
+        4
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "status": "unresolved",
+      "winner": null,
+      "unresolved": "bonus_recipient",
+      "points": [
+        9,
+        4
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "inputs": {
+      "points": [
+        7,
+        4
+      ],
+      "scenario": "raider",
+      "dice": [
+        [
+          6
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        60,
+        10
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "inputs": {
+      "points": [
+        4,
+        9
+      ],
+      "scenario": "raider",
+      "dice": [
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        15,
+        10
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "inputs": {
+      "points": [
+        6,
+        6
+      ],
+      "scenario": "raider",
+      "dice": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        20,
+        30
+      ]
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 5,
+      "participated": false,
+      "commander": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "inputs": {
+      "own_points": 3,
+      "opposing_points": 3,
+      "participated": true,
+      "commander": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "inputs": {
+      "own_points": 4,
+      "opposing_points": 3,
+      "participated": true,
+      "commander": true
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "inputs": {
+      "own_points": 2,
+      "opposing_points": 1,
+      "participated": false,
+      "commander": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 4,
+      "first_meeting": true,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": 2
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "inputs": {
+      "own_points": 4,
+      "opposing_points": 4,
+      "first_meeting": true,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "standing_delta": 1
+    },
+    "pages": [
+      333
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "inputs": {
+      "own_points": 1,
+      "opposing_points": 6,
+      "first_meeting": false,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": -1
+    },
+    "pages": [
+      333
+    ]
+  }
+]

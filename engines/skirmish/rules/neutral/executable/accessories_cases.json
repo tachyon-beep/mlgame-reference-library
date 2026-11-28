@@ -1,0 +1,415 @@
+[
+  {
+    "rule": "m.attachment_aim_bonus",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "heavy",
+      "aimed": true
+    },
+    "expected": {
+      "aim_modifier": 2
+    }
+  },
+  {
+    "rule": "m.attachment_aim_bonus",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "sidearm",
+      "aimed": true
+    },
+    "expected": {
+      "aim_modifier": 1
+    }
+  },
+  {
+    "rule": "m.attachment_cost_reduction",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "heavy",
+      "ordinary_cost": 2
+    },
+    "expected": {
+      "action_cost": 1,
+      "action_class": "t.once_action"
+    }
+  },
+  {
+    "rule": "m.attachment_cover_optic",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "cover": "open",
+      "darkness": true
+    },
+    "expected": {
+      "eligible": true,
+      "cover_modifier": 0,
+      "can_target_through_smoke": true,
+      "darkness_detection_inches": 12
+    }
+  },
+  {
+    "rule": "m.attachment_cover_optic",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "cover": "partial",
+      "darkness": true
+    },
+    "expected": {
+      "eligible": true,
+      "cover_modifier": 0,
+      "can_target_through_smoke": true,
+      "darkness_detection_inches": 12
+    }
+  },
+  {
+    "rule": "m.attachment_cover_optic",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "cover": "full",
+      "darkness": true
+    },
+    "expected": {
+      "eligible": true,
+      "cover_modifier": -1,
+      "can_target_through_smoke": true,
+      "darkness_detection_inches": 12
+    }
+  },
+  {
+    "rule": "m.attachment_cover_optic",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "heavy",
+      "cover": "open",
+      "rapid": true
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "rifle",
+      "row": 50,
+      "host_class": "basic",
+      "installed_rows": [
+        52
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": true,
+      "may_attach": false,
+      "assigned_host": null
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "rifle",
+      "row": 50,
+      "host_class": "basic",
+      "installed_rows": [
+        51
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true,
+      "assigned_host": "rifle"
+    }
+  },
+  {
+    "rule": "m.attachment_pack",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_profile": "m.profile_catalogue_long_easy_supply"
+    },
+    "expected": {
+      "eligible": true,
+      "strength": 4,
+      "penetration": -1,
+      "supply_target": 4,
+      "automatic_reload": false
+    }
+  },
+  {
+    "rule": "m.attachment_pack",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_profile": "m.profile_catalogue_mid_easy_supply_repeat"
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.attachment_quiet",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic"
+    },
+    "expected": {
+      "gain_silent": true
+    }
+  },
+  {
+    "rule": "m.attachment_range_substitute",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "band": "long",
+      "aimed": true,
+      "short_modifier": 1,
+      "long_modifier": -1
+    },
+    "expected": {
+      "in_range": true,
+      "accuracy_modifier": 1
+    }
+  },
+  {
+    "rule": "m.attachment_range_substitute",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "band": "long",
+      "aimed": false,
+      "short_modifier": 1,
+      "long_modifier": -1
+    },
+    "expected": {
+      "in_range": true,
+      "accuracy_modifier": -1
+    }
+  },
+  {
+    "rule": "m.attachment_range_substitute",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "basic",
+      "band": "outside",
+      "aimed": true,
+      "short_modifier": 1,
+      "long_modifier": -1
+    },
+    "expected": {
+      "in_range": false
+    }
+  },
+  {
+    "rule": "m.attachment_short_bonus",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "special",
+      "short_modifier": -1
+    },
+    "expected": {
+      "short_modifier": 0
+    }
+  },
+  {
+    "rule": "m.attachment_short_bonus",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "special",
+      "short_modifier": 0
+    },
+    "expected": {
+      "short_modifier": 1
+    }
+  },
+  {
+    "rule": "m.attachment_short_bonus",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host_class": "special",
+      "short_modifier": 1
+    },
+    "expected": {
+      "short_modifier": 2
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "h",
+      "row": 48,
+      "host_class": "sidearm",
+      "host_profile": "m.profile_catalogue_high_damage",
+      "community_profiles": {
+        "base": {
+          "class": "sidearm",
+          "beneficial": true
+        }
+      },
+      "selected_mode": "base"
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true,
+      "eligible_modes": [
+        "base"
+      ],
+      "applies_to_selected_mode": true,
+      "assigned_host": "h"
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "h",
+      "row": 48,
+      "host_class": "sidearm",
+      "host_profile": "m.profile_catalogue_injection",
+      "community_profiles": {
+        "base": {
+          "class": "sidearm",
+          "beneficial": true
+        }
+      },
+      "selected_mode": "base"
+    },
+    "expected": {
+      "compatible_host": false,
+      "exclusive_conflict": false,
+      "may_attach": false,
+      "eligible_modes": [],
+      "applies_to_selected_mode": false,
+      "assigned_host": null
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "h",
+      "row": 48,
+      "host_class": "basic",
+      "host_profile": "m.profile_catalogue_strength_scaled_direct_injury",
+      "community_profiles": {
+        "base": {
+          "class": "basic",
+          "beneficial": true
+        }
+      },
+      "selected_mode": "base"
+    },
+    "expected": {
+      "compatible_host": false,
+      "exclusive_conflict": false,
+      "may_attach": false,
+      "eligible_modes": [],
+      "applies_to_selected_mode": false,
+      "assigned_host": null
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "h",
+      "row": 48,
+      "host_class": "contact",
+      "host_profile": "m.profile_catalogue_contact_area_pair",
+      "community_profiles": {
+        "pole": {
+          "class": "contact",
+          "beneficial": false
+        },
+        "base": {
+          "class": "basic",
+          "beneficial": true
+        }
+      },
+      "selected_mode": "base"
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true,
+      "eligible_modes": [
+        "base"
+      ],
+      "applies_to_selected_mode": true,
+      "assigned_host": "h"
+    }
+  },
+  {
+    "rule": "m.attachment_exclusion",
+    "pages": [
+      62
+    ],
+    "inputs": {
+      "host": "x",
+      "row": 50,
+      "host_class": "special",
+      "rapid": true,
+      "community_eligible_modes": [
+        "single"
+      ],
+      "selected_mode": "rapid"
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true,
+      "applies_to_selected_mode": false,
+      "assigned_host": "x"
+    }
+  }
+]

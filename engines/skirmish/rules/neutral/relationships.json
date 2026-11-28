@@ -1,0 +1,1553 @@
+{
+  "relationships": [
+    {
+      "id": "r.access_binding",
+      "description": "A terminal operates its associated door even when the user cannot reach the door itself.",
+      "roles": [
+        {
+          "role": "controlled_object",
+          "term": "t.passage",
+          "cardinality": "1"
+        },
+        {
+          "role": "terminal",
+          "term": "t.access_point",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        17,
+        21
+      ]
+    },
+    {
+      "id": "r.accessory_host",
+      "description": "One fitted accessory has one host item. The same slot restriction can exclude another accessory even if both fit that category.",
+      "roles": [
+        {
+          "role": "attachment",
+          "term": "t.attachment_option",
+          "cardinality": "1"
+        },
+        {
+          "role": "host",
+          "term": "t.ranged_item",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        62
+      ]
+    },
+    {
+      "id": "r.area_recipients",
+      "description": "For each placed marker, identify its origin and every eligible covered base before resolving the hits.",
+      "roles": [
+        {
+          "role": "originating_unit",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "marker",
+          "term": "t.area_marker",
+          "cardinality": "1"
+        },
+        {
+          "role": "recipient",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "r.asset_series_control",
+      "description": "An asset-control campaign tracks the contested holdings in play.",
+      "roles": [
+        {
+          "role": "mode",
+          "term": "t.territory_series",
+          "cardinality": "1"
+        },
+        {
+          "role": "asset",
+          "term": "t.holding",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        137,
+        138
+      ]
+    },
+    {
+      "id": "r.battle_rounds",
+      "description": "The rounds of one encounter form an ordered sequence.",
+      "roles": [
+        {
+          "role": "encounter",
+          "term": "t.battle",
+          "cardinality": "1"
+        },
+        {
+          "role": "ordered_round",
+          "term": "t.round",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        19
+      ]
+    },
+    {
+      "id": "r.cache_placement",
+      "description": "A purchased cache moves from one side’s reserve inventory to a board position beside a unit in its deployment. Its later use is checked by distance.",
+      "roles": [
+        {
+          "role": "reserve",
+          "term": "t.reserve_inventory",
+          "cardinality": "1"
+        },
+        {
+          "role": "cache",
+          "term": "t.supply_cache",
+          "cardinality": "1"
+        },
+        {
+          "role": "nearby_unit_at_deployment",
+          "term": "t.unit",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        70,
+        328
+      ]
+    },
+    {
+      "id": "r.campaign_inventory",
+      "description": "A side stores its unallocated currency and equipment together.",
+      "roles": [
+        {
+          "role": "holder",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "inventory",
+          "term": "t.reserve_inventory",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        140
+      ]
+    },
+    {
+      "id": "r.campaign_partnership",
+      "description": "A side can normally maintain one active partnership at a time.",
+      "roles": [
+        {
+          "role": "member_side",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "active_contract",
+          "term": "t.partnership",
+          "cardinality": "0..1"
+        }
+      ],
+      "pages": [
+        282
+      ]
+    },
+    {
+      "id": "r.campaign_unit_balance",
+      "description": "Each campaign unit tracks its own balance and accumulated improvements.",
+      "roles": [
+        {
+          "role": "participant_unit",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "balance",
+          "term": "t.unit_experience",
+          "cardinality": "1"
+        },
+        {
+          "role": "acquired_improvement",
+          "term": "t.unit_upgrade",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        140,
+        143
+      ]
+    },
+    {
+      "id": "r.cargo_carriage",
+      "description": "Each awarded cargo marker belongs to one carrier. A carrier may accumulate multiple markers and loses all of them on casualty removal.",
+      "roles": [
+        {
+          "role": "carrier",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "marker",
+          "term": "t.cargo_marker",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        350,
+        351
+      ]
+    },
+    {
+      "id": "r.command_group",
+      "description": "Nomination binds the leading unit to up to two other units for consecutive individual activations.",
+      "roles": [
+        {
+          "role": "initiator",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "additional_member",
+          "term": "t.unit",
+          "cardinality": "0..2"
+        }
+      ],
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "r.companion_owner",
+      "description": "Each purchased linked unit belongs to a single eligible owner.",
+      "roles": [
+        {
+          "role": "linked_member",
+          "term": "t.linked_companion",
+          "cardinality": "1"
+        },
+        {
+          "role": "owning_member",
+          "term": "t.unit",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        255
+      ]
+    },
+    {
+      "id": "r.contact_pair",
+      "description": "An engagement connects an attacker and opponent; a unit can belong to several such pairs.",
+      "roles": [
+        {
+          "role": "acting_piece",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "opposed_piece",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "engagement",
+          "term": "t.contact",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        15,
+        45
+      ]
+    },
+    {
+      "id": "r.control",
+      "description": "One participant directs the side taking its turn in the two-participant encounter.",
+      "roles": [
+        {
+          "role": "controller",
+          "term": "t.participant",
+          "cardinality": "1"
+        },
+        {
+          "role": "controlled_side",
+          "term": "t.side",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        6,
+        19
+      ]
+    },
+    {
+      "id": "r.crew_slots",
+      "description": "For one side in one battle, each starting member occurs once, even if it has several equipment configurations.",
+      "roles": [
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "selection",
+          "term": "t.starting_crew",
+          "cardinality": "1"
+        },
+        {
+          "role": "eligible_member",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        326
+      ]
+    },
+    {
+      "id": "r.current_host",
+      "description": "Each live attachment links the effect to its current unit. A transfer ends the old attachment and creates a new one.",
+      "pages": [
+        396,
+        402
+      ],
+      "roles": [
+        {
+          "role": "attached_effect",
+          "term": "t.host_effect",
+          "cardinality": "1"
+        },
+        {
+          "role": "current_host",
+          "term": "t.unit",
+          "cardinality": "1"
+        }
+      ]
+    },
+    {
+      "id": "r.custody_holder",
+      "description": "One side holds another side’s unit at battle start. A campaign can supply multiple such records to the same rescue encounter.",
+      "roles": [
+        {
+          "role": "holder",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "detainee",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "battle_state",
+          "term": "t.custody_marker",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        343
+      ]
+    },
+    {
+      "id": "r.custody_parties",
+      "description": "A custody record identifies the unit, its registered side and its current holder.",
+      "roles": [
+        {
+          "role": "record",
+          "term": "t.custody_record",
+          "cardinality": "1"
+        },
+        {
+          "role": "held_member",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "registered_owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "detaining_side",
+          "term": "t.side",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        146
+      ]
+    },
+    {
+      "id": "r.deck_card_copy",
+      "description": "One physical card copy occupies one place in a deck. Several copies may invoke the same effect, so drawing one copy can leave another copy available.",
+      "roles": [
+        {
+          "role": "deck",
+          "term": "t.tactical_deck",
+          "cardinality": "1"
+        },
+        {
+          "role": "included_copy",
+          "term": "t.tactical_card",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        326,
+        425
+      ]
+    },
+    {
+      "id": "r.device_control",
+      "description": "The active device belongs temporarily to the side of the unit that started it. Its controller slot empties when the device shuts down.",
+      "roles": [
+        {
+          "role": "device",
+          "term": "t.activatable_device",
+          "cardinality": "1"
+        },
+        {
+          "role": "operator",
+          "term": "t.unit",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "temporary_controller",
+          "term": "t.side",
+          "cardinality": "0..1"
+        }
+      ],
+      "pages": [
+        354,
+        417
+      ]
+    },
+    {
+      "id": "r.environment_active_event",
+      "description": "In the optional event module one active event modifies the selected environment.",
+      "roles": [
+        {
+          "role": "game",
+          "term": "t.battle",
+          "cardinality": "1"
+        },
+        {
+          "role": "environment",
+          "term": "t.environment_mode",
+          "cardinality": "1"
+        },
+        {
+          "role": "current_event",
+          "term": "t.environment_event",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        305,
+        307
+      ]
+    },
+    {
+      "id": "r.event_configuration",
+      "description": "A shared event format can apply to multiple independent battles.",
+      "roles": [
+        {
+          "role": "format",
+          "term": "t.event_format",
+          "cardinality": "1"
+        },
+        {
+          "role": "scheduled_game",
+          "term": "t.battle",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        319,
+        322
+      ]
+    },
+    {
+      "id": "r.guard_alert",
+      "description": "Detection pairs a particular patrol unit with an opposing unit while the encounter is still using patrol rules.",
+      "roles": [
+        {
+          "role": "observer",
+          "term": "t.patrol_guard",
+          "cardinality": "1"
+        },
+        {
+          "role": "detected",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "battle_alarm",
+          "term": "t.alarm_state",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        327,
+        328
+      ]
+    },
+    {
+      "id": "r.harvest_source",
+      "description": "Each successful collection adds one resource to one carrier from the contacted deposit. A deposit can support repeated collections until it is exhausted.",
+      "roles": [
+        {
+          "role": "source",
+          "term": "t.harvest_deposit",
+          "cardinality": "1"
+        },
+        {
+          "role": "carrier",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "collected_resource",
+          "term": "t.harvest_resource",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        25,
+        352
+      ]
+    },
+    {
+      "id": "r.hired_unit_service",
+      "description": "A temporary hire serves one employing side during its service and has its own unit profile.",
+      "roles": [
+        {
+          "role": "employing_side",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "contracted_member",
+          "term": "t.temporary_hire",
+          "cardinality": "1"
+        },
+        {
+          "role": "member_profile",
+          "term": "t.profile",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        232,
+        233
+      ]
+    },
+    {
+      "id": "r.holding_bonus_link",
+      "description": "An enterprise lists qualifying targets. Control of a target activates that directed link for its owner. Some targets allow any exclusive partnership to fill one link slot.",
+      "roles": [
+        {
+          "role": "benefited_asset",
+          "term": "t.enterprise",
+          "cardinality": "1"
+        },
+        {
+          "role": "listed_link_target",
+          "term": "t.enterprise",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ]
+    },
+    {
+      "id": "r.holding_ownership",
+      "description": "At any instant a contested holding has at most one controlling side.",
+      "roles": [
+        {
+          "role": "asset",
+          "term": "t.holding",
+          "cardinality": "1"
+        },
+        {
+          "role": "controller",
+          "term": "t.side",
+          "cardinality": "0..1"
+        }
+      ],
+      "pages": [
+        141,
+        149
+      ]
+    },
+    {
+      "id": "r.impact_recipient",
+      "description": "Resolve each hit against its recipient using the characteristics of the originating profile and current resistance of the recipient.",
+      "roles": [
+        {
+          "role": "hit",
+          "term": "t.impact",
+          "cardinality": "1"
+        },
+        {
+          "role": "recipient",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "profile",
+          "term": "t.attack_profile",
+          "cardinality": "1"
+        },
+        {
+          "role": "resistance",
+          "term": "t.resistance",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        9,
+        47
+      ]
+    },
+    {
+      "id": "r.injury_recipient",
+      "description": "Each persistent injury result applies to one unit, which may receive several results.",
+      "roles": [
+        {
+          "role": "recipient",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "result",
+          "term": "t.persistent_outcome",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        145
+      ]
+    },
+    {
+      "id": "r.injury_variant_recipient",
+      "description": "A unit may accumulate distinct injury replacements while it remains in its current form.",
+      "roles": [
+        {
+          "role": "recipient",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "replacement",
+          "term": "t.persistent_variant",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        121
+      ]
+    },
+    {
+      "id": "r.item_classification",
+      "description": "An accessory may list several permitted item categories. Selection also considers specific properties or individual item restrictions.",
+      "roles": [
+        {
+          "role": "option",
+          "term": "t.attachment_option",
+          "cardinality": "1"
+        },
+        {
+          "role": "eligible_category",
+          "term": "t.item_category",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        62
+      ]
+    },
+    {
+      "id": "r.item_modes",
+      "description": "The carrier selects an available mode at declaration. Ordinary multi-mode items share depletion across their modes. A component with an independent supply is checked separately.",
+      "roles": [
+        {
+          "role": "item",
+          "term": "t.ranged_item",
+          "cardinality": "1"
+        },
+        {
+          "role": "mode",
+          "term": "t.attack_profile",
+          "cardinality": "1..*"
+        },
+        {
+          "role": "depletion",
+          "term": "t.depleted",
+          "cardinality": "0..1"
+        }
+      ],
+      "pages": [
+        9,
+        44,
+        85
+      ]
+    },
+    {
+      "id": "r.marker_beneficiaries",
+      "description": "One intact marker belongs to one defending side and may benefit any number of its units within the stated radius.",
+      "roles": [
+        {
+          "role": "objective",
+          "term": "t.defended_marker",
+          "cardinality": "1"
+        },
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "eligible_recipient",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        334,
+        340
+      ]
+    },
+    {
+      "id": "r.objective_damage_credit",
+      "description": "Each side separately records the damage it dealt to the same structure for the escape victory test.",
+      "roles": [
+        {
+          "role": "attacking_side",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "target",
+          "term": "t.mission_structure",
+          "cardinality": "1"
+        },
+        {
+          "role": "objective_source",
+          "term": "t.scenario",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        400
+      ]
+    },
+    {
+      "id": "r.objective_points_owner",
+      "description": "Each side tracks its own total under the scoring instructions for the selected scenario.",
+      "roles": [
+        {
+          "role": "instruction_source",
+          "term": "t.scenario",
+          "cardinality": "1"
+        },
+        {
+          "role": "scorer",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "total",
+          "term": "t.mission_score",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        330,
+        332,
+        337
+      ]
+    },
+    {
+      "id": "r.panic_neighbours",
+      "description": "An injury or removal affects nearby friendly observers individually. Each observer counts qualifying neighbours around itself when testing.",
+      "roles": [
+        {
+          "role": "affected_ally",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "observer",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "id": "r.posture_options",
+      "description": "For a deployed ordinary unit exactly one of these four posture roles applies. Additional conditions may coexist with it.",
+      "pages": [
+        15,
+        16
+      ],
+      "roles": [
+        {
+          "role": "subject",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "upright_free",
+          "term": "t.upright_free",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "upright_engaged",
+          "term": "t.upright_engaged",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "suppressed",
+          "term": "t.suppressed",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "incapacitated",
+          "term": "t.incapacitated",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "additional_condition",
+          "term": "t.condition",
+          "cardinality": "0..*"
+        }
+      ]
+    },
+    {
+      "id": "r.presence_transition",
+      "description": "A departure ends board presence; the cause can be flight, casualty removal or a scenario exit, with consequences assigned by the relevant procedure.",
+      "pages": [
+        20,
+        47,
+        366,
+        400
+      ],
+      "roles": [
+        {
+          "role": "departing",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "off_board",
+          "term": "t.removed",
+          "cardinality": "1"
+        },
+        {
+          "role": "flight_event",
+          "term": "t.flight",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "casualty_event",
+          "term": "t.casualty",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "scenario_departure",
+          "term": "t.battlefield_exit",
+          "cardinality": "0..1"
+        }
+      ]
+    },
+    {
+      "id": "r.protection_choice",
+      "description": "One unit can have multiple protection sources. Ordinary protection permits at most one save per hit. The field rules also impose a one-save-per-attack limit without explaining multi-hit attacks.",
+      "roles": [
+        {
+          "role": "recipient",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "hit",
+          "term": "t.impact",
+          "cardinality": "1"
+        },
+        {
+          "role": "selected_protection",
+          "term": "t.protection_item",
+          "cardinality": "0..1"
+        }
+      ],
+      "pages": [
+        47,
+        66,
+        68
+      ]
+    },
+    {
+      "id": "r.recovery_roles",
+      "description": "For a single attempt, the injured unit has one controller and at most one nearby eligible helper. Other effects can increase the dice pool.",
+      "roles": [
+        {
+          "role": "attempt",
+          "term": "t.recovery_attempt",
+          "cardinality": "1"
+        },
+        {
+          "role": "patient",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "controller",
+          "term": "t.participant",
+          "cardinality": "1"
+        },
+        {
+          "role": "assistant",
+          "term": "t.unit",
+          "cardinality": "0..1"
+        },
+        {
+          "role": "rolled_die",
+          "term": "t.injury_die",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        49
+      ]
+    },
+    {
+      "id": "r.repair_beneficiary",
+      "description": "An installed implant mitigates the effects of a matching injury on its owner’s profile.",
+      "roles": [
+        {
+          "role": "owner",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "installation",
+          "term": "t.repair_implant",
+          "cardinality": "1"
+        },
+        {
+          "role": "modified_profile",
+          "term": "t.profile",
+          "cardinality": "1"
+        },
+        {
+          "role": "matching_injury",
+          "term": "t.persistent_outcome",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        82
+      ]
+    },
+    {
+      "id": "r.reserve_arrival",
+      "description": "A scenario supplies a side with a pool outside its starting crew. A reserve is drawn from that pool when the scenario calls for arrivals.",
+      "roles": [
+        {
+          "role": "schedule",
+          "term": "t.scenario",
+          "cardinality": "1"
+        },
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "source_pool",
+          "term": "t.reserve_pool",
+          "cardinality": "1"
+        },
+        {
+          "role": "arriving_unit",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        327
+      ]
+    },
+    {
+      "id": "r.retained_objective",
+      "description": "One casualty record identifies the board objective retained for this unit. Removing the objective does not reverse casualty credit.",
+      "pages": [
+        390
+      ],
+      "roles": [
+        {
+          "role": "casualty_record",
+          "term": "t.casualty",
+          "cardinality": "1"
+        },
+        {
+          "role": "retained_objective",
+          "term": "t.retained_casualty",
+          "cardinality": "1"
+        }
+      ]
+    },
+    {
+      "id": "r.roster_membership",
+      "description": "Each unit on this side is recorded separately on its roster.",
+      "roles": [
+        {
+          "role": "owner",
+          "term": "t.roster",
+          "cardinality": "1"
+        },
+        {
+          "role": "member",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        6,
+        140,
+        326
+      ]
+    },
+    {
+      "id": "r.roster_template_selection",
+      "description": "The list chosen for a side governs its roster entries.",
+      "roles": [
+        {
+          "role": "built_roster",
+          "term": "t.roster",
+          "cardinality": "1"
+        },
+        {
+          "role": "source_list",
+          "term": "t.founding_list",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        96
+      ]
+    },
+    {
+      "id": "r.salvage_balance",
+      "description": "Each side tracks unused salvage opportunities on its own roster.",
+      "roles": [
+        {
+          "role": "beneficiary",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "unspent_opportunity",
+          "term": "t.salvage_entitlement",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        201
+      ]
+    },
+    {
+      "id": "r.scarcity_holding",
+      "description": "A holding in this campaign supplies benefits determined by its current state.",
+      "roles": [
+        {
+          "role": "mode",
+          "term": "t.scarcity_series",
+          "cardinality": "1"
+        },
+        {
+          "role": "asset",
+          "term": "t.holding",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        196,
+        213
+      ]
+    },
+    {
+      "id": "r.scenario_instance",
+      "description": "A battle adopts a setup and termination specification.",
+      "roles": [
+        {
+          "role": "encounter",
+          "term": "t.battle",
+          "cardinality": "1"
+        },
+        {
+          "role": "ruleset",
+          "term": "t.scenario",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        19,
+        325,
+        337
+      ]
+    },
+    {
+      "id": "r.scenario_scoring",
+      "description": "Each side has an objective score for this encounter.",
+      "roles": [
+        {
+          "role": "subject",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "encounter",
+          "term": "t.battle",
+          "cardinality": "1"
+        },
+        {
+          "role": "points",
+          "term": "t.mission_score",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        337
+      ]
+    },
+    {
+      "id": "r.shot_impacts",
+      "description": "Each impact produced by a shot has one actual recipient. A miss can transfer a hit to another unit, and some profiles generate several impacts.",
+      "roles": [
+        {
+          "role": "origin",
+          "term": "t.shot",
+          "cardinality": "1"
+        },
+        {
+          "role": "result",
+          "term": "t.impact",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        43,
+        44,
+        88
+      ]
+    },
+    {
+      "id": "r.shot_participants",
+      "description": "A selected unit directs one ordinary single-target attempt at an opposing unit using one available profile of one item.",
+      "roles": [
+        {
+          "role": "attempt",
+          "term": "t.shot",
+          "cardinality": "1"
+        },
+        {
+          "role": "attacker",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "declared_target",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "item",
+          "term": "t.ranged_item",
+          "cardinality": "1"
+        },
+        {
+          "role": "selected_profile",
+          "term": "t.attack_profile",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "r.starting_baseline",
+      "description": "Morale compares losses with the size of the group that began this battle.",
+      "roles": [
+        {
+          "role": "tested_side",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "initial_group",
+          "term": "t.starting_crew",
+          "cardinality": "1"
+        },
+        {
+          "role": "selected_member",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        49,
+        326
+      ]
+    },
+    {
+      "id": "r.supplier_scope",
+      "description": "One source record links a particular side to exactly one consumable type. Stock owned by the side is independent of the continued availability of that supplier.",
+      "roles": [
+        {
+          "role": "buyer",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "supplier_entry",
+          "term": "t.supplier_record",
+          "cardinality": "1"
+        },
+        {
+          "role": "owned_charge",
+          "term": "t.consumable_charge",
+          "cardinality": "0..*"
+        },
+        {
+          "role": "stock_type",
+          "term": "t.market_offer",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        79,
+        229,
+        230
+      ]
+    },
+    {
+      "id": "r.supply_use",
+      "description": "A unit using a supply point applies its benefit to the equipment being checked.",
+      "roles": [
+        {
+          "role": "nearby_source",
+          "term": "t.supply_cache",
+          "cardinality": "1"
+        },
+        {
+          "role": "user",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "checked_item",
+          "term": "t.ranged_item",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        328
+      ]
+    },
+    {
+      "id": "r.tactical_allocation",
+      "description": "A scenario sets the selection policy and card allowance separately for each participating side.",
+      "roles": [
+        {
+          "role": "policy_source",
+          "term": "t.scenario",
+          "cardinality": "1"
+        },
+        {
+          "role": "recipient",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "allocated_card",
+          "term": "t.tactical_card",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        326,
+        330
+      ]
+    },
+    {
+      "id": "r.tile_adjacent",
+      "description": "Each tile placed after the first must share a sufficient part of an edge with an existing tile.",
+      "roles": [
+        {
+          "role": "new_tile",
+          "term": "t.board_tile",
+          "cardinality": "1"
+        },
+        {
+          "role": "existing_neighbour",
+          "term": "t.board_tile",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        325
+      ]
+    },
+    {
+      "id": "r.transport_manifest",
+      "description": "The retirement encounter tracks each attacker who boarded this transport separately from the crew still on the field.",
+      "roles": [
+        {
+          "role": "transport",
+          "term": "t.extraction_transport",
+          "cardinality": "1"
+        },
+        {
+          "role": "boarded_attacker",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        },
+        {
+          "role": "retiring_side",
+          "term": "t.side",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        404,
+        405
+      ]
+    },
+    {
+      "id": "r.turn_owner",
+      "description": "Ordinary activation consumes the selected unit’s readiness.",
+      "roles": [
+        {
+          "role": "active_unit",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "turn",
+          "term": "t.activation",
+          "cardinality": "1"
+        },
+        {
+          "role": "consumed_marker",
+          "term": "t.readiness",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "r.two_market_side",
+      "description": "Each side in the two-market campaign has one current classification.",
+      "roles": [
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "classification",
+          "term": "t.alignment_record",
+          "cardinality": "1"
+        },
+        {
+          "role": "mode",
+          "term": "t.classification_series",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        162,
+        163
+      ]
+    },
+    {
+      "id": "r.unit_loadout_membership",
+      "description": "Each eligible unit has one or more sets, and each set describes one unit.",
+      "roles": [
+        {
+          "role": "member",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "available_set",
+          "term": "t.unit_loadout",
+          "cardinality": "1..*"
+        }
+      ],
+      "pages": [
+        151
+      ]
+    },
+    {
+      "id": "r.unit_rating_vector",
+      "description": "Each ordinary unit profile records these twelve ratings. A specialized profile can mark a rating unavailable.",
+      "pages": [
+        6,
+        7,
+        8,
+        234
+      ],
+      "roles": [
+        {
+          "role": "unit_profile",
+          "term": "t.profile",
+          "cardinality": "1"
+        },
+        {
+          "role": "movement_allowance",
+          "term": "t.movement_allowance",
+          "cardinality": "1"
+        },
+        {
+          "role": "contact_accuracy",
+          "term": "t.contact_accuracy",
+          "cardinality": "1"
+        },
+        {
+          "role": "ranged_accuracy",
+          "term": "t.ranged_accuracy",
+          "cardinality": "1"
+        },
+        {
+          "role": "strength",
+          "term": "t.strength",
+          "cardinality": "1"
+        },
+        {
+          "role": "resistance",
+          "term": "t.resistance",
+          "cardinality": "1"
+        },
+        {
+          "role": "reserve_points",
+          "term": "t.reserve_points",
+          "cardinality": "1"
+        },
+        {
+          "role": "reflex",
+          "term": "t.reflex",
+          "cardinality": "1"
+        },
+        {
+          "role": "attack_count",
+          "term": "t.attack_count",
+          "cardinality": "1"
+        },
+        {
+          "role": "command",
+          "term": "t.command",
+          "cardinality": "1"
+        },
+        {
+          "role": "composure",
+          "term": "t.composure",
+          "cardinality": "1"
+        },
+        {
+          "role": "resolve",
+          "term": "t.resolve",
+          "cardinality": "1"
+        },
+        {
+          "role": "reasoning",
+          "term": "t.reasoning",
+          "cardinality": "1"
+        }
+      ]
+    },
+    {
+      "id": "r.unit_stats",
+      "description": "A unit reads its current characteristics from its own profile.",
+      "roles": [
+        {
+          "role": "subject",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "ratings",
+          "term": "t.profile",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "r.view_cover",
+      "description": "Cover is assessed from an observer toward one target. The reverse pairing requires its own assessment.",
+      "roles": [
+        {
+          "role": "observer",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "subject",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "grade",
+          "term": "t.cover_grade",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        11,
+        12,
+        13
+      ]
+    }
+  ]
+}

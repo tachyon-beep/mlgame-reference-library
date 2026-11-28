@@ -1,0 +1,12 @@
+External masked Gymnasium learner protocol
+==========================================
+
+Train a NumPy policy through the registered Gymnasium environment Underhive/StandOff-v0 using rules v5. The learner consumes only the 48-row action-feature tensor, legal-slot mask and terminal game reward from reset and step. It uses none of the game internals, event labels, built-in model weights or private APIs.
+
+Three independent replicas use initialization seeds 516101, 516103 and 516107. Each candidate row passes through a shared 32-by-16 affine layer, tanh and one linear score. A masked softmax samples legal slots. Both layers are trainable. Save each initial network before fitting and every final network at exactly update 48, with no calibration, early stopping or model selection.
+
+Each update contains 64 complete games per replica, giving 9,216 training games total. Balance side and opponent (shipped v5 Rookie or Reference). Each replica rotates through three new workshop layout seeds drawn consecutively from 710000 through 710008. Its training match band begins at 301, 302 or 303 million. The learner uses terminal returns of +1/0/−1 and a running opponent-and-side baseline. Clip mean gradient norm at 2; use Adam (beta1 .9, beta2 .99, epsilon 1e-8), decaying its learning rate linearly from .008 to .003. Limit the run to three worker processes and one BLAS thread per worker.
+
+Compare each final model with its own untouched initialization against Reference. Reserve 16 fresh mirrored workshop seeds 720000 through 720015 and 12 fresh match seeds per layout starting at 311 million plus 1,000 times layout index. The same fixture is played on both sides for every replica and stage. Repeat this schedule against Veteran as a descriptive opponent-transfer check. All models are frozen before seeing these games.
+
+Primary success requires a trained-minus-initial mean score gain of at least ten percentage points against Reference and a positive paired 95% lower bound. Score a win as one and a draw as half. Bootstrap paired replicas and test layouts independently, preserving both sides and matched seeds across stages and replicas. Report the three individual effects, layout variation, W/D/L, decision counts with actual nontrivial masks, invalid action count, and external truncations. This is an external learner interoperability experiment. It does not select a live release policy.

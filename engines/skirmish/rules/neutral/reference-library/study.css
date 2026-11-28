@@ -1,0 +1,28 @@
+@page { @top-right {content: "Timing and Commitment"} }
+@page:first { @top-right {content: none} }
+.study-board {margin: 1em 0; break-inside: avoid}
+.study-board img {width: 120mm; max-width: 100%; display: block}
+.study-board figcaption {font: 9.5pt/1.4 "Liberation Sans", sans-serif}
+.study .table-wrap {break-inside: avoid}
+.study-rule {font: 9.5pt/1.4 "Liberation Sans", sans-serif}
+.study-rule code {font-size: .9em}
+.study .study-citations {border-left: 2px solid var(--line); padding-left: .7em}
+.study #contents ol {padding-left: 1.4em}
+.study #contents ol li {padding: .3em 0}
+.study #contents .citation {margin-top: 2em}
+.study #contents h2:not(:first-child) {margin-top: 1.4em}
+.study #worked-study .chapter h1 {margin-bottom: .45em}
+.study h3 {margin-bottom: .3em}
+.study-board + .table-wrap td:not(:first-child),
+.study-board + .table-wrap th:not(:first-child) {text-align: right}
+@media print {
+  .study #baseline, .study #observation, .study #worked-study h3:first-of-type {break-before: page}
+  .study #worked-study h2 {font-size: 21pt}
+  .study h2[id=prediction] {border-top-width: 2px}
+}
+
+@media print { .study .cover h1 {font-size: 49pt; letter-spacing: -.04em} }
+
+.study .replay-counts :is(th,td):nth-child(n+4) {text-align:right}
+.study .replay-counts,.study .replay-traces {font-variant-numeric:tabular-nums}
+.study .replay-traces th:last-child {width:18%}

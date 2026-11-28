@@ -1,0 +1,4112 @@
+{
+  "reviewer": "Amber",
+  "seed": 30430275753209571316828367151771699518,
+  "draw": {
+    "seed": 30430275753209571316828367151771699518,
+    "source_sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+    "full_pages": [
+      392,
+      11,
+      193,
+      302,
+      158,
+      463
+    ],
+    "paragraphs": [
+      {
+        "page": 420,
+        "unit_count": 41,
+        "selected_unit": 32
+      },
+      {
+        "page": 48,
+        "unit_count": 21,
+        "selected_unit": 5
+      },
+      {
+        "page": 446,
+        "unit_count": 5,
+        "selected_unit": 3
+      },
+      {
+        "page": 170,
+        "unit_count": 9,
+        "selected_unit": 2
+      },
+      {
+        "page": 113,
+        "unit_count": 17,
+        "selected_unit": 7
+      },
+      {
+        "page": 6,
+        "unit_count": 18,
+        "selected_unit": 18
+      },
+      {
+        "page": 319,
+        "unit_count": 10,
+        "selected_unit": 8
+      },
+      {
+        "page": 211,
+        "unit_count": 10,
+        "selected_unit": 7
+      },
+      {
+        "page": 57,
+        "unit_count": 0,
+        "selected_unit": null
+      },
+      {
+        "page": 423,
+        "unit_count": 43,
+        "selected_unit": 9
+      },
+      {
+        "page": 188,
+        "unit_count": 22,
+        "selected_unit": 15
+      },
+      {
+        "page": 157,
+        "unit_count": 18,
+        "selected_unit": 1
+      }
+    ]
+  },
+  "findings": [
+    {
+      "page": 392,
+      "printed_page": 392,
+      "sample_kind": "full_page",
+      "locator": "Full encounter, both columns and moderator box",
+      "summary": "Standard terrain, commanders plus a random D3+5 others, two random cards, priority order for commanders within six of centre, then alternating placements at 12 from all commanders and six from all pieces. Only commanders start ready. Loud shots offer nearby unready units a reasoning test. Surviving contact targets and ranged hits ready immediately. Unready units may move six at round end. The optional moderator side can attend or arrive in reserve. One side remaining at round end ends play. Its commander must be present and unimpaired to win. Participation, removals and the last commander earn experience; attendance, removing a commander and the last commander standing earn standing.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.conference_setup",
+        "m.conference_deploy",
+        "m.parley_alert",
+        "m.parley_reposition",
+        "m.multiplayer_moderator",
+        "m.conference_result",
+        "m.conference_experience",
+        "m.conference_standing"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.conference_setup",
+            "inputs": {
+              "commander": "A",
+              "shuffled_others": [
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i"
+              ],
+              "size_die": 2
+            },
+            "return_paths": [
+              "crew",
+              "initially_ready",
+              "random_cards"
+            ]
+          },
+          {
+            "rule": "m.conference_deploy",
+            "inputs": {
+              "is_commander": false,
+              "commander_distance": 12,
+              "previous_distance": 5.9
+            },
+            "return_paths": [
+              "legal"
+            ]
+          },
+          {
+            "rule": "m.parley_alert",
+            "inputs": {
+              "ready": false,
+              "survived": true,
+              "other_shooter": true,
+              "quiet": false,
+              "distance": 12,
+              "reasoning": 7,
+              "faces": [
+                3,
+                4
+              ]
+            },
+            "return_paths": [
+              "ready"
+            ]
+          },
+          {
+            "rule": "m.conference_result",
+            "inputs": {
+              "present": [
+                0,
+                1,
+                0
+              ],
+              "commander_present": [
+                false,
+                true,
+                false
+              ],
+              "commander_incapacitated": [
+                false,
+                true,
+                false
+              ],
+              "round_end": true
+            },
+            "return_paths": [
+              "ended",
+              "winner"
+            ]
+          },
+          {
+            "rule": "m.conference_experience",
+            "inputs": {
+              "participated": true,
+              "enemy_removals": 2,
+              "last_commander_on_board": true,
+              "last_commander_die": 5
+            },
+            "return_paths": [
+              "experience"
+            ]
+          },
+          {
+            "rule": "m.conference_standing",
+            "inputs": {
+              "attended": true,
+              "removed_enemy_commander": true,
+              "last_commander_standing": true
+            },
+            "return_paths": [
+              "standing"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "crew": [
+              "A",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "initially_ready": [
+              "A"
+            ],
+            "random_cards": 2
+          },
+          {
+            "legal": false
+          },
+          {
+            "ready": true
+          },
+          {
+            "ended": true,
+            "winner": null
+          },
+          {
+            "experience": 8
+          },
+          {
+            "standing": 6
+          }
+        ],
+        "observed": [
+          {
+            "crew": [
+              "A",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "initially_ready": [
+              "A"
+            ],
+            "random_cards": 2
+          },
+          {
+            "legal": false
+          },
+          {
+            "ready": true
+          },
+          {
+            "ended": true,
+            "winner": null
+          },
+          {
+            "experience": 8
+          },
+          {
+            "standing": 6
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "printed_page": 11,
+      "sample_kind": "full_page",
+      "locator": "Facing diagram, two visibility photographs, rules columns, editorial note and advice box",
+      "summary": "Forward facing spans 90 degrees from the base centre. An editorial annotation adds the forward 180-degree vertical span. Sight may be checked at any time from the observer. Walls and solid terrain, including floors, block it unless overridden. A substantive exposed body part in the upper example suffices. The base and projections in the lower example do not. Resolve disagreement by roll-off. The sidebar recommends giving an opponent the benefit of the doubt.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.shot_sight",
+        "t.facing_arc"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.shot_sight",
+            "inputs": {
+              "substantive_part_visible": true,
+              "in_forward_arc": true
+            },
+            "return_paths": [
+              "sight",
+              "in_shooting_arc_and_sight"
+            ]
+          },
+          {
+            "rule": "m.shot_sight",
+            "inputs": {
+              "substantive_part_visible": false,
+              "in_forward_arc": true
+            },
+            "return_paths": [
+              "sight",
+              "in_shooting_arc_and_sight"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "sight": true,
+            "in_shooting_arc_and_sight": true
+          },
+          {
+            "sight": false,
+            "in_shooting_arc_and_sight": false
+          }
+        ],
+        "observed": [
+          {
+            "sight": true,
+            "in_shooting_arc_and_sight": true
+          },
+          {
+            "sight": false,
+            "in_shooting_arc_and_sight": false
+          }
+        ]
+      }
+    },
+    {
+      "page": 193,
+      "printed_page": 193,
+      "sample_kind": "full_page",
+      "locator": "Four enterprise panels, rank 7 through rank 10 of the second suit",
+      "summary": "The four assets respectively grant supply retries and common access up to rarity nine across both markets, a free support member of choice, ordinary income, and common access to a temporary power dose. Their zero/one/two-link income dice are 0/1/2, 1/2/3, 1/2/3 and 0/2/3. Cash is ten times the sum. The second asset accepts any qualifying exclusive agreement as one of its two links.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.enterprise_card_c7",
+        "m.enterprise_card_c8",
+        "m.enterprise_card_c9",
+        "m.enterprise_card_c10",
+        "m.enterprise_link_income"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.enterprise_link_income",
+            "inputs": {
+              "card": "c7",
+              "controlled": [
+                "c7",
+                "c3",
+                "c5"
+              ],
+              "classification": 1,
+              "faces": [
+                3,
+                3
+              ]
+            },
+            "return_paths": [
+              "income"
+            ]
+          },
+          {
+            "rule": "m.enterprise_link_income",
+            "inputs": {
+              "card": "c8",
+              "controlled": [
+                "c8",
+                "h12",
+                "c7"
+              ],
+              "classification": 1,
+              "faces": [
+                3,
+                3,
+                3
+              ]
+            },
+            "return_paths": [
+              "income"
+            ]
+          },
+          {
+            "rule": "m.enterprise_link_income",
+            "inputs": {
+              "card": "c9",
+              "controlled": [
+                "c9",
+                "h11",
+                "h4"
+              ],
+              "classification": 1,
+              "faces": [
+                3,
+                3,
+                3
+              ]
+            },
+            "return_paths": [
+              "income"
+            ]
+          },
+          {
+            "rule": "m.enterprise_link_income",
+            "inputs": {
+              "card": "c10",
+              "controlled": [
+                "c10",
+                "c13",
+                "h7"
+              ],
+              "classification": 1,
+              "faces": [
+                3,
+                3,
+                3
+              ]
+            },
+            "return_paths": [
+              "income"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "income": 60
+          },
+          {
+            "income": 90
+          },
+          {
+            "income": 90
+          },
+          {
+            "income": 90
+          }
+        ],
+        "observed": [
+          {
+            "income": 60
+          },
+          {
+            "income": 90
+          },
+          {
+            "income": 90
+          },
+          {
+            "income": 90
+          }
+        ]
+      }
+    },
+    {
+      "page": 302,
+      "printed_page": 302,
+      "sample_kind": "full_page",
+      "locator": "Profile matrix, both rules columns and opening description",
+      "summary": "Four members occupy one crew slot. The commander, deputy and two workers use three separate twelve-rating profiles. The commander carries two attack items, protection and an injury aid; the deputy has a two-mode primary, blade and protection; each worker independently chooses a sidearm. Their command, orders and group participation are restricted by party membership. A worker within two may receive a ranged hit on the commander with all effects. Removing both officers forces the remaining workers to behave as if morale failed. Removal as a casualty uses the fixed no-lasting-effect outcome. Setting descriptions are excluded.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.delegate_importer_party",
+        "m.partnership_group_slot",
+        "m.partnership_group_command",
+        "m.partnership_group_transfer",
+        "m.partnership_group_morale",
+        "m.delegate_group_injury"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.delegate_importer_party",
+            "inputs": {
+              "worker_kits": [
+                "automatic",
+                "light"
+              ]
+            },
+            "return_paths": [
+              "crew_slots",
+              "members.commander.attributes",
+              "members.deputy.attributes",
+              "members.worker_1.attributes",
+              "members.worker_1.equipment",
+              "members.worker_2.equipment"
+            ]
+          },
+          {
+            "rule": "m.partnership_group_transfer",
+            "inputs": {
+              "ranged_hit": true,
+              "intended_role": "commander",
+              "target_id": "a",
+              "worker_distances": {
+                "b": 2
+              },
+              "selected": "b"
+            },
+            "return_paths": [
+              "recipient",
+              "transfer_all_effects"
+            ]
+          },
+          {
+            "rule": "m.delegate_group_injury",
+            "inputs": {
+              "party_member": true,
+              "removed_as_casualty": true
+            },
+            "return_paths": [
+              "assumed_range",
+              "roll_lasting"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "crew_slots": 1,
+            "members.commander.attributes": {
+              "movement": 4,
+              "contact_accuracy": 4,
+              "ranged_accuracy": 3,
+              "strength": 3,
+              "resistance": 3,
+              "reserve_points": 2,
+              "reflex": 4,
+              "attacks": 2,
+              "command": 7,
+              "composure": 6,
+              "resolve": 6,
+              "reasoning": 6
+            },
+            "members.deputy.attributes": {
+              "movement": 4,
+              "contact_accuracy": 5,
+              "ranged_accuracy": 4,
+              "strength": 2,
+              "resistance": 3,
+              "reserve_points": 1,
+              "reflex": 4,
+              "attacks": 1,
+              "command": 8,
+              "composure": 7,
+              "resolve": 6,
+              "reasoning": 6
+            },
+            "members.worker_1.attributes": {
+              "movement": 4,
+              "contact_accuracy": 3,
+              "ranged_accuracy": 4,
+              "strength": 5,
+              "resistance": 5,
+              "reserve_points": 3,
+              "reflex": 4,
+              "attacks": 2,
+              "command": 8,
+              "composure": 7,
+              "resolve": 7,
+              "reasoning": 7
+            },
+            "members.worker_1.equipment": [
+              "fighting_blade",
+              "fragment_armour",
+              "automatic_sidearm"
+            ],
+            "members.worker_2.equipment": [
+              "fighting_blade",
+              "fragment_armour",
+              "light_sidearm"
+            ]
+          },
+          {
+            "recipient": "b",
+            "transfer_all_effects": true
+          },
+          {
+            "assumed_range": [
+              12,
+              26
+            ],
+            "roll_lasting": false
+          }
+        ],
+        "observed": [
+          {
+            "crew_slots": 1,
+            "members.commander.attributes": {
+              "movement": 4,
+              "contact_accuracy": 4,
+              "ranged_accuracy": 3,
+              "strength": 3,
+              "resistance": 3,
+              "reserve_points": 2,
+              "reflex": 4,
+              "attacks": 2,
+              "command": 7,
+              "composure": 6,
+              "resolve": 6,
+              "reasoning": 6
+            },
+            "members.deputy.attributes": {
+              "movement": 4,
+              "contact_accuracy": 5,
+              "ranged_accuracy": 4,
+              "strength": 2,
+              "resistance": 3,
+              "reserve_points": 1,
+              "reflex": 4,
+              "attacks": 1,
+              "command": 8,
+              "composure": 7,
+              "resolve": 6,
+              "reasoning": 6
+            },
+            "members.worker_1.attributes": {
+              "movement": 4,
+              "contact_accuracy": 3,
+              "ranged_accuracy": 4,
+              "strength": 5,
+              "resistance": 5,
+              "reserve_points": 3,
+              "reflex": 4,
+              "attacks": 2,
+              "command": 8,
+              "composure": 7,
+              "resolve": 7,
+              "reasoning": 7
+            },
+            "members.worker_1.equipment": [
+              "fighting_blade",
+              "fragment_armour",
+              "automatic_sidearm"
+            ],
+            "members.worker_2.equipment": [
+              "fighting_blade",
+              "fragment_armour",
+              "light_sidearm"
+            ]
+          },
+          {
+            "recipient": "b",
+            "transfer_all_effects": true
+          },
+          {
+            "assumed_range": [
+              12,
+              26
+            ],
+            "roll_lasting": false
+          }
+        ]
+      }
+    },
+    {
+      "page": 158,
+      "printed_page": 158,
+      "sample_kind": "full_page",
+      "locator": "Five holding panels, ordinary and enhanced benefit lines",
+      "summary": "Delayed entry permits a preselected group of up to three crew members, or two groups for the matching roster, within two inches of a nominated ground point at first round end. Salvage income adds one per guide before scaling D3 by ten. Another asset provides free ignition throwables for three members and ignition supply retries. Waste recovery pays five times 2D6 even on doubles; doubles cost a random member the next battle unless the matching roster holds it, which adds one standing. A medical holding permits one free support hire.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.territory_delayed_deployment",
+        "m.territory_arrival_point",
+        "m.territory_guided_salvage",
+        "m.territory_yield",
+        "m.territory_ignition_supply",
+        "m.territory_supply_retry",
+        "m.territory_salvage_absence",
+        "m.territory_medical_support",
+        "m.holding_recruit"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.territory_arrival_point",
+            "inputs": {
+              "groups": 2,
+              "selected_groups": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "c"
+                ]
+              ],
+              "crew": [
+                "a",
+                "b",
+                "c"
+              ],
+              "gaps": {
+                "a": 1,
+                "b": 2,
+                "c": 1
+              }
+            },
+            "return_paths": [
+              "legal",
+              "arrival",
+              "point_level"
+            ]
+          },
+          {
+            "rule": "m.territory_yield",
+            "inputs": {
+              "holding": "guided_salvage",
+              "roster": null,
+              "faces": [
+                3
+              ],
+              "attached_guides": 2
+            },
+            "return_paths": [
+              "currency"
+            ]
+          },
+          {
+            "rule": "m.territory_yield",
+            "inputs": {
+              "holding": "salvage_absence",
+              "roster": null,
+              "faces": [
+                4,
+                4
+              ]
+            },
+            "return_paths": [
+              "currency",
+              "random_absences"
+            ]
+          },
+          {
+            "rule": "m.territory_yield",
+            "inputs": {
+              "holding": "salvage_absence",
+              "roster": "roster_097",
+              "faces": [
+                4,
+                4
+              ]
+            },
+            "return_paths": [
+              "currency",
+              "random_absences"
+            ]
+          },
+          {
+            "rule": "m.territory_ignition_supply",
+            "inputs": {},
+            "return_paths": [
+              "active_benefits.equipment.recipients"
+            ]
+          },
+          {
+            "rule": "m.territory_medical_support",
+            "inputs": {},
+            "return_paths": [
+              "active_benefits.recruit.count"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "legal": true,
+            "arrival": "end_round_one",
+            "point_level": "ground"
+          },
+          {
+            "currency": 50
+          },
+          {
+            "currency": 40,
+            "random_absences": 1
+          },
+          {
+            "currency": 40,
+            "random_absences": 0
+          },
+          {
+            "active_benefits.equipment.recipients": 3
+          },
+          {
+            "active_benefits.recruit.count": 1
+          }
+        ],
+        "observed": [
+          {
+            "legal": true,
+            "arrival": "end_round_one",
+            "point_level": "ground"
+          },
+          {
+            "currency": 50
+          },
+          {
+            "currency": 40,
+            "random_absences": 1
+          },
+          {
+            "currency": 40,
+            "random_absences": 0
+          },
+          {
+            "active_benefits.equipment.recipients": 3
+          },
+          {
+            "active_benefits.recruit.count": 1
+          }
+        ]
+      }
+    },
+    {
+      "page": 463,
+      "printed_page": 463,
+      "sample_kind": "full_page",
+      "locator": "Complete historical custody encounter opening and moderator notes",
+      "summary": "The campaign chooser attacks; in independent play the roll-off winner chooses roles. Defender sets terrain. Attacker chooses up to three cards, defender draws two locked until alarm. Draw D3+2 captives and five sentries; others form defender reserves. A sold-captive roster can replace the random draw. A central enclosed room or raised surface holds captives within two of one another; sentries stay outside it at least eight apart. Stealth, local advantage and restricted starting knives apply. One cell door starts unlocked on a walled board. End-phase escape needs an unengaged captive within one inch of the edge. A contact casualty can yield a consumable code or a weapon until battle end. D3 reserves arrive at end-phase start from the alarm round, limited by the remaining pool. Optional moderator, enhanced sentries, separate rival cells and joint escape variants are recorded.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.legacy_captive_roles",
+        "m.legacy_captive_setup",
+        "m.legacy_captive_deploy",
+        "m.legacy_captive_locks",
+        "m.legacy_captive_escape",
+        "m.legacy_captive_scavenge",
+        "m.legacy_captive_reserves",
+        "m.home_cohesion",
+        "m.home_rally"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.legacy_captive_setup",
+            "inputs": {
+              "board": "open",
+              "attacker_deck": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e"
+              ],
+              "defender_deck": [
+                "u",
+                "v",
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "count_face": 1
+            },
+            "return_paths": [
+              "captives",
+              "sentries",
+              "defender_reserve",
+              "defender_cards_require_alarm"
+            ]
+          },
+          {
+            "rule": "m.legacy_captive_locks",
+            "inputs": {
+              "board": "walled",
+              "door_ids": [
+                "d1",
+                "d2"
+              ],
+              "chosen_cell_door": "d1"
+            },
+            "return_paths": [
+              "locked"
+            ]
+          },
+          {
+            "rule": "m.legacy_captive_escape",
+            "inputs": {
+              "end_phase": true,
+              "edge_gap": 1,
+              "engaged": true
+            },
+            "return_paths": [
+              "may_escape"
+            ]
+          },
+          {
+            "rule": "m.legacy_captive_scavenge",
+            "inputs": {
+              "captive_removed_defender_in_contact": true,
+              "face": 4
+            },
+            "return_paths": [
+              "reward"
+            ]
+          },
+          {
+            "rule": "m.legacy_captive_reserves",
+            "inputs": {
+              "alarm_raised_this_or_previous_round": true,
+              "start_end_phase": true,
+              "reserve_deck": [
+                "d"
+              ],
+              "count_face": 3
+            },
+            "return_paths": [
+              "arrive",
+              "remaining"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "captives": [
+              "a",
+              "b",
+              "c"
+            ],
+            "sentries": [
+              "u",
+              "v",
+              "w",
+              "x",
+              "y"
+            ],
+            "defender_reserve": [
+              "z"
+            ],
+            "defender_cards_require_alarm": true
+          },
+          {
+            "locked": [
+              "d2"
+            ]
+          },
+          {
+            "may_escape": false
+          },
+          {
+            "reward": "take_one_weapon_until_battle_end"
+          },
+          {
+            "arrive": [
+              "d"
+            ],
+            "remaining": []
+          }
+        ],
+        "observed": [
+          {
+            "captives": [
+              "a",
+              "b",
+              "c"
+            ],
+            "sentries": [
+              "u",
+              "v",
+              "w",
+              "x",
+              "y"
+            ],
+            "defender_reserve": [
+              "z"
+            ],
+            "defender_cards_require_alarm": true
+          },
+          {
+            "locked": [
+              "d2"
+            ]
+          },
+          {
+            "may_escape": false
+          },
+          {
+            "reward": "take_one_weapon_until_battle_end"
+          },
+          {
+            "arrive": [
+              "d"
+            ],
+            "remaining": []
+          }
+        ]
+      }
+    },
+    {
+      "page": 420,
+      "printed_page": 420,
+      "sample_kind": "paragraph",
+      "locator": "Row 15, timing cell",
+      "summary": "A friendly unit causing an opposing casualty opens the card window. The remainder-of-battle effect penalizes enemy local panic checks within eight of that unit.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 32,
+      "ids": [
+        "m.card_casualty_aura"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.card_casualty_aura",
+            "inputs": {
+              "opposing": true,
+              "gap": 8
+            },
+            "return_paths": [
+              "local_panic_modifier"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "local_panic_modifier": -2
+          }
+        ],
+        "observed": [
+          {
+            "local_panic_modifier": -2
+          }
+        ]
+      }
+    },
+    {
+      "page": 48,
+      "printed_page": 48,
+      "sample_kind": "paragraph",
+      "locator": "Right column, lasting consequences, introductory paragraph",
+      "summary": "A campaign casualty immediately requires a lasting consequence even when removed for a reason other than a direct attack.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 5,
+      "ids": [
+        "m.injury_persistent_roll"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.injury_persistent_roll",
+            "inputs": {
+              "removal_faces": 0,
+              "caused_by_attack_action": false,
+              "pairs": [
+                [
+                  2,
+                  6
+                ]
+              ]
+            },
+            "return_paths": [
+              "outcomes.0.result",
+              "outcomes.0.consequence"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "outcomes.0.result": 26,
+            "outcomes.0.consequence": "no_lasting_effect"
+          }
+        ],
+        "observed": [
+          {
+            "outcomes.0.result": 26,
+            "outcomes.0.consequence": "no_lasting_effect"
+          }
+        ]
+      }
+    },
+    {
+      "page": 446,
+      "printed_page": 446,
+      "sample_kind": "paragraph",
+      "locator": "Third paragraph, historical chosen crew method",
+      "summary": "The player secretly picks eligible cards. The scenario number caps the crew, a variable cap is resolved before selection, and omitting the number removes that cap.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 3,
+      "ids": [
+        "m.legacy_choose_crew"
+      ],
+      "initial_failure": {
+        "rule": "m.crew_choose",
+        "inputs": {
+          "cards_by_member": {
+            "a": [
+              "a1"
+            ],
+            "b": [
+              "b1"
+            ],
+            "c": [
+              "c1"
+            ]
+          },
+          "unavailable": [],
+          "selected": [
+            "a"
+          ],
+          "count": 3
+        },
+        "expected": {
+          "members": [
+            "a"
+          ],
+          "cards": [
+            "a1"
+          ]
+        },
+        "observed": "ValueError: Choose exactly the required number"
+      },
+      "correction": "Added the historical chosen-crew procedure, independently mapped to the third paragraph. It limits the maximum pick to the smaller of the rolled or fixed cap and the number available, then applies ordinary eligibility and equipment-set rules.",
+      "new_chapter_signoff": "Chapter IX, campaign reviewer, renewed after correcting the page 446 historical cap and the page 461 finding. Source ledger entry: IX.jsonl, page 446, Chosen crew / hidden cap.",
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.legacy_choose_crew",
+            "inputs": {
+              "cards_by_member": {
+                "a": [
+                  "a1"
+                ],
+                "b": [
+                  "b1"
+                ],
+                "c": [
+                  "c1"
+                ]
+              },
+              "unavailable": [],
+              "selected": [
+                "a"
+              ],
+              "count": 3
+            },
+            "return_paths": [
+              "members",
+              "cards"
+            ]
+          },
+          {
+            "rule": "m.legacy_choose_crew",
+            "inputs": {
+              "cards_by_member": {
+                "a": [
+                  "a1"
+                ],
+                "b": [
+                  "b1"
+                ]
+              },
+              "unavailable": [
+                "b"
+              ],
+              "count": 4
+            },
+            "return_paths": [
+              "request",
+              "maximum",
+              "eligible"
+            ]
+          },
+          {
+            "rule": "m.legacy_choose_crew",
+            "inputs": {
+              "cards_by_member": {
+                "a": [
+                  "a1"
+                ],
+                "b": [
+                  "b1"
+                ]
+              },
+              "unavailable": [],
+              "selected": [
+                "a",
+                "b"
+              ]
+            },
+            "return_paths": [
+              "members",
+              "cards"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "members": [
+              "a"
+            ],
+            "cards": [
+              "a1"
+            ]
+          },
+          {
+            "request": "choose_secret_crew",
+            "maximum": 1,
+            "eligible": [
+              "a"
+            ]
+          },
+          {
+            "members": [
+              "a",
+              "b"
+            ],
+            "cards": [
+              "a1",
+              "b1"
+            ]
+          }
+        ],
+        "observed": [
+          {
+            "members": [
+              "a"
+            ],
+            "cards": [
+              "a1"
+            ]
+          },
+          {
+            "request": "choose_secret_crew",
+            "maximum": 1,
+            "eligible": [
+              "a"
+            ]
+          },
+          {
+            "members": [
+              "a",
+              "b"
+            ],
+            "cards": [
+              "a1",
+              "b1"
+            ]
+          }
+        ]
+      },
+      "retest": "Pass. The original one-of-three crew is accepted. A cap larger than the eligible roster produces a secret choice up to the available count. Omitting the cap permits both available members."
+    },
+    {
+      "page": 170,
+      "printed_page": 170,
+      "sample_kind": "paragraph",
+      "locator": "First bullet in left column",
+      "summary": "Improvements to three one-die target ratings stop at 2+.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 2,
+      "ids": [
+        "m.campaign_stat_caps"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.campaign_stat_caps",
+            "inputs": {
+              "rating": "t.contact_accuracy",
+              "current": 2,
+              "base": 4
+            },
+            "return_paths": [
+              "limit",
+              "allowed",
+              "improved"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "limit": 2,
+            "allowed": false,
+            "improved": 2
+          }
+        ],
+        "observed": [
+          {
+            "limit": 2,
+            "allowed": false,
+            "improved": 2
+          }
+        ]
+      }
+    },
+    {
+      "page": 113,
+      "printed_page": 113,
+      "sample_kind": "paragraph",
+      "locator": "Fourth indented roster constraint under the founding minimum",
+      "summary": "The count of both line variants must cover all commanders and deputies; support and trainees are excluded.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 7,
+      "ids": [
+        "m.roster_matched_recruits",
+        "m.patrol_composition"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.roster_matched_recruits",
+            "inputs": {
+              "commander_variant": "a",
+              "line_variants": [
+                "a",
+                "b"
+              ],
+              "deputies": 2,
+              "founding": false
+            },
+            "return_paths": [
+              "permitted",
+              "required_line"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "permitted": false,
+            "required_line": 3
+          }
+        ],
+        "observed": [
+          {
+            "permitted": false,
+            "required_line": 3
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "printed_page": 6,
+      "sample_kind": "paragraph",
+      "locator": "Lower right, first paragraph under checks",
+      "summary": "Actions can require a test against a particular rating, including ranged accuracy when making a ranged attack.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 18,
+      "ids": [
+        "m.characteristic_check"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.characteristic_check",
+            "inputs": {
+              "rating_id": "t.ranged_accuracy",
+              "rating": 4,
+              "faces": [
+                4
+              ]
+            },
+            "return_paths": [
+              "passed",
+              "threshold",
+              "dice_used"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "passed": true,
+            "threshold": 4,
+            "dice_used": 1
+          }
+        ],
+        "observed": [
+          {
+            "passed": true,
+            "threshold": 4,
+            "dice_used": 1
+          }
+        ]
+      }
+    },
+    {
+      "page": 319,
+      "printed_page": 319,
+      "sample_kind": "paragraph",
+      "locator": "Founding, lower right column, command ranks",
+      "summary": "A commander or deputy receives its usual free starting skill or template ability and records the selection on its card.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 8,
+      "ids": [
+        "m.event_base_skill"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.event_base_skill",
+            "inputs": {
+              "rank": "deputy",
+              "choice": "option_a",
+              "legal_starting_choices": [
+                "option_a"
+              ]
+            },
+            "return_paths": [
+              "eligible",
+              "record_on_card",
+              "price"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "eligible": true,
+            "record_on_card": "option_a",
+            "price": 0
+          }
+        ],
+        "observed": [
+          {
+            "eligible": true,
+            "record_on_card": "option_a",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "page": 211,
+      "printed_page": 211,
+      "sample_kind": "paragraph",
+      "locator": "End of equipment box, following rating update paragraph",
+      "summary": "Use the old roster rating throughout settlement until the specified update step.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 7,
+      "ids": [
+        "m.asset_freeze_rating",
+        "m.conflict_resupply",
+        "m.conflict_cycle"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.asset_freeze_rating",
+            "inputs": {
+              "old_rating": 487,
+              "at_rating_update": false,
+              "members": []
+            },
+            "return_paths": [
+              "rating"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "rating": 487
+          }
+        ],
+        "observed": [
+          {
+            "rating": 487
+          }
+        ]
+      }
+    },
+    {
+      "page": 423,
+      "printed_page": 423,
+      "sample_kind": "paragraph",
+      "locator": "Fourth card, effect cell",
+      "summary": "A friendly unit within two of the unit hit may become the ranged attack target.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 9,
+      "ids": [
+        "m.card_nearby_intercept"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.card_nearby_intercept",
+            "inputs": {
+              "friendly": true,
+              "gap": 2
+            },
+            "return_paths": [
+              "replace_ranged_recipient"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "replace_ranged_recipient": true
+          }
+        ],
+        "observed": [
+          {
+            "replace_ranged_recipient": true
+          }
+        ]
+      }
+    },
+    {
+      "page": 188,
+      "printed_page": 188,
+      "sample_kind": "paragraph",
+      "locator": "Third panel, first enhanced income paragraph",
+      "summary": "One qualifying link for this asset yields two D6 of income at ten currency per pip.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "selected_unit": 15,
+      "ids": [
+        "m.enterprise_link_income",
+        "m.enterprise_card_h3"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.enterprise_link_income",
+            "inputs": {
+              "card": "h3",
+              "controlled": [
+                "h3",
+                "h2"
+              ],
+              "classification": 1,
+              "faces": [
+                2,
+                6
+              ]
+            },
+            "return_paths": [
+              "income"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "income": 80
+          }
+        ],
+        "observed": [
+          {
+            "income": 80
+          }
+        ]
+      }
+    },
+    {
+      "page": 157,
+      "printed_page": 157,
+      "sample_kind": "paragraph",
+      "locator": "First panel, description before the ordinary benefit heading",
+      "summary": "The opening description characterizes a local electricity supply and its operator. The actionable timing and lighting checks begin in later paragraphs.",
+      "mechanical": "not_applicable",
+      "terminology": "not_applicable",
+      "selected_unit": 1,
+      "exclusion": "Setting description; no procedure or constraint in the selected paragraph."
+    },
+    {
+      "page": 57,
+      "printed_page": 57,
+      "sample_kind": "full_page",
+      "locator": "Whole profile matrix, forty non-heading rows and all nine parameter columns",
+      "summary": "Compared both range limits, both hit modifiers, strength, penetration, damage, supply, and every property on all forty data rows. Five group headings and one subheading carry no independent statistics. Each selected mode is tested at ten inches with a strength-four bearer and template coverage. Lower modes of the last family preserve the less restrictive supply properties.",
+      "mechanical": "pass",
+      "terminology": "pass",
+      "ids": [
+        "m.profile_catalogue_contact_area_pair",
+        "m.profile_catalogue_contact_burst_pair",
+        "m.profile_catalogue_long_burst_options",
+        "m.profile_catalogue_long_contact_disarm",
+        "m.profile_catalogue_long_double_burst_injury",
+        "m.profile_catalogue_long_easy_supply",
+        "m.profile_catalogue_long_electrical_burst",
+        "m.profile_catalogue_long_high_damage_options",
+        "m.profile_catalogue_long_reduced_supply_burst",
+        "m.profile_catalogue_mid_easy_supply_repeat",
+        "m.profile_catalogue_mixed_area_eight_modes",
+        "m.profile_catalogue_patrol_long_high_damage",
+        "m.profile_catalogue_patrol_mixed_area"
+      ],
+      "probe": {
+        "cases": [
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "illumination",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "vegetation",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "additional injury",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "electrical",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "inputs": {
+              "mode": "instability",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_electrical_burst",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "inputs": {
+              "mode": "coating",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "inputs": {
+              "mode": "area condition",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.area_diameter_inches",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "inputs": {
+              "mode": "fragment area",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.area_diameter_inches",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "burning",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "area condition",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.area_diameter_inches",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "illumination",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "vegetation",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "additional injury",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "repeating displacement",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "fragment area",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.area_diameter_inches",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_area_eight_modes",
+            "inputs": {
+              "mode": "variable wound template",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage",
+            "inputs": {
+              "mode": "penetration upgrade",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_patrol_mixed_area",
+            "inputs": {
+              "mode": "repeating displacement",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_patrol_mixed_area",
+            "inputs": {
+              "mode": "variable wound template",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_contact_disarm",
+            "inputs": {
+              "mode": "ranged",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_contact_disarm",
+            "inputs": {
+              "mode": "extended contact",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_easy_supply",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_easy_supply",
+            "inputs": {
+              "mode": "penetration upgrade",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mid_easy_supply_repeat",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mid_easy_supply_repeat",
+            "inputs": {
+              "mode": "penetration upgrade",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_burst_pair",
+            "inputs": {
+              "mode": "extended contact",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_burst_pair",
+            "inputs": {
+              "mode": "repeating",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_area_pair",
+            "inputs": {
+              "mode": "extended contact",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_area_pair",
+            "inputs": {
+              "mode": "variable wound template",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_area_pair",
+            "inputs": {
+              "mode": "burning template",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_contact_area_pair",
+            "inputs": {
+              "mode": "displacement injury",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_double_burst_injury",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_reduced_supply_burst",
+            "inputs": {
+              "mode": "standard",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_reduced_supply_burst",
+            "inputs": {
+              "mode": "illumination",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_reduced_supply_burst",
+            "inputs": {
+              "mode": "vegetation",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_long_reduced_supply_burst",
+            "inputs": {
+              "mode": "additional injury",
+              "distance_inches": 10,
+              "bearer_strength": 4,
+              "template_covers": true
+            },
+            "return_paths": [
+              "profile.short_range_inches",
+              "profile.long_range_inches",
+              "profile.short_hit_modifier",
+              "profile.long_hit_modifier",
+              "profile.strength",
+              "profile.penetration",
+              "profile.damage",
+              "profile.ammo_target",
+              "profile.properties",
+              "profile.rapid_fire_dice",
+              "range_band",
+              "resolved_strength"
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_expendable_stock",
+              "m.profile_shield_disruption",
+              "m.profile_automatic_wound_on_hit",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_unstable_on_hit",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 9,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 2,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 5,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.shot_variable_hits",
+              "m.profile_automatic_wound_on_hit"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.profile_coating_condition",
+              "m.profile_expendable_stock"
+            ],
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_direct_condition",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_expendable_stock"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 5,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.profile_expendable_stock",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 18,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_direct_condition",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 18,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_expendable_stock"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -2,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_six_wound_damage",
+              "m.profile_overheat_supply_alert"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.automatic_reload"
+            ],
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.reaction_equipment_trait",
+              "m.contact_select",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 18,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 2,
+            "profile.properties": [
+              "m.automatic_reload"
+            ],
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 18,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 3,
+            "profile.properties": [
+              "m.profile_overheat_supply_alert"
+            ],
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 10,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.automatic_reload",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 10,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_overheat_supply_alert"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": -1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.contact_select",
+              "m.profile_cumbersome_use",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": -1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.contact_select",
+              "m.profile_cumbersome_use",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.automatic_reload",
+              "m.area_taper_place",
+              "m.profile_random_wound_count"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.area_taper_place",
+              "m.supply_reload"
+            ],
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.upgrade_injury_face"
+            ],
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 6,
+            "profile.long_range_inches": 20,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_reserve_bypassing_injury"
+            ],
+            "profile.rapid_fire_dice": 2,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          }
+        ],
+        "observed": [
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.shot_variable_hits",
+              "m.supply_reload"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_expendable_stock",
+              "m.profile_shield_disruption",
+              "m.profile_automatic_wound_on_hit",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_unstable_on_hit",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 9,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 2,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 5,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.shot_variable_hits",
+              "m.profile_automatic_wound_on_hit"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.profile_coating_condition",
+              "m.profile_expendable_stock"
+            ],
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_direct_condition",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_expendable_stock"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 5,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.profile_expendable_stock",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 18,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_direct_condition",
+              "m.profile_expendable_stock",
+              "m.profile_single_use"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.supply_reload",
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 18,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -1,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.area_circle_declare",
+              "m.profile_expendable_stock"
+            ],
+            "profile.area_diameter_inches": 3,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": -2,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_six_wound_damage",
+              "m.profile_overheat_supply_alert"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 4,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.profile_random_wound_count",
+              "m.area_taper_place"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": 12,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 4,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.automatic_reload"
+            ],
+            "range_band": "short",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.reaction_equipment_trait",
+              "m.contact_select",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 18,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 2,
+            "profile.properties": [
+              "m.automatic_reload"
+            ],
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 18,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 3,
+            "profile.properties": [
+              "m.profile_overheat_supply_alert"
+            ],
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 10,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.automatic_reload",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 10,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_overheat_supply_alert"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "short",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": -1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.contact_select",
+              "m.profile_cumbersome_use",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": "engagement",
+            "profile.long_range_inches": 2,
+            "profile.short_hit_modifier": -1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": {
+              "user_modifier": 1
+            },
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": null,
+            "profile.properties": [
+              "m.contact_select",
+              "m.profile_cumbersome_use",
+              "m.profile_extended_contact"
+            ],
+            "range_band": null,
+            "resolved_strength": 5
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 2,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.automatic_reload",
+              "m.area_taper_place",
+              "m.profile_random_wound_count"
+            ],
+            "range_band": "long",
+            "resolved_strength": 2
+          },
+          {
+            "profile.short_range_inches": null,
+            "profile.long_range_inches": "template",
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.burn_condition_apply",
+              "m.area_taper_place",
+              "m.supply_reload"
+            ],
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 12,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 4,
+            "profile.penetration": -1,
+            "profile.damage": 2,
+            "profile.ammo_target": 4,
+            "profile.properties": [
+              "m.impact_displacement_trait",
+              "m.upgrade_injury_face"
+            ],
+            "range_band": "long",
+            "resolved_strength": 4
+          },
+          {
+            "profile.short_range_inches": 6,
+            "profile.long_range_inches": 20,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": -1,
+            "profile.strength": 3,
+            "profile.penetration": -2,
+            "profile.damage": 1,
+            "profile.ammo_target": 6,
+            "profile.properties": [
+              "m.shot_variable_hits",
+              "m.profile_reserve_bypassing_injury"
+            ],
+            "profile.rapid_fire_dice": 2,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.dark_light_area",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 1,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.property_special_target_damage",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          },
+          {
+            "profile.short_range_inches": 8,
+            "profile.long_range_inches": 24,
+            "profile.short_hit_modifier": 0,
+            "profile.long_hit_modifier": 0,
+            "profile.strength": 3,
+            "profile.penetration": 0,
+            "profile.damage": 1,
+            "profile.ammo_target": 5,
+            "profile.properties": [
+              "m.profile_posthit_minor_injury",
+              "m.shot_variable_hits"
+            ],
+            "profile.rapid_fire_dice": 1,
+            "range_band": "long",
+            "resolved_strength": 3
+          }
+        ]
+      }
+    }
+  ],
+  "enumeration_convention": "Read the printed columns from left to right and rows from top to bottom. Count body paragraphs, including bullets, full-sentence timing and effect cells, parenthetical notes, sidebar prose, and short injury outcome descriptions. Omit headings, numerical matrices, running furniture, standalone lists of names, and paragraphs starting on the preceding page.",
+  "unit_index": {
+    "6": [
+      "roster members",
+      "profile example",
+      "rating definitions lead-in",
+      "movement",
+      "contact accuracy",
+      "ranged accuracy",
+      "strength",
+      "resistance",
+      "reserve",
+      "reflex",
+      "attacks",
+      "command",
+      "composure",
+      "resolve",
+      "reasoning",
+      "plain-number modifiers",
+      "target-number modifiers",
+      "check introduction"
+    ],
+    "48": [
+      "direct injury without reserve loss",
+      "apply injury results",
+      "possible injury states",
+      "fall distance band",
+      "persistent injury trigger",
+      "ordered consequence row 1",
+      "ordered consequence row 2",
+      "ordered consequence row 3",
+      "ordered consequence row 4",
+      "ordered consequence row 5",
+      "ordered consequence row 6",
+      "ordered consequence row 7",
+      "ordered consequence row 8",
+      "ordered consequence row 9",
+      "ordered consequence row 10",
+      "ordered consequence row 11",
+      "ordered consequence row 12",
+      "local panic trigger",
+      "local test modifiers",
+      "immediate panic move",
+      "later recovery and counterattack"
+    ],
+    "57": [],
+    "113": [
+      "composition introduction",
+      "commander",
+      "line minimum",
+      "first branch",
+      "second branch",
+      "deputies",
+      "line-to-officer ratio",
+      "item capacity",
+      "general kit",
+      "attachment exclusion",
+      "campaign introduction",
+      "new member equipment",
+      "new items into storage",
+      "permitted categories",
+      "alternative sets",
+      "displaced gear",
+      "naming sidebar prose"
+    ],
+    "157": [
+      "first asset description",
+      "ordinary lead-in",
+      "lighting election",
+      "restart cycle",
+      "enhanced lead-in",
+      "standing",
+      "second asset description",
+      "ordinary lead-in",
+      "income",
+      "captive assignment and transfer",
+      "enhanced lead-in",
+      "standing",
+      "third asset description",
+      "ordinary lead-in",
+      "income",
+      "enhanced lead-in",
+      "standing",
+      "linked income"
+    ],
+    "170": [
+      "cap introduction",
+      "one-die target floor",
+      "two-die target floor",
+      "two-step relative caps",
+      "one-step relative caps",
+      "eligible ranks",
+      "access by roster and rank",
+      "command access",
+      "skill generation"
+    ],
+    "188": [
+      "panel 1 description",
+      "panel 1 links",
+      "panel 1 income",
+      "panel 1 access",
+      "panel 1 one link",
+      "panel 1 both links",
+      "panel 2 description",
+      "panel 2 links",
+      "panel 2 income",
+      "panel 2 one link",
+      "panel 2 both links",
+      "panel 3 description",
+      "panel 3 links",
+      "panel 3 equipment",
+      "panel 3 one link",
+      "panel 3 both links",
+      "panel 4 description",
+      "panel 4 links",
+      "panel 4 equipment",
+      "panel 4 access",
+      "panel 4 one link",
+      "panel 4 both links"
+    ],
+    "211": [
+      "equipment pricing",
+      "retention and sets",
+      "extra cards",
+      "single roster entry",
+      "draw one set",
+      "share equipment",
+      "rating update",
+      "outcome reporting",
+      "campaign survival introduction",
+      "final awards paragraph continuing on next page"
+    ],
+    "319": [
+      "linked-play introduction",
+      "occasional play",
+      "standalone guidance",
+      "creation introduction",
+      "starting limits",
+      "registration",
+      "unspent funds",
+      "free starting ability",
+      "equipment access",
+      "agreed rarity cutoff"
+    ],
+    "420": [
+      "row 1 timing",
+      "row 1 effect",
+      "row 2 timing",
+      "row 2 effect",
+      "row 3 timing",
+      "row 3 effect",
+      "row 4 timing",
+      "row 4 board note",
+      "row 4 effect",
+      "row 5 timing",
+      "row 5 board note",
+      "row 5 effect",
+      "row 6 timing",
+      "row 6 effect",
+      "row 7 timing",
+      "row 7 effect",
+      "row 8 timing",
+      "row 8 effect",
+      "row 9 timing",
+      "row 9 effect",
+      "row 10 timing",
+      "row 10 effect",
+      "row 11 timing",
+      "row 11 effect",
+      "row 12 timing",
+      "row 12 effect",
+      "row 13 timing",
+      "row 13 board note",
+      "row 13 effect",
+      "row 14 timing",
+      "row 14 effect",
+      "row 15 timing",
+      "row 15 effect",
+      "row 16 timing",
+      "row 16 effect",
+      "row 17 timing",
+      "row 17 effect",
+      "row 18 timing",
+      "row 18 effect",
+      "row 18 special action and movement",
+      "row 18 carrier removed before use"
+    ],
+    "423": [
+      "row 1 timing",
+      "row 1 effect",
+      "row 2 timing",
+      "row 2 board note",
+      "row 2 effect",
+      "row 3 timing",
+      "row 3 effect",
+      "row 4 timing",
+      "row 4 effect",
+      "row 5 timing",
+      "row 5 effect",
+      "row 6 timing",
+      "row 6 effect",
+      "row 7 timing",
+      "row 7 effect",
+      "row 8 timing",
+      "row 8 effect",
+      "row 9 timing",
+      "row 9 effect",
+      "row 10 timing",
+      "row 10 effect",
+      "row 11 timing",
+      "row 11 effect",
+      "row 12 timing",
+      "row 12 effect",
+      "row 13 timing",
+      "row 13 effect",
+      "row 14 timing",
+      "row 14 effect",
+      "row 15 timing",
+      "row 15 effect",
+      "row 16 timing",
+      "row 16 effect",
+      "row 17 timing",
+      "row 17 effect",
+      "row 18 timing",
+      "row 18 effect",
+      "row 19 timing",
+      "row 19 effect",
+      "row 20 timing",
+      "row 20 effect",
+      "row 21 timing",
+      "row 21 effect"
+    ],
+    "446": [
+      "available participants",
+      "random crew selection",
+      "chosen crew up to the cap",
+      "deployment lead-in",
+      "deployment and first priority"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "state_sha256": "4967d294a3b2f4dcc63ef899d40c2c159d57e64536cade26b1ac4fc60c054367",
+  "legal_sha256": "9d9bb79e5580dc812b5f4d8979c4f4187a712a271169c2563440f2050a3060c9",
+  "move_feature_sha256": "b105e67a9607d6ad573be90d2e76a21486e1b5d45433064efacd50d5641ba47a",
+  "models": [
+    {
+      "type": "numpy_tanh_v1",
+      "model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+      "replica_seed": 516101,
+      "stage": "trained"
+    },
+    {
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": null
+    }
+  ],
+  "native": {
+    "outcome": "W",
+    "rounds": 18,
+    "reason": "elimination",
+    "decisions": 115,
+    "next_west": 23,
+    "eligible_fighters": "0",
+    "elevation_move_legal": 1,
+    "trace_sha256": "63bd7f37f5c75dbc7bea29f3f28ad7dfd2e690b260418a3555caf48fa9d1c533",
+    "native_replay_sha256": "ea06078f043b49186279bb4723fb2277952f89a3670e48e5994f5e1a4e592c76"
+  },
+  "alternative_traces": {
+    "3639100000": {
+      "stairwell": {
+        "outcome": "D",
+        "rounds": 18,
+        "reason": "round_limit",
+        "decisions": 125,
+        "next_west": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "trace_sha256": "ba5924927a448d845d856eb862d5d5fb3a8d639a0e77ea6c561c0e5eb9144536"
+      },
+      "quay": {
+        "outcome": "W",
+        "rounds": 13,
+        "reason": "elimination",
+        "decisions": 83,
+        "next_west": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "trace_sha256": "3a1768076bb8f4ba32ea90d834e05e78961500c2014dd3a7a0e9fff70db66003"
+      }
+    },
+    "3639100001": {
+      "stairwell": {
+        "outcome": "W",
+        "rounds": 16,
+        "reason": "elimination",
+        "decisions": 93,
+        "next_west": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "trace_sha256": "4fdf1683af201be7b244e55508b4c0af88b31bce6e54356c0106b45d95678612"
+      },
+      "quay": {
+        "outcome": "D",
+        "rounds": 18,
+        "reason": "round_limit",
+        "decisions": 121,
+        "next_west": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "trace_sha256": "46ce94ea1c6fd42009e4c3662eb4070ed8e07a833b4ebcc03f5f7214452d1cef"
+      }
+    }
+  }
+}

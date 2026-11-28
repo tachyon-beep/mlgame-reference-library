@@ -1,0 +1,678 @@
+[
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {},
+    "expected": {
+      "request": "participant_agreement"
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "moderated": true
+    },
+    "expected": {
+      "request": "moderator_decision_or_participant_agreement"
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "enabled": false,
+      "additional_effects": []
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "enabled": true,
+      "request": "identify_pieces_and_effects_before_play"
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      }
+    },
+    "expected": {
+      "enabled": true,
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      },
+      "piece": "pipe-a"
+    },
+    "expected": {
+      "enabled": true,
+      "piece": "pipe-a",
+      "additional_effects": [
+        "fuel_spill"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      },
+      "piece": "tower"
+    },
+    "expected": {
+      "enabled": true,
+      "piece": "tower",
+      "additional_effects": [
+        "suction",
+        "panel"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      },
+      "piece": "pipe-b"
+    },
+    "expected": {
+      "enabled": true,
+      "piece": "pipe-b",
+      "additional_effects": []
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      },
+      "piece": "other"
+    },
+    "expected": {
+      "enabled": true,
+      "piece": "other",
+      "additional_effects": []
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "moderated": true,
+      "moderator_choice": false,
+      "participant_choices": [
+        true,
+        true
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      }
+    },
+    "expected": {
+      "enabled": false,
+      "additional_effects": []
+    }
+  },
+  {
+    "rule": "m.terrain_module",
+    "pages": [
+      30
+    ],
+    "inputs": {
+      "moderated": true,
+      "moderator_choice": true,
+      "participant_choices": [
+        true,
+        false
+      ],
+      "assignments": {
+        "pipe-a": [
+          "fuel_spill"
+        ],
+        "tower": [
+          "suction",
+          "panel"
+        ],
+        "pipe-b": []
+      },
+      "piece": "tower"
+    },
+    "expected": {
+      "enabled": true,
+      "piece": "tower",
+      "additional_effects": [
+        "suction",
+        "panel"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "feature": "heated_pit",
+      "regions": [
+        "raised-furnace"
+      ],
+      "occupied_regions": [
+        "gantry-above"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [],
+      "partly_or_wholly_inside": false,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "feature": "open_current",
+      "regions": [
+        "split-pipe-upper"
+      ],
+      "occupied_regions": [
+        "split-pipe-upper"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "split-pipe-upper"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": true
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "trapping_vat",
+      "regions": [
+        "upper-vat",
+        "lower-vat"
+      ],
+      "occupied_regions": [
+        "upper-vat",
+        "rim"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "upper-vat"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "suction_fixture",
+      "regions": [
+        "wall-panel-2"
+      ],
+      "occupied_regions": [
+        "walkway-over-wall"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [],
+      "partly_or_wholly_inside": false,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compaction_pit",
+      "regions": [
+        "shaft-at-level-3"
+      ],
+      "occupied_regions": [
+        "shaft-at-level-3"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "shaft-at-level-3"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": true
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      37
+    ],
+    "inputs": {
+      "feature": "fuel_storage",
+      "regions": [
+        "inside-original-footprint"
+      ],
+      "occupied_regions": [
+        "adjacent",
+        "inside-original-footprint"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "inside-original-footprint"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "feature": "spore_area",
+      "regions": [
+        "west-patch",
+        "east-patch"
+      ],
+      "occupied_regions": [
+        "east-patch"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "east-patch"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": true
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      40
+    ],
+    "inputs": {
+      "feature": "collapsed_section",
+      "regions": [
+        "walkway-gap"
+      ],
+      "occupied_regions": [
+        "intact-surface"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [],
+      "partly_or_wholly_inside": false,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "feature": "flood_water",
+      "regions": [
+        "ground-west",
+        "ground-east"
+      ],
+      "occupied_regions": [
+        "upper-walkway"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [],
+      "partly_or_wholly_inside": false,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "feature": "darkness",
+      "regions": [
+        "shadow-behind-wall"
+      ],
+      "occupied_regions": [
+        "front-lit",
+        "shadow-behind-wall"
+      ]
+    },
+    "expected": {
+      "overlapping_regions": [
+        "shadow-behind-wall"
+      ],
+      "partly_or_wholly_inside": true,
+      "wholly_inside": false
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      37
+    ],
+    "inputs": {
+      "feature": "fuel_storage",
+      "regions": [
+        "original-outline"
+      ]
+    },
+    "expected": {
+      "feature": "fuel_storage",
+      "regions": [
+        "original-outline"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "feature": "spore_area"
+    },
+    "expected": {
+      "request": "identify_feature_boundaries"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "feature": "spore_area",
+      "regions": [
+        "patch"
+      ],
+      "occupied_regions": []
+    },
+    "expected": {
+      "request": "identify_surface_regions_occupied_on_board"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      40
+    ],
+    "inputs": {
+      "feature": "fall_destination",
+      "no_ground_layout": true
+    },
+    "expected": {
+      "unresolved": "no_landing_observed_on_layout_without_ground"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      40
+    ],
+    "inputs": {
+      "feature": "fall_destination",
+      "no_ground_layout": true,
+      "landing_region": "lower-walkway"
+    },
+    "expected": {
+      "observed_landing": "lower-walkway"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      40
+    ],
+    "inputs": {
+      "feature": "fall_destination"
+    },
+    "expected": {
+      "request": "identify_actual_landing"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "feature": "nest_sites"
+    },
+    "expected": {
+      "request": "identify_individual_nest_sites"
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "feature": "nest_sites",
+      "nests": [
+        "near",
+        "far"
+      ]
+    },
+    "expected": {
+      "nest_sites": [
+        "near",
+        "far"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_hazard_geometry",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "feature": "nest_sites",
+      "nests": [
+        "near",
+        "far",
+        "walled"
+      ],
+      "nearest_points": {
+        "near": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "far": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            4
+          ]
+        ],
+        "walled": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "crossed_features": {
+        "walled": [
+          "solid"
+        ]
+      }
+    },
+    "expected": {
+      "measurements": {
+        "near": {
+          "may_measure": true,
+          "inches": 0.0,
+          "prior_decisions_binding": false
+        },
+        "far": {
+          "may_measure": true,
+          "inches": 5.0,
+          "prior_decisions_binding": false
+        },
+        "walled": {
+          "may_measure": false,
+          "prior_decisions_binding": false
+        }
+      }
+    }
+  }
+]

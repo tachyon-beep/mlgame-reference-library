@@ -1,0 +1,1339 @@
+[
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 12,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 12,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 13,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 13,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 14,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 14,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 15,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 15,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 16,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 16,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 21,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 21,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 22,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 22,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 23,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 23,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 24,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 24,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 25,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 25,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 26,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 26,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 31,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 31,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 32,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 32,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 33,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 33,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 34,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 34,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 35,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 35,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 36,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 36,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 41,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 41,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 42,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 42,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 43,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 43,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 44,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 44,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 45,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 45,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 61,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 61,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 62,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 62,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 63,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 63,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 64,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 64,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 65,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 65,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 46,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 46,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.command",
+        "t.composure"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 51,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 51,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.reasoning",
+        "t.resolve"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 52,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 52,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.ranged_accuracy"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 53,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 53,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.contact_accuracy"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 54,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 54,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.movement_allowance"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 55,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 55,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.strength"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 56,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 56,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.resistance"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 66,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 66,
+      "consequence": "permanent_removal",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 1
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 66,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "result": 66,
+      "consequence": "permanent_removal",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 11,
+      "caused_by_attack_action": true,
+      "experience_die": 1
+    },
+    "expected": {
+      "result": 11,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 1,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 11,
+      "caused_by_attack_action": true,
+      "experience_die": 3
+    },
+    "expected": {
+      "result": 11,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 3,
+      "attacker_experience": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 11,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "request": "d3_experience"
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.contact_accuracy": 5
+      },
+      "worsen": [
+        "t.contact_accuracy"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.contact_accuracy": 6
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.contact_accuracy": 6
+      },
+      "worsen": [
+        "t.contact_accuracy"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.contact_accuracy": 6
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.ranged_accuracy": 6
+      },
+      "worsen": [
+        "t.ranged_accuracy"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.ranged_accuracy": 6
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.reflex": 5
+      },
+      "worsen": [
+        "t.reflex"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.reflex": 6
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.command": 11
+      },
+      "worsen": [
+        "t.command"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.command": 12
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.composure": 12
+      },
+      "worsen": [
+        "t.composure"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.composure": 12
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.resolve": 11
+      },
+      "worsen": [
+        "t.resolve"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.resolve": 12
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.reasoning": 12
+      },
+      "worsen": [
+        "t.reasoning"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.reasoning": 12
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.movement_allowance": 2
+      },
+      "worsen": [
+        "t.movement_allowance"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.movement_allowance": 1
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.movement_allowance": 1
+      },
+      "worsen": [
+        "t.movement_allowance"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.movement_allowance": 1
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.strength": 1
+      },
+      "worsen": [
+        "t.strength"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.strength": 1
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.resistance": 2
+      },
+      "worsen": [
+        "t.resistance"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.resistance": 1
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_bounds",
+    "inputs": {
+      "profile": {
+        "t.command": 12,
+        "t.composure": 8,
+        "t.strength": 4
+      },
+      "worsen": [
+        "t.command",
+        "t.composure"
+      ]
+    },
+    "expected": {
+      "profile": {
+        "t.command": 12,
+        "t.composure": 9,
+        "t.strength": 4
+      },
+      "mark_absence": true,
+      "value_change": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 0,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "request": "ordered_d6_pairs",
+      "remaining": 1
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 0,
+      "caused_by_attack_action": false,
+      "pairs": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "result": 12,
+          "consequence": "no_lasting_effect",
+          "worsen": [],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        }
+      ],
+      "absence_battles_from_this_roll": 0
+    },
+    "pages": [
+      48,
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 2,
+      "caused_by_attack_action": true,
+      "pairs": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "request": "ordered_d6_pairs",
+      "remaining": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 2,
+      "caused_by_attack_action": true,
+      "pairs": [
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "result": 26,
+          "consequence": "no_lasting_effect",
+          "worsen": [],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        },
+        {
+          "result": 62,
+          "consequence": "needs_critical_care",
+          "worsen": [],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        }
+      ],
+      "absence_battles_from_this_roll": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 3,
+      "caused_by_attack_action": true,
+      "pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "experience_faces": [
+        1
+      ]
+    },
+    "expected": {
+      "request": "d3_experience_faces",
+      "remaining": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 3,
+      "caused_by_attack_action": true,
+      "pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "experience_faces": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "result": 11,
+          "consequence": "t.campaign_absence",
+          "worsen": [],
+          "recipient_experience": 3,
+          "attacker_experience": 0
+        },
+        {
+          "result": 46,
+          "consequence": "t.campaign_absence",
+          "worsen": [
+            "t.command",
+            "t.composure"
+          ],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        },
+        {
+          "result": 11,
+          "consequence": "t.campaign_absence",
+          "worsen": [],
+          "recipient_experience": 1,
+          "attacker_experience": 0
+        }
+      ],
+      "absence_battles_from_this_roll": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_roll",
+    "inputs": {
+      "removal_faces": 2,
+      "caused_by_attack_action": false,
+      "pairs": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "result": 56,
+          "consequence": "t.campaign_absence",
+          "worsen": [
+            "t.resistance"
+          ],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        },
+        {
+          "result": 56,
+          "consequence": "t.campaign_absence",
+          "worsen": [
+            "t.resistance"
+          ],
+          "recipient_experience": 0,
+          "attacker_experience": 0
+        }
+      ],
+      "absence_battles_from_this_roll": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 1
+    },
+    "expected": {
+      "new_casualty": true,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 2
+    },
+    "expected": {
+      "new_casualty": true,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 3
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 4
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 5
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 6
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true
+    },
+    "expected": {
+      "request": "d6"
+    },
+    "pages": [
+      145
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": false
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145
+    ]
+  }
+]

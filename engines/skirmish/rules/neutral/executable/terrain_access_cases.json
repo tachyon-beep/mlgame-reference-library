@@ -1,0 +1,1221 @@
+[
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "event": "setup",
+      "door_at_entrance": true,
+      "exterior_terminal": true,
+      "duct_into_room": false,
+      "board": "open"
+    },
+    "expected": {
+      "legal": true,
+      "starting_wounds": 4,
+      "resistance": 8,
+      "may_use_separate_interior_board": true
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "event": "setup",
+      "door_at_entrance": true,
+      "exterior_terminal": true,
+      "duct_into_room": false,
+      "board": "walled"
+    },
+    "expected": {
+      "legal": true,
+      "starting_wounds": 4,
+      "resistance": 8,
+      "may_use_separate_interior_board": false
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "event": "setup",
+      "door_at_entrance": false,
+      "exterior_terminal": true,
+      "duct_into_room": false,
+      "board": "open"
+    },
+    "expected": {
+      "legal": false,
+      "starting_wounds": 4,
+      "resistance": 8,
+      "may_use_separate_interior_board": true
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "event": "setup",
+      "door_at_entrance": true,
+      "exterior_terminal": false,
+      "duct_into_room": false,
+      "board": "walled"
+    },
+    "expected": {
+      "legal": false,
+      "starting_wounds": 4,
+      "resistance": 8,
+      "may_use_separate_interior_board": false
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      41
+    ],
+    "inputs": {
+      "event": "setup",
+      "door_at_entrance": true,
+      "exterior_terminal": true,
+      "duct_into_room": true,
+      "board": "walled"
+    },
+    "expected": {
+      "legal": false,
+      "starting_wounds": 4,
+      "resistance": 8,
+      "may_use_separate_interior_board": false
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": true,
+      "request": "force_d6"
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1,
+      "face": 4
+    },
+    "expected": {
+      "legal": true,
+      "total": 10,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1,
+      "face": 5
+    },
+    "expected": {
+      "legal": true,
+      "total": 11,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_engaged",
+      "base_contact": true,
+      "strength": 4,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "force",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": false,
+      "strength": 4,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": true,
+      "modifier": -4,
+      "request": "reasoning_2d6"
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "modifier": -4,
+      "passed": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "modifier": -4,
+      "passed": true,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "passed": true,
+      "modifier": -2,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "check_occupants": true
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1.01,
+      "linked": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": false,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      21,
+      41
+    ],
+    "inputs": {
+      "event": "terminal",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.suppressed",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 0
+      }
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 0
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "legal": true,
+      "automatic_hit": true,
+      "request": "wound_d6"
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41,
+      47
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "face": 4,
+      "damage": 4
+    },
+    "expected": {
+      "legal": true,
+      "automatic_hit": true,
+      "wounded": false,
+      "required": 5,
+      "removed": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41,
+      47
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "face": 5,
+      "damage": 3
+    },
+    "expected": {
+      "legal": true,
+      "automatic_hit": true,
+      "wounded": true,
+      "required": 5,
+      "removed": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 1
+      }
+    }
+  },
+  {
+    "rule": "m.restricted_access",
+    "pages": [
+      17,
+      41,
+      47
+    ],
+    "inputs": {
+      "event": "attack",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "face": 6,
+      "damage": 5
+    },
+    "expected": {
+      "legal": true,
+      "automatic_hit": true,
+      "wounded": true,
+      "required": 5,
+      "removed": true,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 0
+      }
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true
+    },
+    "expected": {
+      "legal": true,
+      "slots_used": 2,
+      "place_on_top": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_engaged",
+      "contact_at_activation_start": true,
+      "prior_own_action": "m.scenario_scale_wall"
+    },
+    "expected": {
+      "legal": true,
+      "slots_used": 2,
+      "place_on_top": true
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true,
+      "prior_own_action": "m.ordinary_move"
+    },
+    "expected": {
+      "legal": true,
+      "slots_used": 2,
+      "place_on_top": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": false,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true,
+      "slots": 1
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": false,
+      "prior_own_action": "m.scenario_scale_wall"
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.suppressed",
+      "contact_at_activation_start": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": false,
+      "board": "open",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_scale_wall",
+    "pages": [
+      23,
+      26,
+      466
+    ],
+    "inputs": {
+      "encounter": true,
+      "board": "walled",
+      "attacker": true,
+      "posture": "t.upright_free",
+      "contact_at_activation_start": true
+    },
+    "expected": {
+      "legal": false,
+      "routes": [
+        "two_locked_doors",
+        "passage_card"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "request": "hit_d6",
+      "required": 5
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1.001,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1.001
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": false,
+      "target_gap": 1
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1,
+      "face": 1
+    },
+    "expected": {
+      "legal": true,
+      "hit": false,
+      "next": [
+        "m.shot_supply"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1,
+      "face": 4
+    },
+    "expected": {
+      "legal": true,
+      "hit": false,
+      "next": [
+        "m.shot_supply"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1,
+      "face": 5
+    },
+    "expected": {
+      "legal": true,
+      "hit": true,
+      "next": [
+        "m.shot_supply",
+        "m.shot_pin",
+        "m.impact_wound"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "direct",
+      "opposing": true,
+      "target_gap": 1,
+      "face": 6
+    },
+    "expected": {
+      "legal": true,
+      "hit": true,
+      "next": [
+        "m.shot_supply",
+        "m.shot_pin",
+        "m.impact_wound"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "taper"
+    },
+    "expected": {
+      "legal": true,
+      "request": "fighter_distances_to_far_end"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "taper",
+      "far_units": [
+        {
+          "id": "friendly",
+          "gap": 0.3
+        },
+        {
+          "id": "enemy",
+          "gap": 2
+        },
+        {
+          "id": "far",
+          "gap": 2.01
+        }
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "hit_units": [
+        "friendly",
+        "enemy"
+      ],
+      "supply": "m.shot_supply",
+      "per_recipient": [
+        "m.shot_pin",
+        "m.impact_wound"
+      ]
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle"
+    },
+    "expected": {
+      "unresolved": "base_text_has_no_circular_marker_procedure"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "fighter",
+      "target_gap": 1.01
+    },
+    "expected": {
+      "legal": false,
+      "source": "community_ruling"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "fighter",
+      "target_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "source": "community_ruling",
+      "aim_at": "fighter",
+      "request": "marker_d6"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "fighter",
+      "target_gap": 1,
+      "face": 4
+    },
+    "expected": {
+      "legal": true,
+      "source": "community_ruling",
+      "aim_at": "fighter",
+      "request": "ordinary_scatter",
+      "next": "m.area_circle_scatter"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21,
+      43
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "point",
+      "target_gap": 1,
+      "face": 5
+    },
+    "expected": {
+      "legal": true,
+      "source": "community_ruling",
+      "aim_at": "point",
+      "marker": {
+        "result": "stay"
+      },
+      "supply": "m.shot_supply",
+      "next": "m.area_recipients"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21,
+      43
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "fighter",
+      "target_gap": 1,
+      "face": 1,
+      "scatter": {
+        "marked_direction": false,
+        "distance_die": 4,
+        "arrow": "right",
+        "barrier_distance": 2
+      }
+    },
+    "expected": {
+      "legal": true,
+      "source": "community_ruling",
+      "aim_at": "fighter",
+      "marker": {
+        "result": "displace",
+        "arrow": "right",
+        "distance": 2
+      },
+      "supply": "m.shot_supply",
+      "next": "m.area_recipients"
+    }
+  },
+  {
+    "rule": "m.attack_connector",
+    "pages": [
+      21,
+      43
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "near_gap": 1,
+      "profile": "circle",
+      "use_community_ruling": true,
+      "aim_at": "fighter",
+      "target_gap": 1,
+      "face": 3,
+      "scatter": {
+        "marked_direction": true,
+        "distance_die": 1
+      }
+    },
+    "expected": {
+      "legal": true,
+      "source": "community_ruling",
+      "aim_at": "fighter",
+      "marker": {
+        "result": "m.area_circle_misfire"
+      },
+      "supply": "m.shot_supply",
+      "next": "m.area_circle_misfire"
+    }
+  }
+]

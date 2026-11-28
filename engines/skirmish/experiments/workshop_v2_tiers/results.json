@@ -1,0 +1,184 @@
+{
+  "perspective": "named tier against fixed Reference",
+  "rules_version": 5,
+  "generator": "workshop-v2",
+  "layouts": 64,
+  "paired_seeds_per_layout": 24,
+  "games": 9216,
+  "tiers": {
+    "rookie": {
+      "games": 3072,
+      "wins": 199,
+      "draws": 1936,
+      "losses": 937,
+      "score": 0.3798828125,
+      "win_rate": 0.06477864583333333
+    },
+    "regular": {
+      "games": 3072,
+      "wins": 764,
+      "draws": 1839,
+      "losses": 469,
+      "score": 0.5480143229166666,
+      "win_rate": 0.24869791666666666
+    },
+    "veteran": {
+      "games": 3072,
+      "wins": 1250,
+      "draws": 1638,
+      "losses": 184,
+      "score": 0.6735026041666666,
+      "win_rate": 0.4069010416666667
+    }
+  },
+  "by_reference_seat": {
+    "0": {
+      "rookie": {
+        "games": 1536,
+        "wins": 109,
+        "draws": 955,
+        "losses": 472,
+        "score": 0.3818359375,
+        "win_rate": 0.07096354166666667
+      },
+      "regular": {
+        "games": 1536,
+        "wins": 377,
+        "draws": 921,
+        "losses": 238,
+        "score": 0.5452473958333334,
+        "win_rate": 0.24544270833333334
+      },
+      "veteran": {
+        "games": 1536,
+        "wins": 650,
+        "draws": 794,
+        "losses": 92,
+        "score": 0.681640625,
+        "win_rate": 0.4231770833333333
+      }
+    },
+    "1": {
+      "rookie": {
+        "games": 1536,
+        "wins": 90,
+        "draws": 981,
+        "losses": 465,
+        "score": 0.3779296875,
+        "win_rate": 0.05859375
+      },
+      "regular": {
+        "games": 1536,
+        "wins": 387,
+        "draws": 918,
+        "losses": 231,
+        "score": 0.55078125,
+        "win_rate": 0.251953125
+      },
+      "veteran": {
+        "games": 1536,
+        "wins": 600,
+        "draws": 844,
+        "losses": 92,
+        "score": 0.6653645833333334,
+        "win_rate": 0.390625
+      }
+    }
+  },
+  "contrasts": {
+    "regular_minus_rookie": {
+      "score": {
+        "estimate": 0.16813151041666666,
+        "ci95": [
+          0.15299479166666666,
+          0.18375651041666666
+        ],
+        "layout_directions": {
+          "ahead": 64,
+          "tied": 0,
+          "behind": 0
+        },
+        "ci97_5": [
+          0.15087890625,
+          0.18619791666666666
+        ]
+      },
+      "win_rate": {
+        "estimate": 0.18391927083333334,
+        "ci95": [
+          0.16959635416666666,
+          0.19889322916666666
+        ],
+        "layout_directions": {
+          "ahead": 64,
+          "tied": 0,
+          "behind": 0
+        }
+      }
+    },
+    "veteran_minus_regular": {
+      "score": {
+        "estimate": 0.12548828125,
+        "ci95": [
+          0.11083984375,
+          0.139815266927083
+        ],
+        "layout_directions": {
+          "ahead": 62,
+          "tied": 1,
+          "behind": 1
+        },
+        "ci97_5": [
+          0.10872395833333334,
+          0.14209187825520844
+        ]
+      },
+      "win_rate": {
+        "estimate": 0.158203125,
+        "ci95": [
+          0.1376953125,
+          0.17838541666666666
+        ],
+        "layout_directions": {
+          "ahead": 60,
+          "tied": 2,
+          "behind": 2
+        }
+      }
+    }
+  },
+  "ordering_by_layout": {
+    "score": {
+      "strict_order": 62,
+      "nondecreasing_with_tie": 1,
+      "any_adjacent_reversal": 1
+    },
+    "win_rate": {
+      "strict_order": 60,
+      "nondecreasing_with_tie": 2,
+      "any_adjacent_reversal": 2
+    }
+  },
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 29641771,
+    "cluster": "layout",
+    "quantiles": "linear",
+    "adjacent_primary_comparisons": 2
+  },
+  "joint_positive": true,
+  "joint_practical_separation": true,
+  "paired_outcomes_sha256": "0a975d3fb008488196646191796b75df4c138531dfe01b7addcda107f5d8f646",
+  "protocol_sha256": "71e3675c5fb9b789cdac5c176837d2c6687a2592179b94dd3c575276e73c8fc6",
+  "source_fingerprints": {
+    "engine.py": "627ea22d34440e0cabcc15c0b579a1aabb5ed13bb3d149e6d1a776715a7a34ef",
+    "workshop.py": "9cef75918e78283bf823a2ee7596f8d4fc5a7191a1d07e5d6c761cbda425aca7",
+    "policy.py": "8e2830a88912e759d1b8998ace0b609ec7b1a230aa6f49a64aa632d90fca64ef",
+    "policy_packs.py": "868d9e7db32aa4866e6975e9527ca9bfb194539363424a440dcd2933e5f30ea4",
+    "spectator_policies.py": "8e1c9b98416edaf9fb187fba0f194e8ec12459c71ee590cacd518c3731d3cf41",
+    "demo.py": "a378b126c303bf30cd430cff91ba392d8f9da24e2e3ad549f852f2a24ef55a96",
+    "calibrated_lineup.py": "853cb32d88841641124df70da2884267a610afde45c5fdde8ebe75367c4586d6",
+    "artifacts/v5/policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "experiments/middle_v5/results/policies.json": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+  }
+}

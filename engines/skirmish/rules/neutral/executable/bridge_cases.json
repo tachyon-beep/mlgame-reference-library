@@ -1,0 +1,598 @@
+[
+  {
+    "rule": "m.bridge_setup",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "board": "tile",
+      "corridor_width": 12,
+      "terrain_in_corridor": false,
+      "crossing_count": 1,
+      "opposite_banks": true,
+      "first_agrees_debris": true,
+      "second_agrees_debris": true
+    },
+    "expected": {
+      "layout_legal": true,
+      "ordinary_setup": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "chosen_per_side": 10,
+      "initial_bridge_connected": true,
+      "debris_enabled": true
+    }
+  },
+  {
+    "rule": "m.bridge_setup",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "board": "open",
+      "corridor_width": 12,
+      "terrain_in_corridor": false,
+      "crossing_count": 1,
+      "opposite_banks": true,
+      "first_agrees_debris": true,
+      "second_agrees_debris": false
+    },
+    "expected": {
+      "layout_legal": true,
+      "ordinary_setup": [
+        "m.terrain_open_board",
+        "m.deploy_halves"
+      ],
+      "chosen_per_side": 10,
+      "initial_bridge_connected": true,
+      "debris_enabled": false
+    }
+  },
+  {
+    "rule": "m.bridge_setup",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "board": "tile",
+      "corridor_width": 11,
+      "terrain_in_corridor": false,
+      "crossing_count": 1,
+      "opposite_banks": true,
+      "first_agrees_debris": true,
+      "second_agrees_debris": true
+    },
+    "expected": {
+      "layout_legal": false,
+      "ordinary_setup": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "chosen_per_side": 10,
+      "initial_bridge_connected": true,
+      "debris_enabled": true
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "fall_into_water"
+    },
+    "expected": {
+      "casualty": true
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "voluntary_entry"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "leap"
+    },
+    "expected": {
+      "permitted": true,
+      "movement_rule": "m.cross_gap",
+      "check_at_activation_end": true
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "row",
+      "distance": 3,
+      "strength": 3,
+      "slots": 2
+    },
+    "expected": {
+      "legal": true,
+      "slots_spent": 2,
+      "move_piece_inches": 3
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "row",
+      "distance": 3.1,
+      "strength": 3,
+      "slots": 2
+    },
+    "expected": {
+      "legal": false,
+      "slots_spent": 0,
+      "move_piece_inches": 0
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "became_prone_or_suppressed",
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "passed": false,
+      "casualty": true
+    }
+  },
+  {
+    "rule": "m.scenario_debris_crossing",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "event": "activation_end_after_crossing",
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "passed": true,
+      "casualty": false
+    }
+  },
+  {
+    "rule": "m.bridge_pivot",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "round_number": 2,
+      "final_phase": true,
+      "connected_before": true,
+      "face": null
+    },
+    "expected": {
+      "degrees_right": 0,
+      "connected_after": true
+    }
+  },
+  {
+    "rule": "m.bridge_pivot",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "round_number": 3,
+      "final_phase": true,
+      "connected_before": true,
+      "face": 5
+    },
+    "expected": {
+      "degrees_right": 90,
+      "connected_after": false
+    }
+  },
+  {
+    "rule": "m.bridge_pivot",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "round_number": 4,
+      "final_phase": true,
+      "connected_before": false,
+      "face": 6
+    },
+    "expected": {
+      "degrees_right": -90,
+      "connected_after": true
+    }
+  },
+  {
+    "rule": "m.bridge_pivot",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "round_number": 5,
+      "final_phase": true,
+      "connected_before": false,
+      "face": 1
+    },
+    "expected": {
+      "degrees_right": 0,
+      "connected_after": false
+    }
+  },
+  {
+    "rule": "m.bridge_end_fall",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "pivoted": true,
+      "distance_to_nearest_end": 1,
+      "connected_before": true,
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "tested": true,
+      "fell": true,
+      "destination": "bank",
+      "prone": true,
+      "casualty": false
+    }
+  },
+  {
+    "rule": "m.bridge_end_fall",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "pivoted": true,
+      "distance_to_nearest_end": 0,
+      "connected_before": false,
+      "reflex": 4,
+      "face": 2
+    },
+    "expected": {
+      "tested": true,
+      "fell": true,
+      "destination": "river",
+      "prone": false,
+      "casualty": true
+    }
+  },
+  {
+    "rule": "m.bridge_end_fall",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "pivoted": true,
+      "distance_to_nearest_end": 1,
+      "connected_before": false,
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "tested": true,
+      "fell": false
+    }
+  },
+  {
+    "rule": "m.bridge_end_fall",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "pivoted": true,
+      "distance_to_nearest_end": 1.01,
+      "connected_before": true,
+      "reflex": 4,
+      "face": null
+    },
+    "expected": {
+      "tested": false
+    }
+  },
+  {
+    "rule": "m.bridge_flight",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "on_bridge": true,
+      "connected_now": false,
+      "side_failed_morale": true
+    },
+    "expected": {
+      "ordinary_flight_check": false
+    }
+  },
+  {
+    "rule": "m.bridge_flight",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "on_bridge": true,
+      "connected_now": true,
+      "side_failed_morale": true
+    },
+    "expected": {
+      "ordinary_flight_check": true
+    }
+  },
+  {
+    "rule": "m.bridge_flight",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "on_bridge": false,
+      "connected_now": false,
+      "side_failed_morale": true
+    },
+    "expected": {
+      "ordinary_flight_check": true
+    }
+  },
+  {
+    "rule": "m.bridge_flight",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "on_bridge": true,
+      "connected_now": true,
+      "side_failed_morale": false
+    },
+    "expected": {
+      "ordinary_flight_check": false
+    }
+  },
+  {
+    "rule": "m.bridge_moderated",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "enabled": true,
+      "reaches_far_bank": true,
+      "exits_enemy_edge": false,
+      "die": null
+    },
+    "expected": {
+      "escaped": false,
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.bridge_moderated",
+    "pages": [
+      370
+    ],
+    "inputs": {
+      "enabled": true,
+      "reaches_far_bank": true,
+      "exits_enemy_edge": true,
+      "die": 4
+    },
+    "expected": {
+      "escaped": true,
+      "currency": 40
+    }
+  },
+  {
+    "rule": "m.bridge_result",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "round_end": true,
+      "third_round_completed": false,
+      "on_board": [
+        2,
+        0
+      ],
+      "in_centre_radius": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.bridge_result",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "round_end": false,
+      "third_round_completed": false,
+      "on_board": [
+        2,
+        1
+      ],
+      "in_centre_radius": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.bridge_result",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "round_end": false,
+      "third_round_completed": true,
+      "on_board": [
+        2,
+        1
+      ],
+      "in_centre_radius": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.bridge_result",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "round_end": true,
+      "third_round_completed": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "in_centre_radius": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.bridge_result",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "round_end": true,
+      "third_round_completed": true,
+      "on_board": [
+        2,
+        3
+      ],
+      "in_centre_radius": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.bridge_income",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "won": true,
+      "dice": [
+        6,
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "currency": 120
+    }
+  },
+  {
+    "rule": "m.bridge_income",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "won": false,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.bridge_experience",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "participated": true,
+      "crossed": true,
+      "face": 2
+    },
+    "expected": {
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.bridge_standing",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "participated": true,
+      "won": true,
+      "face": 2
+    },
+    "expected": {
+      "standing_delta": 3
+    }
+  },
+  {
+    "rule": "m.bridge_experience",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "participated": true,
+      "crossed": false,
+      "face": null
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.bridge_standing",
+    "pages": [
+      371
+    ],
+    "inputs": {
+      "participated": true,
+      "won": false,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": 1
+    }
+  }
+]

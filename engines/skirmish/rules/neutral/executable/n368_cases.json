@@ -1,0 +1,1242 @@
+[
+  {
+    "rule": "m.platform_board",
+    "inputs": {
+      "board": "open",
+      "marker_edge_distances": [
+        0,
+        3,
+        11.9,
+        12
+      ]
+    },
+    "expected": {
+      "platform": "terrain_about_12_inches_across",
+      "platform_placer": 1,
+      "platform_position": "board_centre",
+      "surroundings_placer": 0,
+      "invalid_marker_indices": []
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_board",
+    "inputs": {
+      "board": "walled",
+      "marker_edge_distances": [
+        12,
+        12.01,
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "platform": "chosen_tile",
+      "platform_placer": 1,
+      "platform_position": "board_centre",
+      "surroundings_placer": 0,
+      "invalid_marker_indices": [
+        1
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_crews",
+    "inputs": {
+      "available": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ]
+      ],
+      "crew_values": [
+        401,
+        200
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ]
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          0,
+          2
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_crews",
+    "inputs": {
+      "available": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "crew_values": [
+        10,
+        10
+      ]
+    },
+    "expected": {
+      "unresolved": "fewer_than_ten_eligible_units"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_deployment",
+    "inputs": {
+      "defender_on_platform": {
+        "d": true
+      },
+      "attacker_distances": {
+        "a": 16
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "invalid_defenders": [],
+      "invalid_attackers": []
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_deployment",
+    "inputs": {
+      "defender_on_platform": {
+        "d": false
+      },
+      "attacker_distances": {
+        "a": 15.99
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "invalid_defenders": [
+        "d"
+      ],
+      "invalid_attackers": [
+        "a"
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_deployment",
+    "inputs": {
+      "defender_on_platform": {
+        "d": true
+      },
+      "attacker_distances": {
+        "a": 18
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "invalid_defenders": [],
+      "invalid_attackers": []
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 0,
+      "die": 5,
+      "use_events": false,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": false,
+      "test_rolled": true,
+      "stationary_turns": 1,
+      "replace_environment": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 0,
+      "die": 6,
+      "use_events": false,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": true,
+      "test_rolled": true,
+      "stationary_turns": 0,
+      "replace_environment": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 2,
+      "die": 4,
+      "use_events": true,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": true,
+      "test_rolled": true,
+      "stationary_turns": 0,
+      "replace_environment": true
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 4,
+      "die": 1,
+      "use_events": true,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": false,
+      "test_rolled": true,
+      "stationary_turns": 5,
+      "replace_environment": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 5,
+      "die": 1,
+      "use_events": true,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": true,
+      "test_rolled": true,
+      "stationary_turns": 0,
+      "replace_environment": true
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": false,
+      "prior_stationary_turns": 2,
+      "die": null,
+      "use_events": true,
+      "collapse_generated": true,
+      "shutdown_active": true
+    },
+    "expected": {
+      "moves": true,
+      "test_rolled": false,
+      "stationary_turns": 0,
+      "replace_environment": true
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": true,
+      "prior_stationary_turns": 2,
+      "die": null,
+      "use_events": true,
+      "collapse_generated": false,
+      "shutdown_active": true
+    },
+    "expected": {
+      "moves": false,
+      "test_rolled": false,
+      "stationary_turns": 3,
+      "replace_environment": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_transition",
+    "inputs": {
+      "final_phase": false,
+      "prior_stationary_turns": 1,
+      "die": null,
+      "use_events": true,
+      "collapse_generated": false,
+      "shutdown_active": false
+    },
+    "expected": {
+      "moves": false,
+      "test_rolled": false,
+      "stationary_turns": 1,
+      "replace_environment": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_rebuild",
+    "inputs": {
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "surroundings",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "marker_ids_aboard": [
+        "old"
+      ],
+      "new_markers": {
+        "1": 0,
+        "2": 3,
+        "3": 11,
+        "4": 12
+      },
+      "board": "open",
+      "reentry_distances": {
+        "a": 12
+      },
+      "reentry_on_platform": []
+    },
+    "expected": {
+      "permitted": true,
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "absent",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "eligible_attackers": [
+        "a"
+      ],
+      "retained_aboard": [
+        "old"
+      ],
+      "new_markers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "old_surrounding_terrain": "removed"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_rebuild",
+    "inputs": {
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "surroundings",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "marker_ids_aboard": [
+        "old"
+      ],
+      "new_markers": {
+        "1": 0,
+        "2": 3,
+        "3": 11,
+        "4": 12
+      },
+      "board": "walled",
+      "reentry_distances": {
+        "a": 0
+      },
+      "reentry_on_platform": [
+        "a"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "absent",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "eligible_attackers": [
+        "a"
+      ],
+      "retained_aboard": [
+        "old"
+      ],
+      "new_markers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "old_surrounding_terrain": "removed"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_rebuild",
+    "inputs": {
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "surroundings",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "marker_ids_aboard": [],
+      "new_markers": {
+        "1": 0,
+        "2": 3,
+        "3": 11,
+        "4": 12
+      },
+      "board": "open",
+      "reentry_distances": {
+        "a": 12.01
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "invalid_reentry": [
+        "a"
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_rebuild",
+    "inputs": {
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "surroundings",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "marker_ids_aboard": [],
+      "new_markers": {
+        "1": 0,
+        "2": 3,
+        "3": 11,
+        "4": 12
+      },
+      "board": "open",
+      "reentry_distances": {}
+    },
+    "expected": {
+      "permitted": null,
+      "unplaced_eligible_attackers": [
+        "a"
+      ],
+      "unresolved": "partial_attacker_redeployment"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_rebuild",
+    "inputs": {
+      "units": {
+        "a": {
+          "side": 0,
+          "location": "surroundings",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "b": {
+          "side": 0,
+          "location": "platform",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "c": {
+          "side": 1,
+          "location": "surroundings",
+          "conditions": [
+            "burn"
+          ],
+          "incapacitated": true
+        },
+        "d": {
+          "side": 1,
+          "location": "platform",
+          "conditions": [
+            "panic"
+          ],
+          "incapacitated": true
+        },
+        "e": {
+          "side": 0,
+          "location": "casualty",
+          "conditions": [],
+          "incapacitated": true
+        },
+        "f": {
+          "side": 0,
+          "location": "permanently_ineligible",
+          "conditions": [],
+          "incapacitated": true
+        }
+      },
+      "marker_ids_aboard": [],
+      "new_markers": {
+        "1": 0,
+        "2": 3,
+        "3": 11,
+        "4": 12.01
+      },
+      "board": "open",
+      "reentry_distances": {
+        "a": 8
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "invalid_new_markers": [
+        "4"
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_referee",
+    "inputs": {
+      "refereed": false,
+      "referee_attacks": false,
+      "prepared_stages": false,
+      "custom_environment": false
+    },
+    "expected": {
+      "attacker_control": "participant",
+      "stage_control": "attacker",
+      "environment_source": "ordinary"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_referee",
+    "inputs": {
+      "refereed": true,
+      "referee_attacks": true,
+      "prepared_stages": true,
+      "custom_environment": false
+    },
+    "expected": {
+      "attacker_control": "referee",
+      "stage_control": "referee",
+      "environment_source": "ordinary"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_referee",
+    "inputs": {
+      "refereed": true,
+      "referee_attacks": false,
+      "prepared_stages": true,
+      "custom_environment": true
+    },
+    "expected": {
+      "attacker_control": "participant",
+      "stage_control": "referee",
+      "environment_source": "referee_design"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 1,
+      "round_end": false,
+      "defenders_on_board": 1
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 8,
+      "round_end": true,
+      "defenders_on_board": 0
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 8,
+      "round_end": false,
+      "defenders_on_board": 0
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "unresolved": "empty_before_round_end"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 9,
+      "round_end": true,
+      "defenders_on_board": 1
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 9,
+      "round_end": true,
+      "defenders_on_board": 0
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "unresolved": "both_victory_conditions"
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_end",
+    "inputs": {
+      "round_number": 9,
+      "round_end": false,
+      "defenders_on_board": 1
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_income",
+    "inputs": {
+      "defender_won": false,
+      "markers_aboard": 4,
+      "faces": []
+    },
+    "expected": {
+      "defender_currency": 0
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_income",
+    "inputs": {
+      "defender_won": true,
+      "markers_aboard": 0,
+      "faces": []
+    },
+    "expected": {
+      "defender_currency": 0
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_income",
+    "inputs": {
+      "defender_won": true,
+      "markers_aboard": 5,
+      "faces": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "defender_currency": 150
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_experience",
+    "inputs": {
+      "side": 0,
+      "participated": true,
+      "movements_aboard": 3,
+      "aboard_at_battle_end": false
+    },
+    "expected": {
+      "experience": 4
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_experience",
+    "inputs": {
+      "side": 0,
+      "participated": true,
+      "movements_aboard": 0,
+      "aboard_at_battle_end": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_experience",
+    "inputs": {
+      "side": 1,
+      "participated": true,
+      "movements_aboard": 3,
+      "aboard_at_battle_end": true
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_experience",
+    "inputs": {
+      "side": 1,
+      "participated": true,
+      "movements_aboard": 1,
+      "aboard_at_battle_end": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_experience",
+    "inputs": {
+      "side": 1,
+      "participated": false,
+      "movements_aboard": 0,
+      "aboard_at_battle_end": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_standing",
+    "inputs": {
+      "ending_round": 1,
+      "round_completed": false,
+      "die": 1
+    },
+    "expected": {
+      "standing": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_standing",
+    "inputs": {
+      "ending_round": 8,
+      "round_completed": true,
+      "die": 3
+    },
+    "expected": {
+      "standing": [
+        3,
+        0
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_standing",
+    "inputs": {
+      "ending_round": 9,
+      "round_completed": false,
+      "die": null
+    },
+    "expected": {
+      "standing": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      368
+    ]
+  },
+  {
+    "rule": "m.platform_standing",
+    "inputs": {
+      "ending_round": 9,
+      "round_completed": true,
+      "die": 2
+    },
+    "expected": {
+      "standing": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      368
+    ]
+  }
+]

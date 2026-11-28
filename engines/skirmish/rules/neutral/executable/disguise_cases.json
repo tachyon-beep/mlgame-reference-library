@@ -1,0 +1,153 @@
+[
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "none"
+    },
+    "expected": {
+      "active": true,
+      "blocked_targeting": [
+        "ranged_attack",
+        "contact_attack",
+        "opposing_ability"
+      ],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "detected"
+    },
+    "expected": {
+      "active": true,
+      "blocked_targeting": [
+        "ranged_attack",
+        "contact_attack",
+        "opposing_ability"
+      ],
+      "suppress_detection_alarm": true
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "incidental_hit"
+    },
+    "expected": {
+      "active": true,
+      "blocked_targeting": [
+        "ranged_attack",
+        "contact_attack",
+        "opposing_ability"
+      ],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "friendly_ability"
+    },
+    "expected": {
+      "active": true,
+      "blocked_targeting": [
+        "ranged_attack",
+        "contact_attack",
+        "opposing_ability"
+      ],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "contact_attack"
+    },
+    "expected": {
+      "active": false,
+      "blocked_targeting": [],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "ranged_attack"
+    },
+    "expected": {
+      "active": false,
+      "blocked_targeting": [],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "ability_on_opponent"
+    },
+    "expected": {
+      "active": false,
+      "blocked_targeting": [],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": true,
+      "event": "round_two_final_phase"
+    },
+    "expected": {
+      "active": false,
+      "blocked_targeting": [],
+      "suppress_detection_alarm": false
+    }
+  },
+  {
+    "rule": "m.disguise_device",
+    "pages": [
+      72
+    ],
+    "inputs": {
+      "active": false,
+      "event": "detected"
+    },
+    "expected": {
+      "active": false,
+      "blocked_targeting": [],
+      "suppress_detection_alarm": false
+    }
+  }
+]

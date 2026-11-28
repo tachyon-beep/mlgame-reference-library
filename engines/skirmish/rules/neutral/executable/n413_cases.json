@@ -1,0 +1,2592 @@
+[
+  {
+    "rule": "m.major_fixed_profile",
+    "inputs": {
+      "kind": "armoured_pair_leader"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 6,
+        "t.strength": 6,
+        "t.resistance": 6,
+        "t.reserve_points": 7,
+        "t.reflex": 4,
+        "t.attack_count": 4,
+        "t.command": 6,
+        "t.composure": 2,
+        "t.resolve": 6,
+        "t.reasoning": 12
+      },
+      "save_target": 3,
+      "attacks": [
+        {
+          "reach": "contact",
+          "strength": "bearer",
+          "penetration": -3,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": []
+        }
+      ],
+      "effects": [
+        "m.skill_deferred_deployment",
+        "m.skill_prepare_recovery"
+      ],
+      "companions": 2,
+      "companion_profile": {
+        "rule": "m.hunt_profile",
+        "variant": "companion"
+      },
+      "gate": "shoot_or_charge"
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_fixed_profile",
+    "inputs": {
+      "kind": "adapted_climber"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 5,
+        "t.resistance": 5,
+        "t.reserve_points": 4,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": 5,
+        "t.composure": 3,
+        "t.resolve": 5,
+        "t.reasoning": 10
+      },
+      "save_target": 4,
+      "attacks": [
+        {
+          "reach": "taper",
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "supply_target": 2,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.area_taper_place",
+            "m.binding_hit",
+            "m.profile_silent_attack"
+          ]
+        },
+        {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        },
+        {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        }
+      ],
+      "effects": [
+        "m.editorial_climber",
+        "m.skill_waive_suppression",
+        "m.straight_transit"
+      ],
+      "gate": "shoot_or_charge",
+      "editorial_alternative": true
+    },
+    "pages": [
+      414
+    ]
+  },
+  {
+    "rule": "m.major_fixed_profile",
+    "inputs": {
+      "kind": "evasive_striker"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 4,
+        "t.resistance": 5,
+        "t.reserve_points": 4,
+        "t.reflex": 3,
+        "t.attack_count": 4,
+        "t.command": 7,
+        "t.composure": 4,
+        "t.resolve": 6,
+        "t.reasoning": 10
+      },
+      "save_target": null,
+      "attacks": [
+        {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        },
+        {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        }
+      ],
+      "effects": [
+        "m.skill_avoid_wound",
+        "m.skill_open_target_penalty",
+        "m.skill_waive_suppression",
+        "m.skill_repeat_contact",
+        "m.injury_buffer",
+        "m.equipment_low_light_goggles"
+      ]
+    },
+    "pages": [
+      414
+    ]
+  },
+  {
+    "rule": "m.major_fixed_profile",
+    "inputs": {
+      "kind": "evasive_striker",
+      "include_optional_pair": false
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 4,
+        "t.resistance": 5,
+        "t.reserve_points": 4,
+        "t.reflex": 3,
+        "t.attack_count": 4,
+        "t.command": 7,
+        "t.composure": 4,
+        "t.resolve": 6,
+        "t.reasoning": 10
+      },
+      "save_target": null,
+      "attacks": [],
+      "effects": [
+        "m.skill_avoid_wound",
+        "m.skill_open_target_penalty",
+        "m.skill_waive_suppression",
+        "m.skill_repeat_contact",
+        "m.injury_buffer",
+        "m.equipment_low_light_goggles"
+      ]
+    },
+    "pages": [
+      414
+    ]
+  },
+  {
+    "rule": "m.major_fixed_profile",
+    "inputs": {
+      "kind": "suppression_immune"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 3,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 6,
+        "t.strength": 7,
+        "t.resistance": 6,
+        "t.reserve_points": 8,
+        "t.reflex": 4,
+        "t.attack_count": 4,
+        "t.command": 9,
+        "t.composure": 2,
+        "t.resolve": 6,
+        "t.reasoning": 12
+      },
+      "save_target": 5,
+      "attacks": [
+        {
+          "reach": "contact",
+          "strength": 7,
+          "penetration": -3,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": []
+        }
+      ],
+      "effects": [
+        "m.external_hunter",
+        "m.hunt_profile"
+      ],
+      "gate": "charge",
+      "immune": [
+        "suppression",
+        "finishing_action"
+      ]
+    },
+    "pages": [
+      414
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": false,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": false,
+      "enemy_distances": {
+        "v": 4
+      }
+    },
+    "expected": {
+      "action": "none"
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": true,
+      "contact_units": [],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": false,
+      "enemy_distances": {
+        "v": 4
+      }
+    },
+    "expected": {
+      "action": "moderator_control"
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [
+        "x",
+        "v"
+      ],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": false,
+      "enemy_distances": {
+        "v": 4
+      }
+    },
+    "expected": {
+      "action": "fight",
+      "in_contact": [
+        "x",
+        "v"
+      ]
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": false,
+      "enemy_distances": {
+        "v": 4
+      },
+      "can_charge": true
+    },
+    "expected": {
+      "action": "charge",
+      "target": "l"
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": true,
+      "enemy_distances": {
+        "v": 4
+      },
+      "can_charge": true
+    },
+    "expected": {
+      "action": "move_toward",
+      "target": "v"
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "l": 1,
+        "v": 4
+      },
+      "no_enemy_visible": true,
+      "enemy_distances": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    "expected": {
+      "unresolved": "nearest_tie",
+      "eligible": [
+        "x",
+        "y"
+      ]
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "armoured_pair_leader",
+      "declared_action": "basic_shoot",
+      "enemy_target": true,
+      "resolve": 7,
+      "dice": [
+        1,
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "kept": [
+        1,
+        5
+      ],
+      "action_proceeds": false,
+      "end_action_immediately": true
+    },
+    "pages": [
+      413,
+      414
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "adapted_climber",
+      "declared_action": "charge",
+      "enemy_target": true,
+      "resolve": 7,
+      "dice": [
+        5,
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "kept": [
+        3,
+        4
+      ],
+      "action_proceeds": true,
+      "end_action_immediately": false
+    },
+    "pages": [
+      413,
+      414
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "suppression_immune",
+      "declared_action": "shoot",
+      "enemy_target": true,
+      "resolve": null,
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "action_proceeds": true
+    },
+    "pages": [
+      413,
+      414
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "suppression_immune",
+      "declared_action": "charge",
+      "enemy_target": false,
+      "resolve": null,
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "action_proceeds": true
+    },
+    "pages": [
+      413,
+      414
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "caster_3",
+      "declared_action": "basic_fight",
+      "enemy_target": true,
+      "resolve": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "kept": [
+        3,
+        4
+      ],
+      "action_proceeds": true,
+      "end_action_immediately": false
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "caster_3",
+      "declared_action": "charge",
+      "enemy_target": true,
+      "resolve": null,
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "action_proceeds": true
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.external_resolve_gate",
+    "inputs": {
+      "kind": "caster_2",
+      "declared_action": "basic_shoot",
+      "enemy_target": true,
+      "resolve": null,
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "action_proceeds": true
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.major_rolled_profile",
+    "inputs": {
+      "rating_dice": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": null,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": null,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reserve_points": 1,
+        "t.reflex": 5,
+        "t.attack_count": 1,
+        "t.command": null,
+        "t.composure": null,
+        "t.resolve": null,
+        "t.reasoning": null
+      },
+      "movement": "d6_each_move_or_charge",
+      "only_unarmed": true
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_rolled_profile",
+    "inputs": {
+      "rating_dice": [
+        2,
+        3,
+        4,
+        5,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": null,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": null,
+        "t.strength": 4,
+        "t.resistance": 5,
+        "t.reserve_points": 2,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.command": null,
+        "t.composure": null,
+        "t.resolve": null,
+        "t.reasoning": null
+      },
+      "movement": "d6_each_move_or_charge",
+      "only_unarmed": true
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_rolled_profile",
+    "inputs": {
+      "rating_dice": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": null,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": null,
+        "t.strength": 5,
+        "t.resistance": 6,
+        "t.reserve_points": 3,
+        "t.reflex": 3,
+        "t.attack_count": 3,
+        "t.command": null,
+        "t.composure": null,
+        "t.resolve": null,
+        "t.reasoning": null
+      },
+      "movement": "d6_each_move_or_charge",
+      "only_unarmed": true
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_rolled_profile",
+    "inputs": {
+      "rating_dice": [
+        1,
+        3,
+        6,
+        1,
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": null,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": null,
+        "t.strength": 4,
+        "t.resistance": 6,
+        "t.reserve_points": 1,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": null,
+        "t.composure": null,
+        "t.resolve": null,
+        "t.reasoning": null
+      },
+      "movement": "d6_each_move_or_charge",
+      "only_unarmed": true
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "move",
+      "movement_d6": 3,
+      "extra_charge_d3": null
+    },
+    "expected": {
+      "permitted": true,
+      "movement_inches": 3
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "charge",
+      "movement_d6": 6,
+      "extra_charge_d3": 2
+    },
+    "expected": {
+      "permitted": true,
+      "movement_inches": 8
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "finish",
+      "movement_d6": null,
+      "extra_charge_d3": null
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "fight",
+      "movement_d6": null,
+      "extra_charge_d3": null
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "shoot",
+      "movement_d6": null,
+      "extra_charge_d3": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_restricted_action",
+    "inputs": {
+      "action": "use_item",
+      "movement_d6": null,
+      "extra_charge_d3": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_check_override",
+    "inputs": {
+      "rating": "resolve"
+    },
+    "expected": {
+      "automatic": true,
+      "passed": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_check_override",
+    "inputs": {
+      "rating": "composure"
+    },
+    "expected": {
+      "automatic": true,
+      "passed": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_check_override",
+    "inputs": {
+      "rating": "command"
+    },
+    "expected": {
+      "automatic": true,
+      "passed": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_check_override",
+    "inputs": {
+      "rating": "reasoning"
+    },
+    "expected": {
+      "automatic": true,
+      "passed": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_check_override",
+    "inputs": {
+      "rating": "strength"
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "suppression"
+    },
+    "expected": {
+      "applied": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "panic"
+    },
+    "expected": {
+      "applied": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "unstable"
+    },
+    "expected": {
+      "applied": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "minor_injury_face"
+    },
+    "expected": {
+      "applied": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "incapacitating_face"
+    },
+    "expected": {
+      "applied": false
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "casualty"
+    },
+    "expected": {
+      "applied": true,
+      "persistent_injury_rolls": 0,
+      "automatic_restraint_at_wrap": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_condition_override",
+    "inputs": {
+      "event": "burning"
+    },
+    "expected": {
+      "use_ordinary_rule": true
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "inputs": {
+      "removed": true,
+      "nominee_dice": {}
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {}
+    },
+    "expected": {
+      "restrained": false,
+      "remove_from_roster": true,
+      "injury_rolls_for": []
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "a": 1,
+        "b": 4,
+        "c": 1
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": [
+        "a",
+        "c"
+      ]
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "a": 3,
+        "b": 1
+      }
+    },
+    "expected": {
+      "restrained": false,
+      "remove_from_roster": true,
+      "injury_rolls_for": [
+        "b"
+      ]
+    },
+    "pages": [
+      128,
+      413
+    ]
+  },
+  {
+    "rule": "m.major_caster_profile",
+    "inputs": {
+      "grade": 1
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 4,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 3,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.command": 5,
+        "t.composure": 5,
+        "t.resolve": 6,
+        "t.reasoning": 9
+      },
+      "attack": {
+        "reach": "contact",
+        "strength": "bearer",
+        "penetration": -2,
+        "damage": 2,
+        "supply_target": null,
+        "accuracy_modifier": 0,
+        "traits": [
+          "m.property_unstable_on_hit",
+          "m.profile_six_wound_damage"
+        ]
+      },
+      "skills": [
+        "m.skill_charge_contact_bonus",
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture",
+        "m.skill_avoid_wound",
+        "m.skill_waive_suppression",
+        "m.ability_user_profile_status",
+        "m.skill_repeat_contact"
+      ],
+      "ability_user_status": "unlicensed",
+      "equipment": [
+        "m.injury_buffer",
+        "m.equipment_low_light_goggles",
+        "m.equipment_breathing_protection"
+      ],
+      "incoming_basic_gate": false
+    },
+    "pages": [
+      269,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_caster_profile",
+    "inputs": {
+      "grade": 2
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 4,
+        "t.strength": 4,
+        "t.resistance": 4,
+        "t.reserve_points": 4,
+        "t.reflex": 3,
+        "t.attack_count": 3,
+        "t.command": 5,
+        "t.composure": 4,
+        "t.resolve": 5,
+        "t.reasoning": 9
+      },
+      "attack": {
+        "reach": "contact",
+        "strength": "bearer",
+        "penetration": -2,
+        "damage": 2,
+        "supply_target": null,
+        "accuracy_modifier": 0,
+        "traits": [
+          "m.property_unstable_on_hit",
+          "m.profile_six_wound_damage"
+        ]
+      },
+      "skills": [
+        "m.skill_charge_contact_bonus",
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture",
+        "m.skill_avoid_wound",
+        "m.skill_waive_suppression",
+        "m.ability_user_profile_status",
+        "m.skill_repeat_contact"
+      ],
+      "ability_user_status": "unlicensed",
+      "equipment": [
+        "m.injury_buffer",
+        "m.equipment_low_light_goggles",
+        "m.equipment_breathing_protection"
+      ],
+      "incoming_basic_gate": false
+    },
+    "pages": [
+      269,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_caster_profile",
+    "inputs": {
+      "grade": 3
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 2,
+        "t.ranged_accuracy": 3,
+        "t.strength": 5,
+        "t.resistance": 5,
+        "t.reserve_points": 5,
+        "t.reflex": 3,
+        "t.attack_count": 4,
+        "t.command": 5,
+        "t.composure": 3,
+        "t.resolve": 4,
+        "t.reasoning": 9
+      },
+      "attack": {
+        "reach": "contact",
+        "strength": "bearer",
+        "penetration": -2,
+        "damage": 2,
+        "supply_target": null,
+        "accuracy_modifier": 0,
+        "traits": [
+          "m.property_unstable_on_hit",
+          "m.profile_six_wound_damage"
+        ]
+      },
+      "skills": [
+        "m.skill_charge_contact_bonus",
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture",
+        "m.skill_avoid_wound",
+        "m.skill_waive_suppression",
+        "m.ability_user_profile_status",
+        "m.skill_repeat_contact"
+      ],
+      "ability_user_status": "unlicensed",
+      "equipment": [
+        "m.injury_buffer",
+        "m.equipment_low_light_goggles",
+        "m.equipment_breathing_protection"
+      ],
+      "incoming_basic_gate": true
+    },
+    "pages": [
+      269,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_profile_grade",
+    "inputs": {
+      "grade": 1,
+      "ability_dice": [
+        1
+      ]
+    },
+    "expected": {
+      "save_target": 6,
+      "ignore_penetration": true,
+      "common": [
+        "m.ability_ignore_elevation",
+        "m.major_template_cast"
+      ],
+      "rolled_extra": [
+        "m.major_displace"
+      ],
+      "duplicate_unspecified": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_profile_grade",
+    "inputs": {
+      "grade": 1,
+      "ability_dice": [
+        6
+      ]
+    },
+    "expected": {
+      "save_target": 6,
+      "ignore_penetration": true,
+      "common": [
+        "m.ability_ignore_elevation",
+        "m.major_template_cast"
+      ],
+      "rolled_extra": [
+        "m.ability_improve_mobility"
+      ],
+      "duplicate_unspecified": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_profile_grade",
+    "inputs": {
+      "grade": 2,
+      "ability_dice": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "save_target": 5,
+      "ignore_penetration": true,
+      "common": [
+        "m.ability_ignore_elevation",
+        "m.major_template_cast"
+      ],
+      "rolled_extra": [
+        "m.ability_nearby_action_cap",
+        "m.ability_induce_panic"
+      ],
+      "duplicate_unspecified": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_profile_grade",
+    "inputs": {
+      "grade": 3,
+      "ability_dice": [
+        1,
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "save_target": 4,
+      "ignore_penetration": true,
+      "common": [
+        "m.ability_ignore_elevation",
+        "m.major_template_cast"
+      ],
+      "rolled_extra": [
+        "m.major_displace",
+        "m.ability_add_burning_trait",
+        "m.ability_force_supply_check"
+      ],
+      "duplicate_unspecified": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_profile_grade",
+    "inputs": {
+      "grade": 3,
+      "ability_dice": [
+        6,
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "save_target": 4,
+      "ignore_penetration": true,
+      "common": [
+        "m.ability_ignore_elevation",
+        "m.major_template_cast"
+      ],
+      "rolled_extra": [
+        "m.ability_improve_mobility",
+        "m.ability_improve_mobility",
+        "m.ability_improve_mobility"
+      ],
+      "duplicate_unspecified": true
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_variable_budget",
+    "inputs": {
+      "use_random": false,
+      "face": null
+    },
+    "expected": {
+      "action_slots": 2
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.external_variable_budget",
+    "inputs": {
+      "use_random": true,
+      "face": 1
+    },
+    "expected": {
+      "action_slots": 1
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.external_variable_budget",
+    "inputs": {
+      "use_random": true,
+      "face": 3
+    },
+    "expected": {
+      "action_slots": 3
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.major_displace",
+    "inputs": {
+      "target_kind": "enemy",
+      "visible": true,
+      "distance_inches": 12,
+      "hit": true,
+      "distance_d3": 3
+    },
+    "expected": {
+      "eligible": true,
+      "moved_inches": 3,
+      "direction": "chosen"
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_displace",
+    "inputs": {
+      "target_kind": "obstacle",
+      "visible": true,
+      "distance_inches": 9,
+      "hit": true,
+      "distance_d3": 1
+    },
+    "expected": {
+      "eligible": true,
+      "moved_inches": 1,
+      "direction": "chosen"
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_displace",
+    "inputs": {
+      "target_kind": "enemy",
+      "visible": false,
+      "distance_inches": 9,
+      "hit": null,
+      "distance_d3": null
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_displace",
+    "inputs": {
+      "target_kind": "enemy",
+      "visible": true,
+      "distance_inches": 12.01,
+      "hit": null,
+      "distance_d3": null
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_displace",
+    "inputs": {
+      "target_kind": "enemy",
+      "visible": true,
+      "distance_inches": 1,
+      "hit": false,
+      "distance_d3": null
+    },
+    "expected": {
+      "eligible": true,
+      "moved_inches": 0
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.major_template_cast",
+    "inputs": {
+      "successful_cast": false
+    },
+    "expected": {
+      "immediate_attack": false
+    },
+    "pages": [
+      415
+    ]
+  },
+  {
+    "rule": "m.major_template_cast",
+    "inputs": {
+      "successful_cast": true
+    },
+    "expected": {
+      "immediate_attack": true,
+      "profile": {
+        "reach": "taper",
+        "strength": 2,
+        "penetration": -2,
+        "damage": 1,
+        "supply_target": null,
+        "accuracy_modifier": 0,
+        "traits": [
+          "m.burn_condition_apply",
+          "m.area_taper_place"
+        ]
+      }
+    },
+    "pages": [
+      270,
+      415
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 1,
+      "item_ids": [
+        "binding_template"
+      ],
+      "gear_ids": [
+        "primary_save"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ],
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 6,
+        "t.strength": 2,
+        "t.resistance": 3,
+        "t.reserve_points": 3,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.command": 5,
+        "t.composure": 6,
+        "t.resolve": 7,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "binding_template": {
+          "reach": "taper",
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "supply_target": 2,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.area_taper_place",
+            "m.binding_hit",
+            "m.profile_silent_attack"
+          ]
+        }
+      },
+      "equipment": {
+        "primary_save": "save_5_plus"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 2,
+      "item_ids": [
+        "extended_reaction"
+      ],
+      "gear_ids": [
+        "injury_buffer"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ],
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reserve_points": 2,
+        "t.reflex": 3,
+        "t.attack_count": 3,
+        "t.command": 7,
+        "t.composure": 7,
+        "t.resolve": 7,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "extended_reaction": {
+          "reach": [
+            "contact",
+            3
+          ],
+          "strength": "bearer",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.property_entangle_response",
+            "m.profile_extended_contact"
+          ]
+        }
+      },
+      "equipment": {
+        "injury_buffer": "m.injury_buffer"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 3,
+      "item_ids": [
+        "extended_double_damage"
+      ],
+      "gear_ids": [
+        "breathing_protection"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ],
+      "ratings": {
+        "t.movement_allowance": 3,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 2,
+        "t.reflex": 5,
+        "t.attack_count": 2,
+        "t.command": 5,
+        "t.composure": 5,
+        "t.resolve": 5,
+        "t.reasoning": 4
+      },
+      "attacks": {
+        "extended_double_damage": {
+          "reach": [
+            "contact",
+            1
+          ],
+          "strength": "bearer_plus_1",
+          "penetration": 0,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_extended_contact"
+          ]
+        }
+      },
+      "equipment": {
+        "breathing_protection": "m.equipment_breathing_protection"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 2,
+      "base_row": 1,
+      "item_ids": [
+        "extended_reaction",
+        "extended_double_damage"
+      ],
+      "gear_ids": [
+        "primary_save",
+        "injury_buffer"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        2,
+        2,
+        3
+      ],
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 4,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": 6,
+        "t.composure": 4,
+        "t.resolve": 7,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "extended_reaction": {
+          "reach": [
+            "contact",
+            3
+          ],
+          "strength": "bearer",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.property_entangle_response",
+            "m.profile_extended_contact"
+          ]
+        },
+        "extended_double_damage": {
+          "reach": [
+            "contact",
+            1
+          ],
+          "strength": "bearer_plus_1",
+          "penetration": 0,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_extended_contact"
+          ]
+        }
+      },
+      "equipment": {
+        "primary_save": "save_5_plus",
+        "injury_buffer": "m.injury_buffer"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 2,
+      "base_row": 2,
+      "item_ids": [
+        "extended_double_damage",
+        "direct_injury"
+      ],
+      "gear_ids": [
+        "injury_buffer",
+        "breathing_protection"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        2,
+        2,
+        3
+      ],
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reserve_points": 3,
+        "t.reflex": 3,
+        "t.attack_count": 3,
+        "t.command": 7,
+        "t.composure": 5,
+        "t.resolve": 7,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "extended_double_damage": {
+          "reach": [
+            "contact",
+            1
+          ],
+          "strength": "bearer_plus_1",
+          "penetration": 0,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_extended_contact"
+          ]
+        },
+        "direct_injury": {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        }
+      },
+      "equipment": {
+        "injury_buffer": "m.injury_buffer",
+        "breathing_protection": "m.equipment_breathing_protection"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 2,
+      "base_row": 3,
+      "item_ids": [
+        "direct_injury",
+        "critical_damage"
+      ],
+      "gear_ids": [
+        "breathing_protection",
+        "low_light_optics"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        2,
+        2,
+        3
+      ],
+      "ratings": {
+        "t.movement_allowance": 3,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 4,
+        "t.resistance": 3,
+        "t.reserve_points": 3,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": 5,
+        "t.composure": 4,
+        "t.resolve": 5,
+        "t.reasoning": 4
+      },
+      "attacks": {
+        "direct_injury": {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        },
+        "critical_damage": {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        }
+      },
+      "equipment": {
+        "breathing_protection": "m.equipment_breathing_protection",
+        "low_light_optics": "m.equipment_low_light_goggles"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 3,
+      "base_row": 1,
+      "item_ids": [
+        "extended_double_damage",
+        "direct_injury",
+        "critical_damage"
+      ],
+      "gear_ids": [
+        "primary_save",
+        "injury_buffer",
+        "breathing_protection"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6",
+        "skill.resolve.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        3,
+        3,
+        4
+      ],
+      "ratings": {
+        "t.movement_allowance": 7,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 6,
+        "t.strength": 4,
+        "t.resistance": 5,
+        "t.reserve_points": 5,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": 6,
+        "t.composure": 3,
+        "t.resolve": 6,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "extended_double_damage": {
+          "reach": [
+            "contact",
+            1
+          ],
+          "strength": "bearer_plus_1",
+          "penetration": 0,
+          "damage": 2,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_extended_contact"
+          ]
+        },
+        "direct_injury": {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        },
+        "critical_damage": {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        }
+      },
+      "equipment": {
+        "primary_save": "save_5_plus",
+        "injury_buffer": "m.injury_buffer",
+        "breathing_protection": "m.equipment_breathing_protection"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ],
+        "skill.resolve.6": [
+          "m.skill_prepare_recovery"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 3,
+      "base_row": 2,
+      "item_ids": [
+        "direct_injury",
+        "critical_damage",
+        "binding_template"
+      ],
+      "gear_ids": [
+        "injury_buffer",
+        "breathing_protection",
+        "low_light_optics"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6",
+        "skill.resolve.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        3,
+        3,
+        4
+      ],
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 4,
+        "t.resistance": 5,
+        "t.reserve_points": 4,
+        "t.reflex": 3,
+        "t.attack_count": 4,
+        "t.command": 7,
+        "t.composure": 4,
+        "t.resolve": 6,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "direct_injury": {
+          "reach": "contact",
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_reserve_bypassing_injury"
+          ]
+        },
+        "critical_damage": {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        },
+        "binding_template": {
+          "reach": "taper",
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "supply_target": 2,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.area_taper_place",
+            "m.binding_hit",
+            "m.profile_silent_attack"
+          ]
+        }
+      },
+      "equipment": {
+        "injury_buffer": "m.injury_buffer",
+        "breathing_protection": "m.equipment_breathing_protection",
+        "low_light_optics": "m.equipment_low_light_goggles"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ],
+        "skill.resolve.6": [
+          "m.skill_prepare_recovery"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 3,
+      "base_row": 3,
+      "item_ids": [
+        "critical_damage",
+        "binding_template",
+        "extended_reaction"
+      ],
+      "gear_ids": [
+        "breathing_protection",
+        "low_light_optics",
+        "primary_save"
+      ],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6",
+        "skill.resolve.6"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "slot_limits": [
+        3,
+        3,
+        4
+      ],
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 5,
+        "t.resistance": 5,
+        "t.reserve_points": 4,
+        "t.reflex": 4,
+        "t.attack_count": 3,
+        "t.command": 5,
+        "t.composure": 3,
+        "t.resolve": 5,
+        "t.reasoning": 10
+      },
+      "attacks": {
+        "critical_damage": {
+          "reach": "contact",
+          "strength": "bearer_plus_1",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.profile_six_wound_damage"
+          ]
+        },
+        "binding_template": {
+          "reach": "taper",
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "supply_target": 2,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.area_taper_place",
+            "m.binding_hit",
+            "m.profile_silent_attack"
+          ]
+        },
+        "extended_reaction": {
+          "reach": [
+            "contact",
+            3
+          ],
+          "strength": "bearer",
+          "penetration": -1,
+          "damage": 1,
+          "supply_target": null,
+          "accuracy_modifier": 0,
+          "traits": [
+            "m.property_entangle_response",
+            "m.profile_extended_contact"
+          ]
+        }
+      },
+      "equipment": {
+        "breathing_protection": "m.equipment_breathing_protection",
+        "low_light_optics": "m.equipment_low_light_goggles",
+        "primary_save": "save_5_plus"
+      },
+      "skills": {
+        "skill.mobility.1": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture"
+        ],
+        "skill.physical.6": [
+          "m.skill_unarmed_defense"
+        ],
+        "skill.contact.6": [
+          "m.skill_repeat_contact"
+        ],
+        "skill.resolve.6": [
+          "m.skill_prepare_recovery"
+        ]
+      }
+    },
+    "pages": [
+      271,
+      272,
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 3,
+      "item_ids": [
+        "direct_injury",
+        "critical_damage"
+      ],
+      "gear_ids": [],
+      "skill_slots": []
+    },
+    "expected": {
+      "legal": false,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ]
+    },
+    "pages": [
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 3,
+      "item_ids": [],
+      "gear_ids": [
+        "primary_save",
+        "injury_buffer"
+      ],
+      "skill_slots": []
+    },
+    "expected": {
+      "legal": false,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ]
+    },
+    "pages": [
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 3,
+      "item_ids": [],
+      "gear_ids": [],
+      "skill_slots": [
+        "skill.concealment.1"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ]
+    },
+    "pages": [
+      416
+    ]
+  },
+  {
+    "rule": "m.external_build_slots",
+    "inputs": {
+      "grade": 1,
+      "base_row": 3,
+      "item_ids": [],
+      "gear_ids": [],
+      "skill_slots": [
+        "skill.mobility.1",
+        "skill.physical.6",
+        "skill.contact.6"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "slot_limits": [
+        1,
+        1,
+        2
+      ]
+    },
+    "pages": [
+      416
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "commander",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "line",
+          "casualty": true,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "line",
+          "casualty": false,
+          "severely_incapacitated": true
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "roster": "roster_119",
+      "nominee_dice": {
+        "x": 4
+      }
+    },
+    "expected": {
+      "request": "handler_rank_ruling",
+      "roster": "roster_119"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": true,
+      "roster": "roster_119",
+      "nominee_dice": {}
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "roster": "roster_119",
+      "agreed_handler_roles": [
+        "trainee"
+      ],
+      "nominee_dice": {
+        "x": 4
+      },
+      "nominees": {
+        "x": {
+          "role": "trainee",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "a": 1,
+        "b": 2
+      },
+      "enemy_distances": {
+        "a": 2,
+        "b": 2
+      },
+      "no_enemy_visible": true,
+      "can_charge": true
+    },
+    "expected": {
+      "unresolved": "nearest_tie",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "x": 4
+      },
+      "roster": "roster_125",
+      "agreed_handler_roles": null,
+      "nominees": {
+        "x": {
+          "role": "line_member",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "x": 4
+      },
+      "roster": "roster_097",
+      "agreed_handler_roles": [
+        "line_member"
+      ],
+      "nominees": {
+        "x": {
+          "role": "t.line_member",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  }
+]

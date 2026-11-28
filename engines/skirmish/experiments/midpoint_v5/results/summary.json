@@ -1,0 +1,1657 @@
+{
+  "protocol_sha256": "bc59883352db233d40bea9cda79a8c4e6b5a115cae1c05b5374cdf870e882f60",
+  "source_pack_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+  "ledger_sha256": "3c5b49b4dc388a44b68235e920c74c153ea024bea31aa75230ac8670de4f7f97",
+  "midpoints_sha256": "1fd85243390f93a3e3c9df2880076a2ff1a804d0f5c2b53e2b152a6b132ded1c",
+  "order": [
+    "rookie",
+    "lower_midpoint",
+    "regular",
+    "upper_midpoint",
+    "veteran"
+  ],
+  "perspective": "opponent",
+  "demo": {
+    "games": 5120,
+    "cluster_count": 512,
+    "order_supported": true,
+    "pooled": {
+      "rookie": {
+        "games": 1024,
+        "wins": 61,
+        "draws": 678,
+        "losses": 285,
+        "score": 0.390625,
+        "win_rate": 0.0595703125,
+        "draw_rate": 0.662109375
+      },
+      "lower_midpoint": {
+        "games": 1024,
+        "wins": 165,
+        "draws": 648,
+        "losses": 211,
+        "score": 0.4775390625,
+        "win_rate": 0.1611328125,
+        "draw_rate": 0.6328125
+      },
+      "regular": {
+        "games": 1024,
+        "wins": 249,
+        "draws": 602,
+        "losses": 173,
+        "score": 0.537109375,
+        "win_rate": 0.2431640625,
+        "draw_rate": 0.587890625
+      },
+      "upper_midpoint": {
+        "games": 1024,
+        "wins": 372,
+        "draws": 542,
+        "losses": 110,
+        "score": 0.6279296875,
+        "win_rate": 0.36328125,
+        "draw_rate": 0.529296875
+      },
+      "veteran": {
+        "games": 1024,
+        "wins": 455,
+        "draws": 478,
+        "losses": 91,
+        "score": 0.677734375,
+        "win_rate": 0.4443359375,
+        "draw_rate": 0.466796875
+      }
+    },
+    "reference_seats": {
+      "0": {
+        "rookie": {
+          "games": 512,
+          "wins": 28,
+          "draws": 345,
+          "losses": 139,
+          "score": 0.3916015625,
+          "win_rate": 0.0546875,
+          "draw_rate": 0.673828125
+        },
+        "lower_midpoint": {
+          "games": 512,
+          "wins": 72,
+          "draws": 331,
+          "losses": 109,
+          "score": 0.4638671875,
+          "win_rate": 0.140625,
+          "draw_rate": 0.646484375
+        },
+        "regular": {
+          "games": 512,
+          "wins": 111,
+          "draws": 313,
+          "losses": 88,
+          "score": 0.5224609375,
+          "win_rate": 0.216796875,
+          "draw_rate": 0.611328125
+        },
+        "upper_midpoint": {
+          "games": 512,
+          "wins": 163,
+          "draws": 287,
+          "losses": 62,
+          "score": 0.5986328125,
+          "win_rate": 0.318359375,
+          "draw_rate": 0.560546875
+        },
+        "veteran": {
+          "games": 512,
+          "wins": 213,
+          "draws": 240,
+          "losses": 59,
+          "score": 0.650390625,
+          "win_rate": 0.416015625,
+          "draw_rate": 0.46875
+        }
+      },
+      "1": {
+        "rookie": {
+          "games": 512,
+          "wins": 33,
+          "draws": 333,
+          "losses": 146,
+          "score": 0.3896484375,
+          "win_rate": 0.064453125,
+          "draw_rate": 0.650390625
+        },
+        "lower_midpoint": {
+          "games": 512,
+          "wins": 93,
+          "draws": 317,
+          "losses": 102,
+          "score": 0.4912109375,
+          "win_rate": 0.181640625,
+          "draw_rate": 0.619140625
+        },
+        "regular": {
+          "games": 512,
+          "wins": 138,
+          "draws": 289,
+          "losses": 85,
+          "score": 0.5517578125,
+          "win_rate": 0.26953125,
+          "draw_rate": 0.564453125
+        },
+        "upper_midpoint": {
+          "games": 512,
+          "wins": 209,
+          "draws": 255,
+          "losses": 48,
+          "score": 0.6572265625,
+          "win_rate": 0.408203125,
+          "draw_rate": 0.498046875
+        },
+        "veteran": {
+          "games": 512,
+          "wins": 242,
+          "draws": 238,
+          "losses": 32,
+          "score": 0.705078125,
+          "win_rate": 0.47265625,
+          "draw_rate": 0.46484375
+        }
+      }
+    },
+    "score_contrasts": [
+      {
+        "lower": "rookie",
+        "upper": "lower_midpoint",
+        "score_difference": 0.0869140625,
+        "simultaneous_lower_95": 0.06005859375,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          },
+          "win_rate": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          }
+        }
+      },
+      {
+        "lower": "lower_midpoint",
+        "upper": "regular",
+        "score_difference": 0.0595703125,
+        "simultaneous_lower_95": 0.03173828125,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          },
+          "win_rate": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          }
+        }
+      },
+      {
+        "lower": "regular",
+        "upper": "upper_midpoint",
+        "score_difference": 0.0908203125,
+        "simultaneous_lower_95": 0.06103515625,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          },
+          "win_rate": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          }
+        }
+      },
+      {
+        "lower": "upper_midpoint",
+        "upper": "veteran",
+        "score_difference": 0.0498046875,
+        "simultaneous_lower_95": 0.02001953125,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          },
+          "win_rate": {
+            "ahead": 1,
+            "tied": 0,
+            "reversed": 0
+          }
+        }
+      }
+    ],
+    "parent_mix_comparison": {
+      "lower_midpoint": {
+        "parent_mixture_score": 0.4638671875,
+        "weight_midpoint_minus_mixture": 0.013671875
+      },
+      "upper_midpoint": {
+        "parent_mixture_score": 0.607421875,
+        "weight_midpoint_minus_mixture": 0.0205078125
+      }
+    },
+    "individual_layouts": {
+      "demo": {
+        "rookie": {
+          "games": 1024,
+          "wins": 61,
+          "draws": 678,
+          "losses": 285,
+          "score": 0.390625,
+          "win_rate": 0.0595703125,
+          "draw_rate": 0.662109375
+        },
+        "lower_midpoint": {
+          "games": 1024,
+          "wins": 165,
+          "draws": 648,
+          "losses": 211,
+          "score": 0.4775390625,
+          "win_rate": 0.1611328125,
+          "draw_rate": 0.6328125
+        },
+        "regular": {
+          "games": 1024,
+          "wins": 249,
+          "draws": 602,
+          "losses": 173,
+          "score": 0.537109375,
+          "win_rate": 0.2431640625,
+          "draw_rate": 0.587890625
+        },
+        "upper_midpoint": {
+          "games": 1024,
+          "wins": 372,
+          "draws": 542,
+          "losses": 110,
+          "score": 0.6279296875,
+          "win_rate": 0.36328125,
+          "draw_rate": 0.529296875
+        },
+        "veteran": {
+          "games": 1024,
+          "wins": 455,
+          "draws": 478,
+          "losses": 91,
+          "score": 0.677734375,
+          "win_rate": 0.4443359375,
+          "draw_rate": 0.466796875
+        }
+      }
+    }
+  },
+  "workshop": {
+    "games": 3840,
+    "cluster_count": 24,
+    "order_supported": true,
+    "pooled": {
+      "rookie": {
+        "games": 768,
+        "wins": 62,
+        "draws": 500,
+        "losses": 206,
+        "score": 0.40625,
+        "win_rate": 0.08072916666666667,
+        "draw_rate": 0.6510416666666666
+      },
+      "lower_midpoint": {
+        "games": 768,
+        "wins": 132,
+        "draws": 474,
+        "losses": 162,
+        "score": 0.48046875,
+        "win_rate": 0.171875,
+        "draw_rate": 0.6171875
+      },
+      "regular": {
+        "games": 768,
+        "wins": 190,
+        "draws": 459,
+        "losses": 119,
+        "score": 0.5462239583333334,
+        "win_rate": 0.24739583333333334,
+        "draw_rate": 0.59765625
+      },
+      "upper_midpoint": {
+        "games": 768,
+        "wins": 265,
+        "draws": 434,
+        "losses": 69,
+        "score": 0.6276041666666666,
+        "win_rate": 0.3450520833333333,
+        "draw_rate": 0.5651041666666666
+      },
+      "veteran": {
+        "games": 768,
+        "wins": 304,
+        "draws": 420,
+        "losses": 44,
+        "score": 0.6692708333333334,
+        "win_rate": 0.3958333333333333,
+        "draw_rate": 0.546875
+      }
+    },
+    "reference_seats": {
+      "0": {
+        "rookie": {
+          "games": 384,
+          "wins": 28,
+          "draws": 257,
+          "losses": 99,
+          "score": 0.4075520833333333,
+          "win_rate": 0.07291666666666667,
+          "draw_rate": 0.6692708333333334
+        },
+        "lower_midpoint": {
+          "games": 384,
+          "wins": 66,
+          "draws": 234,
+          "losses": 84,
+          "score": 0.4765625,
+          "win_rate": 0.171875,
+          "draw_rate": 0.609375
+        },
+        "regular": {
+          "games": 384,
+          "wins": 103,
+          "draws": 217,
+          "losses": 64,
+          "score": 0.55078125,
+          "win_rate": 0.2682291666666667,
+          "draw_rate": 0.5651041666666666
+        },
+        "upper_midpoint": {
+          "games": 384,
+          "wins": 131,
+          "draws": 216,
+          "losses": 37,
+          "score": 0.6223958333333334,
+          "win_rate": 0.3411458333333333,
+          "draw_rate": 0.5625
+        },
+        "veteran": {
+          "games": 384,
+          "wins": 154,
+          "draws": 210,
+          "losses": 20,
+          "score": 0.6744791666666666,
+          "win_rate": 0.4010416666666667,
+          "draw_rate": 0.546875
+        }
+      },
+      "1": {
+        "rookie": {
+          "games": 384,
+          "wins": 34,
+          "draws": 243,
+          "losses": 107,
+          "score": 0.4049479166666667,
+          "win_rate": 0.08854166666666667,
+          "draw_rate": 0.6328125
+        },
+        "lower_midpoint": {
+          "games": 384,
+          "wins": 66,
+          "draws": 240,
+          "losses": 78,
+          "score": 0.484375,
+          "win_rate": 0.171875,
+          "draw_rate": 0.625
+        },
+        "regular": {
+          "games": 384,
+          "wins": 87,
+          "draws": 242,
+          "losses": 55,
+          "score": 0.5416666666666666,
+          "win_rate": 0.2265625,
+          "draw_rate": 0.6302083333333334
+        },
+        "upper_midpoint": {
+          "games": 384,
+          "wins": 134,
+          "draws": 218,
+          "losses": 32,
+          "score": 0.6328125,
+          "win_rate": 0.3489583333333333,
+          "draw_rate": 0.5677083333333334
+        },
+        "veteran": {
+          "games": 384,
+          "wins": 150,
+          "draws": 210,
+          "losses": 24,
+          "score": 0.6640625,
+          "win_rate": 0.390625,
+          "draw_rate": 0.546875
+        }
+      }
+    },
+    "score_contrasts": [
+      {
+        "lower": "rookie",
+        "upper": "lower_midpoint",
+        "score_difference": 0.07421875,
+        "simultaneous_lower_95": 0.046875,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 20,
+            "tied": 2,
+            "reversed": 2
+          },
+          "win_rate": {
+            "ahead": 17,
+            "tied": 7,
+            "reversed": 0
+          }
+        }
+      },
+      {
+        "lower": "lower_midpoint",
+        "upper": "regular",
+        "score_difference": 0.06575520833333337,
+        "simultaneous_lower_95": 0.037109375,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 20,
+            "tied": 0,
+            "reversed": 4
+          },
+          "win_rate": {
+            "ahead": 18,
+            "tied": 3,
+            "reversed": 3
+          }
+        }
+      },
+      {
+        "lower": "regular",
+        "upper": "upper_midpoint",
+        "score_difference": 0.08138020833333326,
+        "simultaneous_lower_95": 0.046866861979166674,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 19,
+            "tied": 5,
+            "reversed": 0
+          },
+          "win_rate": {
+            "ahead": 17,
+            "tied": 3,
+            "reversed": 4
+          }
+        }
+      },
+      {
+        "lower": "upper_midpoint",
+        "upper": "veteran",
+        "score_difference": 0.04166666666666674,
+        "simultaneous_lower_95": 0.010416666666666666,
+        "layout_comparisons": {
+          "score": {
+            "ahead": 18,
+            "tied": 2,
+            "reversed": 4
+          },
+          "win_rate": {
+            "ahead": 16,
+            "tied": 2,
+            "reversed": 6
+          }
+        }
+      }
+    ],
+    "parent_mix_comparison": {
+      "lower_midpoint": {
+        "parent_mixture_score": 0.4762369791666667,
+        "weight_midpoint_minus_mixture": 0.004231770833333315
+      },
+      "upper_midpoint": {
+        "parent_mixture_score": 0.6077473958333334,
+        "weight_midpoint_minus_mixture": 0.01985677083333326
+      }
+    },
+    "individual_layouts": {
+      "workshop-v2-73421000": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 24,
+          "losses": 7,
+          "score": 0.40625,
+          "win_rate": 0.03125,
+          "draw_rate": 0.75
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 1,
+          "draws": 27,
+          "losses": 4,
+          "score": 0.453125,
+          "win_rate": 0.03125,
+          "draw_rate": 0.84375
+        },
+        "regular": {
+          "games": 32,
+          "wins": 5,
+          "draws": 25,
+          "losses": 2,
+          "score": 0.546875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.78125
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 5,
+          "draws": 25,
+          "losses": 2,
+          "score": 0.546875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.78125
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 6,
+          "draws": 20,
+          "losses": 6,
+          "score": 0.5,
+          "win_rate": 0.1875,
+          "draw_rate": 0.625
+        }
+      },
+      "workshop-v2-73421001": {
+        "rookie": {
+          "games": 32,
+          "wins": 5,
+          "draws": 20,
+          "losses": 7,
+          "score": 0.46875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 5,
+          "draws": 20,
+          "losses": 7,
+          "score": 0.46875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 15,
+          "losses": 9,
+          "score": 0.484375,
+          "win_rate": 0.25,
+          "draw_rate": 0.46875
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 15,
+          "draws": 16,
+          "losses": 1,
+          "score": 0.71875,
+          "win_rate": 0.46875,
+          "draw_rate": 0.5
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 21,
+          "draws": 10,
+          "losses": 1,
+          "score": 0.8125,
+          "win_rate": 0.65625,
+          "draw_rate": 0.3125
+        }
+      },
+      "workshop-v2-73421002": {
+        "rookie": {
+          "games": 32,
+          "wins": 5,
+          "draws": 17,
+          "losses": 10,
+          "score": 0.421875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.53125
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 5,
+          "draws": 16,
+          "losses": 11,
+          "score": 0.40625,
+          "win_rate": 0.15625,
+          "draw_rate": 0.5
+        },
+        "regular": {
+          "games": 32,
+          "wins": 3,
+          "draws": 24,
+          "losses": 5,
+          "score": 0.46875,
+          "win_rate": 0.09375,
+          "draw_rate": 0.75
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 11,
+          "draws": 20,
+          "losses": 1,
+          "score": 0.65625,
+          "win_rate": 0.34375,
+          "draw_rate": 0.625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 12,
+          "draws": 20,
+          "losses": 0,
+          "score": 0.6875,
+          "win_rate": 0.375,
+          "draw_rate": 0.625
+        }
+      },
+      "workshop-v2-73421003": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 21,
+          "losses": 9,
+          "score": 0.390625,
+          "win_rate": 0.0625,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 18,
+          "losses": 8,
+          "score": 0.46875,
+          "win_rate": 0.1875,
+          "draw_rate": 0.5625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 7,
+          "draws": 21,
+          "losses": 4,
+          "score": 0.546875,
+          "win_rate": 0.21875,
+          "draw_rate": 0.65625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 11,
+          "draws": 19,
+          "losses": 2,
+          "score": 0.640625,
+          "win_rate": 0.34375,
+          "draw_rate": 0.59375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 13,
+          "draws": 16,
+          "losses": 3,
+          "score": 0.65625,
+          "win_rate": 0.40625,
+          "draw_rate": 0.5
+        }
+      },
+      "workshop-v2-73421004": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 21,
+          "losses": 9,
+          "score": 0.390625,
+          "win_rate": 0.0625,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 2,
+          "draws": 24,
+          "losses": 6,
+          "score": 0.4375,
+          "win_rate": 0.0625,
+          "draw_rate": 0.75
+        },
+        "regular": {
+          "games": 32,
+          "wins": 6,
+          "draws": 21,
+          "losses": 5,
+          "score": 0.515625,
+          "win_rate": 0.1875,
+          "draw_rate": 0.65625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 10,
+          "draws": 20,
+          "losses": 2,
+          "score": 0.625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 17,
+          "draws": 12,
+          "losses": 3,
+          "score": 0.71875,
+          "win_rate": 0.53125,
+          "draw_rate": 0.375
+        }
+      },
+      "workshop-v2-73421005": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 21,
+          "losses": 9,
+          "score": 0.390625,
+          "win_rate": 0.0625,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 3,
+          "draws": 21,
+          "losses": 8,
+          "score": 0.421875,
+          "win_rate": 0.09375,
+          "draw_rate": 0.65625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 9,
+          "draws": 20,
+          "losses": 3,
+          "score": 0.59375,
+          "win_rate": 0.28125,
+          "draw_rate": 0.625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 11,
+          "draws": 18,
+          "losses": 3,
+          "score": 0.625,
+          "win_rate": 0.34375,
+          "draw_rate": 0.5625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 13,
+          "draws": 18,
+          "losses": 1,
+          "score": 0.6875,
+          "win_rate": 0.40625,
+          "draw_rate": 0.5625
+        }
+      },
+      "workshop-v2-73421006": {
+        "rookie": {
+          "games": 32,
+          "wins": 0,
+          "draws": 21,
+          "losses": 11,
+          "score": 0.328125,
+          "win_rate": 0.0,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 19,
+          "losses": 7,
+          "score": 0.484375,
+          "win_rate": 0.1875,
+          "draw_rate": 0.59375
+        },
+        "regular": {
+          "games": 32,
+          "wins": 7,
+          "draws": 19,
+          "losses": 6,
+          "score": 0.515625,
+          "win_rate": 0.21875,
+          "draw_rate": 0.59375
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 16,
+          "draws": 12,
+          "losses": 4,
+          "score": 0.6875,
+          "win_rate": 0.5,
+          "draw_rate": 0.375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 12,
+          "draws": 19,
+          "losses": 1,
+          "score": 0.671875,
+          "win_rate": 0.375,
+          "draw_rate": 0.59375
+        }
+      },
+      "workshop-v2-73421007": {
+        "rookie": {
+          "games": 32,
+          "wins": 7,
+          "draws": 16,
+          "losses": 9,
+          "score": 0.46875,
+          "win_rate": 0.21875,
+          "draw_rate": 0.5
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 12,
+          "draws": 16,
+          "losses": 4,
+          "score": 0.625,
+          "win_rate": 0.375,
+          "draw_rate": 0.5
+        },
+        "regular": {
+          "games": 32,
+          "wins": 12,
+          "draws": 12,
+          "losses": 8,
+          "score": 0.5625,
+          "win_rate": 0.375,
+          "draw_rate": 0.375
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 10,
+          "draws": 16,
+          "losses": 6,
+          "score": 0.5625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.5
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 15,
+          "draws": 14,
+          "losses": 3,
+          "score": 0.6875,
+          "win_rate": 0.46875,
+          "draw_rate": 0.4375
+        }
+      },
+      "workshop-v2-73421008": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 23,
+          "losses": 8,
+          "score": 0.390625,
+          "win_rate": 0.03125,
+          "draw_rate": 0.71875
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 4,
+          "draws": 21,
+          "losses": 7,
+          "score": 0.453125,
+          "win_rate": 0.125,
+          "draw_rate": 0.65625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 6,
+          "draws": 23,
+          "losses": 3,
+          "score": 0.546875,
+          "win_rate": 0.1875,
+          "draw_rate": 0.71875
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 10,
+          "draws": 20,
+          "losses": 2,
+          "score": 0.625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 12,
+          "draws": 19,
+          "losses": 1,
+          "score": 0.671875,
+          "win_rate": 0.375,
+          "draw_rate": 0.59375
+        }
+      },
+      "workshop-v2-73421009": {
+        "rookie": {
+          "games": 32,
+          "wins": 4,
+          "draws": 22,
+          "losses": 6,
+          "score": 0.46875,
+          "win_rate": 0.125,
+          "draw_rate": 0.6875
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 4,
+          "draws": 21,
+          "losses": 7,
+          "score": 0.453125,
+          "win_rate": 0.125,
+          "draw_rate": 0.65625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 9,
+          "draws": 18,
+          "losses": 5,
+          "score": 0.5625,
+          "win_rate": 0.28125,
+          "draw_rate": 0.5625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 15,
+          "draws": 14,
+          "losses": 3,
+          "score": 0.6875,
+          "win_rate": 0.46875,
+          "draw_rate": 0.4375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 15,
+          "draws": 15,
+          "losses": 2,
+          "score": 0.703125,
+          "win_rate": 0.46875,
+          "draw_rate": 0.46875
+        }
+      },
+      "workshop-v2-73421010": {
+        "rookie": {
+          "games": 32,
+          "wins": 3,
+          "draws": 21,
+          "losses": 8,
+          "score": 0.421875,
+          "win_rate": 0.09375,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 9,
+          "draws": 17,
+          "losses": 6,
+          "score": 0.546875,
+          "win_rate": 0.28125,
+          "draw_rate": 0.53125
+        },
+        "regular": {
+          "games": 32,
+          "wins": 12,
+          "draws": 13,
+          "losses": 7,
+          "score": 0.578125,
+          "win_rate": 0.375,
+          "draw_rate": 0.40625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 14,
+          "draws": 12,
+          "losses": 6,
+          "score": 0.625,
+          "win_rate": 0.4375,
+          "draw_rate": 0.375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 12,
+          "draws": 19,
+          "losses": 1,
+          "score": 0.671875,
+          "win_rate": 0.375,
+          "draw_rate": 0.59375
+        }
+      },
+      "workshop-v2-73421011": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 23,
+          "losses": 8,
+          "score": 0.390625,
+          "win_rate": 0.03125,
+          "draw_rate": 0.71875
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 2,
+          "draws": 25,
+          "losses": 5,
+          "score": 0.453125,
+          "win_rate": 0.0625,
+          "draw_rate": 0.78125
+        },
+        "regular": {
+          "games": 32,
+          "wins": 11,
+          "draws": 17,
+          "losses": 4,
+          "score": 0.609375,
+          "win_rate": 0.34375,
+          "draw_rate": 0.53125
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 9,
+          "draws": 21,
+          "losses": 2,
+          "score": 0.609375,
+          "win_rate": 0.28125,
+          "draw_rate": 0.65625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 8,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.609375,
+          "win_rate": 0.25,
+          "draw_rate": 0.71875
+        }
+      },
+      "workshop-v2-73421012": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 19,
+          "losses": 11,
+          "score": 0.359375,
+          "win_rate": 0.0625,
+          "draw_rate": 0.59375
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 23,
+          "losses": 3,
+          "score": 0.546875,
+          "win_rate": 0.1875,
+          "draw_rate": 0.71875
+        },
+        "regular": {
+          "games": 32,
+          "wins": 4,
+          "draws": 24,
+          "losses": 4,
+          "score": 0.5,
+          "win_rate": 0.125,
+          "draw_rate": 0.75
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 9,
+          "draws": 18,
+          "losses": 5,
+          "score": 0.5625,
+          "win_rate": 0.28125,
+          "draw_rate": 0.5625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 8,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.609375,
+          "win_rate": 0.25,
+          "draw_rate": 0.71875
+        }
+      },
+      "workshop-v2-73421013": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 25,
+          "losses": 6,
+          "score": 0.421875,
+          "win_rate": 0.03125,
+          "draw_rate": 0.78125
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 19,
+          "losses": 7,
+          "score": 0.484375,
+          "win_rate": 0.1875,
+          "draw_rate": 0.59375
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 20,
+          "losses": 4,
+          "score": 0.5625,
+          "win_rate": 0.25,
+          "draw_rate": 0.625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 24,
+          "losses": 2,
+          "score": 0.5625,
+          "win_rate": 0.1875,
+          "draw_rate": 0.75
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 7,
+          "draws": 23,
+          "losses": 2,
+          "score": 0.578125,
+          "win_rate": 0.21875,
+          "draw_rate": 0.71875
+        }
+      },
+      "workshop-v2-73421014": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 24,
+          "losses": 7,
+          "score": 0.40625,
+          "win_rate": 0.03125,
+          "draw_rate": 0.75
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 25,
+          "losses": 1,
+          "score": 0.578125,
+          "win_rate": 0.1875,
+          "draw_rate": 0.78125
+        },
+        "regular": {
+          "games": 32,
+          "wins": 5,
+          "draws": 25,
+          "losses": 2,
+          "score": 0.546875,
+          "win_rate": 0.15625,
+          "draw_rate": 0.78125
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 7,
+          "draws": 21,
+          "losses": 4,
+          "score": 0.546875,
+          "win_rate": 0.21875,
+          "draw_rate": 0.65625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 9,
+          "draws": 22,
+          "losses": 1,
+          "score": 0.625,
+          "win_rate": 0.28125,
+          "draw_rate": 0.6875
+        }
+      },
+      "workshop-v2-73421015": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 16,
+          "losses": 14,
+          "score": 0.3125,
+          "win_rate": 0.0625,
+          "draw_rate": 0.5
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 6,
+          "draws": 18,
+          "losses": 8,
+          "score": 0.46875,
+          "win_rate": 0.1875,
+          "draw_rate": 0.5625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 9,
+          "draws": 16,
+          "losses": 7,
+          "score": 0.53125,
+          "win_rate": 0.28125,
+          "draw_rate": 0.5
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 10,
+          "draws": 16,
+          "losses": 6,
+          "score": 0.5625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.5
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 12,
+          "draws": 19,
+          "losses": 1,
+          "score": 0.671875,
+          "win_rate": 0.375,
+          "draw_rate": 0.59375
+        }
+      },
+      "workshop-v2-73421016": {
+        "rookie": {
+          "games": 32,
+          "wins": 3,
+          "draws": 18,
+          "losses": 11,
+          "score": 0.375,
+          "win_rate": 0.09375,
+          "draw_rate": 0.5625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 8,
+          "draws": 16,
+          "losses": 8,
+          "score": 0.5,
+          "win_rate": 0.25,
+          "draw_rate": 0.5
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 20,
+          "losses": 4,
+          "score": 0.5625,
+          "win_rate": 0.25,
+          "draw_rate": 0.625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 20,
+          "draws": 11,
+          "losses": 1,
+          "score": 0.796875,
+          "win_rate": 0.625,
+          "draw_rate": 0.34375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 15,
+          "draws": 13,
+          "losses": 4,
+          "score": 0.671875,
+          "win_rate": 0.46875,
+          "draw_rate": 0.40625
+        }
+      },
+      "workshop-v2-73421017": {
+        "rookie": {
+          "games": 32,
+          "wins": 4,
+          "draws": 19,
+          "losses": 9,
+          "score": 0.421875,
+          "win_rate": 0.125,
+          "draw_rate": 0.59375
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 4,
+          "draws": 20,
+          "losses": 8,
+          "score": 0.4375,
+          "win_rate": 0.125,
+          "draw_rate": 0.625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 7,
+          "draws": 22,
+          "losses": 3,
+          "score": 0.5625,
+          "win_rate": 0.21875,
+          "draw_rate": 0.6875
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 8,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.609375,
+          "win_rate": 0.25,
+          "draw_rate": 0.71875
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 9,
+          "draws": 22,
+          "losses": 1,
+          "score": 0.625,
+          "win_rate": 0.28125,
+          "draw_rate": 0.6875
+        }
+      },
+      "workshop-v2-73421018": {
+        "rookie": {
+          "games": 32,
+          "wins": 4,
+          "draws": 20,
+          "losses": 8,
+          "score": 0.4375,
+          "win_rate": 0.125,
+          "draw_rate": 0.625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 10,
+          "draws": 13,
+          "losses": 9,
+          "score": 0.515625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.40625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 12,
+          "draws": 15,
+          "losses": 5,
+          "score": 0.609375,
+          "win_rate": 0.375,
+          "draw_rate": 0.46875
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 12,
+          "draws": 16,
+          "losses": 4,
+          "score": 0.625,
+          "win_rate": 0.375,
+          "draw_rate": 0.5
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 21,
+          "draws": 7,
+          "losses": 4,
+          "score": 0.765625,
+          "win_rate": 0.65625,
+          "draw_rate": 0.21875
+        }
+      },
+      "workshop-v2-73421019": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 21,
+          "losses": 9,
+          "score": 0.390625,
+          "win_rate": 0.0625,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 4,
+          "draws": 20,
+          "losses": 8,
+          "score": 0.4375,
+          "win_rate": 0.125,
+          "draw_rate": 0.625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 17,
+          "losses": 7,
+          "score": 0.515625,
+          "win_rate": 0.25,
+          "draw_rate": 0.53125
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 8,
+          "draws": 19,
+          "losses": 5,
+          "score": 0.546875,
+          "win_rate": 0.25,
+          "draw_rate": 0.59375
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 16,
+          "draws": 13,
+          "losses": 3,
+          "score": 0.703125,
+          "win_rate": 0.5,
+          "draw_rate": 0.40625
+        }
+      },
+      "workshop-v2-73421020": {
+        "rookie": {
+          "games": 32,
+          "wins": 3,
+          "draws": 23,
+          "losses": 6,
+          "score": 0.453125,
+          "win_rate": 0.09375,
+          "draw_rate": 0.71875
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 5,
+          "draws": 19,
+          "losses": 8,
+          "score": 0.453125,
+          "win_rate": 0.15625,
+          "draw_rate": 0.59375
+        },
+        "regular": {
+          "games": 32,
+          "wins": 9,
+          "draws": 18,
+          "losses": 5,
+          "score": 0.5625,
+          "win_rate": 0.28125,
+          "draw_rate": 0.5625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 8,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.609375,
+          "win_rate": 0.25,
+          "draw_rate": 0.71875
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 8,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.609375,
+          "win_rate": 0.25,
+          "draw_rate": 0.71875
+        }
+      },
+      "workshop-v2-73421021": {
+        "rookie": {
+          "games": 32,
+          "wins": 2,
+          "draws": 21,
+          "losses": 9,
+          "score": 0.390625,
+          "win_rate": 0.0625,
+          "draw_rate": 0.65625
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 9,
+          "draws": 16,
+          "losses": 7,
+          "score": 0.53125,
+          "win_rate": 0.28125,
+          "draw_rate": 0.5
+        },
+        "regular": {
+          "games": 32,
+          "wins": 9,
+          "draws": 14,
+          "losses": 9,
+          "score": 0.5,
+          "win_rate": 0.28125,
+          "draw_rate": 0.4375
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 18,
+          "draws": 13,
+          "losses": 1,
+          "score": 0.765625,
+          "win_rate": 0.5625,
+          "draw_rate": 0.40625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 13,
+          "draws": 18,
+          "losses": 1,
+          "score": 0.6875,
+          "win_rate": 0.40625,
+          "draw_rate": 0.5625
+        }
+      },
+      "workshop-v2-73421022": {
+        "rookie": {
+          "games": 32,
+          "wins": 1,
+          "draws": 25,
+          "losses": 6,
+          "score": 0.421875,
+          "win_rate": 0.03125,
+          "draw_rate": 0.78125
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 5,
+          "draws": 19,
+          "losses": 8,
+          "score": 0.453125,
+          "win_rate": 0.15625,
+          "draw_rate": 0.59375
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 19,
+          "losses": 5,
+          "score": 0.546875,
+          "win_rate": 0.25,
+          "draw_rate": 0.59375
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 13,
+          "draws": 16,
+          "losses": 3,
+          "score": 0.65625,
+          "win_rate": 0.40625,
+          "draw_rate": 0.5
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 20,
+          "draws": 10,
+          "losses": 2,
+          "score": 0.78125,
+          "win_rate": 0.625,
+          "draw_rate": 0.3125
+        }
+      },
+      "workshop-v2-73421023": {
+        "rookie": {
+          "games": 32,
+          "wins": 4,
+          "draws": 19,
+          "losses": 9,
+          "score": 0.421875,
+          "win_rate": 0.125,
+          "draw_rate": 0.59375
+        },
+        "lower_midpoint": {
+          "games": 32,
+          "wins": 4,
+          "draws": 21,
+          "losses": 7,
+          "score": 0.453125,
+          "win_rate": 0.125,
+          "draw_rate": 0.65625
+        },
+        "regular": {
+          "games": 32,
+          "wins": 8,
+          "draws": 21,
+          "losses": 3,
+          "score": 0.578125,
+          "win_rate": 0.25,
+          "draw_rate": 0.65625
+        },
+        "upper_midpoint": {
+          "games": 32,
+          "wins": 9,
+          "draws": 21,
+          "losses": 2,
+          "score": 0.609375,
+          "win_rate": 0.28125,
+          "draw_rate": 0.65625
+        },
+        "veteran": {
+          "games": 32,
+          "wins": 10,
+          "draws": 22,
+          "losses": 0,
+          "score": 0.65625,
+          "win_rate": 0.3125,
+          "draw_rate": 0.6875
+        }
+      }
+    }
+  }
+}
