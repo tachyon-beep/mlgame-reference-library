@@ -25,7 +25,8 @@ Each published change to the rules text between releases is a version of the cur
 | 0001.20261128T1121Z | e546a3d | Authority order stated (formal specification, engine rules, game book through its two parents). Wording only |
 | 0001.20261128T1122Z | 4d3360b | Section 16 marks fixed engine versus game data, and how the engine changes. Wording only |
 | 0001.20261128T1123Z | 8f10caa | Serials become deliberate releases; versions get time stamps; a release may leave a game pinned to an older serial. Wording only |
-| 0001.20261128T1132Z | the commit carrying this row | Errata rule (AU-03): fixes found by testing or formal verification go in as versions of 0001, applied to the rules and the conforming books together. Wording only |
+| 0001.20261128T1132Z | d03c1dd | Errata rule (AU-03): fixes found by testing or formal verification go in as versions of 0001, applied to the rules and the conforming books together. Wording only |
+| 0001.20261128T1158Z | the commit carrying this row | Typeset edition published: a PDF of the rules with its build source (see Typeset editions). The header line carries the new version; no other text changes |
 
 ## Errata
 
