@@ -15,6 +15,17 @@ The engine cannot give, so the setting has to grow. Growth is the riskiest chang
 
 A setting grows by proposed additions, made against a written list of its lore invariants, checked by someone who did not write them, and landed by the setting's one owner.
 
+### What the bible is for
+
+A setting bible does not aim to hold just enough for the games that exist. It aims to describe the setting in as much detail as is reasonably practicable, so that when a game needs something filled in or adjusted there is a rich body of material to draw on. Growth is the bible's normal state, not an exception made for one game.
+
+Two things keep that from becoming a burden:
+
+- **Detail is not invariant.** The lore invariants stay a short list, and they are what a game may never contradict without the setting's owner. Everything else in the bible is true of the world but ordinary: it can be filled in, corrected or adjusted by the steps below at a cost that matches how many games lean on it. A long bible must not mean a long list of things nobody may touch.
+- **Detail obeys the setting's tone.** More detail does not mean more going on. The Basin is four thinning towns, so its detail is mostly of what has shrunk, closed or stopped being asked for.
+
+The full bible is the reference. A short primer sits in front of it so that someone starting a game does not have to read all of it first.
+
 ### What an addition is
 
 - **A new fact about the world**, true for every game, including games that never mention it.
