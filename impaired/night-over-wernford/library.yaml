@@ -1,9 +1,14 @@
 kind: impaired
 name: night-over-wernford
 title: Night Over Wernford
-# Ars Magica-derived; CC BY-SA 4.0 as the Ars Magica Open License requires. Code has
-# no stated licence yet (all rights reserved). ml_card_game/ holds the material from
-# ml_card_game (S2) in its original relative layout; S5 imports the RC1.0 TS app here.
-licence: CC-BY-SA-4.0
+# Two parts (see README.md):
+#   rc1/          the night-over-wernford repository (RC1.0 rulebooks, spec, analysis
+#                 and the TypeScript app), imported with its full history in S5
+#   ml_card_game/ the r6 card-game material from ml_card_game, in its original
+#                 relative layout (S2)
+# Text and data: CC BY-SA 4.0, as the Ars Magica Open License requires.
+# Code (rc1/ apps, packages, scripts, tests): no licence stated by the owner, so all
+# rights are reserved until one is chosen. None is assumed here.
+licence: CC-BY-SA-4.0 (text and data); code has no stated licence (all rights reserved)
 ml_clean: false
 status: frozen

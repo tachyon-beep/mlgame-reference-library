@@ -10,7 +10,7 @@
 //     packages/engine/test/vectors/registry.ts (vector-harness.test.ts executes every entry);
 //   - client vector: the exact ID appears in the TITLE string of a Playwright test(...) or test.describe(...) call
 //     (skip/fixme variants excluded) in a spec file that a Playwright project run by CI executes. CI projects are
-//     read from the test:e2e / playwright invocations in .github/workflows/ci.yml; project -> file mapping from the
+//     read from the test:e2e / playwright invocations in ci-disabled/ci.yml (the RC1.0 CI, kept disabled in the library); project -> file mapping from the
 //     testMatch/testIgnore regexes in playwright.config.ts.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -101,7 +101,7 @@ function playwrightProjects() {
   return projects;
 }
 const projects = playwrightProjects();
-const ciYml = read('.github/workflows/ci.yml');
+const ciYml = read('ci-disabled/ci.yml');
 const ciProjects = new Set();
 for (const line of ciYml.split('\n').filter((l) => /test:e2e|playwright test/.test(l) && !/playwright install/.test(l) && !/^\s*#/.test(l))) {
   const named = [...line.matchAll(/--project[= ](\S+)/g)].map((m) => m[1]);

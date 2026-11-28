@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 
 const REPO = new URL('../..', import.meta.url).pathname;
 const FILES = [
-  'scripts/vector-coverage.mjs', 'scripts/vector-floors.json', '.github/workflows/ci.yml',
+  'scripts/vector-coverage.mjs', 'scripts/vector-floors.json', 'ci-disabled/ci.yml',
   'playwright.config.ts', 'systems/testing/VECTOR-COVERAGE.md',
   'systems/testing/vectors/core-loop.md', 'systems/testing/vectors/creatures-holdings.md',
   'systems/testing/vectors/aftermath.md', 'systems/testing/vectors/client-ux.md',

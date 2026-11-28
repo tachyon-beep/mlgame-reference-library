@@ -1,0 +1,45 @@
+name: impaired
+# Runs every impaired/<name>/test.sh, each from its own folder. Deliberately
+# generic: workflow files sit outside the wall, so they name no walled work.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'impaired/**'
+      - '.github/workflows/impaired.yml'
+  pull_request:
+    paths:
+      - 'impaired/**'
+      - '.github/workflows/impaired.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: 'impaired/*/*/package-lock.json'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python requirements of the walled suites
+        run: |
+          shopt -s nullglob
+          for r in impaired/*/*/systems/data/tools/requirements.txt; do pip install -r "$r"; done
+      - name: Suites
+        run: |
+          shopt -s nullglob
+          rc=0
+          for script in impaired/*/test.sh; do
+            dir="$(dirname "$script")"
+            echo "== $dir"
+            (cd "$dir" && ./test.sh) || { echo "FAIL $dir"; rc=1; }
+          done
+          exit "$rc"
