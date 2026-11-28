@@ -6,7 +6,7 @@ A product is one game: one engine serial paired with one lore serial, and the ga
 
 | Product serial | Cut | Engine parent | Lore parent | Game book |
 |---|---|---|---|---|
-| **0001** | 28 November 2026 (John) | [Card engine rules](../../engines/card/rules/card-engine-rules.md) serial 0001, version 0001.20261128T1201Z (`card-engine-rules.md` SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`) | [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) lore serial 0001, version 0001.20261128T1120Z (`setting-bible.md` SHA-256 `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef`) | TOWS RC2 card rules on `rc2` at 5dd1447 (`playtest/rulebook.md` SHA-256 `3bd8665ae6ed39851dabe17f780f2206dc84825c7cf26d662b8009eadd78d6b1`), with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md` |
+| **0001** | 28 November 2026 (John) | [Card engine rules](../../engines/card/rules/card-engine-rules.md) serial 0001, version 0001.20261128T1211Z (`card-engine-rules.md` SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`) | [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) lore serial 0001, version 0001.20261128T1120Z (`setting-bible.md` SHA-256 `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef`) | TOWS RC2 card rules on `rc2` at 5dd1447 (`playtest/rulebook.md` SHA-256 `3bd8665ae6ed39851dabe17f780f2206dc84825c7cf26d662b8009eadd78d6b1`), with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md` |
 
 Product 0001 is the first complete product in the Machine Learning - Game Reference Library: a game whose engine and setting are both released serials. How the TOWS terms map to the engine is in [ENGINE-CONFORMANCE.md](ENGINE-CONFORMANCE.md).
 
@@ -20,6 +20,7 @@ Testing and formal verification will find wording mistakes where the game book a
 | 0001.20261128T1132Z | Engine pin moved to 0001.20261128T1132Z (the errata rule, wording only). No change to the game book |
 | 0001.20261128T1158Z | Engine pin moved to 0001.20261128T1158Z (version stamp for the typeset edition, no rule change). No change to the game book |
 | 0001.20261128T1201Z | Engine pin moved to 0001.20261128T1201Z (erratum; no change to TOWS play, since every TOWS specialist has an anchor and TOWS already words CH-04 without "cancelled"). Book alignment of hand privacy and the prelude refresh wording is with the RC2 lane |
+| 0001.20261128T1211Z | Engine pin moved to 0001.20261128T1211Z (roles not seats; prologue core). TOWS already plays its prelude, so no change to the game book |
 
 ## Known gap
 
