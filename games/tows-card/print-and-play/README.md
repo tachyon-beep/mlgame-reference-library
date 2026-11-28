@@ -9,7 +9,7 @@ This folder holds the current edition of every book in the set and nothing else.
 | Document | Read it | Authoritative for | Sources |
 |---|---|---|---|
 | **TOWS Comprehensive Rulebook** r13 RC1, 27 November 2026 | [A4, paper ground](TOWS-Comprehensive-Rulebook-r13.pdf) · [A4, white ground for printing](TOWS-Comprehensive-Rulebook-r13-print.pdf) · [US Letter](TOWS-Comprehensive-Rulebook-r13-Letter.pdf) | How to play. How the narrative and the rules engage. Card and program names and text. | [Rules and card sources](../playtest/), [opening](../edition/bellweather.md), [program endings](../edition/programme-endings.md), [teaching and layout sources](../edition/), assembled by [build_kit.py](../edition/build_kit.py) |
-| **TOWS Lore Guide** | [Read the Lore Guide](TOWS-Lore-Guide.pdf) | The setting and its history. The meaning and tone of the game. Everything not yet implemented. | [Manuscript](../edition/lore-guide/lore-guide.md), [how it is kept current](../edition/lore-guide/README.md) |
+| **TOWS Lore Guide** | [Read the Lore Guide](TOWS-Lore-Guide.pdf) | The setting and its history. The meaning and tone of the game. Everything not yet implemented. | [Setting bible](../../../settings/bellweather-basin/setting-bible.md), [card-game chapter](../edition/lore-guide/card-game-chapter.md), [how it is kept current](../edition/lore-guide/README.md) |
 
 ## Derived books
 
