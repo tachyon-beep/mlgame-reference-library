@@ -395,5 +395,5 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 2. The six Circle identities, and the Crew on list A. List C (fast, talkative, easily Rattled) is the other honest fit.
 3. Should a campaign sheet keep a running count of who has been at the Window? It would be a record with no effect, so it is presentation, but it is a strong one.
 4. The season dial: is naming the stage for a season, with no mechanical effect, the right way to carry the arc?
-5. Should the Wednesday supper be Sam's church kitchen?
+5. ~~Should the Wednesday supper be Sam's church kitchen?~~ Settled by the setting's owner, 28 November 2026: no. The supper is weekly in Bellweather and is not Sam's kitchen, which is in Morrow Flat.
 6. Next step: a paper game of The Meeting About Saturday with three starter Circles, and a recruitment contest to test the *Shogun* feel.

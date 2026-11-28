@@ -6,6 +6,36 @@ Everything here is intent. The wording in the bible is the owner's to write.
 
 The owner may reject any item. Where it does, the proposing lane makes its game work without the change (ADR-0003, "When the owner says no"), so a rejection needs only a line saying what the item would have broken.
 
+## Outcome: adjudicated 28 November 2026
+
+The setting's owner ruled on this packet the same day. The result is chapter 8, "The Basin in detail", a roster of 37 names and the open hooks annex (the extended "Deliberately left open" list) in `settings/bellweather-basin/setting-bible.md` on the `rc2` branch (commit 1cce0d5, RC2-17). The full ruling table is in `games/tows-card/rc2/CHANGES.md` there. **Work from the bible's text, not from this packet or the proposal.**
+
+Groups 1 and 2 were accepted, in the owner's own wording.
+
+| Declined or changed | The owner's reason or wording |
+|---|---|
+| 1.3 the Cemetery Board | Declined: a gothic prop. |
+| 7.9 the weekly paper having stopped | Declined: a printed card has a man selling ads for it, so it still comes out. The street box is kept. |
+| 7.4 a cell phone working on the forecourt | Declined: the bible prints reception at the mast above the fire station. The capped pumps are kept, at Garnet Crossing's shop. |
+| 6.9 streets turning blue and people counting | Declined: a visible tally of who has joined. The knock and the spare set are kept. |
+| 6.15 the small chairs in a church hall | Declined: where they are is an open hook, since the reunion has a chair for each child. |
+| 4.7 the penciled name | Softer: the man is told that night and can rub his name out. |
+| 5.8 the children who wrote in | "Mara's card is the only one anybody knows of", and the letters are "hundreds". |
+| 6.5 the pledge board | The co-op's own board had no names. Names appear once Channel 47 reads it, from the habit stage on. |
+| 2.7 the old studio "on nobody's list" | Dropped: the repair club meets there at the novelty stage. |
+
+| Ruled | |
+|---|---|
+| Township seat | Bellweather. Which town is largest now stays open. |
+| The old hall | Opens for an evening by key. |
+| Vocabulary | "circle" and the block layout are setting vocabulary. |
+| The Wednesday supper | Weekly in Bellweather, and not Sam's kitchen. |
+| Between programs | The crawl runs, a card comes up at each join, and the weather loop covers blanks. |
+| The order of the decline | Accepted, with dates left open. |
+| Placed by the owner | The county road depot at the foot of the upper road; Noel's bus depot at Morrow Flat; the mine's day clinic, with the doctor, at Morrow Flat; the night clinic in Bellweather. |
+
+**Effect on Main Street:** none of the declined items is used by the mock-up, so nothing in it has to be reworked. The supper ruling settles its open call 5.
+
 ## The test John set
 
 A reasonable change that breaks nothing else is permitted. Once made it is canon for every game, because the lore is as universal as the rules (ADR-0003). So each item below was reviewed with one question: **does it break anything else**, meaning the bible as printed, the card game's cards and endings, Main Street, or another addition here.

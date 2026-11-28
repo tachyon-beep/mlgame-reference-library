@@ -2,6 +2,8 @@
 
 > **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/basin-expansion-proposal.md`). Paths in the text point at the library layout.
 
+**Adjudicated 28 November 2026. Superseded by the setting bible.** The setting's owner ruled on every entry here, and what was accepted is now chapter 8 of `settings/bellweather-basin/setting-bible.md` on the `rc2` branch, in the owner's wording. Several entries were declined or changed; see the outcome table in `lore-handoff.md` beside this file. This document is kept as the record of what was proposed and why. Do not work from it.
+
 **Draft 3 · 28 November 2026 · a proposal, not canon.** Nothing here is true of the Basin until John accepts it and the setting's owner lane writes it into the bible. This is the first use of ADR-0003.
 
 ## What this is for

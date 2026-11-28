@@ -10,7 +10,7 @@ Source: [`settings/bellweather-basin/proposals/basin-expansion-proposal.md`](../
 
 | # | The call | Why it matters | Recommendation |
 |---|---|---|---|
-| A10 to A13 | The old hall, "circle" and the block as vocabulary, Bellweather as township seat, new institutions and counts. | Lore questions. | **No longer with John.** On 28 November he asked that the remaining lore changes be reviewed against one test (does it break anything else) and passed to the setting's owner to adjudicate. They are in [`lore-handoff.md`](../settings/bellweather-basin/proposals/lore-handoff.md), Group 3. |
+| A10 to A13 | The old hall, "circle" and the block as vocabulary, Bellweather as township seat, new institutions and counts. | Lore questions. | **Adjudicated by the setting's owner, 28 November 2026.** See the outcome table in [`lore-handoff.md`](../settings/bellweather-basin/proposals/lore-handoff.md). |
 
 Decided already (28 November 2026): A1 two studio sites, with The Lantern Room recorded in town; A2 grow and cut back; A3 echoes allowed, with three limits; A14 the mast as the valley's transmission site, the main site below the dam.
 
@@ -37,7 +37,7 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 | C2 | The six circle identities, and the friends on list A. List C (fast, talkative, easily rattled) is the other honest fit. | It decides how the friends play against their neighbors. | List A. |
 | C3 | Should a campaign sheet keep a running count of who has been at the Window? | It has no effect on play, so it is presentation, but it is the one place a player sees the town leaning in. | Yes. |
 | C4 | The season dial: naming the stage for a season, with no mechanical effect. | It is how the game says where on the arc it is set, which every game on this setting now has to say. | Yes. |
-| C5 | Should the Wednesday supper be Sam's church kitchen? | Sam's kitchen is in Morrow Flat and Main Street is set in Bellweather. The expansion proposal has the supper as a round that used to tour the towns. | No. Keep them separate, and let the supper be what is left of the round. |
+| C5 | ~~Should the Wednesday supper be Sam's church kitchen?~~ | A lore question, so it went to the setting's owner. | **Settled 28 November 2026:** the supper is weekly in Bellweather and is not Sam's kitchen. |
 | C6 | Next step: a paper game of The Meeting About Saturday with three starter circles, and a recruitment contest. | It is the first test of whether the mock-up plays. | Yes, once the expansion items it leans on have landed in the bible. |
 
 ## Decided
@@ -51,4 +51,5 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 | 28 Nov 2026 | A7 unnamed figures | As recommended. John suggests an annex of open hooks at the end of the bible; that goes to the setting's owner, not this lane. |
 | 28 Nov 2026 | A8 open numbers | A game may fix them for itself. It must not claim they are the whole, and may never contradict other lore (ADR-0001, 6a). |
 | 28 Nov 2026 | A9 the township's papers | Yes. Stated as a principle: a reasonable change that breaks nothing else is permitted and becomes canon for every game. The lore is as universal as the rules (ADR-0003). |
-| 28 Nov 2026 | All remaining lore changes | Reviewed against that test and handed to the setting's owner for adjudication, through the coordinator. |
+| 28 Nov 2026 | All remaining lore changes | Reviewed against that test and handed to the setting's owner, who ruled the same day (rc2 commit 1cce0d5, RC2-17). Accepted items are chapter 8 of the setting bible. Declined: the Cemetery Board, the paper having stopped, cell reception on the forecourt, streets turning blue, the small chairs in a church hall. |
+| 28 Nov 2026 | C5 the Wednesday supper | Settled by the setting's owner: weekly in Bellweather, not Sam's kitchen. |
