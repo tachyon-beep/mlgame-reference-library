@@ -305,3 +305,7 @@ The bible and Setting Companion PDFs need one rebuild from this version.
 - *What a sponsor brings (John, on P29).* When sponsors pull out the station loses two things. One is tangible: what the sponsor's name brought with it, such as the mine's toolkit for the repair club. The other is being able to say on air that somebody paid it to carry a message. The bible gains a paragraph under that name, and this is the reading of P29, replacing the line above about a name leaving the book. No card text changed.
 - *Why the debts are never called in (John).* An open account means the person always answers and the next small ask is easy to grant: the shop that owes for its spots puts the show's card in its window. Added to "What it owes and what it is owed".
 - *The same pattern, larger (John).* The open account is the station's whole relationship with people in small: it does not set out to help and be done, or to be liked, but to go on being needed. Added as a paragraph with a one-question test for writers.
+
+### RC2-22 · Lore serial 0001 cut (John, 28 Nov)
+
+John cut serial 0001: the Bellweather Basin setting bible as it stands at version 0001.20261128T1154Z (commit d040230) is the first official bible for the setting. TOWS RC2 is paired with it. The bible and Setting Companion PDFs are rebuilt from it. Still to do: print the lore and engine serials in the front matter of the Rulebook and the Setting Companion, once the engine rules branch has merged.

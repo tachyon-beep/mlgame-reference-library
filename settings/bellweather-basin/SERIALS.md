@@ -8,9 +8,11 @@ A game book names the lore version and the engine version it was built from, and
 
 | Serial | Released | What it is |
 |---|---|---|
-| 0001 | Not yet cut. Versions are being tracked below until John cuts it | The consolidated bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
+| 0001 | 28 November 2026, cut by John. It is version 0001.20261128T1154Z: commit d040230 on `rc2`, SHA-256 `e3bd741f4221b4c26c6a44df3c7c20e1a50008ce3d897acf05a287e0936f9225` | The first official Bellweather Basin setting bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
 
 ## Versions of serial 0001
+
+The versions up to 0001.20261128T1154Z led to the release. Any later row is an update made after it, still under serial 0001 until a new serial is cut.
 
 | Version | Commit on `rc2` | SHA-256 of `setting-bible.md` | What changed |
 |---|---|---|---|
@@ -31,7 +33,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game (RC2) | 0001.20261128T1138Z (not yet read against 0001.20261128T1154Z) | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
+| The One Who Stayed card game (RC2) | 0001 as released (0001.20261128T1154Z); books rebuilt from it | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
 
 ## Cutting a new serial
 
