@@ -6,7 +6,7 @@
 
 **The One Who Stayed is the story of a small-town TV station that has started helping people a little too well, and of six old friends who go back to it.**
 
-> “Hello, Mara. We left the kitchen light on for you.”
+> “Hello, Mara. We left the kitchen light on for you. You don't have to tell us where you've been.”
 
 **The setting.** Bellweather Basin is a river valley with four small towns: Bellweather, Garnet Crossing, Alder Landing and Morrow Flat. It runs on night shifts, school runs, shared rides, a fire-station phone tree and favors between neighbors. No town is big enough to do everything for itself, so people lean on each other.
 
@@ -686,7 +686,7 @@ These are open hooks: things left unnamed or unanswered on purpose. They are not
 
 ### Things that come in kinds
 
-**The station's cards.** Channel 47 has a handful of hand-lettered cards, the ones it had in 1997: Sign-On, Tonight, Coming Up, One Moment Please, We'll Be Right Back, Please Stand By, Good Night. A four-note chime that everyone can hum plays under most of them. *At the top of the climb there is no Good Night, because the station no longer signs off.*
+**The station's cards.** Channel 47 has a handful of hand-lettered cards, the ones it had in 1997: Sign-On, Tonight, Coming Up, One Moment Please, We'll Be Right Back, Please Stand By, Good Night. A four-note chime that everyone can hum plays under most of them. Before any of them comes the test card, which is what the first broadcast opened on. *At the top of the climb there is no Good Night, because the station no longer signs off.*
 
 **What fills the time between programs.** The bulletin board does: white capitals crawling up a blue screen. A card comes up for a few seconds at each join. The weather loop has its own slots through the evening, and it is what goes on if anything else would leave a blank.
 
@@ -744,6 +744,97 @@ These are open hooks: things left unnamed or unanswered on purpose. They are not
 
 **The dances.** The hall held a dance on the last Saturday of the month. The piano is still there and hasn't been tuned since. Bernadette Pellegrino, who ran the hall kitchen, can tell you who met whom at one.
 
+### The first night, close up
+
+**The sign-on.** In Mara's parents' house the old set in the spare room hissed once and came on by itself. The picture was a test card, then a few bars of a theme that some of the children who wrote in still know. Then came the Host's greeting.
+
+**The first three jobs.** Each of the station's first small jobs came from a different desk. The Call-In Line rang Mara. Booking rang the woman at the TV shop. The Archive had a reel labeled with the repair club's name.
+
+**Mara's phone.** After midnight Mara's phone rings once. If she picks it up she gets hold music, which is the old *Lantern Room* theme on a tape that has stretched a little. Her caller-ID box shows the number of the station's switchboard, which was disconnected in 1997. Star-69 gets a busy signal that never ends. The night clerk at the telephone exchange will tell her the line runs to one place, and that it has been dead for years. Out at the main building one light is lit on the old call-in board. The caller-ID box keeps the old number in its memory, and nobody deletes it.
+
+**The window.** The woman at the TV shop owns it. The Floor Manager rings her, polite and brief, with the week's listings and asks if she would put them in her window. Her caller ID shows the station's old booking counter. Inside the main building the week's programs are chalked up on the schedule wall. From that first call on, the station has her number and she has the station's.
+
+**The room for the club.** The repair club lost its room at the library when the after-school program outgrew its corner. One Tuesday the main building's lights were on at seven and its loading door was propped open. The power meter in the loading bay is turning, and the power company has no account for the building. The studio there can offer a sink, a bench long enough for two bikes, and decent light. On the newest shelf of the station's archive sits a fresh reel with the club's name on the spine, dated next Tuesday, and nobody has played it. The week before, somebody had rung one of the club to check the spelling. Someone can bring a dead lamp to the club, fix it and leave without going near a camera.
+
+### Inside the main building
+
+**Rooms.** Besides the phone room, the tape library and the studios, the main building has a Studio Three with a closet beneath it, an edit suite with a dry edit desk, a warm-up studio where viewers wait close enough to hear the next cue, a studio bench where an audience sits to watch a demonstration, and a public counter where viewers leave spare leads and plugs in boxes. Engineering keeps tested equipment in the cable shed. The transmission annex stands by the transmitter. There is a loading bay, a stage door, a service entrance with a quieter way in and a second set of connections, a sign-in desk inside the door, a back office and a corridor with a screen in it. The schedule wall is in chalk. The old booking counter has its own number.
+
+**Things on the desks.** The station keeps a switchboard book with booking entries in pencil, a handover book in which faults are written up, a handbook, call sheets, running sheets with a time beside each cue, booking slips carrying the time a producer was promised, reservation slips, a signed release for anything with a person in it, an overnight log, a sign-out sheet for the master cabinet, and a desk calendar. Booking will not run a piece with a person in it until the signed release is back. The new TV schedule goes to a printer, who needs the final times. Booking can be buzzed from the booth on the intercom.
+
+**Kit.** The station has one working camera, and Booking lends it out against a booking slip. There is an outside-broadcast cart that someone has to shift and cable around. It takes two people to shift the transmitter rack. The old tape player shows a whole reel, including footage nobody asked to see. There is a test channel one up from 47. Requests on the priority circuit carry further than ones on the ordinary line. A dead carrier makes the needle jump at the studio while the far end hears only a steady tone. A signal can come back on the line just after you speak. A late-band receiver picks up what the town is getting when the corridor screen has gone quiet. Whoever leaves the after-hours receiver on after sign-off can still hear the channel when every monitor in the building is dark.
+
+**Roles on an evening.** On a busy evening a visitor to the main building meets a reunion usher who holds places in the row and asks who you've come to see, so you can be seated where they will hear you. There are also a cable wrangler, a lines supervisor who wants every connection checked back to its socket, a relief director who rewrites cue timings on the running sheet, an overnight projectionist who watches the closing frames on the studio screen and asks someone to switch on a set and say what got through, an observer in the booth, a stage door steward, an equipment inspector at the sign-in desk, a sign-off announcer who asks for the last words again before closing, a transfer librarian, tape runners, porters for the loading door and a rigging gang with a foreman for heavy lifts. As everywhere in the Basin, whoever moves, lifts or carries something is a person who said yes. Some of the people the station leans on hardest have a role in town as well: the library volunteer, the library's custodian, a volunteer cataloger, the club secretary with the members' list and a pencil, and the man who sells ads for the weekly paper.
+
+**Recordings.** Every recording starts with somebody on the leader reading out the take number. On some of the older tapes you can hear a person say which socket they plugged into before they give the date. Heather labels every lead at both ends, so years later somebody under the desk can still tell which machine made a copy.
+
+### How the desks sound
+
+**More faces.** Each desk has more than one face. The Archive also answers as **Standards**. Viewers' letters wait in trays at the Standards Office, and when something comes to light Standards opens a file and wants an answer on the line: the question nobody answered in 1997. Standards also wants somebody named as answerable before a recording changes hands. The Call-In Line answers as **the Viewers**, who phone in tips such as a bench with room or a driver still awake, and as **the Night Shift**, who want a clean handover and a quiet room. The sign-off announcer and the overnight projectionist work the Night Shift's hours.
+
+**The Archivist** can find a tape by the gap beside it on the shelf, and it won't let a record go any further until the gap is explained.
+
+**The goodnight song** is *The Lantern Room*'s own goodnight, the one every child knew. The station plays it as a lullaby to whoever is on the late shift, because as far as it is concerned everyone in the building should be tucked in before the end of the broadcast.
+
+**The calls after sign-off.** The phones that rang into the empty building after it closed were children asking for the last episode, and a tape holds those calls. Their owners are adults in the Basin now. Voices still turn up on the recording after sign-off.
+
+**After the desk lights go out.** If someone rings the station after the desk lights are out, the answering tone goes out over the air. If you wait for the tone to finish, scraps of conversation come through. A caller can stay on the air right through the closing music. Two feeds can be watched on two monitors, and a room can empty while you are watching the other one.
+
+**The reunion's doorway.** The Host has one last guest waiting at the doorway for a cue to come in.
+
+### Jobs the station has in hand
+
+These are local jobs being prepared when the friends take the desks. Each is known by the name it has in the listings. Any of them may come to air or not, and how each turns out is open.
+
+- ***The Weather Loop.*** Cal phoned in ice on the high bend at Garnet Crossing. His warning is on a town library reel that Engineering wants for the overnight weather loop. The library has marked the call for preservation, and the reel is due to be reused. The road crews leave from the depot yard, and Cal can ring their foreman himself.
+- ***The Last Clean Copy.*** A woman who watched *The Lantern Room* at nine has booked a seat at the Bellweather library to see the paper-window episode again before the workroom closes for its refit at the end of the week. Two reels there have the same label. On one, Tape 14, the picture slips just before the paper window opens, and Devon knows the sound of the splice. Somebody has penciled "last five minutes?" on the cassette. The other reel shares its tape with footage of other children who wrote in and were filmed on the set, and who never agreed to be seen again. The Host has the missing scene. The library's public terminal can send pictures straight out of the room, and its speaker carries into the corridor.
+- ***The Unscheduled Reunion.*** The woman chairing a public meeting has left a few minutes for the reunion guests before the next speaker. The Host promised viewers they would see the guests together. The next speaker told her babysitter when she would be home.
+- ***A Price for the Slot.*** A community group's producers have a show ready to go.
+- ***The Foldout Table.*** Vee's repair club has the studio for one booking. Vee has fixed the wheel on the bike she rides to work and wants her classmates to see how she did it. She has arranged a pickup and told them to watch on the test channel, which is a separate feed from the main channel. The main channel has a reunion insert queued after her goodbye that includes Mara, who declined to appear. The shop window promises Vee next Friday, which she never booked.
+- ***Water in the Edit Suite.*** After each rain, a damp patch behind the tape shelves reaches a little farther. The librarian has the dry edit desk penciled in for moving day, and a producer has the same hour booked to record.
+- ***The Signed Release.*** Booking needs a signed release before it can run a piece, and the old tape player will show the whole reel.
+- ***The Pledge Drive.*** At the Alder Landing co-op, a caller will pledge enough to keep the phone line open if their name stays off the air. Walt keeps two columns, amount and name.
+- ***Before the Transmitter Switches.*** Engineering is testing the switch between two broadcasts. Just as one cuts over to the other, somebody hears a third sound.
+- ***The Farewell Jo Never Filmed.*** Katie Pascoe's letter asked whether somebody on the other side gave the paper window a push, because her dad said it was string. She drew two boxes at the bottom, one for a hand and one for a piece of string, for Jo to check. Her dad added a third box for both. They wrote it together at the kitchen table. The booth has Katie's letter.
+- ***The Box Under Studio Three.*** A boxed recording was left in the closet below Studio Three when the building closed early. There is a barrier in front of it, and the room is due for demolition work.
+- ***The Frequency Window.*** The town library has a community group's message cued at its first word, ready for the moment the desk finds the frequency. Each test shifts the signal. A meeting is moving to a new address, and the man who puts the chairs out fetches them from the old hall.
+- ***Sleep on the Late Shift.*** The lullaby starts again just as the late shift settles down. The shift has worked all evening for a quiet room.
+- ***The Out-of-Order Sign.*** A door off the corridor carries an out-of-order sign after a fault. The logs that would explain the fault are on the far side of it, and people walk past it every night.
+- ***The Night Bus.*** The van on the night run has a seat for the last passenger with a camera bolted above it. The driver wants the pickup aired so nobody waits at the wrong stop. The passenger will take the ride only if the camera is turned away.
+- ***The New Schedule.*** The new TV schedule fits on the page only if one penciled-in show comes out. A viewer has swapped shifts to watch that show live.
+- ***The Loaned Camera.*** The only working camera is out on loan and already promised to the next desk. The guests it is with took weeks to find a time they could all come.
+- ***The Witness Tape.*** On a recorded interview, an answer now follows a different question. Playing the whole interview would set the words straight and show who spoke.
+- ***The Repeat.*** Engineering starts the reel again every time it finishes. The next producer is at the door with a new reel and a booked start time.
+- ***The Anonymous Complaint.*** An unsigned complaint about a guest is clipped to the booking slip. The guest hasn't heard what was said.
+- ***Storm on the Line.*** In wet weather the library's shared call-in line crackles. The librarian unplugs it before a storm to protect the equipment, and marks the last bulletin it can carry first. People across town use that bulletin to ask for rides and to say where help is needed.
+- ***Keys at the Clinic.*** The night clinic lends its waiting room to callers until the bus comes. Only one volunteer has keys, and the clinic has to approve a second keyholder. Viewers have heard the open-door announcement and are counting on the room.
+- ***The Missing Master.*** A master recording is missing from the cabinet. The only sign-out sheet puts two people at the cabinet at the same time, and one of them has offered to take the blame so the other can stay on air.
+- ***The Summer Special.*** A singer agreed to one song. A fellow guest is already planning episode two. A local producer has the next broadcast booked. At the studio door a volunteer has the number for the shuttle home.
+- ***The Weather Desk.*** The next repeat of Cal's warning leaves out the time he saw the ice.
+- ***The Wrong Word.*** A school-closure caption has appeared over an unrelated broadcast, on the library copy booked for Sunday evening. On Sunday evenings families check the channel to see which school building to take the children to on Monday.
+- ***Messages After Sign-off.*** This is the tape of calls that came in after sign-off. One caller leaves messages there for his brother.
+- ***The Reunion Arrives.*** The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch.
+
+The listings also carry *The Sponsors Pull Out* and *Payday*.
+
+### The six and their neighbors, close up
+
+**Heather** keeps a patch kit of cables. She winds the short ones around two fingers and runs the long one behind the tape player while a program keeps going. She labels every lead at both ends.
+
+**Devon** has looked up the paper-window scene in the episode guide so often that the page is creased.
+
+**Travis** checks the school hall speakers before he hands anyone a microphone. He has heard people at breakfast going over the night before on 47, which is one more reason he goes back to the booth. He would also quite like to see who turns up.
+
+**Vee** wound her microphone cable short to keep it clear of her bicycle wheel. Her fixed bike has a bell. The woman in Morrow Flat who recognizes her on screen has known her since she was small, and the evening of the repair show was the first she had heard of Vee fixing wheels.
+
+**The night driver** keeps a notebook of stops and folds the page over the addresses. You can still follow the stops in order.
+
+**The repair club** keeps a contact list of volunteers who have agreed to particular jobs, and its secretary keeps the members' list.
+
+**Around the towns.** Buses pass the TV shop, and the glass bends the letters in the window as they go by. Regular riders know who has missed the bus before they know that person's name. The county road depot has a yard, and its road crews have a foreman. Bellweather has a community garden where neighbors nod across the fence. Alder Landing has a bike shop. The co-op keeps a Christmas list. Dispatch holds a morning staff meeting. A few drivers keep Saturdays free for community jobs, with a van and room to move things too heavy for one person. At the parts exchange things are kept because somebody remembers what they fit. On *Local History Hour*, neighbors tell their own stories on air with an oral historian to help. A local program can be made by a group of local producers, who hold booking slips for their times. The library takes bookings for its viewing seats and for copies to go out on air, and it can hold a booking for another week if somebody rings and asks.
+
+**The library, closer.** Besides the rooms listed above, the Bellweather library has a loading door that Nadia knows who holds the key to, a back room, a custodian who shuts the workroom door quietly, an inner blind in the workroom, a volunteer cataloger, an overnight log, and a shared call-in line. It can lend out a key to its archive shelves, and its indexer knows why two reels ended up with the same label.
+
 ### A roster to draw from
 
 These people are available to any game. None of them is anybody's secret, and none of them knows anything about the station that the rest of the town doesn't. A name moves into the chapters above when a game uses it.
@@ -787,6 +878,7 @@ These people are available to any game. None of them is anybody's secret, and no
 | Stacy Mercer | The city | 24. Wrote in to the show as a child |
 | Luis Castellanos | Not stated | 21. Wrote in to the show as a child |
 | Angela Voss | Garnet Crossing | 26. Wrote in to the show as a child. Teaches at the school |
+| Ellen Brandt | Not stated | The Basin's only large-animal vet |
 
 ### Credits
 
