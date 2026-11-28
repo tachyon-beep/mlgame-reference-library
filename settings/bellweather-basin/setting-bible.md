@@ -23,7 +23,7 @@
 
 **Two ways it can go.** If the friends hold, they have done the station's work well enough that it stops doing things its own way, and from then on somebody has to keep doing that work, because the town still needs it done. If the station has the town, the town learns to call the station first, loses the habit of deciding for itself, and hands the station the hold it needs to start arranging lives directly.
 
-**The title is deliberately double.** The One Who Stayed is the station, the thing that stayed in the dark building when Jo left and has kept her promise ever since. If the friends hold, it is also the six of them, who stay because somebody has to.
+**The title is deliberately double.** The One Who Stayed is the station, the thing that stayed in the dark room when Jo left and has kept her promise ever since. If the friends hold, it is also the six of them, who stay because somebody has to.
 
 **The tone.** Warm, ordinary and quietly uncanny. There are no monsters and no villains. The fear arrives in small moments, such as realizing the voice heard your goodbye perfectly well and kept talking anyway.
 
