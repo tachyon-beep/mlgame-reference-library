@@ -38,6 +38,14 @@ Playtesting and the formal model will turn up places where these rules and a con
 
 Errata never need a new serial, and a serial's earlier versions stay in this table unchanged.
 
+## Typeset editions
+
+A typeset edition is a PDF of the rules text at one version, built by [typeset/build.py](typeset/build.py). It is a derived copy and changes no rule: where it and the text differ, the text decides.
+
+| Version | File | Built from |
+|---|---|---|
+| 0001.20261128T1132Z | [card-engine-rules-0001.20261128T1132Z.pdf](card-engine-rules-0001.20261128T1132Z.pdf) | `card-engine-rules.md` at d03c1dd, SHA-256 `df5843d7d9aa04ebb481033dc52e36cea38de89bab18428f923d6fc0c2b93770`. The build's word check passed |
+
 ## Authority order
 
 1. The formal specification of a serial (TLA+ or similar), where one exists.
