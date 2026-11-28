@@ -19,6 +19,7 @@ A game book names the lore version and the engine version it was built from, and
 | 0001.20261128T1141Z | d6e23eb | `4f107163ab09612cac9fc037326cff8d8e5f9a0a342d68c6ec2fcacf74fc7836` | RC2-21: rulings on the capture audit (no hands outside its own building, station money, placements corrected to match print, four open hooks, two writer notes). The bible and Setting Companion PDFs await a rebuild from this version |
 | 0001.20261128T1144Z | 384c057 | `e537049c16e392993d6f503e47a99656bf3264554b16c902735b61caab28c341` | RC2-21 revised by John: the station runs on favors (new paragraph and invariant); station money is kept for form and its own bills are always paid |
 | 0001.20261128T1145Z | 35c3f46 | `6e5d1398f5c44147fecad26fe83fe67b050bf1b75c3d0bc632f03021aa0cd129` | RC2-21: the pledge board tracks obligation (the Ledger); Booking's sheet tracks participation and attendance |
+| 0001.20261128T1148Z | 0de8959 | `70332539d09d4cdc269f5e7995b65e3d5c9661491662775e611039501c12d9ca` | RC2-21: the station pays outside suppliers in full and seldom collects what the Basin owes it; accounts run on |
 
 Add a row for each pushed update to the bible: the UTC time of the commit, its short hash, the file's hash and one line on what changed.
 
@@ -26,7 +27,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game (RC2) | 0001.20261128T1138Z (not yet read against 0001.20261128T1145Z) | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
+| The One Who Stayed card game (RC2) | 0001.20261128T1138Z (not yet read against 0001.20261128T1148Z) | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
 
 ## Cutting a new serial
 
