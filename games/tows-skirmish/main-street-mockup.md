@@ -23,7 +23,7 @@ Main Street shares a setting with the TOWS card game and nothing else. It propos
 
 | The world's rule | On Main Street |
 |---|---|
-| The station has no hands | Nothing on the board is the station. No piece, no card, no action belongs to it. |
+| The station has no hands outside its own building | The board is the street, a long way from that building. Nothing on the board is the station. No piece, no card, no action belongs to it. |
 | It needs a yes | Every Line is after a yes. The whole attack sequence is someone being asked. |
 | It works through an expectation somebody else creates | The pieces are neighbors leaning on neighbors about a card in a window. Often no desk asked them to. |
 | Everyone has a good reason | Every Circle wants something decent. None of them is wrong to want it. |
@@ -248,22 +248,22 @@ Any Circle can carry any heading, the Crew included. Nobody joins the station. A
 ## The street
 
 ```
-            (board edge)
- +===========[ THE WINDOW ]===========+
- |  TV SHOP front · repair bench behind |
- +---------+   +-------------+   +-----+------+
- |LAUNDRO- |   | EMPTY SHOE  |   |   DINER    |
- |  MAT    |   |    SHOP     |   | back booth |
- +--+ door-+   +---- stoop ^1+   +-- door ----+
- ============== M A I N   S T R E E T =============
-    bench       parked truck        mailbox
- +----------------+        +----------------------+
- |    LIBRARY     | alley  |  CANAL STREET corner |
- | heated room,   |        |  porches ^1          |
- | steps ^1       |        +----------------------+
- +----------------+           to the low dam and the old ferry landing
+ +---------+   +-------------+   +------------+  +=====+
+ |LAUNDRO- |   | EMPTY SHOE  |   |   DINER    |  | TV  |
+ |  MAT    |   |    SHOP     |   | back booth |  |SHOP |
+ +--+ door-+   +---- stoop ^1+   +-- door ----+  |     |
+ ============== M A I N   S T R E E T ==========[ THE  ]
+    bench       parked truck        mailbox      [WINDOW]
+ +----------------+        +----------------------+     |
+ |    LIBRARY     | alley  |  CANAL STREET corner |=====+
+ | heated room,   |        |  porches ^1          | (board edge,
+ | steps ^1       |        +----------------------+  where the
+ +----------------+           to the low dam and     street bends)
+                              the old ferry landing
                               ^n = levels above the street
 ```
+
+The TV shop is at the far end of the block, where the street bends, and its window faces back down the street. So the Window is the board edge at that end, and every piece on the street can see it.
 
 Long ranges read as a channel: the phone, or a note left at the diner. Never a truck from the station.
 
@@ -275,7 +275,7 @@ Each is a printed encounter, used as printed.
 
 **The Sign-Up Table** (Defended marker, seven walled tiles). Indoors: a church basement before a supper. The defender draws five of its people at random and they follow **The Usual**: each activation a roll-off decides which player moves that person (`m.patrol_move`). Before the alarm nobody has asked why the visitors are there. Cover is looking like you belong. **Noticed** is someone asking who you're with. A Line said aloud raises the alarm on 2D6 plus its Pull of 10 or more (`m.alarm_noise`), and then **Word Gets Around**. People near a sheet with names on it are steadier: +2 to Nerve and Clout checks within 6 inches. Folding the table takes both slots, once. Whose hand wrote the names decides whether that is a kindness or a theft, and it can differ by evening. The hosts have home advantage: two dice, keep the lower, on Calling It a Night.
 
-**Boxing Up the Hall** (Container collection, seven walled tiles). The closed hall, and both Circles want the same urn and folding chairs for Saturday. You can't carry a box while In Conversation. This is the evening with **Nobody Around**, and that rule is the reason to play it.
+**Boxing Up the Hall** (Container collection, seven walled tiles). The old hall, opened for the evening by whoever keeps the key, and both Circles want the same urn and folding chairs for Saturday. You can't carry a box while In Conversation. This is the evening with **Nobody Around**, and that rule is the reason to play it.
 
 Two more printed encounters matter for the next section: the **crowd** encounter and the **recruitment contest**.
 
@@ -355,9 +355,9 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 
 ## Checked against the invariants
 
-**Parents.** Setting: Bellweather Basin setting bible, serial 0001 (`settings/bellweather-basin/SERIALS.md`). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
+**Parents.** Setting: Bellweather Basin setting bible, lore version 0001.20261128T1141Z (`settings/bellweather-basin/SERIALS.md` on `rc2`; serial 0001 itself is not yet cut). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
 
-The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026. Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
+The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026, and again the same day after the setting's owner corrected several placements (the TV shop at the bend of Main Street, the bench behind the laundromat, the old hall opening by arrangement, and "no hands outside its own building"). Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
 
 | Invariant | Where Main Street comes near it | How it is kept |
 |---|---|---|
@@ -389,7 +389,7 @@ The bible's list, "Invariants: what every game keeps", was read line by line aga
 - **Sides.** Crew against a desk became six town Circles with the station never a side. The Bench is gone; there is one Window.
 - **Rules errors fixed.** The first sample round named a patrol encounter and then ignored its alarm, patrol draw, home advantage and walled board; it also gave a charger two dice (it is three), skipped suppression on a hit and delayed a panic move that is immediate. "The side still there wins" was true of one encounter, not all. Voluntary withdrawal is two steps and campaign only. The skip-the-reserve profile still tests Backbone and allows a save. Only another ability user can counter a rated ability.
 - **Neutral townspeople.** The first pass said the rules had none. They print bystanders and recruits.
-- **Canon.** The co-op is Alder Landing's. Bellweather's hall has closed and it has no local desk. The board is rebuilt from places the lore names.
+- **Canon.** The co-op is Alder Landing's. Bellweather's old hall has no staff and opens by arrangement, and the town has no local desk. The board is rebuilt from places the lore names.
 - **Names.** American spellings. Ratings became traits and Listing was dropped, because both collide with card-game terms. Several terms that sounded alike were separated (Clout, Speak Up, Mainstays, What's Expected, Thinks Better of It, The Usual).
 
 ## Not covered, and not verified
