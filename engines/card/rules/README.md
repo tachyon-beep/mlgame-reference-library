@@ -14,4 +14,4 @@ The neutral rules of the shared card engine, with no setting. This is document 1
 
 **Engine name.** The engine's permanent name is not chosen yet.
 
-This folder moves to `engines/card/rules/` when the Machine Learning - Game Reference Library is assembled. Licensed CC BY 4.0.
+Current serial: 0001 (see [SERIALS.md](SERIALS.md)). Licensed CC BY 4.0.

@@ -4,7 +4,7 @@ Each tracked version of the [card engine rules](card-engine-rules.md) gets a ser
 
 | Serial | Date | Formalised from | Reconciliation | Status |
 |---|---|---|---|---|
-| 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review, then a confirmation pass on the fixes | PENDING CONFIRMATION |
+| 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
 
 ## Conforming rulesets
 

@@ -83,7 +83,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-05 Route labels.** A game may print a few words beside each route to say what that route is in the story. The words belong to the route letter and do not change as the position changes. They change no requirement.
 
-**PR-06 Narrowing.** Each problem prints the position from which it is **narrowed** ("tight") and marks one route per stage as that stage's **hard route**. At and beyond that position, only the hard route of each stage may be declared, unless a seal decides otherwise (PP-19). Before it, both routes are open. A route already declared for an attempt stays declared if it closes during the attempt; its requirements are always read from the current panel.
+**PR-06 Narrowing.** Each problem prints the position from which it is **narrowed** and marks one route per stage as that stage's **hard route**. At and beyond that position, only the hard route of each stage may be declared, unless a seal decides otherwise (PP-19). Before it, both routes are open. A route already declared for an attempt stays declared if it closes during the attempt; its requirements are always read from the current panel.
 
 **PR-07 Awards.** Each problem prints a **Secure award** (points to the Solver for a clean finish, 0–3) and a **conclusion award** (points to the Setter when it concludes, 0–3).
 
@@ -258,7 +258,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
    - Each concluding problem is due the point tokens still on it: set them aside with it for step 5, which pays them. It departs.
    - After all these departures, the Setter gains any concluding problems' Setter rewards (even where step 5 will leave their points partly or wholly unpaid), in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
 4. **Hold.** For each remaining live problem at or past its hold mark that still has its hold token, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
-5. **Pay income.** Pay conclusions first, oldest first, then holds, oldest first, to a combined cap of **4** points per settlement. A conclusion can be paid in part; tokens the cap leaves unpaid return to the supply when the problem departs. A hold token left unpaid by the cap stays on its problem and remains eligible later. The cap does not limit Secure awards, concessions, overrun or card points.
+5. **Pay income.** Pay conclusions first, oldest first, then holds, oldest first, to a combined cap of **4** points per settlement. A conclusion can be paid in part; tokens the cap leaves unpaid return to the supply after step 5. A hold token left unpaid by the cap stays on its problem and remains eligible later. The cap does not limit Secure awards, concessions, overrun or card points.
 6. **Bump.** If more than five problems remain live, the Setter chooses exactly the excess and they depart together (DR-01). A bump gives no points or rewards and does not undo anything already recorded or paid. A finale cannot be bumped.
 7. **Check victory** (ST-02). If the game ends, stop.
 8. **Advance the cycle.**
@@ -367,7 +367,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **PC-10 Fatigue.** A member has at most one Fatigue marker. Fatigue prevents pushing and stops the next refresh from restoring that member's effort; it never removes effort the member already has. All Fatigue is removed in the refresh phase, after effort is restored (RF-02). Fatigue is gained by a push, Withdraw and overrun, and by card effects.
 
-**PC-11 Targets and "here".** Choose every target and capability an effect needs when it is invoked or played, and check that each is legal then. A target must still qualify when the effect resolves unless the effect says otherwise; an effect whose target no longer qualifies does nothing to it, gives no new choice and refunds nothing, and the attempt or invocation stays spent. "Here" means a stationed piece's current problem; for a Plan played from hand during the operation it means the target. A named member or item stays the named target even if the Solver then allocates a different source.
+**PC-11 Targets and "here".** Unless the effect says otherwise, choose every target and capability an effect needs when it is invoked or played, and check that each is legal then. A target must still qualify when the effect resolves unless the effect says otherwise; an effect whose target no longer qualifies does nothing to it, gives no new choice and refunds nothing, and the attempt or invocation stays spent. "Here" means a stationed piece's current problem; for a Plan played from hand during the operation it means the target. A named member or item stays the named target even if the Solver then allocates a different source.
 
 ## 8. Pieces
 
@@ -377,7 +377,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 ### Specialists
 
-**PE-02 Specialists.** A Setter specialist is a token made by a free placement, Recruit or an arrival. It is assigned to a zone or the reserve, intervenes once per operation at its own problem for its printed price, and has a printed move price. If it prints an anchor (every current specialist does), a clean anchor removes the specialist and discards its attachments; the problem does not move. Disperse also removes one.
+**PE-02 Specialists.** A Setter specialist is a token made by a free placement, Recruit or an arrival. It is assigned to a zone or the reserve, intervenes once per operation at its own problem for its printed price, and has a printed move price. If it prints an anchor, a clean anchor removes the specialist and discards its attachments; the problem does not move. Disperse also removes one.
 
 ### Helpers and holdings
 
@@ -397,7 +397,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **PE-09 Tools.** A deployed tool stays at the base. Up to two carried items go with the party. A carried unused tool may fill the external slot, contributing one printed capability; it is then used for the operation. A tool's passive effect works while deployed, carried or not.
 
-**PE-10 Attachments.** An attachment enters face up on one legal host, checked on entry, and follows that host. It uses no slot; several may share a host. It keeps its own owner. It is inactive in the reserve. If its host leaves play, discard the attachment. An attachment on a member returns home with that member. Removing an attachment leaves its host in place. Secure cleanup: DR-01.
+**PE-10 Attachments.** An attachment enters face up on one legal host, checked on entry, and follows that host. It uses no slot; several may share a host. It keeps its own owner. It is inactive in the reserve. If its host leaves play, discard the attachment. An attachment on a member returns to the base with that member. Removing an attachment leaves its host in place. Secure cleanup: DR-01.
 
 ### Arrivals and summoning
 
