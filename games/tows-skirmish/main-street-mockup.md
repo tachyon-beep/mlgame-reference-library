@@ -228,7 +228,7 @@ The repository's two issued starter teams, renamed. Traits, items, skills and th
 
 | Existing mechanic | Under the heading |
 |---|---|
-| Holdings (**Mainstays**) | A Mainstay a Circle holds is one that now gets listed. A holding that buys and sells opening priority reads as Booking. Scaled donations read as the Call-In Line. Switching off the lighting reads as Engineering. One holding pays for names deleted from a roster. It is a heavy beat, it fits no desk cleanly, and it should stay rare. |
+| Holdings (**Mainstays**) | A Mainstay a Circle holds is one that now gets listed. A holding that buys and sells opening priority reads as Booking. Scaled donations read as the Ledger, Alder Landing's local desk, because a pledge is something owed. That holding sits most naturally with the co-op counter or on a board set in Alder Landing. Switching off the lighting reads as Engineering. One holding pays for names deleted from a roster. It is a heavy beat, it fits no desk cleanly, and it should stay rare. |
 | Tactical cards (**Tonight cards**) | What was on 47 before you left the house. |
 | Rated abilities | "It was on 47." |
 | Hired units (**Ask**) | Someone outside your circle who came because it was listed. One evening only (`m.hire_contract_duration`). |
@@ -290,7 +290,7 @@ After an evening the engine runs its post-battle steps in order (`m.campaign_wra
 | Anyone still incapacitated rolls: on 1–2 they are removed and roll a lasting result | **The walk home.** |
 | Captive check: only a side left alone on the field, 2D6 plus opposing removals, 13 or more, drawn from those already removed (`m.custody_check`) | **Helping Out.** One of the people at the Window is at the winners' thing next week. |
 | Rescue challenge, exchange, sale, release | **Go and Get Them**, or it is **Settled**, or they become one of theirs. |
-| Holding income; the home holding always pays and can't be lost | **Goodwill.** Your own kitchen table is always yours. |
+| Holding income; the home holding always pays and can't be lost | **Goodwill.** Your own kitchen table is always yours. Goodwill is favors owed between neighbors. It is never the station's money: in town the station buys nothing, hires nothing and owns nothing. |
 | Critical care, paid in currency | **A Long Talk.** It costs Goodwill and the Lead's evening. |
 | Market visit | **Looking Into It** |
 | Experience and advances (bought before the next game) | **Getting Known** |
@@ -355,7 +355,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 
 ## Checked against the invariants
 
-**Parents.** Setting: Bellweather Basin setting bible, lore version 0001.20261128T1141Z (`settings/bellweather-basin/SERIALS.md` on `rc2`; serial 0001 itself is not yet cut). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
+**Parents.** Setting: Bellweather Basin setting bible, lore version 0001.20261128T1145Z (`settings/bellweather-basin/SERIALS.md` on `rc2`; serial 0001 itself is not yet cut). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
 
 The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026, and again the same day after the setting's owner corrected several placements (the TV shop at the bend of Main Street, the bench behind the laundromat, the old hall opening by arrangement, and "no hands outside its own building"). Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
 
