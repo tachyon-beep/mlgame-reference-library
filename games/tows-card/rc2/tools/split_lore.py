@@ -154,7 +154,7 @@ BIBLE_EDITS = [
     ("The friends have won. Across the Basin,", "The friends have held. Across the Basin,"),
     ("So the win is real, and it has no end date.", "So what they have done is real, and it has no end date."),
     ("- **One station, many desks.**",
-     "- **No fixed sides.** Nothing here assumes two opponents, a board or a turn. The friends and the station want different endings to the same evening, and the town is not a prize that either of them holds. A game may put its player with the friends, with one townsperson, with the station, or above all of it.\n- **One station, many desks.**"),
+     "- **No fixed sides.** Nothing here assumes two opponents, a board or a turn. The friends and the station want different endings to the same evening, and the town is not a prize that either of them holds. A game may put its player with the friends, with one townsperson, with the station, or above all of it.\n- **A gap is not a rule.** Something left unsaid here, such as the librarian's name, is unfinished, not forbidden. It can be filled in later, as long as every game already set in the Basin can take the addition as it stands.\n- **One station, many desks.**"),
     ("The station has won. The night driver calls the booth.", "The station has the town. The night driver calls the booth."),
     ("At the program's final stage the Host asks for another showing", "As the program winds up the Host asks for another showing"),
     (" The station can even pull an ordinary production forward in the schedule.", ""),

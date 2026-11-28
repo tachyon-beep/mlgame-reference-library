@@ -152,3 +152,5 @@ The review also asked for the setting's invariants in one place. The bible's ref
 **John's ruling on the threes (28 Nov).** A discrete event in the canon can have three named consequences without those being the only three. So the bible keeps the three saved productions and the three first jobs, and says the other desks had plans and beginnings of their own that nobody listed. This replaces the first two verdicts above.
 
 Nothing was removed only because it came from the card game. The station saving productions for the right night, and stopping a promised program having a cost, both stay as facts of the world.
+
+**A gap is not a rule (John, 28 Nov).** Something a game leaves unsaid, such as the librarian's name, is a gap and not an invariant. The setting can fill it, provided every game set in the Basin can take the addition unchanged. Added to the bible's writer notes.
