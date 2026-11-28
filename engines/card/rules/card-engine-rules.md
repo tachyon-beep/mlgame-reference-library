@@ -1,6 +1,6 @@
 # Card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1201Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1211Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -20,20 +20,20 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 
 **AU-03 Serials, versions and conformance.** A **serial** (0001, 0002 and so on) is a formal release of these rules, cut deliberately. Between releases, each published change to the text is a **version** of the current serial, named by its UTC time stamp (for example 0001.20261128T1103Z). Both are listed in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md). **Errata.** Testing and formal verification will find places where these rules and a conforming game book disagree because one of them is misworded. Such a fix restores the reconciled meaning and changes no mechanic, so it is a new version of the current serial, never a new serial. It is applied to these rules and to every affected conforming book in the same change, and each conformance record moves its pin to the new version. A fix that would change a mechanic is an engine change (GD-04), not an erratum.
 
-**AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 marks what is fixed engine and what is game data, and how the engine changes.
+**AU-04 Core and variants.** Sections 1 to 14 are the core and apply to every game, including the finale (section 13) and the prologue (section 14). Section 15 lists optional variants. Section 16 marks what is fixed engine and what is game data, and how the engine changes.
 
 **AU-05 Rule identifiers.** Each rule has an identifier such as `CH-05`. Identifiers are stable across drafts so that formal models, tests and rulings can cite them. A withdrawn rule keeps its number, marked withdrawn.
 
 **AU-06 Reading card text.** A card does exactly what its text says, at the time and price it states, and nothing else. A card's title, art and story explain the result but never add an actor, method, condition or permission. Where a card and these rules conflict, the card wins for that card only. A word on a card that these rules do not define gives no rule unless another card names it.
 
-## 1. Seats, components and places
+## 1. Roles, components and places
 
-**OB-01 Two seats.** The game is for two players. The **Solver** has a small fixed roster of named members and tries to finish problems cleanly. The **Setter** controls everything else on the board: it chooses which problems arrive, stations pieces at them and spends responses to make each attempt harder. Both seats score points. Either player may concede the whole match at any time, and the other then wins.
+**OB-01 Two roles.** The game is for two players. The **Solver** has a small fixed roster of named members and tries to finish problems cleanly. The **Setter** controls everything else on the board: it chooses which problems arrive, stations pieces at them and spends responses to make each attempt harder. Both roles score points. Either player may concede the whole match at any time, and the other then wins.
 
 **OB-02 Components.** A game supplies:
 
 - a **problem pool**: the problem cards, each with a track of panels;
-- two **draw decks**, one per seat, of Plans, tools, powers and attachments;
+- two **draw decks**, one per role, of Plans, tools, powers and attachments;
 - the Solver's **members**, who start in play;
 - **reference profiles** for the pieces made as tokens: specialists, helpers, holdings and token-only powers;
 - markers for positions, effort, Fatigue, uses, Strain, Drives, preparation, intel, seals, point tokens and scores. Token supply is unlimited.
@@ -49,9 +49,9 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 | The **finale row** | Finale problems (section 13) | Both |
 | The **base** | The Solver's members at rest, deployed tools, up to four Solver holdings and up to three waiting Solver helpers | Both |
 | The **reserve** | Setter powers, specialists and permanent holdings that are in play but not assigned to a zone | Both |
-| **Hands** | Each seat's cards in hand | Owner only, except a reclaimed Plan of known identity (PP-06); hand sizes are public |
-| **Decks** | Each seat's draw deck | Nobody; order is private |
-| **Discard piles** | Each seat's discarded cards | Both |
+| **Hands** | Each role's cards in hand | Owner only, except a reclaimed Plan of known identity (PP-06); hand sizes are public |
+| **Decks** | Each role's draw deck | Nobody; order is private |
+| **Discard piles** | Each role's discarded cards | Both |
 | The **resolved pile** | Departed problems with their reason for leaving | Both |
 
 Members who visit a problem during the operation (the **party**) and the items they carry take up none of a zone's places.
@@ -73,7 +73,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **OB-07 Creation order.** Live problems sit in one row. A new problem enters at the right-hand end; when a problem departs, the rest close up to the left. Left to right is **creation order**. "Oldest first" means left to right. Simultaneous effects at different problems resolve in creation order unless a rule says otherwise.
 
-**OB-08 Owner and controller.** The owner of a permanent is the seat whose deck, setup or effect supplied it. Its controller is the seat that uses it. No rule in the core changes either. Targeting a piece changes neither, and gives no permission to use its abilities or resources. Each seat pays its own costs unless an effect says otherwise.
+**OB-08 Owner and controller.** The owner of a permanent is the role whose deck, setup or effect supplied it. Its controller is the role that uses it. No rule in the core changes either. Targeting a piece changes neither, and gives no permission to use its abilities or resources. Each role pays its own costs unless an effect says otherwise.
 
 **OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals, point tokens and hold token; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand, except a reclaimed Plan of known identity, which is public (PP-06); the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
 
@@ -95,7 +95,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-08 Hold mark (`HOLD`).** A problem may print a **hold mark** at one position, or "hold: none". A problem with a hold mark must have a conclusion award of at least 1. When the problem enters play, put its conclusion award on it as point tokens and mark one of them as its **hold token**. Hold income (ST-01 steps 4 and 5) moves the hold token to the Setter's score. Conclusion pays the Setter the tokens still on the problem. A problem that leaves any other way returns its tokens to the supply. (This is the same as paying the conclusion award less one if hold income was paid.)
 
-**PR-09 Panel effects.** A panel may print an effect. A **local** effect reads only that problem. A **global** effect applies to both seats wherever the affected action is taken. Some panel effects resolve at a named settlement step (for example, a once-per-problem Supply gain at ST-01 step 4).
+**PR-09 Panel effects.** A panel may print an effect. A **local** effect reads only that problem. A **global** effect applies to both roles wherever the affected action is taken. Some panel effects resolve at a named settlement step (for example, a once-per-problem Supply gain at ST-01 step 4).
 
 **PR-10 Arrivals.** Each problem prints an **arrival line**: what enters its zone, free, when it reaches each listed position. Arrivals are not panel effects. Section 11 gives the timing.
 
@@ -123,7 +123,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 ## 4. Setup
 
-**SU-01 Seats.** Choose who is Solver and who is Setter.
+**SU-01 Roles.** Choose who is Solver and who is Setter.
 
 **SU-02 Deal the board.** Set the finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal five face up in a row, left to right, at positions **I, II, III, I, II**. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
 
@@ -135,11 +135,11 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **SU-06 Free placements.** The Setter may place up to three specialists, free, across the five problems, within each zone's room. It may repeat a profile. Specialists enter face up (HI-02). Unused placements are lost.
 
-**SU-07 Resources.** Both scores start at 0. Each seat takes 5 Supplies. Every member starts at the base with 0 available effort and no Fatigue. No seal, intel, preparation or reserve exists yet.
+**SU-07 Resources.** Both scores start at 0. Each role takes 5 Supplies. Every member starts at the base with 0 available effort and no Fatigue. No seal, intel, preparation or reserve exists yet.
 
-**SU-08 Draw.** Each seat shuffles its deck and draws five cards privately. There is no mulligan. Drawing from an empty deck gives nothing. Discards are public and are never shuffled back into a deck.
+**SU-08 Draw.** Each role shuffles its deck and draws five cards privately. There is no mulligan. Drawing from an empty deck gives nothing. Discards are public and are never shuffled back into a deck.
 
-**SU-09 Begin.** Begin cycle 1 with its refresh phase (RF-01). If the game uses the prologue module, play it first (section 14).
+**SU-09 Begin.** Play the prologue (section 14). Then begin cycle 1 with its refresh phase (RF-01).
 
 ## 5. The cycle
 
@@ -161,21 +161,21 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 - Clear every once-per-operation use mark, every Drive mark and the Setter's Steer allowance. End every Stun.
 - Raise each member's available effort to 3. A Fatigued member gains none. A member who already has more keeps it. Then remove all Fatigue.
-- Each seat gains 3 Supplies (cap 12), draws one card and receives four preparation actions.
+- Each role gains 3 Supplies (cap 12), draws one card and receives four preparation actions.
 
 ### Preparation
 
-**PP-01 Taking turns.** Starting with the seat named in CY-02, the seats alternate turns. On a turn, a seat either takes one action (spending one preparation action and paying the action's full cost, and completing it before the other seat acts) or passes. A pass is free and is not final. A seat with no actions left must pass. When the two seats pass one after the other, the phase ends and unused actions are lost. There are no intervention or Reply windows in this phase; compulsory Drives still resolve as their events happen (PC-07).
+**PP-01 Taking turns.** Starting with the role named in CY-02, the roles alternate turns. On a turn, a role either takes one action (spending one preparation action and paying the action's full cost, and completing it before the other role acts) or passes. A pass is free and is not final. A role with no actions left must pass. When the two roles pass one after the other, the phase ends and unused actions are lost. There are no intervention or Reply windows in this phase; compulsory Drives still resolve as their events happen (PC-07).
 
 **PP-02 Intel before Solver turns.** Before each of its turns, including one where it passes, the Solver may spend intel to reveal (HI-05).
 
 **PP-03 Effort spent now stays spent.** Effort spent in this phase is not restored before the operation; only Rest restores it.
 
-Actions for either seat:
+Actions for either role:
 
 **PP-04 Gain or draw.** Gain 2 Supplies, or draw one card. A global panel effect may change the amount.
 
-**PP-05 Prepare.** Pay the price of an operation-window Plan in hand (one whose window is an intervention or a Reply) and place it face down at a live problem with a numbered marker. Its owner, location, marker and amount paid are public. A seat may have at most three prepared Plans at once, counting unbound ones and not counting one that is currently resolving. Preparing is not invoking. Plans that say they cannot be prepared, and immediate Plans, cannot be prepared. A Solver Plan prepared at one problem can be invoked only there.
+**PP-05 Prepare.** Pay the price of an operation-window Plan in hand (one whose window is an intervention or a Reply) and place it face down at a live problem with a numbered marker. Its owner, location, marker and amount paid are public. A role may have at most three prepared Plans at once, counting unbound ones and not counting one that is currently resolving. Preparing is not invoking. Plans that say they cannot be prepared, and immediate Plans, cannot be prepared. A Solver Plan prepared at one problem can be invoked only there.
 
 **PP-06 Reclaim.** Return one of your prepared Plans, placed or unbound, to your hand. Its prepayment ends with no refund. If its identity is known, keep it face up beside your hand; it counts toward your hand.
 
@@ -213,7 +213,7 @@ Setter actions:
 
 ### Commitment
 
-**CM-01 Discard to seven.** Each seat with more than seven cards in hand secretly chooses the excess, and both discard together.
+**CM-01 Discard to seven.** Each role with more than seven cards in hand secretly chooses the excess, and both discard together.
 
 **CM-02 Intel.** The Solver may spend intel to reveal (HI-05).
 
@@ -330,7 +330,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 | Effect | When it bites | What it does |
 |---|---|---|
 | Modifier | Step 4 | Adds, raises, replaces or exchanges clauses |
-| Restriction | Step 5 | A named member or item cannot fill a role (for example, cannot assist) |
+| Restriction | Step 5 | A named member or item cannot lead, assist or be allocated as named (for example, cannot assist) |
 | Barred | Step 5 | A named kind of source cannot contribute or use abilities at that problem while the condition applies |
 | Suppress (`SUPPRESS`) | Step 7 | A named, paid contribution counts zero. Its costs and its commitment events stand |
 | Prevent | Step 4 | Ends the attempt before allocation; releases the leader's effort |
@@ -339,7 +339,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 **CH-10 Stun.** A legal target is a committed member who is not the leader and has available effort, or an unused carried item, offering a positive capability that matches the route (counting pending modifiers). Name it at invocation. A stunned member cannot lead, contribute, spend effort or use an ability, but stays in the party and can receive effort. A stunned item cannot contribute or use its ability and stays carried. Stun ends only at the next refresh. It removes no effort, gives no Fatigue and reverses nothing.
 
-**CH-11 The keyed capability.** The game names one capability as **keyed**. At step 6 of an attempt, if a committed member or carried item supplied it, record one **Solver key event**; a contribution Reply supplying it records none at that step. A Plan printed **Keyed** records a key event for the seat that invoked it, when invoked and even if cancelled, and does not record a second one from its own contribution. A key event gives no bonus of its own; it exists so that Drives and cards can watch for it. A Drive or card that watches for key events names the seat whose events it watches.
+**CH-11 The keyed capability.** The game names one capability as **keyed**. At step 6 of an attempt, if a committed member or carried item supplied it, record one **Solver key event**; a contribution Reply supplying it records none at that step. A Plan printed **Keyed** records a key event for the role that invoked it, when invoked and even if cancelled, and does not record a second one from its own contribution. A key event gives no bonus of its own; it exists so that Drives and cards can watch for it. A Drive or card that watches for key events names the role whose events it watches.
 
 **CH-12 Clean.** Clean means no clause was conceded. A clean attempt may use Replies, pushes, satisfaction effects and Fatigue. A clean attempt does not undo an earlier concession: a Salvaging operation stays Salvaging.
 
@@ -347,7 +347,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 ## 7. Timing and compulsory events
 
-**PC-01 No stack.** There is no general stack of effects. Each attempt has one intervention, one Reply, one allocation and one check. Compulsory events resolve as they happen and grant neither seat another window.
+**PC-01 No stack.** There is no general stack of effects. Each attempt has one intervention, one Reply, one allocation and one check. Compulsory events resolve as they happen and grant neither role another window.
 
 **PC-02 Order inside an action.** Record each event when it happens, then resolve every compulsory Drive and resulting break before the next instruction of the current action or step. Simultaneous Drives resolve in creation order.
 
@@ -427,13 +427,13 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 ## 10. Prices and keywords
 
-**PK-01 Working out a price.** Start with the printed Supply cost (for a power's intervention, the chosen safe or overdrive price). Apply the largest eligible **Cheap** reduction and the largest eligible **Costly** increase, once each. A price cannot go below 0. A modifier changes only the payment it names. Cheap and Costly change Supplies only, never responses, effort or actions, and never a payment already made. A global panel price applies to both seats.
+**PK-01 Working out a price.** Start with the printed Supply cost (for a power's intervention, the chosen safe or overdrive price). Apply the largest eligible **Cheap** reduction and the largest eligible **Costly** increase, once each. A price cannot go below 0. A modifier changes only the payment it names. Cheap and Costly change Supplies only, never responses, effort or actions, and never a payment already made. A global panel price applies to both roles.
 
 **PK-02 The Setter's hand-play surcharge** is one Costly 1 modifier, combined under PK-01, not an extra payment.
 
 **PK-03 Prepayment.** Invoking a Plan paid for when prepared costs no further Supplies. Prepayment changes only when Supplies are spent: it strengthens nothing and opens no new window. Cancelling never refunds a payment.
 
-**PK-04 Supplies cap.** No seat may hold more than 12 Supplies. A gain beyond 12 is lost.
+**PK-04 Supplies cap.** No role may hold more than 12 Supplies. A gain beyond 12 is lost.
 
 **PK-05 Potent N (`POTENT`).** Replaces a figure's printed +1 add or raise with +N, capped at level 3. With several, use the highest N; ratings never add. Potent does not alter replacements, losses or exchanges.
 
@@ -472,7 +472,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 **DR-03 Recovery.** Any departure makes recovery due; several departures give one recovery. At the next refresh, after arrivals:
 
 1. The Setter publicly assigns any reserve pieces to legal places all at once, free, keeping their history and face, or leaves them. Pieces already in a zone do not move.
-2. Each seat secretly chooses a live problem for each of its unbound Plans, or leaves them unbound.
+2. Each role secretly chooses a live problem for each of its unbound Plans, or leaves them unbound.
 3. Both reveal the destinations together, without revealing unknown identities. Plans already placed stay put. Recovery is no longer due.
 
 A Plan moved by recovery counts as prepared at its new problem for invocation, and invoking it there is still invoking it from preparation. It has not been prepared there for any card that rewards preparation at that particular problem.
@@ -493,9 +493,9 @@ The finale is a core rule: every game on the engine has one. A game supplies onl
 
 **FN-06 Protections.** A finale cannot be bumped. A finale prints one route per stage, so it cannot be sealed (PP-19). It cannot be introduced (PP-14).
 
-## 14. Module: the prologue (`PROLOGUE`)
+## 14. The prologue (`PROLOGUE`)
 
-An optional short opening that teaches the operation before the first cycle. A game either supplies the data below or states that it has none. Prologue rounds are not cycles; cycle 1 begins afterwards.
+A short opening that teaches the operation before the first cycle. Every game supplies the data below. Prologue rounds are not cycles; cycle 1 begins afterwards.
 
 **PL-01 Data.** The game supplies a small set of **opener** problems, each with an arrival at I, an outcome text, a text for when another opener was finished instead, and a **head start** (a Solver bonus). The **residue** (the Setter's bonus) is one free faction helper (PL-04).
 
@@ -522,12 +522,12 @@ An optional short opening that teaches the operation before the first cycle. A g
 
 | Area | Fixed values |
 |---|---|
-| Seats and length | Two seats; at most ten cycles; victory at 10 points or after cycle 10 (ST-02) |
+| Roles and length | Two roles; at most ten cycles; victory at 10 points or after cycle 10 (ST-02) |
 | Board and queue | Five live problems; opening deal of five minors at I, II, III, I, II; queue of 13 (SU-02, RF-01) |
 | Resources | 5 Supplies at start, 3 per refresh, cap 12; five cards at start, one per refresh; hand of seven at commitment; decks of 40 cards (SU-07, RF-02, CM-01) |
-| Actions | Four preparation actions per seat; once-per-phase Steer; action prices in PP-04 to PP-19, including Rest 1, Disperse 3 and 1 effort, Steer 1, Introduce 1, Contain 1, Demobilize 1, Recruit 2, Seal 0, and a move price of 2 for any power |
+| Actions | Four preparation actions per role; once-per-phase Steer; action prices in PP-04 to PP-19, including Rest 1, Disperse 3 and 1 effort, Steer 1, Introduce 1, Contain 1, Demobilize 1, Recruit 2, Seal 0, and a move price of 2 for any power |
 | Members | Printed effort 3; party of one to three; two carried items; base room of four holdings and three waiting helpers |
-| Zones | One power, one holding, four support places; intel cap 2; one seal per stage; three prepared Plans per seat |
+| Zones | One power, one holding, four support places; intel cap 2; one seal per stage; three prepared Plans per role |
 | The operation | Six ticks; three responses; one intervention and one Reply per attempt; power intervention 2, or 1 and 1 Strain; Setter helper intervention 1; Setter hand-play Costly 1, once per operation |
 | Settlement | The eight steps of ST-01; income cap 4 |
 | Requirements | Six capabilities; levels 1 to 3; at most three clauses (RQ-01, RQ-02) |
@@ -547,7 +547,7 @@ An optional short opening that teaches the operation before the first cycle. A g
 - the Solver's starting holding;
 - the signature tag word, and which problems carry its mark;
 - at least two finale problems (section 13);
-- prologue data (section 14), or "none";
+- prologue data (section 14);
 - card text, which may make exceptions for that card (AU-06).
 
 **GD-04 Changing the engine.** A game that needs something the engine does not allow proposes an engine change; it never changes the engine for itself. Anyone may propose a change upstream at any time. It goes into the engine if it holds for every game consuming these rules and each of them is better for it, or at least no worse. Exceptionally, the engine's owner may accept a change that some game cannot follow because it is worth that cost; that game then stays on the last serial it conforms to while the others move on. A serial's published versions never change, so a game pinned to it keeps working; errata add a new version (AU-03). Accepted changes are made in the text as new versions of the current serial (SERIALS.md). A new serial is a formal release, cut deliberately, never automatically; each conforming game is reconciled again before it moves to it.
@@ -558,8 +558,8 @@ The stable references for these rules. A game's conformance record (AU-03) gives
 
 | Engine reference | Term in these rules |
 |---|---|
-| `SEAT_SOLVER` | Solver |
-| `SEAT_SETTER` | Setter |
+| `ROLE_SOLVER` | Solver |
+| `ROLE_SETTER` | Setter |
 | `PROBLEM` | problem |
 | `QUEUE` | queue |
 | `PHASE_REFRESH` | Refresh |

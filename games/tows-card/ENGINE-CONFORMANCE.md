@@ -14,8 +14,8 @@
 
 | Engine reference | Engine rules | TOWS |
 |---|---|---|
-| `SEAT_SOLVER` | Solver | Crew |
-| `SEAT_SETTER` | Setter | World |
+| `ROLE_SOLVER` | Solver | Crew |
+| `ROLE_SETTER` | Setter | World |
 | `PROBLEM` | problem | program |
 | `QUEUE` | queue | Listings |
 | `PHASE_REFRESH` | Refresh | Dawn |
