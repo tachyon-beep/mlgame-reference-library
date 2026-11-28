@@ -1,0 +1,1196 @@
+{
+  "reviewer": "Birch",
+  "seed": 176341895198539159118039621354822539022,
+  "draw": {
+    "seed": 176341895198539159118039621354822539022,
+    "source_sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+    "full_pages": [
+      482,
+      23,
+      37,
+      362,
+      405,
+      107
+    ],
+    "paragraphs": [
+      {
+        "page": 431,
+        "unit_count": 30,
+        "selected_unit": 5
+      },
+      {
+        "page": 426,
+        "unit_count": 26,
+        "selected_unit": 13
+      },
+      {
+        "page": 10,
+        "unit_count": 12,
+        "selected_unit": 7
+      },
+      {
+        "page": 203,
+        "unit_count": 13,
+        "selected_unit": 5
+      },
+      {
+        "page": 339,
+        "unit_count": 20,
+        "selected_unit": 1
+      },
+      {
+        "page": 212,
+        "unit_count": 13,
+        "selected_unit": 8
+      },
+      {
+        "page": 36,
+        "unit_count": 13,
+        "selected_unit": 13
+      },
+      {
+        "page": 483,
+        "unit_count": 11,
+        "selected_unit": 9
+      },
+      {
+        "page": 224,
+        "unit_count": 13,
+        "selected_unit": 7
+      },
+      {
+        "page": 269,
+        "unit_count": 10,
+        "selected_unit": 10
+      },
+      {
+        "page": 50,
+        "unit_count": 12,
+        "selected_unit": 1
+      },
+      {
+        "page": 144,
+        "unit_count": 9,
+        "selected_unit": 6
+      }
+    ]
+  },
+  "paragraph_count_method": "Visual column order, including prose fields in tables, bullets, notes, introductory text and captions. Excluded headings, decorative labels, numerical cells, lookup labels and the preceding-page continuation on 212.",
+  "findings": [
+    {
+      "page": 482,
+      "printed_page": 482,
+      "sample_kind": "full_page",
+      "locator": "Single paragraph at top of page",
+      "summary": "Detection withholds the observer’s card and grants readiness even on a failed reflex test. A pass permits an immediate shot against a detected attacker.",
+      "ids": [
+        "m.legacy_box_patrol_alert",
+        "m.legacy_box_patrol_sweep"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Withhold and mark ready. No immediate shot.",
+          "Withhold and mark ready. Permit immediate optional shot."
+        ],
+        "observed": [
+          {
+            "local_alert": true,
+            "withhold_from_deck": true,
+            "optional_immediate_ranged_attack": false,
+            "request_reflex_check": false
+          },
+          {
+            "local_alert": true,
+            "withhold_from_deck": true,
+            "optional_immediate_ranged_attack": true,
+            "request_reflex_check": false
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.legacy_box_patrol_alert",
+            "arguments": {
+              "event": "spot",
+              "reflex_passed": false
+            }
+          },
+          {
+            "rule": "m.legacy_box_patrol_alert",
+            "arguments": {
+              "event": "spot",
+              "reflex_passed": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 23,
+      "printed_page": 23,
+      "sample_kind": "full_page",
+      "locator": "Both columns, entire contextual action list",
+      "summary": "Checked control distances and reasoning checks, platform occupants, both hook actions, shutdown duration, campaign casualty assignment, hatch cover loss, hauler limits, timed disarming and ally-assisted searching. The four skill actions retain range, eligibility, timing and costs. On escape the heading and body assign different costs. The detailed equipment rule supports the two-slot reading. The compactor summary and full feature give different numerical injury ranges.",
+      "ids": [
+        "m.panel_use",
+        "m.terrain_platform_charge",
+        "m.terrain_lift_strike",
+        "m.terrain_lift_cargo",
+        "m.terrain_generator_switch",
+        "m.terrain_compactor_cycle",
+        "m.terrain_hatch_cover",
+        "m.terrain_mobile_lift",
+        "m.timed_hazard_reduce",
+        "m.field_cache_search",
+        "m.signal_arc",
+        "m.direct_actions",
+        "m.skill_record_restraint",
+        "m.skill_mobile_shot",
+        "m.equipment_escape_restraint"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Equality at adjusted strength 7 frees the unit.",
+          "Recipient retains its ready marker and receives two immediate actions.",
+          "Both occupants removed and assigned the critical campaign result without rolling."
+        ],
+        "observed": [
+          {
+            "threshold": 7,
+            "freed": true,
+            "may_move_or_shoot": true,
+            "contact_hit_modifier": 0
+          },
+          {
+            "allowed": true,
+            "actor_slots_remaining": 0,
+            "immediate_actions_available": 2,
+            "recipient_ready": true
+          },
+          {
+            "legal": true,
+            "check": {
+              "total": 7,
+              "threshold": 6,
+              "passed": true,
+              "dice_used": 2
+            },
+            "removed": [
+              "u",
+              "v"
+            ],
+            "persistent_result_for_each": "critical",
+            "persistent_dice": 0,
+            "next": "m.injury_critical_care"
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.equipment_escape_restraint",
+            "arguments": {
+              "strength": 3,
+              "friendly_base_contacts": 2,
+              "dice": [
+                3,
+                4
+              ]
+            }
+          },
+          {
+            "rule": "m.direct_actions",
+            "arguments": {
+              "posture": "t.upright_free",
+              "knows_skill": true,
+              "slots": 2,
+              "friendly": true,
+              "distance": 5.8,
+              "recipient_ready": true
+            }
+          },
+          {
+            "rule": "m.terrain_compactor_cycle",
+            "arguments": {
+              "posture": "t.upright_free",
+              "operator_inside": false,
+              "control_gap": 0.8,
+              "reasoning": 6,
+              "faces": [
+                4,
+                3
+              ],
+              "occupants": [
+                "u",
+                "v"
+              ],
+              "campaign": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 37,
+      "printed_page": 37,
+      "sample_kind": "full_page",
+      "locator": "Both columns including chest table, labelled footprint, attack profile and adaptation note",
+      "summary": "Checked timing, disarming, radius, board-wide reflex test, volatile stacks, immobile repeated-loot containers, and each special chest row. Face six has no printed entry. The storage feature has separate initial suppression and later entry hits, with strength 5, damage 2, and a persistent footprint covering the vessel, barrels and spill.",
+      "ids": [
+        "m.timed_hazard_tick",
+        "m.timed_hazard_reduce",
+        "m.timed_hazard_resolve",
+        "m.terrain_volatile_stack",
+        "m.terrain_fixed_cargo",
+        "m.terrain_rare_chest",
+        "m.terrain_fuel_storage_breach",
+        "m.terrain_fuel_storage_afterburn",
+        "m.terrain_hazard_geometry"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Unspecified sixth face after ordinary opening.",
+          "Three counters and a 3 do not detonate; retain object.",
+          "A hit with signed penetration -2 and die 2 deflects."
+        ],
+        "observed": [
+          {
+            "result": 6,
+            "unresolved": "replacement_table_has_no_six"
+          },
+          {
+            "tested": true,
+            "triggered": false,
+            "state": {
+              "counters": 3,
+              "present": true,
+              "last_tick_round": 5,
+              "last_test_round": 5
+            }
+          },
+          {
+            "targetable": true,
+            "total": 4,
+            "triggered_now": false
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.terrain_rare_chest",
+            "arguments": {
+              "opened": true,
+              "face": 6
+            }
+          },
+          {
+            "rule": "m.timed_hazard_resolve",
+            "arguments": {
+              "round_number": 5,
+              "state": {
+                "counters": 3,
+                "present": true,
+                "last_tick_round": 5,
+                "last_test_round": 4
+              },
+              "face": 3
+            }
+          },
+          {
+            "rule": "m.terrain_fuel_storage_breach",
+            "arguments": {
+              "source": "stray",
+              "hit": true,
+              "penetration": -2,
+              "face": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 362,
+      "printed_page": 362,
+      "sample_kind": "full_page",
+      "locator": "Numbered diagram and four door instructions, setup continuation, both lower columns",
+      "summary": "Checked five-tile layout, four numbered openings, only one locked door, one objective and defender barricades. Draw methods and value gap are asymmetric. Opening the objective finishes immediately, whereas total casualty elimination is evaluated at round start. Rank-weighted income, optional sale, individual experience and standing agree.",
+      "ids": [
+        "m.course_board",
+        "m.course_crews",
+        "m.tile_ranked_cards",
+        "m.course_end",
+        "m.course_income",
+        "m.course_experience",
+        "m.course_standing"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Top row pit, turbine, bridge, junction; secured room below pit. Four closed doors, widths 2,1,2,2. Only fourth locked. Two barricades and one objective in secured room.",
+          "Two deputies and one trainee give 50; sale brings 180 more for 230 total.",
+          "Complete casualty count does not end encounter between round-start checks."
+        ],
+        "observed": [
+          {
+            "tiles": [
+              [
+                "heated_pit",
+                "turbine",
+                "bridge",
+                "unlit_junction"
+              ],
+              [
+                "secured_room",
+                null,
+                null,
+                null
+              ]
+            ],
+            "doors": [
+              {
+                "tile": "unlit_junction",
+                "position": "lit_opening_nearest_bridge",
+                "width": 2,
+                "locked": false,
+                "open": false
+              },
+              {
+                "tile": "turbine",
+                "position": "single_gap_nearest_bridge",
+                "width": 1,
+                "locked": false,
+                "open": false
+              },
+              {
+                "tile": "turbine",
+                "position": "marked_stripe_gap",
+                "width": 2,
+                "locked": false,
+                "open": false
+              },
+              {
+                "tile": "secured_room",
+                "position": "room_entrance",
+                "width": 2,
+                "locked": true,
+                "open": false
+              }
+            ],
+            "container": "inside_secured_room",
+            "barricades": 2
+          },
+          {
+            "known_currency": 230,
+            "sale_currency": 180,
+            "prize_retained": false
+          },
+          {
+            "status": "ongoing"
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.course_board",
+            "arguments": {
+              "barricades": 2
+            }
+          },
+          {
+            "rule": "m.course_income",
+            "arguments": {
+              "opposing_removals": [
+                "deputy",
+                "deputy",
+                "trainee"
+              ],
+              "attacking_side": true,
+              "claimed": true,
+              "sell": true,
+              "sale_dice": [
+                6,
+                3
+              ]
+            }
+          },
+          {
+            "rule": "m.course_end",
+            "arguments": {
+              "attacking_unit_opened_objective": false,
+              "round_start": false,
+              "crew_sizes": [
+                4,
+                4
+              ],
+              "casualties": [
+                4,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 405,
+      "printed_page": 405,
+      "sample_kind": "full_page",
+      "locator": "Both columns including crew-construction sidebar",
+      "summary": "Verified voluntary boarding even when incapacitated, defender selection for the launch roll, groups of three additional boarders, three-token deadline including first boarding round, return within two inches, defending coalition or single roster, automatic morale and campaign-ending victory. Coincident third token and launch lack an ordering instruction.",
+      "ids": [
+        "m.exit_board",
+        "m.exit_start_transport",
+        "m.exit_deadline",
+        "m.exit_defender_options",
+        "m.exit_final_result"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Base 11 minus five plus one gives seven: fail.",
+          "Base 11 minus five plus two gives eight: schedule departure.",
+          "Seal with token three and return boarded units within two inches."
+        ],
+        "observed": [
+          {
+            "scheduled": false,
+            "modifier": -4
+          },
+          {
+            "scheduled": true,
+            "modifier": -3
+          },
+          {
+            "launch": false,
+            "tokens": 3,
+            "sealed": true,
+            "redeploy_boarded_within": 2
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.exit_start_transport",
+            "arguments": {
+              "boarded": 6,
+              "defender_selected": true,
+              "reasoning": 8,
+              "faces": [
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "rule": "m.exit_start_transport",
+            "arguments": {
+              "boarded": 7,
+              "defender_selected": true,
+              "reasoning": 8,
+              "faces": [
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "rule": "m.exit_deadline",
+            "arguments": {
+              "closure_started": true,
+              "tokens": 2,
+              "scheduled": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 107,
+      "printed_page": 107,
+      "sample_kind": "full_page",
+      "locator": "Four rank price lines, twelve-column profiles and lower equipment/skill paragraphs",
+      "summary": "Read all 48 ratings and prices, common protection, starting skills, trainee acquisition limit and changing specialist access for line members. Omitted the introductory setting text.",
+      "ids": [
+        "m.roster_standard_f_profiles",
+        "m.roster_select_founders",
+        "m.roster_f_founding_prices"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          {
+            "cost_then_source_order_ratings": [
+              130,
+              4,
+              4,
+              2,
+              3,
+              3,
+              2,
+              5,
+              2,
+              4,
+              5,
+              5,
+              4
+            ],
+            "protection": "armoured underlayer"
+          },
+          {
+            "cost_then_source_order_ratings": [
+              110,
+              4,
+              4,
+              2,
+              3,
+              3,
+              2,
+              4,
+              1,
+              5,
+              6,
+              6,
+              5
+            ],
+            "protection": "armoured underlayer"
+          },
+          {
+            "cost_then_source_order_ratings": [
+              35,
+              5,
+              5,
+              4,
+              3,
+              3,
+              1,
+              4,
+              1,
+              9,
+              8,
+              9,
+              7
+            ],
+            "protection": "armoured underlayer"
+          },
+          {
+            "cost_then_source_order_ratings": [
+              65,
+              4,
+              4,
+              3,
+              3,
+              3,
+              1,
+              5,
+              1,
+              6,
+              7,
+              7,
+              6
+            ],
+            "protection": "armoured underlayer"
+          }
+        ],
+        "observed": [
+          {
+            "cost": 130,
+            "move_inches": 4,
+            "contact_target": 4,
+            "ranged_target": 2,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 2,
+            "initiative_target": 5,
+            "attack_count": 2,
+            "command_target": 4,
+            "composure_target": 5,
+            "resolve_target": 5,
+            "reasoning_target": 4,
+            "starting_protection": "armoured underlayer",
+            "free_primary_skills": 1
+          },
+          {
+            "cost": 110,
+            "move_inches": 4,
+            "contact_target": 4,
+            "ranged_target": 2,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 2,
+            "initiative_target": 4,
+            "attack_count": 1,
+            "command_target": 5,
+            "composure_target": 6,
+            "resolve_target": 6,
+            "reasoning_target": 5,
+            "starting_protection": "armoured underlayer",
+            "free_primary_skills": 1
+          },
+          {
+            "cost": 35,
+            "move_inches": 5,
+            "contact_target": 5,
+            "ranged_target": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 1,
+            "initiative_target": 4,
+            "attack_count": 1,
+            "command_target": 9,
+            "composure_target": 8,
+            "resolve_target": 9,
+            "reasoning_target": 7,
+            "starting_protection": "armoured underlayer",
+            "equipment_restrictions": {
+              "weapon_categories": [
+                "sidearm",
+                "contact"
+              ],
+              "equipment_categories": [
+                "thrown",
+                "protection",
+                "personal equipment"
+              ],
+              "item_cost_cap_before_first_campaign_advancement": 20
+            }
+          },
+          {
+            "cost": 65,
+            "move_inches": 4,
+            "contact_target": 4,
+            "ranged_target": 3,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 1,
+            "initiative_target": 5,
+            "attack_count": 1,
+            "command_target": 6,
+            "composure_target": 7,
+            "resolve_target": 7,
+            "reasoning_target": 6,
+            "starting_protection": "armoured underlayer"
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.roster_standard_f_profiles",
+            "arguments": {
+              "role": "commander"
+            }
+          },
+          {
+            "rule": "m.roster_standard_f_profiles",
+            "arguments": {
+              "role": "deputy"
+            }
+          },
+          {
+            "rule": "m.roster_standard_f_profiles",
+            "arguments": {
+              "role": "trainee"
+            }
+          },
+          {
+            "rule": "m.roster_standard_f_profiles",
+            "arguments": {
+              "role": "line"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 431,
+      "printed_page": 431,
+      "sample_kind": "paragraph",
+      "locator": "Second table, second data row, timing cell",
+      "summary": "Requires a friendly unit hit without a wound by an eligible contact item. A powered item does not qualify. Where multiple items qualify, disable only one.",
+      "selected_unit": 5,
+      "ids": [
+        "m.card_disable_contact_item"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Disable only b for this battle."
+        ],
+        "observed": [
+          {
+            "unusable_until_battle_end": "b"
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.card_disable_contact_item",
+            "arguments": {
+              "hit_without_wound_contact_nonpowered_items": [
+                "a",
+                "b",
+                "c"
+              ],
+              "chosen": "b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 426,
+      "printed_page": 426,
+      "sample_kind": "paragraph",
+      "locator": "Seventh row, timing cell",
+      "summary": "Play at a round start. The effect applies during that round to marked friendly units, preserving ongoing damage.",
+      "selected_unit": 13,
+      "ids": [
+        "m.card_act_while_burning"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Allow normal actions and movement, grant contact burning property, preserve damage."
+        ],
+        "observed": [
+          {
+            "normal_movement_and_actions": true,
+            "ordinary_burn_damage": true,
+            "contact_adds_burning": true
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.card_act_while_burning",
+            "arguments": {
+              "roster_id": "roster_097",
+              "friendly": true,
+              "burning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "printed_page": 10,
+      "sample_kind": "paragraph",
+      "locator": "Lower left, first paragraph under roll modifiers",
+      "summary": "Apply the requested modifier. Unless a rule overrides rounding, round fractional quotients upward.",
+      "selected_unit": 7,
+      "ids": [
+        "m.dice_modify_result"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Ten divided by three rounds up to four."
+        ],
+        "observed": [
+          4
+        ],
+        "inputs": [
+          {
+            "rule": "m.dice_modify_result",
+            "arguments": {
+              "result": 8,
+              "modifier": 2,
+              "divisor": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 203,
+      "printed_page": 203,
+      "sample_kind": "paragraph",
+      "locator": "Fifth mutation-table row",
+      "summary": "Permanent movement reduction of one. Use the highest of three D3 for a charge increase.",
+      "selected_unit": 5,
+      "ids": [
+        "m.conflict_charge_change"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Base six becomes five, then add three for eight during the charge."
+        ],
+        "observed": [
+          {
+            "movement": 5,
+            "charge_bonus": 3,
+            "maximum_distance": 8
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.conflict_charge_change",
+            "arguments": {
+              "movement": 6,
+              "charging": true,
+              "faces": [
+                2,
+                3,
+                2
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 339,
+      "printed_page": 339,
+      "sample_kind": "paragraph",
+      "locator": "Italic introductory line under the scenario title",
+      "summary": "Describes the encounter premise. The numbered scenario procedures begin below.",
+      "selected_unit": 1,
+      "exclusion": "Introductory narrative without an additional rule.",
+      "mechanical": "not_applicable",
+      "terminology": "not_applicable"
+    },
+    {
+      "page": 212,
+      "printed_page": 212,
+      "sample_kind": "paragraph",
+      "locator": "Top-right award table, final criterion",
+      "summary": "Recognizes the side with the fewest deaths among its own units.",
+      "selected_unit": 8,
+      "ids": [
+        "m.scarcity_final_awards"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "B wins the fewest-deaths category despite a tie in every other counter."
+        ],
+        "observed": [
+          {
+            "awards": {
+              "wins_for_two": {
+                "value": 1,
+                "tie_unresolved": [
+                  "A",
+                  "B"
+                ]
+              },
+              "wins_for_one": {
+                "value": 0,
+                "tie_unresolved": [
+                  "A",
+                  "B"
+                ]
+              },
+              "rations_accumulated": {
+                "value": 8,
+                "tie_unresolved": [
+                  "A",
+                  "B"
+                ]
+              },
+              "final_roster_size": {
+                "value": 3,
+                "tie_unresolved": [
+                  "A",
+                  "B"
+                ]
+              },
+              "final_standing": {
+                "value": 4,
+                "tie_unresolved": [
+                  "A",
+                  "B"
+                ]
+              },
+              "unit_deaths": {
+                "value": 1,
+                "winner": "B"
+              }
+            }
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.scarcity_final_awards",
+            "arguments": {
+              "sides": {
+                "A": {
+                  "wins_for_two": 1,
+                  "wins_for_one": 0,
+                  "rations_accumulated": 8,
+                  "final_roster_size": 3,
+                  "final_standing": 4,
+                  "unit_deaths": 4
+                },
+                "B": {
+                  "wins_for_two": 1,
+                  "wins_for_one": 0,
+                  "rations_accumulated": 8,
+                  "final_roster_size": 3,
+                  "final_standing": 4,
+                  "unit_deaths": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 36,
+      "printed_page": 36,
+      "sample_kind": "paragraph",
+      "locator": "Right column, final feature paragraph",
+      "summary": "A crossed pair of working posts grants a borrowed defensive field against a ranged hit. A burnout disables that pair for all subsequent users.",
+      "selected_unit": 13,
+      "ids": [
+        "m.terrain_field_gate"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Successful save and a burnout of one disable the posts for the battle."
+        ],
+        "observed": [
+          {
+            "working": false,
+            "borrowed_field": true,
+            "ignore_hit": true
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.terrain_field_gate",
+            "arguments": {
+              "stage": "field_check",
+              "working": true,
+              "ranged": true,
+              "through_pair": true,
+              "save_face": 6,
+              "burnout_face": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 483,
+      "printed_page": 483,
+      "sample_kind": "paragraph",
+      "locator": "Victory points, second paragraph",
+      "summary": "Defending side gains one for each attacking casualty, irrespective of rank.",
+      "selected_unit": 9,
+      "ids": [
+        "m.legacy_box_casualty_points"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "One point to the defender even after alarm for a commander."
+        ],
+        "observed": [
+          {
+            "points": 1
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.legacy_box_casualty_points",
+            "arguments": {
+              "scenario": "boxed_5",
+              "role": "defender",
+              "enemy_rank": "commander",
+              "before_alarm": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 224,
+      "printed_page": 224,
+      "sample_kind": "paragraph",
+      "locator": "Upper variant, last bullet",
+      "summary": "A separate end award counts how many ruined holdings each team improved.",
+      "selected_unit": 7,
+      "ids": [
+        "m.conflict_variant_awards"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Team z leads on improved holdings."
+        ],
+        "observed": [
+          {
+            "highest": [
+              "z"
+            ],
+            "measure": "most_improved_holdings"
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.conflict_variant_awards",
+            "arguments": {
+              "variant": "survival",
+              "scores": {
+                "x": 2,
+                "z": 5
+              },
+              "factions": {
+                "x": null,
+                "z": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 269,
+      "printed_page": 269,
+      "sample_kind": "paragraph",
+      "locator": "Last indented line under the defensive ability",
+      "summary": "The highest grade has a 4+ special save unaffected by penetration.",
+      "selected_unit": 10,
+      "ids": [
+        "m.complication_invariant_save"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Fail.",
+          "Pass."
+        ],
+        "observed": [
+          {
+            "target": 4,
+            "saved": false
+          },
+          {
+            "target": 4,
+            "saved": true
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.complication_invariant_save",
+            "arguments": {
+              "grade": 3,
+              "face": 3
+            }
+          },
+          {
+            "rule": "m.complication_invariant_save",
+            "arguments": {
+              "grade": 3,
+              "face": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 50,
+      "printed_page": 50,
+      "sample_kind": "paragraph",
+      "locator": "First paragraph, left column",
+      "summary": "Qualified ability users activate normally and can manifest known effects by spending actions.",
+      "selected_unit": 1,
+      "ids": [
+        "m.ability_attempt"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Single-slot action succeeds when the test meets resolve."
+        ],
+        "observed": [
+          {
+            "allowed": true,
+            "slots_remaining": 0,
+            "total": 9,
+            "success": true,
+            "counter_allowed": true,
+            "risk_roll": false
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.ability_attempt",
+            "arguments": {
+              "resolve": 9,
+              "faces": [
+                4,
+                5
+              ],
+              "action_kind": "once",
+              "slots": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": 144,
+      "printed_page": 144,
+      "sample_kind": "paragraph",
+      "locator": "Upper right, opening skills paragraph",
+      "summary": "Commander, deputy, trainee and specialist line units can gain skills. Eight ordinary groups appear in the prose. The matrix also includes two restricted groups.",
+      "selected_unit": 6,
+      "ids": [
+        "m.campaign_line_upgrade",
+        "m.campaign_upgrade",
+        "m.skill_access_draw"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "expected": [
+          "Among permitted mobility skills, duplicate face 2 rerolls to face 5."
+        ],
+        "observed": [
+          {
+            "applied": true,
+            "skill": "skill.mobility.5",
+            "effects": [
+              "m.skill_stand_offer"
+            ],
+            "dice_used": 2
+          }
+        ],
+        "inputs": [
+          {
+            "rule": "m.skill_access_draw",
+            "arguments": {
+              "group": "mobility",
+              "permitted_groups": [
+                "mobility"
+              ],
+              "campaign": "asset_control",
+              "owned": [
+                "skill.mobility.2"
+              ],
+              "faces": [
+                2,
+                5
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

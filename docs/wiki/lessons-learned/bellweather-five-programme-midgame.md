@@ -55,4 +55,4 @@ In B the Crew really does take two quick wins while World puts the bad item to w
 
 The one-card crossover is firm at the first Dusk. C17 turns the same four-cue invoice Salvage into a Secure. The second choice is softer. B already denied the Witness Tape arrival, had more Supplies and a fresh Sam, and faced a different refill. The replay demonstrates a credible hand-dependent bargain over two Nights. It cannot assign the second target switch entirely to the Desk or estimate how frequently either bargain occurs. World’s empty purse on Night 5 is the most favourable assumption for the invoice line.
 
-[Programme panels](../../themes/the-one-who-stayed/playtest/programmes.md) · [Draw decks](../../themes/the-one-who-stayed/playtest/decks.md) · [Station directory](../../themes/the-one-who-stayed/playtest/directory.md) · [Timing and scoring](../../themes/the-one-who-stayed/playtest/rulebook.md)
+[Programme panels](../../../games/tows-card/playtest/programmes.md) · [Draw decks](../../../games/tows-card/playtest/decks.md) · [Station directory](../../../games/tows-card/playtest/directory.md) · [Timing and scoring](../../../games/tows-card/playtest/rulebook.md)

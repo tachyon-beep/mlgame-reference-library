@@ -1,0 +1,114 @@
+[
+  {
+    "rule": "m.characteristic_check",
+    "inputs": {
+      "rating_id": "t.strength",
+      "rating": 3,
+      "faces": [
+        4
+      ],
+      "rating_improvement": 1,
+      "roll_modifier": 0
+    },
+    "expected": {
+      "total": 4,
+      "threshold": 4,
+      "passed": true,
+      "dice_used": 1
+    },
+    "pages": [
+      6,
+      7
+    ]
+  },
+  {
+    "rule": "m.characteristic_check",
+    "inputs": {
+      "rating_id": "t.resistance",
+      "rating": 3,
+      "faces": [
+        4
+      ],
+      "rating_improvement": 0,
+      "roll_modifier": 0
+    },
+    "expected": {
+      "total": 4,
+      "threshold": 3,
+      "passed": false,
+      "dice_used": 1
+    },
+    "pages": [
+      6,
+      7
+    ]
+  },
+  {
+    "rule": "m.characteristic_check",
+    "inputs": {
+      "rating_id": "t.reflex",
+      "rating": 4,
+      "faces": [
+        3
+      ],
+      "rating_improvement": 1,
+      "roll_modifier": 0
+    },
+    "expected": {
+      "total": 3,
+      "threshold": 3,
+      "passed": true,
+      "dice_used": 1
+    },
+    "pages": [
+      6,
+      7
+    ]
+  },
+  {
+    "rule": "m.characteristic_check",
+    "inputs": {
+      "rating_id": "t.composure",
+      "rating": 8,
+      "faces": [
+        3,
+        4
+      ],
+      "rating_improvement": 0,
+      "roll_modifier": 1
+    },
+    "expected": {
+      "total": 8,
+      "threshold": 8,
+      "passed": true,
+      "dice_used": 2
+    },
+    "pages": [
+      6,
+      7
+    ]
+  },
+  {
+    "rule": "m.characteristic_check",
+    "inputs": {
+      "rating_id": "t.command",
+      "rating": 8,
+      "faces": [
+        3,
+        4
+      ],
+      "rating_improvement": 0,
+      "roll_modifier": 0
+    },
+    "expected": {
+      "total": 7,
+      "threshold": 8,
+      "passed": false,
+      "dice_used": 2
+    },
+    "pages": [
+      6,
+      7
+    ]
+  }
+]

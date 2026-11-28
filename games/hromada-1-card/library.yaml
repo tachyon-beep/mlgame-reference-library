@@ -1,0 +1,9 @@
+kind: game
+name: hromada-1-card
+title: "Громада-1: The Inquiry (card game)"
+engine: card
+setting: hromada-1
+# Preliminary engine mapping only; no playable edition yet.
+licence: CC-BY-4.0
+ml_clean: true
+status: paused

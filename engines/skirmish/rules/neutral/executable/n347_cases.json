@@ -1,0 +1,1298 @@
+[
+  {
+    "rule": "m.crowd_setup",
+    "inputs": {
+      "crew_size_dice": [
+        1,
+        3
+      ],
+      "shuffled_eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+        ],
+        [
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n"
+        ]
+      ],
+      "crew_values": [
+        199,
+        99
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        [
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n"
+        ]
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          0,
+          1
+        ],
+        "chosen_pool": "general"
+      },
+      "board": "ordinary_setup"
+    },
+    "pages": [
+      326,
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_setup",
+    "inputs": {
+      "crew_size_dice": [
+        3,
+        1
+      ],
+      "shuffled_eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n"
+        ]
+      ],
+      "crew_values": [
+        200,
+        99
+      ]
+    },
+    "expected": {
+      "unresolved": "insufficient_eligible_cards",
+      "requested_sizes": [
+        7,
+        5
+      ]
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 1,
+      "placed_sides": [],
+      "remaining": [
+        5,
+        7
+      ],
+      "proposed_side": 1,
+      "distances_to_placed": []
+    },
+    "expected": {
+      "permitted": true,
+      "next_side": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 1,
+      "placed_sides": [
+        1
+      ],
+      "remaining": [
+        5,
+        6
+      ],
+      "proposed_side": 1,
+      "distances_to_placed": [
+        6
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "next_side": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 1,
+      "placed_sides": [
+        1,
+        0
+      ],
+      "remaining": [
+        4,
+        6
+      ],
+      "proposed_side": 1,
+      "distances_to_placed": [
+        6,
+        5.99
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "next_side": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 1,
+      "placed_sides": [
+        1,
+        0
+      ],
+      "remaining": [
+        0,
+        6
+      ],
+      "proposed_side": 1,
+      "distances_to_placed": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "next_side": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 1,
+      "placed_sides": [
+        1,
+        0,
+        1
+      ],
+      "remaining": [
+        0,
+        5
+      ],
+      "proposed_side": 1,
+      "distances_to_placed": [
+        null,
+        6,
+        7
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "next_side": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_unit",
+    "inputs": {
+      "first_side": 0,
+      "placed_sides": [],
+      "remaining": [
+        0,
+        0
+      ],
+      "proposed_side": 0,
+      "distances_to_placed": []
+    },
+    "expected": {
+      "complete": true
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_bystander",
+    "inputs": {
+      "population_die": 1,
+      "already_placed": 0,
+      "edge_distance": 6,
+      "referee": false,
+      "first_placer": null
+    },
+    "expected": {
+      "permitted": true,
+      "placer": null,
+      "population": 7
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_bystander",
+    "inputs": {
+      "population_die": 6,
+      "already_placed": 1,
+      "edge_distance": 5.99,
+      "referee": false,
+      "first_placer": 1
+    },
+    "expected": {
+      "permitted": false,
+      "placer": 0,
+      "population": 12
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_bystander",
+    "inputs": {
+      "population_die": 6,
+      "already_placed": 2,
+      "edge_distance": 7,
+      "referee": false,
+      "first_placer": 1
+    },
+    "expected": {
+      "permitted": true,
+      "placer": 1,
+      "population": 12
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_bystander",
+    "inputs": {
+      "population_die": 3,
+      "already_placed": 1,
+      "edge_distance": 0,
+      "referee": true,
+      "first_placer": null
+    },
+    "expected": {
+      "permitted": true,
+      "placer": "referee",
+      "population": 9
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_deploy_bystander",
+    "inputs": {
+      "population_die": 1,
+      "already_placed": 7,
+      "edge_distance": 0,
+      "referee": false,
+      "first_placer": null
+    },
+    "expected": {
+      "complete": true,
+      "population": 7
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_extra_side",
+    "inputs": {
+      "referee": true,
+      "round_number": 3,
+      "elects": true
+    },
+    "expected": {
+      "introduce_optional_side": true
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_extra_side",
+    "inputs": {
+      "referee": false,
+      "round_number": 3,
+      "elects": true
+    },
+    "expected": {
+      "introduce_optional_side": false
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_extra_side",
+    "inputs": {
+      "referee": true,
+      "round_number": 3,
+      "elects": false
+    },
+    "expected": {
+      "introduce_optional_side": false
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_extra_side",
+    "inputs": {
+      "referee": true,
+      "round_number": 2,
+      "elects": true
+    },
+    "expected": {
+      "introduce_optional_side": false
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_extra_side",
+    "inputs": {
+      "referee": true,
+      "round_number": 4,
+      "elects": true
+    },
+    "expected": {
+      "introduce_optional_side": false
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_profile",
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 5,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 4,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 8,
+        "t.resolve": 9,
+        "t.reasoning": 9
+      },
+      "ordinary_unit_activation": false
+    },
+    "pages": [
+      266,
+      347,
+      406
+    ]
+  },
+  {
+    "rule": "m.crowd_damage",
+    "inputs": {
+      "reserve_before": 1,
+      "reserve_loss": 0
+    },
+    "expected": {
+      "reserve_after": 1,
+      "removed": false,
+      "injury_dice": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_damage",
+    "inputs": {
+      "reserve_before": 1,
+      "reserve_loss": 1
+    },
+    "expected": {
+      "reserve_after": 0,
+      "removed": true,
+      "injury_dice": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_damage",
+    "inputs": {
+      "reserve_before": 1,
+      "reserve_loss": 3
+    },
+    "expected": {
+      "reserve_after": 0,
+      "removed": true,
+      "injury_dice": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_triggers",
+    "inputs": {
+      "action_resolved": true,
+      "bystanders": {
+        "a": {
+          "ranged_action": 12,
+          "area_marker_after_scatter": 5
+        },
+        "b": {
+          "ranged_action": 12.01,
+          "ranged_hit_on_unit_or_bystander": 6
+        },
+        "c": {
+          "contact_action": 6.01,
+          "area_marker_after_scatter": 6.01
+        },
+        "d": {
+          "area_marker_after_scatter": 6
+        },
+        "e": {
+          "contact_action": 6
+        },
+        "f": {
+          "ranged_action": null
+        }
+      }
+    },
+    "expected": {
+      "reacting": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_triggers",
+    "inputs": {
+      "action_resolved": false,
+      "bystanders": {
+        "a": {
+          "ranged_action": 12,
+          "area_marker_after_scatter": 5
+        },
+        "b": {
+          "ranged_action": 12.01,
+          "ranged_hit_on_unit_or_bystander": 6
+        },
+        "c": {
+          "contact_action": 6.01,
+          "area_marker_after_scatter": 6.01
+        },
+        "d": {
+          "area_marker_after_scatter": 6
+        },
+        "e": {
+          "contact_action": 6
+        },
+        "f": {
+          "ranged_action": null
+        }
+      }
+    },
+    "expected": {
+      "reacting": []
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 1,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "ranged_action",
+      "target": "near",
+      "ranged_actions": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 2,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "ranged_action",
+      "target": "near",
+      "ranged_actions": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 3,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "hold"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 4,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "hold"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 5,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "panic"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 6,
+      "candidate_distances": {
+        "actor": 12,
+        "near": 2
+      }
+    },
+    "expected": {
+      "reaction": "panic"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "referee": true,
+      "chosen": "panic"
+    },
+    "expected": {
+      "reaction": "panic"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "referee": true,
+      "chosen": "ranged_action",
+      "candidate_distances": {
+        "a": 4,
+        "b": 4
+      }
+    },
+    "expected": {
+      "reaction": "ranged_action",
+      "nearest_candidates": [
+        "a",
+        "b"
+      ],
+      "unresolved": "equal_nearest"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_reaction",
+    "inputs": {
+      "die": 1,
+      "candidate_distances": {}
+    },
+    "expected": {
+      "reaction": "ranged_action",
+      "nearest_candidates": [],
+      "unresolved": "no_measurable_target"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_drift",
+    "inputs": {
+      "scatter_face": "hit",
+      "arrow_direction": null,
+      "chosen_direction": "north",
+      "movement": 5,
+      "terrain_contact_at": null,
+      "other_unit_boundary_at": null
+    },
+    "expected": {
+      "direction": "north",
+      "inches": 5
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_drift",
+    "inputs": {
+      "scatter_face": "arrow",
+      "arrow_direction": "east",
+      "chosen_direction": null,
+      "movement": 5,
+      "terrain_contact_at": 3,
+      "other_unit_boundary_at": 4
+    },
+    "expected": {
+      "direction": "east",
+      "inches": 3
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_drift",
+    "inputs": {
+      "scatter_face": "hit",
+      "arrow_direction": null,
+      "chosen_direction": "south",
+      "movement": 5,
+      "terrain_contact_at": 4,
+      "other_unit_boundary_at": 2
+    },
+    "expected": {
+      "direction": "south",
+      "inches": 2
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_drift",
+    "inputs": {
+      "scatter_face": "arrow",
+      "arrow_direction": "west",
+      "chosen_direction": null,
+      "movement": 5,
+      "terrain_contact_at": 0,
+      "other_unit_boundary_at": null
+    },
+    "expected": {
+      "direction": "west",
+      "inches": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "status": "ongoing"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "status": "ongoing"
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      347
+    ]
+  },
+  {
+    "rule": "m.crowd_liability",
+    "inputs": {
+      "balance": 20,
+      "price_die": 2,
+      "elects_to_pay": true,
+      "penalty_die": null
+    },
+    "expected": {
+      "paid": 20,
+      "balance": 0,
+      "standing_delta": 0
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_liability",
+    "inputs": {
+      "balance": 29,
+      "price_die": 3,
+      "elects_to_pay": true,
+      "penalty_die": 2
+    },
+    "expected": {
+      "paid": 0,
+      "balance": 29,
+      "standing_delta": -2
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_liability",
+    "inputs": {
+      "balance": 40,
+      "price_die": 1,
+      "elects_to_pay": false,
+      "penalty_die": 3
+    },
+    "expected": {
+      "paid": 0,
+      "balance": 40,
+      "standing_delta": -3
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_liability",
+    "inputs": {
+      "balance": 0,
+      "price_die": 1,
+      "elects_to_pay": false,
+      "penalty_die": 1
+    },
+    "expected": {
+      "paid": 0,
+      "balance": 0,
+      "standing_delta": -1
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_experience",
+    "inputs": {
+      "participated": true,
+      "victorious_side": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "experience": 3
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_experience",
+    "inputs": {
+      "participated": true,
+      "victorious_side": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_experience",
+    "inputs": {
+      "participated": true,
+      "victorious_side": false,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_experience",
+    "inputs": {
+      "participated": false,
+      "victorious_side": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": []
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_experience",
+    "inputs": {
+      "participated": true,
+      "victorious_side": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_standing",
+    "inputs": {
+      "participated": true,
+      "only_side_present": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "c",
+        "d"
+      ],
+      "die": 1
+    },
+    "expected": {
+      "standing_delta": 3
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_standing",
+    "inputs": {
+      "participated": true,
+      "only_side_present": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": [],
+      "die": 3
+    },
+    "expected": {
+      "standing_delta": 5
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_standing",
+    "inputs": {
+      "participated": true,
+      "only_side_present": true,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panicked": [
+        "d",
+        "e"
+      ],
+      "die": null
+    },
+    "expected": {
+      "standing_delta": 1
+    },
+    "pages": [
+      348
+    ]
+  },
+  {
+    "rule": "m.crowd_standing",
+    "inputs": {
+      "participated": true,
+      "only_side_present": false,
+      "population": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "removed": [],
+      "panicked": [],
+      "die": null
+    },
+    "expected": {
+      "standing_delta": 1
+    },
+    "pages": [
+      348
+    ]
+  }
+]

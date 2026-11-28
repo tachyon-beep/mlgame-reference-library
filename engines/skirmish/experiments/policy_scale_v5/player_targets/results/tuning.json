@@ -1,0 +1,474 @@
+{
+  "rookie": {
+    "0": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "589c96c751dc52d522d24216374b419ec47add382a2d3dc065b336302c756fa3",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "rookie"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+          "checkpoint_sha256": "36f20bbb3281530561a890756f6482545bbb6167042f9779d883bac115b14173",
+          "file": "veteran-0.00.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 22,
+          "draws": 215,
+          "losses": 19,
+          "outright_win_rate": 0.0859375
+        },
+        "east": {
+          "games": 256,
+          "wins": 13,
+          "draws": 218,
+          "losses": 25,
+          "outright_win_rate": 0.05078125
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 35,
+        "draws": 433,
+        "losses": 44,
+        "outright_win_rate": 0.068359375
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.0,
+        "upper": 0.15324071973378872,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "outside",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "34f78a64293e26a8ad865000e23d116dc5319cecf829ee9cdebd073ed2dec845",
+        "winner": null,
+        "rounds": 18,
+        "reason": "round_limit",
+        "decisions": 116,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=34f78a64293e26a8ad865000e23d116dc5319cecf829ee9cdebd073ed2dec845"
+      }
+    },
+    "18": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "589c96c751dc52d522d24216374b419ec47add382a2d3dc065b336302c756fa3",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "rookie"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "c8a90771858f01e1e37c3d3f43acef161b2f66db38d7200dcfc4535155298dbe",
+          "checkpoint_sha256": "5c27f58c99a77f4e3fec3c17de052d8101f8d7a571b1c04cb3156e2efc4520a7",
+          "file": "veteran-0.18.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 53,
+          "draws": 190,
+          "losses": 13,
+          "outright_win_rate": 0.20703125
+        },
+        "east": {
+          "games": 256,
+          "wins": 63,
+          "draws": 181,
+          "losses": 12,
+          "outright_win_rate": 0.24609375
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 116,
+        "draws": 371,
+        "losses": 25,
+        "outright_win_rate": 0.2265625
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.14168115526621128,
+        "upper": 0.3114438447337887,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "inconclusive",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "7d28d9fde3514b43826daef8b2d999ce9e5cc7ef0c335c548f5a7448f080875d",
+        "winner": "opponent",
+        "rounds": 7,
+        "reason": "elimination",
+        "decisions": 46,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=7d28d9fde3514b43826daef8b2d999ce9e5cc7ef0c335c548f5a7448f080875d"
+      }
+    },
+    "35": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "589c96c751dc52d522d24216374b419ec47add382a2d3dc065b336302c756fa3",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "rookie"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+          "checkpoint_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+          "file": "veteran-0.35.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 83,
+          "draws": 156,
+          "losses": 17,
+          "outright_win_rate": 0.32421875
+        },
+        "east": {
+          "games": 256,
+          "wins": 101,
+          "draws": 148,
+          "losses": 7,
+          "outright_win_rate": 0.39453125
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 184,
+        "draws": 304,
+        "losses": 24,
+        "outright_win_rate": 0.359375
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.2744936552662113,
+        "upper": 0.4442563447337887,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "inconclusive",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "fdd214b3789f61a7786d969615444c4cd761b22831dde15f38799beeeebe4c6b",
+        "winner": "opponent",
+        "rounds": 17,
+        "reason": "elimination",
+        "decisions": 100,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=fdd214b3789f61a7786d969615444c4cd761b22831dde15f38799beeeebe4c6b"
+      }
+    }
+  },
+  "veteran": {
+    "35": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "veteran"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+          "checkpoint_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+          "file": "veteran-0.35.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 12,
+          "draws": 133,
+          "losses": 111,
+          "outright_win_rate": 0.046875
+        },
+        "east": {
+          "games": 256,
+          "wins": 34,
+          "draws": 142,
+          "losses": 80,
+          "outright_win_rate": 0.1328125
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 46,
+        "draws": 275,
+        "losses": 191,
+        "outright_win_rate": 0.08984375
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.004962405266211278,
+        "upper": 0.17472509473378872,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "outside",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "ed422beaba50e083e92ea474cc4ffc4d9071bcaab8f51899609466ae5671013c",
+        "winner": null,
+        "rounds": 18,
+        "reason": "round_limit",
+        "decisions": 107,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=ed422beaba50e083e92ea474cc4ffc4d9071bcaab8f51899609466ae5671013c"
+      }
+    },
+    "68": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "veteran"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "1550519f7ff5e9fb23f317763aecd41ca19f19284517a5003583f04bf2a77d4a",
+          "checkpoint_sha256": "c5101c3d2e098e8868de8bd47be783eccff60cd0ffbeccc2c473049e58509763",
+          "file": "veteran-0.68.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 34,
+          "draws": 143,
+          "losses": 79,
+          "outright_win_rate": 0.1328125
+        },
+        "east": {
+          "games": 256,
+          "wins": 47,
+          "draws": 161,
+          "losses": 48,
+          "outright_win_rate": 0.18359375
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 81,
+        "draws": 304,
+        "losses": 127,
+        "outright_win_rate": 0.158203125
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.07332178026621128,
+        "upper": 0.24308446973378872,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "inconclusive",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "6c5ce070d8eb3b652a698ed40d82c395b84fe96373b9a79b831e721641c27e62",
+        "winner": "opponent",
+        "rounds": 15,
+        "reason": "elimination",
+        "decisions": 102,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=6c5ce070d8eb3b652a698ed40d82c395b84fe96373b9a79b831e721641c27e62"
+      }
+    },
+    "100": {
+      "format": "underhive-calibration-v1",
+      "arena": "demo",
+      "rules_version": 5,
+      "lineup": "tiers",
+      "opponent": "Target",
+      "policies": {
+        "reference": {
+          "id": "reference",
+          "label": "Reference",
+          "type": "linear",
+          "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+          "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+          "file": "policies.json",
+          "key": "veteran"
+        },
+        "Target": {
+          "id": "Target",
+          "label": "Target",
+          "type": "linear",
+          "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+          "checkpoint_sha256": "5b8f1d4d4ed659f6217d3a04d5c1274bca74e444380d93f9cdb021a9f5c71eb7",
+          "file": "veteran-1.00.json",
+          "key": "veteran"
+        }
+      },
+      "first_seed": 901470000,
+      "last_seed": 901470255,
+      "seed_count": 256,
+      "by_reference_seat": {
+        "west": {
+          "games": 256,
+          "wins": 41,
+          "draws": 162,
+          "losses": 53,
+          "outright_win_rate": 0.16015625
+        },
+        "east": {
+          "games": 256,
+          "wins": 53,
+          "draws": 162,
+          "losses": 41,
+          "outright_win_rate": 0.20703125
+        }
+      },
+      "pooled": {
+        "games": 512,
+        "wins": 94,
+        "draws": 324,
+        "losses": 94,
+        "outright_win_rate": 0.18359375
+      },
+      "interval": {
+        "method": "Two-sided Hoeffding, both deployments in one independent seed block",
+        "confidence": 0.95,
+        "seed_blocks": 256,
+        "lower": 0.09871240526621128,
+        "upper": 0.2684750947337887,
+        "assumptions": "Fixed checkpoints, band and sample size chosen before examining outcomes; fresh seeds treated as independent draws."
+      },
+      "target_band": {
+        "lower": 0.21,
+        "upper": 0.29,
+        "status": "inconclusive",
+        "confirmed": false
+      },
+      "example": {
+        "opponent": "Target",
+        "seed": 901470000,
+        "reference_side": 0,
+        "series_identity": "c2ab9ceb2654cdd8cfa8c7ae920d597db8d484f8a59ab3d5516fcb9e9d9ad9ee",
+        "winner": "opponent",
+        "rounds": 18,
+        "reason": "elimination",
+        "decisions": 107,
+        "viewer_path": "/?opponent=Target&seed=901470000&reference_side=0&series_identity=c2ab9ceb2654cdd8cfa8c7ae920d597db8d484f8a59ab3d5516fcb9e9d9ad9ee"
+      }
+    }
+  }
+}

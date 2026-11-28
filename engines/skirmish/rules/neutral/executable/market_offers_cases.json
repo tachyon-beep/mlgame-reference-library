@@ -1,0 +1,5904 @@
+[
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 1,
+      "item": "automatic_rifle",
+      "category": "basic",
+      "quoted_price": 15,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_burst_options",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 55,
+      "class": "rare",
+      "score": 8,
+      "row": 2,
+      "item": "bolt_rifle",
+      "category": "basic",
+      "quoted_price": 55,
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_long_high_damage_options",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 7,
+      "row": 3,
+      "item": "close_scatter_kit",
+      "category": "basic",
+      "quoted_price": 70,
+      "effective_score": 7,
+      "profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "included_modes": [
+        "repeating displacement",
+        "variable wound template"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 8,
+      "row": 4,
+      "item": "close_scatter_ignition",
+      "category": "basic",
+      "quoted_price": 30,
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "burning"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 5,
+      "item": "light_rifle",
+      "category": "basic",
+      "quoted_price": 15,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_easy_supply",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 6,
+      "item": "salvaged_automatic_rifle",
+      "category": "basic",
+      "quoted_price": 10,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_reduced_supply_burst",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 7,
+      "item": "short_scattergun",
+      "category": "basic",
+      "quoted_price": 15,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_compact_multi_hit",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 30,
+      "class": "common",
+      "score": null,
+      "row": 8,
+      "item": "scattergun_kit",
+      "category": "basic",
+      "quoted_price": 30,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_mixed_spread_supply",
+      "included_modes": [
+        "solid",
+        "spread"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 9,
+      "row": 9,
+      "item": "scatter_tracking",
+      "category": "basic",
+      "quoted_price": 20,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "long-band displacement"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 8,
+      "row": 10,
+      "item": "scatter_ignition",
+      "category": "basic",
+      "quoted_price": 15,
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "burning damage"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 11,
+      "item": "thrown_blades",
+      "category": "basic",
+      "quoted_price": 10,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_strength_scaled_direct_injury",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 12,
+      "item": "automatic_sidearm",
+      "category": "sidearm",
+      "quoted_price": 10,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_burst",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 10,
+      "class": "rare",
+      "score": 8,
+      "row": 13,
+      "item": "sidearm_fragment_load",
+      "category": "sidearm",
+      "quoted_price": 10,
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "penetration"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 10,
+      "class": "rare",
+      "score": 8,
+      "row": 14,
+      "item": "sidearm_stopping_load",
+      "category": "sidearm",
+      "quoted_price": 10,
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 8,
+      "row": 15,
+      "item": "bolt_sidearm",
+      "category": "sidearm",
+      "quoted_price": 45,
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_high_damage",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 65,
+      "class": "rare",
+      "score": 10,
+      "row": 16,
+      "item": "paired_auto_flame",
+      "category": "sidearm",
+      "quoted_price": 65,
+      "effective_score": 10,
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary repeating",
+        "secondary template"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 10,
+      "row": 17,
+      "item": "paired_auto_plasma",
+      "category": "sidearm",
+      "quoted_price": 50,
+      "effective_score": 10,
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary repeating",
+        "secondary high strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 110,
+      "class": "rare",
+      "score": 11,
+      "row": 18,
+      "item": "paired_bolt_flame",
+      "category": "sidearm",
+      "quoted_price": 110,
+      "effective_score": 11,
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary high damage",
+        "secondary template"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 80,
+      "class": "rare",
+      "score": 11,
+      "row": 19,
+      "item": "paired_bolt_plasma",
+      "category": "sidearm",
+      "quoted_price": 80,
+      "effective_score": 11,
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary high damage",
+        "secondary high strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 20,
+      "item": "paired_light_plasma",
+      "category": "sidearm",
+      "quoted_price": 40,
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary plentiful",
+        "secondary high strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 75,
+      "class": "rare",
+      "score": 8,
+      "row": 21,
+      "item": "flame_sidearm",
+      "category": "sidearm",
+      "quoted_price": 75,
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_burning",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 22,
+      "item": "light_sidearm",
+      "category": "sidearm",
+      "quoted_price": 10,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_supply",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 9,
+      "row": 23,
+      "item": "toxin_sidearm",
+      "category": "sidearm",
+      "quoted_price": 30,
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_injection",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 9,
+      "row": 24,
+      "item": "plasma_sidearm",
+      "category": "sidearm",
+      "quoted_price": 50,
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_sidearm_variable_output",
+      "included_modes": [
+        "lower output",
+        "higher output"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 5,
+      "class": "common",
+      "score": null,
+      "row": 25,
+      "item": "salvaged_auto_sidearm",
+      "category": "sidearm",
+      "quoted_price": 5,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_sidearm_reduced_supply_burst",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 5,
+      "class": "common",
+      "score": null,
+      "row": 26,
+      "item": "light_slug_sidearm",
+      "category": "sidearm",
+      "quoted_price": 5,
+      "effective_score": null,
+      "profile": "m.profile_catalogue_sidearm_variable_strength",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 27
+    },
+    "expected": {
+      "price": 5,
+      "class": "rare",
+      "score": 7,
+      "row": 27,
+      "item": "expanding_slug",
+      "category": "sidearm",
+      "quoted_price": 5,
+      "effective_score": 7,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "unlocks_modes": [
+        "increased strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_225",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "row": 28
+    },
+    "expected": {
+      "price": 90,
+      "class": "rare",
+      "score": 9,
+      "row": 28,
+      "item": "restraint_sidearm",
+      "category": "sidearm",
+      "quoted_price": 90,
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_sidearm_silent_binding",
+      "included_modes": [
+        "standard"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 110,
+      "class": "rare",
+      "score": 9,
+      "row": 1,
+      "item": "heavy_tether",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 110,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 160,
+      "class": "rare",
+      "score": 10,
+      "row": 2,
+      "item": "heavy_bolt",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 160,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 195,
+      "class": "rare",
+      "score": 10,
+      "row": 3,
+      "item": "heavy_flame",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 195,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 130,
+      "class": "rare",
+      "score": 7,
+      "row": 4,
+      "item": "heavy_automatic",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 130,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 155,
+      "class": "rare",
+      "score": 10,
+      "row": 5,
+      "item": "heavy_light",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 155,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 125,
+      "class": "rare",
+      "score": 9,
+      "roster_rarity": {
+        "roster_105": 8
+      },
+      "row": 6,
+      "item": "excavation_beam",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 125,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 165,
+      "class": "rare",
+      "score": 10,
+      "row": 7,
+      "item": "guided_launcher_kit",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 165,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 180,
+      "class": "rare",
+      "score": 11,
+      "row": 8,
+      "item": "heavy_heat",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 180,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 130,
+      "class": "rare",
+      "score": 11,
+      "row": 9,
+      "item": "heavy_plasma",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 130,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 140,
+      "class": "rare",
+      "score": 10,
+      "row": 10,
+      "item": "heavy_seismic",
+      "category": "heavy",
+      "weapon_slots": 2,
+      "quoted_price": 140,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 110,
+      "class": "rare",
+      "score": 10,
+      "row": 11,
+      "item": "paired_auto_flame_rifle",
+      "category": "special",
+      "quoted_price": 110,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 7,
+      "row": 12,
+      "item": "paired_auto_fragment_launcher",
+      "category": "special",
+      "quoted_price": 30,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 180,
+      "class": "rare",
+      "score": 8,
+      "row": 13,
+      "item": "paired_bolt_flame_rifle",
+      "category": "special",
+      "quoted_price": 180,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 170,
+      "class": "rare",
+      "score": 12,
+      "row": 14,
+      "item": "paired_bolt_heat",
+      "category": "special",
+      "quoted_price": 170,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 90,
+      "class": "rare",
+      "score": 10,
+      "row": 15,
+      "item": "paired_bolt_toxin",
+      "category": "special",
+      "quoted_price": 90,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 115,
+      "class": "rare",
+      "score": 10,
+      "row": 16,
+      "item": "paired_bolt_plasma_rifle",
+      "category": "special",
+      "quoted_price": 115,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 140,
+      "class": "rare",
+      "score": 7,
+      "row": 17,
+      "item": "flame_projector",
+      "category": "special",
+      "quoted_price": 140,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 120,
+      "class": "rare",
+      "score": 11,
+      "row": 18,
+      "item": "gravity_projector",
+      "category": "special",
+      "quoted_price": 120,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 7,
+      "row": 19,
+      "item": "launcher_vegetation",
+      "category": "special",
+      "single_use_in_paired_launcher": true,
+      "quoted_price": 40,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 30,
+      "class": "common",
+      "score": null,
+      "row": 20,
+      "item": "launcher_signal",
+      "category": "special",
+      "single_use_in_paired_launcher": true,
+      "quoted_price": 30,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 65,
+      "class": "rare",
+      "score": 8,
+      "row": 21,
+      "item": "launcher_kit",
+      "category": "special",
+      "quoted_price": 65,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 22,
+      "item": "launcher_choking",
+      "category": "special",
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 23,
+      "item": "launcher_blinding",
+      "category": "special",
+      "quoted_price": 15,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 12,
+      "row": 24,
+      "item": "launcher_plasma",
+      "category": "special",
+      "quoted_price": 100,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 10,
+      "row": 25,
+      "item": "launcher_fear",
+      "category": "special",
+      "quoted_price": 45,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 26,
+      "item": "launcher_smoke",
+      "category": "special",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 27
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 27,
+      "item": "precision_light",
+      "category": "special",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 28
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 7,
+      "row": 28,
+      "item": "precision_rifle",
+      "category": "special",
+      "quoted_price": 30,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 29
+    },
+    "expected": {
+      "price": 135,
+      "class": "rare",
+      "score": 11,
+      "row": 29,
+      "item": "heat_rifle",
+      "category": "special",
+      "quoted_price": 135,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 30
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 9,
+      "row": 30,
+      "item": "toxin_rifle",
+      "category": "special",
+      "quoted_price": 40,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 31
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 9,
+      "row": 31,
+      "item": "plasma_rifle",
+      "category": "special",
+      "quoted_price": 100,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 32
+    },
+    "expected": {
+      "price": 125,
+      "class": "rare",
+      "score": 9,
+      "row": 32,
+      "item": "restraint_projector",
+      "category": "special",
+      "quoted_price": 125,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 33
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 7,
+      "row": 33,
+      "item": "thrown_vegetation",
+      "category": "thrown",
+      "quoted_price": 30,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 34
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 8,
+      "row": 34,
+      "item": "thrown_blast",
+      "category": "thrown",
+      "quoted_price": 35,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 35
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 9,
+      "row": 35,
+      "item": "thrown_choking",
+      "category": "thrown",
+      "quoted_price": 50,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 36
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 12,
+      "row": 36,
+      "item": "thrown_demolition",
+      "category": "thrown",
+      "quoted_price": 50,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 37
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 37,
+      "item": "thrown_signal",
+      "category": "thrown",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 38
+    },
+    "expected": {
+      "price": 30,
+      "class": "common",
+      "score": null,
+      "row": 38,
+      "item": "thrown_fragment",
+      "category": "thrown",
+      "quoted_price": 30,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 39
+    },
+    "expected": {
+      "price": 40,
+      "class": "common",
+      "score": null,
+      "row": 39,
+      "item": "thrown_adhesive",
+      "category": "thrown",
+      "quoted_price": 40,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 40
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 7,
+      "row": 40,
+      "item": "thrown_ignition",
+      "category": "thrown",
+      "quoted_price": 40,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 41
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 8,
+      "row": 41,
+      "item": "thrown_penetrator",
+      "category": "thrown",
+      "quoted_price": 45,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 42
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 11,
+      "row": 42,
+      "item": "thrown_heat",
+      "category": "thrown",
+      "quoted_price": 60,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 43
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 43,
+      "item": "thrown_blinding",
+      "category": "thrown",
+      "quoted_price": 15,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 44
+    },
+    "expected": {
+      "price": 90,
+      "class": "rare",
+      "score": 10,
+      "row": 44,
+      "item": "thrown_plasma",
+      "category": "thrown",
+      "quoted_price": 90,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 45
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 10,
+      "row": 45,
+      "item": "thrown_fear",
+      "category": "thrown",
+      "quoted_price": 45,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 46
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 46,
+      "item": "thrown_smoke",
+      "category": "thrown",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 47
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 8,
+      "row": 47,
+      "item": "thrown_stun",
+      "category": "thrown",
+      "quoted_price": 15,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 48
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 8,
+      "row": 48,
+      "item": "muzzle_cover",
+      "category": "accessory",
+      "compatible_with": [
+        "sidearm",
+        "basic"
+      ],
+      "quoted_price": 20,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 49
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 49,
+      "item": "boosted_light_cell",
+      "category": "accessory",
+      "compatible_with": [
+        "compatible_light_weapon"
+      ],
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 50
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 50,
+      "item": "thermal_optic",
+      "category": "accessory",
+      "exclusive_optic": true,
+      "compatible_with": [
+        "any_ranged"
+      ],
+      "quoted_price": 40,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 51
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 51,
+      "item": "aiming_projector",
+      "category": "accessory",
+      "compatible_with": [
+        "sidearm",
+        "basic",
+        "special"
+      ],
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 52
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 52,
+      "item": "stationary_optic",
+      "category": "accessory",
+      "exclusive_optic": true,
+      "compatible_with": [
+        "basic",
+        "special",
+        "heavy"
+      ],
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 53
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 10,
+      "row": 53,
+      "item": "heavy_support",
+      "category": "accessory",
+      "compatible_with": [
+        "heavy"
+      ],
+      "quoted_price": 60,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_226",
+    "pages": [
+      226
+    ],
+    "inputs": {
+      "row": 54
+    },
+    "expected": {
+      "price": 25,
+      "class": "common",
+      "score": null,
+      "row": 54,
+      "item": "distance_optic",
+      "category": "accessory",
+      "exclusive_optic": true,
+      "compatible_with": [
+        "sidearm",
+        "basic",
+        "special"
+      ],
+      "quoted_price": 25,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 1,
+      "item": "auto_vegetation",
+      "category": "ammunition",
+      "compatible_with": [
+        "automatic_rifle_or_sidearm_including_salvaged",
+        "heavy_automatic",
+        "paired_automatic_component"
+      ],
+      "quoted_price": 15,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 10,
+      "class": "rare",
+      "score": 8,
+      "row": 2,
+      "item": "auto_luminous",
+      "category": "ammunition",
+      "compatible_with": [
+        "automatic_rifle_or_sidearm_including_salvaged",
+        "heavy_automatic",
+        "paired_automatic_component"
+      ],
+      "quoted_price": 10,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 9,
+      "row": 3,
+      "item": "auto_radiation",
+      "category": "ammunition",
+      "compatible_with": [
+        "automatic_rifle_or_sidearm_including_salvaged",
+        "heavy_automatic",
+        "paired_automatic_component"
+      ],
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 4,
+      "item": "scatter_vegetation",
+      "category": "ammunition",
+      "compatible_with": [
+        "standard_close_or_short_scattergun"
+      ],
+      "quoted_price": 15,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 10,
+      "class": "rare",
+      "score": 8,
+      "row": 5,
+      "item": "scatter_luminous",
+      "category": "ammunition",
+      "compatible_with": [
+        "standard_close_or_short_scattergun"
+      ],
+      "quoted_price": 10,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 9,
+      "row": 6,
+      "item": "scatter_radiation",
+      "category": "ammunition",
+      "compatible_with": [
+        "standard_close_or_short_scattergun"
+      ],
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 7,
+      "item": "bolt_adhesive",
+      "category": "ammunition",
+      "compatible_with": [
+        "bolt_rifle",
+        "bolt_sidearm",
+        "heavy_bolt",
+        "paired_bolt_component"
+      ],
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 80,
+      "class": "rare",
+      "score": 10,
+      "row": 8,
+      "item": "light_rigid_armour",
+      "category": "armour",
+      "quoted_price": 80,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 11,
+      "row": 9,
+      "item": "heavy_rigid_armour",
+      "category": "armour",
+      "quoted_price": 100,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 10,
+      "item": "fragment_armour",
+      "category": "armour",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 10,
+      "row": 11,
+      "item": "hardened_fragment",
+      "category": "armour",
+      "quoted_price": 20,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 8,
+      "row": 12,
+      "item": "layered_fragment",
+      "category": "armour",
+      "quoted_price": 20,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 11,
+      "row": 13,
+      "item": "hardened_layered_fragment",
+      "category": "armour",
+      "quoted_price": 35,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 10,
+      "class": "rare",
+      "score": 10,
+      "row": 14,
+      "item": "hazard_suit",
+      "category": "armour",
+      "quoted_price": 10,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 15,
+      "item": "mesh_protection",
+      "category": "armour",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 11,
+      "row": 16,
+      "item": "flash_field",
+      "category": "field",
+      "quoted_price": 60,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 12,
+      "row": 17,
+      "item": "displacement_field",
+      "category": "field",
+      "quoted_price": 70,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 10,
+      "row": 18,
+      "item": "deflection_field",
+      "category": "field",
+      "quoted_price": 50,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 19,
+      "item": "axe",
+      "category": "contact",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 20,
+      "item": "carving_sword",
+      "category": "contact",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 7,
+      "row": 21,
+      "item": "motor_cleaver",
+      "category": "contact",
+      "quoted_price": 45,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 25,
+      "class": "common",
+      "score": null,
+      "row": 22,
+      "item": "short_cleaver",
+      "category": "contact",
+      "quoted_price": 25,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 7,
+      "row": 23,
+      "item": "motor_polearm",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 60,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 9,
+      "row": 24,
+      "item": "motor_axe",
+      "category": "contact",
+      "quoted_price": 30,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 8,
+      "row": 25,
+      "item": "motor_sword",
+      "category": "contact",
+      "quoted_price": 25,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 10,
+      "row": 26,
+      "item": "wearable_beam",
+      "category": "contact",
+      "quoted_price": 25,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 27
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 27,
+      "item": "fighting_blade",
+      "category": "contact",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 28
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 28,
+      "item": "hooked_blade",
+      "category": "contact",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 29
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 29,
+      "item": "flail",
+      "category": "contact",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 30
+    },
+    "expected": {
+      "price": 80,
+      "class": "rare",
+      "score": 7,
+      "row": 30,
+      "item": "heavy_motor_cleaver",
+      "category": "contact",
+      "quoted_price": 80,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 31
+    },
+    "expected": {
+      "price": 135,
+      "class": "rare",
+      "score": 9,
+      "roster_rarity": {
+        "roster_105": 8,
+        "roster_103": 8
+      },
+      "row": 31,
+      "item": "industrial_shear",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 135,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 32
+    },
+    "expected": {
+      "price": 90,
+      "class": "rare",
+      "score": 9,
+      "row": 32,
+      "item": "industrial_drill",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 90,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 33
+    },
+    "expected": {
+      "price": 120,
+      "class": "rare",
+      "score": 9,
+      "row": 33,
+      "item": "industrial_saw",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 120,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 34
+    },
+    "expected": {
+      "price": 85,
+      "class": "rare",
+      "score": 10,
+      "row": 34,
+      "item": "beam_cutter",
+      "category": "contact",
+      "quoted_price": 85,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 35
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 35,
+      "item": "club",
+      "category": "contact",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 36
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 8,
+      "row": 36,
+      "item": "energized_axe",
+      "category": "contact",
+      "quoted_price": 35,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 37
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 8,
+      "row": 37,
+      "item": "energized_hammer",
+      "category": "contact",
+      "quoted_price": 45,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 38
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 9,
+      "row": 38,
+      "item": "energized_knife",
+      "category": "contact",
+      "quoted_price": 25,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 39
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 8,
+      "row": 39,
+      "item": "energized_maul",
+      "category": "contact",
+      "quoted_price": 30,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 40
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 40,
+      "item": "energized_pick",
+      "category": "contact",
+      "quoted_price": 40,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 41
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 9,
+      "row": 41,
+      "item": "energized_sword",
+      "category": "contact",
+      "quoted_price": 50,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 42
+    },
+    "expected": {
+      "price": 55,
+      "class": "rare",
+      "score": 9,
+      "row": 42,
+      "item": "rotary_saw",
+      "category": "contact",
+      "quoted_price": 55,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 43
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 10,
+      "row": 43,
+      "item": "powered_claw",
+      "category": "contact",
+      "quoted_price": 35,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 44
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 8,
+      "row": 44,
+      "item": "electrical_baton",
+      "category": "contact",
+      "quoted_price": 30,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 45
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 9,
+      "row": 45,
+      "item": "electrical_staff",
+      "category": "contact",
+      "quoted_price": 25,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 46
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 9,
+      "row": 46,
+      "item": "toxin_knife",
+      "category": "contact",
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 47
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 47,
+      "item": "toxin_sword",
+      "category": "contact",
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 48
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 6,
+      "row": 48,
+      "item": "sword",
+      "category": "contact",
+      "quoted_price": 20,
+      "effective_score": 6
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 49
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 11,
+      "row": 49,
+      "item": "impact_hammer",
+      "category": "contact",
+      "quoted_price": 70,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 50
+    },
+    "expected": {
+      "price": 25,
+      "class": "common",
+      "score": null,
+      "row": 50,
+      "item": "long_axe",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 25,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_227",
+    "pages": [
+      227
+    ],
+    "inputs": {
+      "row": 51
+    },
+    "expected": {
+      "price": 35,
+      "class": "common",
+      "score": null,
+      "row": 51,
+      "item": "long_hammer",
+      "category": "contact",
+      "weapon_slots": 2,
+      "quoted_price": 35,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 65,
+      "class": "rare",
+      "score": 13,
+      "row": 1,
+      "item": "cardiac_implant",
+      "category": "implant",
+      "quoted_price": 65,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 13,
+      "row": 2,
+      "item": "optical_implant",
+      "category": "implant",
+      "quoted_price": 45,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 13,
+      "row": 3,
+      "item": "arm_implant",
+      "category": "implant",
+      "quoted_price": 45,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 12,
+      "row": 4,
+      "item": "leg_implant",
+      "category": "implant",
+      "quoted_price": 25,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 11,
+      "row": 5,
+      "item": "reasoning_implant",
+      "category": "implant",
+      "quoted_price": 15,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 12,
+      "row": 6,
+      "item": "advanced_reasoning_implant",
+      "category": "implant",
+      "quoted_price": 30,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 11,
+      "row": 7,
+      "item": "control_implant",
+      "category": "implant",
+      "quoted_price": 20,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 45,
+      "class": "rare",
+      "score": 12,
+      "row": 8,
+      "item": "advanced_control_implant",
+      "category": "implant",
+      "quoted_price": 45,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 13,
+      "row": 9,
+      "item": "skeletal_implant",
+      "category": "implant",
+      "quoted_price": 70,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 8,
+      "row": 10,
+      "item": "ammo_reserve",
+      "category": "side_gear",
+      "quoted_price": 60,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 11,
+      "item": "fragment_trap",
+      "category": "side_gear",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 12,
+      "item": "gas_trap",
+      "category": "side_gear",
+      "quoted_price": 40,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 10,
+      "row": 13,
+      "item": "heat_trap",
+      "category": "side_gear",
+      "quoted_price": 50,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 120,
+      "class": "rare",
+      "score": 13,
+      "row": 14,
+      "item": "variable_device",
+      "category": "personal",
+      "quoted_price": 120,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 7,
+      "row": 15,
+      "item": "protective_underlayer",
+      "category": "personal",
+      "quoted_price": 25,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 8,
+      "row": 16,
+      "item": "recovery_booster",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 8,
+      "row": 17,
+      "item": "life_scanner",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 12,
+      "row": 18,
+      "item": "warning_charm",
+      "category": "personal",
+      "quoted_price": 60,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 12,
+      "row": 19,
+      "item": "synthesis_aid",
+      "category": "personal",
+      "quoted_price": 15,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 20,
+      "item": "descent_rig",
+      "category": "personal",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 21,
+      "item": "filter_plugs",
+      "category": "personal",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 25,
+      "class": "common",
+      "score": null,
+      "row": 22,
+      "item": "climbing_line",
+      "category": "personal",
+      "quoted_price": 25,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 10,
+      "row": 23,
+      "item": "controlled_descent",
+      "category": "personal",
+      "quoted_price": 50,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 11,
+      "row": 24,
+      "item": "merchant_map",
+      "category": "personal",
+      "quoted_price": 70,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 7,
+      "row": 25,
+      "item": "advanced_respirator",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 10,
+      "row": 26,
+      "item": "energy_rod",
+      "category": "personal",
+      "quoted_price": 60,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 27
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 9,
+      "row": 27,
+      "item": "medical_kit",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 28
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 28,
+      "item": "vision_goggles",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 29
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 9,
+      "row": 29,
+      "item": "radiation_detector",
+      "category": "personal",
+      "quoted_price": 50,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 30
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 9,
+      "row": 30,
+      "item": "guide_map",
+      "category": "personal",
+      "quoted_price": 100,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 31
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 31,
+      "item": "respirator",
+      "category": "personal",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 32
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 32,
+      "item": "cheap_intoxicant",
+      "category": "personal",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 33
+    },
+    "expected": {
+      "price": 160,
+      "class": "rare",
+      "score": 12,
+      "roster_rarity": {
+        "roster_105": 11,
+        "roster_103": 11,
+        "roster_107": 10
+      },
+      "row": 33,
+      "item": "full_assist_harness",
+      "category": "personal",
+      "quoted_price": 160,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 34
+    },
+    "expected": {
+      "price": 130,
+      "class": "rare",
+      "score": 12,
+      "roster_rarity": {
+        "roster_105": 11,
+        "roster_103": 11,
+        "roster_107": 10
+      },
+      "row": 34,
+      "item": "partial_assist_harness",
+      "category": "personal",
+      "quoted_price": 130,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 35
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 35,
+      "item": "concealed_blade",
+      "category": "personal",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 36
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 7,
+      "row": 36,
+      "item": "physical_booster",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": 7
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 37
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 37,
+      "item": "equipment_strip",
+      "category": "personal",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 38
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 9,
+      "row": 38,
+      "item": "load_harness",
+      "category": "personal",
+      "quoted_price": 40,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 39
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 8,
+      "row": 39,
+      "item": "restraint_solvent",
+      "category": "personal",
+      "quoted_price": 25,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 40
+    },
+    "expected": {
+      "price": 30,
+      "class": "common",
+      "score": null,
+      "row": 40,
+      "item": "strong_intoxicant",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 41
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 12,
+      "row": 41,
+      "item": "display_fur",
+      "category": "status",
+      "quoted_price": 50,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 42
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 10,
+      "row": 42,
+      "item": "weapon_finish",
+      "category": "status",
+      "quoted_price": 40,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 43,
+      "base_price": 75
+    },
+    "expected": {
+      "price": "base_times_1_25_round_up_to_5",
+      "class": "rare",
+      "score": 10,
+      "row": 43,
+      "item": "precision_upgrade",
+      "category": "status",
+      "quoted_price": 95,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 44,
+      "faces": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "price": "2d6_times_10",
+      "class": "rare",
+      "score": 12,
+      "row": 44,
+      "item": "ornamental_vessel",
+      "category": "status",
+      "quoted_price": 80,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 45
+    },
+    "expected": {
+      "price": 80,
+      "class": "rare",
+      "score": 11,
+      "row": 45,
+      "item": "jewellery",
+      "category": "status",
+      "quoted_price": 80,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 46
+    },
+    "expected": {
+      "price": 50,
+      "class": "rare",
+      "score": 10,
+      "row": 46,
+      "item": "formal_outfit",
+      "category": "status",
+      "quoted_price": 50,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 47
+    },
+    "expected": {
+      "price": 65,
+      "class": "rare",
+      "score": 12,
+      "row": 47,
+      "item": "weapon_drone",
+      "category": "status",
+      "quoted_price": 65,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 48
+    },
+    "expected": {
+      "price": 80,
+      "class": "rare",
+      "score": 12,
+      "row": 48,
+      "item": "medical_drone",
+      "category": "status",
+      "quoted_price": 80,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_228",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "row": 49
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 12,
+      "row": 49,
+      "item": "sensor_drone",
+      "category": "status",
+      "quoted_price": 60,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 13,
+      "row": 1,
+      "item": "arc_rifle",
+      "category": "central_authority_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 100,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 60,
+      "class": "rare",
+      "score": 9,
+      "row": 2,
+      "item": "stake_launcher",
+      "category": "central_authority_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 60,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 145,
+      "class": "rare",
+      "score": 12,
+      "row": 3,
+      "item": "heat_sidearm",
+      "category": "central_authority_weapons",
+      "weapon_class": "sidearm",
+      "quoted_price": 145,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 95,
+      "class": "rare",
+      "score": 12,
+      "row": 4,
+      "item": "twin_bolt_rifle",
+      "category": "central_authority_weapons",
+      "weapon_class": "special",
+      "quoted_price": 95,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 160,
+      "class": "rare",
+      "score": 10,
+      "row": 5,
+      "item": "automatic_cannon",
+      "category": "central_authority_weapons",
+      "weapon_class": "heavy",
+      "quoted_price": 160,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 140,
+      "class": "rare",
+      "score": 10,
+      "row": 6,
+      "item": "gravity_cannon",
+      "category": "central_authority_weapons",
+      "weapon_class": "heavy",
+      "quoted_price": 140,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 11,
+      "row": 7,
+      "item": "tunnelling_launcher",
+      "category": "central_authority_weapons",
+      "weapon_class": "heavy",
+      "quoted_price": 100,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 70,
+      "class": "rare",
+      "score": 11,
+      "row": 8,
+      "item": "electrical_claw",
+      "category": "central_authority_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 70,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 100,
+      "class": "rare",
+      "score": 11,
+      "row": 9,
+      "item": "powered_fist",
+      "category": "central_authority_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 100,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 10,
+      "row": 10,
+      "item": "luminous_canister",
+      "category": "central_authority_weapons",
+      "weapon_class": "thrown",
+      "quoted_price": 40,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 11,
+      "item": "imported_precision",
+      "category": "imported_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 30,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 60,
+      "class": "restricted",
+      "score": 11,
+      "row": 12,
+      "item": "imported_razor",
+      "category": "imported_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 60,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 55,
+      "class": "rare",
+      "score": 11,
+      "row": 13,
+      "item": "imported_sling",
+      "category": "imported_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 55,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 120,
+      "class": "restricted",
+      "score": 9,
+      "row": 14,
+      "item": "imported_fusil",
+      "category": "imported_weapons",
+      "weapon_class": "special",
+      "quoted_price": 120,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 110,
+      "class": "restricted",
+      "score": 12,
+      "row": 15,
+      "item": "decay_beam",
+      "category": "imported_weapons",
+      "weapon_class": "special",
+      "quoted_price": 110,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 90,
+      "class": "restricted",
+      "score": 13,
+      "row": 16,
+      "item": "neural_projector",
+      "category": "imported_weapons",
+      "weapon_class": "special",
+      "quoted_price": 90,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 150,
+      "class": "restricted",
+      "score": 15,
+      "row": 17,
+      "item": "puzzle_projector",
+      "category": "imported_weapons",
+      "weapon_class": "special",
+      "quoted_price": 150,
+      "effective_score": 15
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 100,
+      "class": "restricted",
+      "score": 9,
+      "row": 18,
+      "item": "imported_drill",
+      "category": "imported_weapons",
+      "weapon_class": "heavy",
+      "quoted_price": 100,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 75,
+      "class": "restricted",
+      "score": 9,
+      "row": 19,
+      "item": "arc_blade",
+      "category": "imported_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 75,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_229",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 50,
+      "class": "restricted",
+      "score": 10,
+      "row": 20,
+      "item": "reflection_shard",
+      "category": "imported_weapons",
+      "weapon_class": "thrown",
+      "quoted_price": 50,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 60,
+      "class": "restricted",
+      "score": 10,
+      "row": 1,
+      "item": "unstable_bolt",
+      "category": "altered_weapons",
+      "weapon_class": "basic",
+      "quoted_price": 60,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 55,
+      "class": "restricted",
+      "score": 13,
+      "row": 2,
+      "item": "weakening_sidearm",
+      "category": "altered_weapons",
+      "weapon_class": "sidearm",
+      "quoted_price": 55,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 120,
+      "class": "restricted",
+      "score": 9,
+      "row": 3,
+      "item": "altered_flame",
+      "category": "altered_weapons",
+      "weapon_class": "special",
+      "quoted_price": 120,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 90,
+      "class": "restricted",
+      "score": 12,
+      "row": 4,
+      "item": "altered_spear",
+      "category": "altered_weapons",
+      "weapon_class": "special",
+      "quoted_price": 90,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 50,
+      "class": "restricted",
+      "score": 9,
+      "row": 5,
+      "item": "precision_needle",
+      "category": "altered_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 50,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 20,
+      "class": "restricted",
+      "score": 9,
+      "row": 6,
+      "item": "draining_axe",
+      "category": "altered_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 25,
+      "class": "restricted",
+      "score": 9,
+      "row": 7,
+      "item": "warded_blade",
+      "category": "altered_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 25,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 60,
+      "class": "restricted",
+      "score": 10,
+      "row": 8,
+      "item": "dark_lash",
+      "category": "altered_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 60,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 30,
+      "class": "restricted",
+      "score": 11,
+      "row": 9,
+      "item": "silencing_knife",
+      "category": "altered_weapons",
+      "weapon_class": "contact",
+      "quoted_price": 30,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 30,
+      "class": "restricted",
+      "score": 9,
+      "row": 10,
+      "item": "shard_charge",
+      "category": "altered_weapons",
+      "weapon_class": "thrown",
+      "quoted_price": 30,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 11,
+      "item": "toxin_sidearm_darts",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": null,
+      "requires_host_profile": "m.profile_catalogue_injection",
+      "unlocks_modes": [
+        "payload delivery"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 12,
+      "item": "toxin_rifle_darts",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": null,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury",
+      "unlocks_modes": [
+        "delivery"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 13,
+      "item": "light_rifle_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_easy_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 14,
+      "item": "precision_light_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy",
+      "unlocks_modes": [
+        "penetration"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 15,
+      "item": "light_carbine_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 16,
+      "item": "short_carbine_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_repeating_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 17,
+      "item": "light_sidearm_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 18,
+      "item": "suppression_focus",
+      "category": "ammunition",
+      "quoted_price": 30,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_mixed_supply_bands",
+      "unlocks_modes": [
+        "penetrating displacement"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 11,
+      "row": 19,
+      "item": "scatter_gas",
+      "category": "ammunition",
+      "quoted_price": 25,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "area condition"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 20,
+      "item": "scatter_shatter",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "fragment area"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 11,
+      "row": 21,
+      "item": "close_scatter_gas",
+      "category": "ammunition",
+      "quoted_price": 25,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "area condition"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 22,
+      "item": "close_scatter_shatter",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "fragment area"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 11,
+      "row": 23,
+      "item": "short_scatter_gas",
+      "category": "ammunition",
+      "quoted_price": 25,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+      "unlocks_modes": [
+        "area condition"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 24,
+      "item": "short_scatter_shatter",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+      "unlocks_modes": [
+        "fragment area"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 11,
+      "row": 25,
+      "item": "bolt_sidearm_gas",
+      "category": "ammunition",
+      "quoted_price": 25,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_high_damage",
+      "unlocks_modes": [
+        "area condition"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 26,
+      "item": "bolt_sidearm_shatter",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_high_damage",
+      "unlocks_modes": [
+        "fragment area"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 27
+    },
+    "expected": {
+      "price": 25,
+      "class": "rare",
+      "score": 11,
+      "row": 27,
+      "item": "bolt_rifle_gas",
+      "category": "ammunition",
+      "quoted_price": 25,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+      "unlocks_modes": [
+        "area condition"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 28
+    },
+    "expected": {
+      "price": 15,
+      "class": "rare",
+      "score": 9,
+      "row": 28,
+      "item": "bolt_rifle_shatter",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+      "unlocks_modes": [
+        "fragment area"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 29
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 9,
+      "row": 29,
+      "item": "automatic_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_long_burst_options",
+      "unlocks_modes": [
+        "electrical"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 30
+    },
+    "expected": {
+      "price": 15,
+      "class": "restricted",
+      "score": 10,
+      "row": 30,
+      "item": "automatic_unstable",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_burst_options",
+      "unlocks_modes": [
+        "instability"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 31
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 9,
+      "row": 31,
+      "item": "cannon_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+      "unlocks_modes": [
+        "electrical"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 32
+    },
+    "expected": {
+      "price": 15,
+      "class": "restricted",
+      "score": 10,
+      "row": 32,
+      "item": "cannon_unstable",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+      "unlocks_modes": [
+        "instability"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 33
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 9,
+      "row": 33,
+      "item": "auto_sidearm_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "electrical"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 34
+    },
+    "expected": {
+      "price": 15,
+      "class": "restricted",
+      "score": 10,
+      "row": 34,
+      "item": "auto_sidearm_unstable",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "instability"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 35
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 9,
+      "row": 35,
+      "item": "slug_sidearm_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "mode_status": "listed_for_sale_without_separate_host_profile_row"
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 36
+    },
+    "expected": {
+      "price": 15,
+      "class": "restricted",
+      "score": 10,
+      "row": 36,
+      "item": "slug_sidearm_unstable",
+      "category": "ammunition",
+      "quoted_price": 15,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "mode_status": "listed_for_sale_without_separate_host_profile_row"
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 37
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 10,
+      "row": 37,
+      "item": "precision_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+      "unlocks_modes": [
+        "electrical"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 38
+    },
+    "expected": {
+      "price": 20,
+      "class": "restricted",
+      "score": 11,
+      "row": 38,
+      "item": "precision_unstable",
+      "category": "ammunition",
+      "quoted_price": 20,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+      "unlocks_modes": [
+        "instability"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 39
+    },
+    "expected": {
+      "price": 10,
+      "class": "restricted",
+      "score": 10,
+      "row": 39,
+      "item": "heavy_auto_static",
+      "category": "ammunition",
+      "quoted_price": 10,
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+      "unlocks_modes": [
+        "electrical"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 40
+    },
+    "expected": {
+      "price": 20,
+      "class": "restricted",
+      "score": 11,
+      "row": 40,
+      "item": "heavy_auto_unstable",
+      "category": "ammunition",
+      "quoted_price": 20,
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+      "unlocks_modes": [
+        "instability"
+      ]
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 41
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 41,
+      "item": "ablative_layer",
+      "category": "armour",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 42
+    },
+    "expected": {
+      "price": 120,
+      "class": "rare",
+      "score": 12,
+      "row": 42,
+      "item": "antique_plate",
+      "category": "armour",
+      "quoted_price": 120,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 43
+    },
+    "expected": {
+      "price": 20,
+      "class": "restricted",
+      "score": 9,
+      "row": 43,
+      "item": "woven_armour",
+      "category": "armour",
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 44
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 44,
+      "item": "ceramic_shield",
+      "category": "armour",
+      "quoted_price": 40,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 45
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 45,
+      "item": "patchwork_cloak",
+      "category": "armour",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 46
+    },
+    "expected": {
+      "price": 75,
+      "class": "restricted",
+      "score": 13,
+      "row": 46,
+      "item": "warding_mantle",
+      "category": "armour",
+      "quoted_price": 75,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 47
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 8,
+      "row": 47,
+      "item": "reflective_cloak",
+      "category": "armour",
+      "quoted_price": 30,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 48
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 48,
+      "item": "scrap_shield",
+      "category": "armour",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 49
+    },
+    "expected": {
+      "price": 20,
+      "class": "rare",
+      "score": 9,
+      "row": 49,
+      "item": "frenzy_dose",
+      "category": "consumable",
+      "quoted_price": 20,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 50
+    },
+    "expected": {
+      "price": 30,
+      "class": "restricted",
+      "score": 9,
+      "row": 50,
+      "item": "temporary_power_dose",
+      "category": "consumable",
+      "quoted_price": 30,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 51
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 10,
+      "row": 51,
+      "item": "cognition_dose",
+      "category": "consumable",
+      "quoted_price": 35,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 52
+    },
+    "expected": {
+      "price": 15,
+      "class": "common",
+      "score": null,
+      "row": 52,
+      "item": "sedative",
+      "category": "consumable",
+      "quoted_price": 15,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 53
+    },
+    "expected": {
+      "price": 30,
+      "class": "restricted",
+      "score": 8,
+      "row": 53,
+      "item": "vision_dose",
+      "category": "consumable",
+      "quoted_price": 30,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 54
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 10,
+      "row": 54,
+      "item": "reflex_dose",
+      "category": "consumable",
+      "quoted_price": 30,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 55
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 11,
+      "row": 55,
+      "item": "speed_dose",
+      "category": "consumable",
+      "quoted_price": 35,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_230",
+    "pages": [
+      230
+    ],
+    "inputs": {
+      "row": 56
+    },
+    "expected": {
+      "price": 75,
+      "class": "rare",
+      "score": 13,
+      "row": 56,
+      "item": "tissue_repair",
+      "category": "consumable",
+      "quoted_price": 75,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 1
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 9,
+      "row": 1,
+      "item": "concealing_cloak",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 2
+    },
+    "expected": {
+      "price": 500,
+      "class": "restricted",
+      "score": 14,
+      "row": 2,
+      "item": "timing_crystal",
+      "category": "personal",
+      "quoted_price": 500,
+      "effective_score": 14
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 3
+    },
+    "expected": {
+      "price": 0,
+      "class": "restricted",
+      "score": 99,
+      "row": 3,
+      "item": "reference_item",
+      "category": "personal",
+      "quoted_price": 0,
+      "effective_score": 99
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 4
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 8,
+      "row": 4,
+      "item": "currency_sensor",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 5
+    },
+    "expected": {
+      "price": 35,
+      "class": "restricted",
+      "score": 10,
+      "row": 5,
+      "item": "data_probe",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 6
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 9,
+      "row": 6,
+      "item": "false_identity",
+      "category": "personal",
+      "quoted_price": 40,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 7
+    },
+    "expected": {
+      "price": 55,
+      "class": "restricted",
+      "score": 11,
+      "row": 7,
+      "item": "forged_seal",
+      "category": "personal",
+      "quoted_price": 55,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 8
+    },
+    "expected": {
+      "price": 30,
+      "class": "rare",
+      "score": 9,
+      "row": 8,
+      "item": "frenzy_controller",
+      "category": "personal",
+      "quoted_price": 30,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 9
+    },
+    "expected": {
+      "price": 90,
+      "class": "restricted",
+      "score": 11,
+      "row": 9,
+      "item": "capture_bird",
+      "category": "personal",
+      "quoted_price": 90,
+      "effective_score": 11
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 10
+    },
+    "expected": {
+      "price": 120,
+      "class": "restricted",
+      "score": 14,
+      "row": 10,
+      "item": "power_linked_feline",
+      "category": "personal",
+      "quoted_price": 120,
+      "effective_score": 14
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 11
+    },
+    "expected": {
+      "price": 100,
+      "class": "restricted",
+      "score": 10,
+      "row": 11,
+      "item": "altered_guard_companion",
+      "category": "personal",
+      "quoted_price": 100,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 12
+    },
+    "expected": {
+      "price": 250,
+      "class": "restricted",
+      "score": 14,
+      "row": 12,
+      "item": "revival_device",
+      "category": "personal",
+      "quoted_price": 250,
+      "effective_score": 14
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 13
+    },
+    "expected": {
+      "price": 40,
+      "class": "rare",
+      "score": 8,
+      "row": 13,
+      "item": "pursuit_drones",
+      "category": "personal",
+      "quoted_price": 40,
+      "effective_score": 8
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 14
+    },
+    "expected": {
+      "price": 35,
+      "class": "rare",
+      "score": 10,
+      "row": 14,
+      "item": "warding_charm",
+      "category": "personal",
+      "quoted_price": 35,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 15
+    },
+    "expected": {
+      "price": 100,
+      "class": "restricted",
+      "score": 9,
+      "row": 15,
+      "item": "colour_field",
+      "category": "personal",
+      "quoted_price": 100,
+      "effective_score": 9
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 16
+    },
+    "expected": {
+      "price": 220,
+      "class": "restricted",
+      "score": 14,
+      "row": 16,
+      "item": "autonomous_guard",
+      "category": "personal",
+      "quoted_price": 220,
+      "effective_score": 14
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 17
+    },
+    "expected": {
+      "price": 5,
+      "class": "common",
+      "score": null,
+      "row": 17,
+      "item": "smoke_sticks",
+      "category": "personal",
+      "quoted_price": 5,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 18
+    },
+    "expected": {
+      "price": 10,
+      "class": "common",
+      "score": null,
+      "row": 18,
+      "item": "lock_tool",
+      "category": "personal",
+      "quoted_price": 10,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 19
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 19,
+      "item": "manacles",
+      "category": "personal",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 20
+    },
+    "expected": {
+      "price": 90,
+      "class": "restricted",
+      "score": 13,
+      "row": 20,
+      "item": "altered_relic",
+      "category": "personal",
+      "quoted_price": 90,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 21
+    },
+    "expected": {
+      "price": 100,
+      "class": "restricted",
+      "score": 12,
+      "row": 21,
+      "item": "memory_spike",
+      "category": "personal",
+      "quoted_price": 100,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 22
+    },
+    "expected": {
+      "price": 20,
+      "class": "common",
+      "score": null,
+      "row": 22,
+      "item": "illumination_implant",
+      "category": "personal",
+      "quoted_price": 20,
+      "effective_score": null
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 23
+    },
+    "expected": {
+      "price": 50,
+      "class": "restricted",
+      "score": 12,
+      "row": 23,
+      "item": "power_parasite",
+      "category": "personal",
+      "quoted_price": 50,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 24
+    },
+    "expected": {
+      "price": 25,
+      "class": "restricted",
+      "score": 10,
+      "row": 24,
+      "item": "authorization_record",
+      "category": "personal",
+      "quoted_price": 25,
+      "effective_score": 10
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 25
+    },
+    "expected": {
+      "price": 45,
+      "class": "restricted",
+      "score": 13,
+      "row": 25,
+      "item": "thread_parasites",
+      "category": "personal",
+      "quoted_price": 45,
+      "effective_score": 13
+    }
+  },
+  {
+    "rule": "m.market_list_231",
+    "pages": [
+      231
+    ],
+    "inputs": {
+      "row": 26
+    },
+    "expected": {
+      "price": 80,
+      "class": "restricted",
+      "score": 12,
+      "row": 26,
+      "item": "implanted_assessor",
+      "category": "personal",
+      "quoted_price": 80,
+      "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "reasoning",
+      "improved": true
+    },
+    "expected": {
+      "item": "advanced_reasoning_implant",
+      "price": 30,
+      "rarity": 12
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "control",
+      "improved": false
+    },
+    "expected": {
+      "item": "control_implant",
+      "price": 20,
+      "rarity": 11
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "control",
+      "improved": true
+    },
+    "expected": {
+      "item": "advanced_control_implant",
+      "price": 45,
+      "rarity": 12
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "imported_weapons",
+      "explicit_exception": false
+    },
+    "expected": {
+      "blocked_by_category": true
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "altered_weapons",
+      "explicit_exception": true
+    },
+    "expected": {
+      "blocked_by_category": false
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "central_authority_weapons",
+      "explicit_exception": false
+    },
+    "expected": {
+      "blocked_by_category": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 50,
+      "host_class": "sidearm",
+      "installed_rows": [
+        52
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": true,
+      "may_attach": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 53,
+      "host_class": "sidearm",
+      "installed_rows": []
+    },
+    "expected": {
+      "compatible_host": false,
+      "exclusive_conflict": false,
+      "may_attach": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 54,
+      "host_class": "special",
+      "installed_rows": [
+        51
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true
+    }
+  }
+]

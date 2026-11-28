@@ -1,0 +1,159 @@
+{
+  "volume": "Skirmish",
+  "text_edition": "SK-0556f6c1a0a2",
+  "pdf": "ML Game - Skirmish.pdf",
+  "automated_proof_at": "2026-11-23T18:42:05+11:00",
+  "pdf_sha256": "8f469ffe076412d69c9a35381c2f4c76731b7da7d94cf1da77223b19b9db7fc1",
+  "pages": 1217,
+  "browser_preflight": [
+    "A4 table widths, headers and minimum type size",
+    "topic folio clipping",
+    "shared list labels and link/folio pairing"
+  ],
+  "finished_pdf": {
+    "distinct_destinations": 2513,
+    "rule_citations": 2388,
+    "contents_bookmark": 2,
+    "reader_routes": {
+      "worked open-board encounter": 1212,
+      "how to read and cite a rule": 3,
+      "roster price lists": 263
+    },
+    "dense_references": {
+      "lists": 2388,
+      "entries": 11151
+    },
+    "attack_profiles": {
+      "mode_ratings": 291,
+      "mode_properties": 291
+    },
+    "deployment_coordinates": {
+      "page": 1213,
+      "unit_pairs": 10,
+      "objectives": 2
+    },
+    "encounter_continuations": [
+      {
+        "before": 1181,
+        "after": 1182,
+        "header": "Stage Ranked departures · Source p. 330"
+      },
+      {
+        "before": 1182,
+        "after": 1183,
+        "header": "Stage Container collection · Source p. 332"
+      },
+      {
+        "before": 1184,
+        "after": 1185,
+        "header": "Stage Guarded supplies · Source p. 336"
+      },
+      {
+        "before": 1185,
+        "after": 1186,
+        "header": "Stage Container raid · Source p. 338"
+      },
+      {
+        "before": 1186,
+        "after": 1187,
+        "header": "Stage Opposed markers · Source p. 340"
+      },
+      {
+        "before": 1188,
+        "after": 1189,
+        "header": "Stage Central defence · Source p. 344"
+      },
+      {
+        "before": 1189,
+        "after": 1190,
+        "header": "Stage Crowded board · Source pp. 347–348"
+      },
+      {
+        "before": 1190,
+        "after": 1191,
+        "header": "Stage Narrow approach · Source p. 349"
+      },
+      {
+        "before": 1191,
+        "after": 1192,
+        "header": "Stage Resource harvest · Source pp. 352–353"
+      },
+      {
+        "before": 1192,
+        "after": 1193,
+        "header": "Stage Vault entry · Source p. 354"
+      },
+      {
+        "before": 1193,
+        "after": 1194,
+        "header": "Stage Injured search · Source pp. 356–357"
+      },
+      {
+        "before": 1194,
+        "after": 1195,
+        "header": "Stage Concealed unit · Source pp. 358–359"
+      },
+      {
+        "before": 1195,
+        "after": 1196,
+        "header": "Stage Hazard course · Source pp. 361–362"
+      },
+      {
+        "before": 1198,
+        "after": 1199,
+        "header": "Stage Spreading area · Source p. 369"
+      },
+      {
+        "before": 1199,
+        "after": 1200,
+        "header": "Stage Witnessed removal · Source pp. 372–373"
+      },
+      {
+        "before": 1201,
+        "after": 1202,
+        "header": "Stage Bystander collection · Source pp. 378–379"
+      },
+      {
+        "before": 1202,
+        "after": 1203,
+        "header": "Stage Supply search · Source p. 382"
+      },
+      {
+        "before": 1203,
+        "after": 1204,
+        "header": "Stage Landmark control · Source p. 385"
+      },
+      {
+        "before": 1205,
+        "after": 1206,
+        "header": "Stage Offering contest · Source p. 390"
+      },
+      {
+        "before": 1208,
+        "after": 1209,
+        "header": "Stage Lowest cost crew · Source pp. 398–399"
+      },
+      {
+        "before": 1209,
+        "after": 1210,
+        "header": "Stage Advance units · Source p. 401"
+      }
+    ]
+  },
+  "companion_study": {
+    "volume": "Timing and Commitment",
+    "route_stages": [
+      "position",
+      "prediction",
+      "baseline",
+      "policy",
+      "handoff",
+      "observation"
+    ],
+    "cited_volume": "Skirmish",
+    "cited_edition": "SK-0556f6c1a0a2",
+    "citation_occurrences": 7,
+    "distinct_rules": 6,
+    "cited_pdf_checked": true
+  }
+}

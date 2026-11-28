@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b1a">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/arena.css">
+  <title>Underhive · Policy arena</title>
+</head>
+<body>
+  <header class="masthead"><div class="mast-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">≋</span> UNDERHIVE</div>
+    <span class="brand-detail">Policy arena</span>
+    <a class="view-link" id="match-series" href="/series.html">Match series</a>
+    <span class="connection" id="connection"><i></i>Connecting</span>
+  </div></header>
+  <main>
+    <header class="page-heading"><div><p class="eyebrow">Necromunda · Skirmish</p><h1>Stand-Off<span>.</span></h1></div>
+      <div class="arena-meta"><div class="arena-id"><span class="floor-mark" aria-hidden="true">▱</span><span id="arena-name">Fixed demo arena</span><span class="rules-id" id="rules-version"></span></div>
+        <details id="veteran-openings" hidden>
+          <summary>Try Veteran’s openings</summary>
+          <p>Start &amp; step shows B1’s first choice. Step again for the stairs or ladder. Inspect decision shows the chances.</p>
+          <nav aria-label="Veteran opening examples"></nav>
+        </details>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="board-panel panel" aria-label="Live battlefield">
+        <div class="scoreboard">
+          <div class="team ref"><div class="team-title"><i></i><span id="ref-name">Reference</span></div><span id="player-checkpoint" hidden></span><span class="on-board" id="ref-on-board"></span><div class="squad" id="ref-squad">—</div></div>
+          <div class="round"><span>Round</span><strong id="round">—</strong><span id="round-limit"></span><span id="phase"></span></div>
+          <div class="team opp"><div class="team-title"><i></i><span id="opp-name">Opponent</span></div><span class="on-board" id="opp-on-board"></span><div class="squad" id="opp-squad">—</div></div>
+        </div>
+        <p id="round-stakes" hidden><strong></strong> <span></span></p>
+        <div class="stage">
+          <canvas id="board" role="img" aria-label="Arena map loading"></canvas>
+          <span class="board-readout" id="mode"><i></i>Arena preview</span>
+          <div class="stage-tools">
+            <span class="deploy-note" id="deploy-note" hidden>Reference deploys east</span>
+            <button type="button" id="present" class="secondary" aria-pressed="false" hidden>Presenter view</button>
+          </div>
+          <label class="trail-picker" id="trail-picker" hidden>Movement trail
+            <select id="trail-fighter" aria-describedby="trail-summary"><option value="">Off</option></select>
+          </label>
+          <div class="map-key"><span><i class="key-cover"></i>Cover</span><span><i class="key-fighter"></i>Fighter</span></div>
+        </div>
+        <p id="trail-summary" class="trail-summary" hidden>
+          <span id="result" class="result" hidden aria-live="polite"></span>
+          <span id="trail-text"></span>
+        </p>
+        <div class="caption-wrap">
+          <div class="caption-meta">
+            <p id="caption-byline"></p><p id="next-actor" hidden></p>
+            <details id="available-actions" hidden><summary>Available actions</summary><div id="action-menu" role="region" aria-label="Legal actions by fighter" tabindex="0">
+              <label id="live-prediction" class="prediction-picker" hidden>Predict next action
+                <select id="live-prediction-action"></select>
+              </label>
+              <div id="action-groups"></div>
+            </div></details>
+          </div>
+          <p class="live-caption" id="caption" aria-live="off"><span id="caption-action">Fighters ready for deployment.</span> <span id="caption-alternatives"></span> <span id="caption-dice"></span></p>
+          <label class="prediction-picker" id="prediction-picker" hidden>Your prediction
+            <select id="prediction-action"></select>
+          </label>
+          <p id="prediction-result" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <section id="injury-events" class="injury-events" aria-label="Injury and recovery rolls" hidden></section>
+        <div class="transport">
+          <button id="review-elimination" class="secondary" type="button" hidden></button>
+          <button id="next-fight" class="secondary" type="button" hidden></button>
+          <button id="pause" class="secondary" disabled>Pause</button>
+          <button id="step" class="secondary" disabled>Step</button>
+          <label class="speed">Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <div class="replay-files">
+            <input id="replay-file" class="file-picker" type="file" accept=".json,application/json">
+            <label for="replay-file">Open replay</label>
+            <button id="continue-live" class="secondary" type="button" hidden title="Continue from the last saved decision with the same policies">Continue live</button>
+            <a id="replay" class="replay" hidden download>Save replay ↓</a>
+            <a id="decision-link" class="replay" target="_blank" rel="noopener" hidden title="Open this decision in a new tab">Link to this decision</a>
+          </div>
+          <p id="presenter-error" role="alert" hidden></p>
+        </div>
+        <p id="replay-message" class="replay-message" role="status" hidden></p>
+        <section id="recorded-models" aria-label="Recorded models" hidden>
+          <strong>Recorded models</strong>
+          <p id="recorded-reference"></p><p id="recorded-opponent"></p>
+        </section>
+        <div id="timeline" class="timeline" hidden>
+          <label for="decision-position">Decision <output id="decision-number" for="decision-position">0 / 0</output></label>
+          <input type="range" min="0" max="0" step="1" value="0" id="decision-position">
+        </div>
+        <details id="moments" hidden>
+          <summary>Find a moment</summary>
+          <div class="moment-controls">
+            <label for="moment-type">Next event</label>
+            <select id="moment-type">
+              <option value="stairs">Stair traversal</option>
+              <option value="ladder">Ladder traversal</option>
+              <option value="mobile-hold">Hold with a move available</option>
+              <option value="shot">Shot attempt</option>
+              <option value="injury" selected>Injury from a shot</option>
+              <option value="recovery">Assisted recovery choice</option>
+              <option value="removal">Fighter removed</option>
+              <option value="empty" data-ammo hidden disabled>Rifle runs empty</option>
+              <option value="reload" data-ammo hidden disabled>Reload attempt</option>
+            </select>
+            <button type="button" class="secondary" id="moment-go">Find next</button>
+          </div>
+          <p id="moment-progress" role="status"></p>
+        </details>
+        <details id="decisions" hidden>
+          <summary>Inspect decision</summary>
+          <div id="breakdown"><button type="button" id="score-toggle" class="secondary" aria-controls="score-details" aria-expanded="false">How the actions scored</button>
+            <div id="score-details" hidden>
+              <div id="score-pair" class="compare-controls" hidden>
+                <label for="score-alternative">Compare action scores with</label><select id="score-alternative"></select>
+              </div>
+              <div id="score-output" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="compare-controls" id="compare-controls" hidden>
+            <label for="compare-policy">Compare policies here</label>
+            <select id="compare-policy" aria-describedby="compare-message"></select>
+            <p id="compare-message" role="status"></p>
+          </div>
+          <div id="choice-content"></div>
+          <a id="observation" download hidden title="Download the feature matrix and legal-action mask before this decision">Save observation</a>
+        </details>
+      </section>
+
+      <aside class="side panel">
+        <h2 id="setup-heading">Match setup</h2>
+        <p id="reference-checkpoint" hidden></p>
+        <label for="opponent" class="input-label">Opponent policy</label>
+        <select id="opponent" disabled><option>Loading policies…</option></select>
+        <div class="seed-controls">
+          <div class="deployment-row">
+            <label for="reference-side" class="input-label">Reference deployment for next fight</label>
+            <select id="reference-side"><option value="0">West</option><option value="1">East</option></select>
+          </div>
+          <label for="seed-input" class="input-label">Match seed</label>
+          <div class="seed-row">
+            <input id="seed-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Fresh each fight" aria-describedby="seed-help">
+            <button type="button" id="reuse-seed" class="secondary" disabled>Use last</button>
+          </div>
+          <p id="seed-help">Reuse a seed to compare policies from the same opening.</p>
+        </div>
+        <div class="benchmark">
+          <p id="learner-provenance" hidden></p>
+          <div class="benchmark-title">Opponent win rate</div><div class="rate"><strong id="rate">—</strong><span id="sample"></span></div>
+          <div class="rate-bar" aria-hidden="true"><i id="win-bar"></i><i id="draw-bar"></i><i id="loss-bar"></i></div>
+          <div class="records"><span id="wins">— W</span><span id="draws">— D</span><span id="losses">— L</span></div>
+        </div>
+        <button id="fight" class="fight" disabled><i aria-hidden="true"></i><span>Fight</span></button>
+        <button id="linked-decision" class="secondary" type="button" hidden></button>
+        <a id="fresh-setup" href="/" hidden>Open a fresh match setup</a>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section class="feed"><header><h2>Action feed</h2><span class="count" id="count">0</span></header>
+          <p id="empty" class="empty">Start a match to see each policy’s moves.</p>
+          <ol id="log" aria-label="Recent actions, newest first" aria-live="off"></ol>
+        </section>
+      </aside>
+    </div>
+    <footer><span id="foot-status">Arena preview</span><span id="seed">Seed —</span></footer>
+  </main>
+  <script type="module" src="/arena.js"></script>
+</body>
+</html>

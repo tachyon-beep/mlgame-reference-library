@@ -1,0 +1,39 @@
+# Root ignores for the whole library. Keep this list to things that are never
+# source in any engine, setting or game. Build output folders (build/, dist/,
+# coverage/) are NOT ignored here, because some imported trees track files in
+# folders with those names. Each folder ignores its own build output in its own
+# .gitignore.
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+.npm-cache/
+.playwright-browsers/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Test and tooling output
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Secrets and local environment
+.env
+.env.*
+/.aws/
+/.codex/
+/.agents/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.swp
+*~
+.idea/
+.vscode/

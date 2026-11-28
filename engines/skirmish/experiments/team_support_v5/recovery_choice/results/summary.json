@@ -1,0 +1,95 @@
+{
+  "games": 2048,
+  "seeds": 1024,
+  "decisions": 182566,
+  "recovery_starts": 7483,
+  "two_die_menus": 318,
+  "eligible_menus": 153,
+  "eligible_games": 140,
+  "eligible_seeds": 130,
+  "surviving_slots": {
+    "1": 74,
+    "0": 66
+  },
+  "surviving_statuses": {
+    "seriously_injured": 95,
+    "pinned": 45
+  },
+  "mean_probability": {
+    "initial": 0.4430333928168245,
+    "trained": 0.5487081553785071
+  },
+  "paired_change_pp": 10.56747625616826,
+  "empty_resamples": 0,
+  "interval_pp": [
+    10.48415004581816,
+    10.653977021266115
+  ],
+  "protocol_sha256": "75644340e7c7a6cb65ae13e80f71ee0c197aa7d4cc9cf6fc90ed4ad7b80013c8",
+  "models": {
+    "reference": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+    "scale_75": "dcbe26b2e5f03a3a55ac4a57a6fbc1d53287ffa7b7448ca46415c0a1c55d4d28",
+    "initial": "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453",
+    "trained": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+  },
+  "actor_pack_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "example": {
+    "seed": 3568180008,
+    "reference_side": 1,
+    "decision": 74,
+    "acting_side": 0,
+    "fighter": 1,
+    "toughness": 3,
+    "die_0": 6,
+    "die_1": 3,
+    "surviving_slot": 1,
+    "surviving_status": "seriously_injured",
+    "sampled_slot": 0,
+    "initial": 0.45659692841655164,
+    "trained": 0.5586078244967811,
+    "branches": [
+      {
+        "slot": 0,
+        "die": 6,
+        "status": "removed",
+        "toughness": 3
+      },
+      {
+        "slot": 1,
+        "die": 3,
+        "status": "seriously_injured",
+        "toughness": 3
+      }
+    ],
+    "reference_west_or_east": "east",
+    "acting_policy": "scale_75",
+    "sampled_caption": "A2 recovery: out of action.",
+    "sampled_probabilities": [
+      {
+        "action": {
+          "fighter": 1,
+          "kind": "choose_injury",
+          "target": 0
+        },
+        "probability": 0.38561474616463526
+      },
+      {
+        "action": {
+          "fighter": 1,
+          "kind": "choose_injury",
+          "target": 1
+        },
+        "probability": 0.6143852538353648
+      }
+    ],
+    "inference_fields_sha256": "8e95296a1dad4382549401307f74ca2323c870cd62d3471a7a7dd44bedb28d2d",
+    "hashed_observation_fields": [
+      "actions",
+      "action_mask",
+      "feature_names",
+      "features"
+    ],
+    "viewer_path": "/?opponent=scale_75&seed=3568180008&reference_side=1&decision=74&choice=%5B1%2C%22choose_injury%22%2C0%5D&series_identity=33ee24ef582bf86223c86526c29547237d42d68d3655427298ee7b75031477e3",
+    "replay_decisions": 113
+  }
+}

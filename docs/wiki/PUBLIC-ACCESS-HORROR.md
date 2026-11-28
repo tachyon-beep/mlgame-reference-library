@@ -40,7 +40,7 @@ These observations suggest a design test, not a mechanical conversion: can a car
 
 ## Four original directions to test
 
-For comparison, all four pitches use the objective, access, damage and victory rules of the pinned NSG reference. Each presentation must preserve what players can learn and when they can act. See [destination and victory rulings](DESTINATIONS-AND-VICTORY.md).
+For comparison, all four pitches use the objective, access, damage and victory rules of the pinned NSG reference. Each presentation must preserve what players can learn and when they can act. See [destination and victory rulings](../../engines/card/DESTINATIONS-AND-VICTORY.md).
 
 ### 1. The one who stayed — lead concept
 

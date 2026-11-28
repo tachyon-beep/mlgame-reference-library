@@ -15,7 +15,7 @@ ART_LIBRARY = "TOWS-Art-Library.pdf"
 
 
 def art_entries(work):
-    bible = kit.REPO / "externalities/the-one-who-stayed-concept-bible-v2.1.pdf"
+    bible = kit.GAME / "externalities/the-one-who-stayed-concept-bible-v2.1.pdf"
     subprocess.run(["pdfimages", "-j", str(bible), str(work / "plate")], check=True)
     plates = {kit.checksum(p): p for p in work.glob("plate-*.jpg")}
     register = (kit.HERE / "assets.md").read_text()

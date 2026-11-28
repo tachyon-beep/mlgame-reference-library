@@ -1,0 +1,452 @@
+[
+  {
+    "rule": "m.equipment_ability_accumulator",
+    "pages": [
+      24,
+      75
+    ],
+    "inputs": {
+      "event": "ability_resolved",
+      "counters": 5,
+      "bearer_used_or_targeted": true
+    },
+    "expected": {
+      "counters": 0,
+      "remove_item": true,
+      "injury_dice": 1
+    }
+  },
+  {
+    "rule": "m.equipment_ability_accumulator",
+    "pages": [
+      24,
+      75
+    ],
+    "inputs": {
+      "event": "trigger",
+      "counters": 2,
+      "face": 2
+    },
+    "expected": {
+      "counters": 0,
+      "use_known_ability_without_resolve": true
+    }
+  },
+  {
+    "rule": "m.equipment_ability_accumulator",
+    "pages": [
+      24,
+      75
+    ],
+    "inputs": {
+      "event": "trigger",
+      "counters": 2,
+      "face": 3
+    },
+    "expected": {
+      "counters": 2,
+      "use_known_ability_without_resolve": false
+    }
+  },
+  {
+    "rule": "m.equipment_companion_target_gate",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "reasoning": 9,
+      "dice": [
+        3,
+        4
+      ],
+      "owner_gap": 3,
+      "borrow": true,
+      "owner_reasoning": 7
+    },
+    "expected": {
+      "resolve_attack": true,
+      "action_wasted": false
+    }
+  },
+  {
+    "rule": "m.equipment_redirect_persistent_injury",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "bearer": "a",
+      "roster": [
+        "a",
+        "b"
+      ],
+      "code": 56,
+      "bearer_was_removed": true,
+      "recipient": "b"
+    },
+    "expected": {
+      "apply_injury_to": "b",
+      "bearer_still_removed": true,
+      "remove_substitute_if_on_board": false
+    }
+  },
+  {
+    "rule": "m.equipment_redirect_persistent_injury",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "bearer": "a",
+      "roster": [
+        "a",
+        "b"
+      ],
+      "code": 61,
+      "bearer_was_removed": true,
+      "recipient": "b"
+    },
+    "expected": {
+      "apply_injury_to": "b",
+      "bearer_still_removed": true,
+      "remove_substitute_if_on_board": true
+    }
+  },
+  {
+    "rule": "m.equipment_grant_skill_after_injury",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "unit": "z",
+      "survived": false
+    },
+    "expected": {
+      "consume": true,
+      "grant_skill": null
+    }
+  },
+  {
+    "rule": "m.equipment_grant_skill_after_injury",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "unit": "a",
+      "survived": true,
+      "group": "mobility",
+      "slot": 6
+    },
+    "expected": {
+      "consume": true,
+      "grant_skill": "skill.mobility.6",
+      "recipient": "a"
+    }
+  },
+  {
+    "rule": "m.equipment_low_light_goggles",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "event": "darkness",
+      "distance": 12
+    },
+    "expected": {
+      "within_visibility_limit": true
+    }
+  },
+  {
+    "rule": "m.equipment_low_light_goggles",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "event": "flash",
+      "face": 5
+    },
+    "expected": {
+      "modified_reflex_roll": 6
+    }
+  },
+  {
+    "rule": "m.equipment_temporary_round_boost",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "start_activation",
+      "minor_injuries": 2
+    },
+    "expected": {
+      "permitted": true,
+      "used_this_battle": true,
+      "minor_injuries": 1,
+      "until_round_end": {
+        "movement": 2,
+        "strength": 2,
+        "resistance": 2
+      }
+    }
+  },
+  {
+    "rule": "m.equipment_temporary_round_boost",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "start_final_phase_after_use",
+      "face": 1
+    },
+    "expected": {
+      "injury_dice": 1
+    }
+  },
+  {
+    "rule": "m.equipment_ratings_harness",
+    "pages": [
+      62,
+      76
+    ],
+    "inputs": {
+      "variant": "partial"
+    },
+    "expected": {
+      "eligible": true,
+      "strength_modifier": 2,
+      "resistance_modifier": 1,
+      "movement_modifier": -1,
+      "reflex_target_modifier": 1,
+      "cumbersome_ranged_once_action": true
+    }
+  },
+  {
+    "rule": "m.equipment_ratings_harness",
+    "pages": [
+      62,
+      76
+    ],
+    "inputs": {
+      "variant": "full"
+    },
+    "expected": {
+      "eligible": true,
+      "strength_modifier": 2,
+      "resistance_modifier": 1,
+      "movement_modifier": 0,
+      "reflex_target_modifier": 0,
+      "cumbersome_ranged_once_action": true
+    }
+  },
+  {
+    "rule": "m.equipment_place_single_bounty",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "place",
+      "target": "b",
+      "classification": 1
+    },
+    "expected": {
+      "new_bounty": "b",
+      "consume_item": true
+    }
+  },
+  {
+    "rule": "m.equipment_place_single_bounty",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "place",
+      "target": "b",
+      "classification": 2
+    },
+    "expected": {
+      "new_bounty": null,
+      "consume_item": false
+    }
+  },
+  {
+    "rule": "m.equipment_binding_recovery_dice",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "assisting": true,
+      "ordinary_pool": 2
+    },
+    "expected": {
+      "roll_injury_dice": 4,
+      "retain": 1
+    }
+  },
+  {
+    "rule": "m.equipment_binding_recovery_dice",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "assisting": false,
+      "ordinary_pool": 2
+    },
+    "expected": {
+      "roll_injury_dice": 3,
+      "retain": 1
+    }
+  },
+  {
+    "rule": "m.equipment_environment_cache_map",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "event": "initial_environment",
+      "opponent_has_map": true
+    },
+    "expected": {
+      "request": "rolloff"
+    }
+  },
+  {
+    "rule": "m.equipment_environment_cache_map",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "event": "deployment"
+    },
+    "expected": {
+      "optional_containers": 4,
+      "placement": "anywhere"
+    }
+  },
+  {
+    "rule": "m.equipment_environment_cache_map",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "event": "after_game",
+      "face": 3
+    },
+    "expected": {
+      "remove_map": true
+    }
+  },
+  {
+    "rule": "m.equipment_environment_cache_map",
+    "pages": [
+      73
+    ],
+    "inputs": {
+      "event": "after_game",
+      "face": 4
+    },
+    "expected": {
+      "remove_map": false
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "opponent_chooses_scenario": true,
+      "remove_map": true
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 2,
+      "scenario_total": 7,
+      "adjustment": -1
+    },
+    "expected": {
+      "saved_type": 2,
+      "scenario_total": 6
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 3,
+      "authentication_face": 5
+    },
+    "expected": {
+      "opponent_chooses_scenario": true,
+      "remove_map": true
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "saved_type": 3,
+      "won": true,
+      "reward_face": 5
+    },
+    "expected": {
+      "saved_type": 3,
+      "extra_income": 100
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 4,
+      "scenario_total": 9,
+      "adjustment": 2
+    },
+    "expected": {
+      "saved_type": 4,
+      "scenario_total": 11
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 5,
+      "deployment_face": 6
+    },
+    "expected": {
+      "saved_type": 5,
+      "deferred_deployment_count": 3,
+      "grant": "m.skill_deferred_deployment",
+      "expires": "scenario_end"
+    }
+  },
+  {
+    "rule": "m.equipment_scenario_map",
+    "pages": [
+      75
+    ],
+    "inputs": {
+      "face": 6,
+      "scenario_total": 7,
+      "adjustment": 1
+    },
+    "expected": {
+      "saved_type": 6,
+      "scenario_total": 8
+    }
+  }
+]

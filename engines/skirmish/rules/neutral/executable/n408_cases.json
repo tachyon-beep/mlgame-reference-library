@@ -1,0 +1,2504 @@
+[
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "generic_unarmed"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 6,
+        "contact_accuracy": 5,
+        "ranged_accuracy": 6,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 3,
+        "attack_count": 1,
+        "command": 9,
+        "composure": 7,
+        "resolve": 9,
+        "reasoning": 11
+      },
+      "attack_options": {
+        "unarmed": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": []
+        }
+      },
+      "rules": [
+        "m.small_external_target"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "armoured_infiltrator"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 4,
+        "ranged_accuracy": 6,
+        "strength": 3,
+        "resistance": 4,
+        "reserve_points": 2,
+        "reflex": 3,
+        "attack_count": 3,
+        "command": 5,
+        "composure": 7,
+        "resolve": 9,
+        "reasoning": 11
+      },
+      "attack_options": {
+        "fixed_contact": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": [
+            "six_wound_damage"
+          ]
+        }
+      },
+      "rules": [
+        "m.skill_deferred_deployment",
+        "m.skill_open_target_penalty"
+      ],
+      "protection_threshold": 4,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "resilient_converter"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": "2D6",
+        "contact_accuracy": 5,
+        "ranged_accuracy": 6,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 6,
+        "attack_count": 1,
+        "command": 12,
+        "composure": 4,
+        "resolve": 6,
+        "reasoning": 12
+      },
+      "attack_options": {
+        "impact_item": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": 1,
+          "damage": 2,
+          "supply_threshold": null,
+          "traits": [
+            "contact"
+          ]
+        },
+        "unarmed": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": []
+        }
+      },
+      "rules": [
+        "m.random_contact_move",
+        "m.replacement_injury",
+        "m.replacement_recovery",
+        "m.end_conversion"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "evasive_contact"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 6,
+        "contact_accuracy": 4,
+        "ranged_accuracy": null,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 3,
+        "attack_count": 1,
+        "command": 10,
+        "composure": 8,
+        "resolve": 10,
+        "reasoning": 9
+      },
+      "attack_options": {
+        "fixed_contact": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": [
+            "contact",
+            "outside_arc_strength"
+          ]
+        }
+      },
+      "rules": [
+        "m.small_external_target"
+      ],
+      "protection_threshold": 4,
+      "protection_ignores_penetration": true
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "armoured_contact"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": null,
+        "strength": 4,
+        "resistance": 4,
+        "reserve_points": 2,
+        "reflex": 6,
+        "attack_count": 2,
+        "command": 8,
+        "composure": 6,
+        "resolve": 7,
+        "reasoning": 11
+      },
+      "attack_options": {
+        "contact_item": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": -1,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": [
+            "contact",
+            "six_wound_damage"
+          ]
+        }
+      },
+      "rules": [],
+      "protection_threshold": 5,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.minor_ordinary_profile",
+    "inputs": {
+      "profile": "linked_guardian"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 5,
+        "contact_accuracy": 3,
+        "ranged_accuracy": null,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 2,
+        "reflex": 6,
+        "attack_count": 2,
+        "command": 8,
+        "composure": 6,
+        "resolve": 7,
+        "reasoning": 11
+      },
+      "attack_options": {
+        "contact_item": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": -2,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": [
+            "unarmed_reactions_on_six",
+            "contact"
+          ]
+        }
+      },
+      "rules": [
+        "m.small_external_target",
+        "m.guardian_block",
+        "m.skill_contact_crowd"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.minor_editorial_profile",
+    "inputs": {
+      "profile": "flying_casualty_modifier"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 8,
+        "contact_accuracy": 3,
+        "ranged_accuracy": null,
+        "strength": 2,
+        "resistance": 2,
+        "reserve_points": 1,
+        "reflex": 4,
+        "attack_count": 1,
+        "command": 10,
+        "composure": 8,
+        "resolve": 10,
+        "reasoning": 9
+      },
+      "attack_options": {
+        "unarmed": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": []
+        }
+      },
+      "rules": [
+        "m.small_external_target",
+        "m.editorial_free_flight",
+        "m.editorial_casualty_supplement"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.minor_editorial_profile",
+    "inputs": {
+      "profile": "climbing_reserve_bypass"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 5,
+        "contact_accuracy": 3,
+        "ranged_accuracy": null,
+        "strength": 1,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 4,
+        "attack_count": 1,
+        "command": 10,
+        "composure": 8,
+        "resolve": 10,
+        "reasoning": 9
+      },
+      "attack_options": {
+        "contact_item": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_threshold": null,
+          "traits": [
+            "contact",
+            "reserve_bypass"
+          ]
+        }
+      },
+      "rules": [
+        "m.small_external_target",
+        "m.editorial_climber"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.minor_editorial_profile",
+    "inputs": {
+      "profile": "fast_climber"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 8,
+        "contact_accuracy": 4,
+        "ranged_accuracy": 6,
+        "strength": 4,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 2,
+        "attack_count": 1,
+        "command": 9,
+        "composure": 6,
+        "resolve": 6,
+        "reasoning": 12
+      },
+      "attack_options": {
+        "contact_item": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": null,
+          "penetration": -2,
+          "damage": null,
+          "supply_threshold": null,
+          "traits": [
+            "contact",
+            "reserve_bypass"
+          ]
+        }
+      },
+      "rules": [
+        "m.editorial_climber",
+        "m.editorial_charge_check",
+        "m.straight_transit"
+      ],
+      "protection_threshold": 6,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      411
+    ]
+  },
+  {
+    "rule": "m.minor_editorial_profile",
+    "inputs": {
+      "profile": "binding_climber"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 4,
+        "ranged_accuracy": 6,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 2,
+        "attack_count": 1,
+        "command": 9,
+        "composure": 6,
+        "resolve": 6,
+        "reasoning": 12
+      },
+      "attack_options": {
+        "ranged_item": {
+          "short_range": null,
+          "long_range": "template",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "supply_threshold": 2,
+          "traits": [
+            "m.profile_silent_attack",
+            "template",
+            "binding"
+          ]
+        }
+      },
+      "rules": [
+        "m.editorial_climber",
+        "m.editorial_charge_check",
+        "m.straight_transit"
+      ],
+      "protection_threshold": 6,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      411
+    ]
+  },
+  {
+    "rule": "m.minor_editorial_profile",
+    "inputs": {
+      "profile": "attaching_flier"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 8,
+        "contact_accuracy": 5,
+        "ranged_accuracy": null,
+        "strength": 1,
+        "resistance": 2,
+        "reserve_points": 1,
+        "reflex": 3,
+        "attack_count": 1,
+        "command": 10,
+        "composure": 8,
+        "resolve": 10,
+        "reasoning": 9
+      },
+      "attack_options": {
+        "unarmed": {
+          "short_range": null,
+          "long_range": "engagement",
+          "short_accuracy": null,
+          "long_accuracy": null,
+          "strength": "user",
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": null,
+          "traits": []
+        }
+      },
+      "rules": [
+        "m.small_external_target",
+        "m.editorial_free_flight",
+        "m.editorial_adhesion",
+        "m.editorial_detach",
+        "m.editorial_pre_attachment",
+        "m.editorial_attachment_injury"
+      ],
+      "protection_threshold": null,
+      "protection_ignores_penetration": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "ranged_hit"
+    },
+    "expected": {
+      "hit_modifier": -1
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "stray_hit"
+    },
+    "expected": {
+      "eligible_recipient": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "save"
+    },
+    "expected": {
+      "intrinsic_save": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "save",
+      "nimble_profile": true,
+      "save_die": 3,
+      "penetration": -4,
+      "other_save_modifier": 0
+    },
+    "expected": {
+      "intrinsic_save": true,
+      "saved": false,
+      "applied_penetration": 0
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "save",
+      "nimble_profile": true,
+      "save_die": 4,
+      "penetration": -4,
+      "other_save_modifier": 0
+    },
+    "expected": {
+      "intrinsic_save": true,
+      "saved": true,
+      "applied_penetration": 0
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "save",
+      "nimble_profile": true,
+      "save_die": 3,
+      "penetration": -4,
+      "other_save_modifier": 1
+    },
+    "expected": {
+      "intrinsic_save": true,
+      "saved": true,
+      "applied_penetration": 0
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.small_external_target",
+    "inputs": {
+      "event": "save",
+      "nimble_profile": true,
+      "save_die": 1,
+      "penetration": -4,
+      "other_save_modifier": 6
+    },
+    "expected": {
+      "intrinsic_save": true,
+      "saved": false,
+      "applied_penetration": 0
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.random_contact_move",
+    "inputs": {
+      "move_action": false
+    },
+    "expected": {
+      "activation_action_limit": 1
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.random_contact_move",
+    "inputs": {
+      "move_action": true,
+      "move_dice": [
+        1,
+        1
+      ],
+      "reaches_enemy_contact": false
+    },
+    "expected": {
+      "activation_action_limit": 1,
+      "movement_inches": 2,
+      "counts_as_charge": false,
+      "immediate_attack": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.random_contact_move",
+    "inputs": {
+      "move_action": true,
+      "move_dice": [
+        6,
+        6
+      ],
+      "reaches_enemy_contact": true
+    },
+    "expected": {
+      "activation_action_limit": 1,
+      "movement_inches": 12,
+      "counts_as_charge": true,
+      "immediate_attack": true
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "suppression"
+    },
+    "expected": {
+      "suppressed": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "composure"
+    },
+    "expected": {
+      "auto_pass": true
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "burning"
+    },
+    "expected": {
+      "auto_panic": false,
+      "may_attempt_extinguish": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "injury_roll",
+      "incapacitated": false,
+      "injury_dice": [
+        1,
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "removed": false,
+      "incapacitated": false,
+      "minor_injuries_added": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "injury_roll",
+      "incapacitated": false,
+      "injury_dice": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "removed": false,
+      "incapacitated": true,
+      "minor_injuries_added": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "injury_roll",
+      "incapacitated": true,
+      "injury_dice": [
+        3
+      ]
+    },
+    "expected": {
+      "removed": false,
+      "incapacitated": true,
+      "minor_injuries_added": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "finishing_action",
+      "incapacitated": true
+    },
+    "expected": {
+      "removed": true
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_injury",
+    "inputs": {
+      "event": "finishing_action",
+      "incapacitated": false
+    },
+    "expected": {
+      "removed": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.property_special_target_damage",
+    "inputs": {
+      "target_kind": "qualifying_vegetation",
+      "feature_damage_d3": 1
+    },
+    "expected": {
+      "feature_damage": 1,
+      "destruction_marker_conversion": "unspecified"
+    },
+    "pages": [
+      39,
+      86
+    ]
+  },
+  {
+    "rule": "m.property_special_target_damage",
+    "inputs": {
+      "target_kind": "qualifying_vegetation",
+      "feature_damage_d3": 3
+    },
+    "expected": {
+      "feature_damage": 3,
+      "destruction_marker_conversion": "unspecified"
+    },
+    "pages": [
+      39,
+      86
+    ]
+  },
+  {
+    "rule": "m.property_special_target_damage",
+    "inputs": {
+      "target_kind": "resilient_converter",
+      "reserve_before": 3,
+      "injury_die": null
+    },
+    "expected": {
+      "reserve_after": 2,
+      "casualty_override": false,
+      "injury_face_supplied": false
+    },
+    "pages": [
+      86,
+      408
+    ]
+  },
+  {
+    "rule": "m.property_special_target_damage",
+    "inputs": {
+      "target_kind": "resilient_converter",
+      "reserve_before": 1,
+      "injury_die": 5
+    },
+    "expected": {
+      "reserve_after": 0,
+      "casualty_override": false,
+      "injury_face_supplied": true
+    },
+    "pages": [
+      86,
+      408
+    ]
+  },
+  {
+    "rule": "m.property_special_target_damage",
+    "inputs": {
+      "target_kind": "resilient_converter",
+      "reserve_before": 1,
+      "injury_die": 6
+    },
+    "expected": {
+      "reserve_after": 0,
+      "casualty_override": true,
+      "injury_face_supplied": true
+    },
+    "pages": [
+      86,
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_recovery",
+    "inputs": {
+      "incapacitated": true,
+      "recovery_step": true
+    },
+    "expected": {
+      "stands_up": true,
+      "additional_recovery_step_actions": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_recovery",
+    "inputs": {
+      "incapacitated": true,
+      "recovery_step": false
+    },
+    "expected": {
+      "stands_up": false,
+      "additional_recovery_step_actions": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.replacement_recovery",
+    "inputs": {
+      "incapacitated": false,
+      "recovery_step": true
+    },
+    "expected": {
+      "stands_up": false,
+      "additional_recovery_step_actions": 0
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.end_conversion",
+    "inputs": {
+      "event": "final_phase",
+      "enemy_removed_by_profile": false
+    },
+    "expected": {
+      "replace_removed_enemy_with": null
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.end_conversion",
+    "inputs": {
+      "event": "battle_end",
+      "original_became_replacement": false
+    },
+    "expected": {
+      "original_enters_campaign_absence": false,
+      "additional_conversion_effects": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.end_conversion",
+    "inputs": {
+      "event": "final_phase",
+      "enemy_removed_by_profile": true
+    },
+    "expected": {
+      "replace_removed_enemy_with": "resilient_converter"
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.end_conversion",
+    "inputs": {
+      "event": "battle_end",
+      "original_became_replacement": true
+    },
+    "expected": {
+      "original_enters_campaign_absence": true,
+      "additional_conversion_effects": false
+    },
+    "pages": [
+      408
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": true,
+      "guarding_own_owner": true,
+      "guardian_posture": "t.upright_free",
+      "distance_to_owner": 3
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": true
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": true,
+      "guarding_own_owner": true,
+      "guardian_posture": "t.upright_engaged",
+      "distance_to_owner": 3
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": true
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": true,
+      "guarding_own_owner": true,
+      "guardian_posture": "t.upright_engaged",
+      "distance_to_owner": 3.01
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": true,
+      "guarding_own_owner": true,
+      "guardian_posture": "t.suppressed",
+      "distance_to_owner": 1
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": true,
+      "guarding_own_owner": false,
+      "guardian_posture": "t.upright_free",
+      "distance_to_owner": 1
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.guardian_block",
+    "inputs": {
+      "linked_to_bystander": false,
+      "guarding_own_owner": true,
+      "guardian_posture": "t.upright_free",
+      "distance_to_owner": 1
+    },
+    "expected": {
+      "opponent_finishing_action_blocked": false
+    },
+    "pages": [
+      409
+    ]
+  },
+  {
+    "rule": "m.editorial_climber",
+    "inputs": {
+      "vertical_inches": 0
+    },
+    "expected": {
+      "movement_cost_for_vertical": 0,
+      "rate": "ladder"
+    },
+    "pages": [
+      410,
+      411
+    ]
+  },
+  {
+    "rule": "m.editorial_climber",
+    "inputs": {
+      "vertical_inches": 4.25
+    },
+    "expected": {
+      "movement_cost_for_vertical": 4.25,
+      "rate": "ladder"
+    },
+    "pages": [
+      410,
+      411
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "move"
+    },
+    "expected": {
+      "route_permitted": true,
+      "level_change_restricted": false,
+      "traversable_terrain_surcharge": 0
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "move",
+      "crosses_wall": true
+    },
+    "expected": {
+      "route_permitted": false,
+      "level_change_restricted": false,
+      "traversable_terrain_surcharge": 0
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "move",
+      "crosses_impassable": true
+    },
+    "expected": {
+      "route_permitted": false,
+      "level_change_restricted": false,
+      "traversable_terrain_surcharge": 0
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "move",
+      "ends_over_obstacle": true
+    },
+    "expected": {
+      "route_permitted": false,
+      "level_change_restricted": false,
+      "traversable_terrain_surcharge": 0
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "move",
+      "ends_over_unit": true
+    },
+    "expected": {
+      "route_permitted": false,
+      "level_change_restricted": false,
+      "traversable_terrain_surcharge": 0
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "contact_hit"
+    },
+    "expected": {
+      "opposing_contact_hit_modifier": -2
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_free_flight",
+    "inputs": {
+      "event": "fall"
+    },
+    "expected": {
+      "can_fall": false
+    },
+    "pages": [
+      410,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_casualty_supplement",
+    "inputs": {
+      "removed_by_profile": true,
+      "gate_die": 4,
+      "outcome_die": null
+    },
+    "expected": {
+      "ordinary_lasting_roll": true,
+      "additional_effect": "none"
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.editorial_casualty_supplement",
+    "inputs": {
+      "removed_by_profile": true,
+      "gate_die": 3,
+      "outcome_die": 1
+    },
+    "expected": {
+      "ordinary_lasting_roll": true,
+      "additional_effect": "none"
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.editorial_casualty_supplement",
+    "inputs": {
+      "removed_by_profile": true,
+      "gate_die": 1,
+      "outcome_die": 3
+    },
+    "expected": {
+      "ordinary_lasting_roll": true,
+      "additional_effect": "campaign_absence"
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.editorial_casualty_supplement",
+    "inputs": {
+      "removed_by_profile": true,
+      "gate_die": 2,
+      "outcome_die": 4
+    },
+    "expected": {
+      "ordinary_lasting_roll": true,
+      "additional_effect": "permanent_removal",
+      "destroyed_inventory": [
+        "weapons",
+        "armour",
+        "equipment"
+      ]
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.editorial_casualty_supplement",
+    "inputs": {
+      "removed_by_profile": false
+    },
+    "expected": {
+      "supplement_applies": false
+    },
+    "pages": [
+      410
+    ]
+  },
+  {
+    "rule": "m.editorial_charge_check",
+    "inputs": {
+      "targets_bearer": true,
+      "resolve_rating": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "test_due": true,
+      "passed": true,
+      "charge_action_ends": false,
+      "can_move": true
+    },
+    "pages": [
+      7,
+      411
+    ]
+  },
+  {
+    "rule": "m.editorial_charge_check",
+    "inputs": {
+      "targets_bearer": true,
+      "resolve_rating": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "test_due": true,
+      "passed": false,
+      "charge_action_ends": true,
+      "can_move": false
+    },
+    "pages": [
+      7,
+      411
+    ]
+  },
+  {
+    "rule": "m.editorial_charge_check",
+    "inputs": {
+      "targets_bearer": false
+    },
+    "expected": {
+      "test_due": false
+    },
+    "pages": [
+      411
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": true
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "target_already_attached"
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": false,
+      "die": 1
+    },
+    "expected": {
+      "permitted": true,
+      "attached": true,
+      "victim_prone": true,
+      "may_move": false,
+      "may_shoot": false,
+      "counts_as_incapacitated_in_contact": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": false,
+      "die": 3,
+      "attacker_reflex": 3,
+      "target_reflex": 5
+    },
+    "expected": {
+      "unresolved": "reflex_owner",
+      "using_attacker": false,
+      "using_target": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": false,
+      "die": 3,
+      "attacker_reflex": 3,
+      "target_reflex": 5,
+      "reflex_source": "attacker"
+    },
+    "expected": {
+      "permitted": true,
+      "attached": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": false,
+      "die": 3,
+      "attacker_reflex": 3,
+      "target_reflex": 5,
+      "reflex_source": "target"
+    },
+    "expected": {
+      "permitted": true,
+      "attached": true,
+      "victim_prone": true,
+      "may_move": false,
+      "may_shoot": false,
+      "counts_as_incapacitated_in_contact": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_adhesion",
+    "inputs": {
+      "occupied": false,
+      "die": 6,
+      "attacker_reflex": 3,
+      "target_reflex": 2
+    },
+    "expected": {
+      "permitted": true,
+      "attached": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "attacher_activation",
+      "strength": 3,
+      "dice": [
+        3,
+        3
+      ],
+      "assistants": [
+        {
+          "id": "a",
+          "friendly": true,
+          "in_base_contact": true,
+          "strength": 3
+        },
+        {
+          "id": "b",
+          "friendly": false,
+          "in_base_contact": true,
+          "strength": 5
+        },
+        {
+          "id": "c",
+          "friendly": true,
+          "in_base_contact": false,
+          "strength": 4
+        }
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "effective_strength": 6,
+      "detached": true,
+      "remove_attaching_unit": true,
+      "hit_to_victim": null
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "victim_activation",
+      "strength": 3,
+      "dice": [
+        2,
+        2
+      ],
+      "assistants": []
+    },
+    "expected": {
+      "total": 4,
+      "effective_strength": 3,
+      "detached": false,
+      "remove_attaching_unit": false,
+      "hit_to_victim": {
+        "strength": 4,
+        "ordinary_armour_allowed": false,
+        "damage": "unspecified"
+      }
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "recovery",
+      "strength": 3,
+      "dice": [
+        3,
+        3
+      ],
+      "assistants": []
+    },
+    "expected": {
+      "total": 6,
+      "effective_strength": 3,
+      "detached": false,
+      "remove_attaching_unit": false,
+      "hit_to_victim": null
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "recovery",
+      "strength": 3,
+      "dice": [
+        1,
+        2
+      ],
+      "assistants": []
+    },
+    "expected": {
+      "total": 3,
+      "effective_strength": 3,
+      "detached": true,
+      "remove_attaching_unit": true,
+      "hit_to_victim": null
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "reserve_after_damage_from_attacher",
+      "current_reserve": 0
+    },
+    "expected": {
+      "automatic_casualty": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_detach",
+    "inputs": {
+      "event": "reserve_after_damage_from_attacher",
+      "current_reserve": 1
+    },
+    "expected": {
+      "automatic_casualty": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_pre_attachment",
+    "inputs": {
+      "attached": true,
+      "event": "withdraw"
+    },
+    "expected": {
+      "eligible": false,
+      "attacher_may_react_unarmed": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_pre_attachment",
+    "inputs": {
+      "attached": false,
+      "event": "withdraw"
+    },
+    "expected": {
+      "eligible": true,
+      "attacher_may_react_unarmed": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_pre_attachment",
+    "inputs": {
+      "attached": false,
+      "event": "contact_attack_before_attachment"
+    },
+    "expected": {
+      "eligible": true,
+      "attacher_may_react_unarmed": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 11,
+      "already_has_charge_deterrence": false
+    },
+    "expected": {
+      "campaign_absence": true,
+      "gain_charge_deterrence": true,
+      "enhanced_existing_deterrence": false
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 16,
+      "already_has_charge_deterrence": true
+    },
+    "expected": {
+      "campaign_absence": true,
+      "gain_charge_deterrence": false,
+      "enhanced_existing_deterrence": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 21
+    },
+    "expected": {
+      "campaign_absence": true,
+      "permanent_rating_improvements": {
+        "t.composure": 1,
+        "t.command": 1
+      }
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 26
+    },
+    "expected": {
+      "campaign_absence": true,
+      "permanent_rating_improvements": {
+        "t.composure": 1,
+        "t.command": 1
+      }
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 36
+    },
+    "expected": {
+      "unresolved": "no_printed_entry_for_36",
+      "normal_table_replaced": true
+    },
+    "pages": [
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 31,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 31,
+        "consequence": "t.campaign_absence",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 35,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 31,
+        "consequence": "t.campaign_absence",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 41,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 52,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.ranged_accuracy"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 46,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 52,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.ranged_accuracy"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 51,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 51,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.reasoning",
+          "t.resolve"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 53,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 51,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.reasoning",
+          "t.resolve"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 54,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 56,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.resistance"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 56,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 56,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.resistance"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 61,
+      "caused_by_attack_action": false
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 66,
+        "consequence": "permanent_removal",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_attachment_injury",
+    "inputs": {
+      "result": 66,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "normal_table_replaced": true,
+      "equivalent_standard_outcome": {
+        "result": 66,
+        "consequence": "permanent_removal",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 1
+      }
+    },
+    "pages": [
+      145,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_scar_check",
+    "inputs": {
+      "resolve_rating": 8,
+      "dice": [
+        4,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "discarded": 5,
+      "total": 8,
+      "passed": true,
+      "opposing_activation_ends": false
+    },
+    "pages": [
+      92,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_scar_check",
+    "inputs": {
+      "resolve_rating": 8,
+      "dice": [
+        2,
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "discarded": 6,
+      "total": 8,
+      "passed": true,
+      "opposing_activation_ends": false
+    },
+    "pages": [
+      92,
+      412
+    ]
+  },
+  {
+    "rule": "m.editorial_scar_check",
+    "inputs": {
+      "resolve_rating": 8,
+      "dice": [
+        1,
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "discarded": 6,
+      "total": 6,
+      "passed": false,
+      "opposing_activation_ends": true
+    },
+    "pages": [
+      92,
+      412
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "reserve",
+      "elect_defer": true
+    },
+    "expected": {
+      "set_aside": true
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "reserve",
+      "elect_defer": true,
+      "initially_deployable": false
+    },
+    "expected": {
+      "set_aside": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "order",
+      "deferred_orders": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "z"
+        ]
+      ],
+      "roll_pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "before_round_one_order": [
+        "z",
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "order",
+      "deferred_orders": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ]
+      ],
+      "roll_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "request": "rolloff_pair"
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "place",
+      "visible_to_enemy": true,
+      "nearest_enemy": 9
+    },
+    "expected": {
+      "position_permitted": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "place",
+      "nearest_enemy": 6
+    },
+    "expected": {
+      "position_permitted": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_deferred_deployment",
+    "inputs": {
+      "event": "place",
+      "nearest_enemy": 6.01
+    },
+    "expected": {
+      "position_permitted": true
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_open_target_penalty",
+    "inputs": {
+      "upright_free": true,
+      "cover": "open",
+      "long_range": false
+    },
+    "expected": {
+      "hit_modifier": -1
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_open_target_penalty",
+    "inputs": {
+      "upright_free": true,
+      "cover": "open",
+      "long_range": true
+    },
+    "expected": {
+      "hit_modifier": -2
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_open_target_penalty",
+    "inputs": {
+      "upright_free": false,
+      "cover": "open",
+      "long_range": true
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_open_target_penalty",
+    "inputs": {
+      "upright_free": true,
+      "cover": "partial",
+      "long_range": true
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_contact_crowd",
+    "inputs": {
+      "event": "attack",
+      "ordinary_interference": -2,
+      "other_modifiers": -1
+    },
+    "expected": {
+      "interference_modifier": 0,
+      "other_modifiers": -1
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_contact_crowd",
+    "inputs": {
+      "event": "assist",
+      "otherwise_eligible_to_assist": true
+    },
+    "expected": {
+      "assist_modifier": 1
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_contact_crowd",
+    "inputs": {
+      "event": "assist",
+      "otherwise_eligible_to_assist": false
+    },
+    "expected": {
+      "assist_modifier": 0
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.straight_transit",
+    "inputs": {
+      "upright_free": true,
+      "has_device": true,
+      "slots": 2,
+      "segment_inches": 12,
+      "straight": true,
+      "crosses_terrain": false
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2
+    },
+    "pages": [
+      73
+    ]
+  },
+  {
+    "rule": "m.straight_transit",
+    "inputs": {
+      "upright_free": true,
+      "has_device": true,
+      "slots": 2,
+      "segment_inches": 12.01,
+      "straight": true,
+      "crosses_terrain": false
+    },
+    "expected": {
+      "permitted": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      73
+    ]
+  },
+  {
+    "rule": "m.straight_transit",
+    "inputs": {
+      "upright_free": true,
+      "has_device": true,
+      "slots": 2,
+      "segment_inches": 2,
+      "straight": false,
+      "crosses_terrain": false
+    },
+    "expected": {
+      "permitted": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      73
+    ]
+  },
+  {
+    "rule": "m.straight_transit",
+    "inputs": {
+      "upright_free": true,
+      "has_device": true,
+      "slots": 2,
+      "segment_inches": 5,
+      "straight": true,
+      "crosses_terrain": true
+    },
+    "expected": {
+      "permitted": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      73
+    ]
+  },
+  {
+    "rule": "m.straight_transit",
+    "inputs": {
+      "upright_free": true,
+      "has_device": true,
+      "slots": 1,
+      "segment_inches": 1,
+      "straight": true,
+      "crosses_terrain": false
+    },
+    "expected": {
+      "permitted": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      73
+    ]
+  },
+  {
+    "rule": "m.property_rear_strength",
+    "inputs": {
+      "base_strength": 3,
+      "outside_target_arc": true,
+      "matching_skill": false
+    },
+    "expected": {
+      "strength": 4
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.property_rear_strength",
+    "inputs": {
+      "base_strength": 3,
+      "outside_target_arc": true,
+      "matching_skill": true
+    },
+    "expected": {
+      "strength": 5
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.property_rear_strength",
+    "inputs": {
+      "base_strength": 3,
+      "outside_target_arc": false,
+      "matching_skill": true
+    },
+    "expected": {
+      "strength": 3
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.profile_six_wound_damage",
+    "inputs": {
+      "base_damage": 1,
+      "natural_wound_die": 5
+    },
+    "expected": {
+      "damage": 1
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.profile_six_wound_damage",
+    "inputs": {
+      "base_damage": 1,
+      "natural_wound_die": 6
+    },
+    "expected": {
+      "damage": 2
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.reaction_equipment_trait",
+    "inputs": {
+      "natural_hit_die": 5,
+      "matching_skill": true
+    },
+    "expected": {
+      "unarmed_reactions_for_this_combat": true
+    },
+    "pages": [
+      86,
+      91
+    ]
+  },
+  {
+    "rule": "m.reaction_equipment_trait",
+    "inputs": {
+      "natural_hit_die": 5,
+      "matching_skill": false
+    },
+    "expected": {
+      "unarmed_reactions_for_this_combat": false
+    },
+    "pages": [
+      86,
+      91
+    ]
+  },
+  {
+    "rule": "m.reaction_equipment_trait",
+    "inputs": {
+      "natural_hit_die": 6,
+      "matching_skill": false
+    },
+    "expected": {
+      "unarmed_reactions_for_this_combat": true
+    },
+    "pages": [
+      86,
+      91
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 4,
+      "face": 3,
+      "reserve_before": 3,
+      "save_permitted": true,
+      "save_succeeded": null
+    },
+    "expected": {
+      "roll_injury": false,
+      "reserve": 3
+    },
+    "pages": [
+      89
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 4,
+      "face": 4,
+      "reserve_before": 3,
+      "save_permitted": true,
+      "save_succeeded": true
+    },
+    "expected": {
+      "roll_injury": false,
+      "reserve": 3
+    },
+    "pages": [
+      89
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 4,
+      "face": 4,
+      "reserve_before": 3,
+      "save_permitted": true,
+      "save_succeeded": false
+    },
+    "expected": {
+      "roll_injury": true,
+      "reserve": 3
+    },
+    "pages": [
+      89
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 9,
+      "face": 6,
+      "reserve_before": 3,
+      "save_permitted": false,
+      "save_succeeded": null
+    },
+    "expected": {
+      "roll_injury": true,
+      "reserve": 3
+    },
+    "pages": [
+      89
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 4,
+      "face": 6,
+      "reserve_before": 3
+    },
+    "expected": {
+      "request": "permitted_protection_check",
+      "reserve": 3
+    },
+    "pages": [
+      47,
+      89
+    ]
+  },
+  {
+    "rule": "m.profile_reserve_bypassing_injury",
+    "inputs": {
+      "resistance": 4,
+      "face": 6,
+      "reserve_before": 3,
+      "inorganic_target": true,
+      "apply_editorial_inorganic_ruling": true
+    },
+    "expected": {
+      "unresolved": "ordinary_wound_check_has_no_profile_strength"
+    },
+    "pages": [
+      89
+    ]
+  }
+]

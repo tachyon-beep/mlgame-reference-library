@@ -1,0 +1,60 @@
+{
+  "blocks": 4096,
+  "outcomes": {
+    "stairwell": {
+      "wins": 987,
+      "draws": 2973,
+      "losses": 136,
+      "score_percent": 60.38818359375
+    },
+    "quay": {
+      "wins": 953,
+      "draws": 3031,
+      "losses": 112,
+      "score_percent": 60.26611328125
+    }
+  },
+  "stairwell_minus_quay_pp": 0.1220703125,
+  "paired_interval_pp": [
+    -0.67138671875,
+    0.927734375
+  ],
+  "stairwell_rows_quay_columns": {
+    "W": {
+      "W": 517,
+      "D": 452,
+      "L": 18
+    },
+    "D": {
+      "W": 412,
+      "D": 2517,
+      "L": 44
+    },
+    "L": {
+      "W": 24,
+      "D": 62,
+      "L": 50
+    }
+  },
+  "next_west_menu": {
+    "stairwell": [
+      {
+        "next_decision": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "count": 4096
+      }
+    ],
+    "quay": [
+      {
+        "next_decision": 23,
+        "eligible_fighters": "0",
+        "elevation_move_legal": 1,
+        "count": 4096
+      }
+    ]
+  },
+  "protocol_sha256": "4511882d01b2964cf16f1dc0ce91a3f3663c39dab3da9170b500a15d50feac7f",
+  "archive_sha256": "e89f30b3dfff525926033c3ed49ded7c3a1550f20f4f45d50289c197cf4a24a1",
+  "ledger_sha256": "d0af3b33c091ec44974f83790df3a0ea58f3b4830ce1aff16c467514167e4ce3"
+}

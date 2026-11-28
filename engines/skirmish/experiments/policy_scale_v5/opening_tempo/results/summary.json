@@ -1,0 +1,26 @@
+{
+  "games_per_seat_per_model": 256,
+  "first_20_by_seat": {
+    "scale_0": [
+      62,
+      57
+    ],
+    "scale_100": [
+      167,
+      199
+    ]
+  },
+  "only_scale_0": 21,
+  "only_scale_100": 268,
+  "full_minus_zero_pp": 48.2421875,
+  "interval_pp": [
+    43.5546875,
+    53.125
+  ],
+  "protocol_sha256": "71f5e1cf662ccdf726a1f61f26e53b511310d4d25f8bd68a12b33f661f2e46d6",
+  "models_sha256": {
+    "reference": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+    "scale_0": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+    "scale_100": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683"
+  }
+}

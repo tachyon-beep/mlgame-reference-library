@@ -1,0 +1,1916 @@
+[
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 1
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_visit_counter",
+      "classification": 2,
+      "conflict_d6": 1,
+      "rank": 1
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 2
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_visit_counter",
+      "classification": 2,
+      "conflict_d6": 1,
+      "rank": 2
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 3
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_zone_hazard",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 3
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 4
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_centre_charge",
+      "classification": 2,
+      "conflict_d6": 3,
+      "rank": 4
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 5
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_remove_seniors",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 5
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 6
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_empty_enemy_zone",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 6
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 7
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_contact_collection",
+      "classification": 2,
+      "conflict_d6": 1,
+      "rank": 7
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 8
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_crew_reversal",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 8
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 9
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_isolated_senior",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 9
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 10
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_ignore_minor_injury",
+      "classification": 2,
+      "conflict_d6": 3,
+      "rank": 10
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 11
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_return_member",
+      "classification": 2,
+      "conflict_d6": 4,
+      "rank": 11
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 12
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_crew_doses",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 12
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "diamonds",
+      "rank": 13
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.site_interact",
+      "classification": 2,
+      "conflict_d6": 2,
+      "rank": 13
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 1
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_place_evidence",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 1
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 2
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_sponsored_concession",
+      "classification": 1,
+      "conflict_d6": 1,
+      "rank": 2
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 3
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_contact_removals",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 3
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 4
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_clear_feature",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 4
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 5
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_six_removals",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 5
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 6
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_zone_presence",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 6
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 7
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_rank_reward",
+      "classification": 1,
+      "conflict_d6": 2,
+      "rank": 7
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 8
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_shadow_target",
+      "classification": 1,
+      "conflict_d6": 3,
+      "rank": 8
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 9
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_remove_seniors",
+      "classification": 1,
+      "conflict_d6": 4,
+      "rank": 9
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 10
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_record_commander",
+      "classification": 1,
+      "conflict_d6": 1,
+      "rank": 10
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 11
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_courier_exit",
+      "classification": 1,
+      "conflict_d6": 1,
+      "rank": 11
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 12
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_casualty_currency",
+      "classification": 1,
+      "conflict_d6": 4,
+      "rank": 12
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "spades",
+      "rank": 13
+    },
+    "expected": {
+      "in_deck": true,
+      "rule": "m.mission_extract_reversal",
+      "classification": 1,
+      "conflict_d6": 3,
+      "rank": 13
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_deck_key",
+    "inputs": {
+      "suit": "clubs",
+      "rank": 13
+    },
+    "expected": {
+      "in_deck": false
+    },
+    "pages": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_visit_counter",
+    "inputs": {
+      "rank": 1,
+      "count": 1,
+      "in_enemy_zone": true,
+      "upright": true,
+      "completed_action": true,
+      "standard_zone": false
+    },
+    "expected": {
+      "uses": 2,
+      "optional_redraw": true,
+      "claim": true,
+      "reward": {
+        "standing": 1
+      }
+    },
+    "pages": [
+      24,
+      181,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_visit_counter",
+    "inputs": {
+      "rank": 1,
+      "count": 3,
+      "in_enemy_zone": true,
+      "upright": true,
+      "completed_action": true,
+      "standard_zone": false
+    },
+    "expected": {
+      "uses": 4,
+      "optional_redraw": true,
+      "claim": true,
+      "reward": {
+        "standing": 1
+      }
+    },
+    "pages": [
+      24,
+      181,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_visit_counter",
+    "inputs": {
+      "rank": 2,
+      "count": 1,
+      "in_enemy_zone": true,
+      "upright": true,
+      "completed_action": true,
+      "standard_zone": false
+    },
+    "expected": {
+      "uses": 2,
+      "optional_redraw": true,
+      "claim": true,
+      "reward": {
+        "standing": 1
+      }
+    },
+    "pages": [
+      24,
+      181,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_visit_counter",
+    "inputs": {
+      "rank": 2,
+      "count": 3,
+      "in_enemy_zone": true,
+      "upright": true,
+      "completed_action": true,
+      "standard_zone": false
+    },
+    "expected": {
+      "uses": 4,
+      "optional_redraw": true,
+      "claim": true,
+      "reward": {
+        "standing": 2
+      }
+    },
+    "pages": [
+      24,
+      181,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard",
+    "inputs": {
+      "count": 1,
+      "in_enemy_zone": true,
+      "completed_basic_action": true
+    },
+    "expected": {
+      "uses": 2,
+      "place_marker_touching_unit": true,
+      "claim": true,
+      "reward": {
+        "standing": 2
+      }
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard",
+    "inputs": {
+      "count": 3,
+      "in_enemy_zone": true,
+      "completed_basic_action": true
+    },
+    "expected": {
+      "uses": 4,
+      "place_marker_touching_unit": true,
+      "claim": true,
+      "reward": {
+        "standing": 3
+      }
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard_hit",
+    "inputs": {
+      "placement_round": 2,
+      "current_round": 2,
+      "unit_moved": true,
+      "nearest_distance": 3
+    },
+    "expected": {
+      "automatic_hit": null
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard_hit",
+    "inputs": {
+      "placement_round": 2,
+      "current_round": 3,
+      "unit_moved": true,
+      "nearest_distance": 3
+    },
+    "expected": {
+      "automatic_hit": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      }
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard_hit",
+    "inputs": {
+      "placement_round": 2,
+      "current_round": 3,
+      "unit_moved": false,
+      "nearest_distance": 3
+    },
+    "expected": {
+      "automatic_hit": null
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_zone_hazard_hit",
+    "inputs": {
+      "placement_round": 2,
+      "current_round": 3,
+      "unit_moved": true,
+      "nearest_distance": 3.1
+    },
+    "expected": {
+      "automatic_hit": null
+    },
+    "pages": [
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_centre_charge",
+    "inputs": {
+      "event": "carrier_action",
+      "assigned_carrier": true,
+      "upright": true,
+      "completed_double": true,
+      "centre_distance": 6
+    },
+    "expected": {
+      "planted": true
+    },
+    "pages": [
+      24,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_centre_charge",
+    "inputs": {
+      "event": "casualty",
+      "assigned_carrier": true
+    },
+    "expected": {
+      "replace_with_fragmentation_marker": true
+    },
+    "pages": [
+      24,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_centre_charge",
+    "inputs": {
+      "event": "battle_end",
+      "planted": true,
+      "distances": {
+        "friend": 6,
+        "enemy": 3,
+        "other": 7
+      }
+    },
+    "expected": {
+      "casualties": [
+        "friend",
+        "enemy"
+      ],
+      "claim": true,
+      "reward": {
+        "standing": 4
+      }
+    },
+    "pages": [
+      24,
+      182
+    ]
+  },
+  {
+    "rule": "m.mission_remove_seniors",
+    "inputs": {
+      "card_class": 1,
+      "opponent_class": 1,
+      "battle_end": true,
+      "commander_removed_by_side": true,
+      "participating_deputies": [],
+      "removed_by_side": []
+    },
+    "expected": {
+      "optional_redraw": true,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      182,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_remove_seniors",
+    "inputs": {
+      "card_class": 1,
+      "opponent_class": 2,
+      "battle_end": true,
+      "commander_removed_by_side": true,
+      "participating_deputies": [
+        "x"
+      ],
+      "removed_by_side": [
+        "x"
+      ]
+    },
+    "expected": {
+      "optional_redraw": false,
+      "claim": true,
+      "reward": {
+        "standing": 4,
+        "opposing_standing": -2
+      }
+    },
+    "pages": [
+      182,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_remove_seniors",
+    "inputs": {
+      "card_class": 2,
+      "opponent_class": 1,
+      "battle_end": true,
+      "commander_removed_by_side": true,
+      "participating_deputies": [],
+      "removed_by_side": []
+    },
+    "expected": {
+      "optional_redraw": false,
+      "claim": true,
+      "reward": {
+        "standing": 4,
+        "opposing_standing": -2
+      }
+    },
+    "pages": [
+      182,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_remove_seniors",
+    "inputs": {
+      "card_class": 2,
+      "opponent_class": 2,
+      "battle_end": true,
+      "commander_removed_by_side": true,
+      "participating_deputies": [
+        "x",
+        "y"
+      ],
+      "removed_by_side": [
+        "x"
+      ]
+    },
+    "expected": {
+      "optional_redraw": false,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      182,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_empty_enemy_zone",
+    "inputs": {
+      "battle_end": true,
+      "opposing_units_in_own_zone": 0
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "currency": 200
+      }
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_contact_collection",
+    "inputs": {
+      "engaged_enemy": true,
+      "completed_double_instead_of_fight": true
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "currency": 100
+      }
+    },
+    "pages": [
+      26,
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_crew_reversal",
+    "inputs": {
+      "event": "selection",
+      "round_number": 3,
+      "after_priority_before_ready": true,
+      "crew_roles": {
+        "a": "t.commander",
+        "b": "t.deputy",
+        "c": "t.line_member",
+        "d": "t.trainee"
+      }
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "c",
+        "d"
+      ]
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_crew_reversal",
+    "inputs": {
+      "event": "selection",
+      "round_number": 2,
+      "after_priority_before_ready": true,
+      "crew_roles": {
+        "a": "t.commander",
+        "b": "t.deputy",
+        "c": "t.line_member",
+        "d": "t.trainee"
+      },
+      "drawn_unit": "d"
+    },
+    "expected": {
+      "selection_due": false
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_crew_reversal",
+    "inputs": {
+      "event": "casualty",
+      "removed_after_reveal": true,
+      "removed_by_original_side": false
+    },
+    "expected": {
+      "skip_original_unit_lasting_roll": true,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_crew_reversal",
+    "inputs": {
+      "event": "casualty",
+      "removed_after_reveal": true,
+      "removed_by_original_side": true
+    },
+    "expected": {
+      "skip_original_unit_lasting_roll": true,
+      "claim": true,
+      "reward": {
+        "currency": 150
+      }
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_isolated_senior",
+    "inputs": {
+      "opposing_member": true,
+      "participated": true,
+      "rank": "t.deputy",
+      "battle_end": true,
+      "personal_enemy_removals": 3,
+      "selected_is_casualty": false
+    },
+    "expected": {
+      "selected_unit_cannot_group_activate": true,
+      "claim": true,
+      "reward": {
+        "standing": 3,
+        "chosen_enemy_skill": "m.skill_charge_gate"
+      }
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_isolated_senior",
+    "inputs": {
+      "opposing_member": true,
+      "participated": true,
+      "rank": "t.commander",
+      "battle_end": true,
+      "personal_enemy_removals": 4,
+      "selected_is_casualty": true
+    },
+    "expected": {
+      "selected_unit_cannot_group_activate": true,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_ignore_minor_injury",
+    "inputs": {
+      "readiness_step": true,
+      "announce": true
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "ignore_minor_injury_effects": "rest_of_battle",
+        "optional_discard_existing_minor_injuries": true
+      }
+    },
+    "pages": [
+      183
+    ]
+  },
+  {
+    "rule": "m.mission_return_member",
+    "inputs": {
+      "event": "declare",
+      "post_step": "wrap",
+      "announce": true
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "optional_return_at_step": 6
+      }
+    },
+    "pages": [
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_return_member",
+    "inputs": {
+      "event": "restore",
+      "post_step": 6,
+      "claimed": true,
+      "died_this_campaign": true,
+      "resistance": 3,
+      "original_equipment": [
+        "a"
+      ],
+      "already_has_skill": true
+    },
+    "expected": {
+      "restored": true,
+      "equipment": [
+        "a"
+      ],
+      "resistance": 2,
+      "new_skill": null
+    },
+    "pages": [
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_crew_doses",
+    "inputs": {
+      "event": "declare",
+      "readiness_step": true,
+      "announce": true,
+      "crew": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "unresolved": "fewer_than_three_crew_members"
+    },
+    "pages": [
+      80,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_crew_doses",
+    "inputs": {
+      "event": "declare",
+      "readiness_step": true,
+      "announce": true,
+      "crew": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "selected": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "immediate_doses": [
+          "a",
+          "c",
+          "d"
+        ],
+        "dose_rule": "m.consumable_draw_ability"
+      }
+    },
+    "pages": [
+      80,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_crew_doses",
+    "inputs": {
+      "event": "stock",
+      "claimed": true,
+      "post_step": 2,
+      "die": 6
+    },
+    "expected": {
+      "add_doses": 7
+    },
+    "pages": [
+      80,
+      184
+    ]
+  },
+  {
+    "rule": "m.setup_objective_sites",
+    "inputs": {
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "distances_from_zone": [
+        6,
+        6,
+        6
+      ],
+      "pairwise_distances": [
+        8,
+        8,
+        8
+      ]
+    },
+    "expected": {
+      "valid": true
+    },
+    "pages": [
+      25,
+      184
+    ]
+  },
+  {
+    "rule": "m.setup_objective_sites",
+    "inputs": {
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "distances_from_zone": [
+        5,
+        8,
+        9
+      ],
+      "pairwise_distances": [
+        8,
+        8,
+        8
+      ]
+    },
+    "expected": {
+      "valid": false
+    },
+    "pages": [
+      25,
+      184
+    ]
+  },
+  {
+    "rule": "m.setup_objective_sites",
+    "inputs": {
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "distances_from_zone": [
+        7,
+        7,
+        9
+      ],
+      "pairwise_distances": [
+        10,
+        7,
+        9
+      ]
+    },
+    "expected": {
+      "valid": false
+    },
+    "pages": [
+      25,
+      184
+    ]
+  },
+  {
+    "rule": "m.site_interact",
+    "inputs": {
+      "count": 2,
+      "standing_free": true,
+      "chosen_site": true,
+      "site_distance": 1,
+      "completed_double": true,
+      "reasoning": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "count": 3,
+      "claim": true,
+      "reward": {
+        "currency": 150
+      }
+    },
+    "pages": [
+      7,
+      25,
+      184
+    ]
+  },
+  {
+    "rule": "m.site_interact",
+    "inputs": {
+      "count": 2,
+      "standing_free": true,
+      "chosen_site": true,
+      "site_distance": 1,
+      "completed_double": true,
+      "reasoning": 7,
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "count": 2,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      7,
+      25,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_place_evidence",
+    "inputs": {
+      "count": 1,
+      "upright": true,
+      "enemy_incapacitated": true,
+      "target_distance": 1,
+      "completed_basic": true,
+      "eligibility_reading": "card",
+      "eligible_to_finish": null,
+      "engaged": null
+    },
+    "expected": {
+      "uses": 2,
+      "claim": true,
+      "reward": {
+        "currency": 100
+      }
+    },
+    "pages": [
+      21,
+      26,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_place_evidence",
+    "inputs": {
+      "count": 1,
+      "upright": true,
+      "enemy_incapacitated": true,
+      "target_distance": 1,
+      "completed_basic": true,
+      "eligibility_reading": "finishing_action",
+      "eligible_to_finish": false,
+      "engaged": null
+    },
+    "expected": {
+      "uses": 1,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      21,
+      26,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_place_evidence",
+    "inputs": {
+      "count": 1,
+      "upright": true,
+      "enemy_incapacitated": true,
+      "target_distance": 1,
+      "completed_basic": true,
+      "eligibility_reading": "action_heading",
+      "eligible_to_finish": null,
+      "engaged": true
+    },
+    "expected": {
+      "uses": 2,
+      "claim": true,
+      "reward": {
+        "currency": 100
+      }
+    },
+    "pages": [
+      21,
+      26,
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_sponsored_concession",
+    "inputs": {
+      "readiness_step": true,
+      "offer": true,
+      "accept": true
+    },
+    "expected": {
+      "opponent_forfeits": true,
+      "opponent_currency": 250,
+      "offering_side_debit": 0,
+      "claim": true,
+      "reward": {
+        "standing": 4
+      }
+    },
+    "pages": [
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_sponsored_concession",
+    "inputs": {
+      "readiness_step": true,
+      "offer": true,
+      "accept": false
+    },
+    "expected": {
+      "opponent_forfeits": false,
+      "opponent_currency": 0,
+      "offering_side_debit": 0,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      184
+    ]
+  },
+  {
+    "rule": "m.mission_contact_removals",
+    "inputs": {
+      "removal_events": [
+        {
+          "unit": "a",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "b",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "c",
+          "attack": "contact",
+          "contact_trait": true
+        }
+      ]
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "standing": 2
+      }
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_contact_removals",
+    "inputs": {
+      "removal_events": [
+        {
+          "unit": "a",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "a",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "b",
+          "attack": "contact",
+          "contact_trait": true
+        }
+      ]
+    },
+    "expected": {
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_six_removals",
+    "inputs": {
+      "removal_events": [
+        {
+          "unit": "a",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "b",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "c",
+          "attack": "contact",
+          "contact_trait": true
+        },
+        {
+          "unit": "d",
+          "attack": "ranged"
+        },
+        {
+          "unit": "e",
+          "attack": "ranged"
+        },
+        {
+          "unit": "f",
+          "attack": "ranged"
+        }
+      ]
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "standing": 4
+      }
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_clear_feature",
+    "inputs": {
+      "distance_from_own_zone": 12,
+      "battle_end": true,
+      "enemy_distances": [
+        6.1,
+        8
+      ],
+      "reward": "asset",
+      "unclaimed_asset": "a"
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "claim_asset": "a"
+      }
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_clear_feature",
+    "inputs": {
+      "distance_from_own_zone": 12,
+      "battle_end": true,
+      "enemy_distances": [
+        6
+      ],
+      "reward": "standing"
+    },
+    "expected": {
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_zone_presence",
+    "inputs": {
+      "battle_end": true,
+      "postures_in_enemy_zone": [
+        "t.upright_free",
+        "t.upright_free",
+        "t.upright_free",
+        "t.upright_engaged"
+      ]
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "currency": 150
+      }
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_zone_presence",
+    "inputs": {
+      "battle_end": true,
+      "postures_in_enemy_zone": [
+        "t.upright_free",
+        "t.upright_free",
+        "t.upright_free",
+        "t.suppressed"
+      ]
+    },
+    "expected": {
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_rank_reward",
+    "inputs": {
+      "battle_end": true,
+      "enemy_commander_removed": true,
+      "enemy_deputies_removed": 2
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "standing": 4
+      }
+    },
+    "pages": [
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_shadow_target",
+    "inputs": {
+      "event": "choose",
+      "readiness_step": true,
+      "opposing_crew": [
+        "s",
+        "u"
+      ],
+      "drawn_unit": "s"
+    },
+    "expected": {
+      "subject": "s"
+    },
+    "pages": [
+      25,
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_shadow_target",
+    "inputs": {
+      "event": "start",
+      "upright": true,
+      "completed_double": true,
+      "subject_distance": 12
+    },
+    "expected": {
+      "tracking": true,
+      "no_other_action_this_turn": true
+    },
+    "pages": [
+      25,
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_shadow_target",
+    "inputs": {
+      "event": "follow",
+      "following": true,
+      "subject_moved": true,
+      "obstructed": true
+    },
+    "expected": {
+      "follow_to_within_inches": 12,
+      "stop_at_obstruction": true
+    },
+    "pages": [
+      25,
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_shadow_target",
+    "inputs": {
+      "event": "battle_end",
+      "battle_end": true,
+      "following": true,
+      "participant_id": "p",
+      "participating_units": [
+        "p",
+        "q"
+      ],
+      "skill_face": 3
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "currency": 50,
+        "recipient": "p",
+        "skill": "skill.concealment.3"
+      }
+    },
+    "pages": [
+      25,
+      185
+    ]
+  },
+  {
+    "rule": "m.mission_record_commander",
+    "inputs": {
+      "event": "record",
+      "upright": true,
+      "completed_double": true,
+      "start_distance": 6
+    },
+    "expected": {
+      "recorded": true
+    },
+    "pages": [
+      25,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_record_commander",
+    "inputs": {
+      "event": "exit",
+      "recorded_on_earlier_activation": true,
+      "elect_exit": true,
+      "start_distance": 1
+    },
+    "expected": {
+      "extracted": true,
+      "casualty": false
+    },
+    "pages": [
+      25,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_record_commander",
+    "inputs": {
+      "event": "battle_end",
+      "previously_extracted": true
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "standing": 2
+      }
+    },
+    "pages": [
+      25,
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_courier_exit",
+    "inputs": {
+      "is_assigned_crew_member": true,
+      "round_end": true,
+      "in_enemy_zone": true,
+      "elect_exit": true
+    },
+    "expected": {
+      "remove_without_casualty": true,
+      "claim": true,
+      "reward": {
+        "standing": 2
+      }
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_casualty_currency",
+    "inputs": {
+      "opponent_class": 2,
+      "wrap": true,
+      "removed_enemy_count": 3
+    },
+    "expected": {
+      "optional_redraw": false,
+      "claim": true,
+      "reward": {
+        "currency": 150
+      }
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_casualty_currency",
+    "inputs": {
+      "opponent_class": 1,
+      "wrap": true,
+      "removed_enemy_count": 3
+    },
+    "expected": {
+      "optional_redraw": true,
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_extract_reversal",
+    "inputs": {
+      "event": "selection",
+      "crew_roles": {
+        "a": "t.commander",
+        "b": "t.deputy",
+        "c": "t.line_member",
+        "d": "t.trainee"
+      },
+      "drawn_unit": "c"
+    },
+    "expected": {
+      "switched_unit": "c",
+      "duration": "rest_of_battle"
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_extract_reversal",
+    "inputs": {
+      "event": "casualty",
+      "switched_unit_is_casualty": true
+    },
+    "expected": {
+      "skip_original_unit_lasting_roll": true
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_extract_reversal",
+    "inputs": {
+      "event": "battle_end",
+      "battle_end": true,
+      "posture": "t.upright_engaged",
+      "in_own_zone": true
+    },
+    "expected": {
+      "claim": false,
+      "reward": {}
+    },
+    "pages": [
+      186
+    ]
+  },
+  {
+    "rule": "m.mission_extract_reversal",
+    "inputs": {
+      "event": "battle_end",
+      "battle_end": true,
+      "posture": "t.upright_free",
+      "in_own_zone": true
+    },
+    "expected": {
+      "claim": true,
+      "reward": {
+        "currency": 150
+      }
+    },
+    "pages": [
+      186
+    ]
+  }
+]

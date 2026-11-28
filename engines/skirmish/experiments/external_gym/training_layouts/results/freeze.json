@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "1ecf5f2c16cf71db8dde88f68c6a8215e969a3dfdd1020eec83034406c1649f9",
+  "source_hashes": {
+    "engine.py": "0a065d0d22d839d8c03f9fff643a438099ba1ec2cd05f3b127de9671053a842b",
+    "gym_env.py": "e269a0bf11adbc2ee883f5dd015df5c4762368de0af7889a0f20999c429b69c1",
+    "gymnasium_env.py": "ce21bb3da8f3fd9ea1d5d75e4817b5b6145e928cd57ced11421b452f2ec8d171",
+    "policy.py": "5f449ced8ed72ffc7980af0ca3ea26cc4068d760058dcc5a9f0074224faac181",
+    "experiments/external_gym/actor.py": "190966ff0e1bc1afd5ec142273c73b48c38e8cab1a44f24c61ea73322aba1e34",
+    "experiments/external_gym/run.py": "3a77cc80b9e8c7e98d320c4f3427f85b2b2b901238a3ac2a5f2690acb16dc5f7",
+    "experiments/layout_identity/audit.py": "0e8c20c1e2da89e0970224133a53b8a79c10bba0e697eb8b621d5ca735036c55",
+    "artifacts/v5/policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "experiments/policy_scale_v5/results/policies.json": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+  },
+  "files": {
+    "geometry.json": "cc77b60a1087adf0f8e319eb29a372aebedb76919029a2b51f4fe693258451d6",
+    "training.json": "4a7dcfe12d05a2cf84ee50d9728c688c8e40af7e0765e94119d598085b6f45a3",
+    "one.json": "45f6366e3b7c70233b8c9b6ba4aa6424c298adb0be5201c7d6c64c5c83a7a449",
+    "four.json": "b5422d9284245d084fa477a54b7580e8ced018b0d95cd2da65846663c0906f75"
+  }
+}

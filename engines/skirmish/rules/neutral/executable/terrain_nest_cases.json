@@ -1,0 +1,595 @@
+[
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": false,
+      "feature_gap": 1
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1.01
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1
+    },
+    "expected": {
+      "check_required": true,
+      "request": "trigger_d6"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 1,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 1,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 1,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 6,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 2,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 1,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 2,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 6,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 3,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 1,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 3,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": true,
+      "hits": 6,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 4,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 4,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 5,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 5,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 6,
+      "count_face": 1
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 6,
+      "count_face": 6
+    },
+    "expected": {
+      "triggered": false,
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42
+    ],
+    "inputs": {
+      "stage": "trigger",
+      "activation_ended": true,
+      "feature_gap": 1,
+      "trigger_face": 3
+    },
+    "expected": {
+      "triggered": true,
+      "posture": "t.suppressed",
+      "request": "hit_count_d6"
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 1,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 2,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 3,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 4,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "damage": 1,
+      "save": {
+        "required": null,
+        "roll_available": false,
+        "saved": false
+      },
+      "outcome": {
+        "reserve": 3,
+        "injury_dice_used": 0,
+        "posture": "t.suppressed",
+        "resistance": 1,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 5,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "damage": 1,
+      "save": {
+        "required": null,
+        "roll_available": false,
+        "saved": false
+      },
+      "outcome": {
+        "reserve": 3,
+        "injury_dice_used": 0,
+        "posture": "t.suppressed",
+        "resistance": 1,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 1,
+      "wound_face": 6,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 4,
+        "wounded": true
+      },
+      "damage": 2,
+      "save": {
+        "required": null,
+        "roll_available": false,
+        "saved": false
+      },
+      "outcome": {
+        "reserve": 2,
+        "injury_dice_used": 0,
+        "posture": "t.suppressed",
+        "resistance": 1,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 1,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 2,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 3,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 4,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 5,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 6,
+      "reserve": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": true
+      },
+      "damage": 2,
+      "save": {
+        "required": null,
+        "roll_available": false,
+        "saved": false
+      },
+      "outcome": {
+        "reserve": 2,
+        "injury_dice_used": 0,
+        "posture": "t.suppressed",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.hazard_contact_burst",
+    "pages": [
+      42,
+      47,
+      88
+    ],
+    "inputs": {
+      "stage": "hit",
+      "resistance": 3,
+      "wound_face": 6,
+      "armour_target": 4,
+      "save_face": 4
+    },
+    "expected": {
+      "wound": {
+        "required": 6,
+        "wounded": true
+      },
+      "damage": 2,
+      "save": {
+        "required": 4,
+        "roll_available": true,
+        "saved": true
+      }
+    }
+  }
+]

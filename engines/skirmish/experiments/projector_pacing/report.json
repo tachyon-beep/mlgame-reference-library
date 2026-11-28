@@ -1,0 +1,157 @@
+{
+  "cutoff": "2026-11-21T11:05:00Z",
+  "segments": [
+    {
+      "folder": "/tmp/necro-native-projector-0SNhbW/sustained",
+      "pin": "23a20f9",
+      "started": 18,
+      "completion_records": 17
+    },
+    {
+      "folder": "/tmp/necro-native-resumed-Xn1MZR/sustained",
+      "pin": "f40c288",
+      "started": 4,
+      "completion_records": 3
+    },
+    {
+      "folder": "/tmp/necro-native-resumed-Xn1MZR/supervision/attempt-mhju_ute/sustained",
+      "pin": "f40c288",
+      "started": 13,
+      "completion_records": 12
+    }
+  ],
+  "incomplete_at_cutoff": [
+    {
+      "id": "88325c4584afeec99b8dbbd1",
+      "seed": 67376499126553,
+      "opponent": "scale_50",
+      "utc": "2026-11-21T08:20:02.834Z"
+    },
+    {
+      "id": "a6cabe24acc18db1fc78f40e",
+      "seed": 187798742403006,
+      "opponent": "scale_75",
+      "utc": "2026-11-21T08:34:03.146Z"
+    },
+    {
+      "id": "fa1f535fb57348a26a253a2f",
+      "seed": 50624275287987,
+      "opponent": "scale_50",
+      "utc": "2026-11-21T09:06:40.637Z"
+    }
+  ],
+  "verification_errors": [],
+  "total": 32,
+  "total_decisions": 3002,
+  "first_shot_bins": {
+    "21-30": 10,
+    "31+": 3,
+    "11-15": 11,
+    "6-10": 4,
+    "16-20": 4
+  },
+  "first_decision": {
+    "shot": {
+      "count": 32,
+      "min": 8,
+      "median": 17.0,
+      "max": 34
+    },
+    "injury": {
+      "count": 32,
+      "min": 8,
+      "median": 30.5,
+      "max": 84
+    },
+    "removal": {
+      "count": 29,
+      "min": 13,
+      "median": 47,
+      "max": 104
+    },
+    "team_empty": {
+      "count": 13,
+      "min": 39,
+      "median": 77,
+      "max": 103
+    },
+    "terminal_elimination": {
+      "count": 13,
+      "min": 39,
+      "median": 80,
+      "max": 103
+    }
+  },
+  "within20": {
+    "shot": 19,
+    "injury": 8,
+    "removal": 2,
+    "team_empty": 0,
+    "terminal_elimination": 0
+  },
+  "injury_or_removal_within20": 8,
+  "opponents": {
+    "scale_0": {
+      "games": 8,
+      "shot_by20": 4,
+      "injury_by20": 1
+    },
+    "scale_100": {
+      "games": 5,
+      "shot_by20": 4,
+      "injury_by20": 1
+    },
+    "scale_25": {
+      "games": 8,
+      "shot_by20": 5,
+      "injury_by20": 2
+    },
+    "scale_50": {
+      "games": 6,
+      "shot_by20": 4,
+      "injury_by20": 2
+    },
+    "scale_75": {
+      "games": 5,
+      "shot_by20": 2,
+      "injury_by20": 2
+    }
+  },
+  "server_seconds_from_201": {
+    "shot_server_seconds": {
+      "count": 32,
+      "min": 11.0,
+      "median": 26.0,
+      "max": 54.0
+    },
+    "injury_server_seconds": {
+      "count": 32,
+      "min": 11.0,
+      "median": 48.0,
+      "max": 134.0
+    },
+    "twenty_server_seconds": {
+      "count": 32,
+      "min": 31.0,
+      "median": 31.0,
+      "max": 32.0
+    }
+  },
+  "matched_step_timestamps": 3002,
+  "seed11": {
+    "scale_0": {
+      "shot": 22,
+      "injury": 48,
+      "removal": 48,
+      "team_empty": null,
+      "terminal_elimination": null
+    },
+    "scale_100": {
+      "shot": 10,
+      "injury": 16,
+      "removal": 53,
+      "team_empty": null,
+      "terminal_elimination": null
+    }
+  }
+}

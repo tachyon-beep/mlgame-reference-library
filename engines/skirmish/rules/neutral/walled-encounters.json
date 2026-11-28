@@ -1,0 +1,189 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.ranked_departures",
+      "pages": [
+        330
+      ],
+      "setup": [
+        "m.tile_ranked_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.tile_score"
+      ],
+      "ending": [
+        "m.tile_score_end"
+      ],
+      "campaign_rewards": [
+        "m.tile_ranked_income",
+        "m.tile_ranked_experience",
+        "m.tile_ranked_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        },
+        "m.tile_ranked_income": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.central_ambush",
+      "pages": [
+        331
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.cross_ambush_setup",
+        "m.tile_ranked_cards",
+        "m.cross_ambush_first_group",
+        "m.cross_ambush_outer",
+        "m.cross_ambush_later_group",
+        "m.cross_ambush_priority"
+      ],
+      "during_battle": [
+        "m.ambush_limit",
+        "m.cross_ambush_points"
+      ],
+      "ending": [
+        "m.cross_ambush_end"
+      ],
+      "campaign_rewards": [
+        "m.tile_ranked_income",
+        "m.tile_ranked_experience",
+        "m.tile_ranked_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "central_ambush"
+        },
+        "m.tile_ranked_income": {
+          "scenario": "central_ambush"
+        }
+      }
+    },
+    {
+      "id": "scenario.container_collection",
+      "pages": [
+        332
+      ],
+      "setup": [
+        "m.collection_layout",
+        "m.collection_crew_cap",
+        "m.collection_cards",
+        "m.collection_place_containers",
+        "m.collection_deploy"
+      ],
+      "during_battle": [
+        "m.isolation_event",
+        "m.container_score"
+      ],
+      "ending": [
+        "m.container_end",
+        "m.container_victory"
+      ],
+      "campaign_rewards": [
+        "m.collection_income",
+        "m.collection_experience",
+        "m.collection_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.variable_objective",
+      "pages": [
+        333
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.tile_raider_setup",
+        "m.tile_ranked_cards",
+        "m.tile_raider_objective"
+      ],
+      "during_battle": [
+        "m.tile_raider_casualty_points",
+        "m.tile_raider_qualified_exit",
+        "m.defender_withdraw_override",
+        "m.tile_defender_reserves",
+        "m.tile_defender_reentry"
+      ],
+      "ending": [
+        "m.cross_ambush_end"
+      ],
+      "campaign_rewards": [
+        "m.tile_ranked_income",
+        "m.tile_ranked_experience",
+        "m.tile_ranked_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "variable_objective"
+        },
+        "m.tile_ranked_income": {
+          "scenario": "raider"
+        }
+      }
+    },
+    {
+      "id": "scenario.defended_marker",
+      "pages": [
+        334,
+        335
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.relic_layout",
+        "m.relic_crews",
+        "m.relic_cards",
+        "m.relic_defender_deploy",
+        "m.relic_attacker_deploy"
+      ],
+      "during_battle": [
+        "m.relic_card_gate",
+        "m.patrol_pool",
+        "m.border_objective",
+        "m.tile_defender_reserves",
+        "m.tile_defender_reentry"
+      ],
+      "ending": [
+        "m.relic_end"
+      ],
+      "campaign_rewards": [
+        "m.relic_income",
+        "m.relic_experience",
+        "m.relic_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.guarded_supplies",
+      "pages": [
+        336
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.guarded_setup",
+        "m.tile_ranked_cards",
+        "m.guarded_place"
+      ],
+      "during_battle": [
+        "m.container_fixed"
+      ],
+      "ending": [
+        "m.guarded_result"
+      ],
+      "campaign_rewards": [
+        "m.guarded_income",
+        "m.guarded_experience",
+        "m.guarded_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "guarded_supplies"
+        }
+      }
+    }
+  ]
+}

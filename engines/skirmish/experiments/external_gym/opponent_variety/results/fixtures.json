@@ -1,0 +1,20 @@
+{
+  "fixed": {
+    "outcome": "d",
+    "decisions": 115,
+    "rounds": 18,
+    "first": "B2 takes aim.",
+    "verified": "Verified 115 decisions from seed 956040000.",
+    "replay_sha256": "b3ff516fab3657eac0a15da54071296064118e15c4b72ab15d867b773c3f62c0",
+    "actor_sha256": "e53df1f0b22517cbd5b590c801f617723fe1a2beb39f4fd7d7787641560b0e8c"
+  },
+  "varied": {
+    "outcome": "d",
+    "decisions": 121,
+    "rounds": 18,
+    "first": "B2 takes aim.",
+    "verified": "Verified 121 decisions from seed 956040000.",
+    "replay_sha256": "bf49838cde2c9690e88dad0e8d52949dcdb23e591e218aab63a01cdd4286bd36",
+    "actor_sha256": "15de201f23d60e96ace1f9d474fb050742c5876f720ccae24f48e09e5746f023"
+  }
+}

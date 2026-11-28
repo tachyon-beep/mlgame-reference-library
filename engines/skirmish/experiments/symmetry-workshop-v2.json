@@ -1,0 +1,92 @@
+{
+  "absolute_probability_tolerance": 1e-12,
+  "checkpoints": [
+    "reference",
+    "rookie",
+    "veteran",
+    "regular"
+  ],
+  "first_map": 511000,
+  "fixed_demo_comparison": {
+    "cover": 2,
+    "hit_threshold_or_visibility": 24
+  },
+  "full_matches_per_map": 4,
+  "geometry_discrepancies": {},
+  "maps_scanned": 4096,
+  "observations_and_transitions": {
+    "complete_games": 128,
+    "d6_draws": 11983,
+    "legal_pairs": 67771,
+    "mapped_probabilities": 271084,
+    "max_probability_delta": 0,
+    "naturally_mirrored_deployments": 26,
+    "priority_pairs_swapped": 1870,
+    "reordered_states": 1326,
+    "same_uniform_different_action": 325,
+    "states": 11957,
+    "states_with_helper_option": 40,
+    "states_with_injury_choice": 15,
+    "states_with_out_of_ammo": 3757,
+    "states_with_pinned": 7394,
+    "states_with_serious_injury": 2230,
+    "transition_aim": 1512,
+    "transition_blind_fire": 982,
+    "transition_choose_injury": 15,
+    "transition_crawl": 510,
+    "transition_hold": 2025,
+    "transition_move": 4022,
+    "transition_recover": 463,
+    "transition_reload": 325,
+    "transition_shoot": 1722,
+    "transition_stand_up": 381
+  },
+  "reproduction": {
+    "differing_shared_features": [],
+    "map": "workshop-v2-512056",
+    "nodes_in_fighter_order": [
+      "ramp",
+      "a1",
+      "pit",
+      "b1"
+    ],
+    "rays": [
+      {
+        "exact_clearance_squared_minus_radius_squared": "0",
+        "float_clearance_squared_minus_radius_squared": 4.163336342344337e-17,
+        "from": "ramp",
+        "threshold": null,
+        "to": "pit"
+      },
+      {
+        "exact_clearance_squared_minus_radius_squared": "0",
+        "float_clearance_squared_minus_radius_squared": -1.249000902703301e-16,
+        "from": "stair",
+        "threshold": null,
+        "to": "pit"
+      }
+    ],
+    "shoot_probabilities": {
+      "reference": {
+        "east": 0.0,
+        "west": 0.0
+      },
+      "regular": {
+        "east": 0.0,
+        "west": 0.0
+      },
+      "rookie": {
+        "east": 0.0,
+        "west": 0.0
+      },
+      "veteran": {
+        "east": 0.0,
+        "west": 0.0
+      }
+    }
+  },
+  "rules_version": 5,
+  "seed_base": 511000000,
+  "trajectory_maps": 32,
+  "workshop_version": 2
+}

@@ -1,0 +1,40 @@
+{
+  "n_seeds": 512,
+  "games_per_scale": 1024,
+  "reference_seats": [
+    0,
+    1
+  ],
+  "seed_span": [
+    913760000,
+    913760511
+  ],
+  "protocol_sha256": "a355e844b29aceb8798cb82ae9a72258c25d8a0ca79ba9391a2ed5b04a17e200",
+  "any_ladder_by_ref_seat": {
+    "0": [
+      380,
+      395
+    ],
+    "1": [
+      283,
+      229
+    ]
+  },
+  "any_ladder": {
+    "0": 775,
+    "1": 512
+  },
+  "paired_game_table": {
+    "x0_0_x1_0": 132,
+    "x0_0_x1_1": 117,
+    "x0_1_x1_0": 380,
+    "x0_1_x1_1": 395
+  },
+  "difference_pp": -25.68359375,
+  "interval_pp": [
+    -29.58984375,
+    -21.77734375
+  ],
+  "reconciled_outcomes": 2048,
+  "matches_csv_sha256": "5a74939a1bc66a13df115192d657276144ea55bbaacba095696659711df52e13"
+}

@@ -10,7 +10,7 @@ import re
 import csv
 import sys
 
-PACK = Path(__file__).resolve().parents[2] / "themes/the-one-who-stayed/playtest"
+PACK = Path(__file__).resolve().parents[3] / "games/tows-card/playtest"
 CAPS = "Wiring Privacy Voice Hands Memory Signal".split()
 
 

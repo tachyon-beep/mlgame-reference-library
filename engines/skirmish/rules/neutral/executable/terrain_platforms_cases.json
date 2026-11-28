@@ -1,0 +1,188 @@
+[
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_engaged", "control_gap": 1},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.suppressed", "control_gap": 1},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1.01},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "used_this_activation": true},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "slots": 0},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "active": false},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "control": "none"},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "board": "walled", "control": "adjacent_substitute"},
+    "expected": {"legal": false, "actions_spent": 0},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1},
+    "expected": {"legal": true, "request": "reasoning_2d6"},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 4]},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 7, "threshold": 7, "passed": true, "dice_used": 2}, "request": "standing_platform_occupants"},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 4], "units": [{"id": "first", "posture": "t.upright_free", "partly_on_platform": true, "items": ["a", "b"]}, {"id": "other", "posture": "t.upright_engaged", "partly_on_platform": true, "items": ["c"]}, {"id": "away", "posture": "t.upright_free", "partly_on_platform": false}, {"id": "prone", "posture": "t.suppressed", "partly_on_platform": true}]},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 7, "threshold": 7, "passed": true, "dice_used": 2}, "property": "m.profile_automatic_wound_on_hit", "expires": "battle_end", "granted_to": {"first": ["a", "b"], "other": ["c"]}},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 3], "units": [{"id": "first", "posture": "t.upright_free", "partly_on_platform": true, "items": ["a", "b"]}, {"id": "other", "posture": "t.upright_engaged", "partly_on_platform": true, "items": ["c"]}, {"id": "away", "posture": "t.upright_free", "partly_on_platform": false}, {"id": "prone", "posture": "t.suppressed", "partly_on_platform": true}]},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 6, "threshold": 7, "passed": false, "dice_used": 2}, "suppression_triggered": ["first", "other"], "postures": {"first": "t.suppressed", "other": "t.upright_engaged"}, "profile": {"strength": 2, "penetration": 0, "damage": 1, "property": "m.profile_automatic_wound_on_hit", "automatic_wound": false}, "request": "one_d6_per_recipient"},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 3], "units": [{"id": "first", "posture": "t.upright_free", "partly_on_platform": true, "items": ["a", "b"]}, {"id": "other", "posture": "t.upright_engaged", "partly_on_platform": true, "items": ["c"]}, {"id": "away", "posture": "t.upright_free", "partly_on_platform": false}, {"id": "prone", "posture": "t.suppressed", "partly_on_platform": true}], "hit_count_faces": {"first": 6, "other": 1}},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 6, "threshold": 7, "passed": false, "dice_used": 2}, "suppression_triggered": ["first", "other"], "postures": {"first": "t.suppressed", "other": "t.upright_engaged"}, "profile": {"strength": 2, "penetration": 0, "damage": 1, "property": "m.profile_automatic_wound_on_hit", "automatic_wound": false}, "hits": {"first": 6, "other": 1}},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 4], "board": "open", "control": "adjacent_substitute", "platform_present": false, "units": [{"id": "down", "posture": "t.incapacitated", "feature_gap": 3, "items": ["item"]}, {"id": "far", "posture": "t.upright_free", "feature_gap": 3.001}]},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 7, "threshold": 7, "passed": true, "dice_used": 2}, "property": "m.profile_automatic_wound_on_hit", "expires": "battle_end", "granted_to": {"down": ["item"]}},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 3], "board": "open", "control": "adjacent_substitute", "platform_present": false, "units": [{"id": "down", "posture": "t.incapacitated", "feature_gap": 3, "items": ["item"]}, {"id": "far", "posture": "t.upright_free", "feature_gap": 3.001}], "hit_count_faces": {"down": 4}},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 6, "threshold": 7, "passed": false, "dice_used": 2}, "suppression_triggered": ["down"], "postures": {"down": "t.incapacitated"}, "profile": {"strength": 2, "penetration": 0, "damage": 1, "property": "m.profile_automatic_wound_on_hit", "automatic_wound": false}, "hits": {"down": 4}},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_platform_charge",
+    "inputs": {"posture": "t.upright_free", "control_gap": 1, "reasoning": 7, "faces": [3, 3], "units": []},
+    "expected": {"legal": true, "actions_spent": 1, "used_this_activation": true, "check": {"total": 6, "threshold": 7, "passed": false, "dice_used": 2}, "suppression_triggered": [], "postures": {}, "profile": {"strength": 2, "penetration": 0, "damage": 1, "property": "m.profile_automatic_wound_on_hit", "automatic_wound": false}, "hits": {}},
+    "pages": [23, 31, 88]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"present": false},
+    "expected": {"present": false, "applies": false},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"event": "cover", "board": "open", "cover_fraction": 0.49},
+    "expected": {"cover": "partial"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"event": "cover", "board": "open", "cover_fraction": 0.5},
+    "expected": {"cover": "full"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"event": "cover", "board": "walled", "cover_fraction": 0.5},
+    "expected": {"cover": "partial"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"event": "cover", "board": "walled", "cover_fraction": 0.49},
+    "expected": {"cover": "full"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"event": "cover", "board": "open", "cover_fraction": 0.4, "disputed": true},
+    "expected": {"request": "roll_off"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "ranged", "hit": false},
+    "expected": {"present": true, "tested": false},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "other", "hit": true},
+    "expected": {"present": true, "tested": false},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "stray", "hit": true},
+    "expected": {"present": true, "request": "d6_plus_attack_strength"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "ranged", "hit": true, "strength": 2, "face": 4},
+    "expected": {"present": true, "total": 6, "triggered": false},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "contact", "hit": true, "strength": 4, "face": 3},
+    "expected": {"remove_after_area": true, "total": 7, "triggered": true, "profile_rule": "m.profile_catalogue_throw_small_displacement", "diameter": 3, "strength": 3, "penetration": 0, "damage": 1, "origin": "fixture", "displacement_rule": "m.impact_displacement_trait", "request": "observed_bases_under_marker"},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "stray", "hit": true, "strength": 1, "face": 6, "observed_bases": [{"id": "blocked", "overlapped": true, "screened_from_origin": false}, {"id": "off", "overlapped": false, "screened_from_origin": false}, {"id": "under", "overlapped": true, "screened_from_origin": false}, {"id": "screen", "overlapped": true, "screened_from_origin": true}]},
+    "expected": {"remove_after_area": true, "total": 7, "triggered": true, "profile_rule": "m.profile_catalogue_throw_small_displacement", "diameter": 3, "strength": 3, "penetration": 0, "damage": 1, "origin": "fixture", "displacement_rule": "m.impact_displacement_trait", "recipients": ["blocked", "under"]},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "stray", "hit": true, "strength": 1, "face": 6, "observed_bases": [{"id": "blocked", "overlapped": true, "screened_from_origin": false}, {"id": "off", "overlapped": false, "screened_from_origin": false}, {"id": "under", "overlapped": true, "screened_from_origin": false}, {"id": "screen", "overlapped": true, "screened_from_origin": true}], "displacement": {"blocked": {"strength": 4, "circle_face": 4, "blocking_distance": 0.5}, "under": {"strength": 4, "circle_face": 3}}},
+    "expected": {"remove_after_area": true, "total": 7, "triggered": true, "profile_rule": "m.profile_catalogue_throw_small_displacement", "diameter": 3, "strength": 3, "penetration": 0, "damage": 1, "origin": "fixture", "displacement_rule": "m.impact_displacement_trait", "recipients": ["blocked", "under"], "displacement": {"blocked": {"triggered": true, "damage": 2, "move_inches": 0.5, "direction": "away_from_centre", "edge_test": false, "fall": false, "follow_requested": false}, "under": {"triggered": false, "damage": 1, "move_inches": 0}}},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "stray", "hit": true, "strength": 1, "face": 6, "observed_bases": [{"id": "centre", "overlapped": true, "screened_from_origin": false}], "displacement": {"centre": {"strength": 2, "circle_face": 2, "centres_coincide": true, "scatter_direction": "east"}}},
+    "expected": {"remove_after_area": true, "total": 7, "triggered": true, "profile_rule": "m.profile_catalogue_throw_small_displacement", "diameter": 3, "strength": 3, "penetration": 0, "damage": 1, "origin": "fixture", "displacement_rule": "m.impact_displacement_trait", "recipients": ["centre"], "displacement": {"centre": {"triggered": true, "damage": 1, "move_inches": 1, "direction": "east", "edge_test": false, "fall": false, "follow_requested": false}}},
+    "pages": [31, 37, 63, 87]
+  },
+  {
+    "rule": "m.terrain_volatile_stack",
+    "inputs": {"source": "stray", "hit": true, "strength": 1, "face": 6, "observed_bases": [{"id": "off", "overlapped": false, "screened_from_origin": false}], "displacement": {}},
+    "expected": {"remove_after_area": true, "total": 7, "triggered": true, "profile_rule": "m.profile_catalogue_throw_small_displacement", "diameter": 3, "strength": 3, "penetration": 0, "damage": 1, "origin": "fixture", "displacement_rule": "m.impact_displacement_trait", "recipients": [], "displacement": {}},
+    "pages": [31, 37, 63, 87]
+  }
+]

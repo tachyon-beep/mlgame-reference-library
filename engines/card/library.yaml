@@ -1,0 +1,11 @@
+kind: engine
+name: card
+title: Card engine (base Netrunner v26.03 reference, shared engine terms)
+# Working name until the engine gets its real name. Holds the neutral base-Netrunner
+# specification and formal proofs (spec/), ENGINE-TERMS.md (the shared engine
+# references the constructed games use) and the edition-scope and ruling notes.
+# Imported from ml_card_game with full history (S2). Paths in spec/ documents are
+# relative to this folder; run commands from here (see README.md).
+licence: "CC-BY-4.0 (rules prose); CC0-1.0 data; MIT code and TLA+"
+ml_clean: true
+status: active

@@ -1,0 +1,371 @@
+[
+  {
+    "rule": "m.recruit_setup",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "crew_values": [
+        300,
+        499
+      ]
+    },
+    "expected": {
+      "chosen_crew_size": [
+        4,
+        4
+      ],
+      "population": 12,
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          1,
+          0
+        ],
+        "chosen_pool": "eligible"
+      },
+      "suggested_profile": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 4,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 4,
+        "t.attack_count": 1,
+        "t.command": 8,
+        "t.composure": 7,
+        "t.resolve": 7,
+        "t.reasoning": 8
+      }
+    }
+  },
+  {
+    "rule": "m.recruit_placement",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "placed": 0,
+      "priority_side": 0,
+      "edge_distance": 12,
+      "nearest_unit": null,
+      "reading": null
+    },
+    "expected": {
+      "placer": 0,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.recruit_placement",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "placed": 1,
+      "priority_side": 0,
+      "edge_distance": 13,
+      "nearest_unit": null,
+      "reading": null
+    },
+    "expected": {
+      "placer": 1,
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.recruit_placement",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "placed": 11,
+      "priority_side": 0,
+      "edge_distance": 11,
+      "nearest_unit": 3,
+      "reading": null
+    },
+    "expected": {
+      "placer": 1,
+      "unresolved": "placement_connective",
+      "readings": {
+        "literal_or": true,
+        "avoid_both": false
+      }
+    }
+  },
+  {
+    "rule": "m.recruit_placement",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "placed": 11,
+      "priority_side": 0,
+      "edge_distance": 11,
+      "nearest_unit": 3,
+      "reading": "avoid_both"
+    },
+    "expected": {
+      "placer": 1,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_convert_bystander",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "allegiance": "neutral",
+      "distance": 3,
+      "command": 8,
+      "command_faces": [
+        4,
+        4
+      ],
+      "resolve": 7,
+      "resolve_faces": null,
+      "friends": 0
+    },
+    "expected": {
+      "change_control": true,
+      "clear_readiness": false,
+      "ready_next_round": true
+    }
+  },
+  {
+    "rule": "m.scenario_convert_bystander",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "allegiance": "neutral",
+      "distance": 3.1,
+      "command": 8,
+      "command_faces": [
+        6,
+        6
+      ],
+      "resolve": 7,
+      "resolve_faces": null,
+      "friends": 0
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.scenario_convert_bystander",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "allegiance": "opposing",
+      "distance": 3,
+      "command": 8,
+      "command_faces": [
+        4,
+        3
+      ],
+      "resolve": 7,
+      "resolve_faces": null,
+      "friends": 0
+    },
+    "expected": {
+      "change_control": false
+    }
+  },
+  {
+    "rule": "m.scenario_convert_bystander",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "allegiance": "opposing",
+      "distance": 3,
+      "command": 8,
+      "command_faces": [
+        4,
+        4
+      ],
+      "resolve": 7,
+      "resolve_faces": [
+        2,
+        4
+      ],
+      "friends": 1
+    },
+    "expected": {
+      "change_control": false,
+      "free_shot_at_actor_offered": true
+    }
+  },
+  {
+    "rule": "m.scenario_convert_bystander",
+    "pages": [
+      380
+    ],
+    "inputs": {
+      "allegiance": "opposing",
+      "distance": 3,
+      "command": 8,
+      "command_faces": [
+        4,
+        4
+      ],
+      "resolve": 7,
+      "resolve_faces": [
+        2,
+        4
+      ],
+      "friends": 0
+    },
+    "expected": {
+      "change_control": true,
+      "clear_readiness": true,
+      "ready_next_round": true
+    }
+  },
+  {
+    "rule": "m.recruit_result",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "present": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.recruit_result",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "present": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.recruit_result",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.recruit_resources",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "mode": "ordinary",
+      "controlled": 2,
+      "casualties_inflicted": 3,
+      "won": true,
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "currency": 50,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    }
+  },
+  {
+    "rule": "m.recruit_resources",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "mode": "early",
+      "controlled": 2,
+      "casualties_inflicted": 3,
+      "won": true,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "currency": 30,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    }
+  },
+  {
+    "rule": "m.recruit_resources",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "mode": "late",
+      "controlled": 2,
+      "casualties_inflicted": 3,
+      "won": true,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 3,
+      "salvage_rolls_offered": 1
+    }
+  },
+  {
+    "rule": "m.recruit_experience",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "participated": true,
+      "converted_opponent": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.recruit_experience",
+    "pages": [
+      381
+    ],
+    "inputs": {
+      "participated": true,
+      "converted_opponent": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  }
+]

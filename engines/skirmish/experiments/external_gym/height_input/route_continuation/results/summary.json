@@ -1,0 +1,41 @@
+{
+  "pairs": 4096,
+  "arms": {
+    "stairs": {
+      "wins": 1006,
+      "draws": 2905,
+      "losses": 185,
+      "score": 0.6002197265625
+    },
+    "barricade": {
+      "wins": 920,
+      "draws": 3021,
+      "losses": 155,
+      "score": 0.5933837890625
+    }
+  },
+  "stairs_minus_barricade": 0.0068359375,
+  "paired_interval": [
+    -0.0029296875,
+    0.0166015625
+  ],
+  "stairs_rows_barricade_columns": {
+    "W": {
+      "W": 369,
+      "D": 598,
+      "L": 39
+    },
+    "D": {
+      "W": 505,
+      "D": 2314,
+      "L": 86
+    },
+    "L": {
+      "W": 46,
+      "D": 109,
+      "L": 30
+    }
+  },
+  "archive_sha256": "f536c49d626e742e2e813dc1c5bd1b0966bfb9ba073c379fbcf96cb5c84a6f92",
+  "protocol_sha256": "6992f8811509865551b7d4551a5d256b7e50eb18797dcaa7102daec07d9a6d16"
+}

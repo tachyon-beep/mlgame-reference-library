@@ -1,0 +1,272 @@
+[
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"board_inches": [60, 36], "features": {"platform": {"height": 2.1, "across": 3, "impassable": true}, "drum": {"height": 2, "across": 2, "hazardous": true}, "rail": {"height": 2, "across": 3}}},
+    "expected": {"suggested_inches": [48, 48], "board_inches": [60, 36], "features": {"platform": {"printed_class": "structure", "placement_class": "structure", "difficult": false, "hazardous": false, "blocks_ordinary_movement": true, "blocks_sight_and_measurement": true}, "drum": {"printed_class": "obstacle", "placement_class": "obstacle", "difficult": false, "hazardous": true, "blocks_ordinary_movement": false, "blocks_sight_and_measurement": false}, "rail": {"printed_class": null, "placement_class": null, "difficult": false, "hazardous": false, "blocks_ordinary_movement": false, "blocks_sight_and_measurement": false}}, "next_pass": "structures"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "structures", "defender": 1, "features": {"rail": {"height": 2, "across": 3}}, "placed": ["rail"]},
+    "expected": {"request": "agree_mixed_dimension_class", "piece": "rail"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "structures", "defender": 1, "features": {"rail": {"height": 2, "across": 3, "placement_class": "structure"}}, "placed": ["rail"]},
+    "expected": {"placed_by": [1], "next_placer": 0, "either_may_stop": true},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "structures", "roll_pairs": [[6, 6], [1, 2]], "stopped_by": 1, "features": {"platform": {"height": 2.1, "across": 3, "impassable": true}}, "final_piece": "platform"},
+    "expected": {"placed_by": [0], "final_option_side": 0, "next": "obstacles"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "obstacles", "roll_pairs": [[1, 6]], "features": {"drum": {"height": 2, "across": 2, "hazardous": true}}, "placed": ["drum"], "stopped_by": 0},
+    "expected": {"placed_by": [1], "final_option_side": 1, "next": "m.default_containers"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "obstacles", "defender": 0, "features": {"drum": {"height": 2, "across": 2, "hazardous": true}}, "placed": ["drum"], "outside_board": ["drum"]},
+    "expected": {"legal": false, "piece": "drum", "reason": "outside_board"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"stage": "structures", "defender": 1, "features": {"drum": {"height": 2, "across": 2, "hazardous": true}}, "placed": ["drum"]},
+    "expected": {"legal": false, "piece": "drum", "reason": "wrong_pass"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.terrain_open_board",
+    "inputs": {"special_setup": true},
+    "expected": {"use_default": false},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 2, "roll_pairs": [[3, 3]]},
+    "expected": {"request": "roll_off"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 2, "roll_pairs": [[3, 3], [1, 6]], "tiles": [{"sides_inches": [12, 12], "walls": true}]},
+    "expected": {"placed_by": [1], "next_placer": 0},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 2, "defender": 0, "tiles": [{"sides_inches": [12, 12], "walls": true}, {"sides_inches": [12, 12], "walls": true, "contacts": [6]}]},
+    "expected": {"placed_by": [0, 1], "next": "m.tile_place_doors"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 3, "defender": 0, "tiles": [{"sides_inches": [12, 12], "walls": true}, {"sides_inches": [12, 12], "walls": true, "contacts": [12]}, {"sides_inches": [12, 12], "walls": true, "contacts": [3, 5.99]}]},
+    "expected": {"legal": false, "index": 2, "reason": "insufficient_single_edge_contact"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 1, "defender": 0, "tiles": [{"sides_inches": [12, 12], "walls": false}]},
+    "expected": {"legal": false, "index": 0, "reason": "requires_walled_12_inch_square"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 1, "defender": 0, "tiles": [{"sides_inches": [12, 11.99], "walls": true}]},
+    "expected": {"legal": false, "index": 0, "reason": "requires_walled_12_inch_square"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place",
+    "inputs": {"maximum": 1, "defender": 1, "tiles": [{"sides_inches": [12, 12], "walls": true}, {"sides_inches": [12, 12], "walls": true}]},
+    "expected": {"legal": false, "index": 1, "reason": "scenario_maximum"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 0, "doors": [{"side": 1}]},
+    "expected": {"legal": false, "reason": "wrong_first_placer"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 1, "doors": [{"side": 1}, {"side": 0}], "stopped_by": 0},
+    "expected": {"legal": false, "reason": "three_doors_before_stopping"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"roll_pairs": [[1, 1], [2, 4]], "doors": [{"side": 1}, {"side": 0}, {"side": 1}]},
+    "expected": {"first": 1, "doors": [{"side": 1, "opened": false, "locked": false, "wounds": 4}, {"side": 0, "opened": false, "locked": false, "wounds": 4}, {"side": 1, "opened": false, "locked": false, "wounds": 4}], "either_may_stop": true},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 1, "doors": [{"side": 1}, {"side": 0}, {"side": 1}], "stopped_by": 1, "final_door": {"side": 1}},
+    "expected": {"legal": false, "reason": "other_side_has_final_option"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 1, "doors": [{"side": 1}, {"side": 0}, {"side": 1}], "stopped_by": 0},
+    "expected": {"doors": [{"side": 1, "opened": false, "locked": false, "wounds": 4}, {"side": 0, "opened": false, "locked": false, "wounds": 4}, {"side": 1, "opened": false, "locked": false, "wounds": 4}], "final_option_side": 1, "next": "m.tile_place_obstacles"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 1, "doors": [{"side": 1}, {"side": 0}, {"side": 1}], "stopped_by": 0, "final_door": {"side": 1, "controls": [{"side": "a", "touches_wall": true, "door_gap": 1}, {"side": "b", "touches_wall": true, "door_gap": 0.8}]}},
+    "expected": {"doors": [{"side": 1, "opened": false, "locked": false, "wounds": 4}, {"side": 0, "opened": false, "locked": false, "wounds": 4}, {"side": 1, "opened": false, "locked": false, "wounds": 4}, {"side": 1, "opened": false, "locked": true, "wounds": 4}], "final_option_side": 1, "next": "m.tile_place_obstacles"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_doors",
+    "inputs": {"defender": 1, "doors": [{"side": 1, "controls": [{"side": "a", "touches_wall": true, "door_gap": 0}, {"side": "b", "touches_wall": true, "door_gap": 1.01}]}]},
+    "expected": {"legal": false, "index": 0, "reason": "invalid_control_positions"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 1},
+    "expected": {"request": "agree_d6_ownership", "options": ["shared", "per_side"]},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 1, "reading": "per_side"},
+    "expected": {"request": "d6", "count": 2, "reading": "per_side"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"roll_pairs": [[2, 5]], "reading": "per_side", "dice": [1, 6]},
+    "expected": {"reading": "per_side", "order": [1, 0, 1, 1], "next_placer": 1},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 0, "reading": "shared", "dice": [6], "on_board": [true, true, true, true, true, true]},
+    "expected": {"reading": "shared", "order": [0, 1, 0, 1, 0, 1], "request": "optional_passage_per_side"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 0, "reading": "shared", "dice": [1], "on_board": [true], "passages": [null, {"length": 2, "spans_wall_width": 2}]},
+    "expected": {"reading": "shared", "order": [0], "passages_placed": [false, true], "next": "m.default_containers"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 1, "reading": "per_side", "dice": [2, 1], "on_board": [true, true, true], "passages": [{"length": 2.01, "spans_wall_width": 2}, null]},
+    "expected": {"legal": false, "passage_legal_by_side": [false, true]},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 1, "reading": "shared", "dice": [2], "on_board": [true, false]},
+    "expected": {"legal": false, "reason": "obstacle_count_or_position"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_place_obstacles",
+    "inputs": {"defender": 0, "reading": "shared", "dice": [3], "on_board": [true], "passages": [null, null]},
+    "expected": {"legal": false, "reason": "place_obstacles_before_passages"},
+    "pages": [325]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"roll_pairs": [[4, 4], [3, 1]]},
+    "expected": {"deployment_order": [0, 1], "first": ["one_tile", "edge_strip_3"], "second": ["tile_one_full_tile_away", "opposite_edge_strip_2"]},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 1, "zones": [{"kind": "edge", "id": "north"}, {"kind": "tile", "id": "tile2"}], "whole_tiles_between": 0},
+    "expected": {"zones_legal": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 1, "zones": [{"kind": "tile", "id": "tile1"}, {"kind": "tile", "id": "tile2"}], "whole_tiles_between": 1},
+    "expected": {"deployment_order": [1, 0], "zones_legal": true},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 1, "zones": [{"kind": "tile", "id": "tile1"}, {"kind": "edge", "id": "south"}]},
+    "expected": {"request": "identify_edge_opposite_first_zone"},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 1, "zones": [{"kind": "edge", "id": "north"}, {"kind": "edge", "id": "east"}], "opposite_edge": "south"},
+    "expected": {"zones_legal": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 1, "zones": [{"kind": "edge", "id": "north"}, {"kind": "edge", "id": "south"}], "opposite_edge": "south", "crews": [["a", "b"], ["c", "d"]], "positions": {"a": {"enclosed_by_walls": false, "gap_to_selected_edge": 2}, "b": {"enclosed_by_walls": false, "gap_to_selected_edge": 2.001}, "c": {"enclosed_by_walls": false, "gap_to_selected_edge": 3}, "d": {"enclosed_by_walls": false, "gap_to_selected_edge": 3.01}}},
+    "expected": {"deployment_order": [1, 0], "zones_legal": true, "legal_by_unit": {"c": true, "d": false, "a": true, "b": false}, "legal": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"defender": 0, "zones": [{"kind": "tile", "id": "tile1"}, {"kind": "tile", "id": "tile2"}], "whole_tiles_between": 1, "crews": [["a", "b"], ["c", "d"]], "positions": {"a": {"tile_id": "tile1", "enclosed_by_walls": true, "has_traversable_wall_duct": true}, "b": {"tile_id": "tile1", "enclosed_by_walls": true}, "c": {"enclosed_by_walls": false, "tile_id": "tile1"}, "d": {"enclosed_by_walls": false, "tile_id": "tile2"}}},
+    "expected": {"deployment_order": [0, 1], "zones_legal": true, "legal_by_unit": {"a": true, "b": false, "c": false, "d": true}, "legal": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"special_zones": true},
+    "expected": {"use_default_zones": false, "enclosure_check_still_applies": true},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"reserve_position": {"enclosed_by_walls": true}},
+    "expected": {"enclosure_allows_entry": false, "arrival_rule": "m.reserve_deploy"},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"special_zones": true, "reserve_position": {"enclosed_by_walls": true, "has_traversable_wall_duct": true}},
+    "expected": {"enclosure_allows_entry": true, "arrival_rule": "m.reserve_deploy"},
+    "pages": [327]
+  },
+  {
+    "rule": "m.deploy_halves",
+    "inputs": {"equal_halves": false},
+    "expected": {"legal": false, "reason": "divide_into_equal_halves"},
+    "pages": [327]
+  },
+  {
+    "rule": "m.deploy_halves",
+    "inputs": {"roll_pairs": [[4, 4], [2, 5]]},
+    "expected": {"request": "choose_half", "chooser": 1},
+    "pages": [327]
+  },
+  {
+    "rule": "m.deploy_halves",
+    "inputs": {"defender": 1, "first_half": 0, "crews": [["a", "b"], ["c", "d"]], "positions": {"a": {"half": 1, "line_gap": 12}, "b": {"half": 1, "line_gap": 11.99}, "c": {"half": 0, "line_gap": 13}, "d": {"half": 1, "line_gap": 13}}},
+    "expected": {"deployment_order": [1, 0], "halves_by_side": [1, 0], "minimum_line_gap": 12, "legal_by_unit": {"a": true, "b": false, "c": true, "d": false}, "legal": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.deploy_halves",
+    "inputs": {"special_zones": true},
+    "expected": {"use_default_zones": false},
+    "pages": [327]
+  },
+  {
+    "rule": "m.tile_deploy",
+    "inputs": {"special_zones": true, "crews": [["X"], ["Y"]], "positions": {"X": {"enclosed_by_walls": false}, "Y": {"enclosed_by_walls": true}}},
+    "expected": {"use_default_zones": false, "enclosure_check_still_applies": true, "enclosure_allows_by_unit": {"X": true, "Y": false}},
+    "pages": [327]
+  }
+]

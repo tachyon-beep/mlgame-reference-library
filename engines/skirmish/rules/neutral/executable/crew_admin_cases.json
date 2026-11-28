@@ -1,0 +1,1912 @@
+[
+  {
+    "rule": "m.unit_reference_card",
+    "pages": [
+      8
+    ],
+    "inputs": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "rank": "deputy",
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ],
+      "advanced": true,
+      "value": 80
+    },
+    "expected": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "command_office": "deputy",
+      "value": 80,
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ]
+    }
+  },
+  {
+    "rule": "m.unit_reference_card",
+    "pages": [
+      8
+    ],
+    "inputs": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "rank": "commander",
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ],
+      "advanced": false,
+      "value": null
+    },
+    "expected": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "command_office": "commander",
+      "value": null,
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ]
+    }
+  },
+  {
+    "rule": "m.unit_reference_card",
+    "pages": [
+      8
+    ],
+    "inputs": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "rank": "line",
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ],
+      "advanced": true,
+      "value": 50
+    },
+    "expected": {
+      "piece": "p",
+      "member": "u",
+      "name": "R",
+      "command_office": null,
+      "value": 50,
+      "ratings": {
+        "t.strength": 3
+      },
+      "attack_items": [
+        "a"
+      ],
+      "skills": [
+        "s"
+      ],
+      "equipment": [
+        "protection"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [
+        "a",
+        "b"
+      ],
+      "count": 2,
+      "configuration_choices": {
+        "a": "a2"
+      }
+    },
+    "expected": {
+      "members": [
+        "a",
+        "b"
+      ],
+      "cards": [
+        "a2",
+        "b1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [
+        "c"
+      ],
+      "count": null,
+      "configuration_choices": null
+    },
+    "expected": {
+      "members": [
+        "c"
+      ],
+      "cards": [
+        "c1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [],
+      "count": null,
+      "configuration_choices": null
+    },
+    "expected": {
+      "members": [],
+      "cards": []
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [
+        "c",
+        "b",
+        "a"
+      ],
+      "count": null,
+      "configuration_choices": {
+        "a": "a1"
+      }
+    },
+    "expected": {
+      "members": [
+        "c",
+        "b",
+        "a"
+      ],
+      "cards": [
+        "c1",
+        "b1",
+        "a1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [
+        "c",
+        "a"
+      ],
+      "count": 2,
+      "configuration_choices": null
+    },
+    "expected": {
+      "request": "choose_variant",
+      "member": "a",
+      "options": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": null,
+      "count": 1,
+      "configuration_choices": null
+    },
+    "expected": {
+      "request": "choose_members",
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ],
+      "required": 1
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": null,
+      "count": 4,
+      "configuration_choices": null
+    },
+    "expected": {
+      "request": "resolve_selection_shortfall",
+      "required": 4,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_choose",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "selected": [
+        "b",
+        "c",
+        "a"
+      ],
+      "count": 5,
+      "adjudicated_count": 3,
+      "configuration_choices": {
+        "a": "a1"
+      }
+    },
+    "expected": {
+      "members": [
+        "b",
+        "c",
+        "a"
+      ],
+      "cards": [
+        "b1",
+        "c1",
+        "a1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 2,
+      "configuration_draws": null,
+      "shuffled_card_order": null
+    },
+    "expected": {
+      "request": "random_variant_draw",
+      "member": "a",
+      "options": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 2,
+      "configuration_draws": {
+        "a": "a1"
+      },
+      "shuffled_card_order": null
+    },
+    "expected": {
+      "request": "shuffle",
+      "cards": [
+        "a1",
+        "b1",
+        "c1"
+      ],
+      "deal_count": 2
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 2,
+      "configuration_draws": {
+        "a": "a2"
+      },
+      "shuffled_card_order": [
+        "b1",
+        "a2",
+        "c1"
+      ]
+    },
+    "expected": {
+      "members": [
+        "b",
+        "a"
+      ],
+      "cards": [
+        "b1",
+        "a2"
+      ],
+      "remaining_cards": [
+        "c1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 0,
+      "configuration_draws": {
+        "a": "a1"
+      },
+      "shuffled_card_order": [
+        "a1",
+        "c1",
+        "b1"
+      ]
+    },
+    "expected": {
+      "members": [],
+      "cards": [],
+      "remaining_cards": [
+        "a1",
+        "c1",
+        "b1"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 3,
+      "configuration_draws": {
+        "a": "a1"
+      },
+      "shuffled_card_order": [
+        "c1",
+        "a1",
+        "b1"
+      ]
+    },
+    "expected": {
+      "members": [
+        "c",
+        "a",
+        "b"
+      ],
+      "cards": [
+        "c1",
+        "a1",
+        "b1"
+      ],
+      "remaining_cards": []
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 4,
+      "configuration_draws": null,
+      "shuffled_card_order": null
+    },
+    "expected": {
+      "request": "resolve_selection_shortfall",
+      "required": 4,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "rule": "m.crew_sample",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "a1",
+          "a2"
+        ],
+        "b": [
+          "b1"
+        ],
+        "c": [
+          "c1"
+        ],
+        "d": [
+          "d1",
+          "d2"
+        ]
+      },
+      "unavailable": [
+        "d"
+      ],
+      "count": 5,
+      "adjudicated_count": 3,
+      "configuration_draws": {
+        "a": "a2"
+      },
+      "shuffled_card_order": [
+        "b1",
+        "c1",
+        "a2"
+      ]
+    },
+    "expected": {
+      "members": [
+        "b",
+        "c",
+        "a"
+      ],
+      "cards": [
+        "b1",
+        "c1",
+        "a2"
+      ],
+      "remaining_cards": []
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "choose",
+      "count": 2,
+      "chosen": [
+        "a",
+        "a"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "a",
+        "a"
+      ],
+      "remaining_cards": [
+        "b"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "random",
+      "count": 2,
+      "random_draw": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "b",
+        "a"
+      ],
+      "remaining_cards": [
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "choose",
+      "count": 0,
+      "chosen": null
+    },
+    "expected": {
+      "hand": [],
+      "remaining_cards": [
+        "a",
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "random",
+      "count": 1,
+      "random_draw": null
+    },
+    "expected": {
+      "request": "random_draw",
+      "count": 1,
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "choose",
+      "count": 1,
+      "chosen": null
+    },
+    "expected": {
+      "request": "choose_cards",
+      "count": 1,
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "a",
+        "b",
+        "a"
+      ],
+      "selection_method": "random",
+      "count": 4,
+      "random_draw": null
+    },
+    "expected": {
+      "request": "resolve_card_shortfall",
+      "deck_size": 3,
+      "required": 4
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 6,
+      "incapacitated": 0,
+      "casualties": 0,
+      "previously_failed": false,
+      "faces": null
+    },
+    "expected": {
+      "failed": false,
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 6,
+      "incapacitated": 0,
+      "casualties": 0,
+      "previously_failed": true,
+      "faces": null
+    },
+    "expected": {
+      "failed": true,
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 6,
+      "incapacitated": 1,
+      "casualties": 1,
+      "previously_failed": false,
+      "faces": [
+        6,
+        4
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "failed": false,
+      "dice_used": 2,
+      "retained": 4
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 6,
+      "incapacitated": 1,
+      "casualties": 1,
+      "previously_failed": false,
+      "faces": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "total": 7,
+      "failed": true,
+      "dice_used": 2,
+      "retained": 5
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 5,
+      "incapacitated": 0,
+      "casualties": 1,
+      "previously_failed": true,
+      "faces": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "total": 2,
+      "failed": true,
+      "dice_used": 2,
+      "retained": 1
+    }
+  },
+  {
+    "rule": "m.home_cohesion",
+    "pages": [
+      328
+    ],
+    "inputs": {
+      "starting_size": 5,
+      "incapacitated": 2,
+      "casualties": 0,
+      "previously_failed": false,
+      "faces": null
+    },
+    "expected": {
+      "request": "2d6_keep_lower",
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "asset_control",
+      "stake": {
+        "owner": null,
+        "challenger": "a",
+        "respondent": "b",
+        "result": "draw"
+      },
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "stake": {
+        "owner": null,
+        "transferred": false,
+        "settled": true
+      },
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "asset_control",
+      "stake": {
+        "owner": "b",
+        "challenger": "a",
+        "respondent": "b",
+        "result": "draw"
+      },
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "stake": {
+        "owner": "b",
+        "transferred": false,
+        "settled": true
+      },
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "asset_control",
+      "stake": {
+        "owner": "b",
+        "challenger": "a",
+        "respondent": "b",
+        "result": "challenger_win"
+      },
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "stake": {
+        "owner": "a",
+        "transferred": true,
+        "settled": true
+      },
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "asset_control",
+      "stake": {
+        "owner": null,
+        "challenger": "a",
+        "respondent": "b",
+        "result": "respondent_win"
+      },
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "stake": {
+        "owner": "b",
+        "transferred": true,
+        "settled": true
+      },
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "asset_control",
+      "stake": {
+        "owner": "b",
+        "challenger": "a",
+        "respondent": "b",
+        "result": "respondent_win"
+      },
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "stake": {
+        "owner": "b",
+        "transferred": false,
+        "settled": true
+      },
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "two_market",
+      "classification": 1,
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "standing_track": 1,
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "two_market",
+      "classification": 2,
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "standing_track": 2,
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "changing_resource",
+      "phase": "early",
+      "winner": true,
+      "defeated_enemies": 3,
+      "claimed_loot": 2,
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 40,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "rations": 0,
+      "salvage_rolls": 0,
+      "roster_currency": 55
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "changing_resource",
+      "phase": "late",
+      "winner": true,
+      "defeated_enemies": 3,
+      "claimed_loot": 2,
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 0,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "rations": 3,
+      "salvage_rolls": 3,
+      "roster_currency": 15
+    }
+  },
+  {
+    "rule": "m.scenario_campaign_settlement",
+    "pages": [
+      149,
+      325,
+      329
+    ],
+    "inputs": {
+      "campaign": "changing_resource",
+      "phase": "late",
+      "winner": false,
+      "defeated_enemies": 2,
+      "claimed_loot": 1,
+      "earned_currency": 40,
+      "earned_experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_gain": 2,
+      "standing_loss": 1,
+      "roster_currency": 15,
+      "earned_items": [
+        "x"
+      ],
+      "roster_items": [
+        "y"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      }
+    },
+    "expected": {
+      "currency_award": 0,
+      "experience_by_member": {
+        "a": 2,
+        "b": 1
+      },
+      "standing_change": 1,
+      "reserve_items": [
+        "y",
+        "x"
+      ],
+      "other_earned_awards": {
+        "tokens": 2
+      },
+      "rations": 2,
+      "salvage_rolls": 1,
+      "roster_currency": 15
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 3,
+      "unavailable": [
+        "c"
+      ],
+      "selected": [
+        "a"
+      ]
+    },
+    "expected": {
+      "members": [
+        "a"
+      ],
+      "cards": [
+        "aa"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 5,
+      "unavailable": [
+        "c"
+      ],
+      "selected": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "members": [
+        "b",
+        "a"
+      ],
+      "cards": [
+        "bb",
+        "aa"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": null,
+      "unavailable": [
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "members": [],
+      "cards": []
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 0,
+      "unavailable": [
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "members": [],
+      "cards": []
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [
+        "g"
+      ],
+      "equipped_after": [
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": true,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": false,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": false
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "rank": "commander",
+      "cards": [
+        "c"
+      ],
+      "item": "outside_listing",
+      "destination_cards": [
+        "c"
+      ],
+      "legal_after": true,
+      "item_available": true,
+      "at_recruitment": true
+    },
+    "expected": {
+      "allowed": true,
+      "assign_item": "outside_listing",
+      "cards": [
+        "c"
+      ],
+      "consume_inventory_copies": 1,
+      "equipment_cost": 0
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "rank": "commander",
+      "cards": [
+        "c"
+      ],
+      "item": "outside_listing",
+      "destination_cards": [
+        "c"
+      ],
+      "legal_after": false,
+      "item_available": true,
+      "at_recruitment": true
+    },
+    "expected": {
+      "allowed": false
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "choose"
+    },
+    "expected": {
+      "request": "choose_cards",
+      "count": 1,
+      "deck": [
+        "card.p419.r01"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "choose",
+      "chosen": [
+        "card.p419.r01"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "card.p419.r01"
+      ],
+      "remaining_cards": [
+        "card.p426.r01"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "random",
+      "random_draw": [
+        "card.p426.r01"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "card.p426.r01"
+      ],
+      "remaining_cards": [
+        "card.p419.r01"
+      ]
+    }
+  }
+]

@@ -1,0 +1,1657 @@
+[
+  {
+    "rule": "m.timed_release_setup",
+    "inputs": {
+      "board": "open",
+      "mode": "campaign",
+      "qualifying_sides": [
+        false,
+        true
+      ],
+      "crew_values": [
+        400,
+        600
+      ],
+      "chooser": 0
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0,
+      "board": "m.terrain_open_board",
+      "deployment": "m.timed_release_deploy",
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      383,
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_setup",
+    "inputs": {
+      "board": "walled",
+      "mode": "campaign",
+      "qualifying_sides": [
+        true,
+        true
+      ],
+      "crew_values": [
+        400,
+        600
+      ],
+      "chooser": 1
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0,
+      "board": "m.tile_place",
+      "deployment": "m.timed_release_deploy",
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      383,
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_setup",
+    "inputs": {
+      "board": "open",
+      "mode": "standalone",
+      "qualifying_sides": [
+        false,
+        false
+      ],
+      "crew_values": [
+        400,
+        600
+      ],
+      "roll_pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 2,
+      "board": "m.terrain_open_board",
+      "deployment": "m.timed_release_deploy",
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      383,
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_crews",
+    "inputs": {
+      "available_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "chosen_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "shuffled_defenders": [
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 1,
+      "defender_d3": 1
+    },
+    "expected": {
+      "starting_crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        [
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v"
+        ]
+      ],
+      "defending_reserves": [
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "arrival_rule": "m.quarter_search_reserves"
+    },
+    "pages": [
+      326,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_crews",
+    "inputs": {
+      "available_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "chosen_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "shuffled_defenders": [
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 3,
+      "defender_d3": 3
+    },
+    "expected": {
+      "starting_crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v",
+          "w",
+          "x"
+        ]
+      ],
+      "defending_reserves": [
+        "y",
+        "z"
+      ],
+      "arrival_rule": "m.quarter_search_reserves"
+    },
+    "pages": [
+      326,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_crews",
+    "inputs": {
+      "available_attackers": [],
+      "chosen_attackers": [],
+      "shuffled_defenders": [
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 1,
+      "defender_d3": 2
+    },
+    "expected": {
+      "unresolved": "insufficient_eligible_crew",
+      "required": [
+        8,
+        7
+      ]
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_deploy",
+    "inputs": {
+      "detainee_at_centre": true,
+      "defender_detainee_distances": {
+        "x": 6
+      },
+      "attacker_nearest_edge_distances": {
+        "a": 2
+      }
+    },
+    "expected": {
+      "order": [
+        "detainee",
+        "defending_crew",
+        "attacking_crew"
+      ],
+      "illegal_defenders": [],
+      "illegal_attackers": [],
+      "legal": true,
+      "initial_clock": 6
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_deploy",
+    "inputs": {
+      "detainee_at_centre": false,
+      "defender_detainee_distances": {
+        "x": 6
+      },
+      "attacker_nearest_edge_distances": {
+        "a": 2
+      }
+    },
+    "expected": {
+      "order": [
+        "detainee",
+        "defending_crew",
+        "attacking_crew"
+      ],
+      "illegal_defenders": [],
+      "illegal_attackers": [],
+      "legal": false,
+      "initial_clock": 6
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_deploy",
+    "inputs": {
+      "detainee_at_centre": true,
+      "defender_detainee_distances": {
+        "x": 6.01
+      },
+      "attacker_nearest_edge_distances": {
+        "a": 2.01
+      }
+    },
+    "expected": {
+      "order": [
+        "detainee",
+        "defending_crew",
+        "attacking_crew"
+      ],
+      "illegal_defenders": [
+        "x"
+      ],
+      "illegal_attackers": [
+        "a"
+      ],
+      "legal": false,
+      "initial_clock": 6
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": false,
+      "nearest_upright_free_defender": 1,
+      "defending_casualties_this_round": 2
+    },
+    "expected": {
+      "paused_until_next_final_phase": true,
+      "counter": 3
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_attacker": 3,
+      "nearest_upright_free_defender": 1,
+      "defending_casualties_this_round": 2
+    },
+    "expected": {
+      "paused_until_next_final_phase": true,
+      "counter": 3
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "attacker_holds_and_can_use_device": true,
+      "nearest_upright_free_defender": 1,
+      "defending_casualties_this_round": 2
+    },
+    "expected": {
+      "paused_until_next_final_phase": true,
+      "counter": 3
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true
+    },
+    "expected": {
+      "counter": 3,
+      "decrement": 0,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 3.01
+    },
+    "expected": {
+      "counter": 3,
+      "decrement": 0,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 3
+    },
+    "expected": {
+      "counter": 2,
+      "decrement": 1,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "defending_casualties_this_round": 3
+    },
+    "expected": {
+      "counter": 2,
+      "decrement": 1,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 3,
+      "defending_casualties_this_round": 1
+    },
+    "expected": {
+      "counter": 1,
+      "decrement": 2,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_attacker": 3.01,
+      "commander_removed_earlier": true,
+      "commander_scope": "any_prior_round"
+    },
+    "expected": {
+      "counter": 2,
+      "decrement": 1,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "commander_removed_earlier": true,
+      "commander_scope": "current_round"
+    },
+    "expected": {
+      "counter": 3,
+      "decrement": 0,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 1,
+      "defending_casualties_this_round": 2,
+      "commander_removed_this_round": true,
+      "casualty_grouping": "separate_conditions"
+    },
+    "expected": {
+      "counter": 0,
+      "decrement": 3,
+      "terminal_test_due": true
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 1,
+      "defending_casualties_this_round": 2,
+      "commander_removed_this_round": true,
+      "casualty_grouping": "one_per_printed_bullet"
+    },
+    "expected": {
+      "counter": 1,
+      "decrement": 2,
+      "terminal_test_due": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 1,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "nearest_upright_free_defender": 2,
+      "defending_casualties_this_round": 4
+    },
+    "expected": {
+      "counter": 0,
+      "decrement": 2,
+      "terminal_test_due": true
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": true,
+      "defender_sees_attacker": true
+    },
+    "expected": {
+      "clock_ended": true
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "commander_removed_earlier": true
+    },
+    "expected": {
+      "unresolved": "commander_loss_has_no_explicit_round_qualifier"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_clock",
+    "inputs": {
+      "counter": 3,
+      "target_freed": false,
+      "defender_sees_attacker": true,
+      "commander_removed_this_round": true,
+      "defending_casualties_this_round": 1
+    },
+    "expected": {
+      "unresolved": "casualty_and_commander_share_a_printed_bullet",
+      "separate_decrement": 2,
+      "grouped_decrement": 1
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 0,
+      "injury_dice": [
+        1
+      ]
+    },
+    "expected": {
+      "clock_removal": false,
+      "retest_next_final_phase": true,
+      "next_pool_if_retested_next_round": 2
+    },
+    "pages": [
+      47,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 0,
+      "injury_dice": [
+        3
+      ]
+    },
+    "expected": {
+      "clock_removal": true,
+      "retest_next_final_phase": false,
+      "next_pool_if_retested_next_round": null
+    },
+    "pages": [
+      47,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 1,
+      "injury_dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "clock_removal": false,
+      "retest_next_final_phase": true,
+      "next_pool_if_retested_next_round": 3
+    },
+    "pages": [
+      47,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 1,
+      "injury_dice": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "clock_removal": true,
+      "retest_next_final_phase": false,
+      "next_pool_if_retested_next_round": null
+    },
+    "pages": [
+      47,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 2,
+      "injury_dice": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "clock_removal": true,
+      "retest_next_final_phase": false,
+      "next_pool_if_retested_next_round": null
+    },
+    "pages": [
+      47,
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 1,
+      "phase_would_pause": true
+    },
+    "expected": {
+      "unresolved": "pause_interaction_after_counter_expiry"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 1,
+      "phase_would_pause": true,
+      "pause_reading": "defer_repeat"
+    },
+    "expected": {
+      "test_due": false,
+      "clock_ended": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 1,
+      "phase_would_pause": true,
+      "pause_reading": "repeat_even_if_paused"
+    },
+    "expected": {
+      "request": "injury_dice",
+      "count": 2
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_terminal",
+    "inputs": {
+      "rounds_since_expiry": 2,
+      "target_freed": true
+    },
+    "expected": {
+      "test_due": false,
+      "clock_ended": true
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": true,
+      "attacking_actor": true,
+      "available_slots": 2,
+      "distance_at_activation_start": 1,
+      "mode": "ordinary"
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "clock_ended": true,
+      "counts_as_unit": true,
+      "targetable_by_defender": true,
+      "ready": false,
+      "joins_attacking_crew": false,
+      "profile_or_items": "attacking_line_member_profile",
+      "automatic_final_phase_escape": true
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": true,
+      "attacking_actor": true,
+      "available_slots": 2,
+      "distance_at_activation_start": 1,
+      "mode": "roster_captive"
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "clock_ended": true,
+      "counts_as_unit": true,
+      "targetable_by_defender": true,
+      "ready": true,
+      "joins_attacking_crew": true,
+      "profile_or_items": "own_recorded_weapons",
+      "automatic_final_phase_escape": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": true,
+      "attacking_actor": true,
+      "available_slots": 1,
+      "distance_at_activation_start": 1,
+      "mode": "ordinary"
+    },
+    "expected": {
+      "permitted": false,
+      "targetable": false,
+      "area_effects_apply": false,
+      "participates": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": true,
+      "attacking_actor": false,
+      "available_slots": 2,
+      "distance_at_activation_start": 1,
+      "mode": "ordinary"
+    },
+    "expected": {
+      "permitted": false,
+      "targetable": false,
+      "area_effects_apply": false,
+      "participates": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": true,
+      "attacking_actor": true,
+      "available_slots": 2,
+      "distance_at_activation_start": 1.01,
+      "mode": "ordinary"
+    },
+    "expected": {
+      "permitted": false,
+      "targetable": false,
+      "area_effects_apply": false,
+      "participates": false,
+      "slots_spent": 0
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_free",
+    "inputs": {
+      "held": false,
+      "attacking_actor": true,
+      "available_slots": 2,
+      "distance_at_activation_start": 1,
+      "mode": "ordinary"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "already_free"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": false,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "automatic_move": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": true,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "automatic_move": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": false,
+      "dice": [
+        2,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "automatic_move": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "travel_before_edge": 12,
+      "nearest_enemy_on_path": 1
+    },
+    "expected": {
+      "legal_path": true,
+      "rolled_inches": 11,
+      "moved_inches": 11,
+      "escaped": false,
+      "ready": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "travel_before_edge": 11,
+      "nearest_enemy_on_path": 1
+    },
+    "expected": {
+      "legal_path": true,
+      "rolled_inches": 11,
+      "moved_inches": 11,
+      "escaped": true,
+      "ready": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "travel_before_edge": 4,
+      "nearest_enemy_on_path": null
+    },
+    "expected": {
+      "legal_path": true,
+      "rolled_inches": 11,
+      "moved_inches": 4,
+      "escaped": true,
+      "ready": false
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "nearest_enemy_on_path": 0.99
+    },
+    "expected": {
+      "legal_path": false,
+      "rolled_inches": 11
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "toward_nearest_edge": false
+    },
+    "expected": {
+      "legal_path": false,
+      "rolled_inches": 11
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_flight",
+    "inputs": {
+      "released": true,
+      "roster_captive": false,
+      "final_phase": true,
+      "dice": [
+        2,
+        4,
+        5
+      ],
+      "path_otherwise_legal": false
+    },
+    "expected": {
+      "legal_path": false,
+      "rolled_inches": 11
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "ordinary",
+      "resolution": "clock_removal",
+      "saved": null
+    },
+    "expected": {
+      "roster_effect": "none"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "escaped",
+      "saved": null
+    },
+    "expected": {
+      "roster_effect": "retain_member"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "clock_removal",
+      "saved": null
+    },
+    "expected": {
+      "roster_effect": "remove_member"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "still_held",
+      "saved": null
+    },
+    "expected": {
+      "roster_effect": "remove_member"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "freed_on_board",
+      "saved": true
+    },
+    "expected": {
+      "roster_effect": "retain_member"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "other_removal",
+      "saved": false
+    },
+    "expected": {
+      "roster_effect": "remove_member"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_roster",
+    "inputs": {
+      "mode": "roster_captive",
+      "resolution": "freed_on_board"
+    },
+    "expected": {
+      "unresolved": "specify_whether_the_roster_member_was_saved"
+    },
+    "pages": [
+      383
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "clock_removal",
+      "on_board": [
+        2,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "escaped",
+      "on_board": [
+        2,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": null
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "other_removal",
+      "on_board": [
+        2,
+        1
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "still_held",
+      "on_board": [
+        2,
+        1
+      ],
+      "series_campaign": false,
+      "advantaged": null
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "still_held",
+      "on_board": [
+        0,
+        0
+      ],
+      "series_campaign": false,
+      "advantaged": null
+    },
+    "expected": {
+      "unresolved": "no_sole_remaining_side"
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "still_held",
+      "on_board": [
+        1,
+        0
+      ],
+      "series_campaign": false,
+      "advantaged": null
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "freed_on_board",
+      "on_board": [
+        0,
+        1
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_result",
+    "inputs": {
+      "target_state": "freed_on_board",
+      "on_board": [
+        0,
+        1
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_resources",
+    "inputs": {
+      "mode": "ordinary",
+      "side": "attacker",
+      "saved": true,
+      "clock_removal": false,
+      "enemy_casualties": 3,
+      "won": true,
+      "dice": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 70,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_resources",
+    "inputs": {
+      "mode": "early",
+      "side": "defender",
+      "saved": false,
+      "clock_removal": true,
+      "enemy_casualties": 3,
+      "won": true,
+      "dice": [
+        6
+      ]
+    },
+    "expected": {
+      "currency": 60,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_resources",
+    "inputs": {
+      "mode": "early",
+      "side": "attacker",
+      "saved": false,
+      "clock_removal": false,
+      "enemy_casualties": 3,
+      "won": true,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_resources",
+    "inputs": {
+      "mode": "late",
+      "side": "defender",
+      "saved": false,
+      "clock_removal": true,
+      "enemy_casualties": 3,
+      "won": true,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 3,
+      "salvage_rolls_offered": 1
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_resources",
+    "inputs": {
+      "mode": "late",
+      "side": "attacker",
+      "saved": true,
+      "clock_removal": false,
+      "enemy_casualties": 3,
+      "won": false,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 3,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_experience",
+    "inputs": {
+      "participated": true,
+      "personally_freed_target": true
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_experience",
+    "inputs": {
+      "participated": true,
+      "personally_freed_target": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.timed_release_experience",
+    "inputs": {
+      "participated": false,
+      "personally_freed_target": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 1,
+      "final_phase_end": true,
+      "shuffled_reserve": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [
+        "a",
+        "b"
+      ],
+      "placer": null,
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      383
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 3,
+      "final_phase_end": false,
+      "shuffled_reserve": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [
+        "a",
+        "b"
+      ],
+      "placer": null,
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      383
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserve": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "entering": [
+        "a"
+      ],
+      "reserve_deck": [
+        "b"
+      ],
+      "request": "placement_d6"
+    },
+    "pages": [
+      327,
+      383
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": true,
+      "failed_morale": true,
+      "face": 2
+    },
+    "expected": {
+      "standing_delta": 1
+    },
+    "pages": [
+      384
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": false,
+      "failed_morale": true,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": -1
+    },
+    "pages": [
+      384
+    ]
+  }
+]

@@ -1,0 +1,775 @@
+[
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "enter",
+      "posture": "t.upright_free",
+      "strength": 6,
+      "die": 1
+    },
+    "expected": {
+      "total": 7,
+      "footing_passed": true,
+      "removed": false,
+      "posture": "t.upright_free"
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.upright_free",
+      "strength": 3,
+      "die": 3
+    },
+    "expected": {
+      "total": 6,
+      "footing_passed": false,
+      "removed": false,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "enter",
+      "posture": "t.suppressed",
+      "strength": 3,
+      "die": 3
+    },
+    "expected": {
+      "total": 6,
+      "footing_passed": false,
+      "removed": false,
+      "posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "enter",
+      "posture": "t.incapacitated",
+      "strength": 1,
+      "die": 6
+    },
+    "expected": {
+      "total": 7,
+      "footing_passed": true,
+      "removed": false,
+      "posture": "t.incapacitated"
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.suppressed",
+      "strength": 6,
+      "die": 1
+    },
+    "expected": {
+      "total": 7,
+      "footing_passed": true,
+      "unresolved": "whether_passing_saves_an_already_suppressed_starter"
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.suppressed",
+      "strength": 2,
+      "die": 4
+    },
+    "expected": {
+      "total": 6,
+      "footing_passed": false,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.suppressed",
+      "strength": 3,
+      "die": 4,
+      "campaign": true,
+      "starter_ruling": "only_on_failed_test"
+    },
+    "expected": {
+      "total": 7,
+      "footing_passed": true,
+      "posture": "t.suppressed",
+      "removed": false
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.suppressed",
+      "strength": 3,
+      "die": 4,
+      "campaign": true,
+      "starter_ruling": "unconditional_removal"
+    },
+    "expected": {
+      "total": 7,
+      "footing_passed": true,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 1,
+      "aftermath": {
+        "request": "ordered_d6_pairs",
+        "remaining": 1
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "start_inside",
+      "posture": "t.suppressed",
+      "strength": 2,
+      "die": 4,
+      "campaign": true,
+      "pairs": [
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "footing_passed": false,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 1,
+      "aftermath": {
+        "outcomes": [
+          {
+            "result": 66,
+            "consequence": "permanent_removal",
+            "worsen": [],
+            "recipient_experience": 0,
+            "attacker_experience": 0
+          }
+        ],
+        "absence_battles_from_this_roll": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "other",
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.terrain_drain_current",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "event": "enter",
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "request": "footing_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "fall"
+    },
+    "expected": {
+      "location": "inside",
+      "posture": "t.suppressed",
+      "removed": false,
+      "end_activation": true,
+      "persistent_rolls": 0,
+      "on_fall": "m.terrain_vat_salvage"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "next_activation",
+      "available_actions": 2
+    },
+    "expected": {
+      "location": "inside",
+      "posture": "t.suppressed",
+      "mandatory_moves": 2,
+      "placement_due": "end_of_activation"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "end_activation",
+      "completed_moves": 2,
+      "edge_available": true
+    },
+    "expected": {
+      "location": "edge",
+      "posture": "t.suppressed",
+      "on_exit": "m.terrain_vat_salvage"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "fall"
+    },
+    "expected": {
+      "location": "inside",
+      "posture": "t.suppressed",
+      "removed": false,
+      "end_activation": true,
+      "persistent_rolls": 0,
+      "on_fall": null
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "next_activation",
+      "available_actions": 2
+    },
+    "expected": {
+      "location": "inside",
+      "posture": "t.suppressed",
+      "mandatory_moves": 2,
+      "placement_due": "end_of_activation"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "end_activation",
+      "completed_moves": 2,
+      "edge_available": true
+    },
+    "expected": {
+      "location": "edge",
+      "posture": "t.suppressed",
+      "on_exit": null
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "cross",
+      "crossing": {
+        "width": 1,
+        "base_width": 1,
+        "remaining": 1,
+        "reflex": 3,
+        "die": null
+      }
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "cross",
+      "crossing": {
+        "width": 2,
+        "base_width": 1,
+        "remaining": 1,
+        "reflex": 3,
+        "die": null
+      }
+    },
+    "expected": {
+      "result": "insufficient_movement",
+      "movement_spent": 0,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "cross",
+      "crossing": {
+        "width": 2,
+        "base_width": 1,
+        "remaining": 2,
+        "reflex": 3,
+        "die": 3
+      }
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 2,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "cross",
+      "crossing": {
+        "width": 2,
+        "base_width": 1,
+        "remaining": 2,
+        "reflex": 3,
+        "die": 2
+      }
+    },
+    "expected": {
+      "movement_spent": 0,
+      "location": "inside",
+      "posture": "t.suppressed",
+      "removed": false,
+      "end_activation": true,
+      "persistent_rolls": 0,
+      "on_fall": "m.terrain_vat_salvage"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "edge",
+      "edge": {
+        "standing_to_prone": true,
+        "distance": 0.5,
+        "nearest_edge_railing_height": 1,
+        "reflex": 1,
+        "die": 1
+      }
+    },
+    "expected": {
+      "edge_check": {
+        "fall": true,
+        "roll_modifier": 0
+      },
+      "location": "inside",
+      "posture": "t.suppressed",
+      "removed": false,
+      "end_activation": true,
+      "persistent_rolls": 0,
+      "on_fall": null
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "edge",
+      "edge": {
+        "standing_to_prone": true,
+        "distance": 0.51,
+        "nearest_edge_railing_height": 1,
+        "reflex": 1,
+        "die": 1
+      }
+    },
+    "expected": {
+      "check_required": false,
+      "roll_modifier": 0,
+      "fall": false,
+      "removed": false,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "next_activation",
+      "available_actions": 1
+    },
+    "expected": {
+      "unresolved": "insufficient_actions_for_two_required_moves"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "end_activation",
+      "completed_moves": 1
+    },
+    "expected": {
+      "unresolved": "two_required_moves_not_completed"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "end_activation",
+      "completed_moves": 2
+    },
+    "expected": {
+      "request": "table_edge_placement"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "end_activation",
+      "completed_moves": 2,
+      "edge_available": false
+    },
+    "expected": {
+      "unresolved": "no_available_edge_placement"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      35
+    ],
+    "inputs": {
+      "feature": "compactor",
+      "stage": "sight",
+      "printed_flat_tile": true
+    },
+    "expected": {
+      "request": "board_sight_geometry"
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "sight",
+      "printed_flat_tile": true
+    },
+    "expected": {
+      "blocks_sight": false
+    }
+  },
+  {
+    "rule": "m.terrain_trap_pit_escape",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "feature": "vat",
+      "stage": "sight",
+      "printed_flat_tile": false
+    },
+    "expected": {
+      "request": "board_sight_geometry"
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": null
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": false,
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": false,
+      "inside": true,
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "check_required": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": null
+    },
+    "expected": {
+      "request": "flood_d6"
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": 1
+    },
+    "expected": {
+      "check_required": true,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 0
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": 1,
+      "campaign": true
+    },
+    "expected": {
+      "check_required": true,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 1,
+      "aftermath": {
+        "request": "ordered_d6_pairs",
+        "remaining": 1
+      }
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": 1,
+      "campaign": true,
+      "pairs": [
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "check_required": true,
+      "posture": null,
+      "removed": true,
+      "persistent_rolls": 1,
+      "aftermath": {
+        "outcomes": [
+          {
+            "result": 66,
+            "consequence": "permanent_removal",
+            "worsen": [],
+            "recipient_experience": 0,
+            "attacker_experience": 0
+          }
+        ],
+        "absence_battles_from_this_roll": 0
+      }
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": 2
+    },
+    "expected": {
+      "check_required": true,
+      "posture": "t.incapacitated",
+      "removed": false
+    }
+  },
+  {
+    "rule": "m.water_casualty",
+    "pages": [
+      41,
+      48
+    ],
+    "inputs": {
+      "end_of_final_phase": true,
+      "inside": true,
+      "posture": "t.incapacitated",
+      "die": 6
+    },
+    "expected": {
+      "check_required": true,
+      "posture": "t.incapacitated",
+      "removed": false
+    }
+  }
+]

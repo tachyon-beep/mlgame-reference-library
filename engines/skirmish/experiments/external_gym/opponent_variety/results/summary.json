@@ -1,0 +1,64 @@
+{
+  "wdl": {
+    "fixed": {
+      "scale_25": {
+        "wins": 373,
+        "draws": 2294,
+        "losses": 405,
+        "score": 0.4947916666666667
+      },
+      "scale_75": {
+        "wins": 149,
+        "draws": 1877,
+        "losses": 1046,
+        "score": 0.35400390625
+      }
+    },
+    "varied": {
+      "scale_25": {
+        "wins": 403,
+        "draws": 2240,
+        "losses": 429,
+        "score": 0.4957682291666667
+      },
+      "scale_75": {
+        "wins": 161,
+        "draws": 1800,
+        "losses": 1111,
+        "score": 0.34537760416666663
+      }
+    }
+  },
+  "gain": -0.0038248697916666665,
+  "interval": [
+    -0.02392781575520833,
+    0.017171223958333332
+  ],
+  "by_pair": [
+    0.0244140625,
+    -0.01171875,
+    0.00390625,
+    0.0263671875,
+    0.0087890625,
+    -0.0244140625,
+    -0.0205078125,
+    -0.0263671875,
+    -0.0283203125,
+    0.0126953125,
+    0.0048828125,
+    -0.015625
+  ],
+  "by_opponent": {
+    "scale_25": 0.0009765625,
+    "scale_75": -0.008626302083333334
+  },
+  "lower_above_zero": false,
+  "lower_above_material": false,
+  "inside_three_points": true,
+  "checkpoint_sha256": {
+    "fixed": "8eb41d78cc23c697d7e8ac5c4e799c4d039a05f52515220f321a3250dd95ec22",
+    "varied": "0f9e11bfe79bcb13279dceaa00996d1e2482d9732ef07523a23a3eaf1b651b22"
+  },
+  "archive_sha256": "5371ffe20bc19ed4f76a04fd4ed1144246a2081a74479c814c7b220276a24d44",
+  "protocol_sha256": "5933d16decc1f5f1fe50004075664a787c6d3d3ff06ad1bb5e31e156fd5438e4"
+}

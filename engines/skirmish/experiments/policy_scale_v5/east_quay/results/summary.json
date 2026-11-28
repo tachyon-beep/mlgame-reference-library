@@ -1,0 +1,176 @@
+{
+  "b1_shot_decisions_3_to_10": {
+    "barricade": 228,
+    "barricade_minus_hold_pp": 4.9316,
+    "barricade_only": 140,
+    "hold": 127,
+    "hold_only": 39,
+    "paired_mc95_pp": [
+      3.6689,
+      6.1944
+    ]
+  },
+  "checked_continuations": {
+    "931240000": {
+      "barricade": "36f5d99b324b3d5b60fa1b64bf719a60f214c20e1f3f367877d19e69792227a8",
+      "hold": "fdf2d6ae6f5aef242ee4e5c5abc0cb017a86729d16b233d405b580afd677b8e8"
+    },
+    "931240001": {
+      "barricade": "554d57b3ffb0a3a50b48fe810377579312fbe5ea8b0af16443e6d42bf4d16b88",
+      "hold": "8b65599d923787c09cbe3aa1583f1f736c79b8edf1e33c4349d63cf30a91a62e"
+    },
+    "931240002": {
+      "barricade": "79207ae013d0108594f3e391aa31da1d33f5dd832e38daf7b8d3b57f35bbc262",
+      "hold": "344f68bfa4b6ceae11afef3e81f794170e2d833a5efaebf63c6fe439bd75494b"
+    },
+    "931240003": {
+      "barricade": "ca15334578c4a3e64406a47720889e6b78f57524b9b65c8644b9b19f5c9ea60f",
+      "hold": "64973705ed8f2263b8f1873f9189c0aa36566287a87984ccaaac6621b8124f1e"
+    },
+    "931240004": {
+      "barricade": "336dc587cac1d9a43c99508906e2d553d0171bb6507ac480bfcaeb176e1efdd7",
+      "hold": "eef281aedb60dda74580b612ac8f2fb7ae460423385b066b36e78b277dd85b76"
+    },
+    "931240005": {
+      "barricade": "49a02d4f669cda8848ca3f7a9f19520f3301923dccb5a66c157c0e2cb33683a1",
+      "hold": "7ba5343eaf545fc3668799987b2ee5ab09a29b6211ac5e68e923a81b955f0d15"
+    },
+    "931240006": {
+      "barricade": "20189ea43c9bfa4dba2820a54b746bab21316f185da88c98746e8f39fb381941",
+      "hold": "ff022a492402fe8a7f1ae60c3af6c33e6f90ae555ad164ac6c3d9d9a540a3251"
+    },
+    "931240007": {
+      "barricade": "54f7965a34d25478e842cf7c1a058d36e3759035a986935791f4dd7759e6234e",
+      "hold": "59b8a59bd1917bea8d17362b16f82b413b0482fce389acc7bd796866698fe4dc"
+    }
+  },
+  "ledger_sha256": "a72ec01f7f3896a99303227b0ae12aa1268ffd83edcacf0c3d0e72f39762da9f",
+  "native_seed_11": {
+    "barricade": {
+      "decisions": 100,
+      "outcome": "D",
+      "shot_decision": 10,
+      "through_10": [
+        "B1 moves to East quay via walk.",
+        "B1 moves to East barricade via walk.",
+        "A1 holds position.",
+        "B2 moves to East quay via walk.",
+        "B2 moves to East gantry via ladder.",
+        "A2 moves to West quay via walk.",
+        "A2 takes aim.",
+        "A1 moves to West stairwell via walk.",
+        "A1 moves to West platform via stairs.",
+        "B1 fires at A1: pinned, no wound."
+      ],
+      "trace_sha256": "18e063b70f71db5276be6e212005c312f22eb7b3b2a9d7a85d6791ddb87fc6da"
+    },
+    "hold": {
+      "decisions": 73,
+      "outcome": "W",
+      "shot_decision": 0,
+      "through_10": [
+        "B1 moves to East quay via walk.",
+        "B1 holds position.",
+        "A1 holds position.",
+        "B2 takes aim.",
+        "B2 holds position.",
+        "A2 moves to West quay via walk.",
+        "A2 takes aim.",
+        "A1 moves to West stairwell via walk.",
+        "A1 moves to West platform via stairs.",
+        "B1 moves to East barricade via walk."
+      ],
+      "trace_sha256": "31980ffbb0478b75df6c587e5ee5d07e20fd2c0a06fec97bf0dbf0ef4c23207b"
+    }
+  },
+  "opening": {
+    "snapshot_sha256": "ee81658ec6510da784f1a9f6d7182435900baa8266e9ade6cd2bd931705bdd83",
+    "veteran_choices": [
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "hold",
+          "target": null
+        },
+        "probability": 0.02614404085301264
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "b0"
+        },
+        "probability": 0.03266360861754206
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "east"
+        },
+        "probability": 0.8142389449783607
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "south"
+        },
+        "probability": 0.08973431539403175
+      },
+      {
+        "action": {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        "probability": 0.03721909015705292
+      }
+    ]
+  },
+  "opening_seed": 11,
+  "pairs": 2048,
+  "policies_sha256": {
+    "reference": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+    "scale_100": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683"
+  },
+  "protocol_sha256": "873999f65eca98fb34a5a5e3577833681be6d6e34af4354ba835ea63ffe89fc4",
+  "reference_side": 0,
+  "rules_version": 5,
+  "terminal_joint_hold_rows_barricade_columns": {
+    "D": {
+      "D": 650,
+      "L": 92,
+      "W": 350
+    },
+    "L": {
+      "D": 79,
+      "L": 55,
+      "W": 74
+    },
+    "W": {
+      "D": 286,
+      "L": 63,
+      "W": 399
+    }
+  },
+  "veteran_terminal": {
+    "barricade": {
+      "D": 1015,
+      "L": 210,
+      "W": 823
+    },
+    "hold": {
+      "D": 1092,
+      "L": 208,
+      "W": 748
+    }
+  },
+  "veteran_win_contrast": {
+    "barricade_minus_hold_pp": 3.6621,
+    "paired_mc95_pp": [
+      1.0054,
+      6.3188
+    ]
+  }
+}

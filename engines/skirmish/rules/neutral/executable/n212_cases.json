@@ -1,0 +1,2088 @@
+[
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "11"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "11"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "11"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "14"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "14"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "14"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "21"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "21"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "21"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "24"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "24"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "24"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "31"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "31"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "31"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "34"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "34"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "34"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "41"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "41"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "41"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "44"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "44"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "44"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "51"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "51"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "51"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "54"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "54"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "54"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        1
+      ]
+    },
+    "expected": {
+      "profile": "61"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "profile": "61"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "profile": "61"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        4
+      ]
+    },
+    "expected": {
+      "profile": "64"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "profile": "64"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "profile": "64"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_draw",
+    "inputs": {
+      "drawn_profile": "h1"
+    },
+    "expected": {
+      "profile": "h1"
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_start_holdings",
+    "inputs": {
+      "roster": "roster_109",
+      "draws": [
+        {
+          "dice": [
+            4,
+            1
+          ]
+        },
+        {
+          "dice": [
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "holdings": [
+        {
+          "profile": "41",
+          "home": true,
+          "can_lose": false,
+          "ruined": false
+        },
+        {
+          "profile": "41",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        },
+        {
+          "profile": "41",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        }
+      ]
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_start_holdings",
+    "inputs": {
+      "roster": "roster_113",
+      "draws": [
+        {
+          "dice": [
+            6,
+            3
+          ]
+        },
+        {
+          "dice": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "holdings": [
+        {
+          "profile": "h1",
+          "home": true,
+          "can_lose": false,
+          "ruined": false
+        },
+        {
+          "profile": "61",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        },
+        {
+          "profile": "64",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        }
+      ]
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_start_holdings",
+    "inputs": {
+      "roster": "roster_125",
+      "draws": [
+        {
+          "drawn_profile": "31"
+        },
+        {
+          "drawn_profile": "34"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "holdings": [
+        {
+          "profile": "h2",
+          "home": true,
+          "can_lose": false,
+          "ruined": false
+        },
+        {
+          "profile": "31",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        },
+        {
+          "profile": "34",
+          "home": false,
+          "can_lose": true,
+          "ruined": false
+        }
+      ]
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_start_holdings",
+    "inputs": {
+      "roster": "roster_097",
+      "draws": [
+        {
+          "drawn_profile": "h2"
+        },
+        {
+          "drawn_profile": "31"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "restricted_profile",
+      "replacement_method_specified": false
+    },
+    "pages": [
+      212,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_schedule",
+    "inputs": {
+      "profile": "64",
+      "ruined": true,
+      "controlling": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": false
+    },
+    "expected": {},
+    "pages": [
+      196,
+      213,
+      222
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_schedule",
+    "inputs": {
+      "profile": "11",
+      "ruined": true,
+      "controlling": true,
+      "ration_rules_active": false,
+      "salvage_rules_active": true
+    },
+    "expected": {
+      "salvage": {
+        "dice": 1,
+        "sides": 3,
+        "scale": 1
+      }
+    },
+    "pages": [
+      196,
+      213,
+      222
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_schedule",
+    "inputs": {
+      "profile": "44",
+      "ruined": false,
+      "controlling": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true
+    },
+    "expected": {},
+    "pages": [
+      196,
+      213,
+      222
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_11",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          4
+        ],
+        "standing": [
+          5
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 40,
+        "standing": 5
+      }
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_11",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          4
+        ],
+        "salvage": [
+          3
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 4,
+        "salvage": 3
+      }
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_14",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          4
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 40
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_14",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          3
+        ],
+        "salvage": [
+          2,
+          3
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 3,
+        "salvage": 5
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_21",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          2
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 4
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 20
+      },
+      "week_save_condition": [
+        "a"
+      ]
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_21",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          2
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 4
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 2
+      },
+      "week_save_condition": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_24",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          2
+        ]
+      },
+      "equipment": {
+        "p": {
+          "price": 19,
+          "on_own_list": true,
+          "kind": "weapon"
+        },
+        "q": {
+          "price": 11,
+          "on_own_list": true,
+          "kind": "equipment"
+        }
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 20
+      },
+      "free_reserve_items": [
+        "p",
+        "q"
+      ]
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_24",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          1
+        ],
+        "salvage": [
+          2
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 1,
+        "salvage": 2
+      }
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_31",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          3
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true,
+      "equipment": {
+        "p": {
+          "price": 19,
+          "on_own_list": true,
+          "kind": "weapon"
+        },
+        "q": {
+          "price": 11,
+          "on_own_list": true,
+          "kind": "equipment"
+        }
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 30
+      },
+      "recruit": {
+        "profile": "roster_097.line_equivalent",
+        "hire_cost": 0,
+        "free_list_allowance": 40,
+        "free_equipment": [
+          "p",
+          "q"
+        ],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_31",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {},
+      "recruit_face": 2,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "salvage": 1
+      },
+      "recruit": null
+    },
+    "pages": [
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_34",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          5
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 6
+      },
+      "unit_experience_faces": {
+        "a": 1,
+        "c": 3
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 50
+      },
+      "experience": {
+        "a": 1,
+        "c": 3
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_34",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          2
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 6
+      },
+      "unit_experience_faces": {
+        "a": 1,
+        "c": 3
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 2
+      },
+      "experience": {
+        "a": 1,
+        "c": 3
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_41",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          4
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "currency": 40
+      },
+      "recruit": {
+        "profile": "roster_097.trainee_equivalent",
+        "hire_cost": 0,
+        "free_list_allowance": 25,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_41",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          6
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "rations": 6
+      },
+      "recruit": {
+        "profile": "roster_097.trainee_equivalent",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_44",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          3,
+          4
+        ]
+      },
+      "recruit_face": 4,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "currency": 70
+      },
+      "recruit": {
+        "profile": "roster_097.trainee_equivalent",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_44",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          5
+        ],
+        "salvage": [
+          1,
+          3
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 5,
+        "salvage": 4
+      }
+    },
+    "pages": [
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_51",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          5
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 6
+      },
+      "contact_items": {
+        "a": {
+          "id": "k",
+          "is_contact_item": true,
+          "owner": "a"
+        },
+        "c": null
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 50
+      },
+      "week_contact_item": {
+        "a": {
+          "item": "k",
+          "strength": null,
+          "effect": "m.profile_reserve_bypassing_injury"
+        }
+      }
+    },
+    "pages": [
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_51",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          2
+        ]
+      },
+      "unit_faces": {
+        "a": 6,
+        "b": 5,
+        "c": 6
+      },
+      "contact_items": {
+        "a": {
+          "id": "k",
+          "is_contact_item": true,
+          "owner": "a"
+        },
+        "c": null
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 2
+      },
+      "week_contact_item": {
+        "a": {
+          "item": "k",
+          "strength": null,
+          "effect": "m.profile_reserve_bypassing_injury"
+        }
+      }
+    },
+    "pages": [
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_54",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          6,
+          5
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 110
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_54",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          3
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "rations": 3,
+        "salvage": 1
+      }
+    },
+    "pages": [
+      213,
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_61",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          2
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 20
+      }
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_61",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {}
+    },
+    "expected": {
+      "add": {
+        "rations": 1
+      }
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_64",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          2
+        ]
+      }
+    },
+    "expected": {
+      "add": {
+        "currency": 20
+      }
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_64",
+    "inputs": {
+      "roster": "roster_097",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {}
+    },
+    "expected": {
+      "add": {
+        "salvage": 1
+      }
+    },
+    "pages": [
+      213,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h1",
+    "inputs": {
+      "roster": "roster_113",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          6
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "currency": 60
+      },
+      "recruit": {
+        "profile": "roster_113.line",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h1",
+    "inputs": {
+      "roster": "roster_113",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          6
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "rations": 6
+      },
+      "recruit": {
+        "profile": "roster_113.trainee",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      215
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h2",
+    "inputs": {
+      "roster": "roster_122",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          3
+        ]
+      },
+      "recruit_face": 4,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "currency": 30
+      },
+      "recruit": {
+        "profile": "roster_122.line",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h2",
+    "inputs": {
+      "roster": "roster_122",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          4,
+          5
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "rations": 9
+      },
+      "recruit": {
+        "profile": "roster_122.trainee",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h2",
+    "inputs": {
+      "roster": "roster_125",
+      "ruined": false,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "currency": [
+          3
+        ]
+      },
+      "recruit_face": 4,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "currency": 30
+      },
+      "recruit": {
+        "profile": "roster_125.line",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_h2",
+    "inputs": {
+      "roster": "roster_125",
+      "ruined": true,
+      "ration_rules_active": true,
+      "salvage_rules_active": true,
+      "resource_faces": {
+        "rations": [
+          4,
+          5
+        ]
+      },
+      "recruit_face": 3,
+      "accept_recruit": true
+    },
+    "expected": {
+      "add": {
+        "rations": 9
+      },
+      "recruit": {
+        "profile": "roster_125.line",
+        "hire_cost": 0,
+        "free_list_allowance": 0,
+        "free_equipment": [],
+        "extra_equipment": "buy_or_supply_from_reserve"
+      }
+    },
+    "pages": [
+      212,
+      213,
+      214
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_price",
+    "inputs": {
+      "profile": "14",
+      "ruined": false,
+      "price": 10,
+      "on_own_list": true,
+      "is_weapon_or_equipment": true
+    },
+    "expected": {
+      "price": 5
+    },
+    "pages": [
+      216,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_price",
+    "inputs": {
+      "profile": "14",
+      "ruined": false,
+      "price": 25,
+      "on_own_list": false,
+      "is_weapon_or_equipment": true
+    },
+    "expected": {
+      "price": 25
+    },
+    "pages": [
+      216,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_price",
+    "inputs": {
+      "profile": "64",
+      "ruined": false,
+      "price": 99,
+      "on_own_list": true,
+      "is_weapon_or_equipment": true
+    },
+    "expected": {
+      "price": 99
+    },
+    "pages": [
+      216,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_price",
+    "inputs": {
+      "profile": "64",
+      "ruined": false,
+      "price": 100,
+      "on_own_list": false,
+      "is_weapon_or_equipment": true
+    },
+    "expected": {
+      "price": 75
+    },
+    "pages": [
+      216,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_price",
+    "inputs": {
+      "profile": "64",
+      "ruined": true,
+      "price": 120,
+      "on_own_list": true,
+      "is_weapon_or_equipment": true
+    },
+    "expected": {
+      "price": 120
+    },
+    "pages": [
+      216,
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_early_recovery",
+    "inputs": {
+      "ruined": false,
+      "end_prebattle_step_two": true,
+      "marked_members": [
+        "u",
+        "v"
+      ],
+      "dice": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "clear_absence": [
+        "u"
+      ]
+    },
+    "pages": [
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_early_recovery",
+    "inputs": {
+      "ruined": false,
+      "end_prebattle_step_two": false,
+      "marked_members": [
+        "u",
+        "v"
+      ],
+      "dice": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "clear_absence": []
+    },
+    "pages": [
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_early_recovery",
+    "inputs": {
+      "ruined": true,
+      "end_prebattle_step_two": true,
+      "marked_members": [
+        "u",
+        "v"
+      ],
+      "dice": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "clear_absence": []
+    },
+    "pages": [
+      216
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_save_floor",
+    "inputs": {
+      "week_condition": true,
+      "save_before_penetration": null,
+      "penetration": -3,
+      "save_permitted": true
+    },
+    "expected": {
+      "target": 6
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_save_floor",
+    "inputs": {
+      "week_condition": true,
+      "save_before_penetration": 3,
+      "penetration": -4,
+      "save_permitted": true
+    },
+    "expected": {
+      "target": 6
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_save_floor",
+    "inputs": {
+      "week_condition": true,
+      "save_before_penetration": 3,
+      "penetration": -1,
+      "save_permitted": true
+    },
+    "expected": {
+      "target": 4
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_save_floor",
+    "inputs": {
+      "week_condition": true,
+      "save_before_penetration": 3,
+      "penetration": 0,
+      "save_permitted": false
+    },
+    "expected": {
+      "target": null
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_assign_roles",
+    "inputs": {
+      "ruined": false,
+      "scenario_rolled": true,
+      "attempted_this_week": false,
+      "attempt": true,
+      "die": 2
+    },
+    "expected": {
+      "attempted_this_week": true,
+      "holder_assigns_roles": false
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_assign_roles",
+    "inputs": {
+      "ruined": true,
+      "scenario_rolled": true,
+      "attempted_this_week": false,
+      "attempt": true,
+      "die": 2
+    },
+    "expected": {
+      "attempted_this_week": true,
+      "holder_assigns_roles": true
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_assign_roles",
+    "inputs": {
+      "ruined": false,
+      "scenario_rolled": true,
+      "attempted_this_week": true,
+      "attempt": true,
+      "die": 6
+    },
+    "expected": {
+      "attempted_this_week": true,
+      "holder_assigns_roles": false
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_salvage_retry",
+    "inputs": {
+      "ruined": true,
+      "salvage_active": true,
+      "post_battle": true,
+      "used_this_sequence": false,
+      "elect": true,
+      "replacement": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "use_replacement": true,
+      "replacement": [
+        4,
+        3
+      ],
+      "used_this_sequence": true
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_holding_salvage_retry",
+    "inputs": {
+      "ruined": true,
+      "salvage_active": true,
+      "post_battle": true,
+      "used_this_sequence": true,
+      "elect": true,
+      "replacement": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "use_replacement": false,
+      "replacement": null,
+      "used_this_sequence": true
+    },
+    "pages": [
+      217
+    ]
+  },
+  {
+    "rule": "m.scarcity_final_awards",
+    "inputs": {
+      "sides": {
+        "a": {
+          "wins_for_two": 0,
+          "wins_for_one": 4,
+          "rations_accumulated": 60,
+          "final_roster_size": 10,
+          "final_standing": 7,
+          "unit_deaths": 2
+        },
+        "b": {
+          "wins_for_two": 3,
+          "wins_for_one": 2,
+          "rations_accumulated": 54,
+          "final_roster_size": 12,
+          "final_standing": 7,
+          "unit_deaths": 4
+        }
+      }
+    },
+    "expected": {
+      "awards": {
+        "wins_for_two": {
+          "value": 3,
+          "winner": "b"
+        },
+        "wins_for_one": {
+          "value": 4,
+          "winner": "a"
+        },
+        "rations_accumulated": {
+          "value": 60,
+          "winner": "a"
+        },
+        "final_roster_size": {
+          "value": 12,
+          "winner": "b"
+        },
+        "final_standing": {
+          "value": 7,
+          "tie_unresolved": [
+            "a",
+            "b"
+          ]
+        },
+        "unit_deaths": {
+          "value": 2,
+          "winner": "a"
+        }
+      }
+    },
+    "pages": [
+      196,
+      211,
+      212
+    ]
+  }
+]

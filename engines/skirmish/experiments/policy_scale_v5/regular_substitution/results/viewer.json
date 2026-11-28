@@ -1,0 +1,142 @@
+{
+  "format": "underhive-series-v1",
+  "arena": "demo",
+  "rules_version": 5,
+  "lineup": "tiers",
+  "series_identity": "1699b5bd5a03e1b19859945d15664bf8a102a594fca700a380e1089f34450788",
+  "first_seed": 3409217000,
+  "planned_seeds": 1,
+  "completed_seeds": 1,
+  "completed_games": 4,
+  "opponents": [
+    "regular",
+    "Scaled"
+  ],
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "linear",
+      "model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "regular": {
+      "id": "regular",
+      "label": "Regular",
+      "type": "linear",
+      "model_sha256": "ee0796af6a4fd626f9215599895ec60d01cd850118e2a9d81ee603f731d0f1a5",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "Scaled": {
+      "id": "Scaled",
+      "label": "Scaled",
+      "type": "linear",
+      "model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+      "checkpoint_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+      "file": "veteran-0.35.json",
+      "key": "veteran"
+    }
+  },
+  "standings": {
+    "regular": {
+      "wins": 0,
+      "draws": 1,
+      "losses": 1
+    },
+    "Scaled": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  "fixtures": [
+    {
+      "seed": 3409217000,
+      "rules_version": 5,
+      "games": [
+        {
+          "opponent": "regular",
+          "reference_side": 0,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 97
+        },
+        {
+          "opponent": "regular",
+          "reference_side": 1,
+          "rounds": 11,
+          "winner": "reference",
+          "reason": "elimination",
+          "decisions": 57
+        },
+        {
+          "opponent": "Scaled",
+          "reference_side": 0,
+          "rounds": 17,
+          "winner": "reference",
+          "reason": "elimination",
+          "decisions": 83
+        },
+        {
+          "opponent": "Scaled",
+          "reference_side": 1,
+          "rounds": 12,
+          "winner": "reference",
+          "reason": "elimination",
+          "decisions": 69
+        }
+      ],
+      "first_differences": [
+        {
+          "decision": 18,
+          "round": 3,
+          "actions": [
+            {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 0,
+              "actor_name": "B1",
+              "target_name": "A1"
+            },
+            {
+              "fighter": 2,
+              "kind": "aim",
+              "target": null,
+              "actor_name": "B1"
+            }
+          ],
+          "events": [
+            "B1 fires at A1: miss.",
+            "B1 takes aim."
+          ]
+        },
+        {
+          "decision": 5,
+          "round": 1,
+          "actions": [
+            {
+              "fighter": 0,
+              "kind": "move",
+              "target": "ramp",
+              "actor_name": "A1",
+              "target_name": "West stairwell",
+              "route": "walk"
+            },
+            {
+              "fighter": 0,
+              "kind": "aim",
+              "target": null,
+              "actor_name": "A1"
+            }
+          ],
+          "events": [
+            "A1 moves to West stairwell via walk.",
+            "A1 takes aim."
+          ]
+        }
+      ],
+      "series_identity": "1699b5bd5a03e1b19859945d15664bf8a102a594fca700a380e1089f34450788"
+    }
+  ]
+}

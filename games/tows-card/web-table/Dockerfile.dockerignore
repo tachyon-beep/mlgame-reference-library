@@ -1,4 +1,4 @@
-# Build context is the theme folder; send only what the image needs.
+# Build context is the game folder (games/tows-card); send only what the image needs.
 *
 !playtest
 !edition/master-manual/design-system/assets

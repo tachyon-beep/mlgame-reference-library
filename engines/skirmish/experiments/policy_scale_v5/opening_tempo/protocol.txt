@@ -1,0 +1,18 @@
+Question: When only the opposing Veteran's weight multiplier changes, how often
+does a spectator see that team attempt a shot within the first 20 decisions?
+
+Use the v5 presentation arena, installed scales lineup, fixed Reference policy,
+endpoint multipliers 0 and 1, and both Reference deployments. Use 256 new seed
+blocks, 417082000 through 417082255 inclusive. Count both ordinary shooting
+and blind fire. Count attempts regardless of the result. Decision numbers are
+one-based and include both teams' actions and recovery choices. Reference shots
+do not count. A game ending before decision 20 with no qualifying attempt scores
+zero. After the first attempt or the twentieth decision, stop the observation.
+
+Before interpreting results, report each setting's numerator and denominator
+overall and by seat, the paired difference (full minus zero, percentage points)
+and a percentile 95% interval from 20,000 bootstrap replicates sampling whole
+seed blocks with replacement (bootstrap RNG seed 4182). Also report the two
+discordant paired counts. The endpoint measures an early visible event on this
+board, not perceived excitement, counterfactual motivation, or overall strength.
+Validate an independently replayed subset through the live match interface.

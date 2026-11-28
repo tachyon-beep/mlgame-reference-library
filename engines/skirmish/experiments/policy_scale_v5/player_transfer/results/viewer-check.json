@@ -1,0 +1,69 @@
+{
+  "archive_sha256": "1bbb5890fae0cbb32b330d6638b5f89447781936465f1e32964dcd5ba89146b3",
+  "verified": [
+    {
+      "seed": 867350000,
+      "player": "reference",
+      "player_side": 0,
+      "outcome": "D",
+      "decisions": 111,
+      "replay_sha256": "b4d4d196267127d0e2be4ad592771e83bdc30a16a456cdda4b6ea434fa3cfd06"
+    },
+    {
+      "seed": 867350000,
+      "player": "reference",
+      "player_side": 1,
+      "outcome": "L",
+      "decisions": 100,
+      "replay_sha256": "a24580f183e926d65aa220adf390623519ce9b4f7905ca4e7423dc7abe43ffbc"
+    },
+    {
+      "seed": 867350000,
+      "player": "rookie",
+      "player_side": 0,
+      "outcome": "W",
+      "decisions": 48,
+      "replay_sha256": "40283013c5801cf10ac99828798a06510370d6cab7091621564143a68a5e7bff"
+    },
+    {
+      "seed": 867350000,
+      "player": "rookie",
+      "player_side": 1,
+      "outcome": "W",
+      "decisions": 88,
+      "replay_sha256": "8a53556a3084c8778a409f7ec0cebf4ac7eb162e78a33f26cbac70b55e8de8fc"
+    },
+    {
+      "seed": 867350000,
+      "player": "regular",
+      "player_side": 0,
+      "outcome": "L",
+      "decisions": 83,
+      "replay_sha256": "dd9c1b33ed8a1f0d182b504bbcd2368e442ad4c0c4a8f5361957cab6f7d92b9d"
+    },
+    {
+      "seed": 867350000,
+      "player": "regular",
+      "player_side": 1,
+      "outcome": "L",
+      "decisions": 51,
+      "replay_sha256": "8275294eb557fe49f0366716892972afb6d1904b4c019f3407727fc0f0847ebf"
+    },
+    {
+      "seed": 867350000,
+      "player": "veteran",
+      "player_side": 0,
+      "outcome": "L",
+      "decisions": 57,
+      "replay_sha256": "4f2ed80da79a770fdee3e9a2b92813bfd502998e64f16ccf6da93d8f668c1453"
+    },
+    {
+      "seed": 867350000,
+      "player": "veteran",
+      "player_side": 1,
+      "outcome": "D",
+      "decisions": 84,
+      "replay_sha256": "4ea8575bd4397f4a921e51977deac465a77239b665664f226890262cd0714791"
+    }
+  ]
+}

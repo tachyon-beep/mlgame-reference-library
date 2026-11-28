@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Run the whole library's checks from the repository root:
+#   1. tools/wall_check.py (manifests and the wall)
+#   2. every executable test.sh directly inside engines/*/, games/*/ and
+#      impaired/*/, each run from its own folder.
+# Exits non-zero if anything fails.
+set -u
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root" || exit 2
+
+failed=()
+passed=()
+
+echo "== wall check"
+if python3 tools/wall_check.py; then
+  passed+=("wall-check")
+else
+  failed+=("wall-check")
+fi
+
+suites=0
+shopt -s nullglob
+for dir in engines/*/ games/*/ impaired/*/; do
+  dir="${dir%/}"
+  script="$dir/test.sh"
+  [ -e "$script" ] || continue
+  suites=$((suites + 1))
+  echo
+  echo "== $dir"
+  if [ ! -x "$script" ]; then
+    echo "FAIL $dir: test.sh is not executable"
+    failed+=("$dir")
+    continue
+  fi
+  if (cd "$dir" && ./test.sh); then
+    echo "PASS $dir"
+    passed+=("$dir")
+  else
+    echo "FAIL $dir (exit $?)"
+    failed+=("$dir")
+  fi
+done
+
+echo
+if [ "$suites" -eq 0 ]; then
+  echo "no suites yet"
+fi
+echo "summary: ${#passed[@]} passed, ${#failed[@]} failed"
+for f in "${failed[@]}"; do
+  echo "  FAIL $f"
+done
+[ "${#failed[@]}" -eq 0 ]

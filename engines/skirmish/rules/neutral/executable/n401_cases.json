@@ -1,0 +1,1962 @@
+[
+  {
+    "rule": "m.single_scout_setup",
+    "inputs": {
+      "eligible_units": [
+        "s",
+        "r"
+      ],
+      "chosen": "s",
+      "rank": "line",
+      "reserve_rating": 1
+    },
+    "expected": {
+      "permitted": true,
+      "starting_crew": [
+        "s"
+      ],
+      "reserves": [
+        "r"
+      ],
+      "deployed_before_round_one": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_setup",
+    "inputs": {
+      "eligible_units": [
+        "s",
+        "r"
+      ],
+      "chosen": "s",
+      "rank": "commander",
+      "reserve_rating": 1
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_setup",
+    "inputs": {
+      "eligible_units": [
+        "s",
+        "r"
+      ],
+      "chosen": "s",
+      "rank": "deputy",
+      "reserve_rating": 1
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_setup",
+    "inputs": {
+      "eligible_units": [
+        "s",
+        "r"
+      ],
+      "chosen": "s",
+      "rank": "line",
+      "reserve_rating": 2
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 1,
+      "turn_side": 1,
+      "first_turn": true,
+      "any_base_contact": false,
+      "seen_by_enemy": false,
+      "immediate_action": "once"
+    },
+    "expected": {
+      "permitted": true,
+      "ready_on_placement": true,
+      "activates_now": true,
+      "action_slots_used_now": 1
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 0,
+      "turn_side": 0,
+      "first_turn": true,
+      "any_base_contact": false,
+      "seen_by_enemy": false,
+      "immediate_action": null
+    },
+    "expected": {
+      "permitted": true,
+      "ready_on_placement": true,
+      "activates_now": false,
+      "action_slots_used_now": 0
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 1,
+      "turn_side": 1,
+      "first_turn": true,
+      "any_base_contact": false,
+      "seen_by_enemy": false,
+      "immediate_action": "double"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "immediate_action_type"
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 1,
+      "turn_side": 1,
+      "first_turn": true,
+      "any_base_contact": true,
+      "seen_by_enemy": false,
+      "immediate_action": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 1,
+      "turn_side": 1,
+      "first_turn": true,
+      "any_base_contact": false,
+      "seen_by_enemy": true,
+      "immediate_action": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_entry",
+    "inputs": {
+      "side": 0,
+      "turn_side": 1,
+      "first_turn": true,
+      "any_base_contact": false,
+      "seen_by_enemy": false,
+      "immediate_action": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_reserve",
+    "inputs": {
+      "round_number": 1,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        "r"
+      ],
+      "friendly_on_board": 1,
+      "legal_locations_exist": true,
+      "nearest_friend": null,
+      "seen_by_enemy": null,
+      "placement_die": null
+    },
+    "expected": {
+      "arrives": false,
+      "reserve_deck": [
+        "r"
+      ]
+    },
+    "pages": [
+      327,
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_reserve",
+    "inputs": {
+      "round_number": 3,
+      "final_phase_end": false,
+      "shuffled_reserves": [
+        "r"
+      ],
+      "friendly_on_board": 1,
+      "legal_locations_exist": true,
+      "nearest_friend": null,
+      "seen_by_enemy": null,
+      "placement_die": null
+    },
+    "expected": {
+      "arrives": false,
+      "reserve_deck": [
+        "r"
+      ]
+    },
+    "pages": [
+      327,
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_reserve",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        "r"
+      ],
+      "friendly_on_board": 0,
+      "legal_locations_exist": false,
+      "nearest_friend": null,
+      "seen_by_enemy": null,
+      "placement_die": null
+    },
+    "expected": {
+      "arrives": false,
+      "drawn_unit": "r",
+      "unresolved": "undeployed_reserve_deck_disposition"
+    },
+    "pages": [
+      327,
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_reserve",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        "r",
+        "s"
+      ],
+      "friendly_on_board": 1,
+      "legal_locations_exist": true,
+      "nearest_friend": 2,
+      "seen_by_enemy": false,
+      "placement_die": 2
+    },
+    "expected": {
+      "arrives": true,
+      "drawn_unit": "r",
+      "placer": "opponent",
+      "reserve_deck": [
+        "s"
+      ]
+    },
+    "pages": [
+      327,
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_reserve",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        "r",
+        "s"
+      ],
+      "friendly_on_board": 1,
+      "legal_locations_exist": true,
+      "nearest_friend": 2.01,
+      "seen_by_enemy": false,
+      "placement_die": 3
+    },
+    "expected": {
+      "arrives": false,
+      "drawn_unit": "r",
+      "placer": "owner",
+      "reserve_deck": [
+        "r",
+        "s"
+      ]
+    },
+    "pages": [
+      327,
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_cards",
+    "inputs": {
+      "crew_values": [
+        75,
+        100,
+        75
+      ]
+    },
+    "expected": {
+      "may_choose": [
+        2,
+        2,
+        2
+      ],
+      "optional_random": [
+        1,
+        0,
+        1
+      ]
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_cards",
+    "inputs": {
+      "crew_values": [
+        90,
+        90,
+        90
+      ]
+    },
+    "expected": {
+      "may_choose": [
+        2,
+        2,
+        2
+      ],
+      "optional_random": [
+        1,
+        1,
+        1
+      ]
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_end",
+    "inputs": {
+      "round_number": 3,
+      "round_end": true,
+      "on_board": [
+        0,
+        1,
+        0
+      ],
+      "affected_enemies": [
+        [],
+        [],
+        []
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_end",
+    "inputs": {
+      "round_number": 9,
+      "round_end": true,
+      "on_board": [
+        0,
+        0,
+        0
+      ],
+      "affected_enemies": [
+        [],
+        [],
+        []
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_end",
+    "inputs": {
+      "round_number": 3,
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ],
+      "affected_enemies": [
+        [],
+        []
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_end",
+    "inputs": {
+      "round_number": 10,
+      "round_end": true,
+      "on_board": [
+        3,
+        3,
+        1
+      ],
+      "affected_enemies": [
+        [
+          "x",
+          "x"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.single_scout_end",
+    "inputs": {
+      "round_number": 10,
+      "round_end": true,
+      "on_board": [
+        3,
+        3
+      ],
+      "affected_enemies": [
+        [
+          "x",
+          "x"
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "unresolved": "tied_after_secondary_comparison",
+      "tied": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.final_transport_setup",
+    "inputs": {
+      "eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "board": "open",
+      "crew_values": [
+        100,
+        499
+      ],
+      "opposing_benchmarks": null
+    },
+    "expected": {
+      "deployment": "m.deploy_halves",
+      "chosen_cards_per_side": 2,
+      "optional_random": [
+        3,
+        0
+      ]
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_setup",
+    "inputs": {
+      "eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "board": "walled",
+      "crew_values": [
+        200,
+        200,
+        200
+      ],
+      "opposing_benchmarks": null
+    },
+    "expected": {
+      "deployment": "m.tile_deploy",
+      "chosen_cards_per_side": 2,
+      "optional_random": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_setup",
+    "inputs": {
+      "eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "board": "open",
+      "crew_values": [
+        100,
+        200,
+        399
+      ],
+      "opposing_benchmarks": null
+    },
+    "expected": {
+      "deployment": "m.deploy_halves",
+      "chosen_cards_per_side": 2,
+      "unresolved": "which_opposing_crew_values"
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_setup",
+    "inputs": {
+      "eligible": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "chosen": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "board": "open",
+      "crew_values": [
+        100,
+        200,
+        399
+      ],
+      "opposing_benchmarks": [
+        399,
+        100,
+        200
+      ]
+    },
+    "expected": {
+      "deployment": "m.deploy_halves",
+      "chosen_cards_per_side": 2,
+      "optional_random": [
+        2,
+        0,
+        0
+      ]
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 4,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 1
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.strength",
+        "improvement": 2,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 7,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 2
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.movement_allowance",
+        "improvement": 2,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 4,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 3
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.attack_count",
+        "improvement": 1,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 7,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 4
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.reflex",
+        "improvement": 1,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 4,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 5
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.resistance",
+        "improvement": 2,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 7,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false,
+      "bonus_die": 6
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": {
+        "rating": "t.attack_count",
+        "improvement": 3,
+        "duration": "this_round"
+      },
+      "removal_burst_enabled": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 1,
+      "resolve": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "unstable_before": false
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": null,
+      "removal_burst_enabled": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 3,
+      "resolve": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "unstable_before": true
+    },
+    "expected": {
+      "unstable": true,
+      "round_bonus": null,
+      "removal_burst_enabled": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_round",
+    "inputs": {
+      "round_number": 7,
+      "resolve": 7,
+      "dice": [
+        4,
+        4
+      ],
+      "unstable_before": false
+    },
+    "expected": {
+      "unstable": false,
+      "round_bonus": null,
+      "removal_burst_enabled": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_burst",
+    "inputs": {
+      "round_number": 6,
+      "becomes_casualty": true,
+      "touched": [
+        "a"
+      ],
+      "already_occupied": null
+    },
+    "expected": {
+      "place_marker": false,
+      "new_hosts": []
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_burst",
+    "inputs": {
+      "round_number": 7,
+      "becomes_casualty": false,
+      "touched": [
+        "a"
+      ],
+      "already_occupied": null
+    },
+    "expected": {
+      "place_marker": false,
+      "new_hosts": []
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_burst",
+    "inputs": {
+      "round_number": 7,
+      "becomes_casualty": true,
+      "touched": [
+        "a",
+        "b"
+      ],
+      "already_occupied": [
+        "b"
+      ]
+    },
+    "expected": {
+      "place_marker": true,
+      "diameter_in": 5,
+      "before_unit_removed": true,
+      "new_hosts": [
+        "a"
+      ],
+      "already_occupied_unresolved": [
+        "b"
+      ],
+      "host_transfer_allowed": false
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "ranged",
+      "incapacitated_or_removed": true,
+      "die": null
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": false,
+      "exorcised": false
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "contact_item",
+      "incapacitated_or_removed": true,
+      "die": 4
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": false,
+      "exorcised": false
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "contact_item",
+      "incapacitated_or_removed": true,
+      "die": 5
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": true,
+      "exorcised": true
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "finishing_action",
+      "incapacitated_or_removed": true,
+      "die": 6
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": true,
+      "exorcised": true
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "battle_end",
+      "incapacitated_or_removed": false,
+      "die": null
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": true,
+      "exorcised": false
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_host",
+    "inputs": {
+      "trigger": "final_phase",
+      "incapacitated_or_removed": false,
+      "die": null
+    },
+    "expected": {
+      "transfers": false,
+      "effect_ends": false,
+      "exorcised": false
+    },
+    "pages": [
+      396,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_arrive",
+    "inputs": {
+      "round_number": 2,
+      "final_phase": true,
+      "already_arrived": false,
+      "die": null,
+      "direction": null,
+      "contacts_impassable": false
+    },
+    "expected": {
+      "test": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_arrive",
+    "inputs": {
+      "round_number": 3,
+      "final_phase": true,
+      "already_arrived": false,
+      "die": 4,
+      "direction": null,
+      "contacts_impassable": false
+    },
+    "expected": {
+      "test": true,
+      "arrives": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_arrive",
+    "inputs": {
+      "round_number": 3,
+      "final_phase": true,
+      "already_arrived": false,
+      "die": 5,
+      "direction": "east",
+      "contacts_impassable": true
+    },
+    "expected": {
+      "test": true,
+      "arrives": true,
+      "origin": "board_centre",
+      "distance_in": 12,
+      "direction": "east",
+      "adjust_clear_of_impassable": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_arrive",
+    "inputs": {
+      "round_number": 4,
+      "final_phase": true,
+      "already_arrived": true,
+      "die": null,
+      "direction": null,
+      "contacts_impassable": false
+    },
+    "expected": {
+      "test": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_transfer",
+    "inputs": {
+      "operation": "embark",
+      "aboard": false,
+      "already_changed_this_round": false,
+      "base_contact": true,
+      "at_move_end": true,
+      "at_round_start": false
+    },
+    "expected": {
+      "permitted": true,
+      "aboard_after": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_transfer",
+    "inputs": {
+      "operation": "embark",
+      "aboard": false,
+      "already_changed_this_round": false,
+      "base_contact": false,
+      "at_move_end": true,
+      "at_round_start": false
+    },
+    "expected": {
+      "permitted": false,
+      "aboard_after": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_transfer",
+    "inputs": {
+      "operation": "disembark",
+      "aboard": true,
+      "already_changed_this_round": false,
+      "base_contact": true,
+      "at_move_end": false,
+      "at_round_start": true
+    },
+    "expected": {
+      "permitted": true,
+      "aboard_after": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_transfer",
+    "inputs": {
+      "operation": "disembark",
+      "aboard": true,
+      "already_changed_this_round": true,
+      "base_contact": true,
+      "at_move_end": false,
+      "at_round_start": true
+    },
+    "expected": {
+      "permitted": false,
+      "aboard_after": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_transfer",
+    "inputs": {
+      "operation": "disembark",
+      "aboard": true,
+      "already_changed_this_round": false,
+      "base_contact": true,
+      "at_move_end": true,
+      "at_round_start": false
+    },
+    "expected": {
+      "permitted": false,
+      "aboard_after": true
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": false,
+      "embarked_counts": [
+        1,
+        2
+      ],
+      "roll_sets": null
+    },
+    "expected": {
+      "controller": null
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": true,
+      "embarked_counts": [
+        0,
+        0
+      ],
+      "roll_sets": null
+    },
+    "expected": {
+      "controller": null
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": true,
+      "embarked_counts": [
+        0,
+        2
+      ],
+      "roll_sets": null
+    },
+    "expected": {
+      "controller": 1
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": true,
+      "embarked_counts": [
+        1,
+        2,
+        0
+      ],
+      "roll_sets": [
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "request_d6_from": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": true,
+      "embarked_counts": [
+        1,
+        2,
+        0
+      ],
+      "roll_sets": [
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "controller": 0
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_control",
+    "inputs": {
+      "final_phase": true,
+      "embarked_counts": [
+        2,
+        1,
+        1
+      ],
+      "roll_sets": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "controller": 1
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_depart",
+    "inputs": {
+      "controller": 1,
+      "attempting_side": 1,
+      "embarked": true,
+      "elect": false,
+      "reasoning": 7,
+      "dice": null
+    },
+    "expected": {
+      "check": false,
+      "departs": false
+    },
+    "pages": [
+      7,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_depart",
+    "inputs": {
+      "controller": 1,
+      "attempting_side": 1,
+      "embarked": true,
+      "elect": true,
+      "reasoning": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "check": true,
+      "departs": true
+    },
+    "pages": [
+      7,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_depart",
+    "inputs": {
+      "controller": 1,
+      "attempting_side": 1,
+      "embarked": true,
+      "elect": true,
+      "reasoning": 7,
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "check": true,
+      "departs": false
+    },
+    "pages": [
+      7,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_depart",
+    "inputs": {
+      "controller": 0,
+      "attempting_side": 1,
+      "embarked": true,
+      "elect": true,
+      "reasoning": 7,
+      "dice": null
+    },
+    "expected": {
+      "check": false,
+      "departs": false
+    },
+    "pages": [
+      7,
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_end",
+    "inputs": {
+      "departed": false,
+      "round_start": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "aboard": [
+        4,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "unresolved": "ending_before_departure"
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_end",
+    "inputs": {
+      "departed": false,
+      "round_start": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "aboard": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_end",
+    "inputs": {
+      "departed": true,
+      "round_start": false,
+      "on_board": [
+        1,
+        0,
+        7
+      ],
+      "aboard": [
+        1,
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_end",
+    "inputs": {
+      "departed": true,
+      "round_start": false,
+      "on_board": [
+        2,
+        3,
+        8
+      ],
+      "aboard": [
+        2,
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_end",
+    "inputs": {
+      "departed": true,
+      "round_start": false,
+      "on_board": [
+        3,
+        3
+      ],
+      "aboard": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "unresolved": "tied_after_secondary_comparison",
+      "tied": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      402
+    ]
+  },
+  {
+    "rule": "m.final_transport_experience",
+    "inputs": {
+      "reached_transport": false,
+      "entities_destroyed": 0,
+      "entry_die": null,
+      "removal_dice": [],
+      "repeated_award": null
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_experience",
+    "inputs": {
+      "reached_transport": true,
+      "entities_destroyed": 1,
+      "entry_die": 2,
+      "removal_dice": [
+        3
+      ],
+      "repeated_award": null
+    },
+    "expected": {
+      "experience": 5
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_experience",
+    "inputs": {
+      "reached_transport": true,
+      "entities_destroyed": 2,
+      "entry_die": 3,
+      "removal_dice": null,
+      "repeated_award": null
+    },
+    "expected": {
+      "known_experience": 3,
+      "unresolved": "multiple_entity_removals",
+      "award_dice_if_once": 1,
+      "award_dice_if_per_removal": 2
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_experience",
+    "inputs": {
+      "reached_transport": false,
+      "entities_destroyed": 2,
+      "entry_die": null,
+      "removal_dice": [
+        3,
+        2
+      ],
+      "repeated_award": "per_removal"
+    },
+    "expected": {
+      "experience": 5
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_standing",
+    "inputs": {
+      "won": true,
+      "on_transport_at_end": 0,
+      "victory_die": 6,
+      "presence_die": null
+    },
+    "expected": {
+      "standing": 6
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_standing",
+    "inputs": {
+      "won": true,
+      "on_transport_at_end": 4,
+      "victory_die": 5,
+      "presence_die": 3
+    },
+    "expected": {
+      "standing": 8
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_standing",
+    "inputs": {
+      "won": false,
+      "on_transport_at_end": 3,
+      "victory_die": null,
+      "presence_die": 1
+    },
+    "expected": {
+      "standing": 1
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.final_transport_standing",
+    "inputs": {
+      "won": false,
+      "on_transport_at_end": 0,
+      "victory_die": null,
+      "presence_die": null
+    },
+    "expected": {
+      "standing": 0
+    },
+    "pages": [
+      403
+    ]
+  },
+  {
+    "rule": "m.offering_resources",
+    "inputs": {
+      "mode": "ordinary",
+      "casualties_inflicted": 2,
+      "won": true
+    },
+    "expected": {
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      401,
+      403
+    ]
+  },
+  {
+    "rule": "m.offering_resources",
+    "inputs": {
+      "mode": "late",
+      "casualties_inflicted": 2,
+      "won": false
+    },
+    "expected": {
+      "rations": 2,
+      "salvage_rolls_offered": 0
+    },
+    "pages": [
+      401,
+      403
+    ]
+  },
+  {
+    "rule": "m.offering_resources",
+    "inputs": {
+      "mode": "late",
+      "casualties_inflicted": 0,
+      "won": true
+    },
+    "expected": {
+      "rations": 0,
+      "salvage_rolls_offered": 1
+    },
+    "pages": [
+      401,
+      403
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": true,
+      "failed_morale": true,
+      "face": 3
+    },
+    "expected": {
+      "standing_delta": 2
+    },
+    "pages": [
+      401
+    ]
+  },
+  {
+    "rule": "m.guided_experience",
+    "inputs": {
+      "participated": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      401
+    ]
+  }
+]

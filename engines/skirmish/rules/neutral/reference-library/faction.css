@@ -1,0 +1,32 @@
+@page { @top-right {content: "Sample factions"} }
+@page:first { @top-right {content: none} }
+@media print {
+  article > h2:first-child {font-size: 25pt; margin: 0 0 .5em; padding-top: .4em}
+  .cards-grid {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3mm 4mm}
+  .unit {border: 1px solid var(--line); padding: 1.7mm 2.3mm; break-inside: avoid}
+  .unit h3 {margin: 0; font-size: 12pt; padding-bottom: .25em; border-bottom: 1px solid var(--green)}
+  .unit p {font: 9.5pt/1.23 "Liberation Sans", sans-serif; margin: .38em 0}
+  .rule-sources {font: 8pt/1.4 "Liberation Sans", sans-serif; color: var(--quiet)}
+  .rule-sources a {display: inline-block}
+  #equipment-register .reference-table {table-layout: auto}
+}
+@media print {
+  #contents .book-directory {display:grid; grid-template-columns:1fr 1fr; gap:8mm}
+  #contents .book-directory h3 {font-size:12pt}
+  #contents .book-directory .directory-heading > span {font:9pt "Liberation Sans", sans-serif}
+  #contents .book-directory ul {margin-bottom:1mm}
+  #contents .book-directory li {font-size:10pt}
+  .equipment-modes {width:100%; table-layout:auto; font-variant-numeric:tabular-nums}
+  .equipment-modes :is(th,td):nth-child(n+4):nth-child(-n+7) {text-align:right}
+  .equipment-modes :is(th,td) {padding-inline:.28em}
+  .equipment-modes th:first-child {width:24%}
+  .equipment-modes th:last-child {width:20%}
+  article:has(.equipment-modes) .page-reference {white-space:nowrap}
+
+  #contents .book-directory li {break-inside: avoid; padding: .18em 0}
+  #contents .book-directory .folio {flex-shrink: 0}
+}
+@media print {
+  article[id^="properties-"] .reference-table th:last-child {width:12%}
+  article[id^="properties-"] .reference-table :is(th,td):last-child {text-align:right}
+}

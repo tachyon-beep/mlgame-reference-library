@@ -1,0 +1,1389 @@
+{
+  "terms": [
+    {
+      "id": "t.ability_effect",
+      "label": "Ability effect",
+      "description": "The outcome specified by an ability profile when the acting unit passes its resolve check and the opposing side does not cancel it.",
+      "pages": [
+        50,
+        52
+      ]
+    },
+    {
+      "id": "t.ability_user",
+      "label": "Ability user",
+      "description": "A unit eligible to attempt an ability it knows and to use the general preparation and upkeep actions.",
+      "pages": [
+        50
+      ]
+    },
+    {
+      "id": "t.access_point",
+      "label": "Access point",
+      "description": "A terminal associated with a particular lockable passage.",
+      "pages": [
+        17,
+        21
+      ]
+    },
+    {
+      "id": "t.action",
+      "label": "Action",
+      "description": "A declared unit operation with an eligibility rule and a cost within the activation.",
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "t.activatable_device",
+      "label": "Controllable device",
+      "description": "An auxiliary unit that can switch between inactive and controlled states during a battle.",
+      "pages": [
+        354,
+        417
+      ]
+    },
+    {
+      "id": "t.activation",
+      "label": "Activation",
+      "description": "One unit's opportunity to act when selected, including any compulsory behavior.",
+      "pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "t.alarm_state",
+      "label": "Alarm state",
+      "description": "A battle-level switch between the patrol procedure and ordinary activations.",
+      "pages": [
+        327,
+        328
+      ]
+    },
+    {
+      "id": "t.alignment_record",
+      "label": "Side classification",
+      "description": "A campaign-specific classification that affects which hires, markets and partnerships a side can use.",
+      "pages": [
+        163
+      ]
+    },
+    {
+      "id": "t.area_marker",
+      "label": "Area marker",
+      "description": "A circular footprint, normally 3 or 5 inches in diameter, with a centre point, or a teardrop-shaped footprint approximately 8 inches long with its origin at the narrow end. Overlap identifies potential recipients.",
+      "pages": [
+        9,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "t.attachment_option",
+      "label": "Attachment option",
+      "description": "Equipment assigned to a compatible item. Category, exclusion marks and properties on the host item can restrict the selection.",
+      "pages": [
+        62
+      ]
+    },
+    {
+      "id": "t.attack_count",
+      "label": "Attack count",
+      "description": "The starting number of contact attack dice before equipment or action modifiers.",
+      "pages": [
+        6,
+        45
+      ]
+    },
+    {
+      "id": "t.attack_profile",
+      "label": "Attack profile",
+      "description": "A set of range bands, accuracy adjustments, impact strength, penetration modifier, damage, supply target and special properties available for one attack.",
+      "pages": [
+        9,
+        44
+      ]
+    },
+    {
+      "id": "t.battle",
+      "label": "Battle",
+      "description": "One encounter played over rounds under an agreed scenario.",
+      "pages": [
+        19,
+        337
+      ]
+    },
+    {
+      "id": "t.battlefield_exit",
+      "label": "Scenario exit",
+      "description": "A departure credited by a scenario-specific extraction rule. Scenario exits and casualty removals may have different scoring effects.",
+      "pages": [
+        366,
+        400
+      ]
+    },
+    {
+      "id": "t.binding_condition",
+      "label": "Binding condition",
+      "description": "An additional unit condition that prevents movement and actions. The unit counts as incapacitated and resolves recovery under the binding procedure.",
+      "pages": [
+        16,
+        49,
+        89
+      ]
+    },
+    {
+      "id": "t.board",
+      "label": "Board",
+      "description": "The bounded surface and terrain occupied by deployed units.",
+      "pages": [
+        14,
+        325
+      ]
+    },
+    {
+      "id": "t.board_tile",
+      "label": "Walled tile",
+      "description": "A 12-inch square board section whose walls affect routes, deployment and sight.",
+      "pages": [
+        13,
+        17,
+        325,
+        327
+      ]
+    },
+    {
+      "id": "t.burning_condition",
+      "label": "Burning condition",
+      "description": "An additional unit condition that triggers a hit at activation and can require compulsory movement. A clearance check determines whether it persists.",
+      "pages": [
+        16,
+        85
+      ]
+    },
+    {
+      "id": "t.bystander",
+      "label": "Bystander",
+      "description": "An external unit that reacts to qualifying nearby events and moves in the final phase. Removing it or causing panic can affect scenario victory and awards.",
+      "pages": [
+        266,
+        347,
+        348,
+        406
+      ]
+    },
+    {
+      "id": "t.campaign",
+      "label": "Campaign",
+      "description": "A series of battles with shared scheduling and persistent side and unit records.",
+      "pages": [
+        137,
+        140
+      ]
+    },
+    {
+      "id": "t.campaign_absence",
+      "label": "Injury absence",
+      "description": "A roster flag that temporarily excludes a unit from participation after a lasting injury.",
+      "pages": [
+        145,
+        149
+      ]
+    },
+    {
+      "id": "t.campaign_influence",
+      "label": "Weekly advantage",
+      "description": "Which of two campaign allegiances supplies the active pre-battle effect table this week.",
+      "pages": [
+        198,
+        199,
+        201
+      ]
+    },
+    {
+      "id": "t.campaign_manager",
+      "label": "Campaign organizer",
+      "description": "A participant responsible for the campaign schedule, shared results and any enabled optional modules.",
+      "pages": [
+        138,
+        263
+      ]
+    },
+    {
+      "id": "t.cargo_marker",
+      "label": "Cargo marker",
+      "description": "A count recorded for one attacking unit after a successful cargo-taking action or a scenario award. The carrier’s disposition determines whether its count survives to settlement.",
+      "pages": [
+        25,
+        350,
+        351
+      ]
+    },
+    {
+      "id": "t.cargo_transport",
+      "label": "Cargo transport",
+      "description": "A moving objective with a route across the board. Units may ride it, and eligible attackers may collect cargo from it.",
+      "pages": [
+        25,
+        350,
+        351
+      ]
+    },
+    {
+      "id": "t.casualty",
+      "label": "Casualty removal",
+      "description": "An outcome that removes a unit as a casualty of the current battle. A flight can count as a casualty for scenario scoring without triggering every campaign injury rule.",
+      "pages": [
+        20,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "t.classification_series",
+      "label": "Two-market campaign",
+      "description": "A campaign mode in which a side classification restricts its markets, partners and hires.",
+      "pages": [
+        162,
+        163
+      ]
+    },
+    {
+      "id": "t.combat_auxiliary",
+      "label": "Combat auxiliary",
+      "description": "An auxiliary selected for battles in the ordinary manner that uses the same capacity pool as support members.",
+      "pages": [
+        243
+      ]
+    },
+    {
+      "id": "t.command",
+      "label": "Command",
+      "description": "A two-die target for a unit’s ability to give or follow instructions.",
+      "pages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "t.commander",
+      "label": "Commander",
+      "description": "The senior command rank, with the larger group allowance and morale radius.",
+      "pages": [
+        20,
+        337
+      ]
+    },
+    {
+      "id": "t.composure",
+      "label": "Composure",
+      "description": "The minimum modified total on two six-sided dice for the unit to pass a composure check.",
+      "pages": [
+        6,
+        7,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "t.concealment_marker",
+      "label": "Low-light concealment",
+      "description": "A scenario status restricting acquisition by opponents. Illumination and certain actions override it.",
+      "pages": [
+        16,
+        328
+      ]
+    },
+    {
+      "id": "t.condition",
+      "label": "Condition",
+      "description": "A marker-based effect on a unit or item. Several conditions can coexist with one posture.",
+      "pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "t.consumable_charge",
+      "label": "Consumable charge",
+      "description": "One purchased use of a specified temporary effect. A side can keep several uses in inventory or allocate them to units.",
+      "pages": [
+        79
+      ]
+    },
+    {
+      "id": "t.contact",
+      "label": "Engagement",
+      "description": "An opposed relation normally formed by standing enemies in base contact. Some abilities extend engagement range.",
+      "pages": [
+        15,
+        45
+      ]
+    },
+    {
+      "id": "t.contact_accuracy",
+      "label": "Contact accuracy",
+      "description": "The minimum modified D6 result needed to hit with a contact attack.",
+      "pages": [
+        6,
+        7,
+        45
+      ]
+    },
+    {
+      "id": "t.container_hazard",
+      "label": "Container hazard",
+      "description": "A board hazard produced by an adverse container result, with an area profile and a proximity check.",
+      "pages": [
+        63,
+        71,
+        328
+      ]
+    },
+    {
+      "id": "t.cover_grade",
+      "label": "Cover grade",
+      "description": "The open, in partial cover or in full cover result for a particular observer and target. Geometry and board representation determine the result.",
+      "pages": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "t.currency",
+      "label": "Currency",
+      "description": "A counting unit for recruiting, equipment, inventory value and payments.",
+      "pages": [
+        8,
+        140,
+        150
+      ]
+    },
+    {
+      "id": "t.custody_marker",
+      "label": "Battle custody",
+      "description": "The scenario flag on a detained participant-owned unit. Release and extraction are separate events.",
+      "pages": [
+        343
+      ]
+    },
+    {
+      "id": "t.custody_record",
+      "label": "Custody record",
+      "description": "A persistent record linking a captured unit with the side that currently holds it.",
+      "pages": [
+        146
+      ]
+    },
+    {
+      "id": "t.damage",
+      "label": "Damage",
+      "description": "The amount of reserve lost on an unprevented ordinary wound. A special profile can direct an injury roll separately.",
+      "pages": [
+        9,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "t.defended_marker",
+      "label": "Defended marker",
+      "description": "A side-owned objective that improves nearby friendly command and composure checks until an enemy disables it.",
+      "pages": [
+        25,
+        334,
+        340
+      ]
+    },
+    {
+      "id": "t.depleted",
+      "label": "Depleted item",
+      "description": "An availability state that ordinarily prevents further use of an item until successful reload. Certain properties track this state independently per component or disable a mode for longer.",
+      "pages": [
+        16,
+        44,
+        85
+      ]
+    },
+    {
+      "id": "t.deputy",
+      "label": "Deputy",
+      "description": "A subordinate command rank with a smaller group allowance and morale radius.",
+      "pages": [
+        20,
+        337
+      ]
+    },
+    {
+      "id": "t.double_action",
+      "label": "Double action",
+      "description": "An action that needs two available slots in the current activation.",
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "t.enterprise",
+      "label": "Enterprise",
+      "description": "A controlled campaign asset whose directed links can unlock additional benefits. Its card rank and suit identify the benefit profile.",
+      "pages": [
+        162,
+        165,
+        187
+      ]
+    },
+    {
+      "id": "t.environment_event",
+      "label": "Battlefield event",
+      "description": "A temporary rule affecting a battle until its discard check succeeds, its duration expires, or it removes itself.",
+      "pages": [
+        307,
+        308,
+        315
+      ]
+    },
+    {
+      "id": "t.environment_mode",
+      "label": "Battlefield environment",
+      "description": "A selected battlefield configuration that changes setup, terrain, and sometimes event effects.",
+      "pages": [
+        305,
+        306,
+        307
+      ]
+    },
+    {
+      "id": "t.event_format",
+      "label": "Event format",
+      "description": "Organizer-selected parameters for independent battles, scoring and pairing.",
+      "pages": [
+        319,
+        320,
+        322
+      ]
+    },
+    {
+      "id": "t.external_unit",
+      "label": "Scenario-controlled unit",
+      "description": "A unit the scenario adds to the board. Control and action timing can be assigned independently of side membership.",
+      "pages": [
+        406,
+        417
+      ]
+    },
+    {
+      "id": "t.extraction_transport",
+      "label": "Extraction transport",
+      "description": "An exit objective with a boarded-unit list, a launch state and a timed closure track.",
+      "pages": [
+        404,
+        405
+      ]
+    },
+    {
+      "id": "t.facing_arc",
+      "label": "Forward arc",
+      "description": "The ordinary ninety-degree horizontal sector centered on an upright unit’s facing, originating at its base center.",
+      "pages": [
+        11,
+        15
+      ]
+    },
+    {
+      "id": "t.field_device",
+      "label": "Field device",
+      "description": "A source of an alternative protection check at impact. The device profile sets its target number and the consequences of success.",
+      "pages": [
+        68
+      ]
+    },
+    {
+      "id": "t.flight",
+      "label": "Flight",
+      "description": "Departure following failed side morale and individual composure, or a specific rule that instructs a unit to flee.",
+      "pages": [
+        20,
+        49
+      ]
+    },
+    {
+      "id": "t.founding_list",
+      "label": "Roster template",
+      "description": "A set of purchasable unit roles, entry costs, eligible equipment and composition constraints.",
+      "pages": [
+        96,
+        109,
+        113,
+        122
+      ]
+    },
+    {
+      "id": "t.full_cover",
+      "label": "Full cover",
+      "description": "In three dimensions, at least half the target is obscured. Flat-tile cover uses its own half-base boundary.",
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "t.harvest_deposit",
+      "label": "Harvest deposit",
+      "description": "A terrain feature whose entire footprint allows contact for resource collection. Exhaustion removes the feature from the board.",
+      "pages": [
+        25,
+        352,
+        353
+      ]
+    },
+    {
+      "id": "t.harvest_resource",
+      "label": "Harvested resource",
+      "description": "A resource recorded on its carrier during battle. At settlement each retained unit of resource can be sold or kept as one consumable bag.",
+      "pages": [
+        25,
+        352,
+        353
+      ]
+    },
+    {
+      "id": "t.hidden_assignment",
+      "label": "Private objective",
+      "description": "An optional concealed task with its own reveal condition, completion criteria and reward.",
+      "pages": [
+        273
+      ]
+    },
+    {
+      "id": "t.holding",
+      "label": "Controlled asset",
+      "description": "A campaign record that can change owners and grant resources or benefits.",
+      "pages": [
+        137,
+        149,
+        213
+      ]
+    },
+    {
+      "id": "t.host_effect",
+      "label": "Host effect",
+      "description": "A scenario effect attached to one unit at a time. It can begin hidden, become active, and in some encounters transfer to another unit.",
+      "pages": [
+        388,
+        396,
+        402
+      ]
+    },
+    {
+      "id": "t.impact",
+      "label": "Hit",
+      "description": "One successful contact with a recipient. One attack may produce multiple hits, each with its own resolution.",
+      "pages": [
+        43,
+        44,
+        47,
+        88
+      ]
+    },
+    {
+      "id": "t.incapacitated",
+      "label": "Incapacitated",
+      "description": "A prone, face-down state. Such a unit can still occupy the battlefield and attempt recovery during round closure.",
+      "pages": [
+        15,
+        22,
+        49
+      ]
+    },
+    {
+      "id": "t.injury_die",
+      "label": "Injury die",
+      "description": "A six-sided randomizer with two minor, three severe and one removal face. The event that requested the die determines how the selected result is applied.",
+      "pages": [
+        47,
+        49
+      ]
+    },
+    {
+      "id": "t.item_category",
+      "label": "Item category",
+      "description": "A catalog classification used to determine which accessories may be fitted. Short-range sidearms, standard, specialist and heavy items have different accessory lists.",
+      "pages": [
+        55,
+        57,
+        59,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "t.line_member",
+      "label": "Line member",
+      "description": "An ordinary roster role used by the standard composition ratio. A specialist can still count as a line member.",
+      "pages": [
+        96,
+        144
+      ]
+    },
+    {
+      "id": "t.linked_companion",
+      "label": "Linked unit",
+      "description": "An independently profiled unit purchased as an item by an eligible owner and deployed with that owner.",
+      "pages": [
+        255
+      ]
+    },
+    {
+      "id": "t.market_offer",
+      "label": "Market entry",
+      "description": "An item with a currency price and, where applicable, an availability class and numeric threshold.",
+      "pages": [
+        150,
+        177
+      ]
+    },
+    {
+      "id": "t.minor_injury",
+      "label": "Minor injury",
+      "description": "An injury result that reduces resistance by one; at zero resistance the unit leaves play.",
+      "pages": [
+        47,
+        49
+      ]
+    },
+    {
+      "id": "t.mission_score",
+      "label": "Objective points",
+      "description": "A side’s running count of scenario-specific achievements. Its use for victory and rewards depends on the scenario.",
+      "pages": [
+        330,
+        332,
+        337
+      ]
+    },
+    {
+      "id": "t.mission_structure",
+      "label": "Central objective structure",
+      "description": "A stationary objective with a damage track. Its destruction starts an expanding area of impassable terrain.",
+      "pages": [
+        400
+      ]
+    },
+    {
+      "id": "t.movement_allowance",
+      "label": "Movement allowance",
+      "description": "A unit’s ordinary movement distance in inches.",
+      "pages": [
+        6,
+        21
+      ]
+    },
+    {
+      "id": "t.objective_container",
+      "label": "Objective container",
+      "description": "A movable board object that may be secured, opened or replaced, depending on the scenario.",
+      "pages": [
+        328,
+        332
+      ]
+    },
+    {
+      "id": "t.obstacle",
+      "label": "Low obstacle",
+      "description": "A freestanding terrain piece no more than 2 inches high and no more than 2 inches across. It may extend much farther lengthwise.",
+      "pages": [
+        18,
+        28,
+        325
+      ]
+    },
+    {
+      "id": "t.once_action",
+      "label": "Once-per-activation action",
+      "description": "An action that spends one slot and normally can be selected only once with the same unit during that activation.",
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "t.order_marker",
+      "label": "Priority marker",
+      "description": "The record of which participant acts first this round and wins priority-dependent timing.",
+      "pages": [
+        19
+      ]
+    },
+    {
+      "id": "t.partial_cover",
+      "label": "Partial cover",
+      "description": "In three dimensions, some but less than half of the target is obscured; the flat-tile test instead uses visible base geometry.",
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "t.participant",
+      "label": "Participant",
+      "description": "A person directing a side and making its choices during an encounter.",
+      "pages": [
+        6,
+        19
+      ]
+    },
+    {
+      "id": "t.partnership",
+      "label": "External partnership",
+      "description": "A temporary campaign agreement carrying benefits, obligations and a record of tests.",
+      "pages": [
+        282
+      ]
+    },
+    {
+      "id": "t.passage",
+      "label": "Door",
+      "description": "A movable barrier with an open or closed state and a separate access restriction.",
+      "pages": [
+        17
+      ]
+    },
+    {
+      "id": "t.patrol_guard",
+      "label": "Patrol unit",
+      "description": "A defender initially drawn for patrol activations under a scenario’s stealth procedure.",
+      "pages": [
+        327,
+        328
+      ]
+    },
+    {
+      "id": "t.patrol_sensor",
+      "label": "Patrol detection accessory",
+      "description": "Equipment that lets a patrol guard check for attackers outside its forward arc and modifies the check used to confirm detection.",
+      "pages": [
+        71,
+        327
+      ]
+    },
+    {
+      "id": "t.penetration",
+      "label": "Penetration",
+      "description": "The signed attack-profile modifier to an ordinary protection roll.",
+      "pages": [
+        9,
+        47
+      ]
+    },
+    {
+      "id": "t.persistent_outcome",
+      "label": "Lasting injury result",
+      "description": "A campaign consequence attached to an individual removal or specified post-battle check.",
+      "pages": [
+        145,
+        149
+      ]
+    },
+    {
+      "id": "t.persistent_variant",
+      "label": "Injury replacement",
+      "description": "A persistent unit change substituted for a specified lasting injury, with its own restriction on duplicates.",
+      "pages": [
+        121
+      ]
+    },
+    {
+      "id": "t.position",
+      "label": "Position",
+      "description": "A base footprint, level and facing on the board. Distance, sight and collision consult different features of that position.",
+      "pages": [
+        11,
+        14,
+        15,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "t.profile",
+      "label": "Profile",
+      "description": "A set of ratings used to resolve a piece's checks or the effects of an item.",
+      "pages": [
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "t.prone",
+      "label": "Prone",
+      "description": "A low posture with no facing or ordinary arc. A prone unit ordinarily leaves lines of sight unobstructed.",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "t.protection_item",
+      "label": "Protection item",
+      "description": "An equipped source of a save or a modifier to a save. Ordinary armour, wearable overlays and alternate fields do not use identical stacking rules.",
+      "pages": [
+        47,
+        66,
+        68
+      ]
+    },
+    {
+      "id": "t.proximity_marker",
+      "label": "Proximity hazard",
+      "description": "An optional stationary board object with a distance-sensitive trigger and its own durability.",
+      "pages": [
+        329,
+        407
+      ]
+    },
+    {
+      "id": "t.range_band",
+      "label": "Range band",
+      "description": "A short or long reach entry in an item profile, with an associated accuracy modifier where specified. Reach may be a distance, engagement with the wielder, or the coverage of a template. A profile may omit the short entry or combine a short engagement entry with a numeric long entry.",
+      "pages": [
+        9,
+        43
+      ]
+    },
+    {
+      "id": "t.ranged_accuracy",
+      "label": "Ranged accuracy",
+      "description": "The minimum modified D6 result needed for an ordinary ranged hit.",
+      "pages": [
+        6,
+        7,
+        43
+      ]
+    },
+    {
+      "id": "t.ranged_item",
+      "label": "Ranged item",
+      "description": "A carried game piece with one or more attack profiles. Depletion ordinarily attaches to the item. A profile with independently supplied components can deplete just the selected component.",
+      "pages": [
+        9,
+        16,
+        44,
+        85
+      ]
+    },
+    {
+      "id": "t.reaction",
+      "label": "Reaction attack",
+      "description": "An eligible opposed unit’s contact attack outside its ordinary activation. Resolve through hit effects without starting another reaction sequence.",
+      "pages": [
+        21,
+        45
+      ]
+    },
+    {
+      "id": "t.readiness",
+      "label": "Readiness",
+      "description": "A per-unit marker of eligibility for an ordinary activation.",
+      "pages": [
+        16,
+        19
+      ]
+    },
+    {
+      "id": "t.reasoning",
+      "label": "Reasoning",
+      "description": "The two-die target used for problem-solving actions such as operating a terminal.",
+      "pages": [
+        6,
+        7,
+        21
+      ]
+    },
+    {
+      "id": "t.recovery_attempt",
+      "label": "Recovery attempt",
+      "description": "An end-of-round check for an incapacitated unit still in play. Multiple recovery dice offer a choice of a single result.",
+      "pages": [
+        49
+      ]
+    },
+    {
+      "id": "t.reflex",
+      "label": "Reflex",
+      "description": "The single-die target for tests of balance, escape and reactions.",
+      "pages": [
+        6,
+        7,
+        28
+      ]
+    },
+    {
+      "id": "t.removed",
+      "label": "Removed",
+      "description": "The unit has left the current board and cannot activate there. Its mode of departure determines subsequent effects.",
+      "pages": [
+        20,
+        47,
+        49
+      ]
+    },
+    {
+      "id": "t.repair_implant",
+      "label": "Compensating implant",
+      "description": "Purchased equipment tied to the location of a persistent injury. It can restore affected ratings and may absorb a later injury at that location.",
+      "pages": [
+        82
+      ]
+    },
+    {
+      "id": "t.repeatable_action",
+      "label": "Repeatable action",
+      "description": "An action that spends one slot and can use another available slot to repeat.",
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "t.reserve_inventory",
+      "label": "Reserve inventory",
+      "description": "Unspent currency and equipment held by a side outside individual equipment sets.",
+      "pages": [
+        96,
+        140
+      ]
+    },
+    {
+      "id": "t.reserve_points",
+      "label": "Wound reserve",
+      "description": "The remaining points that damage must consume before injury dice apply. Reaching zero triggers an injury die and does not itself remove the unit.",
+      "pages": [
+        6,
+        47
+      ]
+    },
+    {
+      "id": "t.reserve_pool",
+      "label": "Reserve pool",
+      "description": "Scenario-defined cards for units available to enter after deployment.",
+      "pages": [
+        327
+      ]
+    },
+    {
+      "id": "t.resistance",
+      "label": "Resistance",
+      "description": "A unit rating compared with attack strength. A minor injury lowers the rating even if the unit stays on the board.",
+      "pages": [
+        6,
+        47
+      ]
+    },
+    {
+      "id": "t.resolve",
+      "label": "Resolve",
+      "description": "The two-die target for sustaining or resisting an ability.",
+      "pages": [
+        6,
+        7,
+        50
+      ]
+    },
+    {
+      "id": "t.retained_casualty",
+      "label": "Retained casualty",
+      "description": "A unit recorded as a casualty that remains on the board as a movable objective. Its marker cannot act or gain readiness.",
+      "pages": [
+        390
+      ]
+    },
+    {
+      "id": "t.roster",
+      "label": "Roster",
+      "description": "A side's persistent list of units and associated records from which participants can be selected.",
+      "pages": [
+        140,
+        326
+      ]
+    },
+    {
+      "id": "t.roster_value",
+      "label": "Roster rating",
+      "description": "A currency-denominated measure of the value of the units on a side.",
+      "pages": [
+        140,
+        151
+      ]
+    },
+    {
+      "id": "t.round",
+      "label": "Round",
+      "description": "One pass through order determination, unit actions and end-of-round procedures.",
+      "pages": [
+        19
+      ]
+    },
+    {
+      "id": "t.salvage_entitlement",
+      "label": "Salvage roll",
+      "description": "A banked opportunity to resolve one random acquisition result during the scarcity campaign.",
+      "pages": [
+        201,
+        209,
+        325,
+        329
+      ]
+    },
+    {
+      "id": "t.scarcity_series",
+      "label": "Changing-resource campaign",
+      "description": "A campaign mode in which holdings may deteriorate and special resource rules can become active.",
+      "pages": [
+        195,
+        196,
+        202,
+        213
+      ]
+    },
+    {
+      "id": "t.scenario",
+      "label": "Scenario",
+      "description": "The specification for setup, objectives, termination and outcome of an encounter.",
+      "pages": [
+        325,
+        337
+      ]
+    },
+    {
+      "id": "t.shot",
+      "label": "Declared ranged attack",
+      "description": "An event linking an attacker, the selected item profile and the intended recipient. Declaring an attempt and scoring an impact are separate events.",
+      "pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "t.side",
+      "label": "Side",
+      "description": "Units under a common controller whose collective presence and morale can determine an encounter.",
+      "pages": [
+        6,
+        19
+      ]
+    },
+    {
+      "id": "t.side_morale",
+      "label": "Side morale failure",
+      "description": "A persistent battle flag enabling individual flight checks before activations in subsequent rounds.",
+      "pages": [
+        19,
+        20,
+        49
+      ]
+    },
+    {
+      "id": "t.skill_modifier",
+      "label": "Skill modifier",
+      "description": "A learned exception that applies at a specified check, action or movement step.",
+      "pages": [
+        90,
+        95
+      ]
+    },
+    {
+      "id": "t.slot",
+      "label": "Action slot",
+      "description": "One unit of the ordinary two-slot activation allowance. An explicitly free action leaves the remaining allowance available.",
+      "pages": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "t.specialist",
+      "label": "Specialist",
+      "description": "A line member eligible for chosen improvements under the asset-control campaign.",
+      "pages": [
+        143,
+        144
+      ]
+    },
+    {
+      "id": "t.standing_score",
+      "label": "Standing score",
+      "description": "A side statistic that can set support capacity and affect access to purchases.",
+      "pages": [
+        140,
+        150,
+        243
+      ]
+    },
+    {
+      "id": "t.starting_crew",
+      "label": "Starting crew",
+      "description": "Eligible roster members selected to take part from deployment. Some scenarios add units later.",
+      "pages": [
+        326,
+        327
+      ]
+    },
+    {
+      "id": "t.strength",
+      "label": "Strength",
+      "description": "A numeric rating used in physical checks. Attack strength can come from an item or its user.",
+      "pages": [
+        6,
+        7,
+        9,
+        47
+      ]
+    },
+    {
+      "id": "t.structure",
+      "label": "Structure",
+      "description": "A freestanding or connected terrain feature more than 2 inches both high and across. It can support units on several levels, platforms or walkways.",
+      "pages": [
+        18,
+        28,
+        325
+      ]
+    },
+    {
+      "id": "t.supplier_record",
+      "label": "Supplier record",
+      "description": "A side-specific association with one consumable type that temporarily simplifies subsequent purchases of that type.",
+      "pages": [
+        79
+      ]
+    },
+    {
+      "id": "t.supply_cache",
+      "label": "Supply cache",
+      "description": "A board object that can assist checks by a nearby unit. A purchased copy begins in shared inventory and is expended on deployment.",
+      "pages": [
+        70,
+        328
+      ]
+    },
+    {
+      "id": "t.supply_check",
+      "label": "Supply check",
+      "description": "A roll against the selected profile’s supply target that can deplete an item or restore its use, depending on the trigger.",
+      "pages": [
+        21,
+        44
+      ]
+    },
+    {
+      "id": "t.supply_die",
+      "label": "Supply die",
+      "description": "The paired roll used with supply-rated attacks. One face prompts a supply check. Face counts also determine the hits of a variable-hit profile.",
+      "pages": [
+        9,
+        10,
+        44,
+        88
+      ]
+    },
+    {
+      "id": "t.support_member",
+      "label": "Support member",
+      "description": "An auxiliary roster member that provides a rule benefit and may be required to appear in a home battle.",
+      "pages": [
+        243
+      ]
+    },
+    {
+      "id": "t.suppressed",
+      "label": "Suppressed",
+      "description": "A prone, face-up state. It limits available actions and ends on standing or contact with an enemy base.",
+      "pages": [
+        15,
+        22
+      ]
+    },
+    {
+      "id": "t.tactical_card",
+      "label": "Tactical card",
+      "description": "A selectable or drawn instruction with its own play window, effect and duration.",
+      "pages": [
+        326,
+        419,
+        425
+      ]
+    },
+    {
+      "id": "t.tactical_deck",
+      "label": "Tactical deck",
+      "description": "A collection of physical card copies from which a participant can select or draw when a procedure allows. Its contents depend on deck access and any encounter restrictions.",
+      "pages": [
+        326,
+        419,
+        425,
+        433
+      ]
+    },
+    {
+      "id": "t.temporary_hire",
+      "label": "Temporary hire",
+      "description": "A unit engaged by a side for a battle; a contract or holding benefit can change its period of service.",
+      "pages": [
+        153,
+        232,
+        233
+      ]
+    },
+    {
+      "id": "t.terrain_piece",
+      "label": "Terrain piece",
+      "description": "A feature with agreed geometry and traversal or visibility properties.",
+      "pages": [
+        17,
+        18,
+        28
+      ]
+    },
+    {
+      "id": "t.territory",
+      "label": "Territory",
+      "description": "A persistent asset in the territory campaign. Its benefit profile can vary with the controlling roster category.",
+      "pages": [
+        137,
+        139,
+        153
+      ]
+    },
+    {
+      "id": "t.territory_series",
+      "label": "Asset-control campaign",
+      "description": "A campaign mode in which participants first contest available assets and later contest possession.",
+      "pages": [
+        137,
+        141,
+        142
+      ]
+    },
+    {
+      "id": "t.trainee",
+      "label": "Trainee",
+      "description": "A developing roster role with its own recruitment limits, advancement costs and promotion rules.",
+      "pages": [
+        96,
+        143,
+        144
+      ]
+    },
+    {
+      "id": "t.trait",
+      "label": "Trait",
+      "description": "A profile property that changes eligibility, timing, dice or effects under a stated condition.",
+      "pages": [
+        9,
+        85,
+        89
+      ]
+    },
+    {
+      "id": "t.unit",
+      "label": "Unit",
+      "description": "An individual game piece with its own characteristics, equipment and current state.",
+      "pages": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "t.unit_experience",
+      "label": "Experience balance",
+      "description": "A unit’s accumulated points available for persistent improvements.",
+      "pages": [
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "t.unit_loadout",
+      "label": "Equipment set",
+      "description": "One legal arrangement of items for a unit. Several arrangements can refer to the same roster member.",
+      "pages": [
+        96,
+        151
+      ]
+    },
+    {
+      "id": "t.unit_rank",
+      "label": "Unit rank",
+      "description": "A unit's office or ordinary rank, which can affect command range, grouped activation and objective value.",
+      "pages": [
+        8,
+        20,
+        337
+      ]
+    },
+    {
+      "id": "t.unit_upgrade",
+      "label": "Persistent improvement",
+      "description": "An acquired change to statistics, role or skills, with a specified effect on unit value.",
+      "pages": [
+        143,
+        144
+      ]
+    },
+    {
+      "id": "t.unstable",
+      "label": "Unstable control",
+      "description": "A condition that requires a control roll on activation and can temporarily transfer control or cause panic.",
+      "pages": [
+        16,
+        22
+      ]
+    },
+    {
+      "id": "t.upright_engaged",
+      "label": "Upright and engaged",
+      "description": "The unit stands and has an opposing contact. Its ordinary actions are contact attacks and withdrawal.",
+      "pages": [
+        15,
+        21
+      ]
+    },
+    {
+      "id": "t.upright_free",
+      "label": "Upright and free",
+      "description": "The unit stands and has no engagement. Its ordinary activation menu includes movement and ranged attacks.",
+      "pages": [
+        15,
+        21
+      ]
+    },
+    {
+      "id": "t.weekly_supply",
+      "label": "Ration",
+      "description": "One consumable resource that feeds one unit when the scarcity module is active.",
+      "pages": [
+        202
+      ]
+    },
+    {
+      "id": "t.withdrawal_condition",
+      "label": "Panic",
+      "description": "An individual condition that forces movement and limits responses until a successful rally.",
+      "pages": [
+        16,
+        22,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "t.wounding_hit",
+      "label": "Wounding hit",
+      "description": "An ordinary hit whose strength-versus-resistance check passed; protection can still prevent its damage.",
+      "pages": [
+        47
+      ]
+    }
+  ]
+}

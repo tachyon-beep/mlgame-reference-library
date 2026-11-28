@@ -1,6 +1,6 @@
 # How the six settings fit Night Over Wernford
 
-**Target:** the 24 November Wernford playtest cut. The stock rules remain the project’s **standard dictionary** for describing mechanics across games. This assessment asks which settings let two people understand and enjoy the decisions in Wernford. Some revised pitches change who the players portray. They all assume the same rules. [Six source briefs](THEME-CONCEPT-BRIEFS.md) · [November 24 rules](constructed-games/variants/night-over-wernford-playtest-2026-11-24.md#how-the-game-works)
+**Target:** the 24 November Wernford playtest cut. The stock rules remain the project’s **standard dictionary** for describing mechanics across games. This assessment asks which settings let two people understand and enjoy the decisions in Wernford. Some revised pitches change who the players portray. They all assume the same rules. [Six source briefs](../../../docs/wiki/SETTING-CONCEPT-BRIEFS.md) · [November 24 rules](constructed-games/variants/night-over-wernford-playtest-2026-11-24.md#how-the-game-works)
 
 ## What a setting needs to explain
 
@@ -10,7 +10,7 @@ It should also explain what the numbers buy. Working through three stages can sa
 
 ## What the players decide happened
 
-The Gauntlet’s *Public Access* offers a precedent for players making meaning from details that emerge in play. Wernford gives that authorship a different place at the table. The rules settle whether the Hunt departed, which fae survived, and where the World posted it next. The players get to decide what happened between those events. That opportunity belongs to every setting, including games where the players only put the story together afterwards. [Public Access design study](PUBLIC-ACCESS-HORROR.md)
+The Gauntlet’s *Public Access* offers a precedent for players making meaning from details that emerge in play. Wernford gives that authorship a different place at the table. The rules settle whether the Hunt departed, which fae survived, and where the World posted it next. The players get to decide what happened between those events. That opportunity belongs to every setting, including games where the players only put the story together afterwards. [Public Access design study](../../../docs/wiki/PUBLIC-ACCESS-HORROR.md)
 
 Suppose the Hunt leaves and its surviving fae next appears at an illegal casino run by a mob boss. One player says the boss hired the fae to collect debts. The other remembers spending Influence to get past it earlier: “Oh, *that's* who vouched for it.” The first explanation makes sense of the new posting. The second gives an earlier move a meaning neither player saw at the time. Another table could play exactly those moves and decide the boss owes the fae money. Both accounts honour what the players did. Neither requires a card that says *joins the mob*, a storytelling phase, or agreement about the backstory before the next move.
 
@@ -55,7 +55,7 @@ The specific inspiration is Jason Cordova’s *Public Access*, published by The 
 
 The adult gets a friend safely off air but promises the host one more appearance. That is an unusually good explanation of why completing a job can be worth zero to the crew and still matter enough to do. An old caller or producer can follow the story to a town meeting after the broadcast ends. The host’s genuine care gives the adult a reason to negotiate as well as resist.
 
-The hard part is sustaining five public pressures without turning a personal relationship into a sequence of interchangeable rescues. Give the station, the volunteers and the families interests that sometimes conflict with the host’s. Then watch the World player: can they explain why they invested in a volunteer’s demand even though it frustrates the host? If that feels like playing the town, the World seat works. If it feels like breaking character, the premise needs a different scale. [Original horror concept](PUBLIC-ACCESS-HORROR.md)
+The hard part is sustaining five public pressures without turning a personal relationship into a sequence of interchangeable rescues. Give the station, the volunteers and the families interests that sometimes conflict with the host’s. Then watch the World player: can they explain why they invested in a volunteer’s demand even though it frustrates the host? If that feels like playing the town, the World seat works. If it feels like breaking character, the premise needs a different scale. [Original horror concept](../../../docs/wiki/PUBLIC-ACCESS-HORROR.md)
 
 ### Cthulhu Mythos works when players know enough to intervene
 

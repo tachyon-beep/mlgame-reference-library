@@ -1,0 +1,170 @@
+[
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "rookie",
+    "reference_side": 0,
+    "terminal_state_sha256": "fa07cdb3f269a73d1b8a5a0c127d71aa76b21ab879e97a3d9bd711d1e2fd6b70"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "rookie",
+    "reference_side": 1,
+    "terminal_state_sha256": "a539303249ecc268b4051dee97c6ad505e097f90e03043ea7d284642124f37d9"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "regular",
+    "reference_side": 0,
+    "terminal_state_sha256": "c5976d6b89d06fb4dab02496f690bd1cc514e73c026676f002383d8419071634"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "regular",
+    "reference_side": 1,
+    "terminal_state_sha256": "f8797bf44a6a88867c1feb12405a714c6f96ff99f0a0017c4c356de1c21242d2"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "veteran",
+    "reference_side": 0,
+    "terminal_state_sha256": "7260f958685b2309e810c4f8ab98be5e9cff81df2f90dea6aeb4aa18b4048215"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410000,
+    "tier": "veteran",
+    "reference_side": 1,
+    "terminal_state_sha256": "c1ebdc4e32858ca0f8a0a4f07aaa4738e02a15dbcc6f7ca5415ab941271506dd"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "rookie",
+    "reference_side": 0,
+    "terminal_state_sha256": "8159428d0979977475d78138000c8c22a2095e2dd5ce17b2b6c1939e2ea352fa"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "rookie",
+    "reference_side": 1,
+    "terminal_state_sha256": "b8cc79170bb0bf7052869fd12851e48fdcc3b026a1c094b916f83dcce8148127"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "regular",
+    "reference_side": 0,
+    "terminal_state_sha256": "da3117114dd532459781a71d110d99d0273c09ac1d63aedf7ca4d14c91d0ba9f"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "regular",
+    "reference_side": 1,
+    "terminal_state_sha256": "0c216ee29f4ca1c151023c18f5807000a587775a590983cdae6fbeb043f834e3"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "veteran",
+    "reference_side": 0,
+    "terminal_state_sha256": "6b0045ed16349a383dda82497e8f8cb206691afbc73c1075240267a9e452b457"
+  },
+  {
+    "arena": "workshop-v2-29471000",
+    "seed": 791410023,
+    "tier": "veteran",
+    "reference_side": 1,
+    "terminal_state_sha256": "8c7930c4cc1d31aae17d250cd507350310aff27f9f2573021bc2e50ae82409c0"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "rookie",
+    "reference_side": 0,
+    "terminal_state_sha256": "97ba6b4e217ef7e65697f2dc171d3423de5f13d16cef18713ba567561b9aad95"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "rookie",
+    "reference_side": 1,
+    "terminal_state_sha256": "d122b3e96594b164364c84469c3a488495f9abeb4f36c565b509e65011ad08cc"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "regular",
+    "reference_side": 0,
+    "terminal_state_sha256": "0e8a764a1453816b2d432d8b24a7f03477e58c87d28a65b43d77338d0f48752c"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "regular",
+    "reference_side": 1,
+    "terminal_state_sha256": "1f2dd56df024009e2923d69583aa9ed33f9b62eb71275f28657eddc7d4774489"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "veteran",
+    "reference_side": 0,
+    "terminal_state_sha256": "2cd62f98af6534324380aeb7877ac4abf1da5ce1658d13f1860d87f199f27f4d"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411512,
+    "tier": "veteran",
+    "reference_side": 1,
+    "terminal_state_sha256": "70982539c2229879eaafb1a32cb8dc1c4228a8e2e816a2a4c1a8ee6534f5ab30"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "rookie",
+    "reference_side": 0,
+    "terminal_state_sha256": "cfd6b52a034fc746633e7062dd655801c655a59cc6ead5a68b8ba653d7413523"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "rookie",
+    "reference_side": 1,
+    "terminal_state_sha256": "57654b3cf45077a40686d74cbd68d700d9ffff23f04603d0cc3f2aef96aaf05d"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "regular",
+    "reference_side": 0,
+    "terminal_state_sha256": "0b8c13e07bfafa17c69e597927df6898dfbc5720ed6555ca7118e2f3e836c955"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "regular",
+    "reference_side": 1,
+    "terminal_state_sha256": "1e7ee71c02d2241c800da50576652443ac2f7a6cefea50c5b9a98b0d78531b5e"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "veteran",
+    "reference_side": 0,
+    "terminal_state_sha256": "7feda0303a7854e5f314010bafb4aec76a7d77df69a6f2de786a72131d774978"
+  },
+  {
+    "arena": "workshop-v2-29471063",
+    "seed": 791411535,
+    "tier": "veteran",
+    "reference_side": 1,
+    "terminal_state_sha256": "a62562c4576932f5ba88b0809e68e7d42a4accf66636edda62063a1027ebe322"
+  }
+]

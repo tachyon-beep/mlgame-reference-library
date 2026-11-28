@@ -1,0 +1,4454 @@
+[
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "feature": "tiles"
+    },
+    "expected": {
+      "tiles": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "feature": "stationary_hazards"
+    },
+    "expected": {
+      "stationary_hazards": [
+        [
+          2.5,
+          8.5
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "feature": "containers"
+    },
+    "expected": {
+      "containers": [
+        [
+          8.5,
+          14.5
+        ],
+        [
+          11.5,
+          6.5
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "containers"
+    },
+    "expected": {
+      "containers": [
+        [
+          15.1,
+          5.5
+        ],
+        [
+          15.5,
+          6.1
+        ],
+        [
+          5.5,
+          8.5
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "wall_passages"
+    },
+    "expected": {
+      "wall_passages": [
+        [
+          4.5,
+          3.5,
+          "x"
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "barricades"
+    },
+    "expected": {
+      "barricades": [
+        [
+          3.5,
+          7.5
+        ],
+        [
+          11.5,
+          8.5
+        ],
+        [
+          12.5,
+          9.5
+        ],
+        [
+          9,
+          10.5
+        ],
+        [
+          5.5,
+          11.5
+        ],
+        [
+          12.5,
+          14
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "door_controls"
+    },
+    "expected": {
+      "door_controls": [
+        [
+          5.1,
+          5.1
+        ]
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            1,
+            3.5
+          ],
+          "clockwise_axis_degrees": 165
+        },
+        {
+          "centre": [
+            3,
+            4.5
+          ],
+          "clockwise_axis_degrees": 20
+        },
+        {
+          "centre": [
+            8,
+            3.5
+          ],
+          "clockwise_axis_degrees": 130
+        },
+        {
+          "centre": [
+            10.5,
+            6.5
+          ],
+          "clockwise_axis_degrees": 125
+        },
+        {
+          "centre": [
+            3,
+            7.5
+          ],
+          "clockwise_axis_degrees": 30
+        },
+        {
+          "centre": [
+            5,
+            8
+          ],
+          "clockwise_axis_degrees": 160
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            9.5,
+            6
+          ],
+          "clockwise_axis_degrees": 20
+        },
+        {
+          "centre": [
+            2.5,
+            7.5
+          ],
+          "clockwise_axis_degrees": 100
+        },
+        {
+          "centre": [
+            5.5,
+            7.5
+          ],
+          "clockwise_axis_degrees": 150
+        },
+        {
+          "centre": [
+            2,
+            10.5
+          ],
+          "clockwise_axis_degrees": 70
+        },
+        {
+          "centre": [
+            14.5,
+            8.5
+          ],
+          "clockwise_axis_degrees": 60
+        },
+        {
+          "centre": [
+            8.5,
+            12
+          ],
+          "clockwise_axis_degrees": 25
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            5,
+            6.5
+          ],
+          "clockwise_axis_degrees": 155
+        },
+        {
+          "centre": [
+            9,
+            3.5
+          ],
+          "clockwise_axis_degrees": 15
+        },
+        {
+          "centre": [
+            11.5,
+            4.5
+          ],
+          "clockwise_axis_degrees": 155
+        },
+        {
+          "centre": [
+            12,
+            8.5
+          ],
+          "clockwise_axis_degrees": 65
+        },
+        {
+          "centre": [
+            14.5,
+            10
+          ],
+          "clockwise_axis_degrees": 160
+        },
+        {
+          "centre": [
+            5.5,
+            12
+          ],
+          "clockwise_axis_degrees": 45
+        },
+        {
+          "centre": [
+            12,
+            12
+          ],
+          "clockwise_axis_degrees": 150
+        },
+        {
+          "centre": [
+            8,
+            15
+          ],
+          "clockwise_axis_degrees": 155
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            1.5,
+            3
+          ],
+          "clockwise_axis_degrees": 50
+        },
+        {
+          "centre": [
+            6,
+            2.5
+          ],
+          "clockwise_axis_degrees": 160
+        },
+        {
+          "centre": [
+            12,
+            1.5
+          ],
+          "clockwise_axis_degrees": 115
+        },
+        {
+          "centre": [
+            15.5,
+            5
+          ],
+          "clockwise_axis_degrees": 35
+        },
+        {
+          "centre": [
+            8.5,
+            6
+          ],
+          "clockwise_axis_degrees": 60
+        },
+        {
+          "centre": [
+            6.5,
+            8.5
+          ],
+          "clockwise_axis_degrees": 60
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      480
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            3.5,
+            7.5
+          ],
+          "clockwise_axis_degrees": 175
+        },
+        {
+          "centre": [
+            11.5,
+            8.5
+          ],
+          "clockwise_axis_degrees": 35
+        },
+        {
+          "centre": [
+            12.5,
+            9.5
+          ],
+          "clockwise_axis_degrees": 35
+        },
+        {
+          "centre": [
+            9,
+            10.5
+          ],
+          "clockwise_axis_degrees": 25
+        },
+        {
+          "centre": [
+            5.5,
+            11.5
+          ],
+          "clockwise_axis_degrees": 30
+        },
+        {
+          "centre": [
+            12.5,
+            14
+          ],
+          "clockwise_axis_degrees": 20
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_diagram",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "feature": "barricade_segments"
+    },
+    "expected": {
+      "barricade_segments": [
+        {
+          "centre": [
+            4.5,
+            2.5
+          ],
+          "clockwise_axis_degrees": 25
+        },
+        {
+          "centre": [
+            15,
+            3
+          ],
+          "clockwise_axis_degrees": 20
+        },
+        {
+          "centre": [
+            5.5,
+            7
+          ],
+          "clockwise_axis_degrees": 140
+        },
+        {
+          "centre": [
+            8,
+            6.5
+          ],
+          "clockwise_axis_degrees": 30
+        },
+        {
+          "centre": [
+            10,
+            6.5
+          ],
+          "clockwise_axis_degrees": 155
+        },
+        {
+          "centre": [
+            12,
+            8
+          ],
+          "clockwise_axis_degrees": 15
+        },
+        {
+          "centre": [
+            7.5,
+            9.5
+          ],
+          "clockwise_axis_degrees": 155
+        },
+        {
+          "centre": [
+            10.5,
+            9.5
+          ],
+          "clockwise_axis_degrees": 30
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_card_deck",
+    "pages": [
+      472
+    ],
+    "inputs": {
+      "general": [
+        "a",
+        "b"
+      ],
+      "affiliation": [
+        "s"
+      ],
+      "extra": [
+        "e",
+        "a"
+      ]
+    },
+    "expected": {
+      "available": [
+        "a",
+        "b",
+        "s",
+        "e"
+      ],
+      "private_until_played": true,
+      "other_cards_inactive": true,
+      "discard_after_play": true,
+      "discard_unused_at_battle_end": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": []
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 6,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "side": "second",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": []
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 6,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": []
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": []
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 9,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      476
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 9,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 9,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 9,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "choose_up_to": 4,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "choose_up_to": 4,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 5,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "choose_up_to": 6,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "choose_up_to": 7,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "choose_up_to": 8,
+      "required_if_available": 0,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "side": "first",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "enlarge": true,
+      "additional_tiles": 2
+    },
+    "expected": {
+      "choose_up_to": 10,
+      "required_if_available": 10,
+      "keep_private": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "dice": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "crew": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "reserve": [
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "absent": [],
+      "shortfall_from_required": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "chosen": [
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "crew": [
+        "c",
+        "d"
+      ],
+      "reserve": [
+        "a",
+        "b",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "absent": [],
+      "shortfall_from_required": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "side": "defender",
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "dice": [
+        5,
+        4
+      ]
+    },
+    "expected": {
+      "crew": [
+        "a",
+        "b"
+      ],
+      "reserve": [],
+      "absent": [],
+      "shortfall_from_required": 3
+    }
+  },
+  {
+    "rule": "m.legacy_box_crew",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "side": "attacker",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "crew": [
+        "a",
+        "b"
+      ],
+      "reserve": [],
+      "absent": [],
+      "shortfall_from_required": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        2,
+        2
+      ],
+      "random": [
+        0,
+        0
+      ],
+      "extra_choose_up_to": [
+        0,
+        2
+      ],
+      "extra_choose_or_draw": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        2,
+        0
+      ],
+      "random": [
+        0,
+        2
+      ],
+      "extra_choose_up_to": [
+        0,
+        0
+      ],
+      "extra_choose_or_draw": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        1,
+        1
+      ],
+      "random": [
+        0,
+        0
+      ],
+      "extra_choose_up_to": [
+        0,
+        2
+      ],
+      "extra_choose_or_draw": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        2,
+        0
+      ],
+      "random": [
+        0,
+        2
+      ],
+      "extra_choose_up_to": [
+        0,
+        0
+      ],
+      "extra_choose_or_draw": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        3,
+        2
+      ],
+      "random": [
+        0,
+        0
+      ],
+      "extra_choose_up_to": [
+        0,
+        0
+      ],
+      "extra_choose_or_draw": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_hands",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "values": [
+        999,
+        700
+      ]
+    },
+    "expected": {
+      "choose_up_to": [
+        2,
+        0
+      ],
+      "random": [
+        0,
+        4
+      ],
+      "extra_choose_up_to": [
+        0,
+        0
+      ],
+      "extra_choose_or_draw": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "zone": "first",
+      "x": 4,
+      "y": 1
+    },
+    "expected": {
+      "inside": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "zone": "first",
+      "x": 4,
+      "y": 1.01
+    },
+    "expected": {
+      "inside": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "zone": "attacker",
+      "x": 1,
+      "y": 8
+    },
+    "expected": {
+      "inside": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      474
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "zone": "attacker",
+      "x": 4,
+      "y": 8
+    },
+    "expected": {
+      "inside": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "zone": "second",
+      "x": 14,
+      "y": 3
+    },
+    "expected": {
+      "inside": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_zone",
+    "pages": [
+      484
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "zone": "defender",
+      "x": 4,
+      "y": 8.9
+    },
+    "expected": {
+      "inside": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1"
+    },
+    "expected": {
+      "steps": [
+        "rolloff_winner_chooses_zone",
+        "alternate_one_from_winner",
+        "finish_remaining_units"
+      ],
+      "roles": "symmetric"
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "scenario": "boxed_2"
+    },
+    "expected": {
+      "steps": [
+        "defending_initial_group",
+        "full_attacking_crew",
+        "remaining_defending_groups"
+      ],
+      "roles": "rolloff_winner_chooses"
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "scenario": "boxed_3"
+    },
+    "expected": {
+      "steps": [
+        "rolloff_then_alternate_container_placement",
+        "new_rolloff",
+        "winner_chooses_empty_numbered_tile",
+        "opponent_uses_other_empty_tile"
+      ],
+      "roles": "symmetric"
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      478
+    ],
+    "inputs": {
+      "scenario": "boxed_4"
+    },
+    "expected": {
+      "steps": [
+        "defender_chooses_either_zone_and_sets_up",
+        "attacker_rolls_objective",
+        "attacker_sets_up_other_zone"
+      ],
+      "roles": "rolloff_winner_chooses"
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "scenario": "boxed_5"
+    },
+    "expected": {
+      "steps": [
+        "defender_places_objective",
+        "defender_reveals_and_sets_up_patrol",
+        "attacker_reveals_and_sets_up",
+        "attacker_initial_priority"
+      ],
+      "roles": "rolloff_winner_chooses"
+    }
+  },
+  {
+    "rule": "m.legacy_box_deploy",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6"
+    },
+    "expected": {
+      "steps": [
+        "defender_prepares_and_places_five_containers",
+        "defender_in_lower_zone",
+        "attacker_in_upper_zone"
+      ],
+      "roles": "rolloff_winner_chooses"
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "partition",
+      "roster": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "groups": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "partition",
+      "roster": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "groups": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "partition",
+      "roster": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "groups": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "priority",
+      "die": 5,
+      "outside_count": 1
+    },
+    "expected": {
+      "priority": "attacker"
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "priority",
+      "die": 5,
+      "outside_count": 2
+    },
+    "expected": {
+      "priority": "defender"
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "remaining",
+      "group_size": 2,
+      "die": 5,
+      "inside_zone": true,
+      "engaged": false
+    },
+    "expected": {
+      "legal": true,
+      "outside_allowed": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "remaining",
+      "group_size": 2,
+      "die": 5,
+      "inside_zone": false,
+      "engaged": false
+    },
+    "expected": {
+      "legal": false,
+      "outside_allowed": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "remaining",
+      "group_size": 2,
+      "die": 6,
+      "inside_zone": false,
+      "engaged": false
+    },
+    "expected": {
+      "legal": true,
+      "outside_allowed": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "remaining",
+      "group_size": 2,
+      "die": 6,
+      "inside_zone": true,
+      "engaged": true
+    },
+    "expected": {
+      "legal": false,
+      "outside_allowed": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_ambush_groups",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "stage": "first",
+      "group_size": 2,
+      "selected_centre": true,
+      "member_gap": 2
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "role": "first",
+      "enemy_rank": "commander",
+      "before_alarm": false
+    },
+    "expected": {
+      "points": 3
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "role": "attacker",
+      "enemy_rank": "deputy",
+      "before_alarm": true
+    },
+    "expected": {
+      "points": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "role": "first",
+      "enemy_rank": "deputy",
+      "before_alarm": true
+    },
+    "expected": {
+      "points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "role": "defender",
+      "enemy_rank": "commander",
+      "before_alarm": false
+    },
+    "expected": {
+      "points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "role": "attacker",
+      "enemy_rank": "line",
+      "before_alarm": true
+    },
+    "expected": {
+      "points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "role": "attacker",
+      "enemy_rank": "line",
+      "before_alarm": false
+    },
+    "expected": {
+      "points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "role": "defender",
+      "enemy_rank": "line",
+      "before_alarm": false
+    },
+    "expected": {
+      "points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_casualty_points",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "role": "attacker",
+      "enemy_rank": "commander",
+      "before_alarm": false
+    },
+    "expected": {
+      "points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "scenario": "boxed_2",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "scenario": "boxed_3",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "bonus": 2
+    },
+    "expected": {
+      "ended": true,
+      "side": 1,
+      "points_added": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "unresolved": "both_empty_bonus_recipient"
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "round_number": 3,
+      "at_round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "first_failed_round": 3,
+      "failed_side": 1,
+      "die": 1
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "round_number": 4,
+      "at_round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "first_failed_round": 3,
+      "failed_side": 1,
+      "die": 3
+    },
+    "expected": {
+      "ended": false,
+      "modifier": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1",
+      "round_number": 5,
+      "at_round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "first_failed_round": 3,
+      "failed_side": 1,
+      "die": 3
+    },
+    "expected": {
+      "ended": true,
+      "modifier": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "round_number": 4,
+      "at_round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "first_failed_round": 3,
+      "failed_side": 0,
+      "die": 4
+    },
+    "expected": {
+      "ended": true,
+      "modifier": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_ending",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "round_number": 4,
+      "at_round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "first_failed_round": 3,
+      "failed_side": 1,
+      "die": 6
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_sites",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "face": 2,
+      "occupied_tiles": [
+        2
+      ],
+      "nearest_other": 9,
+      "reachable": true
+    },
+    "expected": {
+      "reroll_tile": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_sites",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "face": 3,
+      "occupied_tiles": [
+        2
+      ],
+      "nearest_other": 5.99,
+      "reachable": true
+    },
+    "expected": {
+      "tile": 3,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_sites",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "face": 3,
+      "occupied_tiles": [
+        2
+      ],
+      "nearest_other": 6,
+      "reachable": true
+    },
+    "expected": {
+      "tile": 3,
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_sites",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "face": 3,
+      "occupied_tiles": [
+        2
+      ],
+      "nearest_other": 8,
+      "reachable": false
+    },
+    "expected": {
+      "tile": 3,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_deploy",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "tile": 6,
+      "first_tile": 1,
+      "within_edge": 3,
+      "nearest_enemy": 6,
+      "occupied_tiles": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "adjacent": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_deploy",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "tile": 6,
+      "first_tile": 1,
+      "within_edge": 3,
+      "nearest_enemy": 6.01,
+      "occupied_tiles": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "adjacent": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_deploy",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "tile": 3,
+      "first_tile": 1,
+      "within_edge": 3,
+      "nearest_enemy": 1,
+      "occupied_tiles": [
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "adjacent": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_score",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "kind": "loot",
+      "on_start_tile": true,
+      "edge_gap": 3
+    },
+    "expected": {
+      "points": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_score",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "kind": "ammunition",
+      "on_start_tile": true,
+      "edge_gap": 3
+    },
+    "expected": {
+      "points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_loot_score",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "kind": "loot",
+      "on_start_tile": false,
+      "edge_gap": 2
+    },
+    "expected": {
+      "points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 1
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "west",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 2
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "north",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 3
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "north",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 4
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "south",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 5
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "south",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 6,
+      "edge_die": 6
+    },
+    "expected": {
+      "arrives": true,
+      "edge": "east",
+      "card_short_edge_touches_board": true,
+      "ready_at": "next_priority"
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_wave",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "round_number": 1,
+      "die": 5
+    },
+    "expected": {
+      "arrives": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_entry",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "card_activated": true,
+      "closest_legal": true,
+      "nearest_enemy": 1
+    },
+    "expected": {
+      "enter": false,
+      "actions": 0,
+      "joins_crew": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_entry",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "card_activated": true,
+      "closest_legal": true,
+      "nearest_enemy": 1.01
+    },
+    "expected": {
+      "enter": true,
+      "actions": 2,
+      "joins_crew": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 1,
+      "before_cohesion_failure": true,
+      "enemy_rank": "deputy"
+    },
+    "expected": {
+      "objective": "ranked_removals",
+      "depart": false,
+      "extra_points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 1,
+      "before_cohesion_failure": false,
+      "enemy_rank": "deputy"
+    },
+    "expected": {
+      "objective": "ranked_removals",
+      "depart": false,
+      "extra_points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 1,
+      "before_cohesion_failure": true,
+      "enemy_rank": "commander"
+    },
+    "expected": {
+      "objective": "ranked_removals",
+      "depart": false,
+      "extra_points": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 1,
+      "before_cohesion_failure": false,
+      "enemy_rank": "commander"
+    },
+    "expected": {
+      "objective": "ranked_removals",
+      "depart": false,
+      "extra_points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 2,
+      "before_cohesion_failure": true,
+      "named_removed": true,
+      "cause": "contact_attack"
+    },
+    "expected": {
+      "objective": "secret_target",
+      "depart": false,
+      "extra_points": 2
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 2,
+      "before_cohesion_failure": false,
+      "named_removed": true,
+      "cause": "contact_attack"
+    },
+    "expected": {
+      "objective": "secret_target",
+      "depart": false,
+      "extra_points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 2,
+      "before_cohesion_failure": true,
+      "named_removed": true,
+      "cause": "ranged"
+    },
+    "expected": {
+      "objective": "secret_target",
+      "depart": false,
+      "extra_points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 2,
+      "before_cohesion_failure": false,
+      "named_removed": true,
+      "cause": "ranged"
+    },
+    "expected": {
+      "objective": "secret_target",
+      "depart": false,
+      "extra_points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 3,
+      "before_cohesion_failure": true,
+      "inflicted_injury": true,
+      "action_ended": true,
+      "far_short_edge_gap": 1
+    },
+    "expected": {
+      "objective": "far_edge",
+      "depart": true,
+      "extra_points": 1
+    }
+  },
+  {
+    "rule": "m.legacy_box_raid_objective",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "die": 3,
+      "before_cohesion_failure": false,
+      "inflicted_injury": true,
+      "action_ended": true,
+      "far_short_edge_gap": 1
+    },
+    "expected": {
+      "objective": "far_edge",
+      "depart": true,
+      "extra_points": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "objective",
+      "edge_gap": 8,
+      "seen": false,
+      "nearest_ally": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "objective",
+      "edge_gap": 8.1,
+      "seen": false,
+      "nearest_ally": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "sentry",
+      "edge_gap": 4,
+      "seen": false,
+      "nearest_ally": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "attacker",
+      "edge_gap": 4,
+      "seen": false,
+      "nearest_ally": 4
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "attacker",
+      "edge_gap": 3,
+      "seen": true,
+      "nearest_ally": 3
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_deploy",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "kind": "attacker",
+      "edge_gap": 3,
+      "seen": false,
+      "nearest_ally": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_step",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "attacker_die": 5,
+      "defender_die": 3,
+      "door_gap": 1
+    },
+    "expected": {
+      "move_inches": 3,
+      "moving_side": "attacker",
+      "facing": "moving_side_choice",
+      "may_operate_door": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_step",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "attacker_die": 4,
+      "defender_die": 4,
+      "scatter": "arrow",
+      "door_gap": 1
+    },
+    "expected": {
+      "move_inches": 0,
+      "facing": "arrow",
+      "may_operate_door": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_step",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "attacker_die": 4,
+      "defender_die": 4,
+      "scatter": "hit",
+      "door_gap": 1
+    },
+    "expected": {
+      "move_inches": 0,
+      "facing": "defender_choice",
+      "may_operate_door": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_sweep",
+    "pages": [
+      481,
+      482
+    ],
+    "inputs": {
+      "range_dice": [
+        2,
+        3
+      ],
+      "observations": [
+        {
+          "observer": "q",
+          "unit": "a",
+          "distance": 3,
+          "in_arc": true,
+          "cover": "full",
+          "die": 2,
+          "prone": false
+        },
+        {
+          "observer": "q",
+          "unit": "b",
+          "distance": 4,
+          "in_arc": true,
+          "cover": "full",
+          "die": 6,
+          "prone": true
+        },
+        {
+          "observer": "r",
+          "unit": "b",
+          "distance": 5,
+          "in_arc": true,
+          "cover": "partial",
+          "die": 5,
+          "prone": true
+        },
+        {
+          "observer": "r",
+          "unit": "a",
+          "distance": 5.1,
+          "in_arc": true,
+          "cover": "open",
+          "die": 6,
+          "prone": false
+        },
+        {
+          "observer": "s",
+          "unit": "a",
+          "distance": 1,
+          "in_arc": false,
+          "cover": "open",
+          "die": 6,
+          "prone": false
+        }
+      ]
+    },
+    "expected": {
+      "shared_range": 5,
+      "spotted_by": {
+        "q": [
+          "a"
+        ],
+        "r": [
+          "b"
+        ]
+      }
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "spot",
+      "reflex_passed": true
+    },
+    "expected": {
+      "local_alert": true,
+      "withhold_from_deck": true,
+      "optional_immediate_ranged_attack": true,
+      "request_reflex_check": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "action_start",
+      "engaged": true
+    },
+    "expected": {
+      "local_alert": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "serious_injury",
+      "alerted": true
+    },
+    "expected": {
+      "local_alert": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "defender_turn_start",
+      "alerted": true
+    },
+    "expected": {
+      "alarm": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "attacker_ranged_resolved",
+      "dice": [
+        2,
+        3
+      ],
+      "attack_strength": 3,
+      "circular": true
+    },
+    "expected": {
+      "alarm": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "attacker_ranged_resolved",
+      "dice": [
+        2,
+        2
+      ],
+      "attack_strength": 3,
+      "circular": true
+    },
+    "expected": {
+      "alarm": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "priority",
+      "round_number": 4,
+      "attacker_priority_die": 1
+    },
+    "expected": {
+      "alarm": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_alert",
+    "pages": [
+      482,
+      483
+    ],
+    "inputs": {
+      "event": "priority",
+      "round_number": 5,
+      "attacker_priority_die": 2
+    },
+    "expected": {
+      "alarm": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_draw",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "alarm": false,
+      "event": "priority"
+    },
+    "expected": {
+      "grant_ordinary_readiness": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_draw",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "alarm": false,
+      "event": "draw",
+      "shuffled_pool": [
+        "q"
+      ],
+      "attacker_finished": true
+    },
+    "expected": {
+      "activate": "q",
+      "last_patrol_activation_this_phase": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_draw",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "alarm": false,
+      "event": "finish",
+      "unit": "q",
+      "local_alert": true
+    },
+    "expected": {
+      "return_to_pool": false,
+      "unit": "q"
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_draw",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "alarm": false,
+      "event": "attacked",
+      "unit": "q"
+    },
+    "expected": {
+      "temporarily_withhold": "q",
+      "until": "attack_resolved"
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_draw",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "event": "draw",
+      "alarm": true
+    },
+    "expected": {
+      "use_ordinary_activations": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_wave",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "alarm": true,
+      "round_start": true,
+      "die": 3,
+      "shuffled_reserves": [
+        "q",
+        "r"
+      ],
+      "edge_gap": 1,
+      "nearest_attacker": 12
+    },
+    "expected": {
+      "draw": [
+        "q",
+        "r"
+      ],
+      "short_deck": true,
+      "location_legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_wave",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "alarm": true,
+      "round_start": true,
+      "die": 3,
+      "shuffled_reserves": [
+        "q",
+        "r"
+      ],
+      "edge_gap": 1,
+      "nearest_attacker": 12.01
+    },
+    "expected": {
+      "draw": [
+        "q",
+        "r"
+      ],
+      "short_deck": true,
+      "location_legal": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_wave",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "alarm": true,
+      "round_start": true,
+      "die": 3,
+      "shuffled_reserves": [
+        "q",
+        "r"
+      ],
+      "edge_gap": 1.01,
+      "nearest_attacker": 13
+    },
+    "expected": {
+      "draw": [
+        "q",
+        "r"
+      ],
+      "short_deck": true,
+      "location_legal": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_objective",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "event": "card",
+      "is_defender": true,
+      "required_at_start": false,
+      "alarm": false
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_objective",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "event": "card",
+      "is_defender": true,
+      "required_at_start": true,
+      "alarm": false
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_objective",
+    "pages": [
+      481
+    ],
+    "inputs": {
+      "event": "card",
+      "is_defender": true,
+      "required_at_start": false,
+      "alarm": true
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_objective",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "event": "disable",
+      "is_defender": false,
+      "gap": 1,
+      "already_disabled": false
+    },
+    "expected": {
+      "permitted": true,
+      "action_slots": 2,
+      "points_added": 4
+    }
+  },
+  {
+    "rule": "m.legacy_box_patrol_objective",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "event": "disable",
+      "is_defender": false,
+      "gap": 1,
+      "already_disabled": true
+    },
+    "expected": {
+      "permitted": false,
+      "action_slots": 0,
+      "points_added": 0
+    }
+  },
+  {
+    "rule": "m.legacy_box_defender_cohesion",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "scenario": "boxed_4",
+      "is_defender": true
+    },
+    "expected": {
+      "automatic_pass": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_defender_cohesion",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5",
+      "is_defender": true
+    },
+    "expected": {
+      "automatic_pass": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_defender_cohesion",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6",
+      "is_defender": true
+    },
+    "expected": {
+      "automatic_pass": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "prepare",
+      "contents": {
+        "a": "ammo",
+        "b": "ammo",
+        "c": "ammo",
+        "d": "empty",
+        "e": "trap"
+      },
+      "within_zone": true,
+      "edge_gap": 4
+    },
+    "expected": {
+      "legal": true,
+      "secret": true,
+      "defender_may_reinspect": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "prepare",
+      "contents": {
+        "a": "ammo",
+        "b": "ammo",
+        "c": "ammo",
+        "d": "empty",
+        "e": "trap"
+      },
+      "within_zone": true,
+      "edge_gap": 3.99
+    },
+    "expected": {
+      "legal": false,
+      "secret": true,
+      "defender_may_reinspect": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "open",
+      "attacker": true,
+      "kind": "ammo"
+    },
+    "expected": {
+      "permitted": true,
+      "reveal": "ammo",
+      "immediate_trap": false,
+      "remove_trap": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "score",
+      "attack_edge_gap": 6,
+      "defence_edge_gap": 18,
+      "kind": "ammo"
+    },
+    "expected": {
+      "points": [
+        3,
+        0
+      ],
+      "inspect_unopened": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "open",
+      "attacker": true,
+      "kind": "empty"
+    },
+    "expected": {
+      "permitted": true,
+      "reveal": "empty",
+      "immediate_trap": false,
+      "remove_trap": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "score",
+      "attack_edge_gap": 6,
+      "defence_edge_gap": 18,
+      "kind": "empty"
+    },
+    "expected": {
+      "points": [
+        0,
+        0
+      ],
+      "inspect_unopened": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "open",
+      "attacker": true,
+      "kind": "trap"
+    },
+    "expected": {
+      "permitted": true,
+      "reveal": "trap",
+      "immediate_trap": true,
+      "remove_trap": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "score",
+      "attack_edge_gap": 6,
+      "defence_edge_gap": 18,
+      "kind": "trap"
+    },
+    "expected": {
+      "points": [
+        0,
+        0
+      ],
+      "inspect_unopened": true
+    }
+  },
+  {
+    "rule": "m.legacy_box_sealed_cache",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "event": "open",
+      "attacker": false,
+      "kind": "ammo"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      473
+    ],
+    "inputs": {
+      "scenario": "boxed_1"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_zone",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy"
+      ],
+      "during": [],
+      "score": [
+        "m.legacy_box_casualty_points"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      475
+    ],
+    "inputs": {
+      "scenario": "boxed_2"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_zone",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy",
+        "m.legacy_box_ambush_groups"
+      ],
+      "during": [
+        "m.ambush_limit"
+      ],
+      "score": [
+        "m.legacy_box_casualty_points"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      477
+    ],
+    "inputs": {
+      "scenario": "boxed_3"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy",
+        "m.legacy_box_loot_sites",
+        "m.legacy_box_loot_deploy"
+      ],
+      "during": [
+        "m.isolation_event"
+      ],
+      "score": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_loot_score"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      479
+    ],
+    "inputs": {
+      "scenario": "boxed_4"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_zone",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy",
+        "m.legacy_box_raid_objective"
+      ],
+      "during": [
+        "m.legacy_box_raid_wave",
+        "m.legacy_box_raid_entry",
+        "m.legacy_box_defender_cohesion"
+      ],
+      "score": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_raid_objective"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      483
+    ],
+    "inputs": {
+      "scenario": "boxed_5"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy",
+        "m.legacy_box_patrol_deploy"
+      ],
+      "during": [
+        "m.legacy_box_patrol_draw",
+        "m.legacy_box_patrol_step",
+        "m.legacy_box_patrol_sweep",
+        "m.legacy_box_patrol_alert",
+        "m.legacy_box_patrol_wave",
+        "m.legacy_box_patrol_objective",
+        "m.legacy_box_defender_cohesion"
+      ],
+      "score": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_patrol_objective"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_box_scenario_rules",
+    "pages": [
+      485
+    ],
+    "inputs": {
+      "scenario": "boxed_6"
+    },
+    "expected": {
+      "setup": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_zone",
+        "m.legacy_box_crew",
+        "m.legacy_box_card_deck",
+        "m.legacy_box_hands",
+        "m.legacy_box_deploy",
+        "m.legacy_box_sealed_cache"
+      ],
+      "during": [
+        "m.legacy_box_sealed_cache"
+      ],
+      "score": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_sealed_cache"
+      ],
+      "end": [
+        "m.legacy_box_ending",
+        "m.legacy_box_result"
+      ]
+    }
+  }
+]

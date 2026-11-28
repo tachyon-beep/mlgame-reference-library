@@ -1,0 +1,390 @@
+[
+  {
+    "rule": "m.presence_setup",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "crew_values": [
+        200,
+        499
+      ]
+    },
+    "expected": {
+      "chosen_units_per_side": 10,
+      "board": "m.terrain_open_board",
+      "deployment": "m.deploy_halves",
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ],
+      "chosen_pool": "general"
+    }
+  },
+  {
+    "rule": "m.presence_setup",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "crew_values": [
+        300,
+        200
+      ]
+    },
+    "expected": {
+      "chosen_units_per_side": 10,
+      "board": "m.terrain_open_board",
+      "deployment": "m.deploy_halves",
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ],
+      "chosen_pool": "general"
+    }
+  },
+  {
+    "rule": "m.presence_setup",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "crew_values": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "chosen_units_per_side": 10,
+      "board": "m.terrain_open_board",
+      "deployment": "m.deploy_halves",
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ],
+      "chosen_pool": "general"
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        5,
+        2
+      ],
+      "on_board": [
+        1,
+        0
+      ],
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "currency": [
+        40,
+        15
+      ]
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        0,
+        3
+      ],
+      "on_board": [
+        0,
+        1
+      ],
+      "faces": null
+    },
+    "expected": {
+      "die_sides": [
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        1,
+        1
+      ],
+      "on_board": [
+        0,
+        0
+      ],
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "currency": [
+        20,
+        30
+      ]
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        7,
+        3
+      ],
+      "on_board": [
+        0,
+        1
+      ],
+      "faces": null
+    },
+    "expected": {
+      "unresolved": "points_and_board_outcome_differ",
+      "point_leader": 0,
+      "board_winner": 1
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        5,
+        5
+      ],
+      "on_board": [
+        1,
+        0
+      ],
+      "faces": null
+    },
+    "expected": {
+      "unresolved": "points_and_board_outcome_differ",
+      "point_leader": null,
+      "board_winner": 0
+    }
+  },
+  {
+    "rule": "m.presence_income",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        2,
+        5
+      ],
+      "on_board": [
+        0,
+        0
+      ],
+      "faces": null
+    },
+    "expected": {
+      "unresolved": "points_and_board_outcome_differ",
+      "point_leader": 1,
+      "board_winner": null
+    }
+  },
+  {
+    "rule": "m.presence_experience",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        5,
+        2
+      ],
+      "on_board": [
+        0,
+        1
+      ],
+      "side": 0,
+      "commander": true,
+      "participated": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.presence_experience",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        5,
+        2
+      ],
+      "on_board": [
+        0,
+        0
+      ],
+      "side": 0,
+      "commander": true,
+      "participated": true
+    },
+    "expected": {
+      "known_experience": 1,
+      "unresolved": "draw_criterion",
+      "possible_command_bonus": 1
+    }
+  },
+  {
+    "rule": "m.presence_experience",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        1,
+        1
+      ],
+      "on_board": [
+        0,
+        0
+      ],
+      "side": 0,
+      "commander": true,
+      "participated": true
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.presence_experience",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        3,
+        1
+      ],
+      "on_board": [
+        1,
+        0
+      ],
+      "side": 0,
+      "commander": true,
+      "participated": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.presence_experience",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "points": [
+        0,
+        1
+      ],
+      "on_board": [
+        0,
+        1
+      ],
+      "side": 0,
+      "commander": false,
+      "participated": true
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.presence_standing",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "own_points": 2,
+      "opposing_points": 0,
+      "first_meeting": true,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": 2
+    }
+  },
+  {
+    "rule": "m.presence_standing",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 2,
+      "first_meeting": false,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": -1
+    }
+  },
+  {
+    "rule": "m.presence_standing",
+    "pages": [
+      337
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 0,
+      "first_meeting": true,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "standing_delta": 1
+    }
+  }
+]

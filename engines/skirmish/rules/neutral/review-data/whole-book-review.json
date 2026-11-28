@@ -1,0 +1,3399 @@
+{
+  "scope_review": {
+    "audit": "Independent whole-book scope and edge-case review",
+    "checked_utc": "2026-11-21T02:25:26.430571+00:00",
+    "provenance": {
+      "pdf": "rules/necromunda_Official-Rules.pdf",
+      "edition": "7.03",
+      "sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+      "canonical_hashes": {
+        "coverage.csv": "6f82f31f71eb255a8c7c5d85435de436750a4c635e52660c56ea0a176b077aa9",
+        "mechanics.json": "3041da5d772ba468ec3f0fdbcded560ecfaba606a8471b5a74e104781bb628ca",
+        "source-index.csv": "0742e58ac34b11f6c77f7703de66d8966c43c3c42c19f2ac1231a30d9cbd2c69"
+      },
+      "method": "Re-read selected original PDF page streams and character maps. Independently selected thresholds, tie states and costs, called the registered public procedures, and compared projected outputs with source-derived expectations. Searched all ledger spans and indexed references for structural drift.",
+      "direct_pdf_pages": [
+        1,
+        2,
+        19,
+        26,
+        49,
+        133,
+        198,
+        199,
+        201,
+        243,
+        297,
+        298,
+        302,
+        303,
+        320,
+        327,
+        337,
+        407,
+        425,
+        434,
+        466,
+        481,
+        490
+      ],
+      "decoded_page_hashes": {
+        "1": "e7564844d2d491d8c394b8b2748401ee518542f58031b6152b3c3ecb5f48487e",
+        "2": "d4f40d250081786612b58f1bb8cc2f35f91f94e3ed406e3e0713765c5f7e0dc7",
+        "19": "4fb4615faafb8ed91543541d4227233ea932ba0414a2f38ce7bebee60ec3364a",
+        "26": "101f38aa1ccbef99c032ed88f9d274b671e947bdd5406cebf5647ff7a67f6510",
+        "49": "0b7c2e291863d37710ed6ac979c9fc2f2f5aecb2a74a78264d0df4d4042d0dc1",
+        "133": "342b5449d8f21789f4f5892f203dbeb0ecee11c39f7d3e55c13e6a9b31c9c515",
+        "198": "9829c42855e3ff099ddfac18d76d199d2a377b3754c1b3f0343bba7a7d67a599",
+        "199": "c04df6c93407be379387a90fedcfec18596c04d2f0abf5c23c154fffcd2ca240",
+        "201": "ca697fee6f843758463bb70f6cdf06d11b09b80f56f083277255cc2409d73a0f",
+        "243": "ad5094e03b19e34984d6ed1ef4fe1ece45252d1c2a0e13abc9c9d066676f1a1e",
+        "297": "19e2dda37ba5e2b59ae356977d0cbee0241cb8b487f78fa8e40469e245719e94",
+        "298": "8baef1d94bc0c949f2cb34702c3cd09f91c835e8ff57e3a3bfabbed00f88986e",
+        "302": "cc8047f51b92a05698db8571e1df94cc908839531eacca2f266b799a035e3b9b",
+        "303": "4366cc8a19dc19001989ac4ae38df3b195fe67d3475d4fcd2764af8a6c148df0",
+        "320": "6978398a4a944f0ba8c6fa1539c34a7918d24a042baff97c119efd69befe288d",
+        "327": "ce0b0aa0252ddc9f9383554696841d0c0e3ea81921c0214418dcf1446c274db1",
+        "337": "80bfc08cd2cf20758cb189da623267da473adc2806df0f18819f1cef5df019b0",
+        "407": "f4c57281765b618b54ae11d8585371caa7f9990d5909a8092dd3beb3162dd568",
+        "425": "8584e9906c35b0a4645c1a1d2b41207dc5e76c93b95146e00b743e4ff58d3168",
+        "434": "2392a034cbd0223ae8c6edb261a14a6b6a6d6c22a8527faa2c798d42c9f4d749",
+        "466": "56071eab7c7e2b343b9fafb8a3a3f4abbabb85f6c75853a7844edbc174ac0dc6",
+        "481": "7ed025bc35604433961eb29f13a80a08fe45eb7fddbe44425a8340f0d1fae64b",
+        "490": "28747670cc2ed82bdf45bec483d21531f88a46cf42c90d2f3956500ea8911a2f"
+      }
+    },
+    "coverage": {
+      "page_count": 490,
+      "missing_pages": [],
+      "overlapping_pages": [],
+      "active_pages_without_mechanic": [],
+      "ledger_to_source_index_differences": [],
+      "sections": [
+        {
+          "section": "Front",
+          "first": 1,
+          "last": 5,
+          "spans": 2,
+          "statuses": {
+            "reference": 2
+          }
+        },
+        {
+          "section": "I",
+          "first": 6,
+          "last": 95,
+          "spans": 31,
+          "statuses": {
+            "complete": 31
+          }
+        },
+        {
+          "section": "II",
+          "first": 96,
+          "last": 136,
+          "spans": 7,
+          "statuses": {
+            "complete": 7
+          }
+        },
+        {
+          "section": "III",
+          "first": 137,
+          "last": 262,
+          "spans": 16,
+          "statuses": {
+            "complete": 16
+          }
+        },
+        {
+          "section": "IV",
+          "first": 263,
+          "last": 318,
+          "spans": 7,
+          "statuses": {
+            "complete": 7
+          }
+        },
+        {
+          "section": "V",
+          "first": 319,
+          "last": 324,
+          "spans": 2,
+          "statuses": {
+            "complete": 2
+          }
+        },
+        {
+          "section": "VI",
+          "first": 325,
+          "last": 405,
+          "spans": 15,
+          "statuses": {
+            "complete": 15
+          }
+        },
+        {
+          "section": "VII",
+          "first": 406,
+          "last": 418,
+          "spans": 5,
+          "statuses": {
+            "complete": 5
+          }
+        },
+        {
+          "section": "VIII",
+          "first": 419,
+          "last": 433,
+          "spans": 3,
+          "statuses": {
+            "complete": 3
+          }
+        },
+        {
+          "section": "IX",
+          "first": 434,
+          "last": 489,
+          "spans": 5,
+          "statuses": {
+            "historical": 5
+          }
+        },
+        {
+          "section": "X",
+          "first": 490,
+          "last": 490,
+          "spans": 1,
+          "statuses": {
+            "reference": 1
+          }
+        }
+      ],
+      "historical_rule_references": {
+        "m.scenario_scale_wall": [
+          26,
+          466
+        ]
+      },
+      "qualification": "A complete page index and matching ID sets check the ledger against known records. Checking every printed clause against this release was outside this independent sample."
+    },
+    "historical_checks": [
+      {
+        "pages": [
+          26,
+          466
+        ],
+        "rules": [
+          "m.scenario_scale_wall"
+        ],
+        "finding": "The active page 26 conditional action directs the reader to the historical scenario for its application. The active record limits itself to the conditional climb.",
+        "disposition": "retain_scoped_cross_reference"
+      },
+      {
+        "pages": [
+          327,
+          434,
+          481
+        ],
+        "rules": [
+          "m.patrol_move"
+        ],
+        "finding": "Page 434 marks the old section outdated. Legacy tied sentry movement only rotates the sentry; the active rule also directs the defender to take a move action.",
+        "disposition": "historical_only_for_legacy_form"
+      },
+      {
+        "pages": [
+          1,
+          2,
+          490
+        ],
+        "rules": [],
+        "finding": "The cover/edition history and release log identify the supplied revision. The final page catalogs version changes.",
+        "disposition": "bibliographic_only"
+      }
+    ],
+    "findings": [
+      {
+        "id": "scope-001",
+        "severity": "material",
+        "pages": [
+          297,
+          298,
+          302,
+          303
+        ],
+        "rules": [
+          "m.partnership_group_slot",
+          "m.delegate_importer_party",
+          "m.delegate_workshop_party"
+        ],
+        "scope": "Alternative partner groups by partner family",
+        "evidence": "The optional importer crew on page 297 has four members in the page 302 table. The companion workshop offer on page 298 has five on page 303. Both take one crew slot.",
+        "at_discovery": "A scalar count of five covered both groups; the record precondition restricted the offer to the substitute-equipment partner.",
+        "observed": {
+          "parameters": {
+            "workshop": 5,
+            "importers": 4
+          },
+          "conditions": [
+            "The side has an active importer or workshop partnership."
+          ]
+        },
+        "disposition": "corrected_in_canonical",
+        "action": "Use partner-keyed counts and make the activation condition encompass either partner."
+      },
+      {
+        "id": "scope-002",
+        "severity": "documentation",
+        "pages": [
+          6,
+          7,
+          8,
+          55
+        ],
+        "rules": [],
+        "scope": "Coverage ledger completion semantics",
+        "evidence": "The pending field in completed rows sometimes narrates finished checks. Page 55 records the 29 rows checked, while other complete spans leave that field empty.",
+        "observed": {
+          "complete_spans_with_nonempty_pending": 49,
+          "start_pages": [
+            6,
+            9,
+            11,
+            15,
+            17,
+            19,
+            21,
+            23,
+            27,
+            30,
+            36,
+            43,
+            45,
+            47,
+            49,
+            50,
+            52,
+            55,
+            56,
+            62,
+            63,
+            66,
+            70,
+            71,
+            74,
+            78,
+            79,
+            82,
+            83,
+            85,
+            90,
+            96,
+            97,
+            109,
+            117,
+            122,
+            125,
+            131,
+            319,
+            322,
+            325,
+            326,
+            327,
+            328,
+            329,
+            331,
+            337,
+            338,
+            344
+          ]
+        },
+        "disposition": "clarify_metadata",
+        "action": "Separate completed review notes from open work, or specify that this column also contains closure notes. Do not reopen coverage based solely on nonempty prose."
+      },
+      {
+        "id": "scope-003",
+        "severity": "scope_boundary",
+        "pages": [
+          19
+        ],
+        "rules": [
+          "m.priority_multiple"
+        ],
+        "scope": "Source-reviewed English versus executable coverage",
+        "evidence": "Page 19 includes priority ranking for three or more participants, with a roll-off solely within each tied subgroup. The source-index and English record represent it.",
+        "observed": {
+          "canonical_mechanics": 2208,
+          "registered_procedures": 1773,
+          "unregistered_count": 435,
+          "multiplayer_priority_registered": false
+        },
+        "disposition": "classification_only",
+        "action": "Use distinct counts and status fields for source review and executable coverage. The page ledger alone cannot certify executable parity."
+      }
+    ],
+    "computational_source_comparisons": [
+      {
+        "part": "I",
+        "pages": [
+          19
+        ],
+        "rule": "m.priority_duel",
+        "inputs": {
+          "previous_holder": null,
+          "pairs": [
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        "expected_fields": {
+          "holder": "B",
+          "pairs_used": 2
+        },
+        "observed": {
+          "holder": "B",
+          "pairs_used": 2
+        },
+        "status": "pass",
+        "source_boundary": "Opening tie consumes another pair."
+      },
+      {
+        "part": "I",
+        "pages": [
+          19
+        ],
+        "rule": "m.priority_duel",
+        "inputs": {
+          "previous_holder": "A",
+          "pairs": [
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "expected_fields": {
+          "holder": "B",
+          "pairs_used": 1
+        },
+        "observed": {
+          "holder": "B",
+          "pairs_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "A later tie passes priority to the other side."
+      },
+      {
+        "part": "I",
+        "pages": [
+          49
+        ],
+        "rule": "m.side_morale_test",
+        "inputs": {
+          "starting_size": 6,
+          "incapacitated": 1,
+          "casualties": 1,
+          "previously_failed": false,
+          "die": 4
+        },
+        "expected_fields": {
+          "failed": false
+        },
+        "observed": {
+          "total": 6,
+          "failed": false,
+          "dice_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "Two losses are added to the die. Equality with the original six is sufficient to avoid failure."
+      },
+      {
+        "part": "I",
+        "pages": [
+          49
+        ],
+        "rule": "m.side_morale_test",
+        "inputs": {
+          "starting_size": 6,
+          "incapacitated": 1,
+          "casualties": 1,
+          "previously_failed": false,
+          "die": 5
+        },
+        "expected_fields": {
+          "failed": true
+        },
+        "observed": {
+          "total": 7,
+          "failed": true,
+          "dice_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "Two losses are added to the die. Equality with the original six is sufficient to avoid failure."
+      },
+      {
+        "part": "II",
+        "pages": [
+          133
+        ],
+        "rule": "m.roster_template_support_cap",
+        "inputs": {
+          "standing": 9
+        },
+        "expected_fields": {
+          "capacity": 1
+        },
+        "observed": {
+          "capacity": 1
+        },
+        "status": "pass",
+        "source_boundary": "This roster uses a second support place at ten."
+      },
+      {
+        "part": "II",
+        "pages": [
+          133
+        ],
+        "rule": "m.roster_template_support_cap",
+        "inputs": {
+          "standing": 10
+        },
+        "expected_fields": {
+          "capacity": 2
+        },
+        "observed": {
+          "capacity": 2
+        },
+        "status": "pass",
+        "source_boundary": "This roster uses a second support place at ten."
+      },
+      {
+        "part": "III",
+        "pages": [
+          243
+        ],
+        "rule": "m.campaign_support_capacity",
+        "inputs": {
+          "standing": 9,
+          "counted_members": {},
+          "type_limits": {}
+        },
+        "expected_fields": {
+          "capacity": 2
+        },
+        "observed": {
+          "capacity": 2,
+          "remove_at_least": 0,
+          "type_removal_minimums": {}
+        },
+        "status": "pass",
+        "source_boundary": "Ordinary capacity has its second place at five, distinguishing the page 133 override."
+      },
+      {
+        "part": "III",
+        "pages": [
+          199
+        ],
+        "rule": "m.scarcity_weekly_advantage",
+        "inputs": {
+          "previous": "two",
+          "wins_one": 3,
+          "wins_two": 3
+        },
+        "expected_fields": {
+          "advantage": "two"
+        },
+        "observed": {
+          "advantage": "two"
+        },
+        "status": "pass",
+        "source_boundary": "At a tied weekly tally the incumbent keeps its benefit."
+      },
+      {
+        "part": "IV",
+        "pages": [
+          298
+        ],
+        "rule": "m.partnership_discount_substitute",
+        "inputs": {
+          "price": 120,
+          "rarity": 11,
+          "contact_trait": true
+        },
+        "expected_fields": {
+          "price": 95,
+          "rarity": 9,
+          "restricted_rating": 9,
+          "added_trait": "contact_risk"
+        },
+        "observed": {
+          "price": 95,
+          "rarity": 9,
+          "restricted_rating": 9,
+          "added_trait": "contact_risk"
+        },
+        "status": "pass",
+        "source_boundary": "The numerical example fixes the five-credit downward rounding. The contact property selects the contact-risk drawback."
+      },
+      {
+        "part": "V",
+        "pages": [
+          243,
+          320
+        ],
+        "rule": "m.campaign_support_capacity",
+        "inputs": {
+          "standing": 4,
+          "counted_members": {
+            "health": 2
+          },
+          "type_limits": {
+            "health": 2
+          },
+          "event_standing_loss": true
+        },
+        "expected_fields": {
+          "capacity": 1,
+          "remove_at_least": 0
+        },
+        "observed": {
+          "capacity": 1,
+          "remove_at_least": 0,
+          "type_removal_minimums": {}
+        },
+        "status": "pass",
+        "source_boundary": "At an event using standing as tiebreak, already purchased support survives a between-game standing loss."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          327
+        ],
+        "rule": "m.patrol_move",
+        "inputs": {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "scatter_facing": "east",
+          "final_facing": "north"
+        },
+        "expected_fields": {
+          "mover": "defender",
+          "move_actions": 1,
+          "move_required": true,
+          "initial_random_facing": "east",
+          "chosen_final_facing": "north"
+        },
+        "observed": {
+          "mover": "defender",
+          "move_actions": 1,
+          "move_required": true,
+          "initial_random_facing": "east",
+          "chosen_final_facing": "north",
+          "door_operations": []
+        },
+        "status": "pass",
+        "source_boundary": "Current sentry tie changes facing and requires the defender to take one move action. Page 481 legacy tie has different behavior."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          337
+        ],
+        "rule": "m.presence_result",
+        "inputs": {
+          "on_board": [
+            1,
+            0
+          ]
+        },
+        "expected_fields": {
+          "winner": 0,
+          "status": "win"
+        },
+        "observed": {
+          "status": "win",
+          "winner": 0
+        },
+        "status": "pass",
+        "source_boundary": "At battle end the surviving side wins; simultaneous absence is expressly a draw."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          337
+        ],
+        "rule": "m.presence_result",
+        "inputs": {
+          "on_board": [
+            0,
+            0
+          ]
+        },
+        "expected_fields": {
+          "winner": null,
+          "status": "draw"
+        },
+        "observed": {
+          "status": "draw",
+          "winner": null
+        },
+        "status": "pass",
+        "source_boundary": "At battle end the surviving side wins; simultaneous absence is expressly a draw."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 6,
+          "face": 6
+        },
+        "expected_fields": {
+          "attacks": true
+        },
+        "observed": {
+          "attacks": true,
+          "count": 1,
+          "contact_accuracy": 4,
+          "strength": 6,
+          "penetration": -2,
+          "damage": 3,
+          "reach": 6,
+          "displacement": true
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 5,
+          "face": 5
+        },
+        "expected_fields": {
+          "attacks": false
+        },
+        "observed": {
+          "attacks": false
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 6.01,
+          "face": null
+        },
+        "expected_fields": {
+          "attacks": false
+        },
+        "observed": {
+          "attacks": false
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 799,
+          "regular_draws": 3,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": false,
+          "compensation_draws": 0,
+          "ordinary_draws": 3
+        },
+        "observed": {
+          "eligible": false,
+          "ordinary_draws": 3,
+          "compensation_draws": 0
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 800,
+          "regular_draws": 2,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": true,
+          "compensation_draws": 1,
+          "ordinary_draws": 0
+        },
+        "observed": {
+          "eligible": true,
+          "ordinary_draws": 0,
+          "compensation_draws": 1
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 800,
+          "regular_draws": 1,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": false,
+          "compensation_draws": 0,
+          "ordinary_draws": 1
+        },
+        "observed": {
+          "eligible": false,
+          "ordinary_draws": 1,
+          "compensation_draws": 0
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      }
+    ],
+    "summary": {
+      "edge_probes": 19,
+      "matched": 19,
+      "parts_with_computational_probes": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII"
+      ]
+    }
+  },
+  "corrections": [
+    {
+      "rules": [
+        "m.partnership_group_slot"
+      ],
+      "pages": [
+        297,
+        298,
+        302,
+        303
+      ],
+      "result": "Corrected the eligible partnerships, separate triggers and member counts. One crew position covers four or five units according to the partner."
+    },
+    {
+      "rules": [
+        "m.campaign_link_distance",
+        "m.companion_skill_access"
+      ],
+      "pages": [
+        255,
+        259,
+        261
+      ],
+      "result": "Recorded alternative rally radii and the inconsistent skill-table die heading. Added executable tests at eight inches for both rally readings."
+    },
+    {
+      "rules": [
+        "m.hire_departure_pulse"
+      ],
+      "pages": [
+        240,
+        257
+      ],
+      "result": "Distinguished a casualty affecting the emitting hire from a casualty affecting a nearby owner. Added inside, outside and unmeasured owner-distance tests."
+    },
+    {
+      "rules": [
+        "m.holding_item",
+        "m.holding_recruit"
+      ],
+      "pages": [
+        153,
+        187
+      ],
+      "result": "Separated the two support-recruit eligibility regimes and added callable award, distribution, withdrawal and composition checks."
+    },
+    {
+      "rules": [
+        "m.market_template_precedence",
+        "m.market_list_225",
+        "m.market_list_230"
+      ],
+      "pages": [
+        100,
+        151,
+        225,
+        230
+      ],
+      "result": "Accepted the founding offer and resolved quote structures. Connected 28 ordinary price rows and all 30 restricted-market ammunition rows to the associated profile or required host."
+    },
+    {
+      "rules": [
+        "m.container_open_access",
+        "m.equipment_draw_identify",
+        "m.equipment_mobile_token_autonomous_move",
+        "m.status_item_access",
+        "m.status_item_sale",
+        "m.status_item_support_marker",
+        "m.unknown_device_advancement",
+        "m.unknown_device_assignment",
+        "m.protection_directional_plates"
+      ],
+      "result": "Applied glossary terms to rank, rating, posture and equipment descriptions."
+    },
+    {
+      "file": "coverage.csv",
+      "result": "Moved completion and source-qualification notes from the pending field to review_note for 49 completed ranges. Page search still displays these notes."
+    },
+    {
+      "rules": [
+        "m.market_list_225",
+        "m.market_list_230"
+      ],
+      "pages": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        225,
+        230
+      ],
+      "result": "Offers record their included or unlocked profile modes. The page 230 ordinary sidearm loads in rows 35–36 have no matching page 56 attack row and remain qualified."
+    },
+    {
+      "rules": [
+        "m.field_event_rain"
+      ],
+      "pages": [
+        309
+      ],
+      "result": "The plant-healing transition runs in the end phase before the discard check, including when rain remains on the board."
+    },
+    {
+      "rules": [
+        "m.rolloff",
+        "m.skill_rank_group_activation"
+      ],
+      "pages": [
+        10,
+        36,
+        93
+      ],
+      "result": "Both the multiplayer tie pool for a decision and the interaction of borrowed rank with a relay have selectable readings. Multiplayer priority uses its own subgroup ordering."
+    }
+  ],
+  "limits": [
+    "The review samples cited procedures. Its 19 passing boundary checks do not establish independent re-verification of every English mechanic.",
+    "Use the executable coverage command for rule-level implementation status. Historical material is indexed separately with a specific cross-edition reference."
+  ],
+  "language_review": {
+    "scope": "Independent language and expression review of the three published neutral collections and accompanying neutral indexes. Behavioral correctness is outside this review except where wording changes might alter an outcome.",
+    "source": {
+      "file": "rules/necromunda_Official-Rules.pdf",
+      "sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+      "pages": 490,
+      "numbering": "One-based physical PDF pages. PDF p1 displays revision 6.02.5; p490 also lists subsequent changelog entries.",
+      "extraction": "Text extracted directly from the local PDF for all 490 pages. Cover artwork and illustration content were outside this text review."
+    },
+    "files": {
+      "terms": {
+        "sha256": "fc7c7db73cec72672874ad73a9ca43578aff07713c1329cf22bbf54cda52e586",
+        "top_level_collections": {
+          "terms": 149
+        }
+      },
+      "relationships": {
+        "sha256": "1ca3710a4ec67c296852e765f93e07d09da10166d24bca60b54f73c614147ac6",
+        "top_level_collections": {
+          "relationships": 63
+        }
+      },
+      "mechanics": {
+        "sha256": "f0a2f81245f75858bd12ed0f53f6c181a1fca630d0f3b8480457d51be79eba9c",
+        "top_level_collections": {
+          "mechanics": 2208
+        }
+      },
+      "skill-sets": {
+        "sha256": "bb700edf9c0d525df4e0e30ebe64937b408db8636c7de8b6a307795e3980b256",
+        "top_level_collections": {
+          "lookup_pages": 4,
+          "extended_groups": 2,
+          "role_access": 2,
+          "groups": 10
+        }
+      },
+      "battle-slice": {
+        "sha256": "fa7afdcf57ac2ce8a215c78d2588a22c08bdc058dbc21ea8cc0394f178a48eaf",
+        "top_level_collections": {
+          "id": null,
+          "title": null,
+          "purpose": null,
+          "procedure": 8,
+          "setup": 12,
+          "worked_play": 7,
+          "boundary_checks": 3
+        }
+      },
+      "tactical-cards": {
+        "sha256": "48feabe7c90936e7e454d513d93e4d7bcba7a048269adf627b3085a5b02eea04",
+        "top_level_collections": {
+          "cards": 217
+        }
+      },
+      "retirement-encounter": {
+        "sha256": "6bc051467d15e96245440e93b788478c9a4db8a12a9a3e761f5b91dd366bb071",
+        "top_level_collections": {
+          "encounters": 1
+        }
+      },
+      "campaign-encounters": {
+        "sha256": "f1bab80813233107c2f01e8576f05e69912dedac674e32007830bebbe3920233",
+        "top_level_collections": {
+          "encounters": 12
+        }
+      },
+      "campaign-multiplayer-encounters": {
+        "sha256": "4686078b1a6efa1f902652c5a15494a4d6b0d1cd4f5ebb9eaeeb1cd6136544fb",
+        "top_level_collections": {
+          "encounters": 6
+        }
+      },
+      "environment-encounters": {
+        "sha256": "3b15c346c03f33f40a4d843c288b5261793abd9d47000890c7fb66c3f9d23cf1",
+        "top_level_collections": {
+          "encounters": 5
+        }
+      },
+      "multiplayer-encounters": {
+        "sha256": "10d9c5747b8b21174f813fb958b9e483340a61e78394b3ad7782fa4e87ded7b8",
+        "top_level_collections": {
+          "encounters": 2
+        }
+      },
+      "narrative-encounters": {
+        "sha256": "b9ac7e5d459c5994b1cbbaad5617c1eb5fa6c15dad1a8effed4f98d078e11766",
+        "top_level_collections": {
+          "encounters": 13
+        }
+      },
+      "open-encounters": {
+        "sha256": "1076a5f7cd42416ebbecad74f6d16cd9a319fbd33c0c8a86f4594b490267cfbf",
+        "top_level_collections": {
+          "encounters": 6
+        }
+      },
+      "walled-encounters": {
+        "sha256": "830eecd2b0503e41aa026f73197994f7cd2b27fdb6380db7d674780ef53f18e0",
+        "top_level_collections": {
+          "encounters": 6
+        }
+      }
+    },
+    "core_counts": {
+      "terms": 149,
+      "relationships": 63,
+      "mechanics": 2208
+    },
+    "methods": {
+      "dictionary": "Case-insensitive corpus and index scan over prose, string values, identifiers and object keys, splitting underscores for comparisons. Dictionary covers affiliations, named groups, settings, named materials, equipment and organization-specific titles; exact headings were searched separately.",
+      "proper_name_pattern": "necromund\\w*|goliaths?|eschers?|delaques?|cawdors?|orlocks?|van saars?|venators?|genestealers?|imperials?|imperium|orks?|corpse grinder(?:s| cults?)?|sumpcrocs?|underhives?|hive city|hive primus|hive scum|hive dwellers?|guilders?|palanites?|helmawr\\w*|wyrd\\w*|psykers?|promethium|necrotechs?|archa[e]?otech|ambot|cyber mastiff|nurgle|khorne|slaanesh|tzeentch|skaven|chaos god(?:s)?|chaos cult(?:s)?|dark god(?:s)?|ordo|munda|ghast|bounty hunters?|hangers.on|juves?|ganger(?:s)?|slopper(?:s)?|subnautican|pitslave|warp spawn|servo[ -]skull|hive secundus|zone mortalis|sector mechanicus|enforcer boltgun|precinct fortress|corpse starch|harrier.skull|cyberachnid|arbitrator|house favours?|gang tactics|beast.?s lair|psychic familiars?|gangers?|scavvy|badzone(?:s)?|yaktribe|enforcers?|lamps of|beastmen|chaotic|heretical|helot|reclamation project|rogue doc|chaos|legionnaires?|underhive|house escher|ripperjack|dustback|nomad|corpse guild|necrodamus|rules compilation|stimm\\w*|spook|frenzon|kalma|slaught|spudwrench\\w*|neural flayer|stub gun|stubber|lasgun|laspistol|lascarbine|lascannon|bolter|boltguns?|krak|meltagun|plasma caliver|autogun|autopistol|hand flamer|flak armour|carapace armour|mesh armour|ratskin|ratling|enkidu|duneshifter|xenos|mutie|corpse grinder|tech bazaar",
+      "proper_name_hits": [],
+      "heading_method": "Compared each record’s label, description, check, timing, choices, conditions, effects and parameters against the multiword headings in that record’s separate source locator. Minimum two words and ten characters. Repeated generic headings are acceptable.",
+      "heading_matches": [
+        {
+          "id": "t.double_action",
+          "page": 20,
+          "heading": "Double Action"
+        },
+        {
+          "id": "m.cross_ambush_roles",
+          "page": 344,
+          "heading": "Attacker and defender"
+        },
+        {
+          "id": "m.injury_persistent_roll",
+          "page": 145,
+          "heading": "Lasting Injuries"
+        },
+        {
+          "id": "m.injury_persistent_roll",
+          "page": 48,
+          "heading": "Lasting Injuries"
+        },
+        {
+          "id": "m.shot_sight",
+          "page": 11,
+          "heading": "Vision Arc"
+        },
+        {
+          "id": "m.terrain_hatch_hide",
+          "page": 34,
+          "heading": "Hiding Place"
+        }
+      ],
+      "phrase_method": "Lowercase Unicode-normalized alphabetic tokens (internal apostrophes retained) and numeric tokens. Split underscores, punctuation and whitespace. Scan the longest contiguous match per individual field against all 490 pages. Report matches of at least seven tokens. A match page is one witness, which may be a different use from the record’s printed source. Short functional phrasing can legitimately coincide.",
+      "phrase_hit_fields": 56,
+      "maximum_matching_tokens": 7,
+      "source_vocabulary_occurrences": {
+        "injury dice": 19,
+        "engaged": 74,
+        "captive": 82,
+        "ready marker": 15,
+        "secondary skill": 11,
+        "credits": 17,
+        "basic action": 8,
+        "scarce": 3,
+        "out of action": 17,
+        "primary skill": 14,
+        "leadership": 4,
+        "in recovery": 6,
+        "seriously injured": 4,
+        "reputation": 3,
+        "nerve test": 2,
+        "plentiful": 7,
+        "ready markers": 1
+      }
+    },
+    "sample": [
+      {
+        "division": "I",
+        "source_page": 14,
+        "id": "m.distance",
+        "comparison": "Uses closest points, base and unbased-object language and decision commitment instead of the source’s explanatory walkthrough."
+      },
+      {
+        "division": "I",
+        "source_page": 49,
+        "id": "m.recovery_assist",
+        "comparison": "The one-use helper and extra die are described as a change to the recovery pool."
+      },
+      {
+        "division": "I",
+        "source_page": 66,
+        "id": "m.protection_area_layers",
+        "comparison": "Names protection modes by layer count and area of effect. The save thresholds remain separate."
+      },
+      {
+        "division": "I",
+        "source_page": 90,
+        "id": "m.skill_avoid_wound",
+        "comparison": "Describes cancellation following the successful avoidance roll without reproducing the source skill name."
+      },
+      {
+        "division": "II",
+        "source_page": 97,
+        "id": "m.roster_standard_a_profiles",
+        "comparison": "The affiliation and fictional biographies do not appear; rows use rank and ratings, with currency vocabulary noted separately."
+      },
+      {
+        "division": "II",
+        "source_page": 125,
+        "id": "m.ritual_roster_hierarchy",
+        "comparison": "Different titles become commander and two deputy variants. The restricted successor remains identifiable."
+      },
+      {
+        "division": "III",
+        "source_page": 143,
+        "id": "m.campaign_line_upgrade",
+        "comparison": "The six-experience route uses generic grade and attribute names while retaining every pair of die totals."
+      },
+      {
+        "division": "III",
+        "source_page": 182,
+        "id": "m.mission_zone_hazard",
+        "comparison": "The themed card objective becomes a placement action, with milestones of two and four uses."
+      },
+      {
+        "division": "III",
+        "source_page": 212,
+        "id": "m.scarcity_holding_draw",
+        "comparison": "Terminal campaign scoring and holding reference are distinct. This entry identifies ordinary random draws and exclusive home profiles without names."
+      },
+      {
+        "division": "III",
+        "source_page": 234,
+        "id": "m.hire_action_whitelist",
+        "comparison": "The unique named hire is described through an action allowlist and four attribute-check overrides."
+      },
+      {
+        "division": "III",
+        "source_page": 252,
+        "id": "m.auxiliary_captive_transfer",
+        "comparison": "The named machine’s capture consequence is written as a transfer / sale subject to standing and roster limits."
+      },
+      {
+        "division": "IV",
+        "source_page": 264,
+        "id": "m.assistance_table_founding",
+        "comparison": "The themed patronage table becomes an ordered set of conditional roster/resource effects."
+      },
+      {
+        "division": "IV",
+        "source_page": 290,
+        "id": "m.commercial_delegation_290",
+        "comparison": "A numbered reference and three party roles replace the organization and character titles; the order restriction names the party."
+      },
+      {
+        "division": "IV",
+        "source_page": 310,
+        "id": "m.field_event_thin_air",
+        "comparison": "Effects are keyed to masks, movement and ignition properties rather than location or hazard lore."
+      },
+      {
+        "division": "V",
+        "source_page": 319,
+        "id": "m.event_base_skill",
+        "comparison": "Describes the skill or ability choice as a roster-template allowance."
+      },
+      {
+        "division": "V",
+        "source_page": 323,
+        "id": "m.event_team_draw",
+        "comparison": "Only cross-team pairings and organizer discretion are described."
+      },
+      {
+        "division": "VI",
+        "source_page": 330,
+        "id": "m.tile_ranked_income",
+        "comparison": "Payout bands use encounter descriptors, higher/lower score and multipliers rather than the source encounter title."
+      },
+      {
+        "division": "VI",
+        "source_page": 355,
+        "id": "m.protected_result",
+        "comparison": "The unnamed protected person becomes a scenario role; result turns on extraction versus other endings."
+      },
+      {
+        "division": "VI",
+        "source_page": 385,
+        "id": "m.landmark_contest_capture",
+        "comparison": "Site ownership changes on a strict attacking majority, with participation retained for a later reward."
+      },
+      {
+        "division": "VI",
+        "source_page": 402,
+        "id": "m.final_transport_control",
+        "comparison": "Uses passengers and a control contest; the source narrative and vessel name are absent."
+      },
+      {
+        "division": "VII",
+        "source_page": 407,
+        "id": "m.independent_profile_catalog",
+        "comparison": "Numbered/functional types carry ratings and activation rules while omitting recruitable unit biographies."
+      },
+      {
+        "division": "VII",
+        "source_page": 413,
+        "id": "m.major_wrap_restraint",
+        "comparison": "Translates the named threat’s restraint procedure into nominated checkers, removal and automatic restraint."
+      },
+      {
+        "division": "VII",
+        "source_page": 418,
+        "id": "m.infiltrator_shot_permission",
+        "comparison": "A shooting directive uses assigned versus nearest target and a distance-bypass check, without command names."
+      },
+      {
+        "division": "VIII",
+        "source_page": 419,
+        "id": "m.card_commander_doubt",
+        "comparison": "A named card becomes a temporary enemy commander modifier with an availability exception."
+      },
+      {
+        "division": "VIII",
+        "source_page": 432,
+        "id": "m.card_aid_attack",
+        "comparison": "An individual roster card is named by the extra attack permission, with ranged/contact choices."
+      },
+      {
+        "division": "IX",
+        "source_page": 466,
+        "id": "m.scenario_scale_wall",
+        "comparison": "The historical wall-climbing exception is cited by the active overview. The neutral mechanism is two consecutive actions from contact."
+      },
+      {
+        "division": "I",
+        "source_page": 6,
+        "id": "t.composure",
+        "comparison": "Translates the named mental rating to the threshold on a modified two-die check."
+      },
+      {
+        "division": "I",
+        "source_page": 20,
+        "id": "t.once_action",
+        "comparison": "Action type is named by repetition and slot usage; see the consistency finding for mechanics using the source action class."
+      },
+      {
+        "division": "I",
+        "source_page": 22,
+        "id": "t.incapacitated",
+        "comparison": "A position/state description separates the downed unit from casualty removal."
+      },
+      {
+        "division": "III",
+        "source_page": 145,
+        "id": "t.campaign_absence",
+        "comparison": "A roster flag distinguishes temporary injury absence from a battlefield recovery roll."
+      },
+      {
+        "division": "III",
+        "source_page": 140,
+        "id": "t.standing_score",
+        "comparison": "A side statistic defines its support / market effects."
+      },
+      {
+        "division": "VI",
+        "source_page": 396,
+        "id": "r.current_host",
+        "comparison": "Attachment ties the current effect to one unit and moves on transfer."
+      },
+      {
+        "division": "I",
+        "source_page": 62,
+        "id": "r.item_classification",
+        "comparison": "Accessory eligibility refers to item classes and exceptions."
+      },
+      {
+        "division": "III",
+        "source_page": 201,
+        "id": "r.salvage_balance",
+        "comparison": "Describes the association between a side and its unspent salvage awards."
+      }
+    ],
+    "reference_sections": [
+      {
+        "division": "Front",
+        "source_pages": [
+          1,
+          3
+        ],
+        "disposition": "Cover and contents used for identification only."
+      },
+      {
+        "division": "IX",
+        "source_pages": [
+          434,
+          466,
+          489
+        ],
+        "disposition": "Historical section opening, referenced scaling scenario, and end of historical skills list inspected. Only m.scenario_scale_wall in the three core collections cites this division."
+      },
+      {
+        "division": "X",
+        "source_pages": [
+          490
+        ],
+        "disposition": "Version/change history, with no normalized entry citing this page."
+      }
+    ],
+    "findings": [
+      {
+        "key": "directional_profile_label",
+        "kind": "source_label",
+        "disposition": "resolved",
+        "evidence": "The named light plate profile repeats the source item heading on p67; physical facing and protection already identify this variant.",
+        "recommendation": "Use “lighter directional plates” throughout the check and effect. Retain the distinct mail profile, area and facing rules.",
+        "affected": [
+          {
+            "id": "m.protection_directional_plates",
+            "field": "check",
+            "source_pages": [
+              66,
+              67
+            ]
+          },
+          {
+            "id": "m.protection_directional_plates",
+            "field": "effect",
+            "source_pages": [
+              66,
+              67
+            ]
+          }
+        ]
+      },
+      {
+        "key": "condition_and_casualty",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "Source-specific condition terms occur in behavior prose despite t.incapacitated and t.casualty. Grammatical casualty removal as an active verb works for caused-casualty rewards.",
+        "recommendation": "Use “incapacitated” for the prone condition and “removed as a casualty” for removal. For m.tile_raider_qualified_exit limit the deemed casualty to side morale, without creating an actual casualty.",
+        "affected": [
+          {
+            "id": "m.centre_spot_points",
+            "field": "timing",
+            "source_pages": [
+              374
+            ]
+          },
+          {
+            "id": "m.commercial_junior_reward",
+            "field": "conditions[0]",
+            "source_pages": [
+              293
+            ]
+          },
+          {
+            "id": "m.equipment_participant_income",
+            "field": "conditions[0]",
+            "source_pages": [
+              72
+            ]
+          },
+          {
+            "id": "m.equipment_permanent_dose_command",
+            "field": "effect",
+            "source_pages": [
+              73,
+              79
+            ]
+          },
+          {
+            "id": "m.injury_variant_first_activation",
+            "field": "effect",
+            "source_pages": [
+              121
+            ]
+          },
+          {
+            "id": "m.mission_isolated_senior",
+            "field": "effect",
+            "source_pages": [
+              183
+            ]
+          },
+          {
+            "id": "m.private_centre_counter",
+            "field": "effect",
+            "source_pages": [
+              281
+            ]
+          },
+          {
+            "id": "m.private_place_token",
+            "field": "effect",
+            "source_pages": [
+              274
+            ]
+          },
+          {
+            "id": "m.private_reverse_line",
+            "field": "timing",
+            "source_pages": [
+              279
+            ]
+          },
+          {
+            "id": "m.protected_experience",
+            "field": "effect",
+            "source_pages": [
+              355
+            ]
+          },
+          {
+            "id": "m.protected_income",
+            "field": "effect",
+            "source_pages": [
+              325,
+              355
+            ]
+          },
+          {
+            "id": "m.repair_implant_attributes",
+            "field": "conditions[0]",
+            "source_pages": [
+              48,
+              82,
+              145
+            ]
+          },
+          {
+            "id": "m.rolling_board_experience",
+            "field": "effect",
+            "source_pages": [
+              387
+            ]
+          },
+          {
+            "id": "m.scenario_collect_transport_cargo",
+            "field": "effect",
+            "source_pages": [
+              25,
+              350
+            ]
+          },
+          {
+            "id": "m.scenario_debris_crossing",
+            "field": "effect",
+            "source_pages": [
+              26,
+              370
+            ]
+          },
+          {
+            "id": "m.scenario_retain_casualty",
+            "field": "timing",
+            "source_pages": [
+              25,
+              390
+            ]
+          },
+          {
+            "id": "m.tile_raider_casualty_points",
+            "field": "timing",
+            "source_pages": [
+              20,
+              333
+            ]
+          },
+          {
+            "id": "m.tile_raider_qualified_exit",
+            "field": "effect",
+            "source_pages": [
+              333
+            ]
+          },
+          {
+            "id": "m.transfer_participant_score",
+            "field": "timing",
+            "source_pages": [
+              396
+            ]
+          },
+          {
+            "id": "m.unknown_device_recovery",
+            "field": "timing",
+            "source_pages": [
+              78
+            ]
+          }
+        ]
+      },
+      {
+        "key": "action_class",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "A source action category appears beside its one-slot cost. Cost alone would lose the once-per-activation constraint.",
+        "recommendation": "Use “once-per-activation action” (t.once_action), preserving each action’s existing permission and duration.",
+        "affected": [
+          {
+            "id": "m.card_basic_charge_cost",
+            "field": "effect",
+            "source_pages": [
+              6,
+              427
+            ]
+          },
+          {
+            "id": "m.card_basic_charge_cost",
+            "field": "label",
+            "source_pages": [
+              6,
+              427
+            ]
+          },
+          {
+            "id": "m.companion_feline_power",
+            "field": "effect",
+            "source_pages": [
+              259
+            ]
+          },
+          {
+            "id": "m.conversion_extra_carriage",
+            "field": "effect",
+            "source_pages": [
+              134,
+              135
+            ]
+          },
+          {
+            "id": "m.mission_zone_hazard",
+            "field": "choice",
+            "source_pages": [
+              182
+            ]
+          },
+          {
+            "id": "m.temporary_arms_pickup",
+            "field": "choice",
+            "source_pages": [
+              398
+            ]
+          },
+          {
+            "id": "m.temporary_arms_pickup",
+            "field": "conditions[0]",
+            "source_pages": [
+              398
+            ]
+          },
+          {
+            "id": "m.temporary_arms_pickup",
+            "field": "label",
+            "source_pages": [
+              398
+            ]
+          }
+        ]
+      },
+      {
+        "key": "currency_and_standing",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "Two parallel conventional terms for side resources remain outside the concordance. The fixture quantities and threshold amounts do not require them.",
+        "recommendation": "Use “currency” (t.currency) and “standing” (t.standing_score).",
+        "affected": [
+          {
+            "id": "m.border_result",
+            "field": "exceptions[0]",
+            "source_pages": [
+              340
+            ]
+          },
+          {
+            "id": "m.contact_roster_profiles",
+            "field": "choice",
+            "source_pages": [
+              134,
+              135
+            ]
+          },
+          {
+            "id": "m.event_example_roster",
+            "field": "effect",
+            "source_pages": [
+              324
+            ]
+          },
+          {
+            "id": "m.event_top_tie",
+            "field": "effect",
+            "source_pages": [
+              320,
+              323
+            ]
+          },
+          {
+            "id": "m.flexible_roster_death_bounty",
+            "field": "effect",
+            "source_pages": [
+              110
+            ]
+          },
+          {
+            "id": "m.flexible_roster_origin",
+            "field": "choice",
+            "source_pages": [
+              111
+            ]
+          },
+          {
+            "id": "m.private_induce_exit",
+            "field": "effect",
+            "source_pages": [
+              281
+            ]
+          },
+          {
+            "id": "m.ranked_roster_founding_prices",
+            "field": "effect",
+            "source_pages": [
+              122,
+              124
+            ]
+          },
+          {
+            "id": "m.ritual_roster_contract",
+            "field": "effect",
+            "source_pages": [
+              126
+            ]
+          },
+          {
+            "id": "m.ritual_roster_replacement",
+            "field": "effect",
+            "source_pages": [
+              128
+            ]
+          },
+          {
+            "id": "m.ritual_roster_standalone",
+            "field": "choice",
+            "source_pages": [
+              128
+            ]
+          },
+          {
+            "id": "m.roster_standard_a_profiles",
+            "field": "effect",
+            "source_pages": [
+              97
+            ]
+          },
+          {
+            "id": "m.roster_standard_b_profiles",
+            "field": "effect",
+            "source_pages": [
+              99
+            ]
+          },
+          {
+            "id": "m.roster_standard_c_profiles",
+            "field": "effect",
+            "source_pages": [
+              101
+            ]
+          },
+          {
+            "id": "m.roster_standard_d_profiles",
+            "field": "effect",
+            "source_pages": [
+              103
+            ]
+          },
+          {
+            "id": "m.roster_standard_e_profiles",
+            "field": "effect",
+            "source_pages": [
+              105
+            ]
+          },
+          {
+            "id": "m.roster_standard_f_profiles",
+            "field": "effect",
+            "source_pages": [
+              107
+            ]
+          },
+          {
+            "id": "m.status_item_hire_discount",
+            "field": "check",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_income",
+            "field": "effect",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_quality_weapon",
+            "field": "check",
+            "source_pages": [
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "key": "campaign_absence",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "Five fields use a phrase that also refers to the in-battle recovery sequence.",
+        "recommendation": "Use “on injury absence” or “marked absent for injury” for the between-battle roster condition. For m.field_converted_profile the unit instead stands up during the recovery step.",
+        "affected": [
+          {
+            "id": "m.enterprise_duty_access",
+            "field": "exceptions[0]",
+            "source_pages": [
+              175,
+              176
+            ]
+          },
+          {
+            "id": "m.exit_setup",
+            "field": "choice",
+            "source_pages": [
+              404
+            ]
+          },
+          {
+            "id": "m.field_converted_profile",
+            "field": "effect",
+            "source_pages": [
+              310
+            ]
+          },
+          {
+            "id": "m.status_item_income",
+            "field": "conditions[0]",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.support_early_recovery",
+            "field": "effect",
+            "source_pages": [
+              247
+            ]
+          },
+          {
+            "id": "m.variant_headgear_recovery",
+            "field": "effect",
+            "source_pages": [
+              69
+            ]
+          }
+        ]
+      },
+      {
+        "key": "command_stat",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "These two p83 fields name the source leadership characteristic; ordinary leadership of a group elsewhere is a different usage.",
+        "recommendation": "Use “command” (t.command) for the rated attribute.",
+        "affected": [
+          {
+            "id": "m.status_item_finished_weapon",
+            "field": "effect",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_finished_weapon",
+            "field": "label",
+            "source_pages": [
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "key": "panic_test",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "The p78 device effect and p314 event timing use a source check label instead of the panic terminology.",
+        "recommendation": "Use “panic check”. Coordinate the machine value nerve_test with the executable event consumer if it is renamed.",
+        "affected": [
+          {
+            "id": "m.field_event_dread",
+            "field": "parameters.transitions[0].window",
+            "source_pages": [
+              314
+            ]
+          },
+          {
+            "id": "m.unknown_device_morale",
+            "field": "check",
+            "source_pages": [
+              78
+            ]
+          }
+        ]
+      },
+      {
+        "key": "reload_trait",
+        "kind": "glossary",
+        "disposition": "revise",
+        "evidence": "A source trait name accompanies descriptions of the reload restriction.",
+        "recommendation": "Name the property by the ordinary inability to reload; keep the cache and card overrides scoped to that restriction.",
+        "affected": [
+          {
+            "id": "m.card_prepared_supplies",
+            "field": "effect",
+            "source_pages": [
+              422
+            ]
+          },
+          {
+            "id": "m.status_item_marker_shot",
+            "field": "effect",
+            "source_pages": [
+              55,
+              84
+            ]
+          },
+          {
+            "id": "m.supply_cache_use",
+            "field": "choice",
+            "source_pages": [
+              70,
+              88,
+              328
+            ]
+          }
+        ]
+      },
+      {
+        "key": "distinctive_clauses",
+        "kind": "phrase_overlap",
+        "disposition": "revise",
+        "evidence": "These word sequences preserve a specific unusual predicate or resemble the source’s sentence construction even though no long run occurs.",
+        "recommendation": "Rewrite using the corresponding neutral predicates: a surviving unit which suffered fall damage; a failed activation defers retry until its new bearer’s next battle; escape through the far edge before ten attacker recoveries; a released detainee remains a targetable unit without readiness.",
+        "affected": [
+          {
+            "id": "m.cargo_standing",
+            "field": "effect",
+            "source_pages": [
+              351
+            ]
+          },
+          {
+            "id": "m.equipment_limit_nearby_actions",
+            "field": "exceptions[0]",
+            "source_pages": [
+              24,
+              74
+            ]
+          },
+          {
+            "id": "m.private_hazard_once",
+            "field": "conditions[1]",
+            "source_pages": [
+              279
+            ]
+          },
+          {
+            "id": "m.timed_release_flight",
+            "field": "effect",
+            "source_pages": [
+              383
+            ]
+          }
+        ]
+      },
+      {
+        "key": "paired_casualty_phrase",
+        "kind": "phrase_overlap",
+        "disposition": "revise",
+        "evidence": "Private placement objective on p274 shares a consecutive pair of source injury labels.",
+        "recommendation": "Use “At closure, check whether that opponent avoided both incapacitation and casualty removal during the battle.” Keep the unresolved relationship between the bonus and a successful placement in exceptions.",
+        "affected": [
+          {
+            "id": "m.private_place_token",
+            "field": "effect",
+            "source_pages": [
+              274
+            ]
+          }
+        ]
+      },
+      {
+        "key": "changed_during_review",
+        "kind": "remediated_during_review",
+        "disposition": "resolved",
+        "evidence": "Earlier snapshot included source titles/pinned/intelligence or longer source syntax in the listed fields. The audited snapshot replaced those terms/syntax. The separate currency finding still applies to the discount field.",
+        "recommendation": "No additional change for the superseded wording.",
+        "affected": [
+          {
+            "id": "m.container_open_access",
+            "field": "check",
+            "source_pages": [
+              21,
+              328,
+              336
+            ]
+          },
+          {
+            "id": "m.equipment_draw_identify",
+            "field": "check",
+            "source_pages": [
+              70
+            ]
+          },
+          {
+            "id": "m.equipment_mobile_token_autonomous_move",
+            "field": "check",
+            "source_pages": [
+              71
+            ]
+          },
+          {
+            "id": "m.injury_persistent_roll",
+            "field": "timing",
+            "source_pages": [
+              48,
+              145,
+              171,
+              206
+            ]
+          },
+          {
+            "id": "m.status_item_access",
+            "field": "choice",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_hire_discount",
+            "field": "check",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_sale",
+            "field": "check",
+            "source_pages": [
+              83
+            ]
+          },
+          {
+            "id": "m.status_item_support_marker",
+            "field": "conditions[0]",
+            "source_pages": [
+              84
+            ]
+          },
+          {
+            "id": "m.unknown_device_advancement",
+            "field": "check",
+            "source_pages": [
+              78
+            ]
+          },
+          {
+            "id": "m.unknown_device_assignment",
+            "field": "check",
+            "source_pages": [
+              78
+            ]
+          }
+        ]
+      }
+    ],
+    "phrase_match_dispositions": [
+      {
+        "id": "m.transfer_initial_host",
+        "field": "timing",
+        "match_page": 425,
+        "tokens": 7,
+        "rule_pages": [
+          10,
+          396
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.timed_release_flight",
+        "field": "effect",
+        "match_page": 383,
+        "tokens": 7,
+        "rule_pages": [
+          383
+        ],
+        "disposition": "see_distinctive_clauses"
+      },
+      {
+        "id": "m.three_site_crews",
+        "field": "effect",
+        "match_page": 367,
+        "tokens": 7,
+        "rule_pages": [
+          326,
+          367
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.territory_composure_retry",
+        "field": "effect",
+        "match_page": 421,
+        "tokens": 7,
+        "rule_pages": [
+          156
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.territory_arrival_point",
+        "field": "timing",
+        "match_page": 344,
+        "tokens": 7,
+        "rule_pages": [
+          158
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.terrain_mobile_lift",
+        "field": "effect",
+        "match_page": 36,
+        "tokens": 7,
+        "rule_pages": [
+          23,
+          32,
+          36
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.temporary_arms_setup",
+        "field": "choice",
+        "match_page": 395,
+        "tokens": 7,
+        "rule_pages": [
+          325,
+          327,
+          394,
+          398
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.skill_reduce_injury_pool",
+        "field": "timing",
+        "match_page": 92,
+        "tokens": 7,
+        "rule_pages": [
+          47,
+          92
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.single_scout_cards",
+        "field": "choice",
+        "match_page": 395,
+        "tokens": 7,
+        "rule_pages": [
+          401
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.side_morale_test",
+        "field": "timing",
+        "match_page": 363,
+        "tokens": 7,
+        "rule_pages": [
+          19,
+          49
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scenario_convert_bystander",
+        "field": "effect",
+        "match_page": 267,
+        "tokens": 7,
+        "rule_pages": [
+          25,
+          380
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scarcity_holding_save_floor",
+        "field": "effect",
+        "match_page": 218,
+        "tokens": 7,
+        "rule_pages": [
+          217
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scarcity_event_temporary_hires",
+        "field": "effect",
+        "match_page": 218,
+        "tokens": 7,
+        "rule_pages": [
+          218
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scarcity_event_replace_holding",
+        "field": "timing",
+        "match_page": 219,
+        "tokens": 7,
+        "rule_pages": [
+          212,
+          213,
+          219
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scarcity_event_empty_rations",
+        "field": "timing",
+        "match_page": 217,
+        "tokens": 7,
+        "rule_pages": [
+          219
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.scarcity_event_classification_relief",
+        "field": "timing",
+        "match_page": 219,
+        "tokens": 7,
+        "rule_pages": [
+          119,
+          122,
+          125,
+          220
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.rolling_board_advance",
+        "field": "exceptions[0]",
+        "match_page": 386,
+        "tokens": 7,
+        "rule_pages": [
+          48,
+          145,
+          386
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.reserve_deploy",
+        "field": "check",
+        "match_page": 297,
+        "tokens": 7,
+        "rule_pages": [
+          327
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.relic_card_gate",
+        "field": "effect",
+        "match_page": 483,
+        "tokens": 7,
+        "rule_pages": [
+          328,
+          334,
+          341,
+          343
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.private_protect_junior",
+        "field": "effect",
+        "match_page": 276,
+        "tokens": 7,
+        "rule_pages": [
+          276
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.private_place_token",
+        "field": "effect",
+        "match_page": 417,
+        "tokens": 7,
+        "rule_pages": [
+          274
+        ],
+        "disposition": "see_condition_and_casualty"
+      },
+      {
+        "id": "m.private_hazard_once",
+        "field": "conditions[1]",
+        "match_page": 279,
+        "tokens": 7,
+        "rule_pages": [
+          279
+        ],
+        "disposition": "see_distinctive_clauses"
+      },
+      {
+        "id": "m.patrol_move",
+        "field": "effect",
+        "match_page": 481,
+        "tokens": 7,
+        "rule_pages": [
+          327
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.mission_isolated_senior",
+        "field": "effect",
+        "match_page": 88,
+        "tokens": 7,
+        "rule_pages": [
+          183
+        ],
+        "disposition": "see_condition_and_casualty"
+      },
+      {
+        "id": "m.mission_extract_reversal",
+        "field": "effect",
+        "match_page": 88,
+        "tokens": 7,
+        "rule_pages": [
+          186
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.injured_search_exit",
+        "field": "conditions[0]",
+        "match_page": 356,
+        "tokens": 7,
+        "rule_pages": [
+          356,
+          357
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.holdout_result",
+        "field": "effect",
+        "match_page": 369,
+        "tokens": 7,
+        "rule_pages": [
+          344
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.flight_checks",
+        "field": "timing",
+        "match_page": 49,
+        "tokens": 7,
+        "rule_pages": [
+          19,
+          20,
+          49
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.final_transport_transfer",
+        "field": "effect",
+        "match_page": 402,
+        "tokens": 7,
+        "rule_pages": [
+          402
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.final_transport_round",
+        "field": "check",
+        "match_page": 347,
+        "tokens": 7,
+        "rule_pages": [
+          7,
+          22,
+          402
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.equipment_limit_nearby_actions",
+        "field": "exceptions[0]",
+        "match_page": 78,
+        "tokens": 7,
+        "rule_pages": [
+          24,
+          74
+        ],
+        "disposition": "see_distinctive_clauses"
+      },
+      {
+        "id": "m.equipment_access_bonus",
+        "field": "timing",
+        "match_page": 76,
+        "tokens": 7,
+        "rule_pages": [
+          76
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.equipment_access_bonus",
+        "field": "effect",
+        "match_page": 328,
+        "tokens": 7,
+        "rule_pages": [
+          76
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.edge_test",
+        "field": "check",
+        "match_page": 29,
+        "tokens": 7,
+        "rule_pages": [
+          29
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.course_hidden_turn",
+        "field": "effect",
+        "match_page": 25,
+        "tokens": 7,
+        "rule_pages": [
+          361
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.consumable_move_hit_target",
+        "field": "check",
+        "match_page": 328,
+        "tokens": 7,
+        "rule_pages": [
+          80
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.conflict_item_change",
+        "field": "effect",
+        "match_page": 121,
+        "tokens": 7,
+        "rule_pages": [
+          64,
+          203
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.compulsory_activation",
+        "field": "check",
+        "match_page": 256,
+        "tokens": 7,
+        "rule_pages": [
+          47,
+          48,
+          391
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.commercial_reward_die",
+        "field": "check",
+        "match_page": 287,
+        "tokens": 7,
+        "rule_pages": [
+          287
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.commercial_junior_reward",
+        "field": "conditions[0]",
+        "match_page": 391,
+        "tokens": 7,
+        "rule_pages": [
+          293
+        ],
+        "disposition": "see_condition_and_casualty"
+      },
+      {
+        "id": "m.collapse_setup",
+        "field": "effect",
+        "match_page": 395,
+        "tokens": 7,
+        "rule_pages": [
+          400
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.charge_in",
+        "field": "effect",
+        "match_page": 21,
+        "tokens": 7,
+        "rule_pages": [
+          21,
+          27
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.centre_spot_deploy",
+        "field": "effect",
+        "match_page": 345,
+        "tokens": 7,
+        "rule_pages": [
+          374
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.cargo_standing",
+        "field": "effect",
+        "match_page": 351,
+        "tokens": 7,
+        "rule_pages": [
+          351
+        ],
+        "disposition": "see_distinctive_clauses"
+      },
+      {
+        "id": "m.card_restricted_accuracy",
+        "field": "effect",
+        "match_page": 421,
+        "tokens": 7,
+        "rule_pages": [
+          22,
+          426
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_ranged_hit_free_move",
+        "field": "timing",
+        "match_page": 487,
+        "tokens": 7,
+        "rule_pages": [
+          427
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_proximate_incapacitated_removal",
+        "field": "timing",
+        "match_page": 430,
+        "tokens": 7,
+        "rule_pages": [
+          430
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_forced_advance_and_retry",
+        "field": "effect",
+        "match_page": 426,
+        "tokens": 7,
+        "rule_pages": [
+          426
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_disable_contact_item",
+        "field": "timing",
+        "match_page": 431,
+        "tokens": 7,
+        "rule_pages": [
+          431
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_contact_deflection_penetration",
+        "field": "effect",
+        "match_page": 430,
+        "tokens": 7,
+        "rule_pages": [
+          430
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_contact_critical_damage",
+        "field": "timing",
+        "match_page": 146,
+        "tokens": 7,
+        "rule_pages": [
+          88,
+          427
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_commander_composure",
+        "field": "check",
+        "match_page": 419,
+        "tokens": 7,
+        "rule_pages": [
+          7,
+          426
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_cancel_burning_hit",
+        "field": "timing",
+        "match_page": 431,
+        "tokens": 7,
+        "rule_pages": [
+          431
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.card_basic_charge_cost",
+        "field": "timing",
+        "match_page": 146,
+        "tokens": 7,
+        "rule_pages": [
+          6,
+          427
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.auxiliary_trait_immunity",
+        "field": "timing",
+        "match_page": 72,
+        "tokens": 7,
+        "rule_pages": [
+          254
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      },
+      {
+        "id": "m.ability_block_activation",
+        "field": "effect",
+        "match_page": 76,
+        "tokens": 7,
+        "rule_pages": [
+          53
+        ],
+        "disposition": "retain_generic_timing_spatial_or_procedural_expression"
+      }
+    ],
+    "accepted_vocabulary": [
+      {
+        "terms": [
+          "engaged",
+          "captive",
+          "injury dice"
+        ],
+        "reason": "Ordinary state or relationship vocabulary; engagement and injury die are also canonical terms. A captive can be referenced in battle or on the campaign roster."
+      },
+      {
+        "terms": [
+          "primary skill",
+          "secondary skill",
+          "ready marker"
+        ],
+        "reason": "Generic access tiers and a physical readiness marker convey distinct mechanics. Avoid treating every shared English term as a proprietary label."
+      },
+      {
+        "terms": [
+          "plentiful"
+        ],
+        "reason": "The adjective describes an abundance event in prose. Linked profile keys are machine identifiers; any naming migration needs coordinated lookup updates."
+      }
+    ],
+    "limitations": [
+      "The dictionary is finite. An unlisted name or a paraphrase with different word order may escape literal matching. Manual style review is stratified, not an individual human reading of every full entry.",
+      "Source wording in the provenance, concordance, locators and source-side of the review interface was intentionally outside the neutral-entry verdict. Executable modules and fixtures were outside this editorial pass.",
+      "The phrase count reports one longest span per matching field, across consecutive tokens. It is not a claim of uniqueness or a legal classification."
+    ],
+    "canonical_changes_by_reviewer": false
+  },
+  "behavior_review": {
+    "review_scope": "Independent cross-family behavior checks using current registry outputs, original PDF source and exact encounter manifest lookup.",
+    "summary": {
+      "integration_failure": 6,
+      "pass": 3,
+      "unimplemented_prerequisite": 1,
+      "cross_reference_gap": 1
+    },
+    "findings": [
+      {
+        "id": "B01",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.roster_b_founding_prices",
+          "m.market_list_225",
+          "m.market_template_precedence"
+        ],
+        "printed_and_pdf_pages": [
+          100,
+          151,
+          211,
+          225
+        ],
+        "source_check": "Page 100 lists this sidearm for 5 on roster B. Page 225 lists the general offer at 10 and explicitly gives the roster list precedence. The same order determines the item value on the unit record on pages 151 and 211.",
+        "expected": "The roster offer wins, and its profile value is 5.",
+        "inputs": {
+          "roster": {
+            "category": "sidearm",
+            "item_id": "burst",
+            "funds": 12
+          },
+          "market_row": 12,
+          "composition": "pass offer and market quote unmodified"
+        },
+        "observed": {
+          "roster_row": {
+            "item_id": "burst",
+            "rule": "m.profile_catalogue_burst",
+            "credits": 5,
+            "source_row": 9,
+            "weapon_slots": 1
+          },
+          "market_row": {
+            "price": 10,
+            "class": "common",
+            "score": null,
+            "row": 12,
+            "item": "automatic_sidearm",
+            "category": "sidearm",
+            "profile": "m.profile_catalogue_burst",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          "precedence": {
+            "listing": {
+              "item_id": "burst",
+              "rule": "m.profile_catalogue_burst",
+              "credits": 5,
+              "source_row": 9,
+              "weapon_slots": 1
+            },
+            "unit_card_item_value": 5
+          }
+        },
+        "disposition": "Read the published credits field on a founding offer or standardize one numeric price field at quotation. Add a regression that passes native objects through precedence."
+      },
+      {
+        "id": "B02",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.market_list_228",
+          "m.market_template_precedence"
+        ],
+        "printed_and_pdf_pages": [
+          151,
+          225,
+          228
+        ],
+        "source_check": "Page 228 sets the premium to 125% rounded up to the next multiple of five, and prices the separate random-cost offering at ten times two dice.",
+        "expected": "The market quotation and the profile value are both 15 when no founding-list entry exists.",
+        "inputs": {
+          "row": 43,
+          "base_price": 11
+        },
+        "observed": {
+          "quotation": {
+            "price": "base_times_1_25_round_up_to_5",
+            "class": "rare",
+            "score": 10,
+            "row": 43,
+            "item": "precision_upgrade",
+            "category": "status",
+            "quoted_price": 15,
+            "effective_score": 10
+          },
+          "precedence": {
+            "listing": {
+              "price": "base_times_1_25_round_up_to_5",
+              "class": "rare",
+              "score": 10,
+              "row": 43,
+              "item": "precision_upgrade",
+              "category": "status",
+              "quoted_price": 15,
+              "effective_score": 10
+            },
+            "unit_card_item_value": 15
+          }
+        },
+        "disposition": "Distinguish the calculation descriptor from the resolved quote; valuation must consume the numeric quotation."
+      },
+      {
+        "id": "B03",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.market_list_228",
+          "m.market_template_precedence"
+        ],
+        "printed_and_pdf_pages": [
+          151,
+          225,
+          228
+        ],
+        "source_check": "Page 228 sets the premium to 125% rounded up to the next multiple of five, and prices the separate random-cost offering at ten times two dice.",
+        "expected": "The market quotation and the profile value are both 70 when no founding-list entry exists.",
+        "inputs": {
+          "row": 44,
+          "faces": [
+            2,
+            5
+          ]
+        },
+        "observed": {
+          "quotation": {
+            "price": "2d6_times_10",
+            "class": "rare",
+            "score": 12,
+            "row": 44,
+            "item": "ornamental_vessel",
+            "category": "status",
+            "quoted_price": 70,
+            "effective_score": 12
+          },
+          "precedence": {
+            "listing": {
+              "price": "2d6_times_10",
+              "class": "rare",
+              "score": 12,
+              "row": 44,
+              "item": "ornamental_vessel",
+              "category": "status",
+              "quoted_price": 70,
+              "effective_score": 12
+            },
+            "unit_card_item_value": 70
+          }
+        },
+        "disposition": "Distinguish the calculation descriptor from the resolved quote; valuation must consume the numeric quotation."
+      },
+      {
+        "id": "B04",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.asset_scenario_table"
+        ],
+        "printed_and_pdf_pages": [
+          147,
+          330,
+          337
+        ],
+        "source_check": "The printed 6–7 band names one open-board encounter and one walled-board encounter. Both have independent manifests. The encounter CLI looks up its argument by exact manifest ID.",
+        "expected": {
+          "open": "scenario.open_presence",
+          "walled": "scenario.ranked_departures"
+        },
+        "inputs": {
+          "faces": [
+            3,
+            3
+          ],
+          "holdings": [
+            1,
+            2
+          ]
+        },
+        "observed": {
+          "table_result": {
+            "total": 6,
+            "chooser": null,
+            "open": "m.presence_setup",
+            "walled": "m.tile_ranked_setup"
+          },
+          "direct_manifest_lookup": [
+            false,
+            false
+          ]
+        },
+        "disposition": "The table selects the correct games. Return their manifest IDs alongside any setup-member IDs."
+      },
+      {
+        "id": "B05",
+        "status": "pass",
+        "rule_ids": [
+          "m.enterprise_encounter_table"
+        ],
+        "printed_and_pdf_pages": [
+          173,
+          333,
+          339
+        ],
+        "source_check": "The printed 6–7 band names one open-board encounter and one walled-board encounter. Both have independent manifests. The encounter CLI looks up its argument by exact manifest ID.",
+        "expected": {
+          "open": "scenario.open_ambush",
+          "walled": "scenario.variable_objective"
+        },
+        "inputs": {
+          "faces": [
+            3,
+            3
+          ],
+          "enterprises": [
+            1,
+            2
+          ]
+        },
+        "observed": {
+          "table_result": {
+            "total": 6,
+            "open": "scenario.open_ambush",
+            "walled": "scenario.variable_objective",
+            "chooser": null
+          },
+          "direct_manifest_lookup": [
+            true,
+            true
+          ]
+        },
+        "disposition": "Both returned IDs resolve directly to their intended manifests."
+      },
+      {
+        "id": "B06",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.conflict_battle_roles",
+          "m.conflict_encounter_table"
+        ],
+        "printed_and_pdf_pages": [
+          208,
+          372,
+          374
+        ],
+        "source_check": "On page 208 equal permanent allegiances require a roll-off. The roll-off winner represents their permanent faction. At total 6 the representative of the leading faction chooses between two encounters.",
+        "expected": {
+          "options": [
+            "scenario.quick_raid",
+            "scenario.witnessed_removal"
+          ],
+          "choosing_side": 0
+        },
+        "inputs": {
+          "permanent": [
+            "two",
+            "two"
+          ],
+          "rolloff": [
+            [
+              1,
+              4
+            ]
+          ],
+          "leading": "one",
+          "dice": [
+            3,
+            3
+          ]
+        },
+        "observed": {
+          "role_result": {
+            "battle_roles": [
+              "one",
+              "two"
+            ]
+          },
+          "table_result": {
+            "options": [
+              "quick_raid",
+              "witnessed_removal"
+            ],
+            "choosing_side": 0
+          },
+          "direct_manifest_lookup": [
+            false,
+            false
+          ]
+        },
+        "disposition": "The roles, chooser and outcomes are correct. Normalize the two published manifest IDs for direct lookups."
+      },
+      {
+        "id": "B07",
+        "status": "integration_failure",
+        "rule_ids": [
+          "m.conflict_four_factions",
+          "m.conflict_encounter_table"
+        ],
+        "printed_and_pdf_pages": [
+          208,
+          223
+        ],
+        "source_check": "Page 223 gives ordinary weekly effects to one permanent alignment but awards scenario selection to whichever of the four factions won the most games. Page 208 supplies the scenario bands.",
+        "expected": {
+          "options": [
+            "any"
+          ],
+          "choosing_side": 0
+        },
+        "inputs": {
+          "weekly_wins": {
+            "f1": 1,
+            "f2": 2,
+            "f3": 4,
+            "f4": 0
+          },
+          "factions_in_battle": [
+            "f3",
+            "f1"
+          ],
+          "dice": [
+            1,
+            1
+          ]
+        },
+        "observed": {
+          "weekly": {
+            "scenario_choice_faction": "f3"
+          },
+          "table_result": {
+            "exception": "ValueError",
+            "message": "Supply distinct battle roles, the current leading faction and two dice"
+          }
+        },
+        "disposition": "Support a chooser override or a four-faction wrapper. The example includes a unique weekly winner present in the battle so it requires no ruling on ties or absent winning factions."
+      },
+      {
+        "id": "B08",
+        "status": "unimplemented_prerequisite",
+        "rule_ids": [
+          "m.roster_standard_a_profiles",
+          "m.roster_a_founding_prices",
+          "m.roster_slot_budget"
+        ],
+        "printed_and_pdf_pages": [
+          96,
+          97,
+          98
+        ],
+        "source_check": "Page 97 allows the trainee role a sidearm but imposes a per-item recruitment maximum of 20 until the first campaign advancement. The page 98 sidearm in this example costs 75.",
+        "expected": "Quotation may return 75; equipping an unadvanced trainee with this item must fail. A purchase procedure can return a separate eligibility result.",
+        "inputs": {
+          "role": "trainee",
+          "category": "sidearm",
+          "item_id": "burning",
+          "funds": 100,
+          "advancements": 0
+        },
+        "observed": {
+          "profile_has_cost_cap": false,
+          "listing": {
+            "offer": {
+              "item_id": "burning",
+              "rule": "m.profile_catalogue_burning",
+              "credits": 75,
+              "source_row": 14,
+              "weapon_slots": 1
+            },
+            "permitted_by_listing": true,
+            "reasons": [],
+            "remaining_funds": 25
+          },
+          "slot_check": {
+            "used": 1,
+            "legal": true
+          }
+        },
+        "disposition": "The canonical prose includes the rule; the listing query intentionally checks listing-level restrictions only. Expose the role cap in structured data and a composed eligibility check so a positive quote cannot be mistaken for permission to equip."
+      },
+      {
+        "id": "B09",
+        "status": "pass",
+        "rule_ids": [
+          "m.profile_catalogue_throw_flash",
+          "m.profile_throw_range"
+        ],
+        "printed_and_pdf_pages": [
+          9,
+          43,
+          63
+        ],
+        "source_check": "The p63 row has long range three times the bearer’s strength, a five-inch circular marker, an ammunition target of five and no damage rating. Pages 9 and 43 permit a target at the long limit and prohibit an ordinary hit beyond it.",
+        "expected": {
+          "at_nine": "long",
+          "beyond_nine": null,
+          "area_diameter_inches": 5,
+          "damage": null
+        },
+        "inputs": {
+          "strength": 3,
+          "tested_inches": [
+            9,
+            9.01
+          ]
+        },
+        "observed": {
+          "at_nine": "long",
+          "beyond_nine": null,
+          "area_diameter_inches": 5,
+          "damage": null,
+          "ammunition": 5
+        },
+        "disposition": "Range and nullable profile fields are preserved; the profile query correctly delegates attack effects."
+      },
+      {
+        "id": "B10",
+        "status": "pass",
+        "rule_ids": [
+          "m.market_cross_access",
+          "m.market_two_channel_rare"
+        ],
+        "printed_and_pdf_pages": [
+          163,
+          175,
+          176,
+          177
+        ],
+        "source_check": "The ordinary-alignment officer needs the reasoning check for access to the secondary market. Page 177 then applies commander +2, one deputy +1, one full ten standing +1, and the secondary-market penalty of one for rare goods.",
+        "expected": {
+          "access": true,
+          "availability": 9,
+          "item_available": true
+        },
+        "inputs": {
+          "rating": 7,
+          "access_dice": [
+            3,
+            4
+          ],
+          "rare_dice": [
+            3,
+            3
+          ],
+          "standing": 12,
+          "commander": true,
+          "deputies": 1,
+          "target": 9
+        },
+        "observed": {
+          "access": {
+            "access": true,
+            "check": "t.reasoning"
+          },
+          "rare": {
+            "search_permitted": true,
+            "availability": 9,
+            "item_available": true
+          }
+        },
+        "disposition": "Both threshold-equality cases pass. The visit and rare-goods roll remain distinct."
+      },
+      {
+        "id": "B11",
+        "status": "cross_reference_gap",
+        "rule_ids": [
+          "m.roster_b_founding_prices",
+          "m.market_list_225",
+          "m.profile_catalogue_burst"
+        ],
+        "printed_and_pdf_pages": [
+          55,
+          100,
+          225
+        ],
+        "source_check": "Page 100 roster B, page 225 general offer 12 and the p55 profile all describe the same base equipment, despite its different prices. Page 225 also sells separate ammunition for that host.",
+        "expected": "Both offers should identify the same profile and its included base mode; additional ammunition should link to a host and the unlocked mode.",
+        "inputs": {
+          "founding": {
+            "category": "sidearm",
+            "item_id": "burst"
+          },
+          "market_row": 12,
+          "mode": "standard",
+          "distance_inches": 4
+        },
+        "observed": {
+          "founding_profile": "m.profile_catalogue_burst",
+          "founding_item": "burst",
+          "market_item": "automatic_sidearm",
+          "market_profile_ref": null,
+          "profile_band": "short",
+          "profile_accuracy": 1
+        },
+        "disposition": "The founding-to-profile route works. Add a canonical equipment/profile identifier and mode or host link to the market row instead of relying on human reconciliation of two alias vocabularies."
+      }
+    ]
+  },
+  "follow_up": {
+    "language_review": {
+      "disposition": "corrected",
+      "changed_rule_ids": [
+        "m.border_result",
+        "m.card_basic_charge_cost",
+        "m.card_prepared_supplies",
+        "m.cargo_standing",
+        "m.centre_spot_points",
+        "m.commercial_junior_reward",
+        "m.companion_feline_power",
+        "m.contact_roster_profiles",
+        "m.conversion_extra_carriage",
+        "m.enterprise_duty_access",
+        "m.equipment_limit_nearby_actions",
+        "m.equipment_participant_income",
+        "m.equipment_permanent_dose_command",
+        "m.event_example_roster",
+        "m.event_top_tie",
+        "m.exit_setup",
+        "m.field_converted_profile",
+        "m.field_event_dread",
+        "m.flexible_roster_death_bounty",
+        "m.flexible_roster_origin",
+        "m.injury_variant_first_activation",
+        "m.mission_isolated_senior",
+        "m.mission_zone_hazard",
+        "m.private_centre_counter",
+        "m.private_hazard_once",
+        "m.private_induce_exit",
+        "m.private_place_token",
+        "m.private_reverse_line",
+        "m.protected_experience",
+        "m.protected_income",
+        "m.ranked_roster_founding_prices",
+        "m.repair_implant_attributes",
+        "m.ritual_roster_contract",
+        "m.ritual_roster_replacement",
+        "m.ritual_roster_standalone",
+        "m.rolling_board_experience",
+        "m.roster_standard_a_profiles",
+        "m.roster_standard_b_profiles",
+        "m.roster_standard_c_profiles",
+        "m.roster_standard_d_profiles",
+        "m.roster_standard_e_profiles",
+        "m.roster_standard_f_profiles",
+        "m.scenario_collect_transport_cargo",
+        "m.scenario_debris_crossing",
+        "m.scenario_retain_casualty",
+        "m.status_item_finished_weapon",
+        "m.status_item_hire_discount",
+        "m.status_item_income",
+        "m.status_item_marker_shot",
+        "m.status_item_quality_weapon",
+        "m.supply_cache_use",
+        "m.support_early_recovery",
+        "m.temporary_arms_pickup",
+        "m.tile_raider_casualty_points",
+        "m.tile_raider_qualified_exit",
+        "m.timed_release_flight",
+        "m.transfer_participant_score",
+        "m.unknown_device_morale",
+        "m.unknown_device_recovery",
+        "m.variant_headgear_recovery"
+      ],
+      "note": "Sixty English and parameter records were reconciled against the glossary. The event handler accepts prior input names. Its four revised input windows have separate examples."
+    },
+    "behavior_review": {
+      "B01": "fixed_founding_offer_input",
+      "B02": "fixed_variable_quote_input",
+      "B03": "fixed_variable_quote_input",
+      "B04": "fixed_and_replayed",
+      "B05": "passed_at_review",
+      "B06": "fixed_and_replayed",
+      "B07": "fixed_and_replayed",
+      "B08": "fixed_and_replayed",
+      "B09": "passed_at_review",
+      "B10": "passed_at_review",
+      "B11": "linked_offer_profile_and_modes"
+    },
+    "scope_review": "Completed ranges now use the review_note column. Both group selection defects have been corrected."
+  },
+  "behavior_retest": {
+    "B04": {
+      "selector_results": [
+        [
+          "scenario.opposed_markers",
+          340
+        ],
+        [
+          "scenario.variable_objective",
+          333
+        ],
+        [
+          "scenario.open_presence",
+          337
+        ],
+        [
+          "scenario.ranked_departures",
+          330
+        ],
+        [
+          "scenario.structure_destruction",
+          341
+        ],
+        [
+          "scenario.defended_marker",
+          334
+        ],
+        [
+          "scenario.quick_raid",
+          374
+        ],
+        [
+          "scenario.witnessed_removal",
+          373
+        ],
+        [
+          "scenario.witnessed_removal",
+          373
+        ],
+        [
+          "scenario.quick_raid",
+          374
+        ],
+        [
+          "scenario.area_clearance",
+          376
+        ],
+        [
+          "scenario.bystander_collection",
+          378
+        ],
+        [
+          "scenario.recruitment_contest",
+          380
+        ],
+        [
+          "scenario.supply_search",
+          382
+        ],
+        [
+          "scenario.timed_release",
+          383
+        ],
+        [
+          "scenario.landmark_control",
+          385
+        ],
+        [
+          "scenario.corridor_pursuit",
+          386
+        ],
+        [
+          "scenario.breach_creation",
+          388
+        ],
+        [
+          "scenario.offering_contest",
+          390
+        ],
+        [
+          "scenario.close_engagement",
+          391
+        ],
+        [
+          "scenario.surrounded_groups",
+          395
+        ],
+        [
+          "scenario.transferred_host",
+          396
+        ],
+        [
+          "scenario.lowest_cost_crew",
+          398
+        ],
+        [
+          "scenario.structure_collapse",
+          400
+        ],
+        [
+          "scenario.advance_units",
+          401
+        ],
+        [
+          "scenario.terminal_evacuation",
+          402
+        ]
+      ]
+    },
+    "B06": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 0
+    },
+    "B07": {
+      "weekly": {
+        "scenario_choice_faction": "f3"
+      },
+      "ordinary": {
+        "options": [
+          "any"
+        ],
+        "choosing_side": 0
+      },
+      "event": {
+        "adjusted_total": 6,
+        "options": [
+          "scenario.quick_raid",
+          "scenario.witnessed_removal"
+        ],
+        "choosing_side": 1
+      }
+    },
+    "manifest_lookups": 24,
+    "B08": {
+      "trainee_equipment": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      },
+      "unadvanced_reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "unadvanced_funds": 100,
+      "advanced_funds": 25
+    }
+  },
+  "verification_snapshot": {
+    "active_ranges": 86,
+    "historical_ranges": 5,
+    "reference_ranges": 3,
+    "terms": 149,
+    "relationships": 63,
+    "english_mechanics": 2208,
+    "mechanical_passes": 1892,
+    "mechanical_source_ambiguities": 316,
+    "pending_row_audits": 0,
+    "registered_procedures": 1818,
+    "english_without_procedure": 390,
+    "passing_executable_cases": 8013,
+    "tactical_card_rows_checked": 217,
+    "battle_replay": {
+      "winner": "A",
+      "rounds_completed": 2,
+      "objective_points": [
+        10,
+        0
+      ]
+    },
+    "file_sha256": {
+      "terms.json": "fc7c7db73cec72672874ad73a9ca43578aff07713c1329cf22bbf54cda52e586",
+      "relationships.json": "1ca3710a4ec67c296852e765f93e07d09da10166d24bca60b54f73c614147ac6",
+      "mechanics.json": "1c77ed2f7ff4bae2da7d07774f00eeeb078cf8df00f168e338984e2d2ca492ee",
+      "rule-audit.csv": "c423ef582589091adab5d32b9e4b91a1b13261398fe9233c0dae638aa97fcbc2",
+      "coverage.csv": "f1adc1767b69a9c88559526b40b51e84192901c02d2ae3429070a1aa94f8f84e"
+    }
+  }
+}

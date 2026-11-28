@@ -1,0 +1,169 @@
+{
+  "seed": 923690000,
+  "reference_side": 0,
+  "scale": 50,
+  "verified": "Verified 109 decisions from seed 923690000.",
+  "checks": [
+    {
+      "decision": 3,
+      "text": "B1 moves to East quay via walk.",
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "dock"
+      },
+      "slot": 1,
+      "chosen_probabilities": [
+        0.14285714285714285,
+        0.16428513846117157,
+        0.18563222181864092,
+        0.20621494368914373,
+        0.22545443825406727
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 4,
+      "text": "B1 moves to East barricade via walk.",
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "east"
+      },
+      "slot": 2,
+      "chosen_probabilities": [
+        0.2,
+        0.34371360471337853,
+        0.5194129964916868,
+        0.6869927736874215,
+        0.8142389449783607
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 7,
+      "text": "B2 takes aim.",
+      "action": {
+        "fighter": 3,
+        "kind": "aim",
+        "target": null
+      },
+      "slot": 2,
+      "chosen_probabilities": [
+        0.3333333333333333,
+        0.3168069271857038,
+        0.2960137044974845,
+        0.2718446390712146,
+        0.24543692307741918
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 8,
+      "text": "B2 moves to East quay via walk.",
+      "action": {
+        "fighter": 3,
+        "kind": "move",
+        "target": "dock"
+      },
+      "slot": 1,
+      "chosen_probabilities": [
+        0.5,
+        0.5754753083271996,
+        0.6475876708989415,
+        0.713547944831775,
+        0.7715183592143098
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 11,
+      "text": "B1 holds position.",
+      "action": {
+        "fighter": 2,
+        "kind": "hold",
+        "target": null
+      },
+      "slot": 0,
+      "chosen_probabilities": [
+        0.1111111111111111,
+        0.14822304931850058,
+        0.18669247155099342,
+        0.2219959288782184,
+        0.2504178777228637
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 14,
+      "text": "B2 moves to East gantry via ladder.",
+      "action": {
+        "fighter": 3,
+        "kind": "move",
+        "target": "south"
+      },
+      "slot": 3,
+      "chosen_probabilities": [
+        0.2,
+        0.24445788849895703,
+        0.2949462423185556,
+        0.3507961024675129,
+        0.41082501352624284
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 15,
+      "text": "B2 takes aim.",
+      "action": {
+        "fighter": 3,
+        "kind": "aim",
+        "target": null
+      },
+      "slot": 3,
+      "chosen_probabilities": [
+        0.25,
+        0.2523440076084931,
+        0.25373697294156516,
+        0.25415129509423806,
+        0.2535753667202176
+      ],
+      "top": [
+        100
+      ]
+    },
+    {
+      "decision": 18,
+      "text": "B1 fires at A1: miss.",
+      "action": {
+        "fighter": 2,
+        "kind": "shoot",
+        "target": 0
+      },
+      "slot": 5,
+      "chosen_probabilities": [
+        0.09090909090909091,
+        0.25287763174175665,
+        0.49526784157195763,
+        0.7072291261721199,
+        0.8373227044370642
+      ],
+      "top": [
+        100
+      ]
+    }
+  ],
+  "replay_sha256": "31891760fc0dc1e9bd49d96ce370558b8721a5ad9fc60d9ed2f4731aab9cc758"
+}

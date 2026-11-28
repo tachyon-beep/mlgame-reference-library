@@ -1,0 +1,71 @@
+{
+  "volume": "Timing and Commitment",
+  "text_edition": "TC-391044970e10",
+  "pdf": "ML Game - Timing and Commitment.pdf",
+  "automated_proof_at": "2026-11-23T18:42:06+11:00",
+  "pdf_sha256": "8e4f860869e10012da1ce4e9b6eadc5a67caed57a2d53c5b762b6ab9415f5131",
+  "pages": 6,
+  "browser_preflight": [
+    "A4 table widths, scoped headers, minimum type size"
+  ],
+  "finished_pdf": {
+    "contents_page": 2,
+    "table_rows_with_headers": 17,
+    "return_links": 4,
+    "route": {
+      "position": 3,
+      "prediction": 4,
+      "baseline": 5,
+      "policy": 5,
+      "handoff": 5,
+      "observation": 6
+    },
+    "citations": [
+      {
+        "rule": "m.container_carry",
+        "skirmish_page": 773
+      },
+      {
+        "rule": "m.distance",
+        "skirmish_page": 14
+      },
+      {
+        "rule": "m.raid_claim",
+        "skirmish_page": 801
+      },
+      {
+        "rule": "m.alternate",
+        "skirmish_page": 21
+      },
+      {
+        "rule": "m.action_budget",
+        "skirmish_page": 23
+      },
+      {
+        "rule": "m.alternate",
+        "skirmish_page": 21
+      },
+      {
+        "rule": "m.raid_result",
+        "skirmish_page": 802
+      }
+    ]
+  },
+  "cited_volume": {
+    "volume": "Timing and Commitment",
+    "route_stages": [
+      "position",
+      "prediction",
+      "baseline",
+      "policy",
+      "handoff",
+      "observation"
+    ],
+    "cited_volume": "Skirmish",
+    "cited_edition": "SK-0556f6c1a0a2",
+    "citation_occurrences": 7,
+    "distinct_rules": 6,
+    "cited_pdf_checked": true,
+    "pdf_sha256": "8f469ffe076412d69c9a35381c2f4c76731b7da7d94cf1da77223b19b9db7fc1"
+  }
+}

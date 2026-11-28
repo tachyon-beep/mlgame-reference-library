@@ -1,0 +1,1553 @@
+[
+  {
+    "rule": "m.legacy_event_11",
+    "inputs": {
+      "area_faces": [
+        2,
+        3
+      ],
+      "site_faces": {
+        "a": 6,
+        "b": 5
+      },
+      "new_count_face": 2
+    },
+    "expected": {
+      "area_delta": -2,
+      "lose_site_instances": [
+        "a"
+      ],
+      "new_random_sites": 2,
+      "draw_rule": "m.legacy_site_draw"
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_12",
+    "inputs": {
+      "faces": [
+        3,
+        4
+      ],
+      "board": "walled",
+      "count_face": 1,
+      "random_tiles": [
+        "a",
+        "b"
+      ],
+      "on_affected_surface": true,
+      "incapacitated": true
+    },
+    "expected": {
+      "active": true,
+      "all_ground": false,
+      "tiles": [
+        "a",
+        "b"
+      ],
+      "resistance_adjustment": -1,
+      "remove": true
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_13",
+    "inputs": {
+      "faces": [
+        3,
+        4
+      ],
+      "breathing_equipment": true
+    },
+    "expected": {
+      "visibility_cap": 24,
+      "ranged_hit_modifier": -1,
+      "second_move_allowed": true
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_14",
+    "inputs": {},
+    "expected": {
+      "market_visit": false,
+      "founding_list_purchases": true,
+      "area_income": false,
+      "special_site_benefits": false,
+      "area_work_duty": false
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_15",
+    "inputs": {
+      "faces": [
+        1,
+        1,
+        1
+      ],
+      "funds_after_sales": 59,
+      "pay": true,
+      "opponent_marked": true
+    },
+    "expected": {
+      "demand": 60,
+      "marked": true,
+      "funds": 59,
+      "may_buy_equipment_or_recruit": false,
+      "extra_general_cards": 0
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_15",
+    "inputs": {
+      "faces": [
+        1,
+        1,
+        1
+      ],
+      "funds_after_sales": 60,
+      "pay": true,
+      "opponent_marked": true
+    },
+    "expected": {
+      "demand": 60,
+      "marked": false,
+      "funds": 0,
+      "may_buy_equipment_or_recruit": true,
+      "extra_general_cards": 1
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_16",
+    "inputs": {},
+    "expected": {
+      "second_move_allowed": false,
+      "charge_extra_distance": 0,
+      "remove_burning_property_from_weapons_and_ammunition": true
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_21",
+    "inputs": {
+      "already_dark": true,
+      "face": 3
+    },
+    "expected": {
+      "dark_this_round": true
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_21",
+    "inputs": {
+      "already_dark": true,
+      "face": 4
+    },
+    "expected": {
+      "dark_this_round": false
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_21",
+    "inputs": {
+      "already_dark": false,
+      "face": 5
+    },
+    "expected": {
+      "dark_this_round": false
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_21",
+    "inputs": {
+      "already_dark": false,
+      "face": 6
+    },
+    "expected": {
+      "dark_this_round": true
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_22",
+    "inputs": {
+      "faces": [
+        4,
+        6
+      ],
+      "item_category": "thrown",
+      "listed_price": 15
+    },
+    "expected": {
+      "category": "thrown",
+      "affected": true,
+      "rarity": 10,
+      "founding_list_purchase": false,
+      "market_sale_price": 30
+    },
+    "pages": [
+      458
+    ]
+  },
+  {
+    "rule": "m.legacy_event_23",
+    "inputs": {
+      "hiring_cost": 25,
+      "lasting_injuries": 3
+    },
+    "expected": {
+      "trainee_recruitment": false,
+      "recruit_site_grants_trainee": false,
+      "optional_sale_income": 35
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_24",
+    "inputs": {
+      "event": "crew_selection",
+      "face": 6,
+      "retain": false
+    },
+    "expected": {
+      "miss_this_game": true,
+      "marked_to_cycle_end": false
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_24",
+    "inputs": {
+      "event": "crew_selection",
+      "face": 6,
+      "retain": true
+    },
+    "expected": {
+      "miss_this_game": false,
+      "marked_to_cycle_end": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_25",
+    "inputs": {},
+    "expected": {
+      "use_each_battle": "m.isolation_event"
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_26",
+    "inputs": {
+      "passed_supply_check": true,
+      "abundant": true,
+      "scarce": false
+    },
+    "expected": {
+      "reroll_supply_check": true,
+      "abundant": false,
+      "scarce": false
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_26",
+    "inputs": {
+      "passed_supply_check": true,
+      "abundant": false,
+      "scarce": false
+    },
+    "expected": {
+      "reroll_supply_check": true,
+      "abundant": false,
+      "scarce": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_26",
+    "inputs": {
+      "passed_supply_check": true,
+      "abundant": true,
+      "scarce": true
+    },
+    "expected": {
+      "reroll_supply_check": true,
+      "abundant": false,
+      "scarce": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_31",
+    "inputs": {
+      "roster": [
+        "a",
+        "b"
+      ],
+      "random_member": "a",
+      "in_crew": [
+        "a"
+      ],
+      "ranged_target": "b"
+    },
+    "expected": {
+      "opponent_may_field_free_tracker": true,
+      "tracker_ranged_target_permitted": false
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_32",
+    "inputs": {
+      "missed_game_recovering": true,
+      "face": 3
+    },
+    "expected": {
+      "check": true,
+      "clear_absence": false
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_32",
+    "inputs": {
+      "missed_game_recovering": true,
+      "face": 4
+    },
+    "expected": {
+      "check": true,
+      "clear_absence": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_33",
+    "inputs": {
+      "base_cost": 30,
+      "side_failed_morale": true
+    },
+    "expected": {
+      "base_hire_cost": 15,
+      "remove_hire_from_board": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_34",
+    "inputs": {
+      "role": "line_member",
+      "already_used": false,
+      "risk_face": 6,
+      "pay_face": 3
+    },
+    "expected": {
+      "permitted": true,
+      "income": 30,
+      "roll_lasting_injury": true
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_35",
+    "inputs": {
+      "hiring_cost": 25,
+      "died_from_removal_or_failed_treatment": true
+    },
+    "expected": {
+      "may_sell": true,
+      "value": 25
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_36",
+    "inputs": {
+      "ordinary_area_gain": 2,
+      "stolen": true,
+      "role": "line_member",
+      "hiring_cost": 50
+    },
+    "expected": {
+      "area_gain": 2,
+      "hiring_cost": 40
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_41",
+    "inputs": {
+      "count_face": 1,
+      "crew": [
+        "a",
+        "b"
+      ],
+      "random_members": [
+        "a"
+      ],
+      "command_checks": {
+        "a": {
+          "rating": 7,
+          "faces": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "expected": {
+      "confused_to_recovery": [
+        "a"
+      ]
+    },
+    "pages": [
+      459
+    ]
+  },
+  {
+    "rule": "m.legacy_event_42",
+    "inputs": {
+      "faces": [
+        2,
+        3
+      ],
+      "item_category": "basic_ranged",
+      "rarity": 9,
+      "price": 50
+    },
+    "expected": {
+      "category": "basic_ranged",
+      "affected": true,
+      "rarity": 7,
+      "price": 25
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_43",
+    "inputs": {
+      "event": "claim",
+      "eligible_death": true,
+      "attempt_face": 5,
+      "pay_face": 3
+    },
+    "expected": {
+      "eligible": true,
+      "currency_adjustment": 30
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_43",
+    "inputs": {
+      "event": "claim",
+      "eligible_death": true,
+      "attempt_face": 6,
+      "pay_face": 3
+    },
+    "expected": {
+      "eligible": true,
+      "currency_adjustment": -30
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_44",
+    "inputs": {
+      "event": "recovery",
+      "owns_provisioner": true,
+      "face": 5
+    },
+    "expected": {
+      "clear_recovery": true
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_44",
+    "inputs": {
+      "event": "recovery",
+      "owns_provisioner": false,
+      "face": 5
+    },
+    "expected": {
+      "clear_recovery": false
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_45",
+    "inputs": {
+      "original_rarity": 7
+    },
+    "expected": {
+      "common": true,
+      "modified_rarity": 6
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_45",
+    "inputs": {
+      "original_rarity": 8
+    },
+    "expected": {
+      "common": false,
+      "modified_rarity": 7
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_46",
+    "inputs": {
+      "affiliations_present": [
+        "a",
+        "b",
+        "c"
+      ],
+      "random_pair": [
+        "a",
+        "c"
+      ],
+      "victor": "c",
+      "defeated": "a",
+      "pay_face": 3
+    },
+    "expected": {
+      "standing_gain": 2,
+      "income": 30
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_51",
+    "inputs": {
+      "selected_member": "p"
+    },
+    "expected": {
+      "gain_site": "m.legacy_site_recruit_income",
+      "unavailable_this_cycle": "p"
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_52",
+    "inputs": {
+      "standings_gained": {
+        "a": 5,
+        "b": 5
+      },
+      "ratings": {
+        "a": 30,
+        "b": 40
+      },
+      "count_face": 1,
+      "chosen_items": [
+        {
+          "item": "x",
+          "price": 150
+        },
+        {
+          "item": "y",
+          "price": 100
+        }
+      ]
+    },
+    "expected": {
+      "winner": "b",
+      "free_items": [
+        "x",
+        "y"
+      ]
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_53",
+    "inputs": {
+      "selected_member_values": {
+        "p": 100
+      }
+    },
+    "expected": {
+      "remove_members": [
+        "p"
+      ],
+      "income": 100
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_54",
+    "inputs": {
+      "injuries": {
+        "a": 1,
+        "b": 2,
+        "c": 2
+      }
+    },
+    "expected": {
+      "choose_one": [
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      460
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": true,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 0,
+      "fully_heal": false
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 4
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 6
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": true,
+      "bar_roster_for_cycle": true,
+      "next_battle_strength_resistance_reserve_bonus": 0,
+      "fully_heal": false
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_56",
+    "inputs": {
+      "role": "trainee",
+      "ratings": {
+        "t.ranged_accuracy": 3,
+        "t.contact_accuracy": 3,
+        "t.reflex": 3,
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "faces": {
+        "t.ranged_accuracy": 3,
+        "t.contact_accuracy": 3,
+        "t.reflex": 3,
+        "t.strength": 3,
+        "t.resistance": 3
+      },
+      "experience_faces": [
+        3,
+        4
+      ],
+      "value": 40
+    },
+    "expected": {
+      "hits": 0,
+      "strength": 4,
+      "damage_each": 1,
+      "incapacitated_counts_as_removed": true,
+      "experience": 7,
+      "remove_member": true,
+      "compensation": 40
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_61",
+    "inputs": {
+      "nearest_panicked": 3
+    },
+    "expected": {
+      "composure_roll_modifier": -1,
+      "command_skills_permitted": false,
+      "officer_group_activation_permitted": false
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_62",
+    "inputs": {
+      "crew": [
+        "a"
+      ],
+      "random_member": "a",
+      "resolve_rating": 8,
+      "resolve_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "member": "a",
+      "command_target_increase": 2,
+      "composure_target_increase": 2
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_63",
+    "inputs": {
+      "rosters": {
+        "a": {
+          "rating": 10,
+          "standing": 4
+        },
+        "b": {
+          "rating": 10,
+          "standing": 5
+        }
+      },
+      "event": "income",
+      "side": "b",
+      "income": 10,
+      "source": "special_site"
+    },
+    "expected": {
+      "investigated": "b",
+      "income": 5
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_64",
+    "inputs": {
+      "count_face": 1,
+      "roster": [
+        "x",
+        "y"
+      ],
+      "random_members": [
+        "x",
+        "y"
+      ],
+      "resistances": {
+        "x": 6,
+        "y": 4
+      },
+      "faces": {
+        "x": 6,
+        "y": 4
+      }
+    },
+    "expected": {
+      "unavailable_for_cycle": [
+        "x"
+      ],
+      "suspended_sites": [
+        "m.legacy_site_recruit_income",
+        "m.legacy_site_standing_income",
+        "m.legacy_site_risk_income"
+      ]
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_65",
+    "inputs": {
+      "offer": "temporary_thrown",
+      "cycle_ending": true
+    },
+    "expected": {
+      "gain_abundant": false,
+      "market_price": 30,
+      "range": "three_times_strength",
+      "short_range": null,
+      "accuracy_modifiers": [
+        null,
+        null
+      ],
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "supply_target": 4,
+      "properties": [
+        "area_3",
+        "burning",
+        "thrown"
+      ],
+      "remove_from_card": true
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_66",
+    "inputs": {
+      "ordered_rolls": [
+        [
+          6,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "apply": [
+        "m.legacy_event_13",
+        "m.legacy_event_34",
+        "m.legacy_event_13"
+      ],
+      "additional_d66_needed": 0
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_11"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_12"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_13"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_14"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_15"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_16"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_21"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_22"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_23"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_24"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_25"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_26"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_31"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_32"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_33"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_34"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_35"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_36"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_41"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_42"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_43"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_44"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_45"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_46"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_51"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_52"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_53"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_54"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_55"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_56"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        1
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_61"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_62"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_63"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        4
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_64"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_65"
+    }
+  },
+  {
+    "rule": "m.legacy_event_selection",
+    "pages": [
+      458
+    ],
+    "inputs": {
+      "enabled": true,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "apply_for_cycle": "m.legacy_event_66"
+    }
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 2
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 5
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "eligible_medical_escort": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      461
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+kind: setting
+name: sentence-first
+title: Sentence First (Alice)
+# Draws on Carroll's 1865 text and Tenniel's illustrations as printed in the
+# documented 1885 edition (public domain). Later adaptations stay out. No
+# mechanics-free setting text exists yet: this folder holds only its manifest.
+# The Alice drafts are on the card/alice-sentence-first branch (games/sentence-first-card/).
+licence: "Public-domain sources; the project's own additions CC-BY-4.0"
+ml_clean: true
+status: paused

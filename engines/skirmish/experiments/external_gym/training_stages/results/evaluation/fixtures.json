@@ -1,0 +1,53 @@
+{
+  "initial": {
+    "seed": 3678500000,
+    "reference_side": 0,
+    "stage": "initial",
+    "opponent": "initial",
+    "outcome": "D",
+    "decisions": 121,
+    "rounds": 18,
+    "reason": "round_limit",
+    "trace_sha256": "d59d3a3eb504b3d634bd738bdc9e37a14b45e750ac54f021afe544fbc52d0bee",
+    "verified": "Verified 121 decisions from seed 3678500000.",
+    "replay_sha256": "e8c5e9e55c8819099840553fee6597f8e387d485f4180d6bc14004f442262385",
+    "model_sha256_by_seat": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453"
+    ]
+  },
+  "midpoint": {
+    "seed": 3678500000,
+    "reference_side": 0,
+    "stage": "midpoint",
+    "opponent": "Halfway",
+    "outcome": "D",
+    "decisions": 103,
+    "rounds": 18,
+    "reason": "round_limit",
+    "trace_sha256": "6a0cf859eb48c9b2c635df529be31d5e19bbb8c05bda74dd1f4b9bc79244ffea",
+    "verified": "Verified 103 decisions from seed 3678500000.",
+    "replay_sha256": "50e3e4260c05ea140d24f72b04fd8a3b9e0dc5fccfcb57622d27f45c1315bd62",
+    "model_sha256_by_seat": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "423f20dd2305b3557ced36fcc8bddca992186e940d043e86ab9b65a44750717f"
+    ]
+  },
+  "final": {
+    "seed": 3678500000,
+    "reference_side": 0,
+    "stage": "final",
+    "opponent": "trained",
+    "outcome": "D",
+    "decisions": 122,
+    "rounds": 18,
+    "reason": "round_limit",
+    "trace_sha256": "ed0e94c49dc5b6a4837e25f5f8059449c2d438721d8ea5d1f8ea0a8b83097991",
+    "verified": "Verified 122 decisions from seed 3678500000.",
+    "replay_sha256": "7df97306f3647c6c444adc2bfefbde8fcae32742959f4fdf801e5610abf095bc",
+    "model_sha256_by_seat": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ]
+  }
+}

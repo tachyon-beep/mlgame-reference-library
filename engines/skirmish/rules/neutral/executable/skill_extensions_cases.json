@@ -1,0 +1,3145 @@
+[
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.mobility.1",
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.mobility.2",
+      "effects": [
+        "m.skill_climb"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.mobility.3",
+      "effects": [
+        "m.skill_avoid_wound"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.mobility.4",
+      "effects": [
+        "m.skill_reduce_gap_distance"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.mobility.5",
+      "effects": [
+        "m.skill_stand_offer"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "mobility",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.mobility.6",
+      "effects": [
+        "m.skill_second_move"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.physical.1",
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.physical.2",
+      "effects": [
+        "m.skill_heavy_grip"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.physical.3",
+      "effects": [
+        "m.skill_contact_nominated_die"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.physical.4",
+      "effects": [
+        "m.skill_contact_impact"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.physical.5",
+      "effects": [
+        "m.skill_contact_relocate",
+        "m.skill_relocation_collision"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "physical",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.physical.6",
+      "effects": [
+        "m.skill_unarmed_defense"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.contact.1",
+      "effects": [
+        "m.skill_contact_crowd"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.contact.2",
+      "effects": [
+        "m.skill_reply_to_misses"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.contact.3",
+      "effects": [
+        "m.skill_contact_strip_items"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.contact.4",
+      "effects": [
+        "m.skill_contact_deflect"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.contact.5",
+      "effects": [
+        "m.skill_contact_evade_hit"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "contact",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.contact.6",
+      "effects": [
+        "m.skill_repeat_contact"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.concealment.1",
+      "effects": [
+        "m.skill_rear_strength"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.concealment.2",
+      "effects": [
+        "m.skill_retreat_reflex",
+        "m.skill_custody_escape_bonus"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.concealment.3",
+      "effects": [
+        "m.skill_open_target_penalty"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.concealment.4",
+      "effects": [
+        "m.skill_deferred_deployment"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.concealment.5",
+      "effects": [
+        "m.skill_short_target_only"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "concealment",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.concealment.6",
+      "effects": [
+        "m.skill_interrupt_visible_action"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.resolve.1",
+      "effects": [
+        "m.skill_charge_extra_die"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.resolve.2",
+      "effects": [
+        "m.skill_long_followup"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.resolve.3",
+      "effects": [
+        "m.skill_charge_gate"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.resolve.4",
+      "effects": [
+        "m.skill_waive_suppression"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.resolve.5",
+      "effects": [
+        "m.skill_reduce_injury_pool"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "resolve",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.resolve.6",
+      "effects": [
+        "m.skill_prepare_recovery"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.command.1",
+      "effects": [
+        "m.skill_group_capacity"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.command.2",
+      "effects": [
+        "m.skill_composure_rescue"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.command.3",
+      "effects": [
+        "m.skill_side_morale_bonus"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.command.4",
+      "effects": [
+        "m.skill_nearby_experience"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.command.5",
+      "effects": [
+        "m.direct_actions"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "command",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.command.6",
+      "effects": [
+        "m.skill_rally_nearby"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.logistics.1",
+      "effects": [
+        "m.skill_aim_reasoning"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.logistics.2",
+      "effects": [
+        "m.skill_bonus_market_duty"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 2,
+      "scarcity": true
+    },
+    "expected": {
+      "skill": "skill.logistics.2",
+      "effects": [
+        "m.skill_bonus_salvage_duty"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.logistics.3",
+      "effects": [
+        "m.skill_available_member_income"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.logistics.4",
+      "effects": [
+        "m.skill_assist_retry_removal"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.logistics.5",
+      "effects": [
+        "m.skill_supply_retry_nearby"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_rare_visit_bonus",
+        "m.skill_single_purchase_discount"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "logistics",
+      "face": 6,
+      "scarcity": true
+    },
+    "expected": {
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_salvage_result_adjustment"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 1
+    },
+    "expected": {
+      "skill": "skill.ranged.1",
+      "effects": [
+        "m.skill_repeat_shot"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 2
+    },
+    "expected": {
+      "skill": "skill.ranged.2",
+      "effects": [
+        "m.skill_paired_sidearms"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 3
+    },
+    "expected": {
+      "skill": "skill.ranged.3",
+      "effects": [
+        "m.skill_mobile_shot"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 4
+    },
+    "expected": {
+      "skill": "skill.ranged.4",
+      "effects": [
+        "m.skill_ignore_target_priority",
+        "m.skill_first_critical_hit"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 5
+    },
+    "expected": {
+      "skill": "skill.ranged.5",
+      "effects": [
+        "m.skill_natural_six_save"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_draw_outcomes",
+    "pages": [
+      90,
+      94
+    ],
+    "inputs": {
+      "group": "ranged",
+      "face": 6
+    },
+    "expected": {
+      "skill": "skill.ranged.6",
+      "effects": [
+        "m.skill_cover_accuracy"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_choose_finisher_injury",
+    "pages": [
+      93,
+      145
+    ],
+    "inputs": {
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "selected": 1,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "results": [
+        66,
+        23
+      ],
+      "selected": 23,
+      "applied": {
+        "result": 23,
+        "consequence": "no_lasting_effect",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    }
+  },
+  {
+    "rule": "m.skill_choose_finisher_injury",
+    "pages": [
+      93,
+      145
+    ],
+    "inputs": {
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "selected": 0,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "results": [
+        66,
+        23
+      ],
+      "selected": 66,
+      "applied": {
+        "result": 66,
+        "consequence": "permanent_removal",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 1
+      }
+    }
+  },
+  {
+    "rule": "m.skill_choose_finisher_injury",
+    "pages": [
+      93,
+      145
+    ],
+    "inputs": {
+      "pairs": [
+        [
+          3,
+          4
+        ]
+      ],
+      "selected": 0,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "results": [
+        34
+      ],
+      "selected": 34,
+      "applied": {
+        "result": 34,
+        "consequence": "t.campaign_absence",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 0,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reroll": [
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 0,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 1,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reroll": []
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 2,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "limit": 3,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reroll": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 0,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a"
+      ],
+      "ineligible_hits": [
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 1,
+      "eligible": [
+        "b",
+        "c"
+      ],
+      "reroll": []
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 0,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a"
+      ],
+      "previously_rerolled": [
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 1,
+      "eligible": [
+        "b",
+        "c"
+      ],
+      "reroll": []
+    }
+  },
+  {
+    "rule": "m.skill_contact_deflect",
+    "pages": [
+      10,
+      86,
+      87,
+      91
+    ],
+    "inputs": {
+      "ordinary_allowance": 0,
+      "successful_hits": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reroll": []
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": false,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "attempted": true,
+      "hit": false,
+      "allowance_used": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": false,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "attempted": true,
+      "hit": true,
+      "allowance_used": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": true,
+      "attempted_this_round": false,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "attempted": false,
+      "hit": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": true,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "request": "choose_reset_interval"
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": true,
+      "reflex": 4,
+      "die": 4,
+      "interval": "combat"
+    },
+    "expected": {
+      "attempted": true,
+      "hit": false,
+      "allowance_used": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": true,
+      "reflex": 4,
+      "die": 4,
+      "interval": "round"
+    },
+    "expected": {
+      "attempted": false,
+      "hit": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_evade_hit",
+    "pages": [
+      7,
+      91
+    ],
+    "inputs": {
+      "hit": true,
+      "attack_is_contact": true,
+      "attempted_this_combat": false,
+      "attempted_this_round": false,
+      "reflex": 4,
+      "die": 4,
+      "elect": false
+    },
+    "expected": {
+      "attempted": false,
+      "hit": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_impact",
+    "pages": [
+      26,
+      91,
+      251
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "engaged_enemy": true,
+      "actor_strength": 3,
+      "target_resistance": 4,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "recipient": "target",
+      "strength": 5,
+      "damage": 2
+    }
+  },
+  {
+    "rule": "m.skill_contact_impact",
+    "pages": [
+      26,
+      91,
+      251
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "engaged_enemy": true,
+      "actor_strength": 3,
+      "target_resistance": 4,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "recipient": "actor",
+      "strength": 3,
+      "damage": 1
+    }
+  },
+  {
+    "rule": "m.skill_contact_impact",
+    "pages": [
+      26,
+      91,
+      251
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "engaged_enemy": true,
+      "actor_strength": 3,
+      "target_resistance": 4,
+      "faces": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "recipient": "target",
+      "strength": 5,
+      "damage": 2
+    }
+  },
+  {
+    "rule": "m.skill_contact_impact",
+    "pages": [
+      26,
+      91,
+      251
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "engaged_enemy": true,
+      "actor_strength": 3,
+      "target_resistance": 4,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.skill_contact_nominated_die",
+    "pages": [
+      45,
+      91,
+      249
+    ],
+    "inputs": {
+      "selected": 1,
+      "sidearm_dice": [
+        2
+      ],
+      "hit_dice": [
+        0,
+        1,
+        2
+      ],
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "strengths": [
+        3,
+        5,
+        4
+      ],
+      "damages": [
+        1,
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_contact_nominated_die",
+    "pages": [
+      45,
+      91,
+      249
+    ],
+    "inputs": {
+      "selected": 2,
+      "sidearm_dice": [
+        2
+      ],
+      "hit_dice": [
+        0,
+        1,
+        2
+      ],
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.skill_contact_nominated_die",
+    "pages": [
+      45,
+      91,
+      249
+    ],
+    "inputs": {
+      "selected": 1,
+      "sidearm_dice": [
+        2
+      ],
+      "hit_dice": [
+        0,
+        2
+      ],
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_contact_nominated_die",
+    "pages": [
+      45,
+      91,
+      249
+    ],
+    "inputs": {
+      "selected": null,
+      "sidearm_dice": [
+        2
+      ],
+      "hit_dice": [
+        0,
+        1,
+        2
+      ],
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "strengths": [
+        3,
+        4,
+        4
+      ],
+      "damages": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_engaged",
+      "target_posture": "t.upright_engaged",
+      "enemy": true,
+      "engaged_with_actor": true,
+      "gap": 0,
+      "reflex": 4,
+      "die": 3,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": true,
+      "displaced": true,
+      "distance": 2,
+      "direction": "north",
+      "posture_after_move": "t.suppressed",
+      "collision_rule": "m.skill_relocation_collision"
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_engaged",
+      "target_posture": "t.upright_engaged",
+      "enemy": true,
+      "engaged_with_actor": true,
+      "gap": 0,
+      "reflex": 4,
+      "die": 4,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": true,
+      "displaced": false,
+      "posture": "t.upright_engaged"
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_engaged",
+      "target_posture": "t.incapacitated",
+      "enemy": true,
+      "engaged_with_actor": false,
+      "gap": 1,
+      "reflex": 4,
+      "die": 3,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": true,
+      "displaced": true,
+      "distance": 2,
+      "direction": "north",
+      "posture_after_move": "t.incapacitated",
+      "collision_rule": "m.skill_relocation_collision"
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_engaged",
+      "target_posture": "t.incapacitated",
+      "enemy": true,
+      "engaged_with_actor": true,
+      "gap": 1.01,
+      "reflex": 4,
+      "die": 3,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_free",
+      "target_posture": "t.upright_engaged",
+      "enemy": true,
+      "engaged_with_actor": true,
+      "gap": 0,
+      "reflex": 4,
+      "die": 3,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.skill_contact_relocate",
+    "pages": [
+      7,
+      27,
+      91
+    ],
+    "inputs": {
+      "actor_posture": "t.upright_engaged",
+      "target_posture": "t.upright_engaged",
+      "enemy": true,
+      "engaged_with_actor": true,
+      "gap": 0.1,
+      "reflex": 4,
+      "die": 3,
+      "distance_d3": 2,
+      "direction": "north"
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "none"
+    },
+    "expected": {
+      "stop": false,
+      "hit_moving_unit": null,
+      "hit_struck_unit": null,
+      "struck_posture": null
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "terrain"
+    },
+    "expected": {
+      "stop": true,
+      "hit_moving_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "hit_struck_unit": null,
+      "struck_posture": null
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "t.upright_free"
+    },
+    "expected": {
+      "stop": true,
+      "hit_moving_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "hit_struck_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "struck_posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "t.suppressed"
+    },
+    "expected": {
+      "stop": false,
+      "hit_moving_unit": null,
+      "hit_struck_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "struck_posture": "t.suppressed"
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "t.incapacitated"
+    },
+    "expected": {
+      "stop": false,
+      "hit_moving_unit": null,
+      "hit_struck_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "struck_posture": null,
+      "unresolved": "incapacitation_and_suppression"
+    }
+  },
+  {
+    "rule": "m.skill_relocation_collision",
+    "pages": [
+      15,
+      27,
+      91
+    ],
+    "inputs": {
+      "obstacle": "t.incapacitated",
+      "prone_suppression_reading": "retain_incapacitation"
+    },
+    "expected": {
+      "stop": false,
+      "hit_moving_unit": null,
+      "hit_struck_unit": {
+        "strength": 3,
+        "damage": 1
+      },
+      "struck_posture": "t.incapacitated"
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": true,
+      "already_has_property": false,
+      "hit": true,
+      "natural_face": 5
+    },
+    "expected": {
+      "grants_property": true,
+      "natural_threshold": 6,
+      "unarmed_reactions_this_combat": false,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": true,
+      "already_has_property": false,
+      "hit": true,
+      "natural_face": 6
+    },
+    "expected": {
+      "grants_property": true,
+      "natural_threshold": 6,
+      "unarmed_reactions_this_combat": true,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": true,
+      "already_has_property": true,
+      "hit": true,
+      "natural_face": 5
+    },
+    "expected": {
+      "grants_property": true,
+      "natural_threshold": 5,
+      "unarmed_reactions_this_combat": true,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": true,
+      "already_has_property": false,
+      "hit": false,
+      "natural_face": 6
+    },
+    "expected": {
+      "grants_property": true,
+      "natural_threshold": 6,
+      "unarmed_reactions_this_combat": true,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": false,
+      "already_has_property": false,
+      "hit": true,
+      "natural_face": 6
+    },
+    "expected": {
+      "grants_property": false,
+      "natural_threshold": null,
+      "unarmed_reactions_this_combat": false,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_custody_escape_bonus",
+    "pages": [
+      76,
+      92
+    ],
+    "inputs": {
+      "captured": true,
+      "has_item": true,
+      "attempt": true,
+      "face": 2
+    },
+    "expected": {
+      "attempted": true,
+      "total": 2,
+      "captured": true,
+      "item_retained": true,
+      "persistent_injury_rolls": 0
+    }
+  },
+  {
+    "rule": "m.skill_custody_escape_bonus",
+    "pages": [
+      76,
+      92
+    ],
+    "inputs": {
+      "captured": true,
+      "has_item": true,
+      "attempt": true,
+      "face": 2,
+      "add_bonus": true
+    },
+    "expected": {
+      "attempted": true,
+      "total": 3,
+      "captured": false,
+      "item_retained": false,
+      "persistent_injury_rolls": 1
+    }
+  },
+  {
+    "rule": "m.skill_custody_escape_bonus",
+    "pages": [
+      76,
+      92
+    ],
+    "inputs": {
+      "captured": true,
+      "has_item": true,
+      "attempt": true,
+      "face": 4,
+      "add_bonus": true
+    },
+    "expected": {
+      "attempted": true,
+      "total": 5,
+      "captured": false,
+      "item_retained": false,
+      "persistent_injury_rolls": 0
+    }
+  },
+  {
+    "rule": "m.skill_custody_escape_bonus",
+    "pages": [
+      76,
+      92
+    ],
+    "inputs": {
+      "captured": true,
+      "has_item": true,
+      "attempt": true,
+      "face": 6,
+      "add_bonus": true
+    },
+    "expected": {
+      "attempted": true,
+      "total": 7,
+      "unresolved": "no_seventh_table_result"
+    }
+  },
+  {
+    "rule": "m.skill_custody_escape_bonus",
+    "pages": [
+      76,
+      92
+    ],
+    "inputs": {
+      "captured": true,
+      "has_item": true,
+      "attempt": false,
+      "face": 2
+    },
+    "expected": {
+      "attempted": false,
+      "captured": true,
+      "item_retained": true
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_charge_shot",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "charge_declared": true,
+      "used_this_round": false,
+      "ready": false,
+      "elect": true,
+      "target_after_shot": "t.suppressed"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": true
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_charge_shot",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "charge_declared": true,
+      "used_this_round": false,
+      "ready": true,
+      "elect": true,
+      "target_after_shot": "t.suppressed"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": true,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": true
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_charge_shot",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "charge_declared": true,
+      "used_this_round": true,
+      "ready": false,
+      "elect": true,
+      "target_after_shot": "t.suppressed"
+    },
+    "expected": {
+      "interrupt": false,
+      "ready": false,
+      "used": true
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_charge_shot",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "charge_declared": false,
+      "used_this_round": false,
+      "ready": false,
+      "elect": true,
+      "target_after_shot": "t.suppressed"
+    },
+    "expected": {
+      "interrupt": false,
+      "ready": false,
+      "used": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_charge_shot",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "charge_declared": true,
+      "used_this_round": false,
+      "ready": false,
+      "elect": true,
+      "target_after_shot": "t.upright_free"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": true
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": false,
+      "elect": true,
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": false,
+      "ready": false,
+      "used": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": false,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": false,
+      "ready": true,
+      "used": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_after_shot": "t.upright_free"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": false,
+      "ready": true,
+      "used": false
+    }
+  },
+  {
+    "rule": "m.skill_mobile_shot",
+    "pages": [
+      23,
+      95
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "action_slots": 2,
+      "movement": 4,
+      "distance_moved": 8,
+      "unwieldy": false,
+      "ranged": true
+    },
+    "expected": {
+      "legal": true,
+      "movement_limit": 8,
+      "slots_spent": 2,
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.skill_mobile_shot",
+    "pages": [
+      23,
+      95
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "action_slots": 2,
+      "movement": 4,
+      "distance_moved": 8.1,
+      "unwieldy": false,
+      "ranged": true
+    },
+    "expected": {
+      "legal": false,
+      "movement_limit": 8,
+      "slots_spent": 0,
+      "hit_modifier": null
+    }
+  },
+  {
+    "rule": "m.skill_mobile_shot",
+    "pages": [
+      23,
+      95
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "action_slots": 2,
+      "movement": 4,
+      "distance_moved": 8,
+      "unwieldy": true,
+      "ranged": true
+    },
+    "expected": {
+      "legal": false,
+      "movement_limit": 8,
+      "slots_spent": 0,
+      "hit_modifier": null
+    }
+  },
+  {
+    "rule": "m.skill_mobile_shot",
+    "pages": [
+      23,
+      95
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "action_slots": 1,
+      "movement": 4,
+      "distance_moved": 8,
+      "unwieldy": false,
+      "ranged": true
+    },
+    "expected": {
+      "legal": false,
+      "movement_limit": 8,
+      "slots_spent": 0,
+      "hit_modifier": null
+    }
+  },
+  {
+    "rule": "m.skill_mobile_shot",
+    "pages": [
+      23,
+      95
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "action_slots": 2,
+      "movement": 4,
+      "distance_moved": 8,
+      "unwieldy": false,
+      "ranged": true
+    },
+    "expected": {
+      "legal": false,
+      "movement_limit": 8,
+      "slots_spent": 0,
+      "hit_modifier": null
+    }
+  },
+  {
+    "rule": "m.skill_prepare_recovery",
+    "pages": [
+      47,
+      49,
+      92
+    ],
+    "inputs": {
+      "die": 4,
+      "minor_injuries": 1,
+      "resistance": 2,
+      "recovery_faces": [
+        4
+      ],
+      "selected_index": 0
+    },
+    "expected": {
+      "prior_minor_injuries_removed": 1,
+      "skill_extra_dice": 0,
+      "recovery": {
+        "selected_face": 4,
+        "discarded_faces": [],
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.skill_prepare_recovery",
+    "pages": [
+      47,
+      49,
+      92
+    ],
+    "inputs": {
+      "die": 3,
+      "minor_injuries": 1,
+      "resistance": 2,
+      "recovery_faces": [
+        4
+      ],
+      "selected_index": 0
+    },
+    "expected": {
+      "prior_minor_injuries_removed": 0,
+      "skill_extra_dice": 0,
+      "recovery": {
+        "selected_face": 4,
+        "discarded_faces": [],
+        "posture": "t.incapacitated",
+        "resistance": 2,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.skill_prepare_recovery",
+    "pages": [
+      47,
+      49,
+      92
+    ],
+    "inputs": {
+      "die": 4,
+      "minor_injuries": 0,
+      "resistance": 2,
+      "recovery_faces": [
+        1,
+        6
+      ],
+      "selected_index": 0
+    },
+    "expected": {
+      "prior_minor_injuries_removed": 0,
+      "skill_extra_dice": 1,
+      "recovery": {
+        "selected_face": 1,
+        "discarded_faces": [
+          6
+        ],
+        "posture": "t.suppressed",
+        "resistance": 1,
+        "minor_faces": 1,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.skill_prepare_recovery",
+    "pages": [
+      47,
+      49,
+      92
+    ],
+    "inputs": {
+      "die": 4,
+      "minor_injuries": 0,
+      "resistance": 2,
+      "recovery_faces": [
+        3,
+        6,
+        1
+      ],
+      "selected_index": 2,
+      "assisted": true
+    },
+    "expected": {
+      "prior_minor_injuries_removed": 0,
+      "skill_extra_dice": 1,
+      "recovery": {
+        "selected_face": 1,
+        "discarded_faces": [
+          3,
+          6
+        ],
+        "posture": "t.suppressed",
+        "resistance": 1,
+        "minor_faces": 1,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.skill_react_after_charge_move",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "enemy_finished_charge_move": true,
+      "gap": 6,
+      "posture": "t.upright_free",
+      "ready": true,
+      "elect": true,
+      "towards_enemy": true,
+      "engaged_charger_at_end": true,
+      "elect_followup": true
+    },
+    "expected": {
+      "react": true,
+      "ready": false,
+      "before_enemy_attacks": true,
+      "charge_rule": "m.charge_in",
+      "followup_attack": true
+    }
+  },
+  {
+    "rule": "m.skill_react_after_charge_move",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "enemy_finished_charge_move": true,
+      "gap": 6.1,
+      "posture": "t.upright_free",
+      "ready": true,
+      "elect": true,
+      "towards_enemy": true,
+      "engaged_charger_at_end": true,
+      "elect_followup": true
+    },
+    "expected": {
+      "react": false,
+      "ready": true
+    }
+  },
+  {
+    "rule": "m.skill_react_after_charge_move",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "enemy_finished_charge_move": true,
+      "gap": 6,
+      "posture": "t.upright_free",
+      "ready": false,
+      "elect": true,
+      "towards_enemy": true,
+      "engaged_charger_at_end": true,
+      "elect_followup": true
+    },
+    "expected": {
+      "react": false,
+      "ready": false
+    }
+  },
+  {
+    "rule": "m.skill_react_after_charge_move",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "enemy_finished_charge_move": true,
+      "gap": 6,
+      "posture": "t.upright_free",
+      "ready": true,
+      "elect": true,
+      "towards_enemy": false,
+      "engaged_charger_at_end": true,
+      "elect_followup": true
+    },
+    "expected": {
+      "react": false,
+      "ready": true,
+      "reason": "charge_must_approach_declarer"
+    }
+  },
+  {
+    "rule": "m.skill_react_after_charge_move",
+    "pages": [
+      93
+    ],
+    "inputs": {
+      "enemy_finished_charge_move": true,
+      "gap": 6,
+      "posture": "t.upright_free",
+      "ready": true,
+      "elect": true,
+      "towards_enemy": true,
+      "engaged_charger_at_end": false,
+      "elect_followup": true
+    },
+    "expected": {
+      "react": true,
+      "ready": false,
+      "before_enemy_attacks": true,
+      "charge_rule": "m.charge_in",
+      "followup_attack": false
+    }
+  },
+  {
+    "rule": "m.skill_rear_strength",
+    "pages": [
+      85,
+      89,
+      92
+    ],
+    "inputs": {
+      "contact_property": true,
+      "outside_target_arc": true,
+      "already_has_property": false,
+      "strength": 4
+    },
+    "expected": {
+      "bonus": 1,
+      "strength": 5
+    }
+  },
+  {
+    "rule": "m.skill_rear_strength",
+    "pages": [
+      85,
+      89,
+      92
+    ],
+    "inputs": {
+      "contact_property": true,
+      "outside_target_arc": true,
+      "already_has_property": true,
+      "strength": 4
+    },
+    "expected": {
+      "bonus": 2,
+      "strength": 6
+    }
+  },
+  {
+    "rule": "m.skill_rear_strength",
+    "pages": [
+      85,
+      89,
+      92
+    ],
+    "inputs": {
+      "contact_property": true,
+      "outside_target_arc": false,
+      "already_has_property": false,
+      "strength": 4
+    },
+    "expected": {
+      "bonus": 0,
+      "strength": 4
+    }
+  },
+  {
+    "rule": "m.skill_rear_strength",
+    "pages": [
+      85,
+      89,
+      92
+    ],
+    "inputs": {
+      "contact_property": true,
+      "outside_target_arc": true,
+      "already_has_property": false,
+      "strength": 4,
+      "extended_item_ranged": true,
+      "use_compilation_ruling": true
+    },
+    "expected": {
+      "bonus": 0,
+      "strength": 4
+    }
+  },
+  {
+    "rule": "m.skill_rear_strength",
+    "pages": [
+      85,
+      89,
+      92
+    ],
+    "inputs": {
+      "contact_property": false,
+      "outside_target_arc": true,
+      "already_has_property": false,
+      "strength": 4
+    },
+    "expected": {
+      "bonus": 0,
+      "strength": 4
+    }
+  },
+  {
+    "rule": "m.skill_record_restraint",
+    "pages": [
+      21,
+      23,
+      93
+    ],
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true,
+      "target": "v",
+      "restrained_before": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "restrained": [
+        "u",
+        "v"
+      ],
+      "wrapup_capture_modifier": 2,
+      "immediate_removal": false
+    }
+  },
+  {
+    "rule": "m.skill_record_restraint",
+    "pages": [
+      21,
+      23,
+      93
+    ],
+    "inputs": {
+      "engaged": true,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true,
+      "target": "v",
+      "restrained_before": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "restrained": [
+        "u"
+      ],
+      "wrapup_capture_modifier": 1,
+      "immediate_removal": false
+    }
+  },
+  {
+    "rule": "m.skill_record_restraint",
+    "pages": [
+      21,
+      23,
+      93
+    ],
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1.01,
+      "target_in_forward_arc": true,
+      "target": "v",
+      "restrained_before": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "restrained": [
+        "u"
+      ],
+      "wrapup_capture_modifier": 1,
+      "immediate_removal": false
+    }
+  },
+  {
+    "rule": "m.skill_record_restraint",
+    "pages": [
+      21,
+      23,
+      93
+    ],
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true,
+      "target": "u",
+      "restrained_before": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "restrained": [
+        "u"
+      ],
+      "wrapup_capture_modifier": 1,
+      "immediate_removal": false
+    }
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "pages": [
+      47,
+      92
+    ],
+    "inputs": {
+      "ordinary_dice": 1,
+      "attack_damage": 1
+    },
+    "expected": {
+      "roll_count": 2,
+      "retain": 1
+    }
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "pages": [
+      47,
+      92
+    ],
+    "inputs": {
+      "ordinary_dice": 1,
+      "attack_damage": 1,
+      "faces": [
+        6,
+        2
+      ],
+      "keep_index": 1
+    },
+    "expected": {
+      "roll_count": 2,
+      "retained_faces": [
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "pages": [
+      47,
+      92
+    ],
+    "inputs": {
+      "ordinary_dice": 2,
+      "attack_damage": 2,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "roll_count": 1,
+      "retained_faces": [
+        3
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "pages": [
+      47,
+      92
+    ],
+    "inputs": {
+      "ordinary_dice": 1,
+      "attack_damage": null,
+      "faces": []
+    },
+    "expected": {
+      "roll_count": 0,
+      "retained_faces": []
+    }
+  },
+  {
+    "rule": "m.skill_reply_to_misses",
+    "pages": [
+      45,
+      87,
+      91
+    ],
+    "inputs": {
+      "reaction_eligible": true,
+      "ordinary_dice": 2,
+      "attacker_hits": [
+        true,
+        false,
+        false
+      ],
+      "assignments": [
+        "a",
+        "a",
+        "a"
+      ],
+      "reacting_unit": "a"
+    },
+    "expected": {
+      "reaction_dice": 4,
+      "bonus": 2
+    }
+  },
+  {
+    "rule": "m.skill_reply_to_misses",
+    "pages": [
+      45,
+      87,
+      91
+    ],
+    "inputs": {
+      "reaction_eligible": true,
+      "ordinary_dice": 2,
+      "attacker_hits": [
+        true,
+        false,
+        false
+      ],
+      "assignments": [
+        "a",
+        "a",
+        "b"
+      ],
+      "reacting_unit": "a"
+    },
+    "expected": {
+      "unresolved": "which_targets_count",
+      "all_bonus": 2,
+      "against_reactor_bonus": 1
+    }
+  },
+  {
+    "rule": "m.skill_reply_to_misses",
+    "pages": [
+      45,
+      87,
+      91
+    ],
+    "inputs": {
+      "reaction_eligible": true,
+      "ordinary_dice": 2,
+      "attacker_hits": [
+        true,
+        false,
+        false
+      ],
+      "assignments": [
+        "a",
+        "a",
+        "b"
+      ],
+      "reacting_unit": "a",
+      "multi_target_reading": "against_reactor"
+    },
+    "expected": {
+      "reaction_dice": 3,
+      "bonus": 1
+    }
+  },
+  {
+    "rule": "m.skill_reply_to_misses",
+    "pages": [
+      45,
+      87,
+      91
+    ],
+    "inputs": {
+      "reaction_eligible": false,
+      "ordinary_dice": 2,
+      "attacker_hits": [
+        true,
+        false,
+        false
+      ],
+      "assignments": [
+        "a",
+        "a",
+        "a"
+      ],
+      "reacting_unit": "a"
+    },
+    "expected": {
+      "reaction_dice": 0,
+      "bonus": 0
+    }
+  },
+  {
+    "rule": "m.skill_retreat_reflex",
+    "pages": [
+      7,
+      21,
+      92
+    ],
+    "inputs": {
+      "reflex": 3,
+      "die": 1
+    },
+    "expected": {
+      "total": 3,
+      "passed": false,
+      "opposing_modifier": 0
+    }
+  },
+  {
+    "rule": "m.skill_retreat_reflex",
+    "pages": [
+      7,
+      21,
+      92
+    ],
+    "inputs": {
+      "reflex": 4,
+      "die": 2
+    },
+    "expected": {
+      "total": 4,
+      "passed": true,
+      "opposing_modifier": 0
+    }
+  },
+  {
+    "rule": "m.skill_retreat_reflex",
+    "pages": [
+      7,
+      21,
+      92
+    ],
+    "inputs": {
+      "reflex": 5,
+      "die": 2
+    },
+    "expected": {
+      "total": 4,
+      "passed": false,
+      "opposing_modifier": 0
+    }
+  },
+  {
+    "rule": "m.skill_retreat_reflex",
+    "pages": [
+      7,
+      21,
+      92
+    ],
+    "inputs": {
+      "reflex": 5,
+      "die": 2,
+      "other_modifier": 1
+    },
+    "expected": {
+      "total": 5,
+      "passed": true,
+      "opposing_modifier": 0
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_before_shot": "t.suppressed",
+      "target_after_shot": "t.suppressed"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_before_shot": "t.incapacitated",
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": false
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_before_shot": "t.suppressed",
+      "target_after_shot": "t.incapacitated"
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": true
+    }
+  },
+  {
+    "rule": "m.skill_contact_strip_items",
+    "pages": [
+      86,
+      91
+    ],
+    "inputs": {
+      "contact_property": true,
+      "already_has_property": true,
+      "hit": false,
+      "natural_face": 5
+    },
+    "expected": {
+      "grants_property": true,
+      "natural_threshold": 5,
+      "unarmed_reactions_this_combat": true,
+      "items_removed": 0
+    }
+  },
+  {
+    "rule": "m.skill_interrupt_visible_action",
+    "pages": [
+      21,
+      43,
+      92
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "visible_enemy": true,
+      "action_declared": true,
+      "ready": true,
+      "elect": true,
+      "target_before_shot": "t.suppressed",
+      "target_after_shot": null
+    },
+    "expected": {
+      "interrupt": true,
+      "ready": false,
+      "used": true,
+      "shot_target": "declarer",
+      "target_activation_ends": true
+    }
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "inputs": {
+      "ordinary_dice": 0,
+      "attack_damage": 1
+    },
+    "expected": {
+      "roll_count": 0,
+      "retain": 0
+    },
+    "pages": [
+      47,
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_injury_pool",
+    "inputs": {
+      "ordinary_dice": 0,
+      "attack_damage": 1,
+      "faces": []
+    },
+    "expected": {
+      "roll_count": 0,
+      "retained_faces": []
+    },
+    "pages": [
+      47,
+      92
+    ]
+  }
+]

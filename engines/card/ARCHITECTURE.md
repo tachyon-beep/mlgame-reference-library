@@ -1,6 +1,6 @@
 # Reference card game architecture and repository proposal
 
-**Status: proposed.** The [project charter](CHARTER.md) defines the end state. Start the card game in one repository so a rule, its card data, and its conformance evidence can be reviewed together. Publish the neutral specification as a standalone edition. The referee, benchmark bundle, and themed game can each be downloaded separately and declare the edition they use.
+**Status: proposed.** The [project charter](../../CHARTER.md) defines the end state. Start the card game in one repository so a rule, its card data, and its conformance evidence can be reviewed together. Publish the neutral specification as a standalone edition. The referee, benchmark bundle, and themed game can each be downloaded separately and declare the edition they use.
 
 ## Proposed layout
 

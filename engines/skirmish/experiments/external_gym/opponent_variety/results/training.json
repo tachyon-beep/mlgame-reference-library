@@ -1,0 +1,314 @@
+[
+  {
+    "arm": "fixed",
+    "pair": 0,
+    "counts": {
+      "learner_decisions": 69064,
+      "forced_decisions": 4862,
+      "discretionary_decisions": 64202,
+      "decisions_with_padding_masked_out": 69064,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 1,
+    "counts": {
+      "learner_decisions": 67052,
+      "forced_decisions": 4923,
+      "discretionary_decisions": 62129,
+      "decisions_with_padding_masked_out": 67052,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 2,
+    "counts": {
+      "learner_decisions": 66012,
+      "forced_decisions": 5039,
+      "discretionary_decisions": 60973,
+      "decisions_with_padding_masked_out": 66012,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 3,
+    "counts": {
+      "learner_decisions": 64581,
+      "forced_decisions": 4731,
+      "discretionary_decisions": 59850,
+      "decisions_with_padding_masked_out": 64581,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 4,
+    "counts": {
+      "learner_decisions": 69120,
+      "forced_decisions": 5284,
+      "discretionary_decisions": 63836,
+      "decisions_with_padding_masked_out": 69120,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 5,
+    "counts": {
+      "learner_decisions": 65498,
+      "forced_decisions": 4538,
+      "discretionary_decisions": 60960,
+      "decisions_with_padding_masked_out": 65498,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 6,
+    "counts": {
+      "learner_decisions": 69992,
+      "forced_decisions": 4594,
+      "discretionary_decisions": 65398,
+      "decisions_with_padding_masked_out": 69992,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 7,
+    "counts": {
+      "learner_decisions": 65711,
+      "forced_decisions": 4591,
+      "discretionary_decisions": 61120,
+      "decisions_with_padding_masked_out": 65711,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 8,
+    "counts": {
+      "learner_decisions": 67198,
+      "forced_decisions": 4527,
+      "discretionary_decisions": 62671,
+      "decisions_with_padding_masked_out": 67198,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 9,
+    "counts": {
+      "learner_decisions": 67907,
+      "forced_decisions": 3983,
+      "discretionary_decisions": 63924,
+      "decisions_with_padding_masked_out": 67907,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 10,
+    "counts": {
+      "learner_decisions": 69563,
+      "forced_decisions": 5491,
+      "discretionary_decisions": 64072,
+      "decisions_with_padding_masked_out": 69563,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "fixed",
+    "pair": 11,
+    "counts": {
+      "learner_decisions": 65803,
+      "forced_decisions": 4970,
+      "discretionary_decisions": 60833,
+      "decisions_with_padding_masked_out": 65803,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 0,
+    "counts": {
+      "learner_decisions": 71898,
+      "forced_decisions": 3727,
+      "discretionary_decisions": 68171,
+      "decisions_with_padding_masked_out": 71898,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 1,
+    "counts": {
+      "learner_decisions": 71418,
+      "forced_decisions": 4150,
+      "discretionary_decisions": 67268,
+      "decisions_with_padding_masked_out": 71418,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 2,
+    "counts": {
+      "learner_decisions": 71913,
+      "forced_decisions": 4088,
+      "discretionary_decisions": 67825,
+      "decisions_with_padding_masked_out": 71913,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 3,
+    "counts": {
+      "learner_decisions": 70529,
+      "forced_decisions": 3987,
+      "discretionary_decisions": 66542,
+      "decisions_with_padding_masked_out": 70529,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 4,
+    "counts": {
+      "learner_decisions": 72146,
+      "forced_decisions": 3911,
+      "discretionary_decisions": 68235,
+      "decisions_with_padding_masked_out": 72146,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 5,
+    "counts": {
+      "learner_decisions": 69738,
+      "forced_decisions": 4074,
+      "discretionary_decisions": 65664,
+      "decisions_with_padding_masked_out": 69738,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 6,
+    "counts": {
+      "learner_decisions": 73261,
+      "forced_decisions": 3726,
+      "discretionary_decisions": 69535,
+      "decisions_with_padding_masked_out": 73261,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 7,
+    "counts": {
+      "learner_decisions": 71774,
+      "forced_decisions": 3901,
+      "discretionary_decisions": 67873,
+      "decisions_with_padding_masked_out": 71774,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 8,
+    "counts": {
+      "learner_decisions": 69930,
+      "forced_decisions": 3491,
+      "discretionary_decisions": 66439,
+      "decisions_with_padding_masked_out": 69930,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 9,
+    "counts": {
+      "learner_decisions": 70934,
+      "forced_decisions": 3336,
+      "discretionary_decisions": 67598,
+      "decisions_with_padding_masked_out": 70934,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 10,
+    "counts": {
+      "learner_decisions": 75193,
+      "forced_decisions": 4462,
+      "discretionary_decisions": 70731,
+      "decisions_with_padding_masked_out": 75193,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  },
+  {
+    "arm": "varied",
+    "pair": 11,
+    "counts": {
+      "learner_decisions": 72005,
+      "forced_decisions": 4113,
+      "discretionary_decisions": 67892,
+      "decisions_with_padding_masked_out": 72005,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 1536
+    }
+  }
+]

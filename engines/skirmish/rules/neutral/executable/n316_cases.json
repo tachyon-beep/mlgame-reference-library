@@ -1,0 +1,2058 @@
+[
+  {
+    "rule": "m.campaign_repeat_phases",
+    "inputs": {
+      "phase": "claim",
+      "cycle": 1
+    },
+    "expected": {
+      "next_phase": "downtime",
+      "next_cycle": 1,
+      "ordinary_downtime_rules": true,
+      "roster_transition_window": false
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_phases",
+    "inputs": {
+      "phase": "downtime",
+      "cycle": 1
+    },
+    "expected": {
+      "next_phase": "contest",
+      "next_cycle": 1,
+      "ordinary_downtime_rules": false,
+      "roster_transition_window": false
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_phases",
+    "inputs": {
+      "phase": "contest",
+      "cycle": 1
+    },
+    "expected": {
+      "next_phase": "cycle_downtime",
+      "next_cycle": 1,
+      "ordinary_downtime_rules": true,
+      "roster_transition_window": true
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_phases",
+    "inputs": {
+      "phase": "cycle_downtime",
+      "cycle": 1
+    },
+    "expected": {
+      "next_phase": "claim",
+      "next_cycle": 2,
+      "ordinary_downtime_rules": false,
+      "roster_transition_window": false
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_phases",
+    "inputs": {
+      "mode": "unstructured"
+    },
+    "expected": {
+      "continue_campaign": true,
+      "formal_phase_change": false,
+      "automatic_campaign_end": false
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_assets",
+    "inputs": {
+      "refresh": true,
+      "owners": [
+        {
+          "held": [
+            "x",
+            "y",
+            "z"
+          ],
+          "keep": [
+            "x",
+            "z"
+          ],
+          "roster_rating": 2300
+        },
+        {
+          "held": [
+            "w"
+          ],
+          "keep": [],
+          "roster_rating": 999
+        }
+      ],
+      "new_roster_categories": [
+        "c",
+        "c"
+      ],
+      "total_players": 4
+    },
+    "expected": {
+      "refresh": true,
+      "retained": [
+        "x",
+        "z"
+      ],
+      "released": [
+        "y",
+        "w"
+      ],
+      "total_pool_size": 12,
+      "guaranteed_draw_categories": [
+        "c"
+      ]
+    },
+    "pages": [
+      138,
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_assets",
+    "inputs": {
+      "refresh": true,
+      "owners": [
+        {
+          "held": [
+            "x",
+            "y",
+            "z"
+          ],
+          "keep": [
+            "x",
+            "z"
+          ],
+          "roster_rating": 2300
+        },
+        {
+          "held": [
+            "w"
+          ],
+          "keep": [],
+          "roster_rating": 999
+        }
+      ],
+      "new_roster_categories": [
+        "c",
+        "c"
+      ],
+      "total_players": 4,
+      "seed_draws": {
+        "c": "c0"
+      },
+      "shuffled_remaining": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l"
+      ]
+    },
+    "expected": {
+      "refresh": true,
+      "retained": [
+        "x",
+        "z"
+      ],
+      "released": [
+        "y",
+        "w"
+      ],
+      "total_pool_size": 12,
+      "guaranteed_draw_categories": [
+        "c"
+      ],
+      "revealed_pool": [
+        "x",
+        "z",
+        "c0",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "unselected": [
+        "j",
+        "k",
+        "l"
+      ]
+    },
+    "pages": [
+      138,
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_assets",
+    "inputs": {
+      "refresh": false,
+      "owners": [
+        {
+          "held": [
+            "x",
+            "y",
+            "z"
+          ],
+          "keep": [
+            "x",
+            "z"
+          ],
+          "roster_rating": 2300
+        },
+        {
+          "held": [
+            "w"
+          ],
+          "keep": [],
+          "roster_rating": 999
+        }
+      ],
+      "new_roster_categories": [
+        "c",
+        "c"
+      ],
+      "total_players": 4
+    },
+    "expected": {
+      "refresh": false
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.campaign_repeat_assets",
+    "inputs": {
+      "refresh": true,
+      "owners": [
+        {
+          "held": [
+            "x",
+            "y",
+            "z"
+          ],
+          "keep": [
+            "x",
+            "z"
+          ],
+          "roster_rating": 2300
+        },
+        {
+          "held": [
+            "w"
+          ],
+          "keep": [],
+          "roster_rating": 999
+        }
+      ],
+      "new_roster_categories": [
+        "c",
+        "c"
+      ],
+      "total_players": 9
+    },
+    "expected": {
+      "unresolved": "player_count_outside_printed_asset_table"
+    },
+    "pages": [
+      138,
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_change_format",
+    "inputs": {
+      "changes_format": false,
+      "card_ids": [
+        "fmt",
+        "shared"
+      ],
+      "unique_to_old_format": [
+        "fmt"
+      ]
+    },
+    "expected": {
+      "return_to_manager": []
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_change_format",
+    "inputs": {
+      "changes_format": true,
+      "card_ids": [
+        "fmt",
+        "shared"
+      ],
+      "unique_to_old_format": [
+        "fmt"
+      ]
+    },
+    "expected": {
+      "return_to_manager": [
+        "fmt"
+      ]
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 1001,
+      "ordinary_units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "hired_units": [
+        "hire"
+      ],
+      "benefit_units": [
+        "hire",
+        "s"
+      ]
+    },
+    "expected": {
+      "ordinary_limit": 15,
+      "within_limit": true,
+      "total_units": 17
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 2000,
+      "ordinary_units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "hired_units": [
+        "hire"
+      ],
+      "benefit_units": [
+        "hire",
+        "s"
+      ]
+    },
+    "expected": {
+      "ordinary_limit": 15,
+      "within_limit": false,
+      "total_units": 18
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 2001,
+      "ordinary_units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "hired_units": [
+        "hire"
+      ],
+      "benefit_units": [
+        "hire",
+        "s"
+      ]
+    },
+    "expected": {
+      "ordinary_limit": 20,
+      "within_limit": true,
+      "total_units": 22
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 3000,
+      "ordinary_units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "hired_units": [
+        "hire"
+      ],
+      "benefit_units": [
+        "hire",
+        "s"
+      ]
+    },
+    "expected": {
+      "ordinary_limit": 20,
+      "within_limit": false,
+      "total_units": 23
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 3001,
+      "ordinary_units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "hired_units": [
+        "hire"
+      ],
+      "benefit_units": [
+        "hire",
+        "s"
+      ]
+    },
+    "expected": {
+      "ordinary_limit": 25,
+      "within_limit": true,
+      "total_units": 27
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": true,
+      "roster_rating": 1000,
+      "ordinary_units": [],
+      "hired_units": [],
+      "benefit_units": []
+    },
+    "expected": {
+      "unresolved": "no_printed_cap_for_rating_at_or_below_1000",
+      "total_units": 0
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_crew_cap",
+    "inputs": {
+      "enabled": true,
+      "unlimited_chosen_selection": false,
+      "roster_rating": 3001,
+      "ordinary_units": [
+        "u"
+      ],
+      "hired_units": [],
+      "benefit_units": []
+    },
+    "expected": {
+      "additional_cap_applies": false,
+      "total_units": 1
+    },
+    "pages": [
+      316
+    ]
+  },
+  {
+    "rule": "m.cycle_successor",
+    "inputs": {
+      "previous_units": {
+        "a": {
+          "rank": "deputy",
+          "value": 200,
+          "items": [
+            "a1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "b": {
+          "rank": "trainee",
+          "value": 70,
+          "items": [
+            "b1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "c": {
+          "rank": "specialist",
+          "value": 100,
+          "items": [
+            "c1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "d": {
+          "rank": "line",
+          "value": 50,
+          "items": [
+            "d1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        }
+      },
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "new_recruit_cost": 100,
+      "founding_budget": 750,
+      "ordinary_composition_legal": true
+    },
+    "expected": {
+      "permitted": true,
+      "cost": 520,
+      "budget_left": 230,
+      "returning_units": {
+        "a": {
+          "rank": "commander",
+          "value": 200,
+          "items": [
+            "a1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "b": {
+          "rank": "deputy",
+          "value": 70,
+          "items": [
+            "b1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "c": {
+          "rank": "deputy",
+          "value": 100,
+          "items": [
+            "c1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "d": {
+          "rank": "line",
+          "value": 50,
+          "items": [
+            "d1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        }
+      }
+    },
+    "pages": [
+      152,
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor",
+    "inputs": {
+      "previous_units": {
+        "a": {
+          "rank": "deputy",
+          "value": 200,
+          "items": [
+            "a1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "b": {
+          "rank": "trainee",
+          "value": 70,
+          "items": [
+            "b1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "c": {
+          "rank": "specialist",
+          "value": 100,
+          "items": [
+            "c1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "d": {
+          "rank": "line",
+          "value": 50,
+          "items": [
+            "d1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        }
+      },
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "new_recruit_cost": 100,
+      "founding_budget": 750,
+      "ordinary_composition_legal": false
+    },
+    "expected": {
+      "permitted": false,
+      "cost": 520
+    },
+    "pages": [
+      152,
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor",
+    "inputs": {
+      "previous_units": {
+        "a": {
+          "rank": "deputy",
+          "value": 200,
+          "items": [
+            "a1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "b": {
+          "rank": "trainee",
+          "value": 70,
+          "items": [
+            "b1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "c": {
+          "rank": "specialist",
+          "value": 100,
+          "items": [
+            "c1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        },
+        "d": {
+          "rank": "line",
+          "value": 50,
+          "items": [
+            "d1"
+          ],
+          "upgrades": [
+            1
+          ],
+          "injuries": [
+            "i"
+          ]
+        }
+      },
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "new_recruit_cost": 100,
+      "founding_budget": 500,
+      "ordinary_composition_legal": true
+    },
+    "expected": {
+      "permitted": false,
+      "cost": 520
+    },
+    "pages": [
+      152,
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_distinctions",
+    "inputs": {
+      "tallies": {
+        "a": {
+          "holdings": 2,
+          "opposing_casualties": 9,
+          "wealth": 600,
+          "battles": 5,
+          "standing": 7
+        },
+        "b": {
+          "holdings": 5,
+          "opposing_casualties": 9,
+          "wealth": 200,
+          "battles": 4,
+          "standing": 8
+        }
+      }
+    },
+    "expected": {
+      "awards": {
+        "holdings": "b",
+        "opposing_casualties": null,
+        "wealth": "a",
+        "battles": "a",
+        "standing": "b"
+      }
+    },
+    "pages": [
+      152,
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor_awards",
+    "inputs": {
+      "founded_successor": true,
+      "awards": [
+        "holdings"
+      ],
+      "old_recruits": [
+        "v",
+        "w"
+      ],
+      "xp_recipients": [],
+      "first_battle_role": null,
+      "support": null,
+      "previous_starting_choices_finished": false,
+      "available_holdings": [
+        "h",
+        "i"
+      ],
+      "random_holding": null
+    },
+    "expected": {
+      "benefits_apply": true,
+      "extra_random_holding_now": false,
+      "random_holding": null,
+      "experience": {},
+      "unassigned_experience": 0,
+      "starting_reserve_bonus": 0,
+      "starting_standing_bonus": 0,
+      "first_battle_role": null,
+      "free_support": null,
+      "expires": "campaign_end"
+    },
+    "pages": [
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor_awards",
+    "inputs": {
+      "founded_successor": true,
+      "awards": [
+        "holdings"
+      ],
+      "old_recruits": [
+        "v",
+        "w"
+      ],
+      "xp_recipients": [],
+      "first_battle_role": null,
+      "support": null,
+      "previous_starting_choices_finished": true,
+      "available_holdings": [
+        "h",
+        "i"
+      ],
+      "random_holding": "h"
+    },
+    "expected": {
+      "benefits_apply": true,
+      "extra_random_holding_now": true,
+      "random_holding": "h",
+      "experience": {},
+      "unassigned_experience": 0,
+      "starting_reserve_bonus": 0,
+      "starting_standing_bonus": 0,
+      "first_battle_role": null,
+      "free_support": null,
+      "expires": "campaign_end"
+    },
+    "pages": [
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor_awards",
+    "inputs": {
+      "founded_successor": true,
+      "awards": [
+        "wealth",
+        "battles",
+        "standing",
+        "opposing_casualties"
+      ],
+      "old_recruits": [
+        "v",
+        "w"
+      ],
+      "xp_recipients": [
+        "v",
+        "w"
+      ],
+      "first_battle_role": "defender",
+      "support": "medical",
+      "previous_starting_choices_finished": false,
+      "available_holdings": [
+        "h",
+        "i"
+      ],
+      "random_holding": null
+    },
+    "expected": {
+      "benefits_apply": true,
+      "extra_random_holding_now": false,
+      "random_holding": null,
+      "experience": {
+        "v": 1,
+        "w": 1
+      },
+      "unassigned_experience": 1,
+      "starting_reserve_bonus": 100,
+      "starting_standing_bonus": 3,
+      "first_battle_role": "defender",
+      "free_support": "medical",
+      "expires": "campaign_end"
+    },
+    "pages": [
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor_awards",
+    "inputs": {
+      "founded_successor": true,
+      "awards": [
+        "standing"
+      ],
+      "old_recruits": [
+        "v",
+        "w"
+      ],
+      "xp_recipients": [],
+      "first_battle_role": null,
+      "support": "provisioning",
+      "previous_starting_choices_finished": false,
+      "available_holdings": [
+        "h",
+        "i"
+      ],
+      "random_holding": null
+    },
+    "expected": {
+      "benefits_apply": true,
+      "extra_random_holding_now": false,
+      "random_holding": null,
+      "experience": {},
+      "unassigned_experience": 0,
+      "starting_reserve_bonus": 0,
+      "starting_standing_bonus": 0,
+      "first_battle_role": null,
+      "free_support": "provisioning",
+      "expires": "campaign_end"
+    },
+    "pages": [
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_successor_awards",
+    "inputs": {
+      "founded_successor": false,
+      "awards": [
+        "battles"
+      ],
+      "old_recruits": [],
+      "xp_recipients": []
+    },
+    "expected": {
+      "benefits_apply": false
+    },
+    "pages": [
+      317
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "roster",
+      "roster_values": [
+        1875,
+        1400
+      ],
+      "crew_values": [
+        510,
+        490
+      ],
+      "minimum_gap": 400
+    },
+    "expected": {
+      "replace_extra_random_cards": true,
+      "recipient": 1,
+      "credits": 400
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "crew",
+      "roster_values": [
+        1875,
+        1400
+      ],
+      "crew_values": [
+        510,
+        490
+      ],
+      "minimum_gap": 400
+    },
+    "expected": {
+      "replace_extra_random_cards": false,
+      "recipient": null,
+      "credits": 0
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "crew",
+      "roster_values": [
+        900,
+        1800
+      ],
+      "crew_values": [
+        500,
+        900
+      ],
+      "minimum_gap": 400
+    },
+    "expected": {
+      "replace_extra_random_cards": true,
+      "recipient": 0,
+      "credits": 400
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "crew",
+      "roster_values": [
+        900,
+        1800
+      ],
+      "crew_values": [
+        500,
+        899
+      ],
+      "minimum_gap": 400
+    },
+    "expected": {
+      "replace_extra_random_cards": false,
+      "recipient": null,
+      "credits": 0
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "crew",
+      "roster_values": [
+        900,
+        1800
+      ],
+      "crew_values": [
+        500,
+        699
+      ],
+      "minimum_gap": 0
+    },
+    "expected": {
+      "replace_extra_random_cards": true,
+      "recipient": 0,
+      "credits": 100
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": false,
+      "valuation": "roster",
+      "roster_values": [
+        900,
+        2100
+      ],
+      "crew_values": [
+        500,
+        1200
+      ],
+      "minimum_gap": 0
+    },
+    "expected": {
+      "replace_extra_random_cards": false,
+      "recipient": null,
+      "credits": 0
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_gap_budget",
+    "inputs": {
+      "enabled": true,
+      "valuation": "roster",
+      "roster_values": [
+        1000,
+        1000
+      ],
+      "crew_values": [
+        500,
+        600
+      ],
+      "minimum_gap": 0
+    },
+    "expected": {
+      "replace_extra_random_cards": false,
+      "recipient": null,
+      "credits": 0
+    },
+    "pages": [
+      316,
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 500,
+      "fixed_choices": {
+        "random_tactical": 5
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 500,
+      "unused_lost": 0,
+      "temporary_crew_additions": [],
+      "additional_kit_recipients": []
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 800,
+      "fixed_choices": {
+        "random_tactical": 6
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 400,
+      "fixed_choices": {
+        "selected_tactical": 2
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 400,
+      "unused_lost": 0,
+      "temporary_crew_additions": [],
+      "additional_kit_recipients": []
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 800,
+      "fixed_choices": {
+        "selected_tactical": 3
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 400,
+      "fixed_choices": {
+        "random_secondary": 1,
+        "selected_secondary": 1
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 300,
+      "unused_lost": 100,
+      "temporary_crew_additions": [],
+      "additional_kit_recipients": []
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 400,
+      "fixed_choices": {
+        "random_secondary": 2
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 400,
+      "fixed_choices": {
+        "selected_secondary": 2
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 90,
+      "fixed_choices": {
+        "random_secondary": 1
+      },
+      "hires": [],
+      "kit_costs": {}
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "line",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "line",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "line",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 70,
+      "unused_lost": 130,
+      "temporary_crew_additions": [
+        "0",
+        "1",
+        "2"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "line",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "line",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "line",
+          "cost": 20
+        },
+        {
+          "id": "3",
+          "kind": "line",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "unique_hire",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 30,
+      "unused_lost": 170,
+      "temporary_crew_additions": [
+        "0"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "unique_hire",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "unique_hire",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "contract_hunter",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 30,
+      "unused_lost": 170,
+      "temporary_crew_additions": [
+        "0"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "contract_hunter",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "contract_hunter",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "3",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "4",
+          "kind": "generic_hire",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 110,
+      "unused_lost": 90,
+      "temporary_crew_additions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "3",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "4",
+          "kind": "generic_hire",
+          "cost": 20
+        },
+        {
+          "id": "5",
+          "kind": "generic_hire",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "support",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "support",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "support",
+          "cost": 20
+        },
+        {
+          "id": "3",
+          "kind": "support",
+          "cost": 20
+        },
+        {
+          "id": "4",
+          "kind": "support",
+          "cost": 20
+        },
+        {
+          "id": "5",
+          "kind": "support",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 130,
+      "unused_lost": 70,
+      "temporary_crew_additions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 200,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "0",
+          "kind": "trainee",
+          "cost": 20
+        },
+        {
+          "id": "1",
+          "kind": "trainee",
+          "cost": 20
+        },
+        {
+          "id": "2",
+          "kind": "trainee",
+          "cost": 20
+        },
+        {
+          "id": "3",
+          "kind": "trainee",
+          "cost": 20
+        },
+        {
+          "id": "4",
+          "kind": "trainee",
+          "cost": 20
+        },
+        {
+          "id": "5",
+          "kind": "trainee",
+          "cost": 20
+        }
+      ],
+      "kit_costs": {
+        "0": 10
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 130,
+      "unused_lost": 70,
+      "temporary_crew_additions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "additional_kit_recipients": [
+        "0"
+      ]
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 100,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "z",
+          "kind": "trainee",
+          "cost": 30
+        }
+      ],
+      "kit_costs": {},
+      "trainee_composition_ok": false,
+      "trainee_reading": null
+    },
+    "expected": {
+      "unresolved": "trainee_composition_footnote_conflicts_with_prose"
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 100,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "z",
+          "kind": "trainee",
+          "cost": 30
+        }
+      ],
+      "kit_costs": {},
+      "trainee_composition_ok": false,
+      "trainee_reading": "apply_ordinary"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_purchase",
+    "inputs": {
+      "credits": 100,
+      "fixed_choices": {},
+      "hires": [
+        {
+          "id": "z",
+          "kind": "trainee",
+          "cost": 30
+        }
+      ],
+      "kit_costs": {},
+      "trainee_composition_ok": false,
+      "trainee_reading": "explicit_exemption"
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 30,
+      "unused_lost": 70,
+      "temporary_crew_additions": [
+        "z"
+      ],
+      "additional_kit_recipients": []
+    },
+    "pages": [
+      317,
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_service",
+    "inputs": {
+      "kind": "contract_hunter"
+    },
+    "expected": {
+      "crew_addition": true,
+      "roster_addition": false,
+      "ordinary_crew_cap_slot": false,
+      "may_join_group_activation": false,
+      "counts_for_starting_morale_strength": false,
+      "service_battles": 1,
+      "bonus_equipment_retained": false,
+      "contract_extension_eligible": false
+    },
+    "pages": [
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_service",
+    "inputs": {
+      "kind": "support"
+    },
+    "expected": {
+      "crew_addition": true,
+      "roster_addition": false,
+      "ordinary_crew_cap_slot": false,
+      "may_join_group_activation": false,
+      "counts_for_starting_morale_strength": false,
+      "service_battles": 1,
+      "bonus_equipment_retained": false,
+      "contract_extension_eligible": null
+    },
+    "pages": [
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_benefit_service",
+    "inputs": {
+      "kind": "line"
+    },
+    "expected": {
+      "crew_addition": true,
+      "roster_addition": false,
+      "ordinary_crew_cap_slot": false,
+      "may_join_group_activation": false,
+      "counts_for_starting_morale_strength": false,
+      "service_battles": 1,
+      "bonus_equipment_retained": false,
+      "contract_extension_eligible": null
+    },
+    "pages": [
+      318
+    ]
+  },
+  {
+    "rule": "m.cycle_retirement",
+    "inputs": {
+      "rating": 750,
+      "threshold": 4000,
+      "choice": "retire"
+    },
+    "expected": {
+      "permitted": true,
+      "final_encounter": false
+    },
+    "pages": [
+      318,
+      404
+    ]
+  },
+  {
+    "rule": "m.cycle_retirement",
+    "inputs": {
+      "rating": 4000,
+      "threshold": 4000,
+      "choice": "final_encounter"
+    },
+    "expected": {
+      "permitted": false,
+      "final_encounter": false
+    },
+    "pages": [
+      318,
+      404
+    ]
+  },
+  {
+    "rule": "m.cycle_retirement",
+    "inputs": {
+      "rating": 4001,
+      "threshold": 4000,
+      "choice": "final_encounter"
+    },
+    "expected": {
+      "permitted": true,
+      "final_encounter": true
+    },
+    "pages": [
+      318,
+      404
+    ]
+  },
+  {
+    "rule": "m.cycle_retirement",
+    "inputs": {
+      "rating": 2501,
+      "threshold": 2500,
+      "choice": "final_encounter"
+    },
+    "expected": {
+      "permitted": true,
+      "final_encounter": true
+    },
+    "pages": [
+      318,
+      404
+    ]
+  }
+]

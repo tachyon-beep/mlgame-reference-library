@@ -1,0 +1,755 @@
+{
+  "versions": [
+    3,
+    4
+  ],
+  "policy_file_sha256": "c3e58429c69c1e9247017ceb6c917b729251d3cbd9cac94f054ca1571c2fae1b",
+  "purpose": "The unchanged shipped v3 Reference, Rookie and Veteran weights play under v4 sight rules; this release runs no training or checkpoint selection.",
+  "lanes": {
+    "relay": {
+      "newly_blocked_directed": [
+        [
+          "bridge",
+          "pit"
+        ],
+        [
+          "east",
+          "loft"
+        ],
+        [
+          "loft",
+          "east"
+        ],
+        [
+          "pit",
+          "bridge"
+        ]
+      ],
+      "newly_open_directed": [],
+      "changed_undirected": 2
+    },
+    "spillway": {
+      "newly_blocked_directed": [
+        [
+          "a0",
+          "west"
+        ],
+        [
+          "a1",
+          "west"
+        ],
+        [
+          "bridge",
+          "dock"
+        ],
+        [
+          "dock",
+          "bridge"
+        ],
+        [
+          "north",
+          "west"
+        ],
+        [
+          "pit",
+          "south"
+        ],
+        [
+          "quay",
+          "west"
+        ],
+        [
+          "ramp",
+          "west"
+        ],
+        [
+          "south",
+          "pit"
+        ],
+        [
+          "west",
+          "a0"
+        ],
+        [
+          "west",
+          "a1"
+        ],
+        [
+          "west",
+          "north"
+        ],
+        [
+          "west",
+          "quay"
+        ],
+        [
+          "west",
+          "ramp"
+        ]
+      ],
+      "newly_open_directed": [],
+      "changed_undirected": 7
+    },
+    "cistern": {
+      "newly_blocked_directed": [],
+      "newly_open_directed": [],
+      "changed_undirected": 0
+    },
+    "hoist": {
+      "newly_blocked_directed": [],
+      "newly_open_directed": [],
+      "changed_undirected": 0
+    },
+    "demo": {
+      "newly_blocked_directed": [
+        [
+          "bridge",
+          "pit"
+        ],
+        [
+          "pit",
+          "bridge"
+        ]
+      ],
+      "newly_open_directed": [],
+      "changed_undirected": 1
+    }
+  },
+  "demo_fixture": {
+    "first_seed": 191000000,
+    "games_per_tier_per_version": 192,
+    "reference_side": 0
+  },
+  "legal_shot_measurement": "At every v4 decision, query v3 and v4 legal shots on the same state and acting gang. Count each decision once.",
+  "version_contrast": "v4 minus v3 on matched arena, seed, policies and starting side. Both sides stay together in each held-out seed-pair bootstrap. Fixed demo bootstraps its single-side seeds.",
+  "opponents": {
+    "rookie": {
+      "held_out": {
+        "v3": {
+          "games": 768,
+          "reference_wins": 267,
+          "draws": 422,
+          "reference_losses": 79,
+          "opponent_win_rate": 0.10286458333333333,
+          "reference_win_rate": 0.34765625,
+          "reference_score_rate": 0.6223958333333334,
+          "reference_win_rate_ci95": [
+            0.3138020833333333,
+            0.3815104166666667
+          ],
+          "opponent_win_rate_ci95": [
+            0.08072916666666667,
+            0.12630208333333334
+          ],
+          "reference_score_rate_ci95": [
+            0.599609375,
+            0.64453125
+          ]
+        },
+        "v4": {
+          "games": 768,
+          "reference_wins": 269,
+          "draws": 416,
+          "reference_losses": 83,
+          "opponent_win_rate": 0.10807291666666667,
+          "reference_win_rate": 0.3502604166666667,
+          "reference_score_rate": 0.62109375,
+          "reference_win_rate_ci95": [
+            0.3151041666666667,
+            0.3854166666666667
+          ],
+          "opponent_win_rate_ci95": [
+            0.08463541666666667,
+            0.13151041666666666
+          ],
+          "reference_score_rate_ci95": [
+            0.5983072916666666,
+            0.6438802083333334
+          ]
+        },
+        "opponent_win_rate_delta": {
+          "difference": 0.005208333333333333,
+          "ci95": [
+            -0.0078125,
+            0.018229166666666668
+          ]
+        },
+        "opponent_score_rate_delta": {
+          "difference": 0.0013020833333333333,
+          "ci95": [
+            -0.012369791666666666,
+            0.014322916666666666
+          ]
+        },
+        "draw_rate_delta": {
+          "difference": -0.0078125,
+          "ci95": [
+            -0.033854166666666664,
+            0.015625
+          ]
+        },
+        "by_arena": {
+          "relay": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 66,
+              "draws": 108,
+              "reference_losses": 18,
+              "opponent_win_rate": 0.09375,
+              "reference_win_rate": 0.34375,
+              "reference_score_rate": 0.625
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 69,
+              "draws": 105,
+              "reference_losses": 18,
+              "opponent_win_rate": 0.09375,
+              "reference_win_rate": 0.359375,
+              "reference_score_rate": 0.6328125
+            }
+          },
+          "spillway": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 76,
+              "draws": 101,
+              "reference_losses": 15,
+              "opponent_win_rate": 0.078125,
+              "reference_win_rate": 0.3958333333333333,
+              "reference_score_rate": 0.6588541666666666
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 75,
+              "draws": 98,
+              "reference_losses": 19,
+              "opponent_win_rate": 0.09895833333333333,
+              "reference_win_rate": 0.390625,
+              "reference_score_rate": 0.6458333333333334
+            }
+          },
+          "cistern": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 63,
+              "draws": 105,
+              "reference_losses": 24,
+              "opponent_win_rate": 0.125,
+              "reference_win_rate": 0.328125,
+              "reference_score_rate": 0.6015625
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 63,
+              "draws": 105,
+              "reference_losses": 24,
+              "opponent_win_rate": 0.125,
+              "reference_win_rate": 0.328125,
+              "reference_score_rate": 0.6015625
+            }
+          },
+          "hoist": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 62,
+              "draws": 108,
+              "reference_losses": 22,
+              "opponent_win_rate": 0.11458333333333333,
+              "reference_win_rate": 0.3229166666666667,
+              "reference_score_rate": 0.6041666666666666
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 62,
+              "draws": 108,
+              "reference_losses": 22,
+              "opponent_win_rate": 0.11458333333333333,
+              "reference_win_rate": 0.3229166666666667,
+              "reference_score_rate": 0.6041666666666666
+            }
+          }
+        }
+      },
+      "fixed_demo": {
+        "v3": {
+          "games": 192,
+          "reference_wins": 79,
+          "draws": 89,
+          "reference_losses": 24,
+          "opponent_win_rate": 0.125,
+          "reference_win_rate": 0.4114583333333333,
+          "reference_score_rate": 0.6432291666666666,
+          "reference_win_rate_ci95": [
+            0.34375,
+            0.484375
+          ],
+          "opponent_win_rate_ci95": [
+            0.078125,
+            0.171875
+          ],
+          "reference_score_rate_ci95": [
+            0.5963541666666666,
+            0.6901041666666666
+          ]
+        },
+        "v4": {
+          "games": 192,
+          "reference_wins": 79,
+          "draws": 92,
+          "reference_losses": 21,
+          "opponent_win_rate": 0.109375,
+          "reference_win_rate": 0.4114583333333333,
+          "reference_score_rate": 0.6510416666666666,
+          "reference_win_rate_ci95": [
+            0.34375,
+            0.484375
+          ],
+          "opponent_win_rate_ci95": [
+            0.06770833333333333,
+            0.15625
+          ],
+          "reference_score_rate_ci95": [
+            0.6067708333333334,
+            0.6979166666666666
+          ]
+        },
+        "opponent_win_rate_delta": {
+          "difference": -0.015625,
+          "ci95": [
+            -0.046875,
+            0.010416666666666666
+          ]
+        },
+        "opponent_score_rate_delta": {
+          "difference": -0.0078125,
+          "ci95": [
+            -0.036458333333333336,
+            0.018229166666666668
+          ]
+        },
+        "draw_rate_delta": {
+          "difference": 0.015625,
+          "ci95": [
+            -0.03125,
+            0.0625
+          ]
+        }
+      },
+      "trajectory_and_shot_counts": {
+        "relay": {
+          "decisions": 18829,
+          "states_with_a_shot_under_either_rule": 8036,
+          "states_with_changed_legal_shots": 371,
+          "games": 192,
+          "games_with_changed_legal_shots": 90,
+          "games_with_changed_action_sequence": 99,
+          "games_with_changed_winner_or_draw": 33,
+          "first_example": {
+            "arena": "relay",
+            "seed": 181000000,
+            "reference_side": 0,
+            "decision": 104,
+            "round": 15,
+            "newly_blocked": [
+              {
+                "fighter": 1,
+                "kind": "shoot",
+                "target": 2,
+                "from": "pit",
+                "to": "bridge"
+              }
+            ],
+            "newly_opened": []
+          }
+        },
+        "spillway": {
+          "decisions": 18287,
+          "states_with_a_shot_under_either_rule": 7790,
+          "states_with_changed_legal_shots": 786,
+          "games": 192,
+          "games_with_changed_legal_shots": 136,
+          "games_with_changed_action_sequence": 160,
+          "games_with_changed_winner_or_draw": 60,
+          "first_example": {
+            "arena": "spillway",
+            "seed": 181010000,
+            "reference_side": 0,
+            "decision": 82,
+            "round": 13,
+            "newly_blocked": [
+              {
+                "fighter": 3,
+                "kind": "shoot",
+                "target": 0,
+                "from": "bridge",
+                "to": "dock"
+              }
+            ],
+            "newly_opened": []
+          }
+        },
+        "cistern": {
+          "decisions": 18780,
+          "states_with_a_shot_under_either_rule": 7563,
+          "states_with_changed_legal_shots": 0,
+          "games": 192,
+          "games_with_changed_legal_shots": 0,
+          "games_with_changed_action_sequence": 0,
+          "games_with_changed_winner_or_draw": 0,
+          "first_example": null
+        },
+        "hoist": {
+          "decisions": 19451,
+          "states_with_a_shot_under_either_rule": 7515,
+          "states_with_changed_legal_shots": 0,
+          "games": 192,
+          "games_with_changed_legal_shots": 0,
+          "games_with_changed_action_sequence": 0,
+          "games_with_changed_winner_or_draw": 0,
+          "first_example": null
+        },
+        "demo": {
+          "decisions": 18213,
+          "states_with_a_shot_under_either_rule": 7705,
+          "states_with_changed_legal_shots": 152,
+          "games": 192,
+          "games_with_changed_legal_shots": 34,
+          "games_with_changed_action_sequence": 53,
+          "games_with_changed_winner_or_draw": 23,
+          "first_example": {
+            "arena": "demo",
+            "seed": 191000005,
+            "reference_side": 0,
+            "decision": 86,
+            "round": 15,
+            "newly_blocked": [
+              {
+                "fighter": 3,
+                "kind": "shoot",
+                "target": 1,
+                "from": "bridge",
+                "to": "pit"
+              }
+            ],
+            "newly_opened": []
+          }
+        }
+      }
+    },
+    "veteran": {
+      "held_out": {
+        "v3": {
+          "games": 768,
+          "reference_wins": 109,
+          "draws": 312,
+          "reference_losses": 347,
+          "opponent_win_rate": 0.4518229166666667,
+          "reference_win_rate": 0.14192708333333334,
+          "reference_score_rate": 0.3450520833333333,
+          "reference_win_rate_ci95": [
+            0.11848958333333333,
+            0.16666666666666666
+          ],
+          "opponent_win_rate_ci95": [
+            0.4166666666666667,
+            0.4869791666666667
+          ],
+          "reference_score_rate_ci95": [
+            0.3209635416666667,
+            0.3684895833333333
+          ]
+        },
+        "v4": {
+          "games": 768,
+          "reference_wins": 120,
+          "draws": 297,
+          "reference_losses": 351,
+          "opponent_win_rate": 0.45703125,
+          "reference_win_rate": 0.15625,
+          "reference_score_rate": 0.349609375,
+          "reference_win_rate_ci95": [
+            0.13020833333333334,
+            0.18229166666666666
+          ],
+          "opponent_win_rate_ci95": [
+            0.4205729166666667,
+            0.4921875
+          ],
+          "reference_score_rate_ci95": [
+            0.32421875,
+            0.3743489583333333
+          ]
+        },
+        "opponent_win_rate_delta": {
+          "difference": 0.005208333333333333,
+          "ci95": [
+            -0.020833333333333332,
+            0.029947916666666668
+          ]
+        },
+        "opponent_score_rate_delta": {
+          "difference": -0.004557291666666667,
+          "ci95": [
+            -0.01953125,
+            0.01171875
+          ]
+        },
+        "draw_rate_delta": {
+          "difference": -0.01953125,
+          "ci95": [
+            -0.045572916666666664,
+            0.006510416666666667
+          ]
+        },
+        "by_arena": {
+          "relay": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 20,
+              "draws": 86,
+              "reference_losses": 86,
+              "opponent_win_rate": 0.4479166666666667,
+              "reference_win_rate": 0.10416666666666667,
+              "reference_score_rate": 0.328125
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 30,
+              "draws": 72,
+              "reference_losses": 90,
+              "opponent_win_rate": 0.46875,
+              "reference_win_rate": 0.15625,
+              "reference_score_rate": 0.34375
+            }
+          },
+          "spillway": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 24,
+              "draws": 79,
+              "reference_losses": 89,
+              "opponent_win_rate": 0.4635416666666667,
+              "reference_win_rate": 0.125,
+              "reference_score_rate": 0.3307291666666667
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 25,
+              "draws": 78,
+              "reference_losses": 89,
+              "opponent_win_rate": 0.4635416666666667,
+              "reference_win_rate": 0.13020833333333334,
+              "reference_score_rate": 0.3333333333333333
+            }
+          },
+          "cistern": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 26,
+              "draws": 75,
+              "reference_losses": 91,
+              "opponent_win_rate": 0.4739583333333333,
+              "reference_win_rate": 0.13541666666666666,
+              "reference_score_rate": 0.3307291666666667
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 26,
+              "draws": 75,
+              "reference_losses": 91,
+              "opponent_win_rate": 0.4739583333333333,
+              "reference_win_rate": 0.13541666666666666,
+              "reference_score_rate": 0.3307291666666667
+            }
+          },
+          "hoist": {
+            "v3": {
+              "games": 192,
+              "reference_wins": 39,
+              "draws": 72,
+              "reference_losses": 81,
+              "opponent_win_rate": 0.421875,
+              "reference_win_rate": 0.203125,
+              "reference_score_rate": 0.390625
+            },
+            "v4": {
+              "games": 192,
+              "reference_wins": 39,
+              "draws": 72,
+              "reference_losses": 81,
+              "opponent_win_rate": 0.421875,
+              "reference_win_rate": 0.203125,
+              "reference_score_rate": 0.390625
+            }
+          }
+        }
+      },
+      "fixed_demo": {
+        "v3": {
+          "games": 192,
+          "reference_wins": 47,
+          "draws": 64,
+          "reference_losses": 81,
+          "opponent_win_rate": 0.421875,
+          "reference_win_rate": 0.24479166666666666,
+          "reference_score_rate": 0.4114583333333333,
+          "reference_win_rate_ci95": [
+            0.18229166666666666,
+            0.3020833333333333
+          ],
+          "opponent_win_rate_ci95": [
+            0.3541666666666667,
+            0.4947916666666667
+          ],
+          "reference_score_rate_ci95": [
+            0.3515625,
+            0.4661458333333333
+          ]
+        },
+        "v4": {
+          "games": 192,
+          "reference_wins": 50,
+          "draws": 66,
+          "reference_losses": 76,
+          "opponent_win_rate": 0.3958333333333333,
+          "reference_win_rate": 0.2604166666666667,
+          "reference_score_rate": 0.4322916666666667,
+          "reference_win_rate_ci95": [
+            0.19791666666666666,
+            0.3229166666666667
+          ],
+          "opponent_win_rate_ci95": [
+            0.328125,
+            0.46875
+          ],
+          "reference_score_rate_ci95": [
+            0.375,
+            0.4895833333333333
+          ]
+        },
+        "opponent_win_rate_delta": {
+          "difference": -0.026041666666666668,
+          "ci95": [
+            -0.06770833333333333,
+            0.010416666666666666
+          ]
+        },
+        "opponent_score_rate_delta": {
+          "difference": -0.020833333333333332,
+          "ci95": [
+            -0.0546875,
+            0.010416666666666666
+          ]
+        },
+        "draw_rate_delta": {
+          "difference": 0.010416666666666666,
+          "ci95": [
+            -0.026041666666666668,
+            0.046875
+          ]
+        }
+      },
+      "trajectory_and_shot_counts": {
+        "relay": {
+          "decisions": 16309,
+          "states_with_a_shot_under_either_rule": 6929,
+          "states_with_changed_legal_shots": 450,
+          "games": 192,
+          "games_with_changed_legal_shots": 83,
+          "games_with_changed_action_sequence": 101,
+          "games_with_changed_winner_or_draw": 49,
+          "first_example": {
+            "arena": "relay",
+            "seed": 181000000,
+            "reference_side": 0,
+            "decision": 54,
+            "round": 10,
+            "newly_blocked": [
+              {
+                "fighter": 0,
+                "kind": "blind_fire",
+                "target": 2,
+                "from": "loft",
+                "to": "east"
+              }
+            ],
+            "newly_opened": []
+          }
+        },
+        "spillway": {
+          "decisions": 17292,
+          "states_with_a_shot_under_either_rule": 6372,
+          "states_with_changed_legal_shots": 404,
+          "games": 192,
+          "games_with_changed_legal_shots": 90,
+          "games_with_changed_action_sequence": 145,
+          "games_with_changed_winner_or_draw": 61,
+          "first_example": {
+            "arena": "spillway",
+            "seed": 181010000,
+            "reference_side": 0,
+            "decision": 47,
+            "round": 6,
+            "newly_blocked": [
+              {
+                "fighter": 1,
+                "kind": "shoot",
+                "target": 2,
+                "from": "a0",
+                "to": "west"
+              }
+            ],
+            "newly_opened": []
+          }
+        },
+        "cistern": {
+          "decisions": 16875,
+          "states_with_a_shot_under_either_rule": 6567,
+          "states_with_changed_legal_shots": 0,
+          "games": 192,
+          "games_with_changed_legal_shots": 0,
+          "games_with_changed_action_sequence": 0,
+          "games_with_changed_winner_or_draw": 0,
+          "first_example": null
+        },
+        "hoist": {
+          "decisions": 16278,
+          "states_with_a_shot_under_either_rule": 6013,
+          "states_with_changed_legal_shots": 0,
+          "games": 192,
+          "games_with_changed_legal_shots": 0,
+          "games_with_changed_action_sequence": 0,
+          "games_with_changed_winner_or_draw": 0,
+          "first_example": null
+        },
+        "demo": {
+          "decisions": 16295,
+          "states_with_a_shot_under_either_rule": 6429,
+          "states_with_changed_legal_shots": 58,
+          "games": 192,
+          "games_with_changed_legal_shots": 19,
+          "games_with_changed_action_sequence": 39,
+          "games_with_changed_winner_or_draw": 19,
+          "first_example": {
+            "arena": "demo",
+            "seed": 191000030,
+            "reference_side": 0,
+            "decision": 36,
+            "round": 6,
+            "newly_blocked": [
+              {
+                "fighter": 2,
+                "kind": "blind_fire",
+                "target": 1,
+                "from": "pit",
+                "to": "bridge"
+              }
+            ],
+            "newly_opened": []
+          }
+        }
+      }
+    }
+  }
+}
