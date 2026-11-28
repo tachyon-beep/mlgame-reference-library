@@ -36,6 +36,8 @@ A detail that first appeared in a game can be a fact of the setting, and the gam
 - Exist only to make one game work. If it would be false in another game, it belongs in that game's chapter, as presentation or interpretation.
 - Turn something that happened in one game's play into a fact. Outcomes of play are possible histories, not canon.
 
+A game's silence is not an invariant. If a game built on the setting never names a person, a place or a date, that is a gap the setting may fill, not a fact the setting must protect. Games are not fixed consumers of the setting. The setting may change under them, on the same condition the engine works to: the change has to be one every game built on it can take. Naming the librarian passes, because a card that says "the librarian" is still true. Giving her a name a card contradicts does not. Only something the bible leaves open on purpose, and says so, is protected from being filled.
+
 An addition does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
 ### The steps

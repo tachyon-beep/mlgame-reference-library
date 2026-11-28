@@ -157,6 +157,8 @@ Each entry ends with tags.
 
 **5.8 The children who wrote in.** A couple of hundred letters were read on the show. The six are among those children. Many still live in the Basin and many left. Those who left are asked to the reunion by phone and on air, through a mother or an aunt who says she will pass it on. Mara's is the only card. *Lantern and Station. Risk: medium. No total, no group that nobody can place, and nothing that puts a second card in the world.*
 
+**5.9 The librarian has a name.** The card game calls her "the librarian" on at least five cards and never names her. Draft 2 first treated that as a rule and declined to name her. John's ruling (28 Nov): a game not saying something is a gap, not a lore invariant. The bible may fill it, provided every game built on the bible can take the change. This one passes: a card that says "the librarian" stays true once the bible says who she is, and no card has to be reprinted. Proposed: Marian Tolliver, 61, the library's one paid member of staff, who has run the handover desk since before the cable sale and still owes a former viewer an appointment. The name is a placeholder for the setting lane to replace. *Town. Stage: any. Risk: low, provided nothing printed about "the librarian" on a card or in Main Street becomes false. That check is owed before it lands.*
+
 ## Module 6. Motifs and sets
 
 *Things that come in kinds, for games with little or no story. Counts are approximate on purpose.*
@@ -219,7 +221,6 @@ Kept so they are not proposed again. The later rows were declined after review, 
 | A count of sixteen services and a twenty-eight-name measure of a town's health | Score sheets. The setting's stakes are not a number. |
 | A paragraph cut from the co-op history to fit one page; a man paying the co-op's phone bill himself | Each quietly answers something the bible leaves alone: why the drivers were left out, and who the anonymous caller is. |
 | A ten-year-old who watches at a neighbor's and wants to be on television | A second Mara offered to the Host, and another young person carrying the weight. |
-| A named paid librarian | "The librarian" is a deliberately unnamed figure on at least five cards. |
 | Lines that narrate the station: the Host reading two words "with real pleasure", the Call-In Line saying "Stay with us and see" | The station's feelings are never narrated, and its voice is the setting lane's to write. |
 | Joint School Board, Fire Mutual Aid, Library District | Three more boards made the leftovers look like a government. |
 | Town marks (bell, stone, leaf, sun) and silver for the station | Puns, and a fifth suit. |
@@ -258,6 +259,7 @@ Main Street invented six town Circles and asked whether the setting really conta
 5. **The cast as an appendix** (5.1), and which four or five people, if any, are promoted into the bible.
 6. **Whether another game may be set in the second arc.** Not assumed either way here.
 7. **The gaps under "Still missing".** Whether to have them drafted next. The strategy slice waits on two of them.
+8. **The librarian's name** (5.9). Added after your ruling that a game's silence is a gap, not an invariant. Accept the principle and the name, or the principle with another name.
 
 ## What happens next
 
@@ -269,7 +271,7 @@ Two checks happen at that point, because the review showed they matter. Every ac
 
 Names as resolved after clashes between drafters were removed. Checked against the bible's Who's who and scenes. The reviewer also checked the drafts against the card program text and found no collisions, but three names sat close to printed ones and are changed here. The setting lane should check again before any is used.
 
-**Bellweather.** Opal Rasmussen, 71, worked the cable company counter for years before the sale and folds at the laundromat now; she would like to be asked what the counter was like. Curtis Vance, 44, owns the diner and would like to close at midnight. Russ Hobbs, 58, a warehouse shift lead who lives on Canal Street under his own loading lights. Jesse Larkin, 10, who wants a dog and has a library book two years overdue. Win Oakes, who has the key to the library's heated room. Ada Pruitt, whose Canal Street porch is where three households eat on Sunday. Wes Webb, who keeps the early shift's swap sheet. Odell Varga, who does one load on Thursday evenings and stays three hours. Hazel Pike, who reads the dam gauge. Abel Strand, who tries the doors of the empty shops at dusk because he promised the owners. Mrs. Eads and her dog. Lorraine Beck, on the diner's late shift. The librarian stays unnamed.
+**Bellweather.** Opal Rasmussen, 71, worked the cable company counter for years before the sale and folds at the laundromat now; she would like to be asked what the counter was like. Curtis Vance, 44, owns the diner and would like to close at midnight. Russ Hobbs, 58, a warehouse shift lead who lives on Canal Street under his own loading lights. Jesse Larkin, 10, who wants a dog and has a library book two years overdue. Win Oakes, who has the key to the library's heated room. Ada Pruitt, whose Canal Street porch is where three households eat on Sunday. Wes Webb, who keeps the early shift's swap sheet. Odell Varga, who does one load on Thursday evenings and stays three hours. Hazel Pike, who reads the dam gauge. Abel Strand, who tries the doors of the empty shops at dusk because he promised the owners. Mrs. Eads and her dog. Lorraine Beck, on the diner's late shift. Marian Tolliver, 61, the librarian (5.9; the name is a placeholder).
 
 **Garnet Crossing.** Wanda Jarvi, 63, the school secretary, who runs the school tree in the printed order. Earl Sorensen, 77, in the last house below the bend, with a light on late. Tomas Quintero, 31, a fire lieutenant who works days in Bellweather. Nell Curnow, 84, who was snowed in the bad winter and wants not to be asked about it. Joyce Maddox, 49, whose forecourt is where a cell phone works. Signe Aho, who walks the door round.
 
