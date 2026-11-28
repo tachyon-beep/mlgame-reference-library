@@ -207,3 +207,15 @@ Line 33:
 ````text
 **Design record.** The World places the same two-Supply Plan in both runs. Its Day preparation adds a Hands 2 demand at either program. I chose a baseline Plan with a legal stage window at both because a Wiring-only intervention could never affect a stage at the studio. Its internal mechanical references to the dated baseline are kept in impaired/. The six capabilities preserve Lockwork/Wiring, Stealth/Privacy, Influence/Voice, Force/Hands, Lore/Memory and Magic/Signal. The fixed late-Day deal is a guided exercise.
 ````
+
+## Addendum (S3, alice-sentence-first branch only)
+
+Rewritten on the `alice-sentence-first` branch after the merge of `seg-S2-verified`: its link to the walled fit check *Before the Verdict* became plain text (and its ENGINE-TERMS link was relinked). Line number as of library commit `2a951a2` on `alice-sentence-first`. The linked file is at `themes/alice/before-the-verdict.md` beside this one.
+
+### games/sentence-first-card/design.md
+
+Line 5:
+
+````text
+This is a fresh design for the Alice game on the shared engine, written for Wonderland and not translated from another game's cards. It takes what worked from [Before the Verdict](../before-the-verdict.md) and replaces what that draft could not fix without leaving its brief. The engine reference is [ENGINE-TERMS.md](../../../constructed-games/ENGINE-TERMS.md) and the *The One Who Stayed* r13 rulebook. Nothing here asks for an engine change. One piece depends on the `FINALE` term, which is on the unmerged `rc2` branch.
+````

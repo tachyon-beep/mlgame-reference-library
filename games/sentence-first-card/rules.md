@@ -10,7 +10,7 @@
 
 ## Term map
 
-Left column is the engine reference from [ENGINE-TERMS.md](../../../constructed-games/ENGINE-TERMS.md), or the plain r13 word where the engine file has no entry yet.
+Left column is the engine reference from [ENGINE-TERMS.md](../../engines/card/ENGINE-TERMS.md), or the plain r13 word where the engine file has no entry yet.
 
 ### Seats, time and score
 

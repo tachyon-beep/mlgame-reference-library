@@ -2,7 +2,7 @@
 
 **Status:** working draft, 27 November 2026. Exploratory. Nothing here has been played.
 
-This is a fresh design for the Alice game on the shared engine, written for Wonderland and not translated from another game's cards. It takes what worked from [Before the Verdict](../before-the-verdict.md) and replaces what that draft could not fix without leaving its brief. The engine reference is [ENGINE-TERMS.md](../../../constructed-games/ENGINE-TERMS.md) and the *The One Who Stayed* r13 rulebook. Nothing here asks for an engine change. One piece depends on the `FINALE` term, which is on the unmerged `rc2` branch.
+This is a fresh design for the Alice game on the shared engine, written for Wonderland and not translated from another game's cards. It takes what worked from *Before the Verdict*, an earlier fit check (walled; see impaired/README.md), and replaces what that draft could not fix without leaving its brief. The engine reference is [ENGINE-TERMS.md](../../engines/card/ENGINE-TERMS.md) and the *The One Who Stayed* r13 rulebook. Nothing here asks for an engine change. One piece depends on the `FINALE` term, which is on the unmerged `rc2` branch.
 
 **Source.** Carroll's *Alice's Adventures in Wonderland* (1865) only, with Tenniel. Quotation marks mark Carroll's words. Nothing comes from *Through the Looking-Glass* or from any later adaptation.
 
