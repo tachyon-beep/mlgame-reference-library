@@ -152,3 +152,47 @@ The review also asked for the setting's invariants in one place. The bible's ref
 **John's ruling on the threes (28 Nov).** A discrete event in the canon can have three named consequences without those being the only three. So the bible keeps the three saved productions and the three first jobs, and says the other desks had plans and beginnings of their own that nobody listed. This replaces the first two verdicts above.
 
 Nothing was removed only because it came from the card game. The station saving productions for the right night, and stopping a promised program having a cost, both stay as facts of the world.
+
+**A gap is not a rule (John, 28 Nov).** Something a game leaves unsaid, such as the librarian's name, is a gap and not an invariant. The setting can fill it, provided every game set in the Basin can take the addition unchanged. Added to the bible's writer notes.
+
+**What the bible is for (John, 28 Nov).** It no longer aims to describe just enough setting for its games. It aims to describe the Basin as fully as is practical, so there is material to draw on when a game needs something filled in or adjusted. The bible's opening and the gap note now say so.
+
+### RC2-11 · How the station gathered its desks (John, 28 Nov)
+
+John's clarification, written fresh into the Lore Guide's "What the station is" and "The Host and its desks" and carried to the setting bible by the generator. No rule or card text changes.
+
+- **Order.** The Host came first, from Mara's letter. The other desks gathered to it in the years the building stood dark, as the town went without things it was owed.
+- **The list is not closed.** If the Basin came to need something new, the station would grow a desk for it. The three local desks were already an instance of this.
+- **Why the desks get along.** Each desk knows only that something is needed and could be supplied better, in the terms of its own job. To all of them it is the same work, so no desk works against another's project. Added to the writer note "What the station can't do".
+- **Unchanged.** What first took the obligation up stays unexplained in print. Each desk keeps its "left undone in 1997" line as its seed.
+- **Each desk stands where a person once did more than their job** (John, same day). The pre-1997 floor manager's weekly ring-around had knock-on effects in all four towns that stopped when they left; Booking fills that place. Written as the worked example, with one sentence extending it to the other desks.
+
+### RC2-12 · Two station buildings and the detective show (John, 28 Nov)
+
+Lore Guide and setting bible only. No card or rule text changes, and no printed card conflicts.
+
+- **Two buildings.** The town studio (one room behind the cable counter in Bellweather, walk-in community slots, where *The Lantern Room* was made; now the laundromat) and the main building (past the last houses, below the low dam: transmitter and broadcast equipment, phone room, tape library, larger studios for the news and professional programs). This names what was already printed: the laundromat's painted-over studio door, "the working studio out past the last houses", X04 The Transmitter Below the Dam, the phones ringing in an empty building, and Studio Three.
+- **"The studio" and "the old studio"** in programs and endings now mean the main building, stated once in the Lore Guide.
+- **The wealth.** Channel 47 was built when the Basin had the money to cable all four towns.
+- **The detective show** is a real 1980s series from the station's own library, in crates of tapes that mostly still play. This replaces "cheap bought-in television ... arrive in crates", which implied new deliveries.
+- **Judgement calls of mine.** The main building is placed below the low dam so it agrees with X04. Mail for every program came to the main building, which is how Mara's letter is in the building that came back.
+- **The mast** (John, decided on a card, same day). The main building stays below the low dam. The relay mast above the Garnet Crossing fire station was the old station's link to the outside, which ties the two towns without moving anything printed. John's follow-up: the mast is the valley's general transmission site because it is the highest point, and it relays Channel 47 over the air to houses off the cable. This squares with X04 (the station's own transmitter below the dam feeds the cable and the mast) and with the printed sign-off scene where a neighbor up by the mast flips the breaker.
+- **Echoes** (John, same day). Writer note added: town habits a desk carries further are welcome, never in the station's voice, never blaming the town, and spread so no town becomes an argument about one issue.
+- **Still open with John:** which building *The Lantern Room* was made in. RC2-12 says the town studio; the printed evidence is mixed and it is one sentence to flip.
+- **No off switch** (writer note). The mast, cable and power can be interrupted for an evening but never stop the station. The printed breaker scene is World card W33 Please Stand By: the station itself rings a neighbor and asks, and the slate is the station on air.
+- **The Lantern Room was made at the town studio** (John ruled, same day), and the obligation began there. The split is professional work at the dam site, amateur and public-access work in town. Mara's letter is now left on the desk in the town studio (timeline, origin paragraphs). Squared with the laundromat: the room behind the painted fire door was never let and nobody has a key, and the Host is heard on that block more than anywhere, including on the set over the dryers. The unlet room is my call.
+- **The two arcs and the sites.** New paragraph in the second-arc section: in the first arc the station works where people can be met (the laundromat set, the shop window, a studio chair) because every step needs a yes; after ten it has less reason to be met, and the work is done below the dam and sent from the mast.
+- **The reunion's seats.** Knock-on from the town-studio ruling: the reunion is "back on the set" (was "back in the studio"), and the Lore Guide now says the town room never held more than a dozen chairs, so the Host is laying out the reunion at the main building. Guests still drive out, as printed.
+
+### RC2-13 · One setting bible (John, 28 Nov)
+
+John's direction: three primary documents. Neutral rules, one setting bible, and the game that combines them. The setting had several documents doing one job, and this entry reduces them to one. It completes RC2-10, which had drafted the split without adopting it.
+
+- **The source.** `constructed-games/settings/bellweather-basin/setting-bible.md` is now the only setting manuscript and is edited directly.
+- **Retired.** `edition/lore-guide/lore-guide.md` and `rc2/tools/split_lore.py` are removed from rc2. The last Lore Guide manuscript is on `main` and in history. RC1's published Lore Guide is untouched.
+- **Kept, as part of the game.** `edition/lore-guide/card-game-chapter.md`, which joins the setting to the card game and states no fact about the world.
+- **Print.** `Bellweather-Basin-Setting-Bible.pdf` (55 pages) is the setting book. `TOWS-Lore-Guide.pdf` keeps its file name for the pipeline and is now the bible with the card-game chapter bound in (70 pages).
+- **Build.** The Rulebook build read the Lore Guide manuscript for its word list; it now reads the bible and the chapter. The Rulebook is still 103 pages.
+- **Outside this repository.** The skirmish game's short primer (`basin-bible.md` on the necro branch) is the remaining duplicate and is with its owner to redirect.
+- **Where the chapter prints** (John chose, 28 Nov). The game ships a companion volume assembled at release from the bible plus the card-game chapter (`edition/lore-guide/tools/bind.py`). The Rulebook is untouched, the game keeps its full setting, and there is one setting manuscript. The bible itself stays game-agnostic.
+- **Open with John.** The companion volume's name, now that "Lore Guide" is retired.
