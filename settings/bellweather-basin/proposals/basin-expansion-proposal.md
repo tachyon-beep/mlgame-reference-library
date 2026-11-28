@@ -27,7 +27,8 @@ A second reviewer, a different model asked for an outside view, read draft 2 wit
 - **Stage tags now name a stage.**
 - **Praise and process notes removed from the entries.**
 - **Echoes allowed.** The policy on customs that echo the station was disputed by this review and John settled it: they stay, marked.
-- **Not fixed in this draft, and said so:** the proposal still breaks its own thinning rule and still leans on Bellweather (see "Still missing").
+- **A module of what closed** (Module 7), to move toward the thinning standard.
+- **Not fixed in this draft, and said so:** the running things still outnumber the gone ones, and the cast still leans on Bellweather (see "Still missing").
 
 ## The lore invariants
 
@@ -83,9 +84,7 @@ Each entry ends with tags.
 
 **1.7 The hall sheet.** The old hall has no staff and no regular bookings, but it is not sealed, and whoever keeps the key will open it for an evening (2.7). Its things are still inside: the big urn, the folding chairs on their racks, the long tables, the bingo cage, the lectern, the piano. The key holder lets them be signed out for an evening on a typed sheet and expects them back. Things drift. The sheet says eighty chairs and the last count was seventy-one. *Township. Risk: medium. The bible and a card both use "since the hall closed" as a marker of loss, so how usable the hall is now is open call 10.*
 
-**1.8 Township Day.** A picnic the township held in late June. It is remembered, and some years somebody tries to hold it again. *Township. Risk: low.*
-
-**1.9 The Saturdays.** The old calendar had a Saturday event most weeks of the cold season, turning through the towns. Two or three survive, unevenly: a chili feed, a tool swap, a breakfast when the river ice goes out. The rest lapsed when the Saturday bus went. By custom whoever does the work one year has it the next, so a revived Saturday often has two groups who each did most of it. *Township. Echo: Booking, where a one-off becomes a promise. Risk: low.*
+**1.8 The Saturdays and Township Day.** The township held a picnic in late June, and some years somebody tries to hold it again. The old calendar also had a Saturday event most weeks of the cold season, turning through the towns. Two or three survive, unevenly: a chili feed, a tool swap, a breakfast when the river ice goes out. The rest lapsed when the Saturday bus went. By custom whoever does the work one year has it the next, so a revived Saturday often has two groups who each did most of it. *Township. Echo: Booking, where a one-off becomes a promise. Risk: low.*
 
 ## Module 2. The lie of the land
 
@@ -207,6 +206,28 @@ Each entry ends with tags.
 
 **6.16 Three tellings of 1997.** Bellweather remembers the weekend the set came down. Garnet Crossing remembers the week before the fire on the hill. Morrow Flat barely remembers it: that was the year the contractor came. *Lantern. Risk: low.*
 
+## Module 7. What closed, and who still stands there
+
+*Added in draft 3 to meet the thinning standard. Each entry is something that ended, what is left of it, and the habit that has outlived it. Three of the nine are in Bellweather and the rest are spread across the other towns on purpose. Every one grows from a line the bible prints or an earlier entry here.*
+
+**7.1 The order things went.** The cable sale and the station, in 1997. The contractor at the mine, the same year. The township, wound up when the mine cut back. The hall. The co-op cut back, and the library's hours and rooms with it. The late bus, and then the Saturday bus. *Town and Township. Risk: medium. The bible fixes only 1997 and that the late bus went before the Saturday one. The rest of the order is proposed, and rough dates are for the setting lane. A strategy game needs this sequence more than any other single fact.*
+
+**7.2 After the late bus.** People still say "after the late bus" for a time of night, a little past ten. The last stop on its route kept its pole. Otis Ferris, who drove it, is in the day room and can recite the stops in order. *Town. Risk: low.*
+
+**7.3 The map on the wall.** At the Garnet Crossing fire station the laminated map and its grease pencil still hang by the radiator. Nobody has marked it since the school tree started, and nobody has taken it down. The last marks are from a winter several years back, and a few of the houses marked are empty now. *Town. Risk: low. Extends a printed line.*
+
+**7.4 The pumps.** Garnet Crossing's filling station stopped selling fuel. The pumps are capped and the canopy light still comes on at dusk, on a timer nobody has reset. The forecourt is the one place in town a cell phone works, so people park there to make a call and feel they should buy something. *Town. Risk: low to medium. Check against the card whose ending moves the Garnet Crossing shop down to the valley road.*
+
+**7.5 The scale.** The grain side of the Alder Landing co-op closed when the co-op was cut back. The truck scale is still set in the yard and the scale house is locked. Drivers still slow down crossing it. *Town. Risk: low.*
+
+**7.6 The landing.** Nothing has been landed at Alder Landing in a working lifetime. What is left is a boat ramp, kept by one man, and a row of iron rings in the bank that children are told not to swing on. *Town. Risk: low.*
+
+**7.7 The second whistle.** The mine used to blow a whistle at each change of shift. The contractor kept the first and dropped the second. Morrow Flat's older houses still eat supper by the one that no longer blows. *Town. Risk: low.*
+
+**7.8 The other Sunday.** Morrow Flat and Alder Landing share a minister, who preaches in each on alternate Sundays. On the other Sunday each church is opened, warmed and sat in by whoever comes, and someone reads. *Town. Risk: low. Echo: the Host, for a room kept ready for someone who is elsewhere. Sam's church kitchen is printed, so check which church this touches.*
+
+**7.9 The paper box.** The Basin's weekly paper stopped some years after the cable sale. Its box still stands outside the diner in Bellweather, and people leave things in it for each other: a returned dish, a set of keys, a seed catalog. *Town. Risk: medium. A weekly paper is a new institution, so it is John's call under open call 13. Echo: the bulletin board crawl.*
+
 ---
 
 ## Declined, with reasons
@@ -246,10 +267,10 @@ The reviewer named gaps this proposal does not fill. They are listed so nobody m
 - **Relative size.** Populations stay open, but a map game needs to know which town is biggest and which is nearly gone.
 - **Good outcomes outside Bellweather.** The additions show the station's reach far more than they show its help being plainly welcome.
 - **The TV shop and its window listing.** Both existing games turn on it and it has no entry: the shop's hours, who passes, what the card looks like and what happens when a line is wiped.
-- **The order of the decline, with rough dates.** The hall, the late bus, the Saturday bus, the library and co-op cuts, the contractor. The bible orders two of them.
+- **Rough dates for the decline.** 7.1 proposes an order. The dates are not attempted.
 - **How a small ask climbs.** The bible's ladder is about Mara and the reunion. A game about an ordinary neighbor needs the same rungs for "put the listing in your window".
 - **What tends to happen, and how often.** A tone proportion for chance games (most results are nothing, harm is rare), as writers' guidance and not a count in the world.
-- **The gone list.** By the second reviewer's count about 35 things here still run against about 10 that are thin or gone, and the cast is 13 Bellweather to 5 or 6 for each other town. The thinning rule is not met and the Bellweather lean is not corrected. The best cure is entries about what closed and who still stands where it was, as 1.6 does.
+- **More of what is gone.** Module 7 starts the list of what closed, and brings the count to roughly 35 things running against 20 thin or gone. That is closer to the standard and not yet "mostly". The cast still leans on Bellweather, 13 names to 5 or 6 for each other town.
 - **The working studio as a place.** Nothing here describes the building past the last houses. That is deliberate.
 
 ## Slices: what a game could take
@@ -261,7 +282,7 @@ A game does not have to use every part of the lore, but it has to hold together 
 | A tactical game on one street | 2.4, 2.5, 2.7, 3.5, 4.1 to 4.3, 4.8, 4.10, 6.9 | Stands. Needs no desk by name, no letter and no Jo. It does need to say which stage it is set at. |
 | A puzzle or chance game | 1.4, 1.5, 1.6, 6.1 to 6.7, 6.10, 6.13 | Stands. Could be played by someone who has never heard of Mara. It reads as the Basin through the stale diamond, the dark lamp read warmly, the names cut to fit and the names torn off. |
 | A story game for many players | 4.7, 4.10, Module 5, 6.15, 6.16 | Stands. Needs the station and the old show, and never needs the six as protagonists. |
-| A valley-scale strategy or route game | Modules 1 to 3, 4.4 to 4.6, plus 4.3, 6.8, 6.9 | **Does not stand yet.** The first draft claimed it could leave out the friends and never explain the station. The reviewer showed that what is left is a generic rural services game. It needs the two missing pieces above first: the stage ladder and what the station's help costs. |
+| A valley-scale strategy or route game | Modules 1 to 3, 4.4 to 4.6, Module 7, plus 4.3, 6.8, 6.9 | **Does not stand yet.** The first draft claimed it could leave out the friends and never explain the station. The reviewer showed that what is left is a generic rural services game. It needs the two missing pieces above first: the stage ladder and what the station's help costs. |
 
 ## What this does for Main Street
 
@@ -270,8 +291,8 @@ Main Street invented six town Circles and asked whether the setting really conta
 ## Open calls for John
 
 1. **Which building held the 1997 studio?** The bible says the old studio is out past the last houses, and also that a silver strip at the laundromat marks where the studio entrance used to be. It decides what can safely be said about the laundromat. Until it is answered, read Opal Rasmussen and Odell Varga, both placed at the laundromat in the cast, as provisional.
-2. **How thin the valley is.** ADR-0003 puts it as "its detail is mostly of what has shrunk, closed or stopped being asked for". This draft does not yet meet that. Say whether that is the standard, and the next draft adds the gone list and trims the running one.
-3. **Customs that echo the station.** Decided, 28 November: allowed. Entries 1.9, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11 and 6.12 are marked Echo with the desk each belongs to. The desk named on each is my reading and the setting lane should check it.
+2. **How thin the valley is.** ADR-0003 puts it as "its detail is mostly of what has shrunk, closed or stopped being asked for". Module 7 moves toward it and does not reach it. Say whether that is the standard. If it is, the next step is to trim Modules 3, 4 and 6, which carry most of what still runs.
+3. **Customs that echo the station.** Decided, 28 November: allowed. Entries 1.8, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11 and 6.12 are marked Echo with the desk each belongs to. The desk named on each is my reading and the setting lane should check it.
 4. **The kin ties between printed people** (5.3). Note that Bea and Etta as sisters joins two towns' local-desk stories in one family.
 5. **The cast as an appendix** (5.1), and which four or five people, if any, are promoted into the bible.
 6. **The second arc.** The bible now says "nothing here stops" a story being set there, while the card chapter treats it as backdrop. Two questions: may a game be set there, and must every addition stay true there? Today several are first-arc only and are tagged so.
