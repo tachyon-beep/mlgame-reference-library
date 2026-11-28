@@ -44,7 +44,9 @@
 
 **The set.** *The Lantern Room* had a plywood window with tissue-paper stars and a rug borrowed from the library. In one famous episode, the paper window opened by itself. Katie's dad said it was string. Years later the woman who worked the window settles it: Jo pulled the string, and when the frame stuck, the woman shoved it with her knee. The painted window now hangs above Heather's repair bench.
 
-**Where things are now.** The old cable company counter in Bellweather is a laundromat. On the fire door by the dryers, a silver strip of old paint marks where the studio entrance used to be. The working studio is now out past the last houses of town.
+**Two buildings.** Channel 47 was built when the Basin had money, enough to run cable to all four towns. It had two sites. The town studio was one small room behind the cable company's counter in Bellweather. It made community programs, and anyone could walk in and book fifteen minutes. *The Lantern Room* was made there. The main building stood out past the last houses, below the low dam. It held the transmitter and the rest of the broadcast equipment, the phone room, the tape library, and the larger studios where the evening news and the other professional programs were made. Mail for every program came to the main building.
+
+**Where things are now.** The old cable company counter in Bellweather is a laundromat. On the fire door by the dryers, a silver strip of old paint marks where the town studio's entrance used to be. The main building is the one with its lights on again. When people in the Basin say "the studio" now, or "the old studio", that is the one they mean.
 
 ## 2. What Channel 47 is now
 
@@ -108,7 +110,7 @@ The limit matters as much as the reach. A desk cannot open a door, move a parcel
 
 ### The ordinary station
 
-By the time the game starts, a normal evening on Channel 47 runs from about seven until two. Most of that is cheap bought-in television: whole seasons of quiz shows and detective serials arrive in crates. Even people who never check the listings know roughly when the detective show comes on. Next morning, everyone who watched something local will tell you they were “only waiting for the detective show.”
+By the time the game starts, a normal evening on Channel 47 runs from about seven until two. Most of that is television the station already had. The main building's library holds whole seasons of quiz shows and detective serials in crates, and most of the tapes still play. The detective show is a real one from the 1980s that the Basin watched the first time around. Even people who never check the listings know roughly when the detective show comes on. Next morning, everyone who watched something local will tell you they were “only waiting for the detective show.”
 
 A **local program** takes much more arranging than the next episode from a crate. A repair club wants one demonstration. A librarian owes a former viewer an appointment. A driver needs a new bus stop announced before anyone sets out. Some jobs happen behind the broadcast: a wet shelf to clear, an invoice to settle, a second key to find.
 
@@ -314,7 +316,7 @@ The same picture reaches all four towns. What people can do with it depends on w
 
 ### Bellweather: the studio town
 
-A low dam holds the river level below the old ferry landing. Across the water, the old paper mill is now a distribution warehouse; its loading lights reach the upstairs curtains on Canal Street. The old cable counter is a laundromat, with a silver strip of paint marking the old studio door. There is a repair bench behind the shop. The diner on the main street serves until two, which makes it the only place in town to sit down after an evening at the studio. The shoe shop next door has been empty for years. The working studio is out past the last houses, so anyone taking equipment there for an evening shift needs to work out who can drive them home.
+A low dam holds the river level below the old ferry landing. Across the water, the old paper mill is now a distribution warehouse; its loading lights reach the upstairs curtains on Canal Street. The old cable counter is a laundromat, with a silver strip of paint marking the old town studio's door. There is a repair bench behind the shop. The diner on the main street serves until two, which makes it the only place in town to sit down after an evening at the studio. The shoe shop next door has been empty for years. The working studio is out past the last houses, so anyone taking equipment there for an evening shift needs to work out who can drive them home.
 
 People who never saw Jo's show have their own reasons to tune in now. A viewer who knows about the ice at Garnet Crossing can get a warning to early drivers before they leave. What the station does with that warning after the drivers get home matters to the person who called it in.
 

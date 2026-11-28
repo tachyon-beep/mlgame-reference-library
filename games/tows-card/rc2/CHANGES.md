@@ -166,3 +166,13 @@ John's clarification, written fresh into the Lore Guide's "What the station is" 
 - **Why the desks get along.** Each desk knows only that something is needed and could be supplied better, in the terms of its own job. To all of them it is the same work, so no desk works against another's project. Added to the writer note "What the station can't do".
 - **Unchanged.** What first took the obligation up stays unexplained in print. Each desk keeps its "left undone in 1997" line as its seed.
 - **Each desk stands where a person once did more than their job** (John, same day). The pre-1997 floor manager's weekly ring-around had knock-on effects in all four towns that stopped when they left; Booking fills that place. Written as the worked example, with one sentence extending it to the other desks.
+
+### RC2-12 · Two station buildings and the detective show (John, 28 Nov)
+
+Lore Guide and setting bible only. No card or rule text changes, and no printed card conflicts.
+
+- **Two buildings.** The town studio (one room behind the cable counter in Bellweather, walk-in community slots, where *The Lantern Room* was made; now the laundromat) and the main building (past the last houses, below the low dam: transmitter and broadcast equipment, phone room, tape library, larger studios for the news and professional programs). This names what was already printed: the laundromat's painted-over studio door, "the working studio out past the last houses", X04 The Transmitter Below the Dam, the phones ringing in an empty building, and Studio Three.
+- **"The studio" and "the old studio"** in programs and endings now mean the main building, stated once in the Lore Guide.
+- **The wealth.** Channel 47 was built when the Basin had the money to cable all four towns.
+- **The detective show** is a real 1980s series from the station's own library, in crates of tapes that mostly still play. This replaces "cheap bought-in television ... arrive in crates", which implied new deliveries.
+- **Judgement calls of mine.** The main building is placed below the low dam so it agrees with X04. Mail for every program came to the main building, which is how Mara's letter is in the building that came back.
