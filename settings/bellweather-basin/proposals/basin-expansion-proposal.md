@@ -62,7 +62,7 @@ Each entry ends with tags.
 
 **Stage** marks an entry that is only true at some point in the station's climb. The tag names the stage. Those entries belong with the bible's stage material and not as flat statements.
 
-**Risk** is low, medium or high, with the worry. **Echo** marks a town habit that a desk carries further, and names the desk. Echoes are wanted (John, 28 November). Two limits: an echo is never written in the station's voice, and never so that the town is to blame for what the station does with it.
+**Risk** is low, medium or high, with the worry. **Echo** marks a town habit that a desk carries further, and names the desk. Echoes are wanted (John, 28 November). Three limits. An echo is never written in the station's voice. It is never written so that the town is to blame for what the station does with it. And echoes are spread across desks and towns, so that no town's customs line up as an argument about one issue. The draft 2 ban was guarding against exactly that: each town turning into a moral referendum on its own theme. As marked here, the eight echoes touch five desks, and only one (2.9, Alder Landing and the Ledger) sits on its own town's printed question.
 
 ---
 

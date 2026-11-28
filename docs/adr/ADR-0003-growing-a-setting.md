@@ -53,6 +53,8 @@ Filling gaps ahead of need is worth doing for its own sake. Each gap filled make
 
 An addition does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
+One more check applies to a setting whose parts each carry a theme, as the Basin's towns do. Additions must not pile onto a part's theme until that part reads as an argument about one issue. A town is a place where many things are true, and its printed question is one of them. The reviewer counts, per town or per faction, how many additions bear on its theme, and flags any part where most of them do.
+
 ### The steps
 
 1. **Write the lore invariants down.** A numbered list of the facts the setting stops working without, taken from the bible and from the owner's rulings. This list is the brief for everyone who follows.
