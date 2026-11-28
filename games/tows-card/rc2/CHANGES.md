@@ -108,3 +108,21 @@ John passed on an outside write-up of the Crew victory's intent and asked for it
 **Declined.** The dam-and-river image (it makes the win sound like a mistake, and the win is real). A statement of what the game is not about (already implied, and the larger fix stays unprinted). The note on the 11 to 20 arc (already in the guide). The reworded Handover is not applied: it swaps "it has stopped reaching for the town" for rising audience figures and an extra half-hour, which changes John's canon that the station is satisfied. John chose the lighter touch (28 Nov): the station stays satisfied, and the Handover gains one sentence in which Booking has penciled in an extra half-hour (and one sentence was tightened so the Rulebook stays at 103 pages).
 
 The Lore Guide is 66 pages with these additions.
+
+## RC2-10 Split the Lore Guide: setting bible plus card-game chapter (planned)
+
+John's decision (28 Nov): the product line is a grid. One axis is engine-only reference rules with no setting; the other is setting-only bibles (The One Who Stayed, Night Over Wernford, Alice). Each crossing is a game someone can download. So the Lore Guide becomes a setting bible that names no game, plus a chapter that belongs to the card game. The Lore Guide stays canon until the split lands. This entry is the map; no text has moved yet.
+
+**The bible is shared, not copied.** A first draft exists on the necro repository (branch `claude/project-thread-fpult3`, `rules/neutral/future/basin-bible.md`), taken from the Lore Guide section by section. It needs to be checked against this branch, because the Lore Guide here has changed since main: the register cleanup (RC2-03), "What the station promised" (RC2-01) and the Crew-win additions (RC2-09).
+
+**Map of the current guide (about 20,700 words).**
+
+| Goes to | Sections |
+|---|---|
+| Setting bible, as is or nearly | Start here; 1 The story so far; 2 What Channel 47 is now; 4 The six friends; 5 The Basin and its four towns; Who's who; Deliberately left open; Credits |
+| Setting bible, after game terms are taken out | 3 The station's arc and Partway up (the 1 to 10 and 11 to 20 counts are the card game's score; the bible needs the stages named without numbers); Why the friends go back; Same night, two futures; What a Crew win means and The first evening after (the idea is setting, "reaching 10" is not); 7 One future: the station wins; Design notes |
+| Card-game chapter | Reading the final score; Points are not verdicts; How the score works; 6 How a program plays out (the five worked evenings, by program number); Story words and their rules terms; Tone calibration by program power; How program endings carry weight; The opening: Before the Schedule; Desks, card factions and World fixtures |
+
+About a quarter of the guide (roughly 5,000 words) is card-game chapter. The rest is setting, of which about 3,500 words need game terms removed first.
+
+**Open points.** Where the one shared copy of the bible lives, since the two games are in different repositories. Whether the card game still ships one bound Lore Guide (bible plus chapter) or two files. Program numbers (P10, P28) appear in setting passages as shorthand and need plain names there.
