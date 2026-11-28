@@ -1,26 +1,12 @@
 # Bellweather Basin: the shared lore bible
 
-**Draft 0.2 · 28 November 2026.** One world, written without any game's rules in it, for every game set in the Basin to hang from.
+**Draft 0.3 · 28 November 2026.** One world, written without any game's rules in it, for every game set in the Basin to hang from.
 
-## What this is, and what it is not
+## What this is
 
-The card game's Lore Guide is the canon for this world. This bible adds no facts to it and changes none. It is the Lore Guide with the card game taken out: the same history, station, people, places and tone, restated so that a second game can stand on them. Every section names the Lore Guide section it comes from. If the two ever disagree, the Lore Guide is right and this file is wrong.
+The setting only: history, station, people, places and tone. No game's rules, terms or scores appear here. A game is this world met with a set of rules, and each such game keeps its own chapter elsewhere.
 
-Nothing here proposes an edit to the card game or its books. Whether the Lore Guide should one day be reorganized as this bible plus a card-game chapter is an open call for John, listed at the end.
-
-**How the Lore Guide sorts.** About two thirds of it is world and one third is card game.
-
-| Lore Guide | Shared world (in this bible) | Card game only (stays there) |
-|---|---|---|
-| Start here | Setting, history, what came back, why it is a problem, title, tone | The two player roles; what a point is |
-| 1. The story so far | All of it | Nothing |
-| 2. What Channel 47 is now | Origin, the Host and desks, how desks reach, the ordinary station, the listings in the shop window, the voice after midnight, a no to the Host, pressure, growth. The score ladders, restated as stages | Program cards, the Listings as a card zone, which towns have card sets |
-| 3. What is at stake | The two arcs, the stages of arc one, why the friends go back, two futures, what the friends' success means, and that the station keeps what it gained | The score rules, Secure and Salvage |
-| 4. The six friends | Who they are, where they live, why they came back, what Mara believes, the pairs | Card ratings, Fatigue, Overrun, Withdraw |
-| 5. The Basin and its four towns | All of it | Nothing |
-| 6. How a program plays out | The five evenings as things that can happen in this world, and the 1997 losses behind "Where the seams show" | Their framing as programs with three endings |
-| 7. One future | All of it, as one possible future | The pointer to Rulebook codas |
-| 8. Reference | Who's who, the tone ladders by stage and by who it lands on, left open, design notes, the three opening stories | Rules terms, program numbers, the ladder by program power, Years later, the prelude's mechanics, factions and fixtures |
+Every fact comes from the current Lore Guide, which remains the canon until this bible is adopted in its place. Where it came from, section by section, is recorded in `basin-bible-notes.md`.
 
 ## 1. The world on one page
 
@@ -107,9 +93,9 @@ The Lore Guide states these in its section 2, and says sections 1 to 5 are true 
 
 **What the station's growth is.** It is not the station getting stronger hands. It is the station needing them less, because more of the town is already doing what a listing says before anyone asks. The woman at the TV shop is the pattern for the whole town.
 
-## 4. The arc, without a score
+## 4. The arc
 
-*From Lore Guide §2 and §3. The card game counts this in World points from 1 to 10. Other games name the stage.*
+*From Lore Guide §2 and §3.*
 
 | Stage | The station is | An ordinary evening | When someone tells the Host no |
 |---|---|---|---|
@@ -118,11 +104,11 @@ The Lore Guide states these in its section 2, and says sections 1 to 5 are true 
 | **A habit** | Named like a shop: "it's on 47" | The TV shop puts the week's listings in its window. One-offs become series. | It asks again, kindly, through someone else. Booking has the slot penciled in. |
 | **The first call** | Who you call before family | The town's calendar is the station's schedule. Empty chairs are named on air. | It goes around the person. "Everyone's been asking after you." |
 | **Indispensable** | Unremarked | "Where do you need me first?" No card in the window, and nobody notices. | It no longer needs a yes. Someone says it for them. |
-| **Beyond** (never played) | Something that arranges reality | Lucky coincidences nobody arranged | It doesn't ask. |
+| **Beyond** (backdrop) | Something that arranges reality | Lucky coincidences nobody arranged | It doesn't ask. |
 
 Its hours are the plainest sign of the stage. It began at midnight, signs on earlier as the town leans in, and at the last stage never signs off.
 
-**Beyond.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. Nobody is individually happy. One person's bad year is an acceptable trade for many better evenings, and the choice was never offered. The card game never plays this and the Lore Guide calls it backdrop. It is what the last stage is the start of.
+**Beyond.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. Nobody is individually happy. One person's bad year is an acceptable trade for many better evenings, and the choice was never offered. It is backdrop: what the last stage is the start of.
 
 ## 5. What is at stake
 
@@ -193,26 +179,3 @@ The towns already lean on each other: a spare printer from the co-op, a winter p
 - Where the letter is now, and whether Mara or Jo ever learns it went unread.
 - What knocked on Heather's window.
 - Exact populations and the year.
-
-## 10. What each game adds
-
-A game set in the Basin takes sections 1 to 9 as true and adds only how its own rules show them.
-
-| In the bible | The card game | Main Street |
-|---|---|---|
-| The scale | The station's schedule, a program at a time | One street, one evening |
-| Who plays | The friends, against the station as one seat | Circles of townspeople, the friends among them. The station is not a side |
-| The stage of the arc | Counted, 1 to 10, and it moves during play | Named for a season, and it sets how things are told |
-| "It needs a yes" | A program airs or the friends finish the job | Every Line is after a yes |
-| The pattern of the TV shop woman | Each point is more of the town becoming like her | The Window, where people stop to check |
-| The desks | Factions, fixtures and programs | Five ways of pressing that anyone can use, and headings on a season sheet |
-| The friends' way | Doing a program so people are asked first | The same three habits, on the street |
-| What staying costs | Lost sleep, an overrun, a week at home | Room, and what's expected of you afterward |
-
-The card game's column is described fully in the Lore Guide and the Comprehensive Rulebook. Main Street's is in its own chapter, `tows-skirmish-mockup.md`.
-
-## Open calls
-
-1. **Where this lives.** It is in the skirmish repository because that is where the work started. Its natural home is beside the Lore Guide or in a shared place.
-2. **One book or two.** Keep this as a companion derived from the Lore Guide, or one day reorganize the Lore Guide into this bible plus a card-game chapter. The second makes them literally one book, and it is a change to the card game's document set, so it is John's call and belongs with the card game's own release work.
-3. **Stage names.** Novelty, habit, first call and indispensable are the Lore Guide's own words. They are used here as the score-free names for the arc.

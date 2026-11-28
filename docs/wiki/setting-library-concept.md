@@ -4,6 +4,10 @@
 
 **Concept note · exploratory · 27 November 2026.** Nothing here changes the corpus, the gym or any published book. It records an idea so it isn't lost: one library of worlds that can be projected onto either engine, a reading of the skirmish primitives that has nothing to do with fighting, and a first skin for *The One Who Stayed* (TOWS) with the C64 game *Shogun* (1986) as its touchstone.
 
+## The grid (John, 28 November 2026)
+
+Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: Night Over Wernford, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](basin-bible.md), with its notes in [basin-bible-notes.md](basin-bible-notes.md).
+
 ## The method: putting a setting onto an engine it wasn't made for
 
 Abstracted from the Main Street sprint (28 November 2026). The job is odd: take a setting, fit it onto another game's rules without changing them, and still deliver a different experience.
