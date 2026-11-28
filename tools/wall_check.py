@@ -6,7 +6,17 @@
    docs/library.yaml and archive/library.yaml are checked when present.
 2. Wall: no file outside impaired/ may contain a term from tools/wall_terms.txt,
    in its path or its text, unless its path matches a glob in
-   tools/wall_allow.txt. Binary files are skipped.
+   tools/wall_allow.txt. Binary files are skipped unless --scan-binaries is
+   given (PDFs via pdftotext, zip members); tools/wall_binary_exceptions.txt
+   lists binaries that are known to hit and are accepted, with the reason.
+3. Reach: no file outside impaired/ may be a symlink into impaired/, and no text
+   file outside it may hold a relative link or path (markdown link, href/src,
+   or a literal "../impaired/..." path) that resolves into impaired/. This
+   applies to allowlisted files too; they may name the wall in plain text only.
+
+Known limits (documented in tools/README.md): terms are matched whole-word on
+plain text, so camelCase joins, URL-encoding and terms split across lines are
+missed; binaries are only scanned with --scan-binaries.
 
 Standard library only. Exits 0 when clean, 1 on any failure, 2 on a usage or
 setup error.
@@ -17,7 +27,11 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import os
+import posixpath
 import re
+import shutil
+import tempfile
+import zipfile
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +48,8 @@ STATUSES = {"active", "paused", "frozen"}
 REQUIRED = ("kind", "name", "title", "licence", "ml_clean", "status")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 WALLED = "impaired"
+# The wall tooling itself has to spell the reach patterns; it is exempt from check 3.
+REACH_EXEMPT = {"tools/wall_check.py"}
 BINARY_SNIFF = 8192
 
 
@@ -174,6 +190,10 @@ def _check_common(data: dict, rel: str, kind: str, folder_name: str, errors: lis
             errors.append(f"{where}: '{key}' must be text")
     if "ml_clean" in data and data["ml_clean"] is not None and not isinstance(data["ml_clean"], bool):
         errors.append(f"{where}: ml_clean must be true or false")
+    if "restricted" in data:
+        r = data["restricted"]
+        if r is not None and (not isinstance(r, str) or not r.strip()):
+            errors.append(f"{where}: 'restricted' must be free text naming the restricted material, or null")
     if kind == "impaired" and data.get("ml_clean") is not False:
         errors.append(f"{where}: ml_clean must be false under impaired/")
     status = data.get("status")
@@ -233,34 +253,163 @@ def is_binary(chunk: bytes) -> bool:
     return b"\0" in chunk
 
 
+LINK_PATTERNS = [
+    re.compile(r"!?\[[^\]\n]*\]\((<[^>\n]+>|[^)\s]+)"),       # markdown inline link
+    re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)"),     # markdown reference definition
+    re.compile(r"(?:href|src)\s*=\s*[\"']([^\"'\n]+)[\"']"),       # HTML attribute
+    re.compile(r"((?:\.\./)+(?:[^\s\"'`)<>]*/)?" + WALLED + r"(?:/[^\s\"'`)<>]*)?)"),  # literal ../impaired path
+]
+SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+
+
+def _in_wall(path: str) -> bool:
+    return path == WALLED or path.startswith(WALLED + "/")
+
+
+def _reaches_wall(rel: str, target: str) -> bool:
+    if target.startswith("<") and target.endswith(">"):
+        target = target[1:-1]
+    target = target.split("#", 1)[0].split("?", 1)[0]
+    if not target or target.startswith("/") or SCHEME.match(target):
+        return False
+    from urllib.parse import unquote
+
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(target)))
+    return _in_wall(resolved)
+
+
+def check_reach(root: Path, rel: str, text: str | None) -> list[str]:
+    """F1: symlinks and relative links/paths from outside impaired/ into it."""
+    errors: list[str] = []
+    path = root / rel
+    if path.is_symlink():
+        target = os.readlink(path)
+        if os.path.isabs(target):
+            try:
+                inside = Path(os.path.realpath(path)).is_relative_to((root / WALLED).resolve())
+            except OSError:
+                inside = False
+        else:
+            inside = _in_wall(posixpath.normpath(posixpath.join(posixpath.dirname(rel), target)))
+            try:
+                inside = inside or Path(os.path.realpath(path)).is_relative_to((root / WALLED).resolve())
+            except OSError:
+                pass
+        if inside:
+            errors.append(f"{rel}: symlink into {WALLED}/ ({target})")
+        return errors
+    if text is None:
+        return errors
+    if WALLED not in text:
+        return errors
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if WALLED not in line:  # a path into the wall must spell its name
+            continue
+        for rx in LINK_PATTERNS:
+            for m in rx.finditer(line):
+                if _reaches_wall(rel, m.group(1)):
+                    errors.append(f"{rel}:{lineno}: link or path into {WALLED}/ ({m.group(1)})")
+    return sorted(set(errors), key=errors.index)
+
+
 def check_wall(root: Path, terms, allow: list[str]) -> list[str]:
     errors: list[str] = []
     for rel in list_files(root):
-        if rel == WALLED or rel.startswith(WALLED + "/"):
+        if _in_wall(rel):
             continue
-        if any(fnmatch.fnmatchcase(rel, g) for g in allow):
+        allowed = any(fnmatch.fnmatchcase(rel, g) for g in allow)
+        path = root / rel
+        text = None
+        if path.is_file() and not path.is_symlink():
+            try:
+                with open(path, "rb") as fh:
+                    head = fh.read(BINARY_SNIFF)
+                    if not is_binary(head):
+                        text = (head + fh.read()).decode("utf-8", errors="replace")
+            except OSError as exc:
+                errors.append(f"{rel}: cannot read ({exc})")
+        if rel not in REACH_EXEMPT:
+            errors.extend(check_reach(root, rel, text))
+        if allowed:
             continue
         for term, rx in terms:
             if rx.search(rel):
                 errors.append(f"{rel}: path contains '{term}'")
-        path = root / rel
-        if not path.is_file() or path.is_symlink():
+        if text is None:
             continue
-        try:
-            with open(path, "rb") as fh:
-                head = fh.read(BINARY_SNIFF)
-                if is_binary(head):
-                    continue
-                body = head + fh.read()
-        except OSError as exc:
-            errors.append(f"{rel}: cannot read ({exc})")
-            continue
-        text = body.decode("utf-8", errors="replace")
         for lineno, line in enumerate(text.splitlines(), 1):
             for term, rx in terms:
                 if rx.search(line):
                     errors.append(f"{rel}:{lineno}: contains '{term}'")
     return errors
+
+
+def load_exceptions(path: Path) -> dict[str, str]:
+    """`<path>  <reason>` per line; '#' comments. Missing file means no exceptions."""
+    out: dict[str, str] = {}
+    if not path.is_file():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        rel, _, reason = line.partition(" ")
+        if not reason.strip():
+            raise ValueError(f"{path.name}: '{rel}' has no reason")
+        out[rel] = reason.strip()
+    return out
+
+
+def _binary_texts(path: Path):
+    """Yield (label, text) for a PDF (pdftotext) or each text/PDF member of a zip."""
+
+    def pdf(data: bytes) -> str:
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as fh:
+            fh.write(data)
+            fh.flush()
+            r = subprocess.run(["pdftotext", "-q", fh.name, "-"], capture_output=True)
+            return r.stdout.decode("utf-8", "replace")
+
+    low = path.name.lower()
+    if low.endswith(".pdf"):
+        yield "", pdf(path.read_bytes())
+    elif low.endswith(".zip"):
+        with zipfile.ZipFile(path) as z:
+            for m in z.namelist():
+                data = z.read(m)
+                if m.lower().endswith(".pdf"):
+                    yield m, m + "\n" + pdf(data)
+                elif not is_binary(data[:BINARY_SNIFF]):
+                    yield m, m + "\n" + data.decode("utf-8", "replace")
+                else:
+                    yield m, m
+
+
+def check_binaries(root: Path, terms, allow: list[str], exceptions: dict[str, str]) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    notes: list[str] = []
+    for rel in list_files(root):
+        if _in_wall(rel) or any(fnmatch.fnmatchcase(rel, g) for g in allow):
+            continue
+        if not rel.lower().endswith((".pdf", ".zip")):
+            continue
+        hit = []
+        try:
+            for member, text in _binary_texts(root / rel):
+                for term, rx in terms:
+                    if rx.search(text):
+                        hit.append(f"{member or rel}: '{term}'")
+        except (OSError, zipfile.BadZipFile) as exc:
+            errors.append(f"{rel}: cannot scan ({exc})")
+            continue
+        if hit and rel in exceptions:
+            notes.append(f"{rel}: {len(hit)} hit(s), accepted: {exceptions[rel]}")
+        elif hit:
+            errors.extend(f"{rel}: binary contains {h}" for h in hit)
+    for rel in exceptions:
+        if not (root / rel).is_file():
+            errors.append(f"{rel}: listed in wall_binary_exceptions.txt but not present")
+    return errors, notes
 
 
 def main(argv=None) -> int:
@@ -269,6 +418,8 @@ def main(argv=None) -> int:
     ap.add_argument("--root", type=Path, default=default_root, help="repository root (default: this repo)")
     ap.add_argument("--terms", type=Path, help="denylist file (default: tools/wall_terms.txt)")
     ap.add_argument("--allow", type=Path, help="allowlist file (default: tools/wall_allow.txt)")
+    ap.add_argument("--scan-binaries", action="store_true",
+                    help="also scan PDFs (needs pdftotext) and zip members outside impaired/")
     args = ap.parse_args(argv)
 
     root = args.root.resolve()
@@ -284,6 +435,19 @@ def main(argv=None) -> int:
 
     manifest_errors = check_manifests(root)
     wall_errors = check_wall(root, terms, allow)
+    if args.scan_binaries:
+        if shutil.which("pdftotext") is None:
+            print("wall_check: --scan-binaries needs pdftotext (poppler-utils)", file=sys.stderr)
+            return 2
+        try:
+            exceptions = load_exceptions(root / "tools/wall_binary_exceptions.txt")
+        except ValueError as exc:
+            print(f"wall_check: {exc}", file=sys.stderr)
+            return 2
+        bin_errors, notes = check_binaries(root, terms, allow, exceptions)
+        wall_errors += bin_errors
+        for n in notes:
+            print(f"EXCEPTION {n}")
 
     for e in manifest_errors:
         print(f"MANIFEST {e}")

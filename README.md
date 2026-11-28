@@ -1,6 +1,26 @@
 # MLGame Reference Library
 
-One repository for the project's game engines, the settings played on them and the games made by combining the two. It is private (see [LICENSING.md](LICENSING.md)).
+The **Machine Learning - Game Reference Library** (short title MLGame Reference Library) is one repository for the project's game engines, the settings played on them and the games made by combining the two. It is private (see [LICENSING.md](LICENSING.md)).
+
+The project designs original asymmetric games that people can download, print and enjoy, and that researchers can train agents to play. Each reference edition is meant to answer every rules question its declared mechanics, card pool and setup can reach, so that an independent team can implement a referee, reproduce a match and explain a disputed decision. Over time, the project aims to show game designers how individual mechanics affect play and what problems to watch for. The [charter](CHARTER.md) sets out what an edition promises, what the project publishes and how it will recognise success. [AGENTS.md](AGENTS.md) gives the working rules for agents.
+
+## What is here
+
+| Folder | What it is |
+|---|---|
+| [engines/card/](engines/card/README.md) | Card engine: the neutral base-Netrunner v26.03 reference in English and TLA+, and the shared engine terms |
+| [engines/skirmish/](engines/README.md) | Skirmish engine: the underhive policy arena, its rules, books and ML experiments |
+| `settings/bellweather-basin/` | Bellweather Basin, the setting of *The One Who Stayed* (its bible arrives with the rc2 branch) |
+| [settings/hromada-1/](settings/hromada-1/setting-bible.md) | Громада-1: The Inquiry |
+| `settings/sentence-first/` | Sentence First (Alice), paused; no setting text yet |
+| [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: editions, playtest, cards, web table and print kits |
+| [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
+| `games/sentence-first-card/` | Sentence First on the card engine, paused (drafts on the `card/alice-sentence-first` branch) |
+| [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, reviews, templates |
+| [archive/](archive/README.md) | Superseded editions and proofs |
+| `impaired/` | Walled-off, licence-encumbered material: read `impaired/README.md` and [LICENSING.md](LICENSING.md) first |
+
+[games/README.md](games/README.md#current-rules) lists the rules in force for each game.
 
 ## The grid
 
@@ -17,11 +37,12 @@ Engines and settings change upstream only. A game takes what its engine and sett
 ## Layout
 
 ```
-README.md  LICENSING.md
+README.md  LICENSING.md  CHARTER.md  AGENTS.md
 docs/
   adr/          architecture decision records
   wiki/         design wiki: the setting-onto-engine method, lessons learned
   reviews/      outside reviews and concept reviews
+  templates/    document templates (illustrated rulebook)
 engines/<engine>/      rules and engine code only
 settings/<setting>/    setting bibles only
 games/<game>/          one setting on one engine

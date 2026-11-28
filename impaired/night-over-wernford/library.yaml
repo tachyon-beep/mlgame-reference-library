@@ -1,0 +1,9 @@
+kind: impaired
+name: night-over-wernford
+title: Night Over Wernford
+# Ars Magica-derived; CC BY-SA 4.0 as the Ars Magica Open License requires. Code has
+# no stated licence yet (all rights reserved). ml_card_game/ holds the material from
+# ml_card_game (S2) in its original relative layout; S5 imports the RC1.0 TS app here.
+licence: CC-BY-SA-4.0
+ml_clean: false
+status: frozen

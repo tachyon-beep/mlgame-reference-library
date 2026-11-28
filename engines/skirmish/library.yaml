@@ -5,10 +5,11 @@ title: Underhive policy arena (skirmish engine)
 # repository private because it contains the source PDF". The project's own code,
 # corpus and books are unlicensed (all rights reserved) until John picks terms.
 licence: "No licence granted (private, all rights reserved); contains third-party copyrighted Necromunda rulebook PDF"
-# ml_clean false: the folder (and its history) holds the copyrighted Necromunda
-# Comprehensive Rulebook PDF (rules/necromunda_Official-Rules.pdf), review data and
-# generated review pages that quote and link it, and a corpus derived from it whose
-# clean-skin publication review (rules/neutral/reference-library/clean-skin-plan.md)
-# is not finished. Not redistributable as a document or a training set.
-ml_clean: false
+# ml_clean true: ml_clean is the setting-encumbrance wall only (coordinator ruling,
+# S2b). Nothing here derives from the walled share-alike material. Third-party
+# copyright is recorded separately under `restricted`.
+ml_clean: true
+# restricted: copyrighted reference source material that keeps the repo private and
+# must never ship in a release.
+restricted: "Necromunda Comprehensive Rulebook PDF (rules/necromunda_Official-Rules.pdf, in tree and history); review data and generated review pages that quote and link it; a corpus derived from it whose clean-skin publication review (rules/neutral/reference-library/clean-skin-plan.md) is unfinished. Not redistributable as a document or a training set; the repository must stay private while it is here."
 status: active

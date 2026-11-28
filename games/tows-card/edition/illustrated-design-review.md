@@ -1,8 +1,8 @@
 # Two illustrated rulebooks at the table
 
-The design benchmark was the [A4 comprehensive illustrated edition of Night Over Wernford](../../../../archive/night-over-wernford/print-editions/2026-11-24/Night-Over-Wernford-Comprehensive-Rules-2026-11-24-A4.pdf). The intended readers are two players learning a first Night and two players trying to settle a particular timing or route question mid-game.
+The design benchmark was the A4 comprehensive illustrated edition of the walled sibling game (24 November cut). The intended readers are two players learning a first Night and two players trying to settle a particular timing or route question mid-game.
 
-| Reading task | What works in Wernford | What changed for Bellweather |
+| Reading task | What works in the benchmark | What changed for Bellweather |
 |---|---|---|
 | Recognize the book and enter the setting | On p. 1 the masthead, opening fiction and painting work as an editorial composition. A reader sees the place and the title in one glance. | The station name, stacked title and lit Channel 47 set share a single cover composition. The warm paper, dark teal and rust accents take their colors from the station environment. |
 | Find the way back to a section | The running section names and outer-edge markers keep dense interiors identifiable while flipping. On p. 18 the running furniture remains distinct from the rules. | The section name changes in the running head. A compact contents page gives page numbers for the Night sequence, cue sheet, timing appendix and indexes. A footer returns digital readers to contents. |
@@ -12,7 +12,7 @@ The design benchmark was the [A4 comprehensive illustrated edition of Night Over
 
 ## Production
 
-Edit the [manual builder](build_kit.py), [print typography](illustrated-rules.tex) or [program table renderer](illustrated-rules.lua). The program text and routes come from the existing card reference generator. The four Bellweather illustrations and their original JPEG hashes are listed in the [asset register](assets.md). The benchmark artwork belongs to Wernford’s separate theme pack.
+Edit the [manual builder](build_kit.py), [print typography](illustrated-rules.tex) or [program table renderer](illustrated-rules.lua). The program text and routes come from the existing card reference generator. The four Bellweather illustrations and their original JPEG hashes are listed in the [asset register](assets.md). The benchmark artwork belongs to the sibling game’s separate pack.
 
 From the repository root run:
 

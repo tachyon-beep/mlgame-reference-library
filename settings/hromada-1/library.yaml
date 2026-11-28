@@ -1,0 +1,9 @@
+kind: setting
+name: hromada-1
+title: "Громада-1: The Inquiry (Hromada-1)"
+# setting-bible.md is the setting half of world-bible.pdf (John's original,
+# byte-identical; see tools/wall_binary_exceptions.txt). The mechanics half is
+# games/hromada-1-card/engine-mapping.md.
+licence: CC-BY-4.0
+ml_clean: true
+status: active

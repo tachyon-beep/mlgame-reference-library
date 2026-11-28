@@ -45,7 +45,7 @@ The A4 paper-ground Rulebook is the reference edition. The white-ground PDF has 
 
 For an unaided session, start in **Unaided session**. Print one instruction sheet and four player records. Keep the worked guide and outcomes aside until both runs finish. For a guided session, open **00 Start here** and **01 Learn to Play**. Each player takes their own private sheet from **First Night**. For a full match, print the cut sheets single-sided at actual size and keep the public programme panels separate from the shuffled slips.
 
-The [coverage record](../edition/coverage.md) maps the rules to the dated Wernford benchmark. The [asset register](../edition/assets.md) identifies the four Bellweather illustrations. The recorded ordinary match ends in a 10–10 draw. Independent two-player teaching and physical print testing are pending.
+The [coverage record](../edition/coverage.md) maps the rules to the dated benchmark manuscript. The [asset register](../edition/assets.md) identifies the four Bellweather illustrations. The recorded ordinary match ends in a 10–10 draw. Independent two-player teaching and physical print testing are pending.
 
 **Decision for playtesters.** If W15’s accepted offer reaches resolution after its selected Voice clause has disappeared, apply neither effect. At Voice 1 the advance still happens. A later panel change leaves a completed advance in place. The designer confirmed this ruling for r2.
 

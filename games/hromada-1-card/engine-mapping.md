@@ -7,28 +7,28 @@ author: "John Morrissey"
 
 # Громада-1: The Inquiry — preliminary card-engine mapping
 
-This is the mechanics half of the [world bible](../../settings/hromada-1/world-bible.pdf). The setting half is [hromada-1-setting-bible.md](../../settings/hromada-1/setting-bible.md). It maps the setting onto the card engine as Night Over Wernford implemented it in November 2026. It is preliminary: it was written while Wernford was the engine's only playable implementation. The [concept-fit review](../../docs/reviews/hromada-1-fit.md) tests it against Wernford r6 and The One Who Stayed r10.
+This is the mechanics half of the [world bible](../../settings/hromada-1/world-bible.pdf). The setting half is [hromada-1-setting-bible.md](../../settings/hromada-1/setting-bible.md). It maps the setting onto the shared card engine as it stood in November 2026. It is preliminary: it was written while the walled sibling game was the engine's only playable implementation. The [concept-fit review](../../docs/reviews/hromada-1-fit.md) tests it against that game's r6 and The One Who Stayed r10.
 
 ## Engine mapping
 
-The skin changes no rules. Every term below is a rename of the shared engine, shown alongside the Night Over Wernford term for reference. The crew side is the Inquiry and the World side is the Station.
+The skin changes no rules. Every term below is a rename of the shared engine, shown alongside the engine term for reference. The crew side is the Inquiry and the World side is the Station.
 
-| Wernford term | Громада-1 term | What it means here |
+| Engine term | Громада-1 term | What it means here |
 |---|---|---|
 | Dawn | Morning planyorka | Accounts harden; new incidents are filed |
 | Day | The shift | Both sides prepare: reading files, briefing witnesses |
 | Dusk | Summons | The Inquiry picks one incident and who goes into the room |
 | Night | The interview | Six beats are six questions |
-| Aftermath | Samokritika | Points entered into the minutes together |
-| Situation | Incident | A pilot or an absorbed case |
-| Situation track / dial | The official version | The account setting with each retelling |
+| `PHASE_AFTERMATH` | Samokritika | Points entered into the minutes together |
+| Problem card | Incident | A pilot or an absorbed case |
+| Problem card track / dial | The official version | The account setting with each retelling |
 | Stage routes | Readings | Two interpretations of one event |
 | Seal a route | Commit a witness to the record | The other reading still pays more if established |
 | Approach / Undertaking / Securing | Establish / Attribute / Enter into the record | What happened, who meant it, the signed finding |
 | Secure | Finding of record | One reading, one responsible party |
 | Concede, Salvage | "Intent could not be established" | The incident closes; the Inquiry scores nothing |
 | Overrun | Adjournment | Six questions spent, no finding |
-| Hold income | The official version stands | The Station earns while nobody challenges it |
+| `HOLD` | The official version stands | The Station earns while nobody challenges it |
 | Fatigue | Witness fatigue | Second answers are smoother and less useful |
 | Hidden specialist | The minder | The unintroduced man in the room |
 | Intel / reveal | Cross-referencing | Transcript against transcript, disc against disc |

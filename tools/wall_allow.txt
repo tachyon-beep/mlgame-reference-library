@@ -1,11 +1,20 @@
 # Wall allowlist: path globs (relative to the repository root) whose files may
-# name the wall. The denylist scan skips them. impaired/ is always skipped and
-# need not be listed.
+# name the wall in plain text. The denylist scan skips them. impaired/ is always
+# skipped and need not be listed. Allowlisted files are still checked for
+# symlinks and links into impaired/ (wall_check.py check 3).
 #
-# Keep this list short: policy text that explains the wall, and the wall
-# tooling itself. Patterns use fnmatch rules, where * also matches /.
-# archive/ is NOT allowed by default; add a specific glob here only if the
-# owner explicitly approves it.
+# Keep this list short and explicit: the policy text that explains the wall,
+# and the wall tooling itself. Patterns use fnmatch rules, where * also matches
+# /, so prefer exact paths. archive/ is NOT allowed by default; add a specific
+# path here only if the owner explicitly approves it.
 
+# Policy text that explains the wall
 LICENSING.md
-tools/*
+README.md
+
+# The wall tooling, which has to name the terms it bans
+tools/README.md
+tools/wall_check.py
+tools/wall_terms.txt
+tools/wall_allow.txt
+tools/wall_binary_exceptions.txt
