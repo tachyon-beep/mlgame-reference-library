@@ -30,6 +30,9 @@ A setting grows by proposed additions, made against a written list of its lore i
 - Give the setting's central force a new ability, a new motive or a way to be defeated.
 - Raise the tone ceiling, or concentrate harm on one person or one kind of person.
 - Exist only to make one game work. If it would be false in another game, it belongs in that game's chapter, as presentation or interpretation.
+- Turn something that happened in one game's play into a fact. Outcomes of play are possible histories, not canon.
+
+An addition does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
 ### The steps
 

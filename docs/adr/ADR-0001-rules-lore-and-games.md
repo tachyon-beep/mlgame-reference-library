@@ -17,26 +17,43 @@ Until now each game had one owner and one pair of books, so "the rules" and "the
 
 ## Decision
 
-Keep three layers, each with its own book, its own kind of fixed thing, and one owner. Nothing in one layer is changed to suit another.
+Keep three layers, each with its own book, its own kind of fixed thing, and one owner. A layer is never changed from inside another layer's work. Changes to a parent are proposed upstream and judged there (see "What travels back up").
+
+The purpose is to keep the conditions that produce discoveries, not to freeze the books. A hard fit must not be made easy by quietly moving a boundary.
 
 | Layer | What it holds | What is fixed in it | Where it is written |
 |---|---|---|---|
-| **Engine** | Rules, numbers, tables, how a game ends | Everything. An engine is not changed for a setting | The engine's reference book and its stable IDs, with executable checks or formal specs where they exist |
+| **Engine** | Rules, how a game ends, and the shape of the data a game may author | Its fixed rules. It also declares what a game may configure | The engine's reference book and its stable IDs, with executable checks or formal specs where they exist |
 | **Setting** | History, people, places, tone | Its lore invariants: the short list of facts the world stops working without | The setting bible, which carries no rules, terms or scores |
-| **Game** | One engine met with one setting | Its term table and the slice of the setting it uses | A game chapter, kept beside the engine, linking to the bible |
+| **Game** | One engine met with one setting, plus the game's own authored data | Its term table, its data and the slice of the setting it uses | A game chapter, kept beside the engine, linking to the bible |
 
 ### Rules of the meeting point
 
-1. **The engine never changes.** A setting is fitted to an engine by bending the setting's concept, never the rules. Every rule the engine prints is carried, including its native subject, reinterpreted as something else wherever possible.
+1. **The engine does not change at the meeting point.** A setting is fitted to an engine by bending the game's concept, never the rules. Every rule the engine prints is carried, including its native subject, reinterpreted as something else wherever possible. Work on a game may expose a weakness in its engine and propose a change upstream. That change has to be justified at engine level, apart from the setting that exposed it, and must improve or at least preserve every game already on that engine. The same holds for a setting's lore invariants.
 2. **Language is free, meaning is fixed.** Any engine term can be renamed for a game. What it does cannot change. Every renamed term is keyed to the engine's ID in the game's term table.
-3. **Presentation is free.** What a state is called, how it is shown and where a piece sits can change, provided nothing about what the state does changes. Reach for presentation before touching the concept.
+3. **Presentation is free, and information is part of the rules.** What a state is called, how it is shown and where a piece sits can change, provided nothing about what the state does changes. That includes what each player knows and when: presentation may not reveal hidden information, hide public information, blur who owns or may use a piece, or change costs, odds, eligibility, scoring or how the game ends. Reach for presentation before touching the concept.
 4. **A setting has no rules and no sides.** A bible must not assume cards, a board, turns or two opposed teams. It describes situations and outcomes in the world.
 5. **Lore invariants cannot be changed or contradicted by any game.** Each bible lists its own. They are the setting's equivalent of the engine's rules.
 6. **A game need not use every lore invariant.** A game may leave whole parts of the setting out. It may not contradict what it leaves out, and what it does use must hang together as one cohesive, coherent game.
 7. **A setting can grow.** When a new kind of game needs content the setting lacks, additions are proposed to the setting. An addition is a new fact about the world that is true for every game, never a fact that exists only to make one game work.
 8. **Games that share a setting do not share mechanics.** Work on one game never proposes changes to another game or its books.
-9. **The game must be a different experience from the engine's source game.** A rename that plays the same in the head is a failure, even if every rule is carried.
-10. **If nothing fits, the game is not made.** When a game cannot be built without changing an engine rule or a lore invariant, the answer is a different slice of the setting, a proposed addition to it, or no game at that crossing.
+9. **The game must be a different experience from the engine's source game.** A rename that plays the same in the head is a failure, even if every rule is carried. The test: when a player explains why they made a move, does the explanation belong to this setting, or is it the source game's reasoning with the nouns swapped? Carrying every rule and delivering a different experience are two separate tests, and passing one says nothing about the other.
+10. **If nothing fits, the game is not made.** When a game cannot be built without changing an engine rule or a lore invariant, the answer is a different slice of the setting, a proposed addition to it, a change proposed upstream, or no game at that crossing. A crossing that fails is written up with the reason. A documented failure is a result.
+11. **Rules and game data are different things.** An engine holds fixed rules that every game on it keeps, and it declares what a game may author within them: which rosters, cards, items or scenarios a game may write, and in what shape. The freedom is whatever the engine declares, never whatever the game assumes. Where an engine has not yet said, the game treats its existing data as fixed and asks.
+12. **What happens in play is not canon.** The setting bible says what is true of the world and what can coherently happen in it. The outcome of a match or a campaign is one possible history. It has no authority over any other game unless it is separately accepted as a setting addition.
+13. **Every game names its parents.** A game records which version of its engine and which revision of its setting it was built and checked against. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
+
+### What travels back up
+
+A game is also where weaknesses in its parents become visible. Discoveries travel upstream. Changes do not: a game's lane proposes, and the parent's owner decides and makes the change.
+
+| Discovery | Where it goes |
+|---|---|
+| **Engine discovery:** a weakness or gap in the shared rules | Proposed to the engine's owner, judged across every game on that engine |
+| **Setting discovery:** a missing or unclear fact about the world | Proposed as a setting addition (ADR-0003) |
+| **Design discovery:** a lesson that holds beyond this game | Written into the design wiki |
+
+The design wiki is a record of what has been learned, with the kind of evidence behind each entry. Its principles are to be weighed where they apply and stay open to counterexamples. A wiki entry does not override an engine or a setting unless it is adopted into that parent through the parent's own change process.
 
 ### Which gives way
 
@@ -44,12 +61,14 @@ Keep three layers, each with its own book, its own kind of fixed thing, and one 
 - On **what is true in the world**, the setting bible wins.
 - The **game chapter** is the only place that bends. It may rename, re-present, select and interpret. It may not alter either parent.
 - Where two books state the same fact differently, the setting bible is right and the other is corrected at its next revision.
+- Where an engine's reference book, its executable checks and its formal spec disagree, that is a defect that blocks release. Nobody resolves it by picking the reading that suits the work in hand. It goes to the engine's owner.
 
 ### Who decides what
 
 | Change | Who decides | How |
 |---|---|---|
-| An engine rule, number or end condition | John | Not done for a setting. Engine changes are engine work, judged across every game on that engine |
+| An engine rule, number or end condition | John | Never done inside a game's work. A game may propose it. It is engine work, judged across every game on that engine |
+| Game data the engine permits (cards, rosters, scenarios) | The game's lane | Authored within the shape the engine declares, and checked against it |
 | A lore invariant | John | Rare. Treated like an engine change: judged across every game in that setting |
 | An addition to a setting | John accepts; the setting's owner lane lands it | Proposed with the invariants it comes near, then checked by an independent reviewer for tone and for fit with every existing game, before John sees it |
 | Term names, flavor, wording, presentation | The lane doing the work | Decided and reported, not asked |
@@ -66,8 +85,17 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 - **Engine side:** the game's starter set matches the engine's source data number for number; no rule was dropped; no rule's effect changed under a new name.
 - **Setting side:** the game chapter is read against the bible's lore invariants, and against the bible's tone rules in both directions if the engine is symmetric.
-- **Independent review:** a reviewer who did not write the work checks tone and fit. Reviewers get the text, not the author's conclusions.
-- **Third-party settings** are private mapping exercises only and are never published.
+- **Independent review:** a reviewer who did not write the work. Reviewers get the text, not the author's conclusions. One reviewer may do several of the reviews below, but each gives its own result, and passing one does not imply passing another.
+
+| Review | Question |
+|---|---|
+| Mechanical | Is it faithful to the engine, including what players know and when? |
+| Canon | Is it consistent with the setting and its lore invariants? |
+| Experience | Is it a different experience from the source game, and a good one? |
+| Integration | Are the parent versions named, and which other games are affected? |
+| Editorial | Wording, terms, presentation, references |
+
+- **Someone else's world.** A setting taken from another party's protected work is a private mapping exercise only and is never published. A setting that is our own reading of a public-domain work (Alice) is ours. Each setting records where its material comes from. Whether and how a setting is published is a separate decision from whether it is sound.
 
 ## Options considered
 
@@ -83,15 +111,23 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 - A setting written once can feed any engine, and a rules fix reaches every setting at once.
 - Fitting a setting takes more thought, because the only things that can move are the concept, the words and the presentation.
-- Some crossings of the grid will have no game. That is an acceptable result.
+- Some crossings of the grid will have no game. That is an acceptable result, and it is recorded.
+- Each engine has to state what a game may configure. The Skirmish book and the card engine have not yet done so in one place.
+- Games need a small record of their parent versions. No format is fixed here; it follows each repository's conventions.
 - Settings need their lore invariants written down as a list. The Basin's first list is in the setting-expansion proposal that accompanies this record.
 - Existing lore books that mix world and game (the TOWS Lore Guide) are split into a bible and a game chapter.
 
 ## Open
 
-1. Where ADRs and the one copy of each setting bible live, given the engines and games are in different repositories. This record sits beside the Skirmish engine for now.
-2. Whether a setting's lore invariants are printed in its bible or kept in a writers' note beside it.
-3. Whether a proposed addition needs a second game to want it before it is accepted.
+1. Where ADRs, the list of engines and settings, and the one copy of each setting bible live. Recommended: one small governance home that is authoritative only about how the engines, settings and games relate, so that no single engine owns project-wide policy. This record sits beside the Skirmish engine until that is decided.
+2. Whether a setting's lore invariants are printed in its bible. Recommended: keep them all in the bible's source, each marked as public, writers only, deliberately open, or tone, and print only the public ones.
+3. When an engine's reference book, executable checks and formal spec disagree, which one is taken as right once the defect is raised.
+
+**Settled in review (28 November 2026):** an addition to a setting does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
+
+## Revision notes
+
+28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; "third-party" defined.
 
 ## Related
 

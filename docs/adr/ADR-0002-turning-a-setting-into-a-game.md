@@ -34,7 +34,7 @@ Every game at a crossing of the grid is made in two halves, in this order. The f
 ### Proving it
 
 11. **Test for a different experience.** Narrate one full round with real dice and real numbers in the new terms. If it reads as the source game with the nouns swapped, go back to steps 4 and 5.
-12. **Prove it with zero changes.** Rename an existing roster, deck or item list without touching a number, and play it on paper.
+12. **Prove it with zero changes.** Rename an existing roster, deck or item list without touching a number, and play it on paper. New data the engine permits a game to author comes after this proof, not instead of it.
 13. **List the strains honestly.** Say where a reading only works by squinting, and what is covered at family level and not rule by rule.
 14. **Leave sibling games alone.** Check the write-up proposes nothing for any other game.
 
@@ -53,6 +53,7 @@ One game chapter, kept beside the engine and unmerged until John approves it: th
 ## Consequences
 
 - The hard thinking is in steps 4, 5 and 8. Time spent there is not wasted time.
+- A fit that fails, or that exposes a weakness in the engine or a gap in the setting, is written up and sent upstream as ADR-0001 describes. The game's lane does not fix a parent itself.
 - A game can be judged before any art, cards or code exist, from the worked round and the zero-change set.
 - Some fits will be honest partial fits. Step 13 exists so those are stated, not hidden.
 - The method is also kept as a working skill, `setting-onto-engine`. This record is the policy and the skill is the checklist. If they differ, this record is right and the skill is corrected.
