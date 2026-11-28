@@ -156,3 +156,12 @@ Nothing was removed only because it came from the card game. The station saving 
 **A gap is not a rule (John, 28 Nov).** Something a game leaves unsaid, such as the librarian's name, is a gap and not an invariant. The setting can fill it, provided every game set in the Basin can take the addition unchanged. Added to the bible's writer notes.
 
 **What the bible is for (John, 28 Nov).** It no longer aims to describe just enough setting for its games. It aims to describe the Basin as fully as is practical, so there is material to draw on when a game needs something filled in or adjusted. The bible's opening and the gap note now say so.
+
+### RC2-11 · How the station gathered its desks (John, 28 Nov)
+
+John's clarification, written fresh into the Lore Guide's "What the station is" and "The Host and its desks" and carried to the setting bible by the generator. No rule or card text changes.
+
+- **Order.** The Host came first, from Mara's letter. The other desks gathered to it in the years the building stood dark, as the town went without things it was owed.
+- **The list is not closed.** If the Basin came to need something new, the station would grow a desk for it. The three local desks were already an instance of this.
+- **Why the desks get along.** Each desk knows only that something is needed and could be supplied better, in the terms of its own job. To all of them it is the same work, so no desk works against another's project. Added to the writer note "What the station can't do".
+- **Unchanged.** What first took the obligation up stays unexplained in print. Each desk keeps its "left undone in 1997" line as its seed.
