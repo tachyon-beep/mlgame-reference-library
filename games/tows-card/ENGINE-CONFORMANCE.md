@@ -1,6 +1,6 @@
 # TOWS engine conformance record
 
-*The One Who Stayed card game · engine serial 0001 · lore serial 0001*
+*The One Who Stayed card game · product serial 0001 (see [SERIALS.md](SERIALS.md)) · engine serial 0001 · lore serial 0001*
 
 **Serial.** The TOWS card rules (RC2: `playtest/rulebook.md` with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md`) conform to [card engine rules serial 0001](../../engines/card/rules/card-engine-rules.md). Serial 0001 was formalised from these rules and reconciled with them rule for rule; the register is [SERIALS.md](../../engines/card/rules/SERIALS.md).
 
