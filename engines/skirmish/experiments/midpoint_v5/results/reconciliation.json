@@ -1,0 +1,282 @@
+[
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "rookie",
+    "reference_side": 0,
+    "terminal_sha256": "991bfc6927a03be16cba746312e683c180b94292a4cfb690601a80498656bd4b"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "rookie",
+    "reference_side": 1,
+    "terminal_sha256": "ec2d6ab00338c58204fa098676f69a1a13b4be134cc317f6c0d0f3e4821fadbc"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "lower_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "1462d1c1121e1dfe0371a8e881174b07414068454b2d55c1c9416ef9aad5bf44"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "lower_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "d5642d4e8bc575ad3558db36223696d4b53fede3135afe165ae372f4e6318068"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "regular",
+    "reference_side": 0,
+    "terminal_sha256": "8d42a94cdb67a6e68942f0394b37c8b6e8d9d8fb1146c8b476af3d945a613a59"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "regular",
+    "reference_side": 1,
+    "terminal_sha256": "9e15b6d7702bdeaf06dec32d93ebc76d9de3b222e8c7d2c4d898b5e1fc80c6f3"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "upper_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "6babbeea4d389d4d695046349f96d490fe7b408f9d9654be95ec02c7368a276d"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "upper_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "d155e8336e40310ac0864b115ab5009ba23d044ea22de4ab9ddeea7a16a4395e"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "veteran",
+    "reference_side": 0,
+    "terminal_sha256": "0f4624f4abbbcd19966b40eabddc57ed1a62ef0b458082e82a789478a0b9e900"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430000,
+    "opponent": "veteran",
+    "reference_side": 1,
+    "terminal_sha256": "bcb377f063410aa79e8074c701af1f97f5fd87308e6813f7d2d2dad82fc27efe"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "rookie",
+    "reference_side": 0,
+    "terminal_sha256": "e412f1987d1dabda3c8bd10002bce2b0765952894afe1b6b9056020d6f58718f"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "rookie",
+    "reference_side": 1,
+    "terminal_sha256": "501d822e355b66e5ba428f6d64619460774a7e566ff101afd0b071c260fc9f69"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "lower_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "e429198b752ab7788c9c67fea7ee78c4ea7e77ad81b88fddb47b031e2738c5f4"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "lower_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "6de1ca5ba0f718fd2b53e062db4eb065d5dc51cf2680f58c9eea692bba1def8d"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "regular",
+    "reference_side": 0,
+    "terminal_sha256": "29a4f3b9f81c61a474369026fd502acdf529cff655737496075872be4367744c"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "regular",
+    "reference_side": 1,
+    "terminal_sha256": "6a725ae8e2ab508d2f793d806b901100d81ffe5ab0fca8f7fa3e368ee66d480c"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "upper_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "0659e31b926636c0607976eab844c4621916d680f410cf266822d43c4ae18af4"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "upper_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "85fb5f79d076aef9b41af19ada42dc738bd9fb437f105a7033ca8204a51f13db"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "veteran",
+    "reference_side": 0,
+    "terminal_sha256": "dd91b5d659ce629fbfcc48be58551a07d3200b6b00452e72b57e64db3f0d5894"
+  },
+  {
+    "arena": "demo",
+    "seed": 876430511,
+    "opponent": "veteran",
+    "reference_side": 1,
+    "terminal_sha256": "e65e6828dc1cbe0fd0e508b2df086b138876bbee6d30aa6a76b56908040b6e74"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "rookie",
+    "reference_side": 0,
+    "terminal_sha256": "7c6d769b118878c051bab27b1a66fa38672c0e73565f017eb796fbd70e25352b"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "rookie",
+    "reference_side": 1,
+    "terminal_sha256": "eea236c803e2dbe4471fd60403bea6c9e9399a9ecc91e853b7398f5af8ef19a9"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "lower_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "a6514fde0ef9ffae35c045c8f6afbdb34c46db3e08249bb3b79dd2455a8be49d"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "lower_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "6e8dc172ce9ad0f8a6ec157a3a6845282abcfc3cb52c635a9fc18846348c2aef"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "regular",
+    "reference_side": 0,
+    "terminal_sha256": "66cb9add2412513dd4c8fcf53267139476d515643ff516245e18c6c6998a113a"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "regular",
+    "reference_side": 1,
+    "terminal_sha256": "a259a18198ea9893099d0019feb332ac2cce7ccdd5a56f09c5ff2da51aa77ecb"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "upper_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "1ad20b911044ac4b2243dc237f11315593e6cb79ec2363c9d332e21ec2503013"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "upper_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "b7aab1817479dddf0fef723f66b58a473fcf2b761e094fa841440afca41e6b2f"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "veteran",
+    "reference_side": 0,
+    "terminal_sha256": "3e9d6bd34d1b9031f0304a727cddca928ce07babc2821c70cfb2f927da4a08f3"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 876431000,
+    "opponent": "veteran",
+    "reference_side": 1,
+    "terminal_sha256": "72eabd94b42279477dca29aab8b6f0cd177018cbde7efa95bd45f24cfebb102e"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "rookie",
+    "reference_side": 0,
+    "terminal_sha256": "9adb0b7e10d78eb16535952b58d1572741633964765a198af5a1df71f961b9f6"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "rookie",
+    "reference_side": 1,
+    "terminal_sha256": "769c982359f192f00836e8d404bb4e2e757eb05db8403d11f49e60b6db7d58e2"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "lower_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "288c7a791c93f6f83e15b07c66f74bceee41ed2689a4a3aa5c9f49716d46329f"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "lower_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "ae1b849b29e76aca69ffbe2fa1d3123ee0ee22d51c8845b6dd3dccc0d4f5f7cc"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "regular",
+    "reference_side": 0,
+    "terminal_sha256": "13dad87cbb0852836ed654996f07d0607e7a5a96efd9f0f7faa3784fb85a326c"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "regular",
+    "reference_side": 1,
+    "terminal_sha256": "9ac8fa640de875d0693553a9d8383f68fb0aaf1e87333c11f50440638cfe95d0"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "upper_midpoint",
+    "reference_side": 0,
+    "terminal_sha256": "4517e9e84eee809e0e8c8ab9db577c3bd45a6d56e79da2ad02c76bdb2537d5d5"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "upper_midpoint",
+    "reference_side": 1,
+    "terminal_sha256": "37be1604dbc39d6197b0b9c13a058db7064409b0202b22aee032a6bdef04b18c"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "veteran",
+    "reference_side": 0,
+    "terminal_sha256": "037c1ca357f4f79351947ee7bb078765aa2277eba27e91715862133e4ddfe605"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 876431383,
+    "opponent": "veteran",
+    "reference_side": 1,
+    "terminal_sha256": "07b200f7bac382c01a6c545f13fdc11e4d22cfc76f343a47658397361c9eebc0"
+  }
+]

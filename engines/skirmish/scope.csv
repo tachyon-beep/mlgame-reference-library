@@ -1,0 +1,18 @@
+Item,Disposition,Description
+Program owner responsibility,Standing instruction,"When another approach could achieve the intended effect, raise it proactively. Explain the tradeoff, recommend an approach, and identify what evidence would change the recommendation."
+Scope discipline,Standing instruction,"Push back explicitly when a proposed addition can wait. Use the first demo's live opponent-swap claim to decide what belongs in the milestone and park other ideas for later."
+Live policy battles,First demo,"Run a series of battles live. Keep one reference policy and vary the opposing policy's capability to demonstrate difficulty through policy selection."
+Team coordination,First demo,"One policy per gang chooses actions for its fighters using information available to that player. Each difficulty tier has the same observation and action interface."
+Independent fighters and communication,For but not with,"Possible later experiment with fighter-local observations and coordination mistakes. Compare independent fighters with and without access to shared or targeted messages."
+Fixed arena,First demo,"Use the same terrain layout in every live battle. Include stairs and a ladder as distinct routes that spectators can recognize across matches."
+First scenario,First demo,"Use a simplified Stand-Off based on PDF page 337. Use fixed crews and one arena configuration for the live match. Omit tactics cards and campaign rewards. Determine victory by presence at round end."
+Fighter display,First demo,"Draw fighters as simple figures. Show position, active fighter, and removal from play."
+Ranged combat update,Second demo,"Ranged hits can pin fighters. Cover can protect a prone target. Each gang can aim, stand a fighter up, and fire while pinned. Inspect learned action probabilities and repeat a match seed live."
+Injury and recovery,Third demo,"Testable injury outcomes, Toughness changes, assisted recovery, and a same-state policy comparison on the live arena."
+Further combat and presentation extensions,For but not with,"Melee, ragdoll physics, additional scenarios, and an expanded tactics catalogue remain future work."
+Training arena variations,First demo,"Three small training arenas share terrain pieces and vary routes, cover, and deployment. Revisit a larger modular arena if more layout diversity is needed."
+Arena generalization check,First demo,"Evaluate frozen checkpoints on two unseen layouts with starting sides swapped. Check the separate fixed demo layout after training and checkpoint selection."
+Visible movement choices,First demo,"Let each policy choose among legal actions, including staying in position when permitted. Show the acting fighter and its movement or decision to hold position so spectators can compare choices across battles."
+Day-long spectator ladder,For but not with,"Future event format in which matches run throughout the day and spectators can choose a team to support as the day progresses."
+Side-swapped match series,Demonstration,Each seed runs two selected policies against the same Reference from both seats. Both policies can come from developer-supplied checkpoints. Each result links to an exact live start.
+Empty rifles and Reload,Optional v5 release,An observable choice between reloading now and taking another action tests whether a team policy learns a new rule through game results.

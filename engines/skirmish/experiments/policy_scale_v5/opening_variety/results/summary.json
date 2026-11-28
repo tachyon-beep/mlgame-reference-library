@@ -1,0 +1,61 @@
+{
+  "screened": 4096,
+  "included": 465,
+  "reference_side": 0,
+  "policy": "scale_100",
+  "arena": "demo",
+  "rules": 5,
+  "observation_sha256": "9d5752dee6d59f4776d02775cb5bd30e5c8fa545234fd201d4803af1a879825f",
+  "actions": [
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "hold",
+        "target": null
+      },
+      "probability": 0.02614404085301264,
+      "count": 13,
+      "first_example": 834121519
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "b0"
+      },
+      "probability": 0.03266360861754206,
+      "count": 15,
+      "first_example": 834120023
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "east"
+      },
+      "probability": 0.8142389449783607,
+      "count": 388,
+      "first_example": 834120007
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "move",
+        "target": "south"
+      },
+      "probability": 0.08973431539403175,
+      "count": 32,
+      "first_example": 834120128
+    },
+    {
+      "action": {
+        "fighter": 2,
+        "kind": "aim",
+        "target": null
+      },
+      "probability": 0.03721909015705292,
+      "count": 17,
+      "first_example": 834120303
+    }
+  ]
+}

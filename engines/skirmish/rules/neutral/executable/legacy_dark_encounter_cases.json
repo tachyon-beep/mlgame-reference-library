@@ -1,0 +1,210 @@
+[
+  {
+    "rule": "m.legacy_dark_setup",
+    "inputs": {
+      "board": "walled",
+      "crew_values": [
+        100,
+        349
+      ]
+    },
+    "expected": {
+      "board_rule": "m.legacy_setup_layout",
+      "deployment_rule": "m.legacy_setup_deploy",
+      "crew": "custom",
+      "random_general_cards_each": 2,
+      "extra_cards": [
+        2,
+        0
+      ],
+      "isolation_rule": "m.isolation_event"
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_sight",
+    "inputs": {
+      "action": "charge",
+      "distance": 3,
+      "enhanced": true
+    },
+    "expected": {
+      "within_darkness_limit": true
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_sight",
+    "inputs": {
+      "action": "charge",
+      "distance": 4,
+      "enhanced": true
+    },
+    "expected": {
+      "within_darkness_limit": false
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_sight",
+    "inputs": {
+      "action": "shoot",
+      "distance": 12,
+      "enhanced": true
+    },
+    "expected": {
+      "within_darkness_limit": true
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_sight",
+    "inputs": {
+      "action": "shoot",
+      "distance": 12.1,
+      "enhanced": true
+    },
+    "expected": {
+      "within_darkness_limit": false
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_flash",
+    "inputs": {
+      "event": "shoot",
+      "fired_using_energy_or_powder": true,
+      "shooter": "a"
+    },
+    "expected": {
+      "marked": [
+        "a"
+      ]
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_flash",
+    "inputs": {
+      "event": "end_phase",
+      "marked": [
+        "a"
+      ]
+    },
+    "expected": {
+      "marked": []
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_creature",
+    "inputs": {
+      "event": "visibility",
+      "visible": false
+    },
+    "expected": {
+      "representation": "counter"
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_result",
+    "inputs": {
+      "on_board": [
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "ends": true,
+      "sole_surviving_side": 0
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_rewards",
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "removed_enemy_counts": {
+        "a": 3
+      },
+      "active_sides": [
+        true,
+        false
+      ],
+      "monster_removals": [
+        2,
+        0
+      ],
+      "moderated": true
+    },
+    "expected": {
+      "experience": {
+        "a": 2,
+        "b": 1
+      },
+      "standing": [
+        5,
+        1
+      ]
+    },
+    "pages": [
+      462
+    ]
+  },
+  {
+    "rule": "m.legacy_dark_rewards",
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "removed_enemy_counts": {
+        "a": 3
+      },
+      "active_sides": [
+        true,
+        false
+      ],
+      "monster_removals": [
+        2,
+        0
+      ],
+      "moderated": true
+    },
+    "expected": {
+      "experience": {
+        "a": 2,
+        "b": 1
+      },
+      "standing": [
+        5,
+        1
+      ]
+    },
+    "pages": [
+      462
+    ]
+  }
+]

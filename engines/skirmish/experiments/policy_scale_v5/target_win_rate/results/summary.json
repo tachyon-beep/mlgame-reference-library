@@ -1,0 +1,136 @@
+{
+  "outcome_perspective": "scaled Veteran",
+  "by_scale": {
+    "0.25": {
+      "pooled": {
+        "games": 2048,
+        "wins": 362,
+        "draws": 1279,
+        "losses": 407,
+        "win_rate": 0.1767578125
+      },
+      "reference_west": {
+        "games": 1024,
+        "wins": 149,
+        "draws": 638,
+        "losses": 237,
+        "win_rate": 0.1455078125
+      },
+      "reference_east": {
+        "games": 1024,
+        "wins": 213,
+        "draws": 641,
+        "losses": 170,
+        "win_rate": 0.2080078125
+      }
+    },
+    "0.40": {
+      "pooled": {
+        "games": 2048,
+        "wins": 579,
+        "draws": 1164,
+        "losses": 305,
+        "win_rate": 0.28271484375
+      },
+      "reference_west": {
+        "games": 1024,
+        "wins": 247,
+        "draws": 598,
+        "losses": 179,
+        "win_rate": 0.2412109375
+      },
+      "reference_east": {
+        "games": 1024,
+        "wins": 332,
+        "draws": 566,
+        "losses": 126,
+        "win_rate": 0.32421875
+      }
+    },
+    "0.50": {
+      "pooled": {
+        "games": 2048,
+        "wins": 674,
+        "draws": 1137,
+        "losses": 237,
+        "win_rate": 0.3291015625
+      },
+      "reference_west": {
+        "games": 1024,
+        "wins": 310,
+        "draws": 580,
+        "losses": 134,
+        "win_rate": 0.302734375
+      },
+      "reference_east": {
+        "games": 1024,
+        "wins": 364,
+        "draws": 557,
+        "losses": 103,
+        "win_rate": 0.35546875
+      }
+    }
+  },
+  "target": 0.25,
+  "acceptance_band": [
+    0.21,
+    0.29
+  ],
+  "tested_scale": "0.40",
+  "bootstrap_seed": 845132048,
+  "bootstrap_replicates": 20000,
+  "paired_95_percent_interval": [
+    0.26318359375,
+    0.302734375
+  ],
+  "passed": false,
+  "protocol_commit": "0f9003e",
+  "source_sha256": {
+    "experiments/policy_scale_v5/target_win_rate/run.py": "68bfd3f847f7ab16412d4fe43148a4a934a4a32384e1270834cb5b637a3a77bc",
+    "experiments/policy_scale_v5/target_win_rate/protocol.rst": "686b096318d49437b0640bf3ef3ff41fe0c41110b78a2876167073b5b9097e9b",
+    "experiments/policy_scale_v5/results/summary.json": "f025be8c2263e5f99159bee261030275b606394124021f9336c3bc20e104caf9",
+    "experiments/middle_v5/results/policies.json": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+    "artifacts/v5/policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "engine.py": "0a065d0d22d839d8c03f9fff643a438099ba1ec2cd05f3b127de9671053a842b",
+    "policy.py": "5f449ced8ed72ffc7980af0ca3ea26cc4068d760058dcc5a9f0074224faac181",
+    "policy_packs.py": "82397d8542157dd3e12c789755e9027ca6b61c750bb3e2954b2064ea9a586c7f",
+    "workshop.py": "9cef75918e78283bf823a2ee7596f8d4fc5a7191a1d07e5d6c761cbda425aca7",
+    "calibrated_lineup.py": "853cb32d88841641124df70da2884267a610afde45c5fdde8ebe75367c4586d6",
+    "spectator_policies.py": "e08bffdc5d0b74e7d33d8d8652c581f5e0f59ec5193b48a7cf01ee3f92dfc43f",
+    "scale_checkpoint.py": "77607fd3aa81dd0d3c4c6f768b91d67071d71d8fa54e2405b2d8e072699c9aac",
+    "experiments/workshop_v2_tiers/validate_tiers.py": "1de32631b6d830e09c8567cb04c73e72d806402fd91667a5c3f96b16ff8050b5"
+  },
+  "checkpoint_derivations": {
+    "0.25": {
+      "key": "veteran",
+      "rules_version": 5,
+      "scale": 0.25,
+      "source_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+      "source_model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "output_file_sha256": "37883f69c3b675e52aab8f1dff49e8fecb9fbe12f603308c01af65f589c4cd3b",
+      "output_model_sha256": "b2e8b8cce29fefd6d56a8152fa8a5b0b56b805c04ece2add98f2d71936575e7c"
+    },
+    "0.40": {
+      "key": "veteran",
+      "rules_version": 5,
+      "scale": 0.4,
+      "source_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+      "source_model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "output_file_sha256": "48b8865e9fb938bb8f76da15c3e6687dd5087ccd8af6f94aaf00374a1844a8af",
+      "output_model_sha256": "c66175083f9c0627d7807f055cf578738ff2036a0184d58b57bb7c0a2436ed52"
+    },
+    "0.50": {
+      "key": "veteran",
+      "rules_version": 5,
+      "scale": 0.5,
+      "source_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+      "source_model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "output_file_sha256": "1a6001ab0389b298ae5ef879f99d6bfdb471345cbec3f73121029728c2a015e9",
+      "output_model_sha256": "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9"
+    }
+  },
+  "reference_model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+  "ledger_sha256": "3dd6d9d81f2e1718647a8db1f45a196d42322018be8b1a4601ea7efcac8fea54",
+  "total_games": 6144,
+  "total_decisions": 583634
+}

@@ -1,0 +1,10 @@
+kind: game
+name: sentence-first-card
+title: Sentence First (Alice card game)
+engine: card
+setting: sentence-first
+# Paused drafts. On main this folder holds only its manifest; design.md and
+# rules.md are on the card/alice-sentence-first branch, which S3 lays onto the grid.
+licence: "Public-domain sources; the project's own additions CC-BY-4.0"
+ml_clean: true
+status: paused

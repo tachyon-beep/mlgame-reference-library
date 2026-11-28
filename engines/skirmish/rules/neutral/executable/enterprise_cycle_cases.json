@@ -1,0 +1,659 @@
+[
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "ordinary",
+      "chosen": 2
+    },
+    "expected": {
+      "starting_options": [
+        1,
+        2
+      ],
+      "permitted": true,
+      "record_next_to_standing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "ordinary",
+      "current": 2
+    },
+    "expected": {
+      "possible_new_class": 1
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_122",
+      "chosen": 1
+    },
+    "expected": {
+      "starting_options": [
+        2
+      ],
+      "permitted": false,
+      "record_next_to_standing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_122",
+      "current": 1
+    },
+    "expected": {
+      "possible_new_class": null
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "chosen": 1
+    },
+    "expected": {
+      "starting_options": [
+        1
+      ],
+      "permitted": true,
+      "record_next_to_standing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "current": 1
+    },
+    "expected": {
+      "possible_new_class": 2
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_113",
+      "chosen": 1
+    },
+    "expected": {
+      "starting_options": [
+        1
+      ],
+      "permitted": true,
+      "record_next_to_standing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_113",
+      "current": 1
+    },
+    "expected": {
+      "possible_new_class": null
+    }
+  },
+  {
+    "rule": "m.enterprise_hire_class",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "classification": 2,
+      "unit_category": "contract",
+      "marked": false
+    },
+    "expected": {
+      "may_acquire": true,
+      "may_field": true,
+      "restricted_marker": true
+    }
+  },
+  {
+    "rule": "m.enterprise_hire_class",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "classification": 2,
+      "unit_category": "companion",
+      "marked": false,
+      "founding_specific": true,
+      "already_owned": true
+    },
+    "expected": {
+      "may_acquire": false,
+      "may_keep_existing": true
+    }
+  },
+  {
+    "rule": "m.enterprise_hire_class",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "classification": 1,
+      "unit_category": "combat_auxiliary",
+      "marked": true
+    },
+    "expected": {
+      "may_acquire": false,
+      "may_field": false
+    }
+  },
+  {
+    "rule": "m.enterprise_class_rights",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "classification": 1,
+      "partner_class": 2
+    },
+    "expected": {
+      "normal_market": "standard",
+      "alliance_family": "commercial",
+      "all_members_subject_to_bounty": false,
+      "can_trade_captive_to_partner": false
+    }
+  },
+  {
+    "rule": "m.enterprise_class_rights",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "classification": 2,
+      "partner_class": 1
+    },
+    "expected": {
+      "normal_market": "restricted",
+      "alliance_family": "alternative",
+      "all_members_subject_to_bounty": true,
+      "can_trade_captive_to_partner": true
+    }
+  },
+  {
+    "rule": "m.campaign_class_switch",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "current": 1,
+      "permitted": true,
+      "trigger": "detected_conflict",
+      "voluntary_used": true,
+      "former_support": [
+        "x"
+      ],
+      "combat_auxiliaries": [
+        "h"
+      ],
+      "alliances": [
+        "p"
+      ]
+    },
+    "expected": {
+      "changed": true,
+      "classification": 2,
+      "voluntary_switch_used": true,
+      "remove_support": [
+        "x"
+      ],
+      "retain_combat_auxiliaries": [
+        "h"
+      ],
+      "immediate_alliance_tests": [
+        "p"
+      ],
+      "alliance_test_modifier": 3,
+      "standing_rule": "m.market_class_reset"
+    }
+  },
+  {
+    "rule": "m.enterprise_initial_deal",
+    "pages": [
+      165
+    ],
+    "inputs": {
+      "participants": [
+        "u",
+        "v"
+      ],
+      "shuffled": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    },
+    "expected": {
+      "holdings": {
+        "u": [
+          "0",
+          "1"
+        ],
+        "v": [
+          "2",
+          "3"
+        ]
+      },
+      "unclaimed": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    }
+  },
+  {
+    "rule": "m.enterprise_combined_stakes",
+    "pages": [
+      164
+    ],
+    "inputs": {
+      "enabled": false,
+      "stake_type": "territory",
+      "phase": "expansion",
+      "owner": null,
+      "challenger": "a",
+      "respondent": "b"
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.enterprise_combined_stakes",
+    "pages": [
+      164
+    ],
+    "inputs": {
+      "enabled": true,
+      "stake_type": "territory",
+      "phase": "expansion",
+      "owner": null,
+      "challenger": "a",
+      "respondent": "b"
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.enterprise_combined_stakes",
+    "pages": [
+      164
+    ],
+    "inputs": {
+      "enabled": false,
+      "stake_type": "enterprise",
+      "phase": "expansion",
+      "owner": null,
+      "challenger": "a",
+      "respondent": "b"
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.enterprise_phase_transition",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "expansion",
+      "active_weeks_completed": 1,
+      "unclaimed": []
+    },
+    "expected": {
+      "next": "downtime",
+      "lost_unclaimed": []
+    }
+  },
+  {
+    "rule": "m.enterprise_phase_transition",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "expansion",
+      "active_weeks_completed": 3,
+      "unclaimed": [
+        "x"
+      ]
+    },
+    "expected": {
+      "next": "downtime",
+      "lost_unclaimed": [
+        "x"
+      ]
+    }
+  },
+  {
+    "rule": "m.enterprise_phase_transition",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "contest",
+      "active_weeks_completed": 3,
+      "unclaimed": []
+    },
+    "expected": {
+      "minimum_met": true,
+      "use_configured_end_date": true
+    }
+  },
+  {
+    "rule": "m.enterprise_phase_transition",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "downtime",
+      "active_weeks_completed": 1,
+      "unclaimed": []
+    },
+    "expected": {
+      "next": "contest"
+    }
+  },
+  {
+    "rule": "m.enterprise_challenge",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "contest",
+      "requester": "a",
+      "respondent": "b",
+      "stake_owner": "b",
+      "time_remaining": true,
+      "issued": 2,
+      "outstanding": 0,
+      "received_number": 1,
+      "decision": "decline"
+    },
+    "expected": {
+      "penalty_free": false,
+      "stake_owner": "a"
+    }
+  },
+  {
+    "rule": "m.enterprise_challenge",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "contest",
+      "requester": "a",
+      "respondent": "b",
+      "stake_owner": "b",
+      "time_remaining": true,
+      "issued": 0,
+      "outstanding": 0,
+      "received_number": 2,
+      "decision": "decline"
+    },
+    "expected": {
+      "penalty_free": false,
+      "stake_owner": "a"
+    }
+  },
+  {
+    "rule": "m.enterprise_challenge",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "contest",
+      "requester": "a",
+      "respondent": "b",
+      "stake_owner": "b",
+      "time_remaining": true,
+      "issued": 1,
+      "outstanding": 0,
+      "received_number": 2,
+      "decision": "decline"
+    },
+    "expected": {
+      "penalty_free": true,
+      "stake_owner": "b"
+    }
+  },
+  {
+    "rule": "m.enterprise_stake_result",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "expansion",
+      "prior_owner": null,
+      "challenger": "a",
+      "challenged": "b",
+      "result": "draw"
+    },
+    "expected": {
+      "owner": null,
+      "transferred": false,
+      "settled": true
+    }
+  },
+  {
+    "rule": "m.enterprise_stake_result",
+    "pages": [
+      167
+    ],
+    "inputs": {
+      "phase": "contest",
+      "prior_owner": "b",
+      "challenger": "a",
+      "challenged": "b",
+      "result": "draw"
+    },
+    "expected": {
+      "owner": "b",
+      "transferred": false,
+      "settled": true
+    }
+  },
+  {
+    "rule": "m.enterprise_break_window",
+    "pages": [
+      167
+    ],
+    "inputs": {},
+    "expected": {
+      "unresolved": "conflicting_phase_name",
+      "options": {
+        "phase_sequence": "after_expansion",
+        "literal_sentence": "after_contest"
+      }
+    }
+  },
+  {
+    "rule": "m.enterprise_result_report",
+    "pages": [
+      168
+    ],
+    "inputs": {
+      "side": "a",
+      "battle_count": 3,
+      "controlled": [
+        "h"
+      ],
+      "nominated": [
+        "i"
+      ],
+      "opposing_commanders_removed": 1,
+      "wealth": 1315,
+      "standing": 4
+    },
+    "expected": {
+      "side": "a",
+      "battles": 3,
+      "enterprises": [
+        "h"
+      ],
+      "reserved_unclaimed": [
+        "i"
+      ],
+      "other_class_commander_removals": 1,
+      "wealth": 1315,
+      "standing": 4
+    }
+  },
+  {
+    "rule": "m.enterprise_roster_records",
+    "pages": [
+      166
+    ],
+    "inputs": {
+      "side": "s",
+      "template": "ordinary",
+      "classification": 1,
+      "members": [
+        {
+          "id": "c",
+          "role": "t.commander",
+          "value": 200
+        }
+      ],
+      "controlled": [
+        "a",
+        "b"
+      ],
+      "reserve_currency": 800,
+      "reserve_items": []
+    },
+    "expected": {
+      "side": "s",
+      "template": "ordinary",
+      "classification": 1,
+      "standing": 1,
+      "members": [
+        {
+          "id": "c",
+          "role": "t.commander",
+          "value": 200,
+          "experience": 0,
+          "advancements": 1,
+          "in_recovery": false,
+          "injuries": [],
+          "captor": null
+        }
+      ],
+      "individual_cards_required": [
+        "c"
+      ],
+      "enterprises": [
+        "a",
+        "b"
+      ],
+      "reserve_currency": 800,
+      "reserve_items": []
+    }
+  },
+  {
+    "rule": "m.enterprise_alignment",
+    "pages": [
+      163
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "current": 2
+    },
+    "expected": {
+      "possible_new_class": null
+    }
+  },
+  {
+    "rule": "m.roster_budget",
+    "pages": [
+      166
+    ],
+    "inputs": {
+      "mode": "two_market",
+      "eligible_member_costs": [
+        200
+      ],
+      "eligible_equipment_costs": [
+        25
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "spent": 225,
+      "reserve": 775
+    }
+  }
+]

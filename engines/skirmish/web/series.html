@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b1a"><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/arena.css"><link rel="stylesheet" href="/series.css">
+  <title>Match series · Underhive</title>
+</head>
+<body>
+  <header class="masthead"><div class="mast-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">≋</span> UNDERHIVE</div>
+    <span class="brand-detail">Policy arena</span><a class="view-link" id="live-arena" href="/">Live arena</a>
+  </div></header>
+  <main>
+    <header class="page-heading"><div><p class="eyebrow">Stand-Off · Fixed demo arena</p><h1>Match series<span>.</span></h1></div><span class="arena-id" id="rules-version"></span></header>
+    <p class="series-intro">Pick two opponents for Reference. Each seed plays four live games, with Reference deploying once in the west and once in the east against each opponent.</p>
+    <section class="panel series-setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Series setup</h2>
+      <p id="reference-checkpoint" hidden></p>
+      <form id="series-form" novalidate>
+        <div class="setup-field"><label for="opponent-one">First opponent</label><select id="opponent-one" disabled></select></div>
+        <div class="setup-field"><label for="opponent-two">Second opponent</label><select id="opponent-two" disabled></select></div>
+        <div class="setup-field"><label for="seed-count">Number of seeds</label><input id="seed-count" type="number" min="1" max="24" step="1" value="4"></div>
+        <div class="setup-field"><label for="first-seed">Starting seed</label><input id="first-seed" type="text" inputmode="numeric" autocomplete="off" placeholder="Generate a fresh seed"></div>
+        <div class="run-controls"><button id="run" class="fight" type="submit" disabled>Run series</button><button id="reset" class="secondary" type="button" hidden>New setup</button></div>
+      </form>
+      <div class="series-status">
+        <p id="progress" role="status">Loading policies…</p>
+        <div class="replay-files"><input class="file-picker" id="open-results" type="file" accept="application/json,.json" disabled><label for="open-results">Open results</label></div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="series-results" id="results" hidden aria-labelledby="results-heading">
+      <div class="results-heading"><h2 id="results-heading">Series results</h2><button id="download-results" class="secondary" type="button" hidden>Download results</button></div>
+      <p class="metric-note">Opponent wins, draws and losses across the completed seeds in this run. Percentages describe this sample.</p>
+      <div id="summaries" class="summaries"></div>
+      <section id="paired-outcomes" aria-labelledby="paired-heading" hidden>
+        <h2 id="paired-heading">Paired outcomes</h2>
+        <p class="metric-note">Each pair uses the same seed and Reference deployment. For the opponent, a win ranks above a draw and a draw above a loss.</p>
+        <table><thead><tr><th scope="col">Outcome</th><th scope="col">Pairs</th><th scope="col">First example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"></th><td></td><td><a hidden></a></td></tr>
+            <tr><th scope="row">Same result</th><td></td><td><a hidden></a></td></tr>
+            <tr><th scope="row"></th><td></td><td><a hidden></a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="fixtures-heading"><h2>Fixtures</h2><p>Choose a game to run it live in a new tab.</p></div>
+      <ol id="fixtures" class="fixtures"></ol>
+    </section>
+  </main>
+  <script src="/series.js" type="module"></script>
+</body>
+</html>

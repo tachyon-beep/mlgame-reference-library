@@ -1,0 +1,2351 @@
+[
+  {
+    "rule": "m.equipment_mobile_token_route",
+    "inputs": {
+      "allowance": 6,
+      "segments": [
+        {
+          "kind": "open",
+          "length": 3
+        },
+        {
+          "kind": "gap",
+          "length": 2
+        },
+        {
+          "kind": "climb",
+          "length": 1
+        }
+      ]
+    },
+    "expected": {
+      "distance": 6,
+      "remaining": 0,
+      "fall": false,
+      "ordinary_unit_clearance": false,
+      "endpoint_rule": "m.equipment_mobile_token_endpoint"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_route",
+    "inputs": {
+      "allowance": 6,
+      "segments": [
+        {
+          "kind": "climb",
+          "length": 2
+        },
+        {
+          "kind": "impassable",
+          "length": 1
+        }
+      ]
+    },
+    "expected": {
+      "distance": 2,
+      "remaining": 4,
+      "fall": false,
+      "ordinary_unit_clearance": false,
+      "endpoint_rule": "m.equipment_mobile_token_endpoint"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_route",
+    "inputs": {
+      "allowance": 6,
+      "segments": [
+        {
+          "kind": "open",
+          "length": 1
+        },
+        {
+          "kind": "gap",
+          "length": 2.01
+        }
+      ]
+    },
+    "expected": {
+      "distance": 1,
+      "remaining": 5,
+      "fall": false,
+      "ordinary_unit_clearance": false,
+      "endpoint_rule": "m.equipment_mobile_token_endpoint"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_route",
+    "inputs": {
+      "allowance": 6,
+      "segments": [
+        {
+          "kind": "terrain",
+          "length": 5
+        },
+        {
+          "kind": "climb",
+          "length": 2
+        }
+      ]
+    },
+    "expected": {
+      "distance": 6,
+      "remaining": 0,
+      "fall": false,
+      "ordinary_unit_clearance": false,
+      "endpoint_rule": "m.equipment_mobile_token_endpoint"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_endpoint",
+    "inputs": {
+      "unit_gaps": [
+        1
+      ],
+      "other_mobile_token_gaps": [],
+      "stored_profile": "p",
+      "die": 1
+    },
+    "expected": {
+      "remove_token": true,
+      "resolve_profile": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_endpoint",
+    "inputs": {
+      "unit_gaps": [
+        1.01
+      ],
+      "other_mobile_token_gaps": [],
+      "stored_profile": "p",
+      "die": 1
+    },
+    "expected": {
+      "remove_token": false,
+      "resolve_profile": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_endpoint",
+    "inputs": {
+      "unit_gaps": [],
+      "other_mobile_token_gaps": [
+        1
+      ],
+      "stored_profile": "p",
+      "die": 2
+    },
+    "expected": {
+      "remove_token": true,
+      "resolve_profile": "p"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_endpoint",
+    "inputs": {
+      "unit_gaps": [
+        0
+      ],
+      "other_mobile_token_gaps": [],
+      "stored_profile": "p",
+      "die": 2
+    },
+    "expected": {
+      "remove_token": true,
+      "resolve_profile": "p"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [
+        4
+      ],
+      "reasoning": 7,
+      "reasoning_faces": [
+        3,
+        4
+      ],
+      "selected_distance": 0,
+      "chosen_direction": 45,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "permitted": true,
+      "remaining_tokens": 1,
+      "starts_touching_operator": true,
+      "stored_profile": "p",
+      "operator_profile_state": "ready",
+      "allowance": 0,
+      "direction": 45,
+      "direction_source": "controller",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [
+        3
+      ],
+      "reasoning": 7,
+      "reasoning_faces": [
+        3,
+        3
+      ],
+      "selected_distance": 1.5,
+      "chosen_direction": 45,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "permitted": true,
+      "remaining_tokens": 1,
+      "starts_touching_operator": true,
+      "stored_profile": "p",
+      "operator_profile_state": "exhausted_for_battle",
+      "allowance": 1.5,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [
+        1
+      ],
+      "reasoning": 7,
+      "reasoning_faces": [
+        6,
+        6
+      ],
+      "selected_distance": 6,
+      "chosen_direction": 45,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "permitted": true,
+      "remaining_tokens": 1,
+      "starts_touching_operator": true,
+      "stored_profile": "p",
+      "operator_profile_state": "exhausted_for_battle",
+      "allowance": 6,
+      "direction": 45,
+      "direction_source": "controller",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 0,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [],
+      "reasoning": 7,
+      "reasoning_faces": [],
+      "profile_ready": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": true,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [],
+      "reasoning": 7,
+      "reasoning_faces": [],
+      "profile_ready": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [],
+      "reasoning": 7,
+      "reasoning_faces": [],
+      "profile_ready": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "t.upright_free",
+      "operator_gap": 9,
+      "reasoning": 7,
+      "reasoning_faces": [
+        3,
+        4
+      ],
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": true,
+      "allowance": 2,
+      "direction": 0,
+      "direction_source": "controller",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "t.suppressed",
+      "operator_gap": 9,
+      "reasoning": 7,
+      "reasoning_faces": [
+        1,
+        1
+      ],
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": true,
+      "allowance": 6,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "t.suppressed",
+      "operator_gap": 9.01,
+      "reasoning": 7,
+      "reasoning_faces": null,
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": false,
+      "allowance": 6,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "t.upright_engaged",
+      "operator_gap": 0,
+      "reasoning": 7,
+      "reasoning_faces": null,
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": false,
+      "allowance": 6,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "t.incapacitated",
+      "operator_gap": 1,
+      "reasoning": 7,
+      "reasoning_faces": null,
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": false,
+      "allowance": 6,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_mobile_token_autonomous_move",
+    "inputs": {
+      "operator_posture": "removed",
+      "operator_gap": null,
+      "reasoning": 7,
+      "reasoning_faces": null,
+      "chosen_distance": 2,
+      "chosen_direction": 360,
+      "scatter_direction": 90
+    },
+    "expected": {
+      "reasoning_check_required": false,
+      "allowance": 6,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_attack_mobile_token",
+    "inputs": {
+      "hit": false,
+      "die": null,
+      "stored_profile": "p"
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "remove_token": false,
+      "resolve_profile": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_attack_mobile_token",
+    "inputs": {
+      "hit": true,
+      "die": 1,
+      "stored_profile": "p"
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "remove_token": true,
+      "resolve_profile": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_attack_mobile_token",
+    "inputs": {
+      "hit": true,
+      "die": 3,
+      "stored_profile": "p"
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "remove_token": true,
+      "resolve_profile": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_attack_mobile_token",
+    "inputs": {
+      "hit": true,
+      "die": 4,
+      "stored_profile": "p"
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "remove_token": true,
+      "resolve_profile": "p"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_attack_mobile_token",
+    "inputs": {
+      "hit": true,
+      "die": 6,
+      "stored_profile": "p"
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "remove_token": true,
+      "resolve_profile": "p"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_hazard_marker",
+    "inputs": {
+      "sides_placing": [],
+      "defender": null,
+      "roll_pairs": null
+    },
+    "expected": {
+      "side_order": [],
+      "place_after_board_before_units": true,
+      "approach": "m.container_hazard_proximity",
+      "shoot": "m.equipment_shoot_hazard_marker",
+      "profile_rule": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_hazard_marker",
+    "inputs": {
+      "sides_placing": [
+        "a"
+      ],
+      "defender": "b",
+      "roll_pairs": null
+    },
+    "expected": {
+      "side_order": [
+        "a"
+      ],
+      "place_after_board_before_units": true,
+      "approach": "m.container_hazard_proximity",
+      "shoot": "m.equipment_shoot_hazard_marker",
+      "profile_rule": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_hazard_marker",
+    "inputs": {
+      "sides_placing": [
+        "a",
+        "b"
+      ],
+      "defender": "b",
+      "roll_pairs": null
+    },
+    "expected": {
+      "side_order": [
+        "b",
+        "a"
+      ],
+      "place_after_board_before_units": true,
+      "approach": "m.container_hazard_proximity",
+      "shoot": "m.equipment_shoot_hazard_marker",
+      "profile_rule": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_hazard_marker",
+    "inputs": {
+      "sides_placing": [
+        "a",
+        "b"
+      ],
+      "defender": null,
+      "roll_pairs": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "request": "roll_off"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_hazard_marker",
+    "inputs": {
+      "sides_placing": [
+        "a",
+        "b"
+      ],
+      "defender": null,
+      "roll_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "side_order": [
+        "a",
+        "b"
+      ],
+      "place_after_board_before_units": true,
+      "approach": "m.container_hazard_proximity",
+      "shoot": "m.equipment_shoot_hazard_marker",
+      "profile_rule": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "fragment"
+    },
+    "expected": {
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "remove_marker": true
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "fragment",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 4,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "request": "observed_bases",
+      "movement": "paused"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "gas"
+    },
+    "expected": {
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": null,
+        "damage": null,
+        "penetration": 0,
+        "direct_condition": "m.profile_direct_condition"
+      },
+      "remove_marker": true
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "gas",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 4,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": null,
+        "damage": null,
+        "penetration": 0,
+        "direct_condition": "m.profile_direct_condition"
+      },
+      "request": "observed_bases",
+      "movement": "paused"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "high_penetration"
+    },
+    "expected": {
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 8,
+        "damage": 3,
+        "penetration": -4,
+        "short_band_zero_reserve": null,
+        "needs_short_band_ruling": true
+      },
+      "remove_marker": true
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "high_penetration",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 4,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 8,
+        "damage": 3,
+        "penetration": -4,
+        "short_band_zero_reserve": null,
+        "needs_short_band_ruling": true
+      },
+      "request": "observed_bases",
+      "movement": "paused"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "gas",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 1,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": true,
+      "movement": "resume"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "high_penetration",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 2,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "resume"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_hazard_area_profiles",
+    "inputs": {
+      "variant": "gas",
+      "approach": {
+        "event": "approach",
+        "gap": 2,
+        "face": 3,
+        "moving": true
+      }
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "resume"
+    },
+    "pages": [
+      63,
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 1
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": false,
+      "remove_marker": false,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 2
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": false,
+      "remove_marker": false,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 3
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": true,
+      "remove_marker": true,
+      "resolve": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 4
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": true,
+      "remove_marker": true,
+      "resolve": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 5
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": false,
+      "remove_marker": true,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": true,
+      "die": 6
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": false,
+      "remove_marker": true,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 1
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": false,
+      "remove_marker": false,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 2
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": false,
+      "remove_marker": false,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 3
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": true,
+      "remove_marker": true,
+      "resolve": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 4
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": true,
+      "remove_marker": true,
+      "resolve": "m.equipment_hazard_area_profiles"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 5
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": false,
+      "remove_marker": true,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "long",
+      "hit": true,
+      "die": 6
+    },
+    "expected": {
+      "hit_modifier": -2,
+      "triggered": false,
+      "remove_marker": true,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_shoot_hazard_marker",
+    "inputs": {
+      "band": "short",
+      "hit": false
+    },
+    "expected": {
+      "hit_modifier": -1,
+      "triggered": false,
+      "remove_marker": false,
+      "resolve": null
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": false,
+      "interrupting_shot": false,
+      "area_attack": false,
+      "die": 5
+    },
+    "expected": {
+      "threshold": 6,
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": false,
+      "interrupting_shot": false,
+      "area_attack": false,
+      "die": 6
+    },
+    "expected": {
+      "threshold": 6,
+      "next": "cancel_remaining_attack"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": false,
+      "area_attack": false,
+      "die": 4
+    },
+    "expected": {
+      "threshold": 5,
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": false,
+      "area_attack": false,
+      "die": 5
+    },
+    "expected": {
+      "threshold": 5,
+      "next": "cancel_remaining_attack"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": false,
+      "interrupting_shot": true,
+      "area_attack": false,
+      "die": 3
+    },
+    "expected": {
+      "threshold": 4,
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": false,
+      "interrupting_shot": true,
+      "area_attack": false,
+      "die": 4
+    },
+    "expected": {
+      "threshold": 4,
+      "next": "cancel_remaining_attack"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": true,
+      "area_attack": false,
+      "die": 3
+    },
+    "expected": {
+      "threshold": 4,
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": true,
+      "area_attack": false,
+      "die": 4
+    },
+    "expected": {
+      "threshold": 4,
+      "next": "cancel_remaining_attack"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": false,
+      "area_attack": true,
+      "die": 5,
+      "move_inches": 2,
+      "still_covered": true
+    },
+    "expected": {
+      "threshold": 5,
+      "optional_move_inches": 2,
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": false,
+      "area_attack": true,
+      "die": 5,
+      "move_inches": 2,
+      "still_covered": false
+    },
+    "expected": {
+      "threshold": 5,
+      "optional_move_inches": 2,
+      "next": "cancel_remaining_attack"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_improve_avoidance",
+    "inputs": {
+      "already_has_skill": true,
+      "interrupting_shot": false,
+      "area_attack": true,
+      "die": 5,
+      "move_inches": 2,
+      "still_covered": null
+    },
+    "expected": {
+      "threshold": 5,
+      "optional_move_inches": 2,
+      "next": "recheck_marker"
+    },
+    "pages": [
+      71
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_free",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "target_resistance": 3,
+      "attack_property": "gas",
+      "same_bearer": true,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": true,
+      "effective_resistance": 2
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "target_resistance": 3,
+      "attack_property": "toxin",
+      "same_bearer": true,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": true,
+      "effective_resistance": 2
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.suppressed",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": null,
+      "target_resistance": 3,
+      "attack_property": "gas",
+      "same_bearer": true,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": false,
+      "effective_resistance": 3
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_free",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "target_resistance": 3,
+      "attack_property": "gas",
+      "same_bearer": true,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": false,
+      "effective_resistance": 3
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_free",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "target_resistance": 3,
+      "attack_property": "other",
+      "same_bearer": true,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": true,
+      "effective_resistance": 3
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_free",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        6,
+        6
+      ],
+      "target_resistance": 3,
+      "attack_property": "gas",
+      "same_bearer": false,
+      "within_current_activation": true
+    },
+    "expected": {
+      "enhancement_active": true,
+      "effective_resistance": 3
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_enhance_direct_profile",
+    "inputs": {
+      "posture": "t.upright_free",
+      "test_chosen": true,
+      "reasoning": 7,
+      "faces": [
+        6,
+        6
+      ],
+      "target_resistance": 3,
+      "attack_property": "gas",
+      "same_bearer": true,
+      "within_current_activation": false
+    },
+    "expected": {
+      "enhancement_active": true,
+      "effective_resistance": 3
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "additional_limit": 3,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "deputy",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "additional_limit": 2,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "deputy",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "additional_limit": 2,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "line",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": []
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 1,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": []
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": [
+        "e"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "additional_limit": 3,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_command_emblem",
+    "inputs": {
+      "rank": "deputy",
+      "other_bearers": 0,
+      "ready_allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "gap": 3
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "gap": 2.5
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "gap": 1
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "gap": 0
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "gap": 3.01
+        }
+      ],
+      "selected": [
+        "d"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "additional_limit": 2,
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ]
+    },
+    "expected": {
+      "request": "adjudicate_action_cost"
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ],
+      "adjudicated_action_slots": 1
+    },
+    "expected": {
+      "request": "adjudicate_and_roll_shared_or_individual_d3"
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ],
+      "adjudicated_action_slots": 2,
+      "shared_die": 2
+    },
+    "expected": {
+      "permitted": true,
+      "actions_spent": 2,
+      "movement_until_final_phase": {
+        "a": 7,
+        "b": 6
+      }
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ],
+      "adjudicated_action_slots": 1,
+      "individual_dice": {
+        "a": 3,
+        "b": 1
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "actions_spent": 1,
+      "movement_until_final_phase": {
+        "a": 8,
+        "b": 5
+      }
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": true,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 1,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "commander",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_engaged",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_group_movement_emblem",
+    "inputs": {
+      "rank": "line",
+      "other_bearers": 0,
+      "other_emblem_on_bearer": false,
+      "bearer_posture": "t.upright_free",
+      "allies": [
+        {
+          "id": "a",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6,
+          "movement": 5
+        },
+        {
+          "id": "b",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 5,
+          "movement": 4
+        },
+        {
+          "id": "c",
+          "ready": true,
+          "posture": "t.upright_free",
+          "farthest_base_point": 6.01,
+          "movement": 3
+        },
+        {
+          "id": "d",
+          "ready": false,
+          "posture": "t.upright_free",
+          "farthest_base_point": 1,
+          "movement": 4
+        },
+        {
+          "id": "e",
+          "ready": true,
+          "posture": "t.suppressed",
+          "farthest_base_point": 2,
+          "movement": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_reveal_opposing_card",
+    "inputs": {
+      "crew_bearers": 0,
+      "choose_reveal": true,
+      "opposing_hand": [
+        "a"
+      ],
+      "drawn": null
+    },
+    "expected": {
+      "reveal": null
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_reveal_opposing_card",
+    "inputs": {
+      "crew_bearers": 2,
+      "choose_reveal": false,
+      "opposing_hand": [
+        "a"
+      ],
+      "drawn": null
+    },
+    "expected": {
+      "reveal": null
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_reveal_opposing_card",
+    "inputs": {
+      "crew_bearers": 2,
+      "choose_reveal": true,
+      "opposing_hand": [],
+      "drawn": null
+    },
+    "expected": {
+      "reveal": null
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_reveal_opposing_card",
+    "inputs": {
+      "crew_bearers": 3,
+      "choose_reveal": true,
+      "opposing_hand": [
+        "a",
+        "b"
+      ],
+      "drawn": null
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_reveal_opposing_card",
+    "inputs": {
+      "crew_bearers": 2,
+      "choose_reveal": true,
+      "opposing_hand": [
+        "a",
+        "b"
+      ],
+      "drawn": "b"
+    },
+    "expected": {
+      "reveal": "b",
+      "keep_in_hand": true
+    },
+    "pages": [
+      72
+    ]
+  },
+  {
+    "rule": "m.equipment_deploy_mobile_token",
+    "inputs": {
+      "token_count": 2,
+      "already_placed_this_turn": false,
+      "profile": "p",
+      "supply_target": 4,
+      "supply_faces": [
+        3
+      ],
+      "reasoning": 7,
+      "reasoning_faces": [
+        3,
+        3
+      ],
+      "selected_distance": 1.5,
+      "chosen_direction": 45,
+      "scatter_direction": 90,
+      "cache_event": true
+    },
+    "expected": {
+      "permitted": true,
+      "remaining_tokens": 1,
+      "starts_touching_operator": true,
+      "stored_profile": "p",
+      "operator_profile_state": "depleted",
+      "allowance": 1.5,
+      "direction": 90,
+      "direction_source": "scatter_die",
+      "route": "m.equipment_mobile_token_route"
+    },
+    "pages": [
+      71,
+      313
+    ]
+  }
+]

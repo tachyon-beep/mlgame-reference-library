@@ -1,0 +1,1186 @@
+[
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "importers"
+    },
+    "expected": {
+      "added_crew_rating": 600,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "dissidents"
+    },
+    "expected": {
+      "added_crew_rating": 500,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "sponsors"
+    },
+    "expected": {
+      "added_crew_rating": 500,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "workshop"
+    },
+    "expected": {
+      "added_crew_rating": 400,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "ability_network"
+    },
+    "expected": {
+      "added_crew_rating": 300,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "distributors",
+      "contractor_equipment_costs": [
+        0,
+        45,
+        30
+      ]
+    },
+    "expected": {
+      "added_crew_rating": 165,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": false,
+      "partner": "importers"
+    },
+    "expected": {
+      "added_crew_rating": 0,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": false,
+      "fielded": true,
+      "partner": "importers"
+    },
+    "expected": {
+      "added_crew_rating": 0,
+      "hiring_fee": 0
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_optional_valuation",
+    "inputs": {
+      "enabled": true,
+      "fielded": true,
+      "partner": "distributors"
+    },
+    "expected": {
+      "request": "equipment_cost_per_contractor"
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_sponsor_envoy",
+    "inputs": {},
+    "expected": {
+      "attributes": {
+        "movement": 5,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 3,
+        "reflex": 4,
+        "attacks": 2,
+        "command": 7,
+        "composure": 5,
+        "resolve": 6,
+        "reasoning": 6
+      },
+      "equipment": [
+        "toxin_sidearm",
+        "toxin_sword",
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "mesh_protection",
+        "accuracy_field",
+        "identity_mask"
+      ],
+      "skills": [
+        "m.skill_open_target_penalty",
+        "m.skill_deferred_deployment",
+        "m.skill_contact_evade_hit"
+      ]
+    },
+    "pages": [
+      301
+    ]
+  },
+  {
+    "rule": "m.delegate_importer_party",
+    "inputs": {},
+    "expected": {
+      "request": "choose_each_worker_kit",
+      "count": 2,
+      "choices": [
+        "automatic",
+        "light"
+      ]
+    },
+    "pages": [
+      302
+    ]
+  },
+  {
+    "rule": "m.delegate_importer_party",
+    "inputs": {
+      "worker_kits": [
+        "automatic",
+        "light"
+      ]
+    },
+    "expected": {
+      "members": {
+        "commander": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 3,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attacks": 2,
+            "command": 7,
+            "composure": 6,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "imported_sling",
+            "toxin_knife",
+            "woven_armour",
+            "recovery_booster"
+          ],
+          "skills": [
+            "m.skill_contact_evade_hit",
+            "m.direct_actions"
+          ]
+        },
+        "deputy": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 2,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attacks": 1,
+            "command": 8,
+            "composure": 7,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "scattergun_kit",
+            "fighting_blade",
+            "mesh_protection"
+          ],
+          "skills": [
+            "m.skill_avoid_wound"
+          ]
+        },
+        "worker_1": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 4,
+            "strength": 5,
+            "resistance": 5,
+            "reserve_points": 3,
+            "reflex": 4,
+            "attacks": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "fighting_blade",
+            "fragment_armour",
+            "automatic_sidearm"
+          ],
+          "skills": []
+        },
+        "worker_2": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 3,
+            "ranged_accuracy": 4,
+            "strength": 5,
+            "resistance": 5,
+            "reserve_points": 3,
+            "reflex": 4,
+            "attacks": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 7,
+            "reasoning": 7
+          },
+          "equipment": [
+            "fighting_blade",
+            "fragment_armour",
+            "light_sidearm"
+          ],
+          "skills": []
+        }
+      },
+      "crew_slots": 1
+    },
+    "pages": [
+      302
+    ]
+  },
+  {
+    "rule": "m.delegate_workshop_party",
+    "inputs": {},
+    "expected": {
+      "request": "choose_each_worker_kit",
+      "count": 3,
+      "choices": [
+        "long",
+        "short"
+      ]
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.delegate_workshop_party",
+    "inputs": {
+      "worker_kits": [
+        "long",
+        "short",
+        "short"
+      ]
+    },
+    "expected": {
+      "members": {
+        "commander": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 4,
+            "ranged_accuracy": 3,
+            "strength": 3,
+            "resistance": 3,
+            "reserve_points": 2,
+            "reflex": 4,
+            "attacks": 2,
+            "command": 8,
+            "composure": 7,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "paired_auto_plasma",
+            "electrical_baton",
+            "mesh_protection"
+          ],
+          "skills": [
+            "m.skill_group_capacity",
+            "m.direct_actions"
+          ]
+        },
+        "deputy": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 4,
+            "strength": 2,
+            "resistance": 3,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attacks": 1,
+            "command": 7,
+            "composure": 6,
+            "resolve": 6,
+            "reasoning": 6
+          },
+          "equipment": [
+            "light_sidearm",
+            "electrical_whip",
+            "mesh_protection"
+          ],
+          "skills": [
+            "m.skill_side_morale_bonus"
+          ]
+        },
+        "worker_1": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 5,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attacks": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 8,
+            "reasoning": 8
+          },
+          "equipment": [
+            "salvaged_automatic_rifle"
+          ],
+          "skills": []
+        },
+        "worker_2": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 5,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attacks": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 8,
+            "reasoning": 8
+          },
+          "equipment": [
+            "salvaged_auto_sidearm",
+            "fighting_blade"
+          ],
+          "skills": []
+        },
+        "worker_3": {
+          "attributes": {
+            "movement": 4,
+            "contact_accuracy": 5,
+            "ranged_accuracy": 5,
+            "strength": 3,
+            "resistance": 5,
+            "reserve_points": 1,
+            "reflex": 4,
+            "attacks": 1,
+            "command": 8,
+            "composure": 8,
+            "resolve": 8,
+            "reasoning": 8
+          },
+          "equipment": [
+            "salvaged_auto_sidearm",
+            "fighting_blade"
+          ],
+          "skills": []
+        }
+      },
+      "crew_slots": 1
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.delegate_ability_envoy",
+    "inputs": {},
+    "expected": {
+      "request": "choose_three_abilities",
+      "options": [
+        "m.ability_template_profile",
+        "m.ability_displace_single",
+        "m.ability_radial_push",
+        "m.ability_proximity_instability",
+        "m.single_move_limit",
+        "m.ability_share_ratings"
+      ]
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_ability_envoy",
+    "inputs": {
+      "selected": [
+        "m.ability_template_profile",
+        "m.ability_displace_single",
+        "m.ability_radial_push"
+      ]
+    },
+    "expected": {
+      "attributes": {
+        "movement": 4,
+        "contact_accuracy": 5,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 2,
+        "reflex": 4,
+        "attacks": 1,
+        "command": 8,
+        "composure": 6,
+        "resolve": 4,
+        "reasoning": 9
+      },
+      "equipment": [
+        "mesh_protection"
+      ],
+      "skills": [
+        "m.skill_charge_gate",
+        "m.ability_user_profile_status"
+      ],
+      "status": "unlicensed",
+      "powers": [
+        "m.ability_template_profile",
+        "m.ability_displace_single",
+        "m.ability_radial_push"
+      ]
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_ability_envoy",
+    "inputs": {
+      "selected": [
+        "m.ability_proximity_instability",
+        "m.single_move_limit",
+        "m.ability_share_ratings"
+      ]
+    },
+    "expected": {
+      "attributes": {
+        "movement": 4,
+        "contact_accuracy": 5,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 2,
+        "reflex": 4,
+        "attacks": 1,
+        "command": 8,
+        "composure": 6,
+        "resolve": 4,
+        "reasoning": 9
+      },
+      "equipment": [
+        "mesh_protection"
+      ],
+      "skills": [
+        "m.skill_charge_gate",
+        "m.ability_user_profile_status"
+      ],
+      "status": "unlicensed",
+      "powers": [
+        "m.ability_proximity_instability",
+        "m.single_move_limit",
+        "m.ability_share_ratings"
+      ]
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_ability_envoy",
+    "inputs": {
+      "selected": [
+        "m.ability_template_profile",
+        "m.ability_displace_single"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_dissident_envoy",
+    "inputs": {
+      "equipment_set": "precision",
+      "field": "displacement",
+      "chosen_skills": [
+        "skill.mobility.1",
+        "skill.mobility.2"
+      ]
+    },
+    "expected": {
+      "attributes": {
+        "movement": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 3,
+        "reflex": 3,
+        "attacks": 2,
+        "command": 7,
+        "composure": 6,
+        "resolve": 6,
+        "reasoning": 6
+      },
+      "equipment": [
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "light_rigid_armour",
+        "master_light_sidearm",
+        "master_light_sidearm",
+        "toxin_sword",
+        "displacement_field"
+      ],
+      "skills": [
+        "skill.mobility.1",
+        "skill.mobility.2"
+      ]
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_dissident_envoy",
+    "inputs": {
+      "equipment_set": "impact",
+      "field": "deflection",
+      "chosen_skills": [
+        "skill.ranged.6",
+        "skill.concealment.1"
+      ]
+    },
+    "expected": {
+      "attributes": {
+        "movement": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 3,
+        "reflex": 3,
+        "attacks": 2,
+        "command": 7,
+        "composure": 6,
+        "resolve": 6,
+        "reasoning": 6
+      },
+      "equipment": [
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "wearable_beam",
+        "light_rigid_armour",
+        "bolt_sidearm",
+        "impact_hammer",
+        "deflection_field"
+      ],
+      "skills": [
+        "skill.ranged.6",
+        "skill.concealment.1"
+      ]
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.delegate_dissident_envoy",
+    "inputs": {
+      "equipment_set": "impact",
+      "field": "deflection",
+      "chosen_skills": [
+        "skill.ranged.6",
+        "skill.logistics.1"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      304
+    ]
+  },
+  {
+    "rule": "m.partnership_group_slot",
+    "inputs": {
+      "partner": "workshop",
+      "encounter": "central_defence",
+      "elected": false
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    },
+    "pages": [
+      298,
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_slot",
+    "inputs": {
+      "partner": "workshop",
+      "encounter": "custom",
+      "elected": false,
+      "roster_has_substitute": true
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    },
+    "pages": [
+      298,
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_slot",
+    "inputs": {
+      "partner": "workshop",
+      "encounter": "other",
+      "elected": true
+    },
+    "expected": {
+      "include": true,
+      "fee": 0,
+      "crew_slots": 1,
+      "override_random_selection": true,
+      "as_group": true
+    },
+    "pages": [
+      298,
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_slot",
+    "inputs": {
+      "partner": "importers",
+      "encounter": "central_defence",
+      "elected": false,
+      "imposed_by_partner": true
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": true
+    },
+    "pages": [
+      297,
+      302
+    ]
+  },
+  {
+    "rule": "m.partnership_group_slot",
+    "inputs": {
+      "partner": "importers",
+      "encounter": "central_defence",
+      "elected": false,
+      "imposed_by_partner": false
+    },
+    "expected": {
+      "include": false,
+      "test_partnership": false
+    },
+    "pages": [
+      297,
+      302
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": true,
+      "partner": "workshop"
+    },
+    "expected": {
+      "allowed_by_group_rule": true,
+      "nominee_limit": 3,
+      "require_ordinary_readiness_and_range": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": true,
+      "partner": "importers"
+    },
+    "expected": {
+      "allowed_by_group_rule": true,
+      "nominee_limit": 2,
+      "require_ordinary_readiness_and_range": true
+    },
+    "pages": [
+      302
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "deputy",
+      "initiator_in_party": true,
+      "target_in_party": false
+    },
+    "expected": {
+      "allowed_by_group_rule": false,
+      "nominee_limit": 1,
+      "require_ordinary_readiness_and_range": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "line",
+      "initiator_in_party": true,
+      "target_in_party": true
+    },
+    "expected": {
+      "allowed_by_group_rule": false,
+      "nominee_limit": 0,
+      "require_ordinary_readiness_and_range": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "commander",
+      "initiator_in_party": false,
+      "target_in_party": true
+    },
+    "expected": {
+      "allowed_by_group_rule": false,
+      "nominee_limit": 0,
+      "require_ordinary_readiness_and_range": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "group",
+      "initiator_rank": "deputy",
+      "initiator_in_party": false,
+      "target_in_party": false
+    },
+    "expected": {
+      "use_ordinary_rule": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "order",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": false
+    },
+    "expected": {
+      "may_order": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "order",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": true
+    },
+    "expected": {
+      "may_order": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "order",
+      "initiator_rank": "deputy",
+      "initiator_in_party": true,
+      "target_in_party": true
+    },
+    "expected": {
+      "may_order": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "morale_command",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": false,
+      "distance": 1,
+      "command_source_passed": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "morale_command",
+      "initiator_rank": "commander",
+      "initiator_in_party": true,
+      "target_in_party": true,
+      "distance": 12,
+      "command_source_passed": true
+    },
+    "expected": {
+      "automatic": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_command",
+    "inputs": {
+      "event": "morale_command",
+      "initiator_rank": "deputy",
+      "initiator_in_party": true,
+      "target_in_party": true,
+      "target_rank": "deputy",
+      "distance": 2,
+      "command_source_passed": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_transfer",
+    "inputs": {
+      "ranged_hit": true,
+      "intended_role": "commander",
+      "target_id": "chief",
+      "worker_distances": {
+        "a": 2,
+        "b": 2.01
+      },
+      "selected": "a"
+    },
+    "expected": {
+      "recipient": "a",
+      "transfer_all_effects": true
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_transfer",
+    "inputs": {
+      "ranged_hit": true,
+      "intended_role": "commander",
+      "target_id": "chief",
+      "worker_distances": {
+        "a": 2,
+        "b": 2.01
+      },
+      "selected": "b"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_transfer",
+    "inputs": {
+      "ranged_hit": true,
+      "intended_role": "commander",
+      "target_id": "chief",
+      "worker_distances": {
+        "a": 2,
+        "b": 2.01
+      },
+      "selected": null
+    },
+    "expected": {
+      "recipient": "chief",
+      "transfer_all_effects": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_transfer",
+    "inputs": {
+      "ranged_hit": true,
+      "intended_role": "deputy",
+      "target_id": "chief",
+      "worker_distances": {
+        "a": 2,
+        "b": 2.01
+      },
+      "selected": "a"
+    },
+    "expected": {
+      "recipient": "chief",
+      "transfer_all_effects": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_transfer",
+    "inputs": {
+      "ranged_hit": false,
+      "intended_role": "commander",
+      "target_id": "chief",
+      "worker_distances": {
+        "a": 2,
+        "b": 2.01
+      },
+      "selected": "a"
+    },
+    "expected": {
+      "recipient": "chief",
+      "transfer_all_effects": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_morale",
+    "inputs": {
+      "commander_removed": true,
+      "deputy_removed": true,
+      "remaining_workers": [
+        "a",
+        "b"
+      ],
+      "side_failed": false
+    },
+    "expected": {
+      "workers_treated_as_failed": [
+        "a",
+        "b"
+      ],
+      "change_whole_side_morale": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_morale",
+    "inputs": {
+      "commander_removed": true,
+      "deputy_removed": false,
+      "remaining_workers": [
+        "a",
+        "b"
+      ],
+      "side_failed": false
+    },
+    "expected": {
+      "workers_treated_as_failed": [],
+      "change_whole_side_morale": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_morale",
+    "inputs": {
+      "commander_removed": false,
+      "deputy_removed": true,
+      "remaining_workers": [
+        "a",
+        "b"
+      ],
+      "side_failed": false
+    },
+    "expected": {
+      "workers_treated_as_failed": [],
+      "change_whole_side_morale": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.partnership_group_morale",
+    "inputs": {
+      "commander_removed": true,
+      "deputy_removed": false,
+      "remaining_workers": [
+        "a",
+        "b"
+      ],
+      "side_failed": true
+    },
+    "expected": {
+      "workers_treated_as_failed": [
+        "a",
+        "b"
+      ],
+      "change_whole_side_morale": false
+    },
+    "pages": [
+      303
+    ]
+  },
+  {
+    "rule": "m.delegate_group_injury",
+    "inputs": {
+      "party_member": true,
+      "removed_as_casualty": true
+    },
+    "expected": {
+      "roll_lasting": false,
+      "assumed_range": [
+        12,
+        26
+      ],
+      "persistent_penalty": false
+    },
+    "pages": [
+      302,
+      303
+    ]
+  },
+  {
+    "rule": "m.delegate_group_injury",
+    "inputs": {
+      "party_member": false,
+      "removed_as_casualty": true
+    },
+    "expected": {
+      "use_ordinary_rule": true
+    },
+    "pages": [
+      302,
+      303
+    ]
+  },
+  {
+    "rule": "m.delegate_group_injury",
+    "inputs": {
+      "party_member": true,
+      "removed_as_casualty": false
+    },
+    "expected": {
+      "use_ordinary_rule": true
+    },
+    "pages": [
+      302,
+      303
+    ]
+  }
+]

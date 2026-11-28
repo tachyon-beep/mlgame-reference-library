@@ -1,0 +1,142 @@
+[
+  {
+    "seed": 3417164000,
+    "reference_side": 0,
+    "opponent": "scale_0",
+    "outcome": "draw",
+    "decisions": 116,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4"
+    ],
+    "replay_sha256": "b21fe4ef2490cdb50958655c4fbf48359d14130258d5cfb92fa7d3f64f4964e2"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 1,
+    "opponent": "scale_0",
+    "outcome": "draw",
+    "decisions": 98,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ],
+    "replay_sha256": "f83fc6a9e7469a9278f2bd9bf26ba342033f9307b3c5c03b1a4f9e0a826a34c1"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 0,
+    "opponent": "scale_25",
+    "outcome": "draw",
+    "decisions": 113,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "b2e8b8cce29fefd6d56a8152fa8a5b0b56b805c04ece2add98f2d71936575e7c"
+    ],
+    "replay_sha256": "d1b57f955e4d0ec6a79693e1f08f8a34374ad177aa53445a952d063e7d4f337c"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 1,
+    "opponent": "scale_25",
+    "outcome": "draw",
+    "decisions": 109,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "b2e8b8cce29fefd6d56a8152fa8a5b0b56b805c04ece2add98f2d71936575e7c",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ],
+    "replay_sha256": "8b598f6b0975b93355085a51f24633f56b9c4dce6244bb806b5b3fa6468549ff"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 0,
+    "opponent": "scale_50",
+    "outcome": "draw",
+    "decisions": 98,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9"
+    ],
+    "replay_sha256": "2f424818cc42ea72297c7ae25244ea6b2594785c95c43ca301e414903e732716"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 1,
+    "opponent": "scale_50",
+    "outcome": "opponent_win",
+    "decisions": 46,
+    "rounds": 7,
+    "reason": "elimination",
+    "west_east_model_sha256": [
+      "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ],
+    "replay_sha256": "e4187324a0383830e920e1f5c232c0543b394665c46de9731a1172b13ed44bd0"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 0,
+    "opponent": "scale_75",
+    "outcome": "draw",
+    "decisions": 98,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "dcbe26b2e5f03a3a55ac4a57a6fbc1d53287ffa7b7448ca46415c0a1c55d4d28"
+    ],
+    "replay_sha256": "6619c94b993edaed69836d74e27ac47e2756e9ff9acac6783aa74f9ed4f01550"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 1,
+    "opponent": "scale_75",
+    "outcome": "opponent_win",
+    "decisions": 80,
+    "rounds": 17,
+    "reason": "elimination",
+    "west_east_model_sha256": [
+      "dcbe26b2e5f03a3a55ac4a57a6fbc1d53287ffa7b7448ca46415c0a1c55d4d28",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ],
+    "replay_sha256": "c0a7f3f566f0fc11b608e094bbdd43eb92afe026626dcdad8ca9b4630d371c10"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 0,
+    "opponent": "scale_100",
+    "outcome": "draw",
+    "decisions": 95,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683"
+    ],
+    "replay_sha256": "23601d903176105ec3bf615b3e09733b553059bc60649f9acb4165691457d3b3"
+  },
+  {
+    "seed": 3417164000,
+    "reference_side": 1,
+    "opponent": "scale_100",
+    "outcome": "draw",
+    "decisions": 82,
+    "rounds": 18,
+    "reason": "round_limit",
+    "west_east_model_sha256": [
+      "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+    ],
+    "replay_sha256": "c137230d175fed7211027f3e953e267ddc5ba45fb4b2e89af8a63d33468336f2"
+  }
+]

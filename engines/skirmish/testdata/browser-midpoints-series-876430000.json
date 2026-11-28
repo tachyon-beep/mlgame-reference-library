@@ -1,0 +1,143 @@
+{
+  "format": "underhive-series-v1",
+  "arena": "demo",
+  "rules_version": 5,
+  "lineup": "midpoints",
+  "series_identity": "478857c6e48a60d7e8d8538d4aad986eed58e17abc1f190854c1d9baebf073cd",
+  "first_seed": 876430000,
+  "planned_seeds": 1,
+  "completed_seeds": 1,
+  "completed_games": 4,
+  "opponents": [
+    "lower_midpoint",
+    "upper_midpoint"
+  ],
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "linear",
+      "model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "lower_midpoint": {
+      "id": "lower_midpoint",
+      "label": "Lower midpoint",
+      "type": "linear",
+      "model_sha256": "b425bb3d0e6cc70c5b5b776120ea4eefcf4e3445b952d2e7417f08df54d1ec73",
+      "checkpoint_sha256": "1fd85243390f93a3e3c9df2880076a2ff1a804d0f5c2b53e2b152a6b132ded1c"
+    },
+    "upper_midpoint": {
+      "id": "upper_midpoint",
+      "label": "Upper midpoint",
+      "type": "linear",
+      "model_sha256": "3103433546426100711b0d92899d88f699c7e5c9c934b09a4dc022068fc0b912",
+      "checkpoint_sha256": "1fd85243390f93a3e3c9df2880076a2ff1a804d0f5c2b53e2b152a6b132ded1c"
+    }
+  },
+  "standings": {
+    "lower_midpoint": {
+      "wins": 1,
+      "draws": 1,
+      "losses": 0
+    },
+    "upper_midpoint": {
+      "wins": 1,
+      "draws": 1,
+      "losses": 0
+    }
+  },
+  "fixtures": [
+    {
+      "seed": 876430000,
+      "rules_version": 5,
+      "games": [
+        {
+          "opponent": "lower_midpoint",
+          "reference_side": 0,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 121
+        },
+        {
+          "opponent": "lower_midpoint",
+          "reference_side": 1,
+          "rounds": 16,
+          "winner": "opponent",
+          "reason": "elimination",
+          "decisions": 100
+        },
+        {
+          "opponent": "upper_midpoint",
+          "reference_side": 0,
+          "rounds": 9,
+          "winner": "opponent",
+          "reason": "elimination",
+          "decisions": 55
+        },
+        {
+          "opponent": "upper_midpoint",
+          "reference_side": 1,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 106
+        }
+      ],
+      "first_differences": [
+        {
+          "decision": 11,
+          "round": 2,
+          "actions": [
+            {
+              "fighter": 2,
+              "kind": "move",
+              "target": "dock",
+              "actor_name": "B1",
+              "target_name": "East quay",
+              "route": "walk"
+            },
+            {
+              "fighter": 2,
+              "kind": "move",
+              "target": "pit",
+              "actor_name": "B1",
+              "target_name": "Sump",
+              "route": "walk"
+            }
+          ],
+          "events": [
+            "B1 moves to East quay via walk.",
+            "B1 moves to Sump via walk."
+          ]
+        },
+        {
+          "decision": 1,
+          "round": 1,
+          "actions": [
+            {
+              "fighter": 1,
+              "kind": "aim",
+              "target": null,
+              "actor_name": "A2"
+            },
+            {
+              "fighter": 1,
+              "kind": "move",
+              "target": "quay",
+              "actor_name": "A2",
+              "target_name": "West quay",
+              "route": "walk"
+            }
+          ],
+          "events": [
+            "A2 takes aim.",
+            "A2 moves to West quay via walk."
+          ]
+        }
+      ],
+      "series_identity": "478857c6e48a60d7e8d8538d4aad986eed58e17abc1f190854c1d9baebf073cd"
+    }
+  ]
+}

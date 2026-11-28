@@ -1,0 +1,1373 @@
+[
+  {
+    "rule": "m.collection_layout",
+    "inputs": {
+      "first_side": 1,
+      "placed_tiles": [],
+      "proposed_tile": "centre",
+      "adjacent_to_centre": false,
+      "existing_edge_contact": 0
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 1,
+      "centre": "centre",
+      "placed_tiles": [
+        "centre"
+      ],
+      "complete": false
+    },
+    "pages": [
+      325,
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_layout",
+    "inputs": {
+      "first_side": 1,
+      "placed_tiles": [
+        "centre"
+      ],
+      "proposed_tile": "north",
+      "adjacent_to_centre": true,
+      "existing_edge_contact": 6
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 0,
+      "centre": "centre",
+      "placed_tiles": [
+        "centre",
+        "north"
+      ],
+      "complete": false
+    },
+    "pages": [
+      325,
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_layout",
+    "inputs": {
+      "first_side": 1,
+      "placed_tiles": [
+        "centre"
+      ],
+      "proposed_tile": "north",
+      "adjacent_to_centre": true,
+      "existing_edge_contact": 5.99
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 0
+    },
+    "pages": [
+      325,
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_layout",
+    "inputs": {
+      "first_side": 1,
+      "placed_tiles": [
+        "centre"
+      ],
+      "proposed_tile": "north",
+      "adjacent_to_centre": false,
+      "existing_edge_contact": 6
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 0
+    },
+    "pages": [
+      325,
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_layout",
+    "inputs": {
+      "first_side": 1,
+      "placed_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest"
+      ],
+      "proposed_tile": "southeast",
+      "adjacent_to_centre": true,
+      "existing_edge_contact": 6
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 1,
+      "centre": "centre",
+      "placed_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "complete": true
+    },
+    "pages": [
+      325,
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "total": 2,
+      "chosen_crew_maximum": 5
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "total": 3,
+      "chosen_crew_maximum": 5
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "total": 4,
+      "chosen_crew_maximum": 6
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "total": 5,
+      "chosen_crew_maximum": 6
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "chosen_crew_maximum": 7
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "total": 7,
+      "chosen_crew_maximum": 7
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "total": 8,
+      "chosen_crew_maximum": 7
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "total": 9,
+      "chosen_crew_maximum": 8
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "total": 10,
+      "chosen_crew_maximum": 8
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "total": 11,
+      "chosen_crew_maximum": 9
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_crew_cap",
+    "inputs": {
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "total": 12,
+      "chosen_crew_maximum": 9
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_cards",
+    "inputs": {
+      "crew_values": [
+        800,
+        800
+      ]
+    },
+    "expected": {
+      "chosen_max": [
+        3,
+        3
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_cards",
+    "inputs": {
+      "crew_values": [
+        701,
+        800
+      ]
+    },
+    "expected": {
+      "chosen_max": [
+        3,
+        3
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_cards",
+    "inputs": {
+      "crew_values": [
+        800,
+        700
+      ]
+    },
+    "expected": {
+      "chosen_max": [
+        3,
+        3
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_cards",
+    "inputs": {
+      "crew_values": [
+        600,
+        825
+      ]
+    },
+    "expected": {
+      "chosen_max": [
+        3,
+        3
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [],
+      "target_tile": "east",
+      "reachable": true,
+      "nearest_existing": null
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 0
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [],
+      "target_tile": "centre",
+      "reachable": true,
+      "nearest_existing": null
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 0,
+      "occupied_tiles": [
+        "centre"
+      ],
+      "complete": false
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre"
+      ],
+      "target_tile": "north",
+      "reachable": true,
+      "nearest_existing": 6
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 1,
+      "occupied_tiles": [
+        "centre",
+        "north"
+      ],
+      "complete": false
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre"
+      ],
+      "target_tile": "north",
+      "reachable": false,
+      "nearest_existing": 15
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre"
+      ],
+      "target_tile": "north",
+      "reachable": true,
+      "nearest_existing": 5.99
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre"
+      ],
+      "target_tile": "centre",
+      "reachable": true,
+      "nearest_existing": 8
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west"
+      ],
+      "target_tile": "south",
+      "reachable": true,
+      "nearest_existing": 7
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 0,
+      "occupied_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south"
+      ],
+      "complete": true
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_place_containers",
+    "inputs": {
+      "first_side": 0,
+      "board_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south",
+        "northwest",
+        "southeast"
+      ],
+      "occupied_tiles": [
+        "centre",
+        "north",
+        "east",
+        "west",
+        "south"
+      ],
+      "target_tile": "northwest",
+      "reachable": true,
+      "nearest_existing": 8
+    },
+    "expected": {
+      "complete": true
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "east",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "west",
+          "edge_distance": 3
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": true,
+      "nearest_enemy_distance": 6
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "enemy_too_close"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "east",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "west",
+          "edge_distance": 3
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": true,
+      "nearest_enemy_distance": 6.01
+    },
+    "expected": {
+      "permitted": true,
+      "deployment_order": [
+        1,
+        0
+      ],
+      "starting_tiles": [
+        "west",
+        "east"
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "east",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "west",
+          "edge_distance": 3
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": false,
+      "nearest_enemy_distance": 2
+    },
+    "expected": {
+      "permitted": true,
+      "deployment_order": [
+        1,
+        0
+      ],
+      "starting_tiles": [
+        "west",
+        "east"
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "east",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "east",
+          "edge_distance": 2
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": false,
+      "nearest_enemy_distance": 10
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "outside_start_zone",
+      "unit": "x"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "east",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "west",
+          "edge_distance": 3.01
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": false,
+      "nearest_enemy_distance": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "outside_start_zone",
+      "unit": "x"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 1,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "centre",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "x": {
+          "tile": "west",
+          "edge_distance": 2
+        },
+        "y": {
+          "tile": "east",
+          "edge_distance": 0
+        }
+      },
+      "adjacent": false,
+      "nearest_enemy_distance": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "invalid_tile"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_deploy",
+    "inputs": {
+      "first_side": 0,
+      "empty_numbered_tiles": [
+        "west",
+        "east"
+      ],
+      "first_choice": "west",
+      "crews": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "unit_positions": {
+        "y": {
+          "tile": "east",
+          "edge_distance": 2
+        }
+      },
+      "adjacent": false
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "crew_membership"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_score",
+    "inputs": {
+      "enemy_casualties": 2,
+      "starting_tile": "west",
+      "objects": [
+        {
+          "tile": "west",
+          "edge_distance": 3,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "west",
+          "edge_distance": 3.01,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "east",
+          "edge_distance": 1,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "west",
+          "edge_distance": 2,
+          "kind": "t.supply_cache"
+        }
+      ],
+      "battle_end": false
+    },
+    "expected": {
+      "casualty_points": 2,
+      "secured": 0,
+      "objective_points": 2
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_score",
+    "inputs": {
+      "enemy_casualties": 2,
+      "starting_tile": "west",
+      "objects": [
+        {
+          "tile": "west",
+          "edge_distance": 3,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "west",
+          "edge_distance": 3.01,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "east",
+          "edge_distance": 1,
+          "kind": "t.objective_container"
+        },
+        {
+          "tile": "west",
+          "edge_distance": 2,
+          "kind": "t.supply_cache"
+        }
+      ],
+      "battle_end": true
+    },
+    "expected": {
+      "casualty_points": 2,
+      "secured": 1,
+      "objective_points": 4
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 8,
+      "die": null,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": false,
+      "activation": "ordinary"
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 8.01,
+      "die": null,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "request": "d6"
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": null,
+      "die": 1,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "hit": {
+        "strength": 6,
+        "penetration": -1,
+        "damage": 2
+      },
+      "then_check": "incapacitated_by_hit"
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 9,
+      "die": 1,
+      "incapacitated_by_hit": true
+    },
+    "expected": {
+      "isolated": true,
+      "hit": {
+        "strength": 6,
+        "penetration": -1,
+        "damage": 2
+      },
+      "convert_incapacitation_to_casualty": true
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 12,
+      "die": 1,
+      "incapacitated_by_hit": false
+    },
+    "expected": {
+      "isolated": true,
+      "hit": {
+        "strength": 6,
+        "penetration": -1,
+        "damage": 2
+      },
+      "convert_incapacitation_to_casualty": false
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 10,
+      "die": 2,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "maximum_actions": 0
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 10,
+      "die": 3,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "maximum_actions": 0
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 10,
+      "die": 4,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "maximum_actions": 1
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 10,
+      "die": 5,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "maximum_actions": 1
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.isolation_event",
+    "inputs": {
+      "nearest_other_unit_distance": 10,
+      "die": 6,
+      "incapacitated_by_hit": null
+    },
+    "expected": {
+      "isolated": true,
+      "activation": "ordinary"
+    },
+    "pages": [
+      332,
+      407
+    ]
+  },
+  {
+    "rule": "m.collection_income",
+    "inputs": {
+      "secured": 0,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_income",
+    "inputs": {
+      "secured": 1,
+      "dice": [
+        1
+      ]
+    },
+    "expected": {
+      "currency": 10
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_income",
+    "inputs": {
+      "secured": 2,
+      "dice": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 90
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 4,
+      "participated": false,
+      "commander": true,
+      "scenario_draw": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 4,
+      "participated": true,
+      "commander": true,
+      "scenario_draw": false
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 7,
+      "participated": true,
+      "commander": true,
+      "scenario_draw": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 4,
+      "opposing_points": 7,
+      "participated": true,
+      "commander": true,
+      "scenario_draw": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 4,
+      "participated": true,
+      "commander": false,
+      "scenario_draw": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_experience",
+    "inputs": {
+      "own_points": 7,
+      "opposing_points": 4,
+      "participated": true,
+      "commander": true,
+      "scenario_draw": true
+    },
+    "expected": {
+      "participation_experience": 1,
+      "unresolved": "commander_bonus",
+      "total_if_draw_means_scenario_tie": 1,
+      "total_if_draw_means_points_tie": 2
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_standing",
+    "inputs": {
+      "own_secured": 3,
+      "opposing_secured": 2,
+      "first_meeting": true,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "gained": 3,
+      "lost": 1,
+      "net": 2
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_standing",
+    "inputs": {
+      "own_secured": 1,
+      "opposing_secured": 1,
+      "first_meeting": false,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "gained": 0,
+      "lost": 1,
+      "net": -1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_standing",
+    "inputs": {
+      "own_secured": 1,
+      "opposing_secured": 2,
+      "first_meeting": true,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.collection_standing",
+    "inputs": {
+      "own_secured": 2,
+      "opposing_secured": 1,
+      "first_meeting": false,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2
+    },
+    "pages": [
+      332
+    ]
+  }
+]

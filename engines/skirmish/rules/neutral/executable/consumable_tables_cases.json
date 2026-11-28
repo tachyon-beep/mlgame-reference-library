@@ -1,0 +1,2218 @@
+[
+  {
+    "rule": "m.consumable_supplier",
+    "inputs": {
+      "item_type": "x",
+      "established_types": [],
+      "quantity": 4,
+      "allocations": {
+        "A": 2,
+        "B": 1
+      }
+    },
+    "expected": {
+      "type": "x",
+      "allocations": {
+        "A": 2,
+        "B": 1
+      },
+      "add_to_reserve": 1,
+      "this_purchase_common_from_source": false,
+      "check_supplier_after_purchase": false,
+      "established_types": [
+        "x"
+      ]
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supplier",
+    "inputs": {
+      "item_type": "x",
+      "established_types": [
+        "a"
+      ],
+      "quantity": 4,
+      "allocations": {
+        "A": 2,
+        "B": 1
+      }
+    },
+    "expected": {
+      "type": "x",
+      "allocations": {
+        "A": 2,
+        "B": 1
+      },
+      "add_to_reserve": 1,
+      "this_purchase_common_from_source": false,
+      "check_supplier_after_purchase": false,
+      "established_types": [
+        "a",
+        "x"
+      ]
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supplier",
+    "inputs": {
+      "item_type": "x",
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "quantity": 4,
+      "allocations": {
+        "A": 2,
+        "B": 1
+      }
+    },
+    "expected": {
+      "type": "x",
+      "allocations": {
+        "A": 2,
+        "B": 1
+      },
+      "add_to_reserve": 1,
+      "this_purchase_common_from_source": true,
+      "check_supplier_after_purchase": true,
+      "established_types": [
+        "a",
+        "x"
+      ]
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supply_loss",
+    "inputs": {
+      "type_purchased": "x",
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "through_established_source": false,
+      "die": null
+    },
+    "expected": {
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "next_purchase_common": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supply_loss",
+    "inputs": {
+      "type_purchased": "x",
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "through_established_source": true,
+      "die": 1
+    },
+    "expected": {
+      "established_types": [
+        "a"
+      ],
+      "next_purchase_common": false
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supply_loss",
+    "inputs": {
+      "type_purchased": "x",
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "through_established_source": true,
+      "die": 2
+    },
+    "expected": {
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "next_purchase_common": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_supply_loss",
+    "inputs": {
+      "type_purchased": "x",
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "through_established_source": true,
+      "die": 6
+    },
+    "expected": {
+      "established_types": [
+        "a",
+        "x"
+      ],
+      "next_purchase_common": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_use",
+    "inputs": {
+      "charges": 1,
+      "window": "before_battle",
+      "standing": false
+    },
+    "expected": {
+      "applied": true,
+      "charges": 0,
+      "repeatable_actions_spent": 0,
+      "default_duration": "this_battle"
+    },
+    "pages": [
+      24,
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_use",
+    "inputs": {
+      "charges": 0,
+      "window": "before_battle",
+      "standing": true
+    },
+    "expected": {
+      "applied": false,
+      "charges": 0,
+      "repeatable_actions_spent": 0,
+      "default_duration": null
+    },
+    "pages": [
+      24,
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_use",
+    "inputs": {
+      "charges": 1,
+      "window": "activation",
+      "standing": false
+    },
+    "expected": {
+      "applied": false,
+      "charges": 1,
+      "repeatable_actions_spent": 0,
+      "default_duration": null
+    },
+    "pages": [
+      24,
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_use",
+    "inputs": {
+      "charges": 1,
+      "window": "activation",
+      "standing": true
+    },
+    "expected": {
+      "applied": true,
+      "charges": 0,
+      "repeatable_actions_spent": 1,
+      "default_duration": "this_battle"
+    },
+    "pages": [
+      24,
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 1,
+      "total_taken_including_current": 2,
+      "window": "before_battle",
+      "die": null
+    },
+    "expected": {
+      "check_required": false,
+      "defer_to_first_activation": true,
+      "remove_from_action": false,
+      "recovery_absence": false,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 1,
+      "total_taken_including_current": 2,
+      "window": "first_activation",
+      "die": 2
+    },
+    "expected": {
+      "check_required": true,
+      "defer_to_first_activation": false,
+      "remove_from_action": true,
+      "recovery_absence": true,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 0,
+      "total_taken_including_current": 1,
+      "window": "on_use",
+      "die": null
+    },
+    "expected": {
+      "check_required": false,
+      "defer_to_first_activation": false,
+      "remove_from_action": false,
+      "recovery_absence": false,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 1,
+      "total_taken_including_current": 2,
+      "window": "on_use",
+      "die": 3
+    },
+    "expected": {
+      "check_required": true,
+      "defer_to_first_activation": false,
+      "remove_from_action": false,
+      "recovery_absence": false,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 2,
+      "total_taken_including_current": 3,
+      "window": "on_use",
+      "die": 3
+    },
+    "expected": {
+      "check_required": true,
+      "defer_to_first_activation": false,
+      "remove_from_action": true,
+      "recovery_absence": true,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_overlap",
+    "inputs": {
+      "other_active_count": 2,
+      "total_taken_including_current": 6,
+      "window": "on_use",
+      "die": 6
+    },
+    "expected": {
+      "check_required": true,
+      "defer_to_first_activation": false,
+      "remove_from_action": true,
+      "recovery_absence": true,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_compulsory_advance",
+    "inputs": {
+      "engaged": false,
+      "incapacitated": false,
+      "visible_enemy_in_charge_reach": true
+    },
+    "expected": {
+      "compulsory_options": [
+        "advance_toward_nearest_enemy",
+        "charge_visible_enemy_in_range"
+      ],
+      "required_move_actions_min": 1,
+      "granted_skills": [
+        "m.skill_waive_suppression",
+        "m.skill_reduce_injury_pool",
+        "m.skill_prepare_recovery",
+        "m.skill_charge_extra_die"
+      ],
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_compulsory_advance",
+    "inputs": {
+      "engaged": false,
+      "incapacitated": false,
+      "visible_enemy_in_charge_reach": false
+    },
+    "expected": {
+      "compulsory_options": [
+        "advance_toward_nearest_enemy"
+      ],
+      "required_move_actions_min": 1,
+      "granted_skills": [
+        "m.skill_waive_suppression",
+        "m.skill_reduce_injury_pool",
+        "m.skill_prepare_recovery",
+        "m.skill_charge_extra_die"
+      ],
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_compulsory_advance",
+    "inputs": {
+      "engaged": true,
+      "incapacitated": false,
+      "visible_enemy_in_charge_reach": true
+    },
+    "expected": {
+      "compulsory_options": [],
+      "required_move_actions_min": 0,
+      "granted_skills": [
+        "m.skill_waive_suppression",
+        "m.skill_reduce_injury_pool",
+        "m.skill_prepare_recovery",
+        "m.skill_charge_extra_die"
+      ],
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_compulsory_advance",
+    "inputs": {
+      "engaged": false,
+      "incapacitated": true,
+      "visible_enemy_in_charge_reach": true
+    },
+    "expected": {
+      "compulsory_options": [],
+      "required_move_actions_min": 0,
+      "granted_skills": [
+        "m.skill_waive_suppression",
+        "m.skill_reduce_injury_pool",
+        "m.skill_prepare_recovery",
+        "m.skill_charge_extra_die"
+      ],
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 4,
+      "die": 2
+    },
+    "expected": {
+      "dependent": false
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 4,
+      "die": 3
+    },
+    "expected": {
+      "dependent": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": true,
+      "used": true,
+      "resistance": 4,
+      "die": 2
+    },
+    "expected": {
+      "dependent": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": false,
+      "resistance": 4,
+      "die": null
+    },
+    "expected": {
+      "dependent": false
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "pay_to_clear",
+      "dependent": true,
+      "faces": [
+        3,
+        4
+      ],
+      "funds": 69,
+      "release": true
+    },
+    "expected": {
+      "dependent": true,
+      "cost": 70,
+      "funds": 69
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "pay_to_clear",
+      "dependent": true,
+      "faces": [
+        3,
+        4
+      ],
+      "funds": 70,
+      "release": true
+    },
+    "expected": {
+      "dependent": false,
+      "cost": 70,
+      "funds": 0
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 4,
+      "die": 4
+    },
+    "expected": {
+      "dependent": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 4,
+      "die": 5
+    },
+    "expected": {
+      "dependent": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": true,
+      "used": true,
+      "resistance": 4,
+      "die": 4
+    },
+    "expected": {
+      "dependent": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": false,
+      "resistance": 4,
+      "die": null
+    },
+    "expected": {
+      "dependent": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "pay_to_clear",
+      "dependent": true,
+      "faces": [
+        3,
+        4
+      ],
+      "funds": 69,
+      "release": true
+    },
+    "expected": {
+      "dependent": true,
+      "cost": 70,
+      "funds": 69
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "pay_to_clear",
+      "dependent": true,
+      "faces": [
+        3,
+        4
+      ],
+      "funds": 70,
+      "release": true
+    },
+    "expected": {
+      "dependent": false,
+      "cost": 70,
+      "funds": 0
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "used": false
+    },
+    "expected": {
+      "crew_eligible": false
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_advance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "used": true
+    },
+    "expected": {
+      "crew_eligible": true
+    },
+    "pages": [
+      79
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "die": 1
+    },
+    "expected": {
+      "crew_eligible": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "die": 3
+    },
+    "expected": {
+      "crew_eligible": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "die": 4
+    },
+    "expected": {
+      "crew_eligible": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_distance_dependency",
+    "inputs": {
+      "stage": "before_battle",
+      "dependent": true,
+      "die": 6
+    },
+    "expected": {
+      "crew_eligible": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 1
+    },
+    "expected": {
+      "unstable": true,
+      "ability": null
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 1
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.consumable_move_hit_target"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 1
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.consumable_move_hit_target"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 1
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.consumable_move_hit_target"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 2
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.harvest_ranged_condition"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 2
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.harvest_ranged_condition"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 2
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.harvest_ranged_condition"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 3
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.harvest_action_cap"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 3
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.harvest_action_cap"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 3
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.harvest_action_cap"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 4
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_force_supply_check"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 4
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_force_supply_check"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 4
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.ability_force_supply_check"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 5
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_induce_panic"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 5
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_induce_panic"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 5
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.ability_induce_panic"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 2,
+      "ability_die": 6
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_improve_mobility"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 5,
+      "ability_die": 6
+    },
+    "expected": {
+      "unstable": false,
+      "ability": "m.ability_improve_mobility"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_draw_ability",
+    "inputs": {
+      "die": 6,
+      "ability_die": 6
+    },
+    "expected": {
+      "unstable": true,
+      "ability": "m.ability_improve_mobility"
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "obstacle",
+      "gap": 12,
+      "in_sight": true,
+      "hit": true,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": true,
+      "move_selected_target_inches": 3,
+      "choose_direction": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "enemy",
+      "gap": 0,
+      "in_sight": true,
+      "hit": true,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": true,
+      "move_selected_target_inches": 3,
+      "choose_direction": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "enemy",
+      "gap": 12.01,
+      "in_sight": true,
+      "hit": true,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": false,
+      "move_selected_target_inches": 0,
+      "choose_direction": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "obstacle",
+      "gap": 5,
+      "in_sight": false,
+      "hit": true,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": false,
+      "move_selected_target_inches": 0,
+      "choose_direction": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "enemy",
+      "gap": 4,
+      "in_sight": true,
+      "hit": false,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": true,
+      "move_selected_target_inches": 0,
+      "choose_direction": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_move_hit_target",
+    "inputs": {
+      "target_kind": "friendly",
+      "gap": 4,
+      "in_sight": true,
+      "hit": true,
+      "displacement_d3": 3
+    },
+    "expected": {
+      "may_attack": false,
+      "move_selected_target_inches": 0,
+      "choose_direction": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_ability_aftermath",
+    "inputs": {
+      "used": true,
+      "resolve": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "roll_modifier": 0
+    },
+    "expected": {
+      "resolve": 8,
+      "permanent_unstable_start": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_ability_aftermath",
+    "inputs": {
+      "used": true,
+      "resolve": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "roll_modifier": 0
+    },
+    "expected": {
+      "resolve": 7,
+      "permanent_unstable_start": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_ability_aftermath",
+    "inputs": {
+      "used": true,
+      "resolve": 7,
+      "faces": [
+        6,
+        5
+      ],
+      "roll_modifier": 1
+    },
+    "expected": {
+      "resolve": 7,
+      "permanent_unstable_start": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_ability_aftermath",
+    "inputs": {
+      "used": true,
+      "resolve": 7,
+      "faces": [
+        6,
+        6
+      ],
+      "roll_modifier": -6
+    },
+    "expected": {
+      "resolve": 8,
+      "permanent_unstable_start": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_ability_aftermath",
+    "inputs": {
+      "used": false,
+      "resolve": 7,
+      "faces": null,
+      "roll_modifier": 0
+    },
+    "expected": {
+      "resolve": 7,
+      "permanent_unstable_start": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_tests",
+    "inputs": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.composure": 7,
+        "t.command": 6,
+        "t.reasoning": 11,
+        "t.resolve": 10
+      },
+      "check_faces": {},
+      "improvements_d3": {}
+    },
+    "expected": {
+      "request": "adjudicate_undefined_checks",
+      "ratings": [
+        "t.movement_allowance",
+        "t.attack_count"
+      ]
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_tests",
+    "inputs": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.composure": 7,
+        "t.command": 6,
+        "t.reasoning": 11,
+        "t.resolve": 10
+      },
+      "check_faces": {
+        "t.strength": [
+          3
+        ],
+        "t.resistance": [
+          5
+        ],
+        "t.reflex": [
+          4
+        ],
+        "t.composure": [
+          3,
+          4
+        ]
+      },
+      "improvements_d3": {
+        "t.movement_allowance": 3,
+        "t.strength": 1,
+        "t.reflex": 1,
+        "t.composure": 2
+      },
+      "adjudicated_passes": {
+        "t.movement_allowance": true,
+        "t.attack_count": false
+      }
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 8,
+        "t.strength": 4,
+        "t.resistance": 4,
+        "t.reflex": 3,
+        "t.attack_count": 2,
+        "t.composure": 5,
+        "t.command": 10,
+        "t.reasoning": 11,
+        "t.resolve": 10
+      },
+      "passed": {
+        "t.movement_allowance": true,
+        "t.strength": true,
+        "t.resistance": false,
+        "t.reflex": true,
+        "t.attack_count": false,
+        "t.composure": true
+      }
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_tests",
+    "inputs": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reflex": 4,
+        "t.attack_count": 2,
+        "t.composure": 7,
+        "t.command": 6,
+        "t.reasoning": 11,
+        "t.resolve": 10
+      },
+      "check_faces": {
+        "t.strength": [
+          3
+        ],
+        "t.resistance": [
+          5
+        ],
+        "t.reflex": [
+          4
+        ],
+        "t.composure": [
+          3,
+          4
+        ]
+      },
+      "improvements_d3": {
+        "t.attack_count": 3,
+        "t.strength": 1,
+        "t.reflex": 1,
+        "t.composure": 1
+      },
+      "adjudicated_passes": {
+        "t.movement_allowance": false,
+        "t.attack_count": true
+      }
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.strength": 4,
+        "t.resistance": 4,
+        "t.reflex": 3,
+        "t.attack_count": 5,
+        "t.composure": 6,
+        "t.command": 10,
+        "t.reasoning": 11,
+        "t.resolve": 10
+      },
+      "passed": {
+        "t.movement_allowance": false,
+        "t.strength": true,
+        "t.resistance": false,
+        "t.reflex": true,
+        "t.attack_count": true,
+        "t.composure": true
+      }
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        1,
+        1
+      ],
+      "persistent_results": []
+    },
+    "expected": {
+      "delete_from_roster": true,
+      "recovery_absence": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        1,
+        2
+      ],
+      "persistent_results": []
+    },
+    "expected": {
+      "delete_from_roster": false,
+      "recovery_absence": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        5,
+        6
+      ],
+      "persistent_results": []
+    },
+    "expected": {
+      "delete_from_roster": false,
+      "recovery_absence": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "persistent_results": [
+        61,
+        66
+      ]
+    },
+    "expected": {
+      "request": "roll_persistent_injury",
+      "reroll_61_to_66": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "persistent_results": [
+        66,
+        61,
+        65,
+        11
+      ]
+    },
+    "expected": {
+      "delete_from_roster": false,
+      "persistent_result": 11
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_six_rating_aftermath",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "persistent_results": [
+        56
+      ]
+    },
+    "expected": {
+      "delete_from_roster": false,
+      "persistent_result": 56
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "resistance": 3,
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "total": 11,
+      "action_spent_without_effect": true,
+      "charge_effect_active": true,
+      "may_resolve_attempt": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "resistance": 3,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "total": 12,
+      "action_spent_without_effect": false,
+      "charge_effect_active": false,
+      "may_resolve_attempt": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "resistance": 2,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "total": 14,
+      "action_spent_without_effect": false,
+      "charge_effect_active": false,
+      "may_resolve_attempt": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": null,
+      "path_to_one_inch_stop": null,
+      "path_to_edge": null
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 5,
+      "engage_enemy": false,
+      "fall": false,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": 5,
+      "path_to_one_inch_stop": 4,
+      "path_to_edge": null
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 5,
+      "engage_enemy": true,
+      "fall": false,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": 6,
+      "path_to_one_inch_stop": 4.5,
+      "path_to_edge": null
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 4.5,
+      "engage_enemy": false,
+      "fall": false,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": null,
+      "path_to_one_inch_stop": null,
+      "path_to_edge": 3
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 3,
+      "engage_enemy": false,
+      "fall": true,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": 4,
+      "path_to_one_inch_stop": 3,
+      "path_to_edge": 2
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 2,
+      "engage_enemy": false,
+      "fall": true,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "move",
+      "movement_die": 5,
+      "path_to_enemy_contact": null,
+      "path_to_one_inch_stop": null,
+      "path_to_edge": 5
+    },
+    "expected": {
+      "distance_before_fall_or_contact": 5,
+      "engage_enemy": false,
+      "fall": false,
+      "all_item_target_procedure": "m.random_visible_recipient"
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "expiry",
+      "choose_expiry": false,
+      "faces": null,
+      "resistance": 3
+    },
+    "expected": {
+      "effect_active": true,
+      "remaining_activation_action_cap": null
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "expiry",
+      "choose_expiry": true,
+      "faces": [
+        4,
+        4
+      ],
+      "resistance": 3
+    },
+    "expected": {
+      "effect_active": true,
+      "remaining_activation_action_cap": null
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "expiry",
+      "choose_expiry": true,
+      "faces": [
+        4,
+        5
+      ],
+      "resistance": 3
+    },
+    "expected": {
+      "effect_active": false,
+      "remaining_activation_action_cap": 1
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "after_expiry"
+    },
+    "expected": {
+      "remaining_activation_action_cap": 1
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "battle",
+      "dependent": false,
+      "used": true,
+      "contact": 5,
+      "reflex": 4,
+      "attacks": 2
+    },
+    "expected": {
+      "contact": 2,
+      "reflex": 2,
+      "attacks": 3
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "battle",
+      "dependent": true,
+      "used": true,
+      "contact": 5,
+      "reflex": 4,
+      "attacks": 2
+    },
+    "expected": {
+      "contact": 3,
+      "reflex": 3,
+      "attacks": 2
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "battle",
+      "dependent": true,
+      "used": false,
+      "contact": 6,
+      "reflex": 4,
+      "attacks": 2
+    },
+    "expected": {
+      "contact": 6,
+      "reflex": 5,
+      "attacks": 1
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "battle",
+      "dependent": true,
+      "used": false,
+      "contact": 4,
+      "reflex": 6,
+      "attacks": 0
+    },
+    "expected": {
+      "contact": 5,
+      "reflex": 6,
+      "attacks": 0
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "battle",
+      "dependent": false,
+      "used": false,
+      "contact": 4,
+      "reflex": 4,
+      "attacks": 2
+    },
+    "expected": {
+      "contact": 4,
+      "reflex": 4,
+      "attacks": 2
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 3,
+      "die": 3
+    },
+    "expected": {
+      "dependent": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "wrap",
+      "dependent": false,
+      "used": true,
+      "resistance": 3,
+      "die": 4
+    },
+    "expected": {
+      "dependent": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "clear",
+      "dependent": true,
+      "voluntary_absence": true
+    },
+    "expected": {
+      "dependent": false,
+      "take_recovery_absence": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_contact_ratings",
+    "inputs": {
+      "stage": "clear",
+      "dependent": true,
+      "voluntary_absence": false
+    },
+    "expected": {
+      "dependent": true,
+      "take_recovery_absence": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_speed_expiry",
+    "inputs": {
+      "stage": "use",
+      "movement": 5,
+      "reflex": 4,
+      "resistance": 3,
+      "faces": null
+    },
+    "expected": {
+      "active": true,
+      "movement": 7,
+      "reflex": 2
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_speed_expiry",
+    "inputs": {
+      "stage": "end_phase",
+      "movement": 5,
+      "reflex": 4,
+      "resistance": 3,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "active": true,
+      "movement": 7,
+      "reflex": 2
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_speed_expiry",
+    "inputs": {
+      "stage": "end_phase",
+      "movement": 5,
+      "reflex": 4,
+      "resistance": 3,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "active": false,
+      "movement": 5,
+      "reflex": 4
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "new",
+      "charge_available": true,
+      "result": 11
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "new",
+      "charge_available": true,
+      "result": 55
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "new",
+      "charge_available": true,
+      "result": 61
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "new",
+      "charge_available": true,
+      "result": 65
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "new",
+      "charge_available": true,
+      "result": 66
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": true,
+      "equipment_distributed": true,
+      "roster_updated": false,
+      "die": 4
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": true,
+      "equipment_distributed": true,
+      "roster_updated": false,
+      "die": 5
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": true,
+      "equipment_distributed": true,
+      "roster_updated": false,
+      "die": 6
+    },
+    "expected": {
+      "charge_spent": true,
+      "negate": true
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": true,
+      "equipment_distributed": false,
+      "roster_updated": false,
+      "die": null
+    },
+    "expected": {
+      "charge_spent": false,
+      "negate": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": true,
+      "equipment_distributed": true,
+      "roster_updated": true,
+      "die": null
+    },
+    "expected": {
+      "charge_spent": false,
+      "negate": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_negate_persistent_injury",
+    "inputs": {
+      "stage": "existing",
+      "charge_available": false,
+      "equipment_distributed": true,
+      "roster_updated": false,
+      "die": null
+    },
+    "expected": {
+      "charge_spent": false,
+      "negate": false
+    },
+    "pages": [
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": true,
+      "target_is_held_detainee": true
+    },
+    "expected": {
+      "may_apply_to_detainee": true
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": true,
+      "target_is_held_detainee": false
+    },
+    "expected": {
+      "may_apply_to_detainee": false
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_full_distance_move",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": false,
+      "target_is_held_detainee": true
+    },
+    "expected": {
+      "may_apply_to_detainee": false
+    },
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": true,
+      "target_is_held_detainee": true
+    },
+    "expected": {
+      "may_apply_to_detainee": true
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": true,
+      "target_is_held_detainee": false
+    },
+    "expected": {
+      "may_apply_to_detainee": false
+    },
+    "pages": [
+      80
+    ]
+  },
+  {
+    "rule": "m.consumable_block_action",
+    "inputs": {
+      "stage": "captive_use",
+      "release_encounter": false,
+      "target_is_held_detainee": true
+    },
+    "expected": {
+      "may_apply_to_detainee": false
+    },
+    "pages": [
+      80
+    ]
+  }
+]

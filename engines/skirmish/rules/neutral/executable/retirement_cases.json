@@ -1,0 +1,651 @@
+[
+  {
+    "rule": "m.exit_setup",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacking_roster": [
+        "r",
+        "s"
+      ],
+      "shuffled_defenders": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ]
+      ]
+    },
+    "expected": {
+      "attackers": [
+        "r",
+        "s"
+      ],
+      "defenders": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      ],
+      "reserves": [
+        [
+          "k"
+        ]
+      ],
+      "attacker_chosen_cards_max": 2
+    }
+  },
+  {
+    "rule": "m.exit_layout",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "transport_edge": 6.01,
+      "wall_gap": 12.01,
+      "approach_has_large_feature": false,
+      "nearest_large_feature": 12.01
+    },
+    "expected": {
+      "legal": true,
+      "approach_depth": 12,
+      "locked_gates": 2,
+      "controls_per_gate": 2
+    }
+  },
+  {
+    "rule": "m.exit_layout",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "transport_edge": 6,
+      "wall_gap": 13,
+      "approach_has_large_feature": false,
+      "nearest_large_feature": null
+    },
+    "expected": {
+      "legal": false,
+      "approach_depth": 12,
+      "locked_gates": 2,
+      "controls_per_gate": 2
+    }
+  },
+  {
+    "rule": "m.exit_layout",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "transport_edge": 7,
+      "wall_gap": 12,
+      "approach_has_large_feature": false,
+      "nearest_large_feature": null
+    },
+    "expected": {
+      "legal": false,
+      "approach_depth": 12,
+      "locked_gates": 2,
+      "controls_per_gate": 2
+    }
+  },
+  {
+    "rule": "m.exit_layout",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "transport_edge": 7,
+      "wall_gap": 13,
+      "approach_has_large_feature": false,
+      "nearest_large_feature": 12
+    },
+    "expected": {
+      "legal": false,
+      "approach_depth": 12,
+      "locked_gates": 2,
+      "controls_per_gate": 2
+    }
+  },
+  {
+    "rule": "m.exit_deployment",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacker": true,
+      "gap_to_approach": 3,
+      "nearest_placed": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.exit_deployment",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacker": false,
+      "gap_to_approach": 12,
+      "nearest_placed": 4
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.exit_deployment",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacker": false,
+      "gap_to_approach": 13,
+      "nearest_placed": 3
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.exit_deployment",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacker": false,
+      "gap_to_approach": 13,
+      "nearest_placed": 3.5
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 1
+    },
+    "expected": {
+      "opened": false,
+      "force_required": true
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": true,
+      "face": null
+    },
+    "expected": {
+      "opened": false,
+      "force_required": true
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 2
+    },
+    "expected": {
+      "opened": true,
+      "force_required": false
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "round_number": 2,
+      "shuffled": [
+        "a",
+        "b"
+      ],
+      "face": null
+    },
+    "expected": {
+      "arrivals": [],
+      "reserve": [
+        "a",
+        "b"
+      ],
+      "placer": null
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "round_number": 3,
+      "shuffled": [
+        "a",
+        "b"
+      ],
+      "face": 3
+    },
+    "expected": {
+      "arrivals": [
+        "a",
+        "b"
+      ],
+      "reserve": [],
+      "placer": "defender"
+    }
+  },
+  {
+    "rule": "m.exit_board",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "attacker": true,
+      "gap": 1,
+      "final_phase_start": true,
+      "elect": true,
+      "previously_boarded": 0
+    },
+    "expected": {
+      "board": true,
+      "start_closure": true
+    }
+  },
+  {
+    "rule": "m.exit_board",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "attacker": true,
+      "gap": 1,
+      "final_phase_start": true,
+      "elect": true,
+      "previously_boarded": 1
+    },
+    "expected": {
+      "board": true,
+      "start_closure": false
+    }
+  },
+  {
+    "rule": "m.exit_start_transport",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "boarded": 3,
+      "defender_selected": true,
+      "reasoning": 8,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "scheduled": false,
+      "modifier": -5
+    }
+  },
+  {
+    "rule": "m.exit_start_transport",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "boarded": 4,
+      "defender_selected": true,
+      "reasoning": 8,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "scheduled": true,
+      "modifier": -4
+    }
+  },
+  {
+    "rule": "m.exit_deadline",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "closure_started": true,
+      "tokens": 0,
+      "scheduled": false,
+      "order": null
+    },
+    "expected": {
+      "launch": false,
+      "tokens": 1,
+      "sealed": false,
+      "redeploy_boarded_within": null
+    }
+  },
+  {
+    "rule": "m.exit_deadline",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "closure_started": true,
+      "tokens": 2,
+      "scheduled": true,
+      "order": null
+    },
+    "expected": {
+      "unresolved": "departure_and_seal_same_phase"
+    }
+  },
+  {
+    "rule": "m.exit_deadline",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "closure_started": true,
+      "tokens": 2,
+      "scheduled": true,
+      "order": "seal_first"
+    },
+    "expected": {
+      "launch": false,
+      "tokens": 3,
+      "sealed": true,
+      "redeploy_boarded_within": 2
+    }
+  },
+  {
+    "rule": "m.exit_deadline",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "closure_started": true,
+      "tokens": 2,
+      "scheduled": true,
+      "order": "departure_first"
+    },
+    "expected": {
+      "launch": true,
+      "tokens": 2
+    }
+  },
+  {
+    "rule": "m.exit_final_result",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "launch": true,
+      "boarded_attackers": 1,
+      "at_round_end": true,
+      "attacker_present": 1,
+      "defender_presence": [
+        1
+      ],
+      "reading": null
+    },
+    "expected": {
+      "ended": true,
+      "attacker_won": true,
+      "retire_roster": true
+    }
+  },
+  {
+    "rule": "m.exit_final_result",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "launch": false,
+      "boarded_attackers": 1,
+      "at_round_end": true,
+      "attacker_present": 1,
+      "defender_presence": [
+        0,
+        2
+      ],
+      "reading": null
+    },
+    "expected": {
+      "unresolved": "combined_defending_side_or_each_roster"
+    }
+  },
+  {
+    "rule": "m.exit_final_result",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "launch": false,
+      "boarded_attackers": 1,
+      "at_round_end": true,
+      "attacker_present": 1,
+      "defender_presence": [
+        0,
+        2
+      ],
+      "reading": "combined_side"
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.exit_final_result",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "launch": false,
+      "boarded_attackers": 1,
+      "at_round_end": true,
+      "attacker_present": 1,
+      "defender_presence": [
+        0,
+        2
+      ],
+      "reading": "each_roster"
+    },
+    "expected": {
+      "ended": true,
+      "attacker_won": false,
+      "retire_roster": true
+    }
+  },
+  {
+    "rule": "m.exit_setup",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "attacking_roster": [
+        "u"
+      ],
+      "shuffled_defenders": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "multiplayer": true
+    },
+    "expected": {
+      "attackers": [
+        "u"
+      ],
+      "defenders": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "reserves": [
+        [
+          "f"
+        ]
+      ],
+      "attacker_chosen_cards_max": 2
+    }
+  },
+  {
+    "rule": "m.exit_defender_options",
+    "pages": [
+      405
+    ],
+    "inputs": {
+      "coalition": false
+    },
+    "expected": {
+      "assembly": "single_guard_roster",
+      "defender_morale_passes": true,
+      "attacker": "retiring_roster"
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "attacker": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "at_control": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "slots_remaining": 0
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "previously_used_action": true
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      327,
+      404
+    ],
+    "inputs": {
+      "round_number": 3,
+      "shuffled": [
+        "d"
+      ],
+      "final_phase_end": false
+    },
+    "expected": {
+      "arrivals": [],
+      "reserve": [
+        "d"
+      ],
+      "placer": null
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      327,
+      404
+    ],
+    "inputs": {
+      "round_number": 3,
+      "shuffled": [
+        "d"
+      ],
+      "face": 2,
+      "placements": {
+        "d": {
+          "on_edge": true,
+          "enemy_distance": 6.01
+        }
+      }
+    },
+    "expected": {
+      "arrivals": [
+        "d"
+      ],
+      "reserve": [],
+      "placer": "defender"
+    }
+  }
+]

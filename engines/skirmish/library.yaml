@@ -1,0 +1,15 @@
+kind: engine
+name: skirmish
+title: Underhive policy arena (skirmish engine)
+# Licence: necro has no licence file and grants none; README.rst says "Keep this
+# repository private because it contains the source PDF". The project's own code,
+# corpus and books are unlicensed (all rights reserved) until John picks terms.
+licence: "No licence granted (private, all rights reserved); contains third-party copyrighted Necromunda rulebook PDF"
+# ml_clean true: ml_clean is the setting-encumbrance wall only (coordinator ruling,
+# S2b). Nothing here derives from the walled share-alike material. Third-party
+# copyright is recorded separately under `restricted`.
+ml_clean: true
+# restricted: copyrighted reference source material that keeps the repo private and
+# must never ship in a release.
+restricted: "Necromunda Comprehensive Rulebook PDF (rules/necromunda_Official-Rules.pdf, in tree and history); review data and generated review pages that quote and link it; a corpus derived from it whose clean-skin publication review (rules/neutral/reference-library/clean-skin-plan.md) is unfinished. Not redistributable as a document or a training set; the repository must stay private while it is here."
+status: active

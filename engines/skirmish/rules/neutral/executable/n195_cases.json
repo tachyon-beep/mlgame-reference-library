@@ -1,0 +1,4646 @@
+[
+  {
+    "rule": "m.conflict_register",
+    "inputs": {
+      "participant_ids": [
+        "a",
+        "b"
+      ],
+      "founded": [
+        "a",
+        "b"
+      ],
+      "allegiance_by_side": {
+        "a": "one",
+        "b": "two"
+      },
+      "manager": "a",
+      "dates_shared": true
+    },
+    "expected": {
+      "ready": true,
+      "missing": [],
+      "both_allegiances_represented": true,
+      "previous_rosters_allowed": false
+    },
+    "pages": [
+      195,
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_register",
+    "inputs": {
+      "participant_ids": [
+        "a",
+        "b"
+      ],
+      "founded": [
+        "a",
+        "b"
+      ],
+      "allegiance_by_side": {
+        "a": "one",
+        "b": "two"
+      },
+      "manager": "a",
+      "dates_shared": false
+    },
+    "expected": {
+      "ready": false,
+      "missing": [],
+      "both_allegiances_represented": true,
+      "previous_rosters_allowed": false
+    },
+    "pages": [
+      195,
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_register",
+    "inputs": {
+      "participant_ids": [
+        "a",
+        "b"
+      ],
+      "founded": [
+        "a",
+        "b"
+      ],
+      "allegiance_by_side": {
+        "a": "unaligned"
+      },
+      "manager": "a",
+      "dates_shared": true
+    },
+    "expected": {
+      "ready": false,
+      "missing": [
+        "b"
+      ],
+      "both_allegiances_represented": false,
+      "previous_rosters_allowed": false
+    },
+    "pages": [
+      195,
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_register",
+    "inputs": {
+      "participant_ids": [
+        "a",
+        "b"
+      ],
+      "founded": [
+        "a",
+        "b"
+      ],
+      "allegiance_by_side": {
+        "a": "one",
+        "b": "one"
+      },
+      "manager": "a",
+      "dates_shared": true
+    },
+    "expected": {
+      "ready": true,
+      "missing": [],
+      "both_allegiances_represented": false,
+      "previous_rosters_allowed": false
+    },
+    "pages": [
+      195,
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_found",
+    "inputs": {
+      "side": "a",
+      "template": "roster_113",
+      "allegiance": "one",
+      "members": [
+        {
+          "id": "u",
+          "role": "t.commander",
+          "base_value": 500,
+          "items": {
+            "a": 20,
+            "b": 30
+          },
+          "sets": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        {
+          "id": "v",
+          "role": "t.line_member",
+          "base_value": 200,
+          "items": {},
+          "sets": [
+            []
+          ]
+        }
+      ],
+      "reserve_items": {
+        "spare": 10
+      },
+      "composition_legal": true,
+      "holding_ids": [
+        "h",
+        "r1",
+        "r2"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "side": "a",
+      "template": "roster_113",
+      "allegiance": "one",
+      "members": [
+        {
+          "id": "u",
+          "role": "t.commander",
+          "value": 530,
+          "experience": 0,
+          "advancements": 1,
+          "in_recovery": false,
+          "injuries": [],
+          "captor": null,
+          "starving": false,
+          "alterations": []
+        },
+        {
+          "id": "v",
+          "role": "t.line_member",
+          "value": 200,
+          "experience": 0,
+          "advancements": 0,
+          "in_recovery": false,
+          "injuries": [],
+          "captor": null,
+          "starving": false,
+          "alterations": []
+        }
+      ],
+      "individual_cards": [
+        "u",
+        "v"
+      ],
+      "reserve_currency": 240,
+      "roster_rating": 750,
+      "standing": 1,
+      "reserve_items": {
+        "spare": 10
+      },
+      "wealth": 980,
+      "holdings": {
+        "h": "intact",
+        "r1": "intact",
+        "r2": "intact"
+      },
+      "track_rations": true
+    },
+    "pages": [
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_found",
+    "inputs": {
+      "side": "a",
+      "template": "roster_113",
+      "allegiance": "one",
+      "members": [
+        {
+          "id": "u",
+          "role": "t.commander",
+          "base_value": 500,
+          "items": {
+            "a": 20,
+            "b": 30
+          },
+          "sets": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        {
+          "id": "v",
+          "role": "t.line_member",
+          "base_value": 200,
+          "items": {},
+          "sets": [
+            []
+          ]
+        }
+      ],
+      "reserve_items": {
+        "spare": 10
+      },
+      "composition_legal": false,
+      "holding_ids": [
+        "h",
+        "r1",
+        "r2"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_found",
+    "inputs": {
+      "side": "a",
+      "template": "roster_113",
+      "allegiance": "two",
+      "members": [
+        {
+          "id": "u",
+          "role": "t.commander",
+          "base_value": 500,
+          "items": {
+            "a": 20,
+            "b": 30
+          },
+          "sets": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        {
+          "id": "v",
+          "role": "t.line_member",
+          "base_value": 200,
+          "items": {},
+          "sets": [
+            []
+          ]
+        }
+      ],
+      "reserve_items": {
+        "spare": 10
+      },
+      "composition_legal": true,
+      "holding_ids": [
+        "h",
+        "r1",
+        "r2"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_found",
+    "inputs": {
+      "side": "a",
+      "template": "roster_113",
+      "allegiance": "one",
+      "members": [
+        {
+          "id": "u",
+          "role": "t.commander",
+          "base_value": 500,
+          "items": {
+            "a": 20,
+            "b": 30
+          },
+          "sets": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        {
+          "id": "v",
+          "role": "t.line_member",
+          "base_value": 200,
+          "items": {},
+          "sets": [
+            []
+          ]
+        }
+      ],
+      "reserve_items": {
+        "x": 301
+      },
+      "composition_legal": true,
+      "holding_ids": [
+        "h",
+        "r1",
+        "r2"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      196,
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_113",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_113",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_113",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_132",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_132",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_132",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "one"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_122",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_122",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_122",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_125",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_125",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_125",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": false,
+      "choices": [
+        "two"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_109",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_109",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "roster_109",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "ordinary",
+      "chosen": "one"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "ordinary",
+      "chosen": "two"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_alignment",
+    "inputs": {
+      "template": "ordinary",
+      "chosen": "unaligned"
+    },
+    "expected": {
+      "permitted": true,
+      "choices": [
+        "one",
+        "two",
+        "unaligned"
+      ]
+    },
+    "pages": [
+      197
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "one",
+      "already_switched": false,
+      "transformed_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "voluntary_returns": []
+    },
+    "expected": {
+      "allegiance": "two",
+      "changed": true,
+      "locked_against_return": true
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "one",
+      "already_switched": false,
+      "transformed_members": [
+        "a",
+        "b"
+      ],
+      "voluntary_returns": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "allegiance": "one",
+      "changed": false,
+      "locked_against_return": false
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "two",
+      "already_switched": false,
+      "transformed_members": [],
+      "voluntary_returns": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "allegiance": "one",
+      "changed": true,
+      "locked_against_return": true
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "two",
+      "already_switched": false,
+      "transformed_members": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "voluntary_returns": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "allegiance": "two",
+      "changed": false,
+      "locked_against_return": false
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "one",
+      "already_switched": true,
+      "transformed_members": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "voluntary_returns": []
+    },
+    "expected": {
+      "allegiance": "one",
+      "changed": false,
+      "locked_against_return": true
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": false,
+      "allegiance": "one",
+      "already_switched": false,
+      "transformed_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "voluntary_returns": []
+    },
+    "expected": {
+      "allegiance": "one",
+      "changed": false,
+      "locked_against_return": false
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_switch",
+    "inputs": {
+      "enabled": true,
+      "allegiance": "unaligned",
+      "already_switched": false,
+      "transformed_members": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "voluntary_returns": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "allegiance": "unaligned",
+      "changed": false,
+      "locked_against_return": false
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_extra_crew",
+    "inputs": {
+      "allegiance": "one",
+      "role": "defender",
+      "scenario_limit": 6,
+      "exercise": true
+    },
+    "expected": {
+      "extra": 1,
+      "limit": 7
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_extra_crew",
+    "inputs": {
+      "allegiance": "one",
+      "role": "defender",
+      "scenario_limit": 6,
+      "exercise": false
+    },
+    "expected": {
+      "extra": 0,
+      "limit": 6
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_extra_crew",
+    "inputs": {
+      "allegiance": "two",
+      "role": "attacker",
+      "scenario_limit": 6,
+      "exercise": false
+    },
+    "expected": {
+      "extra": 1,
+      "limit": 7
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_extra_crew",
+    "inputs": {
+      "allegiance": "two",
+      "role": "defender",
+      "scenario_limit": 6,
+      "exercise": true
+    },
+    "expected": {
+      "extra": 0,
+      "limit": 6
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_extra_crew",
+    "inputs": {
+      "allegiance": "unaligned",
+      "role": "symmetric",
+      "scenario_limit": 6,
+      "exercise": true
+    },
+    "expected": {
+      "extra": 0,
+      "limit": 6
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_reward_reroll",
+    "inputs": {
+      "allegiance": "one",
+      "scenario_currency": true,
+      "dice": [
+        3,
+        2
+      ],
+      "replacements": []
+    },
+    "expected": {
+      "permitted": true,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_reward_reroll",
+    "inputs": {
+      "allegiance": "one",
+      "scenario_currency": true,
+      "dice": [
+        3,
+        2
+      ],
+      "replacements": [
+        {
+          "index": 1,
+          "face": 1
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "faces": [
+        3,
+        1
+      ]
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_reward_reroll",
+    "inputs": {
+      "allegiance": "two",
+      "scenario_currency": true,
+      "dice": [
+        3,
+        2
+      ],
+      "replacements": [
+        {
+          "index": 0,
+          "face": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_reward_reroll",
+    "inputs": {
+      "allegiance": "one",
+      "scenario_currency": false,
+      "dice": [
+        3,
+        2
+      ],
+      "replacements": []
+    },
+    "expected": {
+      "permitted": false,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_reward_reroll",
+    "inputs": {
+      "allegiance": "one",
+      "scenario_currency": true,
+      "dice": [
+        1
+      ],
+      "die_sizes": [
+        3
+      ],
+      "replacements": [
+        {
+          "index": 0,
+          "face": 3
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "faces": [
+        3
+      ]
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_resource_bonus",
+    "inputs": {
+      "allegiance": "unaligned",
+      "resource": "standing",
+      "scenario_awarded": true
+    },
+    "expected": {
+      "extra": 1
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_resource_bonus",
+    "inputs": {
+      "allegiance": "unaligned",
+      "resource": "standing",
+      "scenario_awarded": false
+    },
+    "expected": {
+      "extra": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_resource_bonus",
+    "inputs": {
+      "allegiance": "unaligned",
+      "resource": "rations",
+      "scenario_awarded": true
+    },
+    "expected": {
+      "extra": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_resource_bonus",
+    "inputs": {
+      "allegiance": "two",
+      "resource": "rations",
+      "scenario_awarded": true
+    },
+    "expected": {
+      "extra": 1
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_resource_bonus",
+    "inputs": {
+      "allegiance": "one",
+      "resource": "standing",
+      "scenario_awarded": true
+    },
+    "expected": {
+      "extra": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_commander_experience",
+    "inputs": {
+      "allegiance": "unaligned",
+      "commander_participated": true,
+      "commander_became_casualty": false,
+      "face": null
+    },
+    "expected": {
+      "request": "d3"
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_commander_experience",
+    "inputs": {
+      "allegiance": "unaligned",
+      "commander_participated": true,
+      "commander_became_casualty": false,
+      "face": 3
+    },
+    "expected": {
+      "extra_experience": 3
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_commander_experience",
+    "inputs": {
+      "allegiance": "unaligned",
+      "commander_participated": false,
+      "commander_became_casualty": false,
+      "face": null
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_commander_experience",
+    "inputs": {
+      "allegiance": "unaligned",
+      "commander_participated": true,
+      "commander_became_casualty": true,
+      "face": null
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.conflict_commander_experience",
+    "inputs": {
+      "allegiance": "one",
+      "commander_participated": true,
+      "commander_became_casualty": false,
+      "face": null
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      198
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 1
+    },
+    "expected": {
+      "phase": "early",
+      "active_week_yield": true,
+      "override_advantage": "one",
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 2
+    },
+    "expected": {
+      "phase": "early",
+      "active_week_yield": true,
+      "override_advantage": null,
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 3
+    },
+    "expected": {
+      "phase": "early",
+      "active_week_yield": true,
+      "override_advantage": null,
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 4
+    },
+    "expected": {
+      "phase": "break",
+      "active_week_yield": false,
+      "override_advantage": null,
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 5
+    },
+    "expected": {
+      "phase": "late",
+      "active_week_yield": true,
+      "override_advantage": "two",
+      "activate_late_modules": true
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 6
+    },
+    "expected": {
+      "phase": "late",
+      "active_week_yield": true,
+      "override_advantage": null,
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_phase_schedule",
+    "inputs": {
+      "week": 7
+    },
+    "expected": {
+      "phase": "late",
+      "active_week_yield": true,
+      "override_advantage": null,
+      "activate_late_modules": false
+    },
+    "pages": [
+      196,
+      198,
+      200,
+      201
+    ]
+  },
+  {
+    "rule": "m.campaign_weekly_yield",
+    "inputs": {
+      "state": "intact",
+      "intact": [
+        {
+          "id": "cash"
+        }
+      ],
+      "deteriorated": [
+        {
+          "id": "replacement"
+        },
+        {
+          "id": "ration",
+          "requires": "rationing"
+        }
+      ],
+      "active_modules": []
+    },
+    "expected": {
+      "grants": [
+        {
+          "id": "cash"
+        }
+      ]
+    },
+    "pages": [
+      196,
+      213
+    ]
+  },
+  {
+    "rule": "m.campaign_weekly_yield",
+    "inputs": {
+      "state": "deteriorated",
+      "intact": [
+        {
+          "id": "cash"
+        }
+      ],
+      "deteriorated": [
+        {
+          "id": "replacement"
+        },
+        {
+          "id": "ration",
+          "requires": "rationing"
+        }
+      ],
+      "active_modules": []
+    },
+    "expected": {
+      "grants": [
+        {
+          "id": "replacement"
+        }
+      ]
+    },
+    "pages": [
+      196,
+      213
+    ]
+  },
+  {
+    "rule": "m.campaign_weekly_yield",
+    "inputs": {
+      "state": "deteriorated",
+      "intact": [
+        {
+          "id": "cash"
+        }
+      ],
+      "deteriorated": [
+        {
+          "id": "replacement"
+        },
+        {
+          "id": "ration",
+          "requires": "rationing"
+        }
+      ],
+      "active_modules": [
+        "rationing"
+      ]
+    },
+    "expected": {
+      "grants": [
+        {
+          "id": "replacement"
+        },
+        {
+          "id": "ration",
+          "requires": "rationing"
+        }
+      ]
+    },
+    "pages": [
+      196,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "one",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "expected": {
+      "request": "choose_holding",
+      "eligible": [
+        "b"
+      ]
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "one",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      },
+      "chosen": "b"
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated",
+        "b": "deteriorated"
+      }
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "two",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "expected": {
+      "unresolved": "advantage_gained_or_retained"
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "two",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      },
+      "reading": "only_changed"
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "two",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      },
+      "chosen": "b",
+      "reading": "also_retained"
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated",
+        "b": "deteriorated"
+      }
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "one",
+      "new_advantage": "one",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "late",
+      "old_advantage": "one",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated",
+        "b": "intact"
+      }
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_early_decay",
+    "inputs": {
+      "phase": "early",
+      "old_advantage": "one",
+      "new_advantage": "two",
+      "holdings": {
+        "a": "deteriorated"
+      }
+    },
+    "expected": {
+      "holding_states": {
+        "a": "deteriorated"
+      },
+      "no_intact_holding": true
+    },
+    "pages": [
+      198,
+      213
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 1
+    },
+    "expected": {
+      "rule": "m.scarcity_bonus_reward",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 2
+    },
+    "expected": {
+      "rule": "m.conflict_rank_bonus",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 3
+    },
+    "expected": {
+      "rule": "m.conflict_double_capture",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 4
+    },
+    "expected": {
+      "rule": "m.conflict_attack_bonus",
+      "arguments": {
+        "kind": "ranged"
+      }
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 5
+    },
+    "expected": {
+      "rule": "m.conflict_reduced_care",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "one",
+      "face": 6
+    },
+    "expected": {
+      "rule": "m.conflict_line_discount",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 1
+    },
+    "expected": {
+      "rule": "m.conflict_resupply_shortage",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 2
+    },
+    "expected": {
+      "rule": "m.conflict_panic_conversion",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 3
+    },
+    "expected": {
+      "rule": "m.conflict_injury_risk",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 4
+    },
+    "expected": {
+      "rule": "m.conflict_death_yield",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 5
+    },
+    "expected": {
+      "rule": "m.conflict_attack_bonus",
+      "arguments": {
+        "kind": "contact_trait"
+      }
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.scarcity_battle_modifier",
+    "inputs": {
+      "advantage": "two",
+      "face": 6
+    },
+    "expected": {
+      "rule": "m.conflict_crew_hunger",
+      "arguments": {}
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_rank_bonus",
+    "inputs": {
+      "enemy_removed": true,
+      "target_rank": "deputy"
+    },
+    "expected": {
+      "extra_experience": 1
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_rank_bonus",
+    "inputs": {
+      "enemy_removed": true,
+      "target_rank": "commander"
+    },
+    "expected": {
+      "extra_experience": 1
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_rank_bonus",
+    "inputs": {
+      "enemy_removed": true,
+      "target_rank": "trainee"
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_rank_bonus",
+    "inputs": {
+      "enemy_removed": false,
+      "target_rank": "commander"
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_double_capture",
+    "inputs": {
+      "winner": true,
+      "successful_capture_check": true,
+      "eligible_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "request": "select_two_or_use_ordinary_capture",
+      "eligible": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      199,
+      207
+    ]
+  },
+  {
+    "rule": "m.conflict_double_capture",
+    "inputs": {
+      "winner": true,
+      "successful_capture_check": true,
+      "eligible_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "captured": [
+        "b",
+        "a"
+      ]
+    },
+    "pages": [
+      199,
+      207
+    ]
+  },
+  {
+    "rule": "m.conflict_double_capture",
+    "inputs": {
+      "winner": false,
+      "successful_capture_check": true,
+      "eligible_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "additional_selection": false
+    },
+    "pages": [
+      199,
+      207
+    ]
+  },
+  {
+    "rule": "m.conflict_double_capture",
+    "inputs": {
+      "winner": true,
+      "successful_capture_check": false,
+      "eligible_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "additional_selection": false
+    },
+    "pages": [
+      199,
+      207
+    ]
+  },
+  {
+    "rule": "m.conflict_double_capture",
+    "inputs": {
+      "winner": true,
+      "successful_capture_check": true,
+      "eligible_ids": [
+        "a"
+      ]
+    },
+    "expected": {
+      "additional_selection": false,
+      "available": [
+        "a"
+      ]
+    },
+    "pages": [
+      199,
+      207
+    ]
+  },
+  {
+    "rule": "m.conflict_attack_bonus",
+    "inputs": {
+      "kind": "ranged",
+      "directly_removed_enemies": 2,
+      "used_ranged_weapon": true,
+      "used_contact_trait": false
+    },
+    "expected": {
+      "extra_experience": 2
+    },
+    "pages": [
+      199,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_attack_bonus",
+    "inputs": {
+      "kind": "ranged",
+      "directly_removed_enemies": 2,
+      "used_ranged_weapon": false,
+      "used_contact_trait": true
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      199,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_attack_bonus",
+    "inputs": {
+      "kind": "contact_trait",
+      "directly_removed_enemies": 2,
+      "used_ranged_weapon": false,
+      "used_contact_trait": true
+    },
+    "expected": {
+      "extra_experience": 2
+    },
+    "pages": [
+      199,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_attack_bonus",
+    "inputs": {
+      "kind": "contact_trait",
+      "directly_removed_enemies": 2,
+      "used_ranged_weapon": true,
+      "used_contact_trait": false
+    },
+    "expected": {
+      "extra_experience": 0
+    },
+    "pages": [
+      199,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_reduced_care",
+    "inputs": {
+      "altered_injury_active": true,
+      "face": null
+    },
+    "expected": {
+      "fee": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_reduced_care",
+    "inputs": {
+      "altered_injury_active": false,
+      "face": null
+    },
+    "expected": {
+      "request": "d6"
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_reduced_care",
+    "inputs": {
+      "altered_injury_active": false,
+      "face": 6
+    },
+    "expected": {
+      "fee": 60,
+      "resource": "currency"
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_line_discount",
+    "inputs": {
+      "line_equivalent": true,
+      "hire_substep": true,
+      "usual_fee": 55
+    },
+    "expected": {
+      "fee": 28
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_line_discount",
+    "inputs": {
+      "line_equivalent": true,
+      "hire_substep": true,
+      "usual_fee": 50
+    },
+    "expected": {
+      "fee": 25
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_line_discount",
+    "inputs": {
+      "line_equivalent": false,
+      "hire_substep": true,
+      "usual_fee": 55
+    },
+    "expected": {
+      "fee": 55
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_line_discount",
+    "inputs": {
+      "line_equivalent": true,
+      "hire_substep": false,
+      "usual_fee": 55
+    },
+    "expected": {
+      "fee": 55
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_resupply_shortage",
+    "inputs": {
+      "late_phase": false,
+      "item_prices": [
+        15,
+        15,
+        25
+      ]
+    },
+    "expected": {
+      "item_prices": [
+        25,
+        25,
+        35
+      ]
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_resupply_shortage",
+    "inputs": {
+      "late_phase": true,
+      "salvage_rolls": 2
+    },
+    "expected": {
+      "salvage_rolls": 1,
+      "shortfall": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_resupply_shortage",
+    "inputs": {
+      "late_phase": true,
+      "salvage_rolls": 1
+    },
+    "expected": {
+      "salvage_rolls": 0,
+      "shortfall": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_resupply_shortage",
+    "inputs": {
+      "late_phase": true,
+      "salvage_rolls": 0
+    },
+    "expected": {
+      "salvage_rolls": 0,
+      "shortfall": 1
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_panic_conversion",
+    "inputs": {
+      "broken": false,
+      "resolve_rating": 7,
+      "faces": null
+    },
+    "expected": {
+      "requires_check": false
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_panic_conversion",
+    "inputs": {
+      "broken": true,
+      "resolve_rating": 7,
+      "faces": null
+    },
+    "expected": {
+      "request": "resolve_check"
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_panic_conversion",
+    "inputs": {
+      "broken": true,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_rally": false,
+      "clear_panic": true,
+      "loss_of_control_until_battle_end": true
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_panic_conversion",
+    "inputs": {
+      "broken": true,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "ordinary_rally": true,
+      "clear_panic": false,
+      "loss_of_control_until_battle_end": false
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_injury_risk",
+    "inputs": {
+      "event": "end_incapacitated",
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "casualty": true
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_injury_risk",
+    "inputs": {
+      "event": "end_incapacitated",
+      "faces": [
+        4
+      ]
+    },
+    "expected": {
+      "casualty": false
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_injury_risk",
+    "inputs": {
+      "event": "alteration_risk",
+      "faces": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "base_face": 6
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_death_yield",
+    "inputs": {
+      "killed_by_lasting_table": [
+        "v",
+        "w"
+      ],
+      "hunger_active": false,
+      "faces": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 70,
+      "additional_rations": 0
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_death_yield",
+    "inputs": {
+      "killed_by_lasting_table": [
+        "v",
+        "w"
+      ],
+      "hunger_active": true,
+      "faces": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 70,
+      "additional_rations": 2
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_crew_hunger",
+    "inputs": {
+      "crew_ids": [
+        "a",
+        "b"
+      ],
+      "hunger_active": false
+    },
+    "expected": {
+      "request": "random_members",
+      "count": 1
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_crew_hunger",
+    "inputs": {
+      "crew_ids": [
+        "a",
+        "b"
+      ],
+      "hunger_active": false,
+      "selected": [
+        "b"
+      ]
+    },
+    "expected": {
+      "battle_strength_minus_one": [
+        "b"
+      ],
+      "gain_hunger": []
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_crew_hunger",
+    "inputs": {
+      "crew_ids": [
+        "a",
+        "b"
+      ],
+      "hunger_active": true
+    },
+    "expected": {
+      "request": "d3"
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_crew_hunger",
+    "inputs": {
+      "crew_ids": [
+        "a",
+        "b"
+      ],
+      "hunger_active": true,
+      "face": 3
+    },
+    "expected": {
+      "unresolved": "draw_exceeds_crew",
+      "requested": 3,
+      "available": 2
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_crew_hunger",
+    "inputs": {
+      "crew_ids": [
+        "a",
+        "b"
+      ],
+      "hunger_active": true,
+      "face": 2,
+      "selected": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "battle_strength_minus_one": [],
+      "gain_hunger": [
+        "b",
+        "a"
+      ]
+    },
+    "pages": [
+      199
+    ]
+  },
+  {
+    "rule": "m.conflict_break",
+    "inputs": {
+      "rosters": {
+        "a": {
+          "reserve": 20,
+          "members": {
+            "u": {
+              "captor": "b",
+              "value": 81,
+              "in_recovery": true,
+              "role": "t.trainee",
+              "advancements": 5,
+              "profile": {
+                "x": 4
+              }
+            }
+          }
+        },
+        "b": {
+          "reserve": 0,
+          "members": {}
+        }
+      },
+      "purchases_by_side": {
+        "a": [
+          {
+            "kind": "template_equipment",
+            "id": "x",
+            "eligible": true,
+            "price": 270
+          }
+        ],
+        "b": []
+      }
+    },
+    "expected": {
+      "rosters": {
+        "a": {
+          "reserve": 0,
+          "members": {
+            "u": {
+              "captor": null,
+              "value": 81,
+              "in_recovery": false,
+              "role": "t.deputy",
+              "advancements": 5,
+              "profile": {
+                "x": 4
+              }
+            }
+          }
+        },
+        "b": {
+          "reserve": 45,
+          "members": {}
+        }
+      },
+      "grants": {
+        "a": {
+          "applied": true,
+          "grant_used": 250,
+          "grant_forfeited": 0,
+          "reserve": 0
+        },
+        "b": {
+          "applied": true,
+          "grant_used": 0,
+          "grant_forfeited": 250,
+          "reserve": 45
+        }
+      },
+      "purchases": {
+        "a": [
+          {
+            "kind": "template_equipment",
+            "id": "x",
+            "eligible": true,
+            "price": 270
+          }
+        ],
+        "b": []
+      }
+    },
+    "pages": [
+      200
+    ]
+  },
+  {
+    "rule": "m.conflict_break",
+    "inputs": {
+      "rosters": {
+        "a": {
+          "reserve": 20,
+          "members": {
+            "u": {
+              "captor": "b",
+              "value": 81,
+              "in_recovery": true,
+              "role": "t.trainee",
+              "advancements": 5,
+              "profile": {
+                "x": 4
+              }
+            }
+          }
+        },
+        "b": {
+          "reserve": 0,
+          "members": {}
+        }
+      },
+      "purchases_by_side": {
+        "a": [
+          {
+            "kind": "market_equipment",
+            "price": 15,
+            "eligible": true
+          }
+        ],
+        "b": []
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "side": "a"
+    },
+    "pages": [
+      200
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "list_resupply"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "hire_member"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "temporary_hire"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "support_hire"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "sell_captive"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "consume_captive",
+      "rescue_opportunity": true
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 1
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "consume_captive",
+      "rescue_opportunity": false
+    },
+    "expected": {
+      "permitted": false,
+      "rations": 0
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.conflict_late_access",
+    "inputs": {
+      "action": "medical_escort"
+    },
+    "expected": {
+      "permitted": true,
+      "fee": "D3_rations"
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        1,
+        1
+      ],
+      "roster_ids": [
+        "a",
+        "b"
+      ],
+      "random_member": "b"
+    },
+    "expected": {
+      "total": 2,
+      "equipment_budget": 0,
+      "new_rank": null,
+      "injured_member": "b",
+      "equipment_to": "reserve",
+      "items": [],
+      "maximum_items": null,
+      "lasting_roll_due": true
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        1,
+        2
+      ],
+      "roster_ids": [
+        "a"
+      ]
+    },
+    "expected": {
+      "request": "random_injury_member",
+      "eligible": [
+        "a"
+      ]
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "request": "equipment_budget_d6",
+      "count": 3
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        2,
+        3
+      ],
+      "budget_faces": [
+        1,
+        2,
+        2
+      ],
+      "chosen_items": [
+        {
+          "id": "i",
+          "price": 5,
+          "template_listed": true
+        }
+      ],
+      "roster_ids": [
+        "b"
+      ],
+      "random_member": "b"
+    },
+    "expected": {
+      "total": 5,
+      "equipment_budget": 5,
+      "new_rank": null,
+      "injured_member": "b",
+      "equipment_to": "reserve",
+      "items": [
+        "i"
+      ],
+      "maximum_items": null,
+      "lasting_roll_due": true
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        3,
+        3
+      ],
+      "budget_faces": [
+        2
+      ],
+      "chosen_items": [
+        {
+          "id": "s",
+          "price": 15,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "equipment_budget": 20,
+      "new_rank": null,
+      "injured_member": null,
+      "equipment_to": "reserve",
+      "items": [
+        "s"
+      ],
+      "maximum_items": 1,
+      "lasting_roll_due": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        3,
+        4
+      ],
+      "budget_faces": [
+        2
+      ],
+      "chosen_items": [
+        {
+          "id": "s",
+          "price": 10,
+          "template_listed": true
+        },
+        {
+          "id": "t",
+          "price": 10,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        4,
+        4
+      ],
+      "budget_faces": [
+        3
+      ],
+      "chosen_items": [
+        {
+          "id": "s",
+          "price": 10,
+          "template_listed": true
+        },
+        {
+          "id": "t",
+          "price": 20,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "total": 8,
+      "equipment_budget": 30,
+      "new_rank": null,
+      "injured_member": null,
+      "equipment_to": "reserve",
+      "items": [
+        "s",
+        "t"
+      ],
+      "maximum_items": null,
+      "lasting_roll_due": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        4,
+        5
+      ],
+      "budget_faces": [
+        3
+      ],
+      "chosen_items": [
+        {
+          "id": "x",
+          "price": 20,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "unresolved": "exact_value_or_ceiling",
+      "rolled_value": 30,
+      "selected_value": 20
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        5,
+        5
+      ],
+      "budget_faces": [
+        1,
+        1
+      ],
+      "chosen_items": [
+        {
+          "id": "x",
+          "price": 15,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "total": 10,
+      "equipment_budget": 20,
+      "new_rank": "line",
+      "injured_member": null,
+      "equipment_to": "new_member",
+      "items": [
+        "x"
+      ],
+      "maximum_items": null,
+      "lasting_roll_due": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        5,
+        6
+      ],
+      "budget_faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "request": "choose_template_equipment",
+      "budget": 50,
+      "maximum_items": null,
+      "recipient": "new_member",
+      "rank": "line"
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "request": "rank_d6"
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "rank_face": 5,
+      "budget_faces": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "chosen_items": []
+    },
+    "expected": {
+      "total": 12,
+      "equipment_budget": 60,
+      "new_rank": "line",
+      "injured_member": null,
+      "equipment_to": "new_member",
+      "items": [],
+      "maximum_items": null,
+      "lasting_roll_due": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "rank_face": 6,
+      "budget_faces": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "chosen_items": [
+        {
+          "id": "x",
+          "price": 240,
+          "template_listed": true
+        }
+      ]
+    },
+    "expected": {
+      "total": 12,
+      "equipment_budget": 240,
+      "new_rank": "deputy",
+      "injured_member": null,
+      "equipment_to": "new_member",
+      "items": [
+        "x"
+      ],
+      "maximum_items": null,
+      "lasting_roll_due": false
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.scarcity_salvage_table",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "modifier": 1
+    },
+    "expected": {
+      "unresolved": "outside_salvage_table",
+      "total": 13
+    },
+    "pages": [
+      201
+    ]
+  },
+  {
+    "rule": "m.skill_salvage_result_adjustment",
+    "inputs": {
+      "faces": [
+        2,
+        3
+      ],
+      "adjustment": 1
+    },
+    "expected": {
+      "total": 6,
+      "table_result_defined": true
+    },
+    "pages": [
+      94,
+      201
+    ]
+  },
+  {
+    "rule": "m.skill_salvage_result_adjustment",
+    "inputs": {
+      "faces": [
+        5,
+        5
+      ],
+      "adjustment": 2
+    },
+    "expected": {
+      "total": 12,
+      "table_result_defined": true
+    },
+    "pages": [
+      94,
+      201
+    ]
+  },
+  {
+    "rule": "m.skill_salvage_result_adjustment",
+    "inputs": {
+      "faces": [
+        6,
+        6
+      ],
+      "adjustment": 2
+    },
+    "expected": {
+      "total": 14,
+      "table_result_defined": false
+    },
+    "pages": [
+      94,
+      201
+    ]
+  },
+  {
+    "rule": "m.campaign_ration",
+    "inputs": {
+      "roster": [
+        "a",
+        "b"
+      ],
+      "rations": 2,
+      "fed": [
+        "b"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 1,
+      "starving": {
+        "a": true,
+        "b": false
+      }
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.campaign_ration",
+    "inputs": {
+      "roster": [
+        "a",
+        "b"
+      ],
+      "rations": 1,
+      "fed": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.campaign_ration",
+    "inputs": {
+      "roster": [
+        "a",
+        "b"
+      ],
+      "rations": 2,
+      "fed": []
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 2,
+      "starving": {
+        "a": true,
+        "b": true
+      }
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.conflict_ration_conversion",
+    "inputs": {
+      "source": "captive",
+      "items": [
+        "a",
+        "b"
+      ],
+      "rescue_opportunity": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      201,
+      202
+    ]
+  },
+  {
+    "rule": "m.conflict_ration_conversion",
+    "inputs": {
+      "source": "captive",
+      "items": [
+        "a",
+        "b"
+      ],
+      "rescue_opportunity": true
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 1,
+      "remove_member": true,
+      "transfer_to_reserve": null
+    },
+    "pages": [
+      201,
+      202
+    ]
+  },
+  {
+    "rule": "m.conflict_ration_conversion",
+    "inputs": {
+      "source": "own_retiree",
+      "items": [
+        "a",
+        "b"
+      ],
+      "rescue_opportunity": false
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 1,
+      "remove_member": true,
+      "transfer_to_reserve": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      201,
+      202
+    ]
+  },
+  {
+    "rule": "m.conflict_ration_conversion",
+    "inputs": {
+      "source": "salvage_recruit",
+      "items": [
+        "a",
+        "b"
+      ],
+      "rescue_opportunity": false
+    },
+    "expected": {
+      "permitted": true,
+      "rations": 1,
+      "remove_member": true,
+      "transfer_to_reserve": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      201,
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_strength",
+    "inputs": {
+      "strength": 4,
+      "starving": true,
+      "purpose": "strength_check"
+    },
+    "expected": {
+      "effective_strength": 3
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_strength",
+    "inputs": {
+      "strength": 4,
+      "starving": false,
+      "purpose": "strength_check"
+    },
+    "expected": {
+      "effective_strength": 4
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_strength",
+    "inputs": {
+      "strength": 4,
+      "starving": true,
+      "purpose": "contact_trait_strength"
+    },
+    "expected": {
+      "effective_strength": 3
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_strength",
+    "inputs": {
+      "strength": 4,
+      "starving": true,
+      "purpose": "unarmed_attack"
+    },
+    "expected": {
+      "effective_strength": 3
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_strength",
+    "inputs": {
+      "strength": 4,
+      "starving": true,
+      "purpose": "ranged_damage"
+    },
+    "expected": {
+      "effective_strength": 4
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7
+    },
+    "expected": {
+      "request": "resolve_check"
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "compelled": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "compelled": true,
+      "target": "u",
+      "action": "charge_and_interact"
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": false
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "compelled": true,
+      "target": "u",
+      "action": "move_as_close_as_possible"
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        },
+        {
+          "id": "v",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "unresolved": "multiple_possible_targets",
+      "eligible": [
+        "u",
+        "v"
+      ]
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": true,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7.1,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7
+    },
+    "expected": {
+      "compelled": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_compulsion",
+    "inputs": {
+      "starving": false,
+      "targets": [
+        {
+          "id": "u",
+          "incapacitated": true,
+          "distance": 7,
+          "reachable": true
+        }
+      ],
+      "maximum_charge": 7,
+      "resolve_rating": 7
+    },
+    "expected": {
+      "compelled": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish"
+    },
+    "expected": {
+      "request": "ordered_d66",
+      "mandatory_substitution": true
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": false,
+      "incapacitated": true,
+      "opportunity": "finish"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "already_used": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "fight"
+    },
+    "expected": {
+      "request": "ordered_d66",
+      "mandatory_substitution": false
+    },
+    "pages": [
+      202
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        1,
+        1
+      ],
+      "altered_injury_active": false
+    },
+    "expected": {
+      "permitted": true,
+      "clear_hunger": true,
+      "original_result": 11,
+      "injury": {
+        "result": 12,
+        "consequence": "no_lasting_effect",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      },
+      "remove_target": false,
+      "target_remains_available": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        5,
+        6
+      ],
+      "altered_injury_active": false
+    },
+    "expected": {
+      "permitted": true,
+      "clear_hunger": true,
+      "original_result": 56,
+      "injury": {
+        "result": 56,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.resistance"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      },
+      "remove_target": false,
+      "target_remains_available": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        6,
+        1
+      ],
+      "altered_injury_active": false
+    },
+    "expected": {
+      "permitted": true,
+      "clear_hunger": true,
+      "original_result": 61,
+      "injury": {
+        "result": 61,
+        "consequence": "needs_critical_care",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      },
+      "remove_target": true,
+      "target_remains_available": false
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        6,
+        6
+      ],
+      "altered_injury_active": false
+    },
+    "expected": {
+      "permitted": true,
+      "clear_hunger": true,
+      "original_result": 66,
+      "injury": {
+        "result": 66,
+        "consequence": "permanent_removal",
+        "worsen": [],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      },
+      "remove_target": true,
+      "target_remains_available": false
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "request": "resolve_alteration_before_applying_injury",
+      "injury_code": 56,
+      "rule": "m.conflict_altered_injury"
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.hunger_relief",
+    "inputs": {
+      "starving": true,
+      "prone": true,
+      "incapacitated": true,
+      "opportunity": "finish",
+      "faces": [
+        5,
+        6
+      ],
+      "alteration_inputs": {
+        "source_two": false,
+        "weekly_advantage_two": false,
+        "starving": false,
+        "held_alterations": [],
+        "resistance": 3,
+        "eligible_replacement_template": false,
+        "faces": [
+          6
+        ]
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "clear_hunger": true,
+      "original_result": 56,
+      "alteration": {
+        "ordinary_injury": false,
+        "total": 6,
+        "alterations": [
+          "m.conflict_recovery_change"
+        ],
+        "delete_original_member": false,
+        "replace_with_alternate_profile": false
+      },
+      "remove_target": false,
+      "target_remains_available": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 11
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 12
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 26
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 31
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 45
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 61
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 66
+    },
+    "expected": {
+      "ordinary_injury": true
+    },
+    "pages": [
+      202,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_priority_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 51,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_first_action"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 52,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_sensor_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 53,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_item_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 54,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_charge_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 55,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_protection_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 56,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_recovery_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203,
+      206
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46
+    },
+    "expected": {
+      "request": "risk_d6",
+      "count": 1
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46,
+      "faces": [
+        2
+      ]
+    },
+    "expected": {
+      "ordinary_injury": true,
+      "total": 5
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46,
+      "higher_die_effect": true
+    },
+    "expected": {
+      "request": "risk_d6",
+      "count": 2
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [
+        "m.conflict_first_action",
+        "m.conflict_charge_change"
+      ],
+      "resistance": 3,
+      "eligible_replacement_template": true,
+      "injury_code": 46,
+      "faces": [
+        1,
+        3
+      ],
+      "higher_die_effect": true,
+      "replace": true
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_first_action",
+        "m.conflict_charge_change",
+        "m.conflict_priority_change"
+      ],
+      "delete_original_member": true,
+      "replace_with_alternate_profile": true
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [
+        "m.conflict_priority_change"
+      ],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46,
+      "faces": [
+        3
+      ]
+    },
+    "expected": {
+      "request": "choose_other_alteration",
+      "eligible": [
+        "m.conflict_first_action",
+        "m.conflict_sensor_change",
+        "m.conflict_item_change",
+        "m.conflict_charge_change",
+        "m.conflict_protection_change",
+        "m.conflict_recovery_change"
+      ]
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_altered_injury",
+    "inputs": {
+      "source_two": true,
+      "weekly_advantage_two": true,
+      "starving": true,
+      "held_alterations": [
+        "m.conflict_priority_change"
+      ],
+      "resistance": 3,
+      "eligible_replacement_template": false,
+      "injury_code": 46,
+      "faces": [
+        3
+      ],
+      "substitute": "m.conflict_item_change"
+    },
+    "expected": {
+      "ordinary_injury": false,
+      "total": 6,
+      "alterations": [
+        "m.conflict_priority_change",
+        "m.conflict_item_change"
+      ],
+      "delete_original_member": false,
+      "replace_with_alternate_profile": false
+    },
+    "pages": [
+      202,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_priority_change",
+    "inputs": {
+      "eligible_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "changed_members": [
+        "b",
+        "c"
+      ],
+      "selected": "b",
+      "removed_opposing_rank": "deputy"
+    },
+    "expected": {
+      "priority_pool": [
+        "b",
+        "c"
+      ],
+      "selection_legal": true,
+      "extra_experience": 1
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_priority_change",
+    "inputs": {
+      "eligible_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "changed_members": [
+        "b",
+        "c"
+      ],
+      "selected": "a",
+      "removed_opposing_rank": "line"
+    },
+    "expected": {
+      "priority_pool": [
+        "b",
+        "c"
+      ],
+      "selection_legal": false,
+      "extra_experience": 0
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_priority_change",
+    "inputs": {
+      "eligible_members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "changed_members": [
+        "b",
+        "c"
+      ],
+      "selected": "c",
+      "removed_opposing_rank": "commander"
+    },
+    "expected": {
+      "priority_pool": [
+        "b",
+        "c"
+      ],
+      "selection_legal": true,
+      "extra_experience": 1
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_first_action",
+    "inputs": {
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "action_face": null
+    },
+    "expected": {
+      "first_action": "ordinary"
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_first_action",
+    "inputs": {
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "action_face": 2
+    },
+    "expected": {
+      "first_action": "move"
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_first_action",
+    "inputs": {
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "action_face": 3
+    },
+    "expected": {
+      "first_action": "shoot_or_fight"
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_first_action",
+    "inputs": {
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "action_face": 5
+    },
+    "expected": {
+      "first_action": "no_action"
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_sensor_change",
+    "inputs": {
+      "event": "join_group"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_sensor_change",
+    "inputs": {
+      "event": "initiate_group"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_sensor_change",
+    "inputs": {
+      "event": "sentry_spot",
+      "face": 1
+    },
+    "expected": {
+      "may_spot_outside_arc": true,
+      "spot_modifier": 1,
+      "natural_one_fails": true
+    },
+    "pages": [
+      71,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_item_change",
+    "inputs": {
+      "wielding_double_handling_trait": true,
+      "attack_mode": "contact"
+    },
+    "expected": {
+      "innate_contact_item": "m.profile_catalogue_rear_contact_penetration",
+      "can_be_disarmed": false,
+      "can_be_destroyed": false,
+      "accuracy_modifier": -1
+    },
+    "pages": [
+      64,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_item_change",
+    "inputs": {
+      "wielding_double_handling_trait": true,
+      "attack_mode": "ranged"
+    },
+    "expected": {
+      "innate_contact_item": "m.profile_catalogue_rear_contact_penetration",
+      "can_be_disarmed": false,
+      "can_be_destroyed": false,
+      "accuracy_modifier": -1
+    },
+    "pages": [
+      64,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_item_change",
+    "inputs": {
+      "wielding_double_handling_trait": false,
+      "attack_mode": "ranged"
+    },
+    "expected": {
+      "innate_contact_item": "m.profile_catalogue_rear_contact_penetration",
+      "can_be_disarmed": false,
+      "can_be_destroyed": false,
+      "accuracy_modifier": 0
+    },
+    "pages": [
+      64,
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_charge_change",
+    "inputs": {
+      "movement": 5,
+      "charging": false
+    },
+    "expected": {
+      "movement": 4
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_charge_change",
+    "inputs": {
+      "movement": 5,
+      "charging": true,
+      "faces": [
+        1,
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "movement": 4,
+      "charge_bonus": 3,
+      "maximum_distance": 7
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_protection_change",
+    "inputs": {
+      "ranged": true,
+      "range_band": "long",
+      "armour_items": [
+        "a"
+      ],
+      "return_to_reserve": true
+    },
+    "expected": {
+      "incoming_hit_modifier": -1,
+      "can_wear_armour": false,
+      "remove_equipped_armour": [
+        "a"
+      ],
+      "add_to_reserve": [
+        "a"
+      ]
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_protection_change",
+    "inputs": {
+      "ranged": true,
+      "range_band": "short",
+      "armour_items": [
+        "a"
+      ],
+      "return_to_reserve": false
+    },
+    "expected": {
+      "incoming_hit_modifier": 0,
+      "can_wear_armour": false,
+      "remove_equipped_armour": [
+        "a"
+      ],
+      "add_to_reserve": []
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_protection_change",
+    "inputs": {
+      "ranged": false,
+      "range_band": "long",
+      "armour_items": [
+        "a"
+      ],
+      "return_to_reserve": true
+    },
+    "expected": {
+      "incoming_hit_modifier": 0,
+      "can_wear_armour": false,
+      "remove_equipped_armour": [
+        "a"
+      ],
+      "add_to_reserve": [
+        "a"
+      ]
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_recovery_change",
+    "inputs": {
+      "flesh_wounds": 0,
+      "choose_clear": true
+    },
+    "expected": {
+      "flesh_wounds": 0,
+      "can_use_injury_dice_device": false,
+      "can_use_recovery_kit": false,
+      "can_accept_recovery_assistance": false
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_recovery_change",
+    "inputs": {
+      "flesh_wounds": 3,
+      "choose_clear": true
+    },
+    "expected": {
+      "flesh_wounds": 2,
+      "can_use_injury_dice_device": false,
+      "can_use_recovery_kit": false,
+      "can_accept_recovery_assistance": false
+    },
+    "pages": [
+      203
+    ]
+  },
+  {
+    "rule": "m.conflict_recovery_change",
+    "inputs": {
+      "flesh_wounds": 3,
+      "choose_clear": false
+    },
+    "expected": {
+      "flesh_wounds": 3,
+      "can_use_injury_dice_device": false,
+      "can_use_recovery_kit": false,
+      "can_accept_recovery_assistance": false
+    },
+    "pages": [
+      203
+    ]
+  }
+]

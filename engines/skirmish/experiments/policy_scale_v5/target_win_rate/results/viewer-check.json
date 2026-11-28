@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 845130000,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 39
+  },
+  {
+    "seed": 845130000,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 96
+  },
+  {
+    "seed": 845130000,
+    "scale": "0.40",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 81
+  },
+  {
+    "seed": 845130000,
+    "scale": "0.40",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 114
+  },
+  {
+    "seed": 845130000,
+    "scale": "0.50",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 66
+  },
+  {
+    "seed": 845130000,
+    "scale": "0.50",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 104
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 124
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 105
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.40",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 122
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.40",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 119
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.50",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 118
+  },
+  {
+    "seed": 845131023,
+    "scale": "0.50",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 112
+  }
+]

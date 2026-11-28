@@ -1,0 +1,106 @@
+{
+  "environment": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "python": "3.14.4",
+    "logical_cpus_visible": 24,
+    "affinity_logical_cpus": 24,
+    "worker_cap": 3,
+    "numeric_threads_requested": "1",
+    "model name": "AMD Ryzen 9 7900X3D 12-Core Processor",
+    "siblings": "24",
+    "cpu cores": "12",
+    "cgroup_cpu_quota": "unlimited",
+    "cgroup_pid_limit": 164549,
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5"
+  },
+  "policy_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "games_per_schedule": 256,
+  "warmup_games": 32,
+  "repeats": 5,
+  "engine_decisions": 24344,
+  "reference_steps": 12162,
+  "outcomes_reference": {
+    "D": 141,
+    "L": 69,
+    "W": 46
+  },
+  "event_streams_sha256": "49aab57df21cb5aa66be8b28e6fd53d56e624f3e684ce635e4136f2dc581cfe6",
+  "timings": {
+    "native": {
+      "seconds": [
+        0.408998682978563,
+        0.40776592399924994,
+        0.4200394129147753,
+        0.40920539991930127,
+        0.40710175002459437
+      ],
+      "median_seconds": 0.408998682978563,
+      "games_per_second": 625.9188859378743,
+      "engine_decisions_per_second": 59520.974059654734
+    },
+    "spectator": {
+      "seconds": [
+        0.5917182241100818,
+        0.5852892820257694,
+        0.5812250289600343,
+        0.5908727610949427,
+        0.6273937370860949
+      ],
+      "median_seconds": 0.5908727610949427,
+      "games_per_second": 433.25740642639875,
+      "engine_decisions_per_second": 41200.07149236036
+    },
+    "gang": {
+      "seconds": [
+        0.49524240498431027,
+        0.49568436306435615,
+        0.4999418370425701,
+        0.4978684039087966,
+        0.5020628299098462
+      ],
+      "median_seconds": 0.4978684039087966,
+      "games_per_second": 514.1920997398663,
+      "engine_decisions_per_second": 48896.454984637916,
+      "learner_steps_per_second": 24428.14186342287
+    },
+    "gymnasium": {
+      "seconds": [
+        0.8724249639781192,
+        0.8771869029151276,
+        0.8717979590874165,
+        0.8630847180029377,
+        0.864514666958712
+      ],
+      "median_seconds": 0.8717979590874165,
+      "games_per_second": 293.64601893307537,
+      "engine_decisions_per_second": 27923.901112917138,
+      "learner_steps_per_second": 13950.480008843995
+    },
+    "native_2_workers": {
+      "seconds": [
+        0.21917581697925925,
+        0.21321733598597348,
+        0.2215628980193287,
+        0.21137919300235808,
+        0.21255283092614263
+      ],
+      "median_seconds": 0.21321733598597348,
+      "games_per_second": 1200.6528400525601,
+      "engine_decisions_per_second": 114174.58100874815
+    },
+    "native_3_workers": {
+      "seconds": [
+        0.1495372069766745,
+        0.14577862690202892,
+        0.14806594199035317,
+        0.15220378199592233,
+        0.14877986907958984
+      ],
+      "median_seconds": 0.14877986907958984,
+      "games_per_second": 1720.6628933317095,
+      "engine_decisions_per_second": 163624.28701276224
+    }
+  }
+}

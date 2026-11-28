@@ -1,6 +1,6 @@
 # Bellweather editorial coverage
 
-Scope is the complete ordinary Bellweather rules procedure, including the 13 rules chapters and the timing and edge cases in the [24 November reference](../../../variants/night-over-wernford-playtest-2026-11-24.md). The comparison follows procedures and preserves Bellweather's printed values, role names and local card effects. The evidence consists of a document trace and a desk check of the recorded final Night. It includes arranged rulings and scoring positions where the ordinary deal did not reach an edge.
+Scope is the complete ordinary Bellweather rules procedure, including the 13 rules chapters and the timing and edge cases in the 24 November reference manuscript (walled; see impaired/README.md). The comparison follows procedures and preserves Bellweather's printed values, role names and local card effects. The evidence consists of a document trace and a desk check of the recorded final Night. It includes arranged rulings and scoring positions where the ordinary deal did not reach an edge.
 
 | Reference chapter | Bellweather procedures traced | Where to check |
 |---|---|---|

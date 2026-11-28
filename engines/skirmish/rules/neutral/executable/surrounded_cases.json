@@ -1,0 +1,313 @@
+[
+  {
+    "rule": "m.surrounded_setup",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "shuffled_crews": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "size_dice": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "initial_pursuers": 9,
+      "starting_controller": "priority_holder"
+    }
+  },
+  {
+    "rule": "m.surrounded_placement",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "stage": "crew",
+      "distance": 12,
+      "nearest_existing": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.surrounded_placement",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "stage": "crew",
+      "distance": 12.1,
+      "nearest_existing": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.surrounded_placement",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "stage": "initial_pursuer",
+      "distance": 6,
+      "nearest_existing": 0.5
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.surrounded_placement",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "stage": "arriving_pursuer",
+      "distance": 6,
+      "nearest_existing": 1
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.surrounded_placement",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "stage": "arriving_pursuer",
+      "distance": 6,
+      "nearest_existing": 1.01
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.external_schedule",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "seats_in_priority_order": [
+        "z",
+        "x",
+        "y"
+      ],
+      "activation_index": 0
+    },
+    "expected": {
+      "controller": "z",
+      "phase": "final"
+    }
+  },
+  {
+    "rule": "m.external_schedule",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "seats_in_priority_order": [
+        "z",
+        "x",
+        "y"
+      ],
+      "activation_index": 2
+    },
+    "expected": {
+      "controller": "y",
+      "phase": "final"
+    }
+  },
+  {
+    "rule": "m.external_schedule",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "seats_in_priority_order": [
+        "z",
+        "x",
+        "y"
+      ],
+      "activation_index": 3
+    },
+    "expected": {
+      "controller": "z",
+      "phase": "final"
+    }
+  },
+  {
+    "rule": "m.external_pursuit",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "engaged": true,
+      "can_charge": false
+    },
+    "expected": {
+      "action": "contact_attack"
+    }
+  },
+  {
+    "rule": "m.external_pursuit",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "engaged": false,
+      "can_charge": true
+    },
+    "expected": {
+      "action": "charge_participant"
+    }
+  },
+  {
+    "rule": "m.external_pursuit",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "engaged": false,
+      "can_charge": false
+    },
+    "expected": {
+      "action": "approach_nearest_participant"
+    }
+  },
+  {
+    "rule": "m.surrounded_arrivals",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "pursuers": 4,
+      "activate_this_phase": true
+    }
+  },
+  {
+    "rule": "m.surrounded_arrivals",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "face": 3
+    },
+    "expected": {
+      "pursuers": 6,
+      "activate_this_phase": true
+    }
+  },
+  {
+    "rule": "m.surrounded_cards",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "values": [
+        100,
+        100,
+        150
+      ],
+      "defender": null
+    },
+    "expected": {
+      "optional_random": [
+        1,
+        1,
+        0
+      ],
+      "unresolved": "defender_role_unassigned"
+    }
+  },
+  {
+    "rule": "m.surrounded_cards",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "values": [
+        100,
+        100,
+        150
+      ],
+      "defender": 2
+    },
+    "expected": {
+      "optional_random": [
+        1,
+        1,
+        0
+      ],
+      "chosen_max": [
+        0,
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.surrounded_experience",
+    "pages": [
+      395
+    ],
+    "inputs": {
+      "participated": true,
+      "present_at_end": true,
+      "survivor_die": 3
+    },
+    "expected": {
+      "experience": 4
+    }
+  },
+  {
+    "rule": "m.surrounded_standing",
+    "pages": [
+      396
+    ],
+    "inputs": {
+      "remaining": 0,
+      "die": null
+    },
+    "expected": {
+      "standing": 0
+    }
+  },
+  {
+    "rule": "m.surrounded_standing",
+    "pages": [
+      396
+    ],
+    "inputs": {
+      "remaining": 3,
+      "die": 2
+    },
+    "expected": {
+      "standing": 2
+    }
+  }
+]

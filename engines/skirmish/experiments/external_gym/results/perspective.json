@@ -1,0 +1,288 @@
+{
+  "rules_version": 5,
+  "environment": "gymnasium_env:Underhive/StandOff-v0",
+  "actor": {
+    "replica_seed": 516101,
+    "stage": "trained",
+    "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef"
+  },
+  "reference_pack_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "gymnasium_version": "1.4.0",
+  "numpy_version": "2.5.5",
+  "feature_columns": [
+    "bias",
+    "shoot",
+    "hold",
+    "move",
+    "hit_chance",
+    "cover",
+    "height",
+    "closing",
+    "enemy_in_range",
+    "incoming",
+    "crossfire",
+    "aim",
+    "stand_up",
+    "blind_fire",
+    "actor_pinned",
+    "target_pinned",
+    "crawl",
+    "actor_serious",
+    "target_serious",
+    "wound_chance",
+    "recover",
+    "assisted",
+    "choose_injury",
+    "recovery_survives",
+    "recovery_mobile",
+    "ally_aid_position",
+    "aim_shot_opportunity",
+    "move_shot_opportunity",
+    "reload",
+    "actor_out_of_ammo",
+    "target_out_of_ammo",
+    "reload_shot_opportunity"
+  ],
+  "match_seeds": [
+    0,
+    63
+  ],
+  "complete_games": 256,
+  "counts_by_learner_seat": [
+    {
+      "reference_openings": 62,
+      "learner_decisions": 6299,
+      "legal_rows": 34067,
+      "handbacks": 2995,
+      "recover": 189,
+      "choose_injury": 8
+    },
+    {
+      "reference_openings": 66,
+      "learner_decisions": 6395,
+      "legal_rows": 34669,
+      "handbacks": 3184,
+      "recover": 236,
+      "choose_injury": 9
+    }
+  ],
+  "outcomes_by_learner_seat": [
+    {
+      "D": 87,
+      "W": 18,
+      "L": 23
+    },
+    {
+      "D": 97,
+      "W": 15,
+      "L": 16
+    }
+  ],
+  "first_recovery_examples_by_learner_seat": [
+    {
+      "recover": {
+        "arena": "demo",
+        "match_seed": 3
+      },
+      "choose_injury": {
+        "arena": "demo",
+        "match_seed": 15
+      }
+    },
+    {
+      "recover": {
+        "arena": "demo",
+        "match_seed": 1
+      },
+      "choose_injury": {
+        "arena": "demo",
+        "match_seed": 19
+      }
+    }
+  ],
+  "outcome_key": "Each array index is a match seed. Each pair gives W/D/L for the learner in seats 0 and 1.",
+  "outcomes_by_layout": {
+    "demo": [
+      "DD",
+      "WD",
+      "LW",
+      "DL",
+      "LD",
+      "DD",
+      "DL",
+      "DD",
+      "DD",
+      "DD",
+      "LD",
+      "DD",
+      "WD",
+      "DD",
+      "DW",
+      "DD",
+      "DD",
+      "DD",
+      "WD",
+      "WL",
+      "DW",
+      "DD",
+      "DD",
+      "DD",
+      "LD",
+      "DL",
+      "LD",
+      "WD",
+      "DD",
+      "DD",
+      "DD",
+      "WW",
+      "WD",
+      "DD",
+      "LD",
+      "DW",
+      "DW",
+      "DW",
+      "DW",
+      "WW",
+      "DD",
+      "LD",
+      "DL",
+      "LD",
+      "DW",
+      "WD",
+      "DW",
+      "LD",
+      "DD",
+      "DD",
+      "WL",
+      "DD",
+      "WD",
+      "DD",
+      "DL",
+      "DD",
+      "DL",
+      "DD",
+      "WW",
+      "LL",
+      "DD",
+      "DD",
+      "WD",
+      "DD"
+    ],
+    "workshop-v2-101": [
+      "DD",
+      "LD",
+      "WD",
+      "LL",
+      "LD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "LL",
+      "DD",
+      "DD",
+      "DD",
+      "LD",
+      "DD",
+      "DD",
+      "DW",
+      "DD",
+      "DD",
+      "DL",
+      "DD",
+      "DD",
+      "DD",
+      "WD",
+      "DD",
+      "DD",
+      "DW",
+      "DL",
+      "DD",
+      "LD",
+      "LD",
+      "DD",
+      "DD",
+      "DD",
+      "DL",
+      "LL",
+      "WD",
+      "DD",
+      "LD",
+      "DD",
+      "DD",
+      "DL",
+      "WD",
+      "DD",
+      "LD",
+      "DD",
+      "DD",
+      "LW",
+      "DD",
+      "WD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "LD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "DD",
+      "LD"
+    ]
+  },
+  "checked_cutoffs": [
+    {
+      "arena": "demo",
+      "match_seed": 0,
+      "learner_side": 0,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 1,
+      "learner_side": 0,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 2,
+      "learner_side": 0,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 3,
+      "learner_side": 0,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 0,
+      "learner_side": 1,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 1,
+      "learner_side": 1,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 2,
+      "learner_side": 1,
+      "learner_decisions": 3
+    },
+    {
+      "arena": "demo",
+      "match_seed": 3,
+      "learner_side": 1,
+      "learner_decisions": 3
+    }
+  ]
+}

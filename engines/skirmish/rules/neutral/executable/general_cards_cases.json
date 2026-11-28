@@ -1,0 +1,892 @@
+[
+  {
+    "rule": "m.card_empty_weapon",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "opposing": true,
+      "ranged_attack_completed": true
+    },
+    "expected": {
+      "deplete_used_item": true
+    }
+  },
+  {
+    "rule": "m.card_command_composure_aura",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "other_friendly": true,
+      "gap": 3
+    },
+    "expected": {
+      "composure_modifier": 2
+    }
+  },
+  {
+    "rule": "m.card_command_composure_aura",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "other_friendly": true,
+      "gap": 3.01
+    },
+    "expected": {
+      "composure_modifier": 0
+    }
+  },
+  {
+    "rule": "m.card_extra_action",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "actions": 2
+    },
+    "expected": {
+      "actions": 3
+    }
+  },
+  {
+    "rule": "m.card_readiness_transfer",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "donor_ready": true,
+      "recipient_activated": true,
+      "distinct": true
+    },
+    "expected": {
+      "transfer": true,
+      "replaces_activation": true
+    }
+  },
+  {
+    "rule": "m.card_panic_attack",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "broken": true,
+      "in_contact": false,
+      "nearest_visible": "ally"
+    },
+    "expected": {
+      "attack": "ranged",
+      "target": "ally"
+    }
+  },
+  {
+    "rule": "m.card_panic_attack",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "broken": true,
+      "in_contact": true
+    },
+    "expected": {
+      "attack": "contact"
+    }
+  },
+  {
+    "rule": "m.card_marker_lure",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "marker_gap": 3,
+      "movement": 4,
+      "face": 4,
+      "final_gap": 6
+    },
+    "expected": {
+      "place_marker": true,
+      "movement": 4,
+      "check_marker": true
+    }
+  },
+  {
+    "rule": "m.card_marker_immunity",
+    "pages": [
+      419
+    ],
+    "inputs": {},
+    "expected": {
+      "ignore_stationary_hazard_trigger": true,
+      "expires": "activation_end"
+    }
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "gap": 5.9,
+      "target_burning": false
+    },
+    "expected": {
+      "hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "gap": 6,
+      "target_burning": false
+    },
+    "expected": {
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "gap": 12,
+      "target_burning": false
+    },
+    "expected": {
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "gap": 12.01,
+      "target_burning": false
+    },
+    "expected": {
+      "hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "gap": 19,
+      "target_burning": true
+    },
+    "expected": {
+      "hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.card_once_to_repeat",
+    "pages": [
+      419
+    ],
+    "inputs": {},
+    "expected": {
+      "action": "ranged_attack",
+      "cost": 1,
+      "repeatable": true,
+      "expires": "activation_end"
+    }
+  },
+  {
+    "rule": "m.card_retaliation",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "ally_targeting_remover": true
+    },
+    "expected": {
+      "hit_modifier": 1,
+      "expires": "battle_end"
+    }
+  },
+  {
+    "rule": "m.card_door_shot",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "action": "operate",
+      "succeeded": false
+    },
+    "expected": {
+      "offer_free_shot": true
+    }
+  },
+  {
+    "rule": "m.card_door_shot",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "action": "force",
+      "succeeded": false
+    },
+    "expected": {
+      "offer_free_shot": false
+    }
+  },
+  {
+    "rule": "m.card_multishot_hits",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "multishot_item": true,
+      "rolled_hits": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "adjusted_per_die": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.card_composure_round",
+    "pages": [
+      419
+    ],
+    "inputs": {},
+    "expected": {
+      "current_composure_pass": true,
+      "automatic_composure_until": "round_end"
+    }
+  },
+  {
+    "rule": "m.card_contact_followup",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "melee_casualty": true,
+      "move_die": 4
+    },
+    "expected": {
+      "move_max": 4,
+      "contact_action": true,
+      "end_activation_after": true
+    }
+  },
+  {
+    "rule": "m.card_commander_doubt",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "commander_available": false
+    },
+    "expected": {
+      "discard": true
+    }
+  },
+  {
+    "rule": "m.card_commander_doubt",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "commander_available": true
+    },
+    "expected": {
+      "composure_modifier": -2,
+      "expires": "final_phase"
+    }
+  },
+  {
+    "rule": "m.card_contact_surge",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "face": 2
+    },
+    "expected": {
+      "extra_attacks": 2,
+      "activation_end_minor_injuries": 0
+    }
+  },
+  {
+    "rule": "m.card_contact_surge",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "face": 3
+    },
+    "expected": {
+      "extra_attacks": 3,
+      "activation_end_minor_injuries": 1
+    }
+  },
+  {
+    "rule": "m.card_reaction_bonus",
+    "pages": [
+      419
+    ],
+    "inputs": {
+      "disengaging": true
+    },
+    "expected": {
+      "reaction_hit_modifier": 1,
+      "pass_reaction_reflex": true
+    }
+  },
+  {
+    "rule": "m.card_prior_shot",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "previously_targeted_by_friendly": true
+    },
+    "expected": {
+      "automatic_ranged_hit": true
+    }
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "opposing_item": true
+    },
+    "expected": {
+      "automatic_reload_trait": false,
+      "cannot_reload_trait": true,
+      "expires": "battle_end"
+    }
+  },
+  {
+    "rule": "m.card_pit_under_unit",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "pit_remains": true,
+      "move_to_safety": false,
+      "activation_continues": false,
+      "casualty": true
+    }
+  },
+  {
+    "rule": "m.card_pit_under_unit",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "pit_remains": true,
+      "move_to_safety": true,
+      "activation_continues": true,
+      "casualty": false
+    }
+  },
+  {
+    "rule": "m.card_seal_access",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "walled": true,
+      "closed": true
+    },
+    "expected": {
+      "prevent_all_opening_until_round_end": true
+    }
+  },
+  {
+    "rule": "m.card_doorway_test",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "walled": true,
+      "opponent_operating": true
+    },
+    "expected": {
+      "resolve_closure_hit_test": true
+    }
+  },
+  {
+    "rule": "m.card_automatic_morale",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "before_final_phase_check": true
+    },
+    "expected": {
+      "auto_pass_side_morale": true
+    }
+  },
+  {
+    "rule": "m.card_exhausted_activation",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "ready_count": 0
+    },
+    "expected": {
+      "grant_activation": true,
+      "suppress_at_action_end": true
+    }
+  },
+  {
+    "rule": "m.card_shadow_penalty",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "face": 2,
+      "nominated": [
+        "g",
+        "h"
+      ]
+    },
+    "expected": {
+      "targets": [
+        "g",
+        "h"
+      ],
+      "movement_delta": -1,
+      "ranged_target_number_delta": 1,
+      "expires": "round_end"
+    }
+  },
+  {
+    "rule": "m.card_distract",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "resolve": 7,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "actions_cap": 1
+    }
+  },
+  {
+    "rule": "m.card_distract",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "resolve": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "actions_cap": null
+    }
+  },
+  {
+    "rule": "m.card_free_move",
+    "pages": [
+      420
+    ],
+    "inputs": {},
+    "expected": {
+      "free_moves": 1,
+      "normal_actions_spent": 0
+    }
+  },
+  {
+    "rule": "m.card_paired_shots",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "first_item": "g",
+      "second_item": "h",
+      "same_target": true
+    },
+    "expected": {
+      "full_attack_order": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_double_then_move",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "item_class": "sidearm",
+      "same_item": true,
+      "shots_resolved": 2,
+      "face": 3
+    },
+    "expected": {
+      "maximum_shoot_actions": 2,
+      "move_max_after_shots": 3
+    }
+  },
+  {
+    "rule": "m.card_close_ducts",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "walled": true
+    },
+    "expected": {
+      "omit_all_ducts_until_round_end": true
+    }
+  },
+  {
+    "rule": "m.card_escape_reactions",
+    "pages": [
+      420
+    ],
+    "inputs": {},
+    "expected": {
+      "offer_immediate_retreat": true,
+      "test_reflex": false,
+      "enemy_reactions": false
+    }
+  },
+  {
+    "rule": "m.card_casualty_aura",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "opposing": true,
+      "gap": 8
+    },
+    "expected": {
+      "local_panic_modifier": -2
+    }
+  },
+  {
+    "rule": "m.card_casualty_aura",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "opposing": true,
+      "gap": 8.1
+    },
+    "expected": {
+      "local_panic_modifier": 0
+    }
+  },
+  {
+    "rule": "m.card_disciplined_supply",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "supply_symbol": true,
+      "hit": false
+    },
+    "expected": {
+      "trigger_supply_check": false
+    }
+  },
+  {
+    "rule": "m.card_disciplined_supply",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "supply_symbol": false,
+      "hit": true
+    },
+    "expected": {
+      "trigger_supply_check": false
+    }
+  },
+  {
+    "rule": "m.card_disciplined_supply",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "supply_symbol": true,
+      "hit": true
+    },
+    "expected": {
+      "trigger_supply_check": true
+    }
+  },
+  {
+    "rule": "m.card_initial_moves",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "chosen": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "offer_immediate_free_move_to": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "stage": "place",
+      "kind": "area_impact",
+      "unused": true,
+      "upright_free": true,
+      "gap": 1,
+      "face": 6
+    },
+    "expected": {
+      "place_marker": "area_impact",
+      "optional_move_max": 6,
+      "actions_spent": 2
+    }
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_impact",
+      "unused": true,
+      "face": 1
+    },
+    "expected": {
+      "carrier_position": "trigger",
+      "profile": "area_impact"
+    }
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_impact",
+      "unused": true,
+      "face": 2
+    },
+    "expected": {
+      "carrier_position": "place_marker",
+      "profile": "area_impact"
+    }
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "pages": [
+      420
+    ],
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_impact",
+      "unused": true,
+      "face": 4
+    },
+    "expected": {
+      "carrier_position": "discard",
+      "profile": "area_impact"
+    }
+  },
+  {
+    "rule": "m.card_empty_weapon",
+    "inputs": {
+      "opposing": true,
+      "ranged_attack_completed": false
+    },
+    "expected": {
+      "deplete_used_item": false
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_readiness_transfer",
+    "inputs": {
+      "donor_ready": true,
+      "recipient_activated": true,
+      "distinct": true,
+      "own_activation_opportunity": false
+    },
+    "expected": {
+      "transfer": false,
+      "replaces_activation": false
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.attachment_cover_optic"
+      ]
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.equipment_low_light_goggles"
+      ]
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.attachment_range_substitute"
+      ]
+    },
+    "expected": {
+      "hit_modifier": -2
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": true,
+      "carried": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": true,
+      "battle_start_after_deployment": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_impact",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_impact",
+      "attack_profile": "m.profile_catalogue_marker_displacement"
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_thermal",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_thermal",
+      "attack_profile": "m.profile_catalogue_marker_short_property"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_gas",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_gas",
+      "attack_profile": "m.profile_catalogue_marker_gas"
+    },
+    "pages": [
+      430
+    ]
+  }
+]

@@ -1,0 +1,249 @@
+{
+  "map_audit": {
+    "banks": {
+      "tier_fit": 9,
+      "tier_calibration": 6,
+      "regular_calibration": 24,
+      "prior_teacher_fit": 3,
+      "tier_confirmation": 24,
+      "regular_confirmation": 48,
+      "demo": 1
+    },
+    "views": {
+      "geometry": {
+        "distinct_study_maps": 24,
+        "matches_by_bank": {
+          "tier_fit": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "tier_calibration": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "regular_calibration": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "prior_teacher_fit": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "tier_confirmation": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "regular_confirmation": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "demo": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          }
+        }
+      },
+      "policy": {
+        "distinct_study_maps": 24,
+        "matches_by_bank": {
+          "tier_fit": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "tier_calibration": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "regular_calibration": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "prior_teacher_fit": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "tier_confirmation": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "regular_confirmation": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "demo": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          }
+        }
+      },
+      "typed_movement": {
+        "distinct_study_maps": 22,
+        "matches_by_bank": {
+          "tier_fit": {
+            "pairs": 2,
+            "left_maps": 2,
+            "right_maps": 2
+          },
+          "tier_calibration": {
+            "pairs": 1,
+            "left_maps": 1,
+            "right_maps": 1
+          },
+          "regular_calibration": {
+            "pairs": 4,
+            "left_maps": 3,
+            "right_maps": 4
+          },
+          "prior_teacher_fit": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          },
+          "tier_confirmation": {
+            "pairs": 4,
+            "left_maps": 3,
+            "right_maps": 4
+          },
+          "regular_confirmation": {
+            "pairs": 6,
+            "left_maps": 6,
+            "right_maps": 6
+          },
+          "demo": {
+            "pairs": 0,
+            "left_maps": 0,
+            "right_maps": 0
+          }
+        }
+      }
+    }
+  },
+  "first_vertical_by_reference_seat": {
+    "rookie": [
+      {
+        "ladder": 283,
+        "stairs": 189,
+        "none": 40
+      },
+      {
+        "ladder": 277,
+        "stairs": 193,
+        "none": 42
+      }
+    ],
+    "lower_midpoint": [
+      {
+        "stairs": 197,
+        "ladder": 260,
+        "none": 55
+      },
+      {
+        "stairs": 223,
+        "none": 35,
+        "ladder": 254
+      }
+    ],
+    "regular": [
+      {
+        "ladder": 266,
+        "none": 60,
+        "stairs": 186
+      },
+      {
+        "ladder": 231,
+        "none": 46,
+        "stairs": 235
+      }
+    ],
+    "upper_midpoint": [
+      {
+        "none": 85,
+        "ladder": 261,
+        "stairs": 166
+      },
+      {
+        "stairs": 272,
+        "ladder": 189,
+        "none": 51
+      }
+    ],
+    "veteran": [
+      {
+        "ladder": 271,
+        "stairs": 145,
+        "none": 96
+      },
+      {
+        "stairs": 279,
+        "ladder": 189,
+        "none": 44
+      }
+    ]
+  },
+  "paired_route_changes_by_reference_seat": {
+    "rookie/lower_midpoint": [
+      184,
+      154
+    ],
+    "lower_midpoint/regular": [
+      192,
+      178
+    ],
+    "regular/upper_midpoint": [
+      248,
+      235
+    ],
+    "upper_midpoint/veteran": [
+      231,
+      199
+    ]
+  },
+  "matched_example": {
+    "seed": 876430005,
+    "reference_side": 0,
+    "decision": 2,
+    "policies": {
+      "regular": {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "perch"
+        },
+        "event": "B1 moves to East platform via stairs.",
+        "route": "stairs",
+        "action_probabilities": {
+          "regular": 0.2161747849124692,
+          "upper_midpoint": 0.19352018478769467
+        }
+      },
+      "upper_midpoint": {
+        "action": {
+          "fighter": 2,
+          "kind": "move",
+          "target": "east"
+        },
+        "event": "B1 moves to East barricade via walk.",
+        "route": "walk",
+        "action_probabilities": {
+          "regular": 0.36247438740209265,
+          "upper_midpoint": 0.5887191954640265
+        }
+      }
+    }
+  },
+  "series_identity": "478857c6e48a60d7e8d8538d4aad986eed58e17abc1f190854c1d9baebf073cd"
+}

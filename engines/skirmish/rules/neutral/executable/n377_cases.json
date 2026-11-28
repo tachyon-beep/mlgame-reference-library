@@ -1,0 +1,1305 @@
+[
+  {
+    "rule": "m.guided_roles",
+    "inputs": {
+      "qualifying_sides": [
+        false,
+        true
+      ],
+      "mode": "campaign",
+      "chooser": 0,
+      "roll_pairs": null,
+      "chosen_role": null
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_roles",
+    "inputs": {
+      "qualifying_sides": [
+        true,
+        false
+      ],
+      "mode": "standalone",
+      "chooser": null,
+      "roll_pairs": null,
+      "chosen_role": null
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_roles",
+    "inputs": {
+      "qualifying_sides": [
+        true,
+        true
+      ],
+      "mode": "campaign",
+      "chooser": 1,
+      "roll_pairs": null,
+      "chosen_role": null
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_roles",
+    "inputs": {
+      "qualifying_sides": [
+        false,
+        false
+      ],
+      "mode": "standalone",
+      "chooser": null,
+      "roll_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 2
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_setup",
+    "inputs": {
+      "board": "walled",
+      "shuffled": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "crew_dice": [
+        1,
+        3
+      ],
+      "crew_values": [
+        130,
+        330
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "reserves": [
+        [
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "f"
+        ]
+      ],
+      "placement": "m.tile_deploy",
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_setup",
+    "inputs": {
+      "board": "open",
+      "shuffled": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "crew_dice": [
+        1,
+        3
+      ],
+      "crew_values": [
+        130,
+        330
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "reserves": [
+        [
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "f"
+        ]
+      ],
+      "placement": "m.deploy_halves",
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_setup",
+    "inputs": {
+      "board": "open",
+      "shuffled": [
+        [],
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "crew_dice": [
+        1,
+        1
+      ],
+      "crew_values": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "unresolved": "undersized_eligible_crew",
+      "requested": [
+        3,
+        3
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_placement",
+    "inputs": {
+      "already_placed": 0,
+      "side": 0,
+      "nearest_edge": 8
+    },
+    "expected": {
+      "acting_side": 0,
+      "permitted": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_placement",
+    "inputs": {
+      "already_placed": 0,
+      "side": 0,
+      "nearest_edge": 8.01
+    },
+    "expected": {
+      "acting_side": 0,
+      "permitted": true
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_placement",
+    "inputs": {
+      "already_placed": 11,
+      "side": 0,
+      "nearest_edge": 9
+    },
+    "expected": {
+      "acting_side": 1,
+      "permitted": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_placement",
+    "inputs": {
+      "already_placed": 11,
+      "side": 1,
+      "nearest_edge": 9
+    },
+    "expected": {
+      "acting_side": 1,
+      "permitted": true
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_placement",
+    "inputs": {
+      "already_placed": 12,
+      "side": 0,
+      "nearest_edge": 9
+    },
+    "expected": {
+      "complete": true
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "contact_hit",
+      "attacking_side": true,
+      "face": 3,
+      "retreat_die": null,
+      "award_scope": null
+    },
+    "expected": {
+      "removed": true,
+      "attacker_points": 1
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "contact_hit",
+      "attacking_side": false,
+      "face": 6,
+      "retreat_die": null,
+      "award_scope": null
+    },
+    "expected": {
+      "removed": true,
+      "attacker_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "contact_hit",
+      "attacking_side": true,
+      "face": 2,
+      "retreat_die": 6,
+      "award_scope": null
+    },
+    "expected": {
+      "removed": false,
+      "away_from_origin_in": 6,
+      "attacker_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "area_touch",
+      "attacking_side": true,
+      "face": 4,
+      "retreat_die": null,
+      "award_scope": null
+    },
+    "expected": {
+      "removed": false,
+      "away_from_origin_in": 0,
+      "attacker_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "template_touch",
+      "attacking_side": true,
+      "face": 5,
+      "retreat_die": null,
+      "award_scope": null
+    },
+    "expected": {
+      "removed": true,
+      "unresolved": "noncontact_removal_credit",
+      "possible_attacker_points": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "ranged_hit",
+      "attacking_side": true,
+      "face": 5,
+      "retreat_die": null,
+      "award_scope": "all_listed_events"
+    },
+    "expected": {
+      "removed": true,
+      "attacker_points": 1
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_impact",
+    "inputs": {
+      "event": "ranged_hit",
+      "attacking_side": true,
+      "face": 6,
+      "retreat_die": null,
+      "award_scope": "contact_only"
+    },
+    "expected": {
+      "removed": true,
+      "attacker_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_drift",
+    "inputs": {
+      "final_phase": true,
+      "nearest_defender": 2,
+      "direction": null,
+      "dice": null,
+      "impassable_contact_at": null,
+      "fighter_boundary_at": null
+    },
+    "expected": {
+      "moves": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_drift",
+    "inputs": {
+      "final_phase": false,
+      "nearest_defender": null,
+      "direction": null,
+      "dice": null,
+      "impassable_contact_at": null,
+      "fighter_boundary_at": null
+    },
+    "expected": {
+      "moves": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_drift",
+    "inputs": {
+      "final_phase": true,
+      "nearest_defender": 2.01,
+      "direction": "north",
+      "dice": [
+        2,
+        4
+      ],
+      "impassable_contact_at": 5,
+      "fighter_boundary_at": 3
+    },
+    "expected": {
+      "moves": true,
+      "direction": "north",
+      "inches": 3
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_drift",
+    "inputs": {
+      "final_phase": true,
+      "nearest_defender": null,
+      "direction": "west",
+      "dice": [
+        2,
+        5
+      ],
+      "impassable_contact_at": null,
+      "fighter_boundary_at": null
+    },
+    "expected": {
+      "moves": true,
+      "direction": "west",
+      "inches": 7
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 0,
+      "action_available": true,
+      "command": 7,
+      "check_dice": null,
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 1,
+      "action_available": false,
+      "command": 7,
+      "check_dice": null,
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": null
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 1,
+      "action_available": true,
+      "command": 7,
+      "check_dice": [
+        2,
+        4
+      ],
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": null
+    },
+    "expected": {
+      "permitted": true,
+      "passed": false,
+      "slots_spent": 1
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 1,
+      "action_available": true,
+      "command": 7,
+      "check_dice": [
+        4,
+        3
+      ],
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": null
+    },
+    "expected": {
+      "permitted": true,
+      "passed": true,
+      "slots_spent": 1,
+      "require_distances_for": [
+        "m",
+        "n"
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 1,
+      "action_available": true,
+      "command": 7,
+      "check_dice": [
+        4,
+        3
+      ],
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "passed": true,
+      "slots_spent": 1,
+      "toward_actor_rolls_in": {
+        "m": 7,
+        "n": 7
+      }
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_action",
+    "inputs": {
+      "side": 1,
+      "action_available": true,
+      "command": 7,
+      "check_dice": [
+        5,
+        4
+      ],
+      "distances": {
+        "m": 8,
+        "n": 1,
+        "p": 8.01,
+        "q": null
+      },
+      "movement_dice": {
+        "m": [
+          1,
+          2
+        ],
+        "n": [
+          4,
+          6
+        ]
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "passed": true,
+      "slots_spent": 1,
+      "toward_actor_rolls_in": {
+        "m": 3,
+        "n": 10
+      }
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_extraction",
+    "inputs": {
+      "final_phase": true,
+      "in_defending_zone": true,
+      "nearest_defender": 2,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "removed_to_safety": true,
+      "defender_points": 2
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_extraction",
+    "inputs": {
+      "final_phase": true,
+      "in_defending_zone": true,
+      "nearest_defender": 2,
+      "elect": false
+    },
+    "expected": {
+      "eligible": true,
+      "removed_to_safety": false,
+      "defender_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_extraction",
+    "inputs": {
+      "final_phase": true,
+      "in_defending_zone": false,
+      "nearest_defender": 0,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_to_safety": false,
+      "defender_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_extraction",
+    "inputs": {
+      "final_phase": true,
+      "in_defending_zone": true,
+      "nearest_defender": null,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_to_safety": false,
+      "defender_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_extraction",
+    "inputs": {
+      "final_phase": false,
+      "in_defending_zone": true,
+      "nearest_defender": 1,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_to_safety": false,
+      "defender_points": 0
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_reserves",
+    "inputs": {
+      "round_number": 1,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    "expected": {
+      "arriving": [
+        [],
+        []
+      ],
+      "reserve_decks": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_reserves",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": false,
+      "shuffled_reserves": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    "expected": {
+      "arriving": [
+        [],
+        []
+      ],
+      "reserve_decks": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_reserves",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserves": [
+        [
+          "a"
+        ],
+        []
+      ],
+      "placement_dice": [
+        2,
+        null
+      ]
+    },
+    "expected": {
+      "by_side": [
+        {
+          "entering": [
+            "a"
+          ],
+          "reserve_deck": [],
+          "placer": "opponent",
+          "placement_legal": null
+        },
+        {
+          "entering": [],
+          "reserve_deck": [],
+          "placer": null,
+          "placement_legal": null
+        }
+      ]
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_end",
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "remaining_markers": 1,
+      "credited_removals": 3,
+      "extractions": 2,
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_end",
+    "inputs": {
+      "present": [
+        2,
+        2
+      ],
+      "remaining_markers": 0,
+      "credited_removals": 1,
+      "extractions": 2,
+      "series_campaign": false,
+      "advantaged": []
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        1,
+        4
+      ],
+      "winner": 1
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_end",
+    "inputs": {
+      "present": [
+        0,
+        2
+      ],
+      "remaining_markers": 3,
+      "credited_removals": 4,
+      "extractions": 2,
+      "series_campaign": false,
+      "advantaged": []
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        4,
+        4
+      ],
+      "winner": null
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_end",
+    "inputs": {
+      "present": [
+        2,
+        0
+      ],
+      "remaining_markers": 3,
+      "credited_removals": 4,
+      "extractions": 2,
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        4,
+        4
+      ],
+      "winner": 1
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_end",
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "remaining_markers": 0,
+      "credited_removals": 0,
+      "extractions": 0,
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        0,
+        0
+      ],
+      "unresolved": "both_sides_share_advantage"
+    },
+    "pages": [
+      378
+    ]
+  },
+  {
+    "rule": "m.guided_resources",
+    "inputs": {
+      "mode": "ordinary",
+      "credited_removals": 2,
+      "extractions": 1,
+      "opposing_casualties": [
+        3,
+        4
+      ],
+      "winner": 1,
+      "elect_salvage": false,
+      "payment_dice": [
+        [
+          1,
+          3
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        40,
+        60
+      ],
+      "rations": [
+        0,
+        0
+      ],
+      "salvage": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      325,
+      329,
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_resources",
+    "inputs": {
+      "mode": "series_early",
+      "credited_removals": 2,
+      "extractions": 1,
+      "opposing_casualties": [
+        3,
+        4
+      ],
+      "winner": 0,
+      "elect_salvage": false,
+      "payment_dice": [
+        [
+          3,
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        60,
+        10
+      ],
+      "rations": [
+        0,
+        0
+      ],
+      "salvage": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      325,
+      329,
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_resources",
+    "inputs": {
+      "mode": "series_late",
+      "credited_removals": 2,
+      "extractions": 1,
+      "opposing_casualties": [
+        3,
+        4
+      ],
+      "winner": 1,
+      "elect_salvage": true,
+      "payment_dice": null
+    },
+    "expected": {
+      "currency": [
+        0,
+        0
+      ],
+      "rations": [
+        5,
+        4
+      ],
+      "salvage": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      325,
+      329,
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_resources",
+    "inputs": {
+      "mode": "series_late",
+      "credited_removals": 2,
+      "extractions": 1,
+      "opposing_casualties": [
+        3,
+        4
+      ],
+      "winner": 0,
+      "elect_salvage": true,
+      "payment_dice": null
+    },
+    "expected": {
+      "currency": [
+        0,
+        0
+      ],
+      "rations": [
+        5,
+        4
+      ],
+      "salvage": [
+        1,
+        1
+      ]
+    },
+    "pages": [
+      325,
+      329,
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_resources",
+    "inputs": {
+      "mode": "series_late",
+      "credited_removals": 2,
+      "extractions": 1,
+      "opposing_casualties": [
+        3,
+        4
+      ],
+      "winner": null,
+      "elect_salvage": false,
+      "payment_dice": null
+    },
+    "expected": {
+      "currency": [
+        0,
+        0
+      ],
+      "rations": [
+        5,
+        4
+      ],
+      "salvage": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      325,
+      329,
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_experience",
+    "inputs": {
+      "participated": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      379
+    ]
+  },
+  {
+    "rule": "m.guided_experience",
+    "inputs": {
+      "participated": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      379
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": true,
+      "failed_morale": true,
+      "face": 2
+    },
+    "expected": {
+      "standing_delta": 1
+    },
+    "pages": [
+      379
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": false,
+      "failed_morale": true,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": -1
+    },
+    "pages": [
+      379
+    ]
+  },
+  {
+    "rule": "m.witness_standing",
+    "inputs": {
+      "won": false,
+      "failed_morale": false,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": 0
+    },
+    "pages": [
+      379
+    ]
+  }
+]

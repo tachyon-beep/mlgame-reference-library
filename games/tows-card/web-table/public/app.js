@@ -26,7 +26,9 @@
   let retry = 0;
   let fresh = new Set(), freshSeat = null, lastSeq = null; // what the other player changed in their latest action
   let dockOpen = store0("tows:dock") !== "0";
-  let guideOpen = store0("tows:guide") !== "0";
+  // The phase guide starts open on a free table and folded when rule checks run the steps (the panel says the same); a choice is remembered.
+  let guidePref = store0("tows:guide");
+  const guideIsOpen = () => (guidePref === null ? !G() : guidePref !== "0");
   function store0(k) { try { return localStorage.getItem(k); } catch { return null; } }
 
   const store = {
@@ -217,6 +219,7 @@
     if (selected && !P(selected)) selected = null;
     app.innerHTML = `<div class="layout"><div class="main">${topbar()}${state.meta.ended ? endedBanner() : ""}
       ${state.meta.phase === "Setup" ? setupPanel() : `
+      ${endingsSection()}
       ${G() ? guidedPanel() : tonightSection()}
       ${queueSection()}
       <section class="section"><h2>Live programs <span class="faint">${zoneArr("board").length} on the board · drop a listed program here to bring it in</span></h2>
@@ -234,6 +237,7 @@
       if (f.focus) { el.focus(); if (f.start != null && el.setSelectionRange) try { el.setSelectionRange(f.start, f.end); } catch {} }
     }
     renderedFor = selected;
+    signalTurn();
     window.scrollTo(0, scrollY);
     const fb = $(".side-body");
     if (fb && sideTab === "log" && atBottom) fb.scrollTop = fb.scrollHeight;
@@ -250,13 +254,15 @@
     const first = state.meta.cycle % 2 === 1 ? "World" : "Crew";
     const ph = state.meta.phase;
     const gb = GUIDE_BUTTON[ph];
-    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideOpen ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideOpen}">${guideOpen ? "Hide" : "What happens at " + PL(ph) + "?"}</button>${guideOpen ? `<p><b>${PL(ph)}.</b> ${esc(((G() && GUIDED_GUIDE[ph]) || PHASE_GUIDE[ph]).replace("{first}", first === "World" ? "The World" : "The crew"))}${G() ? "" : ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the RC1 Comprehensive Rulebook, which decides disputes.</p>` : ""}</div>` : "";
+    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideIsOpen() ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideIsOpen()}">${guideIsOpen() ? "Hide" : "What happens at " + PL(ph) + "?"}</button>${guideIsOpen() ? `<p><b>${PL(ph)}.</b> ${esc(((G() && GUIDED_GUIDE[ph]) || PHASE_GUIDE[ph]).replace("{first}", first === "World" ? "The World" : "The crew"))}${G() ? "" : ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the RC1 Comprehensive Rulebook, which decides disputes.</p>` : ""}</div>` : "";
     return `<div class="topbar">
       <span class="title">CH 47 · ${esc(state.roomId)}</span>
       <span class="tracker">Cycle <button class="small" data-act="cycle" data-d="-1" aria-label="Cycle down">−</button><b>${state.meta.cycle}</b><button class="small" data-act="cycle" data-d="1" aria-label="Cycle up">+</button></span>
       <span class="phasestrip" role="group" aria-label="Phase">${PHASES.map((p) => `<button data-act="phase" data-phase="${p}" aria-pressed="${ph === p}" title="Set the phase to ${PL(p)}">${icon(p.toLowerCase())}<span>${PL(p)}</span></button>`).join("")}</span>
       ${seated() && !G() ? `<button class="small" data-act="nextPhase" title="${ph === "Aftermath" ? "Start cycle " + (state.meta.cycle + 1) + " at Dawn" : "Move to " + PL(PHASES[PHASES.indexOf(ph) + 1] || "Dawn")}">${ph === "Aftermath" ? `Next cycle (${state.meta.cycle + 1}) →` : `Next: ${PL(PHASES[PHASES.indexOf(ph) + 1] || "Dawn")} →`}</button>` : ""}
+      ${seated() && whoActs().includes(me.seat) ? `<span class="your-move ${me.seat}" role="status">Your move</span>` : seated() && whoActs().length ? `<span class="soft">Waiting for ${whoActs().map((k) => k === "crew" ? "the crew" : "the World").join(" and ")}</span>` : ""}
       <span style="flex:1"></span>
+      ${seated() && G() ? `<button class="small" data-act="chime" aria-pressed="${chimeOn()}" title="Play a short chime when the table is waiting on you">${chimeOn() ? "Chime on" : "Chime off"}</button>` : ""}
       ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
       <details class="more"><summary>Bookkeeping</summary><div class="more-body">
@@ -380,7 +386,7 @@
       <div class="prog-head piece-handle" data-pid="${pid}" draggable="true" title="Drag to move this program, or click for its full panel"><h3>${esc(prog.name)}</h3>${dialTrack(prog, c.dial)}</div>
       ${freshTag(pid)}
       ${prog.size === "Prelude" ? `<div class="prog-meta"><span class="mono">${prog.id} · OPENER · ${esc(deskLine(prog))}</span><span>No points</span>${c.salvaging ? `<span class="live-word">SALVAGING</span>` : ""}</div><p class="panel-effect">${esc(prog.story)}</p><p class="faint" style="font-size:12px"><b>Head start if Secured:</b> ${esc(prog.prelude.headStart)}</p>` : `<div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>${esc(deskLine(prog))}</span><span>Secure <b>${prog.securePoints}</b></span><span title="Point tokens on the program: the World scores what is left on it when it airs">Airs <b>${Math.max(0, prog.worldPoints - (c.holdPaid ? 1 : 0))}</b>${c.holdPaid ? ` of ${prog.worldPoints}` : ""}</span><span>Ratings ${prog.hold ? "at " + prog.hold : "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${isFamiliar(prog, c.dial) ? `<span class="live-word" title="At and after ${prog.familiar} this program is Familiar: cards that say “At a Familiar program” apply here">FAMILIAR</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>`}
-      <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
+      <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${c.stage > i ? "" : routeHtml(p, prog, row, st)}</div>`).join("")}</div>
       ${c.stage >= 3 ? `<div class="prog-status"><b>Securing cleared.</b> ${state.rules ? "It departs at Sign-Off." : `<button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : "Secured"}</button>`}</div>` : row.final ? `<div class="prog-status"><span class="live-word">FINAL POSITION</span> It airs at Sign-Off unless the crew finishes it tonight.</div>` : ""}
       ${row.effect ? `<div class="panel-effect">${richText(row.effect)}</div>` : ""}
       <div class="prog-markers">${c.notes ? `<span class="badge">${icon("notes")}Notes ${c.notes}</span>` : ""}
@@ -394,7 +400,7 @@
     const arr = zoneArr(z);
     const lab = label ? `<div class="zone-label"><span>${esc(label === "power" ? "fixture" : label)}</span>${capN ? `<span class="cap ${arr.length > capN ? "over" : ""}">${arr.length}/${capN}</span>` : ""}</div>` : "";
     const hint = !arr.length && state.meta.phase === "Dusk" && /:visitors$/.test(z) ? '<span class="zone-hint">Dusk: 1 to 3 friends go here for tonight</span>' : "";
-    return `<div class="zone ${cls}" data-zone="${esc(z)}">${lab}${arr.map(pieceHtml).join("") || hint || (label ? "" : '<span class="faint" style="font-size:11px;padding:4px">empty</span>')}</div>`;
+    return `<div class="zone ${cls}${arr.length || hint ? "" : " empty"}" data-zone="${esc(z)}">${lab}${arr.map(pieceHtml).join("") || hint || (label ? "" : '<span class="faint" style="font-size:11px;padding:4px">empty</span>')}</div>`;
   }
   function pieceHtml(pid) {
     const p = P(pid);
@@ -424,7 +430,7 @@
   }
   function homeSection() {
     return `<section class="section"><h2>Crew home</h2><div class="row">
-      <div class="grow">${zoneHtml("home:friends", "", "Friends")}</div>
+      <div class="grow friends-col">${zoneHtml("home:friends", "", "Friends")}</div>
       <div class="grow">${zoneHtml("home:tools", "", "Tools")}</div>
       <div class="grow">${zoneHtml("home:helpers", "", "Waiting helpers", 3)}</div>
       <div class="grow">${zoneHtml("home:holdings", "", "Holdings", 4)}</div></div></section>`;
@@ -539,6 +545,7 @@
       <div class="fiction">${esc(d.story)}</div><div class="text"><b>Arrivals:</b> ${esc(d.arrivalsText || "none")}<br><b>Reward:</b> ${esc(d.reward)}</div>`;
     h += `<table><tr><th></th>${STAGES.map((s) => `<th>${s}</th>`).join("")}<th>Panel</th></tr>${d.positions.map((r, k) => `<tr class="${k === c.dial ? "cur" : ""}"><td>${r.pos}${r.tight ? "<br>tight" : ""}${r.final ? "<br>final" : ""}</td>${STAGES.map((s) => `<td>${r.stages[s].map((x) => `<span class="route ${r.tight && x.closedWhenTight ? "closed" : ""}"><span class="rl">${x.route}${x.hard ? icon("hard") : ""}${x.closedWhenTight ? icon("tight") : ""}</span><span class="clauses">${reqChips(x.req)}</span></span>`).join("")}</td>`).join("")}<td>${richText(r.effect)}</td></tr>`).join("")}</table>`;
     if (p.outcome) h += `<p><b>Outcome:</b> ${esc(p.outcome === "Concluded" ? "Aired" : p.outcome)} (cycle ${p.departedCycle})</p>`;
+    if (p.outcome) h += endingHtml(p);
     if (!live) return h;
     h += `<div class="ctl"><span class="lab">Dial</span><button class="small" data-act="dial" data-pid="${p.pid}" data-d="-1">◀ back</button><b class="mono">${d.positions[c.dial].pos}</b><button class="small" data-act="dial" data-pid="${p.pid}" data-d="1">forward + arrivals ▶</button><button class="small" data-act="dialNoArr" data-pid="${p.pid}">forward, no arrivals</button></div>
       <div class="ctl"><span class="lab">Stage</span>${STAGE_NAMES.map((s, k) => `<button class="small" data-act="set" data-pid="${p.pid}" data-key="stage" data-v="${k}" aria-pressed="${c.stage === k}">${s}</button>`).join("")}</div>
@@ -555,6 +562,55 @@
 
   // ---------- guided play: the rule-checked steps of each phase ----------
   const G = () => state.rules; // null on a free table
+  // Who the rules are waiting on right now, for the "your move" signal. Empty when either seat may act
+  // (Dawn and Sign-Off bookkeeping) or on a free table.
+  function whoActs() {
+    const r = G(); if (!r || !state.meta.phase || state.meta.ended) return [];
+    const ph = state.meta.phase, n = r.night;
+    if (ph === "Dawn" && isPrelude() && (state.meta.prelude?.placed ?? 2) < 2) return ["world"];
+    if (ph === "Day") return r.day?.turn ? [r.day.turn] : [];
+    if (ph === "Dusk") {
+      const over = ["crew", "world"].filter((k) => zoneArr(`hand:${k}`).length > 7 && !(r.dusk?.chosen || []).includes(k));
+      if (over.length) return over;
+      return n?.target || n?.declined ? [] : ["crew"];
+    }
+    if (ph === "Night" && n?.target) return n.attempt?.step === "intervene" ? ["world"] : ["crew"];
+    return [];
+  }
+  let lastMine = null;
+  const chimeOn = () => store.get("tows:chime") !== "off";
+  // Browsers (Safari and iOS especially) start Web Audio suspended until the player touches the page,
+  // so the audio context is created and resumed on the first tap or key press, never from a server message.
+  function audioCtx() {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    const ctx = audioCtx.ctx || (audioCtx.ctx = new C());
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  const unlockAudio = () => { try { audioCtx(); } catch {} };
+  document.addEventListener("pointerdown", unlockAudio, true);
+  document.addEventListener("keydown", unlockAudio, true);
+  // A chime from a server message plays only once audio is unlocked (else it would queue and sound late);
+  // the Chime button's own preview runs inside the tap, so it may start a context that is still resuming.
+  function chime(fromTap) {
+    try {
+      const ctx = audioCtx(); if (!ctx || (!fromTap && ctx.state !== "running")) return;
+      [660, 880].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.16;
+        o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.32);
+      });
+    } catch {}
+  }
+  // Tab title and chime: say when the table is waiting on you, so a remote player can look away.
+  function signalTurn() {
+    const seat = me?.seat === "crew" || me?.seat === "world" ? me.seat : null;
+    const mine = !!seat && whoActs().includes(seat);
+    document.title = `${mine ? "● Your move · " : ""}Channel 47 Table`;
+    if (mine && lastMine === false && chimeOn()) chime();
+    lastMine = mine;
+  }
   const seated2 = () => me.seat === "crew" || me.seat === "world";
   const gbtn = (label, action, cls = "") => `<button class="small ${cls}" data-act="g" data-g="${esc(JSON.stringify(action))}">${label}</button>`;
   const dlgBtn = (label, key, extra = {}, cls = "") => `<button class="small ${cls}" data-act="gd" data-gd="${esc(key)}" data-x="${esc(JSON.stringify(extra))}">${label}</button>`;
@@ -687,7 +743,7 @@
     const steps = ["Declare", "World intervention", "Crew Reply", "Allocate", "Check"];
     const idx = { intervene: 1, reply: 2, allocate: 3, check: 4 }[at.step];
     const what = at.kind === "stage" ? `${at.stage} route ${at.route}` : `the anchor on ${esc(nameOf(P(at.figure)))}`;
-    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· talked over: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
+    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· talked over: ${at.suppress.map((x) => x.pid === "*" ? `every ${x.cap}` : `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
       <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
     if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
     if (at.step === "reply") h += crew ? `<div class="actbar">${isPrelude() ? "" : dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
@@ -770,12 +826,12 @@
     if (key === "reply") {
       const n = state.rules?.night, fits = (p) => !n?.attempt || !replyWindowProblem(DATA.deckCards[p.ref]?.text, n.attempt, n, P(target));
       const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))].filter(fits).filter((p) => { const caps = clientCaps(p); return !Object.keys(caps).length || Object.keys(caps).some((c) => n?.attempt?.clauses.some((x) => x.cap === c)); });
-      return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
+      return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}<div id="g-auto"></div>
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
         ${sel("g-rf", "Friend it names (I'll Take the Phone, Tea Before the Bus)", pieceOpts((n?.party || []).map(P).filter(Boolean), "(none)"))}
         <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
-        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => { showText(d, "g-card", "g-ct"); $("#g-card", d).addEventListener("change", () => prefillReply(d)); prefillReply(d); } });
     }
     if (key === "allocate") return allocateDialog();
   }
@@ -830,6 +886,50 @@
       ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}${night ? cueReplyFields("Look In") : ""}`,
       (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t"), ...cueReplyValues(d) } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
   }
+  // Card effects: read the chosen source's printed text and pre-fill the form (public/effects.js). Players check it and confirm.
+  function effectCtx(p) {
+    const n = state.rules.night, at = n.attempt, prog = P(n.target);
+    const card = p.kind === "card" ? DATA.deckCards[p.ref] : null;
+    const kind = p.kind === "helper" ? "helper" : p.kind === "specialist" ? "specialist" : p.kind === "power" || card?.type === "Power" ? "power" : "plan";
+    const text = kind === "power" ? DATA.powers[p.ref]?.intervention : kind === "specialist" ? DATA.specialists[p.ref]?.effect : kind === "plan" ? card?.text : DATA.holdings[p.ref]?.helperText;
+    const hosted = Object.values(state.pieces).filter((q) => q && q.host === p.pid && q.kind === "card").map((q) => DATA.deckCards[q.ref]?.text || "");
+    const ins = [kind === "helper" ? text : "", ...hosted].map((x) => +((String(x).match(/Insistent (\d)/) || [])[1] || 0));
+    const restrict = kind === "helper" ? ((String(text).match(/can raise only (\w+) or (\w+)/) || []).slice(1)) : [];
+    const who = (pid) => { const q = P(pid); return q ? { pid, name: nameOf(q), caps: clientCaps(q), leader: pid === at.leader, fatigue: !!q.counters?.fatigue, effort: q.counters?.effort || 0, calledAway: !!q.counters?.stun } : null; };
+    return { kind, text, insistent: Math.max(0, ...ins), restrict, at: { kind: at.kind, stage: at.stage, clauses: at.clauses }, familiar: isFamiliar(DATA.programmes[prog.ref], prog.counters.dial),
+      fromPrep: p.zone === `p:${n.target}:plans`, party: n.party.map(who).filter(Boolean), kit: n.kit.filter((pid) => !P(pid)?.counters?.used).map(who).filter(Boolean) };
+  }
+  const setVal = (d, id, v) => { const el = $(`#${id}`, d); if (el) { if (el.type === "checkbox") el.checked = !!v; else el.value = v ?? ""; } };
+  function effectNote(d, notes, manual, filled) {
+    const box = $("#g-auto", d); if (!box) return;
+    box.innerHTML = filled || notes.length || manual.length ? `<p class="auto-note">${filled ? "<b>Filled in from the card.</b> Check it, then Do it. " : ""}${notes.map(esc).join("; ")}${notes.length ? ". " : ""}${manual.map((x) => `<b>${esc(x)}</b>`).join(" ")}</p>` : "";
+  }
+  function prefillIntervention(d) {
+    const p = P(val(d, "g-src"));
+    d._extraSuppress = [];
+    for (const i of [0, 1]) { setVal(d, `g-op${i}`, ""); setVal(d, `g-by${i}`, "1"); }
+    ["g-prevent", "g-negate"].forEach((id) => setVal(d, id, false)); setVal(d, "g-sup", ""); setVal(d, "g-block", "");
+    if (!p || p.hidden || !window.TOWSEffects) return effectNote(d, [], [], false);
+    const e = TOWSEffects.intervention(effectCtx(p));
+    e.changes.slice(0, 2).forEach((c, i) => { setVal(d, `g-op${i}`, c.op); setVal(d, `g-cap${i}`, c.cap); setVal(d, `g-by${i}`, String(Math.min(2, c.by))); });
+    setVal(d, "g-prevent", e.prevent); setVal(d, "g-negate", e.negate);
+    // A named source goes in the form; "every Signal" (W10) and further capabilities ride along unseen.
+    const named = e.suppress.filter((x) => x.pid !== "*");
+    if (named[0]) { setVal(d, "g-sup", named[0].pid); setVal(d, "g-supcap", named[0].cap); }
+    d._extraSuppress = [...named.slice(1), ...e.suppress.filter((x) => x.pid === "*")];
+    if (named.length > 1) e.notes.push(`talks over ${named.length} contributions`);
+    if (e.blockAssist) setVal(d, "g-block", e.blockAssist);
+    effectNote(d, e.notes, e.manual, e.changes.length || e.prevent || e.negate || e.suppress.length || e.blockAssist);
+  }
+  function prefillReply(d) {
+    const p = P(val(d, "g-card"));
+    if (!p || !window.TOWSEffects || !state.rules?.night?.attempt) return effectNote(d, [], [], false);
+    const n = state.rules.night;
+    const party = n.party.map((pid) => { const q = P(pid); return q && { pid, name: nameOf(q), leader: pid === n.attempt.leader, fatigue: !!q.counters?.fatigue }; }).filter(Boolean);
+    const e = TOWSEffects.reply({ text: DATA.deckCards[p.ref]?.text, party });
+    setVal(d, "g-contrib", e.contribution); setVal(d, "g-cancel", e.cancel); setVal(d, "g-rf", e.friend || "");
+    effectNote(d, e.notes, e.manual, e.contribution || e.cancel || e.friend);
+  }
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
     const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used && (n.attempt?.kind === "stage" || !["specialist", "helper"].includes(q.kind)));
@@ -837,7 +937,7 @@
     const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world" && !q.hidden && planFits(q));
     const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)) && planFits(p));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);
-    return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
+    return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}<div id="g-auto"></div>
       ${sel("g-mode", "Fixture payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
       ${changeRows()}
       <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Cut Off after allocation</label>
@@ -846,9 +946,12 @@
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
       (d) => {
         const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
-        if (val(d, "g-sup")) a.suppress = [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }];
+        // Prefilled extras follow the visible choice: "every X" always, a named item's other capabilities only while it stays chosen.
+        const supPid = val(d, "g-sup");
+        const sup = [...(supPid ? [{ pid: supPid, cap: val(d, "g-supcap") }] : []), ...(d._extraSuppress || []).filter((x) => x.pid === "*" || (x.pid === supPid && x.cap !== val(d, "g-supcap")))];
+        if (sup.length) a.suppress = sup;
         return withPrice(d, a);
-      }, { wire: (d) => showText(d, "g-src", "g-st") });
+      }, { wire: (d) => { showText(d, "g-src", "g-st"); $("#g-src", d).addEventListener("change", () => prefillIntervention(d)); prefillIntervention(d); } });
   }
   function allocateDialog() {
     const n = state.rules.night, at = n.attempt;
@@ -878,7 +981,7 @@
         const fill = (srcId, capId) => { const p = P(val(d, srcId)); $(`#${capId}`, d).innerHTML = p ? capOpts(onRoute(clientCaps(p))) : ""; };
         const preview = () => {
           const tot = {};
-          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = (clientCaps(p)[capName] || 0) + bonus; if (at.suppress?.some((x) => x.pid === pid && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v; };
+          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = (clientCaps(p)[capName] || 0) + bonus; if (at.suppress?.some((x) => (x.pid === pid || x.pid === "*") && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v; };
           const b = val(d, "g-boost") || "";
           add(leader.pid, val(d, "g-lc"), b.endsWith(":leader") ? 1 : 0);
           add(val(d, "g-as"), val(d, "g-ac"), b.endsWith(":assistant") ? 1 : 0);
@@ -981,6 +1084,28 @@
     document.body.appendChild(dlg);
     dlg.addEventListener("close", () => { if (dlg.returnValue === "ok") send({ type: "endGame", winner: $("#en-w", dlg).value, reason: $("#en-r", dlg).value }); dlg.remove(); });
     dlg.showModal();
+  }
+  // A program's ending from the book, shown to both seats when it departs Secured, Salvaged or aired.
+  const OUTCOME_ENDING = { Secured: "Secure", Salvaged: "Salvage", Concluded: "Airs" };
+  function endingHtml(p) {
+    const k = OUTCOME_ENDING[p.outcome], list = k && DATA.yearsLater?.endings?.[p.ref]?.[k];
+    if (!list?.length) return "";
+    const prose = (t) => esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return list.map((x) => `<p class="yl-text">${x.label ? `<b class="faint" style="font-family:Atkinson,system-ui;font-size:12px">${esc(x.label)}.</b> ` : ""}${prose(x.text)}</p>`).join("") + (list.length > 1 ? `<p class="faint" style="font-size:12px">Read the one that fits what was conceded.</p>` : "");
+  }
+  const seenKey = () => `tows:${roomId}:${state.gameId}:endings`;
+  function seenEndings() {
+    let v = null; try { v = JSON.parse(store.get(seenKey()) || "null"); } catch {}
+    if (!Array.isArray(v)) { v = zoneArr("resolved").filter((pid) => P(pid)?.outcome); store.set(seenKey(), JSON.stringify(v)); } // joining late: start from now
+    return v;
+  }
+  function endingsSection() {
+    if (!DATA.yearsLater?.endings || state.meta.phase === "Setup") return "";
+    const seen = seenEndings();
+    const fresh = zoneArr("resolved").map(P).filter((p) => p && /^P\d\d$/.test(p.ref || "") && OUTCOME_ENDING[p.outcome] && !seen.includes(p.pid)).reverse();
+    if (!fresh.length) return "";
+    const word = { Secured: "Secured", Salvaged: "Salvaged", Concluded: "Aired" };
+    return `<section class="section endings">${fresh.map((p) => `<div class="ending-card ${p.outcome === "Concluded" ? "world" : "crew"}"><div class="yl-head"><b><span class="mono">${p.ref}</span> ${esc(DATA.programmes[p.ref].name)} · ${word[p.outcome]}</b><button class="small" data-act="seenEnding" data-pid="${p.pid}">Done reading</button></div>${endingHtml(p)}</div>`).join("")}</section>`;
   }
   // After the final score: the rulebook's prompts, then the Years later reading dealt from what this match did.
   // The table picks the lines (programs that aired, in the order they aired; the win section), so nobody adds anything up.
@@ -1137,11 +1262,13 @@
       case "runAftermath": return send({ type: "aftermath", sacrifice: [...document.querySelectorAll(".bump:checked")].map((i) => i.value) });
       case "rulesToggle": return confirmSend(G() ? "Turn rule checks off? The table becomes a free sandbox again." : "Turn rule checks on? The table will refuse moves that break a rule (you can still force one).", { type: "setRules", mode: G() ? "free" : "guided" });
       case "feedfilter": feedFilter = t.dataset.v; return render();
-      case "guide": guideOpen = !guideOpen; store.set("tows:guide", guideOpen ? "1" : "0"); return render();
+      case "guide": guidePref = guideIsOpen() ? "0" : "1"; store.set("tows:guide", guidePref); return render();
       case "dock": dockOpen = !dockOpen; store.set("tows:dock", dockOpen ? "1" : "0"); return render();
       case "end": return endDialog();
       case "survey": return surveyDialog();
       case "yearsLater": return yearsLaterDialog();
+      case "seenEnding": { const v = seenEndings(); v.push(t.dataset.pid); store.set(seenKey(), JSON.stringify(v)); return render(); }
+      case "chime": { store.set("tows:chime", chimeOn() ? "off" : "on"); if (chimeOn()) chime(true); return render(); }
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
       case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, bumpBooksFinale: !!$("#bumpfinale")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }

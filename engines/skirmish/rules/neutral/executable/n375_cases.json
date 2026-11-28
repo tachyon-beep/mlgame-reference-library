@@ -1,0 +1,1265 @@
+[
+  {
+    "rule": "m.quarter_search_setup",
+    "inputs": {
+      "board": "tile",
+      "area_ids": [
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "chosen": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "shuffled_defenders": [
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r"
+      ],
+      "defender_d3": 1,
+      "crew_values": [
+        400,
+        499
+      ]
+    },
+    "expected": {
+      "roles": "m.cross_ambush_roles",
+      "board_and_deployment": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "crews": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o"
+        ]
+      ],
+      "defender_reserve": [
+        "p",
+        "q",
+        "r"
+      ],
+      "objectives": {
+        "w": "hidden",
+        "x": "hidden",
+        "y": "hidden",
+        "z": "hidden"
+      },
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          0,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_setup",
+    "inputs": {
+      "board": "open",
+      "area_ids": [
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "chosen": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "shuffled_defenders": [
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r"
+      ],
+      "defender_d3": 3,
+      "crew_values": [
+        400,
+        610
+      ]
+    },
+    "expected": {
+      "roles": "m.cross_ambush_roles",
+      "board_and_deployment": [
+        "m.terrain_open_board",
+        "m.deploy_halves"
+      ],
+      "crews": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q"
+        ]
+      ],
+      "defender_reserve": [
+        "r"
+      ],
+      "objectives": {
+        "w": "hidden",
+        "x": "hidden",
+        "y": "hidden",
+        "z": "hidden"
+      },
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          2,
+          0
+        ],
+        "chosen_pool": "eligible"
+      }
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": true,
+      "unit_posture": "t.upright_free",
+      "occupies_declared_area": true,
+      "closest_edge_inches": 6.1,
+      "elects": true
+    },
+    "expected": {
+      "eligible": true,
+      "committed": true,
+      "remove_ready": true,
+      "cannot_activate_this_round": true
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": true,
+      "unit_posture": "t.upright_free",
+      "occupies_declared_area": true,
+      "closest_edge_inches": 6,
+      "elects": true
+    },
+    "expected": {
+      "eligible": false,
+      "committed": false,
+      "remove_ready": false,
+      "cannot_activate_this_round": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": true,
+      "unit_posture": "t.upright_engaged",
+      "occupies_declared_area": true,
+      "closest_edge_inches": 6.1,
+      "elects": true
+    },
+    "expected": {
+      "eligible": false,
+      "committed": false,
+      "remove_ready": false,
+      "cannot_activate_this_round": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": true,
+      "unit_posture": "t.upright_free",
+      "occupies_declared_area": false,
+      "closest_edge_inches": 6.1,
+      "elects": true
+    },
+    "expected": {
+      "eligible": false,
+      "committed": false,
+      "remove_ready": false,
+      "cannot_activate_this_round": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": false,
+      "unit_posture": "t.upright_free",
+      "occupies_declared_area": true,
+      "closest_edge_inches": 6.1,
+      "elects": true
+    },
+    "expected": {
+      "eligible": false,
+      "committed": false,
+      "remove_ready": false,
+      "cannot_activate_this_round": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_declare",
+    "inputs": {
+      "round_start": true,
+      "unit_posture": "t.upright_free",
+      "occupies_declared_area": true,
+      "closest_edge_inches": 6.1,
+      "elects": false
+    },
+    "expected": {
+      "eligible": true,
+      "committed": false,
+      "remove_ready": false,
+      "cannot_activate_this_round": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reveal",
+    "inputs": {
+      "area_state": "hidden",
+      "priority_side": 1,
+      "declared_units": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "standing_active_at_check": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "rolls_by_unit": {}
+    },
+    "expected": {
+      "request": "search_d6",
+      "side": 1,
+      "units": [
+        "c"
+      ]
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reveal",
+    "inputs": {
+      "area_state": "hidden",
+      "priority_side": 1,
+      "declared_units": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "standing_active_at_check": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "rolls_by_unit": {
+        "c": 5
+      }
+    },
+    "expected": {
+      "state": "revealed",
+      "found": true,
+      "side": 1,
+      "finder_candidates": [
+        "c"
+      ],
+      "placement": "next_to_finder",
+      "unresolved_finder_tie": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reveal",
+    "inputs": {
+      "area_state": "hidden",
+      "priority_side": 1,
+      "declared_units": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "standing_active_at_check": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "rolls_by_unit": {
+        "c": 4,
+        "a": 5,
+        "b": 6
+      }
+    },
+    "expected": {
+      "state": "revealed",
+      "found": true,
+      "side": 0,
+      "finder_candidates": [
+        "a",
+        "b"
+      ],
+      "placement": "next_to_finder",
+      "unresolved_finder_tie": true
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reveal",
+    "inputs": {
+      "area_state": "hidden",
+      "priority_side": 1,
+      "declared_units": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "standing_active_at_check": {
+        "a": false,
+        "b": true,
+        "c": true
+      },
+      "rolls_by_unit": {
+        "c": 4,
+        "b": 4
+      }
+    },
+    "expected": {
+      "state": "hidden",
+      "found": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reveal",
+    "inputs": {
+      "area_state": "revealed",
+      "priority_side": 1,
+      "declared_units": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "standing_active_at_check": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "rolls_by_unit": {}
+    },
+    "expected": {
+      "state": "revealed",
+      "found": false
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "revealed",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": true,
+      "final_phase": true,
+      "elects": true
+    },
+    "expected": {
+      "state": "recovered",
+      "defender_points_added": 2
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "revealed",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": true,
+      "final_phase": true,
+      "elects": false
+    },
+    "expected": {
+      "state": "revealed",
+      "defender_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "revealed",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": false,
+      "final_phase": true,
+      "elects": true
+    },
+    "expected": {
+      "state": "revealed",
+      "defender_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "revealed",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": true,
+      "final_phase": false,
+      "elects": true
+    },
+    "expected": {
+      "state": "revealed",
+      "defender_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "recovered",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": true,
+      "final_phase": true,
+      "elects": true
+    },
+    "expected": {
+      "state": "recovered",
+      "defender_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "revealed",
+      "defending_carrier": true,
+      "moved_to_own_zone": false,
+      "active": true,
+      "final_phase": true,
+      "elects": true
+    },
+    "expected": {
+      "state": "revealed",
+      "defender_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_recover",
+    "inputs": {
+      "state": "converted",
+      "defending_carrier": true,
+      "moved_to_own_zone": true,
+      "active": true,
+      "final_phase": true,
+      "elects": true
+    },
+    "expected": {
+      "unresolved": "converted_objective"
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 2,
+      "reasoning": 8,
+      "dice": [
+        3,
+        4
+      ],
+      "friendly_gaps": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "state": "destroyed",
+      "permitted": true,
+      "slots_spent": 2,
+      "check_total": 8,
+      "attacker_points_added": 1
+    },
+    "pages": [
+      7,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 2,
+      "reasoning": 8,
+      "dice": [
+        3,
+        4
+      ],
+      "friendly_gaps": [
+        2.01
+      ]
+    },
+    "expected": {
+      "state": "revealed",
+      "permitted": true,
+      "slots_spent": 2,
+      "check_total": 7,
+      "attacker_points_added": 0
+    },
+    "pages": [
+      7,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 2,
+      "reasoning": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "friendly_gaps": [
+        2,
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "state": "destroyed",
+      "permitted": true,
+      "slots_spent": 2,
+      "check_total": 7,
+      "attacker_points_added": 1
+    },
+    "pages": [
+      7,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 1
+    },
+    "expected": {
+      "state": "revealed",
+      "permitted": false,
+      "attacker_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": false,
+      "action_slots": 2
+    },
+    "expected": {
+      "state": "revealed",
+      "permitted": false,
+      "attacker_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": false,
+      "base_contact": true,
+      "action_slots": 2
+    },
+    "expected": {
+      "state": "revealed",
+      "permitted": false,
+      "attacker_points_added": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 1,
+      "final_phase_end": true,
+      "shuffled_reserve": [
+        "a"
+      ],
+      "placement_die": null
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [
+        "a"
+      ],
+      "placer": null,
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": false,
+      "shuffled_reserve": [
+        "a"
+      ],
+      "placement_die": null
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [
+        "a"
+      ],
+      "placer": null,
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 2,
+      "final_phase_end": true,
+      "shuffled_reserve": [
+        "b",
+        "c"
+      ],
+      "placement_die": 2
+    },
+    "expected": {
+      "entering": [
+        "b"
+      ],
+      "reserve_deck": [
+        "c"
+      ],
+      "placer": "opponent",
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_reserves",
+    "inputs": {
+      "round_number": 6,
+      "final_phase_end": true,
+      "shuffled_reserve": [
+        "c"
+      ],
+      "placement_die": 3
+    },
+    "expected": {
+      "entering": [
+        "c"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": null
+    },
+    "pages": [
+      327,
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "revealed",
+        "hidden",
+        "recovered",
+        "destroyed"
+      ],
+      "on_board": [
+        4,
+        1
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "points": [
+        1,
+        2
+      ]
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "destroyed",
+        "destroyed",
+        "recovered",
+        "destroyed"
+      ],
+      "on_board": [
+        1,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "points": [
+        3,
+        2
+      ],
+      "winner": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "destroyed",
+        "destroyed",
+        "recovered",
+        "hidden"
+      ],
+      "on_board": [
+        0,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "points": [
+        2,
+        2
+      ],
+      "winner": null
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "destroyed",
+        "destroyed",
+        "recovered",
+        "hidden"
+      ],
+      "on_board": [
+        0,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "points": [
+        2,
+        2
+      ],
+      "winner": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "destroyed",
+        "hidden",
+        "hidden",
+        "hidden"
+      ],
+      "on_board": [
+        0,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "points": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "converted",
+        "revealed",
+        "revealed",
+        "hidden"
+      ],
+      "on_board": [
+        2,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "points": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_result",
+    "inputs": {
+      "states": [
+        "revealed",
+        "revealed",
+        "revealed",
+        "hidden"
+      ],
+      "on_board": [
+        0,
+        0
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "points": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      376
+    ]
+  },
+  {
+    "rule": "m.quarter_search_resources",
+    "inputs": {
+      "phase": "ordinary",
+      "destroyed_by_attacker": 2,
+      "recovered_by_defender": 1,
+      "enemy_casualties": [
+        4,
+        2
+      ],
+      "payment_faces": [
+        [
+          3,
+          1
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        40,
+        60
+      ],
+      "rations": [
+        0,
+        0
+      ],
+      "scenario_salvage_rolls": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_resources",
+    "inputs": {
+      "phase": "early",
+      "destroyed_by_attacker": 1,
+      "recovered_by_defender": 2,
+      "enemy_casualties": [
+        4,
+        2
+      ],
+      "payment_faces": [
+        [
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        20,
+        60
+      ],
+      "rations": [
+        0,
+        0
+      ],
+      "scenario_salvage_rolls": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_resources",
+    "inputs": {
+      "phase": "late",
+      "destroyed_by_attacker": 1,
+      "recovered_by_defender": 3,
+      "enemy_casualties": [
+        4,
+        2
+      ],
+      "payment_faces": [
+        [],
+        []
+      ]
+    },
+    "expected": {
+      "currency": [
+        0,
+        0
+      ],
+      "rations": [
+        4,
+        2
+      ],
+      "scenario_salvage_rolls": [
+        1,
+        6
+      ]
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_experience",
+    "inputs": {
+      "participated": true,
+      "side": 1,
+      "personally_completed": true,
+      "recovery_d3": 3
+    },
+    "expected": {
+      "experience": 4
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_experience",
+    "inputs": {
+      "participated": true,
+      "side": 0,
+      "personally_completed": true,
+      "recovery_d3": null
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_experience",
+    "inputs": {
+      "participated": false,
+      "side": 0,
+      "personally_completed": false,
+      "recovery_d3": null
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_experience",
+    "inputs": {
+      "participated": true,
+      "side": 1,
+      "personally_completed": false,
+      "recovery_d3": null
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      377
+    ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "pages": [
+      376
+    ],
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 2,
+      "reasoning": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "state": "destroyed",
+      "permitted": true,
+      "slots_spent": 2,
+      "check_total": 7,
+      "attacker_points_added": 1
+    }
+  }
+]

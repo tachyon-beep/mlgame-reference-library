@@ -1,0 +1,1240 @@
+{
+  "rules_version": 3,
+  "policy_file_sha256": "c3e58429c69c1e9247017ceb6c917b729251d3cbd9cac94f054ca1571c2fae1b",
+  "arena": "demo",
+  "reference_side": 0,
+  "first_seed": 71000000,
+  "consecutive_seeds": 96,
+  "metric": "For each gang: match counts, event counts, and conditional action frequencies. Pin counts a newly pinned target still pinned after this shot. Shot-caused serious injury is attributed to the shooter; resolved recovery outcomes to the patient.",
+  "follow_through_definition": "A move or aim offers a shot when its fighter can immediately fire in the same activation. Follow-through requires that shot as the very next decision. The opportunity ratio is null if no shot was offered.",
+  "recovery_definition": "One resolved test per patient after any die choice. A flesh wound can also remove a patient at zero toughness. Removed counts all recovery deaths regardless of die face.",
+  "example_selection": "First occurrence, in ascending seed and decision order, from the frozen-model audit.",
+  "opponents": {
+    "rookie": {
+      "games": 96,
+      "reference_wins": 41,
+      "draws": 49,
+      "reference_losses": 6,
+      "opponent_win_rate": 0.0625,
+      "reference_win_rate": 0.4270833333333333,
+      "reference_score_rate": 0.6822916666666666,
+      "games_using_action": {
+        "reference": {
+          "stairs": 76,
+          "ladder": 71,
+          "hold_entire_activation": 81,
+          "move": 96,
+          "aim": 96,
+          "aimed_shot": 78,
+          "move_offering_shot": 90,
+          "move_followed_by_shot": 79,
+          "aim_offering_shot": 82,
+          "aim_followed_by_shot": 78,
+          "stand_up": 65,
+          "blind_fire": 67,
+          "pin_surviving_target": 84,
+          "crawl": 43,
+          "shot_serious_injury": 78,
+          "recover": 44,
+          "recover_assisted": 4,
+          "choose_injury": 3,
+          "recovery_resolved": 44,
+          "recovery_flesh_wound": 32,
+          "recovery_serious_injury": 25,
+          "recovery_out_of_action": 15,
+          "recovery_removed": 18
+        },
+        "opponent": {
+          "stairs": 55,
+          "ladder": 74,
+          "hold_entire_activation": 94,
+          "move": 96,
+          "aim": 96,
+          "aimed_shot": 53,
+          "move_offering_shot": 89,
+          "move_followed_by_shot": 52,
+          "aim_offering_shot": 74,
+          "aim_followed_by_shot": 53,
+          "stand_up": 74,
+          "blind_fire": 74,
+          "pin_surviving_target": 72,
+          "crawl": 78,
+          "shot_serious_injury": 44,
+          "recover": 78,
+          "recover_assisted": 11,
+          "choose_injury": 6,
+          "recovery_resolved": 78,
+          "recovery_flesh_wound": 61,
+          "recovery_serious_injury": 59,
+          "recovery_out_of_action": 34,
+          "recovery_removed": 51
+        }
+      },
+      "event_totals": {
+        "reference": {
+          "stairs": 193,
+          "ladder": 173,
+          "hold_entire_activation": 246,
+          "move": 1847,
+          "aim": 1179,
+          "aimed_shot": 174,
+          "move_offering_shot": 332,
+          "move_followed_by_shot": 191,
+          "aim_offering_shot": 223,
+          "aim_followed_by_shot": 174,
+          "stand_up": 105,
+          "blind_fire": 240,
+          "pin_surviving_target": 178,
+          "crawl": 95,
+          "shot_serious_injury": 169,
+          "recover": 123,
+          "recover_assisted": 4,
+          "choose_injury": 3,
+          "recovery_resolved": 123,
+          "recovery_flesh_wound": 43,
+          "recovery_serious_injury": 65,
+          "recovery_out_of_action": 15,
+          "recovery_removed": 19
+        },
+        "opponent": {
+          "stairs": 102,
+          "ladder": 181,
+          "hold_entire_activation": 527,
+          "move": 1380,
+          "aim": 773,
+          "aimed_shot": 82,
+          "move_offering_shot": 283,
+          "move_followed_by_shot": 89,
+          "aim_offering_shot": 178,
+          "aim_followed_by_shot": 82,
+          "stand_up": 150,
+          "blind_fire": 241,
+          "pin_surviving_target": 119,
+          "crawl": 224,
+          "shot_serious_injury": 68,
+          "recover": 287,
+          "recover_assisted": 12,
+          "choose_injury": 6,
+          "recovery_resolved": 287,
+          "recovery_flesh_wound": 97,
+          "recovery_serious_injury": 152,
+          "recovery_out_of_action": 38,
+          "recovery_removed": 57
+        }
+      },
+      "examples": {
+        "reference": {
+          "aim": {
+            "seed": 71000000,
+            "decision": 1,
+            "round": 1,
+            "action": {
+              "fighter": 1,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "move": {
+            "seed": 71000000,
+            "decision": 2,
+            "round": 1,
+            "action": {
+              "fighter": 1,
+              "kind": "move",
+              "target": "quay"
+            }
+          },
+          "hold_entire_activation": {
+            "seed": 71000000,
+            "decision": 5,
+            "round": 1,
+            "action": {
+              "fighter": 0,
+              "kind": "hold",
+              "target": null
+            }
+          },
+          "stairs": {
+            "seed": 71000000,
+            "decision": 19,
+            "round": 3,
+            "action": {
+              "fighter": 0,
+              "kind": "move",
+              "target": "loft"
+            }
+          },
+          "move_offering_shot": {
+            "seed": 71000000,
+            "decision": 30,
+            "round": 5,
+            "action": {
+              "fighter": 1,
+              "kind": "move",
+              "target": "north"
+            }
+          },
+          "ladder": {
+            "seed": 71000000,
+            "decision": 30,
+            "round": 5,
+            "action": {
+              "fighter": 1,
+              "kind": "move",
+              "target": "north"
+            }
+          },
+          "crawl": {
+            "seed": 71000000,
+            "decision": 62,
+            "round": 9,
+            "action": {
+              "fighter": 0,
+              "kind": "crawl",
+              "target": "perch"
+            }
+          },
+          "recover": {
+            "seed": 71000000,
+            "decision": 63,
+            "round": 9,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_resolved": {
+            "seed": 71000000,
+            "decision": 63,
+            "round": 9,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_flesh_wound": {
+            "seed": 71000000,
+            "decision": 63,
+            "round": 9,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "blind_fire": {
+            "seed": 71000000,
+            "decision": 67,
+            "round": 10,
+            "action": {
+              "fighter": 0,
+              "kind": "blind_fire",
+              "target": 3
+            }
+          },
+          "pin_surviving_target": {
+            "seed": 71000000,
+            "decision": 76,
+            "round": 13,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            }
+          },
+          "move_followed_by_shot": {
+            "seed": 71000000,
+            "decision": 81,
+            "round": 14,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            }
+          },
+          "shot_serious_injury": {
+            "seed": 71000000,
+            "decision": 81,
+            "round": 14,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            }
+          },
+          "aim_offering_shot": {
+            "seed": 71000000,
+            "decision": 85,
+            "round": 15,
+            "action": {
+              "fighter": 1,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "aim_followed_by_shot": {
+            "seed": 71000000,
+            "decision": 90,
+            "round": 16,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            }
+          },
+          "aimed_shot": {
+            "seed": 71000000,
+            "decision": 90,
+            "round": 16,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            }
+          },
+          "recovery_serious_injury": {
+            "seed": 71000002,
+            "decision": 106,
+            "round": 16,
+            "action": {
+              "fighter": 1,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "stand_up": {
+            "seed": 71000002,
+            "decision": 109,
+            "round": 17,
+            "action": {
+              "fighter": 0,
+              "kind": "stand_up",
+              "target": null
+            }
+          },
+          "recovery_out_of_action": {
+            "seed": 71000011,
+            "decision": 94,
+            "round": 13,
+            "action": {
+              "fighter": 1,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_removed": {
+            "seed": 71000011,
+            "decision": 94,
+            "round": 13,
+            "action": {
+              "fighter": 1,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recover_assisted": {
+            "seed": 71000046,
+            "decision": 31,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": 1
+            }
+          },
+          "choose_injury": {
+            "seed": 71000048,
+            "decision": 47,
+            "round": 6,
+            "action": {
+              "fighter": 0,
+              "kind": "choose_injury",
+              "target": 0
+            }
+          }
+        },
+        "opponent": {
+          "aim": {
+            "seed": 71000000,
+            "decision": 3,
+            "round": 1,
+            "action": {
+              "fighter": 2,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "move": {
+            "seed": 71000000,
+            "decision": 7,
+            "round": 1,
+            "action": {
+              "fighter": 3,
+              "kind": "move",
+              "target": "dock"
+            }
+          },
+          "hold_entire_activation": {
+            "seed": 71000000,
+            "decision": 8,
+            "round": 2,
+            "action": {
+              "fighter": 2,
+              "kind": "hold",
+              "target": null
+            }
+          },
+          "ladder": {
+            "seed": 71000000,
+            "decision": 11,
+            "round": 2,
+            "action": {
+              "fighter": 3,
+              "kind": "move",
+              "target": "south"
+            }
+          },
+          "stairs": {
+            "seed": 71000000,
+            "decision": 25,
+            "round": 4,
+            "action": {
+              "fighter": 2,
+              "kind": "move",
+              "target": "perch"
+            }
+          },
+          "move_offering_shot": {
+            "seed": 71000000,
+            "decision": 45,
+            "round": 7,
+            "action": {
+              "fighter": 2,
+              "kind": "move",
+              "target": "south"
+            }
+          },
+          "shot_serious_injury": {
+            "seed": 71000000,
+            "decision": 58,
+            "round": 9,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "move_followed_by_shot": {
+            "seed": 71000000,
+            "decision": 70,
+            "round": 11,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "crawl": {
+            "seed": 71000000,
+            "decision": 78,
+            "round": 13,
+            "action": {
+              "fighter": 3,
+              "kind": "crawl",
+              "target": "east"
+            }
+          },
+          "recover": {
+            "seed": 71000000,
+            "decision": 82,
+            "round": 14,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_resolved": {
+            "seed": 71000000,
+            "decision": 82,
+            "round": 14,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_flesh_wound": {
+            "seed": 71000000,
+            "decision": 82,
+            "round": 14,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "stand_up": {
+            "seed": 71000000,
+            "decision": 83,
+            "round": 15,
+            "action": {
+              "fighter": 3,
+              "kind": "stand_up",
+              "target": null
+            }
+          },
+          "recovery_serious_injury": {
+            "seed": 71000000,
+            "decision": 91,
+            "round": 16,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_out_of_action": {
+            "seed": 71000000,
+            "decision": 95,
+            "round": 17,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_removed": {
+            "seed": 71000000,
+            "decision": 95,
+            "round": 17,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "blind_fire": {
+            "seed": 71000001,
+            "decision": 73,
+            "round": 12,
+            "action": {
+              "fighter": 3,
+              "kind": "blind_fire",
+              "target": 0
+            }
+          },
+          "pin_surviving_target": {
+            "seed": 71000001,
+            "decision": 82,
+            "round": 14,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "aim_offering_shot": {
+            "seed": 71000001,
+            "decision": 86,
+            "round": 15,
+            "action": {
+              "fighter": 3,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "aim_followed_by_shot": {
+            "seed": 71000001,
+            "decision": 87,
+            "round": 15,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "aimed_shot": {
+            "seed": 71000001,
+            "decision": 87,
+            "round": 15,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "recover_assisted": {
+            "seed": 71000011,
+            "decision": 38,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": 3
+            }
+          },
+          "choose_injury": {
+            "seed": 71000028,
+            "decision": 40,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "choose_injury",
+              "target": 1
+            }
+          }
+        }
+      },
+      "follow_through": {
+        "reference": {
+          "move": {
+            "actions": 1847,
+            "offered_shot": 332,
+            "followed_by_shot": 191,
+            "fraction_of_actions": 0.10341093665403357,
+            "fraction_of_offers": 0.5753012048192772
+          },
+          "aim": {
+            "actions": 1179,
+            "offered_shot": 223,
+            "followed_by_shot": 174,
+            "fraction_of_actions": 0.1475826972010178,
+            "fraction_of_offers": 0.7802690582959642
+          }
+        },
+        "opponent": {
+          "move": {
+            "actions": 1380,
+            "offered_shot": 283,
+            "followed_by_shot": 89,
+            "fraction_of_actions": 0.0644927536231884,
+            "fraction_of_offers": 0.31448763250883394
+          },
+          "aim": {
+            "actions": 773,
+            "offered_shot": 178,
+            "followed_by_shot": 82,
+            "fraction_of_actions": 0.10608020698576973,
+            "fraction_of_offers": 0.4606741573033708
+          }
+        }
+      }
+    },
+    "veteran": {
+      "games": 96,
+      "reference_wins": 21,
+      "draws": 34,
+      "reference_losses": 41,
+      "opponent_win_rate": 0.4270833333333333,
+      "reference_win_rate": 0.21875,
+      "reference_score_rate": 0.3958333333333333,
+      "games_using_action": {
+        "reference": {
+          "stairs": 58,
+          "ladder": 70,
+          "hold_entire_activation": 80,
+          "move": 96,
+          "aim": 96,
+          "aimed_shot": 58,
+          "move_offering_shot": 87,
+          "move_followed_by_shot": 69,
+          "aim_offering_shot": 71,
+          "aim_followed_by_shot": 58,
+          "stand_up": 73,
+          "blind_fire": 73,
+          "pin_surviving_target": 85,
+          "crawl": 59,
+          "shot_serious_injury": 54,
+          "recover": 68,
+          "recover_assisted": 7,
+          "choose_injury": 4,
+          "recovery_resolved": 68,
+          "recovery_flesh_wound": 45,
+          "recovery_serious_injury": 44,
+          "recovery_out_of_action": 33,
+          "recovery_removed": 42
+        },
+        "opponent": {
+          "stairs": 23,
+          "ladder": 19,
+          "hold_entire_activation": 51,
+          "move": 96,
+          "aim": 96,
+          "aimed_shot": 6,
+          "move_offering_shot": 81,
+          "move_followed_by_shot": 75,
+          "aim_offering_shot": 6,
+          "aim_followed_by_shot": 6,
+          "stand_up": 68,
+          "blind_fire": 84,
+          "pin_surviving_target": 82,
+          "crawl": 23,
+          "shot_serious_injury": 69,
+          "recover": 54,
+          "recover_assisted": 19,
+          "choose_injury": 14,
+          "recovery_resolved": 54,
+          "recovery_flesh_wound": 43,
+          "recovery_serious_injury": 35,
+          "recovery_out_of_action": 22,
+          "recovery_removed": 28
+        }
+      },
+      "event_totals": {
+        "reference": {
+          "stairs": 120,
+          "ladder": 141,
+          "hold_entire_activation": 239,
+          "move": 1263,
+          "aim": 823,
+          "aimed_shot": 110,
+          "move_offering_shot": 229,
+          "move_followed_by_shot": 130,
+          "aim_offering_shot": 139,
+          "aim_followed_by_shot": 110,
+          "stand_up": 159,
+          "blind_fire": 318,
+          "pin_surviving_target": 155,
+          "crawl": 131,
+          "shot_serious_injury": 99,
+          "recover": 219,
+          "recover_assisted": 10,
+          "choose_injury": 6,
+          "recovery_resolved": 219,
+          "recovery_flesh_wound": 71,
+          "recovery_serious_injury": 108,
+          "recovery_out_of_action": 40,
+          "recovery_removed": 52
+        },
+        "opponent": {
+          "stairs": 35,
+          "ladder": 31,
+          "hold_entire_activation": 119,
+          "move": 972,
+          "aim": 995,
+          "aimed_shot": 6,
+          "move_offering_shot": 165,
+          "move_followed_by_shot": 139,
+          "aim_offering_shot": 6,
+          "aim_followed_by_shot": 6,
+          "stand_up": 109,
+          "blind_fire": 674,
+          "pin_surviving_target": 179,
+          "crawl": 42,
+          "shot_serious_injury": 137,
+          "recover": 167,
+          "recover_assisted": 26,
+          "choose_injury": 15,
+          "recovery_resolved": 167,
+          "recovery_flesh_wound": 57,
+          "recovery_serious_injury": 86,
+          "recovery_out_of_action": 24,
+          "recovery_removed": 32
+        }
+      },
+      "examples": {
+        "reference": {
+          "aim": {
+            "seed": 71000000,
+            "decision": 1,
+            "round": 1,
+            "action": {
+              "fighter": 1,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "move": {
+            "seed": 71000000,
+            "decision": 2,
+            "round": 1,
+            "action": {
+              "fighter": 1,
+              "kind": "move",
+              "target": "quay"
+            }
+          },
+          "hold_entire_activation": {
+            "seed": 71000000,
+            "decision": 5,
+            "round": 1,
+            "action": {
+              "fighter": 0,
+              "kind": "hold",
+              "target": null
+            }
+          },
+          "pin_surviving_target": {
+            "seed": 71000000,
+            "decision": 14,
+            "round": 2,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 2
+            }
+          },
+          "ladder": {
+            "seed": 71000000,
+            "decision": 15,
+            "round": 2,
+            "action": {
+              "fighter": 1,
+              "kind": "move",
+              "target": "north"
+            }
+          },
+          "move_offering_shot": {
+            "seed": 71000000,
+            "decision": 25,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "move",
+              "target": "quay"
+            }
+          },
+          "move_followed_by_shot": {
+            "seed": 71000000,
+            "decision": 26,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "shoot",
+              "target": 2
+            }
+          },
+          "shot_serious_injury": {
+            "seed": 71000000,
+            "decision": 28,
+            "round": 5,
+            "action": {
+              "fighter": 0,
+              "kind": "shoot",
+              "target": 2
+            }
+          },
+          "crawl": {
+            "seed": 71000000,
+            "decision": 46,
+            "round": 8,
+            "action": {
+              "fighter": 0,
+              "kind": "crawl",
+              "target": "a1"
+            }
+          },
+          "recover": {
+            "seed": 71000000,
+            "decision": 49,
+            "round": 8,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_resolved": {
+            "seed": 71000000,
+            "decision": 49,
+            "round": 8,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_serious_injury": {
+            "seed": 71000000,
+            "decision": 49,
+            "round": 8,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_out_of_action": {
+            "seed": 71000000,
+            "decision": 77,
+            "round": 13,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_removed": {
+            "seed": 71000000,
+            "decision": 77,
+            "round": 13,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "stand_up": {
+            "seed": 71000001,
+            "decision": 23,
+            "round": 4,
+            "action": {
+              "fighter": 1,
+              "kind": "stand_up",
+              "target": null
+            }
+          },
+          "aim_offering_shot": {
+            "seed": 71000001,
+            "decision": 27,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "aim_followed_by_shot": {
+            "seed": 71000001,
+            "decision": 28,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "shoot",
+              "target": 2
+            }
+          },
+          "aimed_shot": {
+            "seed": 71000001,
+            "decision": 28,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "shoot",
+              "target": 2
+            }
+          },
+          "blind_fire": {
+            "seed": 71000001,
+            "decision": 45,
+            "round": 6,
+            "action": {
+              "fighter": 1,
+              "kind": "blind_fire",
+              "target": 2
+            }
+          },
+          "recovery_flesh_wound": {
+            "seed": 71000001,
+            "decision": 76,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "stairs": {
+            "seed": 71000002,
+            "decision": 25,
+            "round": 4,
+            "action": {
+              "fighter": 0,
+              "kind": "move",
+              "target": "loft"
+            }
+          },
+          "recover_assisted": {
+            "seed": 71000014,
+            "decision": 43,
+            "round": 6,
+            "action": {
+              "fighter": 0,
+              "kind": "recover",
+              "target": 1
+            }
+          },
+          "choose_injury": {
+            "seed": 71000014,
+            "decision": 50,
+            "round": 7,
+            "action": {
+              "fighter": 0,
+              "kind": "choose_injury",
+              "target": 0
+            }
+          }
+        },
+        "opponent": {
+          "aim": {
+            "seed": 71000000,
+            "decision": 3,
+            "round": 1,
+            "action": {
+              "fighter": 2,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "move": {
+            "seed": 71000000,
+            "decision": 4,
+            "round": 1,
+            "action": {
+              "fighter": 2,
+              "kind": "move",
+              "target": "dock"
+            }
+          },
+          "blind_fire": {
+            "seed": 71000000,
+            "decision": 20,
+            "round": 3,
+            "action": {
+              "fighter": 2,
+              "kind": "blind_fire",
+              "target": 1
+            }
+          },
+          "hold_entire_activation": {
+            "seed": 71000000,
+            "decision": 32,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "hold",
+              "target": null
+            }
+          },
+          "recover": {
+            "seed": 71000000,
+            "decision": 33,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_resolved": {
+            "seed": 71000000,
+            "decision": 33,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_serious_injury": {
+            "seed": 71000000,
+            "decision": 33,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recover_assisted": {
+            "seed": 71000000,
+            "decision": 39,
+            "round": 6,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": 3
+            }
+          },
+          "recovery_flesh_wound": {
+            "seed": 71000000,
+            "decision": 39,
+            "round": 6,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": 3
+            }
+          },
+          "shot_serious_injury": {
+            "seed": 71000000,
+            "decision": 45,
+            "round": 8,
+            "action": {
+              "fighter": 2,
+              "kind": "blind_fire",
+              "target": 0
+            }
+          },
+          "stand_up": {
+            "seed": 71000000,
+            "decision": 58,
+            "round": 10,
+            "action": {
+              "fighter": 2,
+              "kind": "stand_up",
+              "target": null
+            }
+          },
+          "move_offering_shot": {
+            "seed": 71000000,
+            "decision": 62,
+            "round": 11,
+            "action": {
+              "fighter": 2,
+              "kind": "move",
+              "target": "west"
+            }
+          },
+          "move_followed_by_shot": {
+            "seed": 71000000,
+            "decision": 63,
+            "round": 11,
+            "action": {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 0
+            }
+          },
+          "pin_surviving_target": {
+            "seed": 71000001,
+            "decision": 21,
+            "round": 3,
+            "action": {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 1
+            }
+          },
+          "choose_injury": {
+            "seed": 71000001,
+            "decision": 39,
+            "round": 5,
+            "action": {
+              "fighter": 2,
+              "kind": "choose_injury",
+              "target": 1
+            }
+          },
+          "recovery_removed": {
+            "seed": 71000001,
+            "decision": 52,
+            "round": 7,
+            "action": {
+              "fighter": 2,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "recovery_out_of_action": {
+            "seed": 71000001,
+            "decision": 97,
+            "round": 16,
+            "action": {
+              "fighter": 3,
+              "kind": "recover",
+              "target": null
+            }
+          },
+          "crawl": {
+            "seed": 71000002,
+            "decision": 43,
+            "round": 7,
+            "action": {
+              "fighter": 3,
+              "kind": "crawl",
+              "target": "east"
+            }
+          },
+          "ladder": {
+            "seed": 71000007,
+            "decision": 14,
+            "round": 2,
+            "action": {
+              "fighter": 3,
+              "kind": "move",
+              "target": "south"
+            }
+          },
+          "stairs": {
+            "seed": 71000009,
+            "decision": 31,
+            "round": 4,
+            "action": {
+              "fighter": 2,
+              "kind": "move",
+              "target": "perch"
+            }
+          },
+          "aim_offering_shot": {
+            "seed": 71000016,
+            "decision": 78,
+            "round": 14,
+            "action": {
+              "fighter": 2,
+              "kind": "aim",
+              "target": null
+            }
+          },
+          "aim_followed_by_shot": {
+            "seed": 71000016,
+            "decision": 79,
+            "round": 14,
+            "action": {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 1
+            }
+          },
+          "aimed_shot": {
+            "seed": 71000016,
+            "decision": 79,
+            "round": 14,
+            "action": {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 1
+            }
+          }
+        }
+      },
+      "follow_through": {
+        "reference": {
+          "move": {
+            "actions": 1263,
+            "offered_shot": 229,
+            "followed_by_shot": 130,
+            "fraction_of_actions": 0.10292953285827396,
+            "fraction_of_offers": 0.5676855895196506
+          },
+          "aim": {
+            "actions": 823,
+            "offered_shot": 139,
+            "followed_by_shot": 110,
+            "fraction_of_actions": 0.1336573511543135,
+            "fraction_of_offers": 0.7913669064748201
+          }
+        },
+        "opponent": {
+          "move": {
+            "actions": 972,
+            "offered_shot": 165,
+            "followed_by_shot": 139,
+            "fraction_of_actions": 0.14300411522633744,
+            "fraction_of_offers": 0.8424242424242424
+          },
+          "aim": {
+            "actions": 995,
+            "offered_shot": 6,
+            "followed_by_shot": 6,
+            "fraction_of_actions": 0.006030150753768844,
+            "fraction_of_offers": 1.0
+          }
+        }
+      }
+    }
+  }
+}

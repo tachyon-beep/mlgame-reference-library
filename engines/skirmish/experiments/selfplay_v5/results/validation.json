@@ -1,0 +1,1282 @@
+{
+  "protocol_sha256": "485bf9d4454845c067156581f0c59cd4dad262659c530a2d7fb323f4a31029e8",
+  "training_sha256": "da43a677149012bbb18595e939abb3177adef747831a7e040eb8b5a0a99e1647",
+  "anchor_sha256": {
+    "linear": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "external": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef"
+  },
+  "games": {
+    "workshop-v2-1090100": {
+      "731101": {
+        "initial": {
+          "reference": "DDLDDDLLWDLDLDLD"
+        },
+        "selfplay_8": {
+          "reference": "WWLWWLDWDWLWDDLD"
+        },
+        "selfplay_16": {
+          "reference": "DWWDWLDDWDDDWLLD"
+        },
+        "selfplay_32": {
+          "reference": "WDWWDDDDDDWWWWDW"
+        },
+        "selfplay_48": {
+          "reference": "DDWDDWDWDDDDDWDW"
+        },
+        "selfplay_64": {
+          "reference": "DDWWDDDDDDDLDWDD"
+        },
+        "fixed_8": {
+          "reference": "DWWDLDLDDDDDDLDD"
+        },
+        "fixed_16": {
+          "reference": "DWWDDDDDDDWDWWWD"
+        },
+        "fixed_32": {
+          "reference": "WWDDWDDWDDWLDDWW"
+        },
+        "fixed_48": {
+          "reference": "DDWWWLWDDLWWWWLD"
+        },
+        "fixed_64": {
+          "reference": "WWWWWWDWWLWDWWWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDDDLLDLDLDLD"
+        },
+        "selfplay_8": {
+          "reference": "WWLDDDDLWDDDDDWW"
+        },
+        "selfplay_16": {
+          "reference": "DLDWWDDDDWDWWWDD"
+        },
+        "selfplay_32": {
+          "reference": "WWDWWDDWDDDWWWDW"
+        },
+        "selfplay_48": {
+          "reference": "WDWWDWWDDDWDWWWD"
+        },
+        "selfplay_64": {
+          "reference": "DWWDWWDWDDDWDWWD"
+        },
+        "fixed_8": {
+          "reference": "DWDWWDLDWLWWDWLL"
+        },
+        "fixed_16": {
+          "reference": "WDLWLLLDWLWWWWLW"
+        },
+        "fixed_32": {
+          "reference": "DWWWWDLDWWWLWWWD"
+        },
+        "fixed_48": {
+          "reference": "WWDDDWLWDDLLWDWW"
+        },
+        "fixed_64": {
+          "reference": "WWWDWWDWLDDWWLWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDDDLDWDLLLDDW"
+        },
+        "selfplay_8": {
+          "reference": "WWLDDLDWWDDLDWDW"
+        },
+        "selfplay_16": {
+          "reference": "DDDWWDDWWDDLWDDD"
+        },
+        "selfplay_32": {
+          "reference": "DWWWDDWDDDDDWDLW"
+        },
+        "selfplay_48": {
+          "reference": "WDWWWDDWDDLWWDLD"
+        },
+        "selfplay_64": {
+          "reference": "WWDDDWWDDDLDDDDW"
+        },
+        "fixed_8": {
+          "reference": "DWDWDLDDDDDDLDDD"
+        },
+        "fixed_16": {
+          "reference": "DWWWWDDWWLWDLDDD"
+        },
+        "fixed_32": {
+          "reference": "WWWWWWWWDWWLLDLD"
+        },
+        "fixed_48": {
+          "reference": "WLLLWWDDLWWLWDWD"
+        },
+        "fixed_64": {
+          "reference": "WLWWDWWLWLDWLLWL"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDLLWDLDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "LDDDDDWDWWWWDDLD"
+        },
+        "selfplay_16": {
+          "reference": "WWWLDWDDWDWDDLDD"
+        },
+        "selfplay_32": {
+          "reference": "WWDDDDWWWWDDDWDW"
+        },
+        "selfplay_48": {
+          "reference": "DLWDDDWWDWDDWDDW"
+        },
+        "selfplay_64": {
+          "reference": "DDWDWDDWDWWLLWWD"
+        },
+        "fixed_8": {
+          "reference": "WWLWDDWLDDLDWWLD"
+        },
+        "fixed_16": {
+          "reference": "WWDWDDLLLDWLDDLD"
+        },
+        "fixed_32": {
+          "reference": "DWWDWLDWLDWLWWLW"
+        },
+        "fixed_48": {
+          "reference": "WWWDWWLWDDWLWLLW"
+        },
+        "fixed_64": {
+          "reference": "WWLWWWWDWDWWWDWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDDDDLLDLDDDDLLL"
+        },
+        "selfplay_8": {
+          "reference": "DDDDWDLWLWLWWDLW"
+        },
+        "selfplay_16": {
+          "reference": "WWDDWDDDWDDWDWWW"
+        },
+        "selfplay_32": {
+          "reference": "WDDWWWDWWDWDDWLW"
+        },
+        "selfplay_48": {
+          "reference": "DDDWWWWWWWWWDWDW"
+        },
+        "selfplay_64": {
+          "reference": "WWWDDWWWDWWDWDDW"
+        },
+        "fixed_8": {
+          "reference": "DLLDWDDLDLWDDLLD"
+        },
+        "fixed_16": {
+          "reference": "LLDLDLWDDWWWWDDD"
+        },
+        "fixed_32": {
+          "reference": "WWWWWWDWWDWWWWWD"
+        },
+        "fixed_48": {
+          "reference": "WWLWWWWWWLWWLWLW"
+        },
+        "fixed_64": {
+          "reference": "WWDWLWDWWLWWDWWD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDDLLWDDDLLDD"
+        },
+        "selfplay_8": {
+          "reference": "DDDDDDDWWDDDWDDD"
+        },
+        "selfplay_16": {
+          "reference": "DLDDDDWLWWWWWLDL"
+        },
+        "selfplay_32": {
+          "reference": "DDDLDDWDWWDDDDDD"
+        },
+        "selfplay_48": {
+          "reference": "DWDDDWDDWDDDDDDD"
+        },
+        "selfplay_64": {
+          "reference": "DWDDDWDDWDDDWDDD"
+        },
+        "fixed_8": {
+          "reference": "WDWWWDWDWWWDLLWL"
+        },
+        "fixed_16": {
+          "reference": "LWWWWLDDWWLWLDWW"
+        },
+        "fixed_32": {
+          "reference": "WLWWWDLDWLWDLWLW"
+        },
+        "fixed_48": {
+          "reference": "LLDWWWLWWLWWWLDW"
+        },
+        "fixed_64": {
+          "reference": "LLWWWWDWWLWWLWDW"
+        }
+      }
+    },
+    "workshop-v2-1090101": {
+      "731101": {
+        "initial": {
+          "reference": "LDDDLDDDDLDDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "LLDDDLDDDDDWDDDW"
+        },
+        "selfplay_16": {
+          "reference": "WWDWDLLDDWDWDLDW"
+        },
+        "selfplay_32": {
+          "reference": "DWDDDDDWDWWDWWDW"
+        },
+        "selfplay_48": {
+          "reference": "WDDDDWDDWDWDDDDW"
+        },
+        "selfplay_64": {
+          "reference": "LDDDDWDDDDWDDDDD"
+        },
+        "fixed_8": {
+          "reference": "WDDDDDDDDDDWLDWD"
+        },
+        "fixed_16": {
+          "reference": "WDDDDDDDDDDWDWWD"
+        },
+        "fixed_32": {
+          "reference": "DLDWDDDDWDWWWWDW"
+        },
+        "fixed_48": {
+          "reference": "WLDWDDWDWDWWWDDW"
+        },
+        "fixed_64": {
+          "reference": "WWWDDLDWWWWDWDWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDDDDDDDDLDLD"
+        },
+        "selfplay_8": {
+          "reference": "DDLDWDDDDDWDDWDD"
+        },
+        "selfplay_16": {
+          "reference": "LLDDDDDWDWLLDDWD"
+        },
+        "selfplay_32": {
+          "reference": "WDDDLDDDDDDDWDDD"
+        },
+        "selfplay_48": {
+          "reference": "DDDDWDWDLWWWWWWD"
+        },
+        "selfplay_64": {
+          "reference": "DLDWDDDWDWDDDWWW"
+        },
+        "fixed_8": {
+          "reference": "LLWWWWLDDDDLWDWD"
+        },
+        "fixed_16": {
+          "reference": "WDDDDDDDWWWLWDWW"
+        },
+        "fixed_32": {
+          "reference": "WDDDDWDDWWLLDWWW"
+        },
+        "fixed_48": {
+          "reference": "DLWDDDDWLDDDWWWW"
+        },
+        "fixed_64": {
+          "reference": "WWLDWWWWWWWDWDWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LWDDDDDDDLDDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "WLLWDWDDDDDDWLLW"
+        },
+        "selfplay_16": {
+          "reference": "LDDWDWLWDLWLWLDW"
+        },
+        "selfplay_32": {
+          "reference": "DLDDDWDDDWWLWWDW"
+        },
+        "selfplay_48": {
+          "reference": "DWDWDDDDDWWDWLWD"
+        },
+        "selfplay_64": {
+          "reference": "DDDWWDDDDDWDDWWD"
+        },
+        "fixed_8": {
+          "reference": "WWLWDWDDDWLDDDLL"
+        },
+        "fixed_16": {
+          "reference": "WWDWDWWWLLDDLLDD"
+        },
+        "fixed_32": {
+          "reference": "WDDDLWDDWWWDWWLD"
+        },
+        "fixed_48": {
+          "reference": "WWDWLDWWWWDLWWDD"
+        },
+        "fixed_64": {
+          "reference": "LWDWWWDWWWLDWWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDLDDDDDWLDDD"
+        },
+        "selfplay_8": {
+          "reference": "DWDDDDLWDWDDDDDD"
+        },
+        "selfplay_16": {
+          "reference": "LLDDDDDLWDDWDDDD"
+        },
+        "selfplay_32": {
+          "reference": "WDDWDDDDWDDWDDWW"
+        },
+        "selfplay_48": {
+          "reference": "DDDDDDDWWWDWDWDD"
+        },
+        "selfplay_64": {
+          "reference": "DLDDDDDWDWDDDDDW"
+        },
+        "fixed_8": {
+          "reference": "WWDDWWDDDDWDDDDD"
+        },
+        "fixed_16": {
+          "reference": "WLDDLDDDWDDDWDWW"
+        },
+        "fixed_32": {
+          "reference": "LWWDLDWLWDDLLDWD"
+        },
+        "fixed_48": {
+          "reference": "DLDLLWLWWLWLDDDW"
+        },
+        "fixed_64": {
+          "reference": "DWDWDDLWWWDWWWWD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LWDDDDLDDLLDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "LWDDDWLDDWDWDDWD"
+        },
+        "selfplay_16": {
+          "reference": "WLDWDDDLDDDDWDDD"
+        },
+        "selfplay_32": {
+          "reference": "WLWDDWWWWWDDWDWW"
+        },
+        "selfplay_48": {
+          "reference": "DLDDDDDDWDLDWDWW"
+        },
+        "selfplay_64": {
+          "reference": "WWWDLDDDDWLDDDDD"
+        },
+        "fixed_8": {
+          "reference": "WDWDDDDWWDWDWDWD"
+        },
+        "fixed_16": {
+          "reference": "LLDWDLDDWLDDWDDW"
+        },
+        "fixed_32": {
+          "reference": "WWDWDWWDWWWLWWWW"
+        },
+        "fixed_48": {
+          "reference": "WLDWDWWWDLWLWDWD"
+        },
+        "fixed_64": {
+          "reference": "LDWDDWLWLWDLWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LWDDDWDDDLDDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "DDDLLDDDDDLWDDDD"
+        },
+        "selfplay_16": {
+          "reference": "LDDWDWDDDDDDLWLD"
+        },
+        "selfplay_32": {
+          "reference": "WWDDDDDDDDDDDLWW"
+        },
+        "selfplay_48": {
+          "reference": "DWDDDDDDDDWDDDWD"
+        },
+        "selfplay_64": {
+          "reference": "DWDWDDDDDDWWDDWD"
+        },
+        "fixed_8": {
+          "reference": "DLDDDWLDDWWLLDDW"
+        },
+        "fixed_16": {
+          "reference": "DDDDDDDDDDDLDWDD"
+        },
+        "fixed_32": {
+          "reference": "LLLWLDWDWWWLWWWL"
+        },
+        "fixed_48": {
+          "reference": "WLDWDLLDWWDWWDWL"
+        },
+        "fixed_64": {
+          "reference": "LLDWWLLWWWWDWLWW"
+        }
+      }
+    },
+    "workshop-v2-1090102": {
+      "731101": {
+        "initial": {
+          "reference": "DDWDDDDDDWDDWWDD"
+        },
+        "selfplay_8": {
+          "reference": "DLWWDDWLWWLDDLDW"
+        },
+        "selfplay_16": {
+          "reference": "LDDDLWLDWDWWDDDL"
+        },
+        "selfplay_32": {
+          "reference": "DWWWDLWDWLDWWLWD"
+        },
+        "selfplay_48": {
+          "reference": "WWDWLWWDDWDWWDWD"
+        },
+        "selfplay_64": {
+          "reference": "DWDWDWWDDWWWDLWD"
+        },
+        "fixed_8": {
+          "reference": "LLWWLDDWDWDDDDDD"
+        },
+        "fixed_16": {
+          "reference": "DLLDWLWDDWDDWDWD"
+        },
+        "fixed_32": {
+          "reference": "WWWDDWWDDDWWWDDW"
+        },
+        "fixed_48": {
+          "reference": "LWWDWLDWDLDWLLDW"
+        },
+        "fixed_64": {
+          "reference": "DWWWWLWWWWDWLWWD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDDDDLDDDDDWWDD"
+        },
+        "selfplay_8": {
+          "reference": "WLWDLDLDWDLDWLDD"
+        },
+        "selfplay_16": {
+          "reference": "LLWWWDLWDWDDWDDD"
+        },
+        "selfplay_32": {
+          "reference": "DDDWWWDWDDDWWWWD"
+        },
+        "selfplay_48": {
+          "reference": "DDDWDDDWDWDDDDDW"
+        },
+        "selfplay_64": {
+          "reference": "WDWWDDDDWDDDDDDW"
+        },
+        "fixed_8": {
+          "reference": "WLWDDLDDWLWDWLDW"
+        },
+        "fixed_16": {
+          "reference": "LWDWWLLWDWDWWLDL"
+        },
+        "fixed_32": {
+          "reference": "WWWDWDWWWWWWWLWD"
+        },
+        "fixed_48": {
+          "reference": "WWWWDWWWWLWWDLDD"
+        },
+        "fixed_64": {
+          "reference": "DWWWWDWWDLDWWLWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDWDDDDDDLDDLWDD"
+        },
+        "selfplay_8": {
+          "reference": "LWWWDDDDWDWLLDWW"
+        },
+        "selfplay_16": {
+          "reference": "DDDWDWWWDDDDDWWW"
+        },
+        "selfplay_32": {
+          "reference": "DWDWDDLDDWLDWWWD"
+        },
+        "selfplay_48": {
+          "reference": "WWWDLDDWDDDWWDWW"
+        },
+        "selfplay_64": {
+          "reference": "DDWDLDLDDWLWWDWD"
+        },
+        "fixed_8": {
+          "reference": "DDLLDDDDDLLWDDWD"
+        },
+        "fixed_16": {
+          "reference": "DDDDWLDWDLDLWWDW"
+        },
+        "fixed_32": {
+          "reference": "DWWWWLLDWLDDWLDW"
+        },
+        "fixed_48": {
+          "reference": "DWWWWDWWWLWWDLWW"
+        },
+        "fixed_64": {
+          "reference": "WWWWWDWWWLWWWLWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDWDDLDDWDDWLDD"
+        },
+        "selfplay_8": {
+          "reference": "LDDDDDLWWDDWDWDL"
+        },
+        "selfplay_16": {
+          "reference": "DLDWDLWDLWDLDWWW"
+        },
+        "selfplay_32": {
+          "reference": "WDDWWWDWDDWDDDWD"
+        },
+        "selfplay_48": {
+          "reference": "DWDWDWWLDWDWLDDW"
+        },
+        "selfplay_64": {
+          "reference": "DDDDDDWDDDDWDWWD"
+        },
+        "fixed_8": {
+          "reference": "LDWWDLLDDDDWWWDD"
+        },
+        "fixed_16": {
+          "reference": "DWDWDLWWWWWDWDWW"
+        },
+        "fixed_32": {
+          "reference": "WWWWWDWWLWLWWLWD"
+        },
+        "fixed_48": {
+          "reference": "DWDDWDWWWWWWWWLW"
+        },
+        "fixed_64": {
+          "reference": "DWWDWWWWDWDDWLWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDWDDDDDDDWDDDDD"
+        },
+        "selfplay_8": {
+          "reference": "DDDDDLWWDDDWWWDD"
+        },
+        "selfplay_16": {
+          "reference": "WDDWDDWLWDDDWDWL"
+        },
+        "selfplay_32": {
+          "reference": "WLLDDDWWDLWDWLWD"
+        },
+        "selfplay_48": {
+          "reference": "DDDWDDWWDDWDWWWD"
+        },
+        "selfplay_64": {
+          "reference": "DLWDLDDLLWDDWWWD"
+        },
+        "fixed_8": {
+          "reference": "DWWLDDDLLLLWWDWW"
+        },
+        "fixed_16": {
+          "reference": "WLWDLDLLWDDWDLWW"
+        },
+        "fixed_32": {
+          "reference": "DWDDWDWWWLDWWLWW"
+        },
+        "fixed_48": {
+          "reference": "DWWWDDWWWLLWWLWL"
+        },
+        "fixed_64": {
+          "reference": "DWWWDWWWWLWWWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDWDDDDDDDDLLDD"
+        },
+        "selfplay_8": {
+          "reference": "DDLDDDLDWLDDDDLD"
+        },
+        "selfplay_16": {
+          "reference": "WDWWDDDLDDDDWDWD"
+        },
+        "selfplay_32": {
+          "reference": "DLWDDLDLDDDDDDDW"
+        },
+        "selfplay_48": {
+          "reference": "DWDLDDWLDDDDDDDW"
+        },
+        "selfplay_64": {
+          "reference": "DDWLDDDWDDDDDDDW"
+        },
+        "fixed_8": {
+          "reference": "DDWDDDDDDDLWWDDD"
+        },
+        "fixed_16": {
+          "reference": "DDLWDLLLDDDWWDWW"
+        },
+        "fixed_32": {
+          "reference": "DDWWDDWLWLWWWWWL"
+        },
+        "fixed_48": {
+          "reference": "DWWWDWWWWLWWWDWD"
+        },
+        "fixed_64": {
+          "reference": "DWLWDWWWWLWLWLWW"
+        }
+      }
+    },
+    "workshop-v2-1090103": {
+      "731101": {
+        "initial": {
+          "reference": "DLLLLLLLDDLDLLLD"
+        },
+        "selfplay_8": {
+          "reference": "DWDDWLLLWWLWWWLD"
+        },
+        "selfplay_16": {
+          "reference": "WDWWWDWWDWWDWLWD"
+        },
+        "selfplay_32": {
+          "reference": "DLWDDDLWDWDWWDLL"
+        },
+        "selfplay_48": {
+          "reference": "WDDDWDWWWWDWDWWL"
+        },
+        "selfplay_64": {
+          "reference": "WWDWWDWWWDWDLDWW"
+        },
+        "fixed_8": {
+          "reference": "DDDDLDWDDWDWWWDW"
+        },
+        "fixed_16": {
+          "reference": "DDDDDDLWWWLWWWWW"
+        },
+        "fixed_32": {
+          "reference": "DLDWDDLWDLDWWLWL"
+        },
+        "fixed_48": {
+          "reference": "DWWWWLLWWDDDWWDD"
+        },
+        "fixed_64": {
+          "reference": "DLWWWLWWLWWLLWWL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDLLLDDDLDDLLD"
+        },
+        "selfplay_8": {
+          "reference": "DWLWLLDLDWLDWLDD"
+        },
+        "selfplay_16": {
+          "reference": "LDLWDWDDWLDLLWDW"
+        },
+        "selfplay_32": {
+          "reference": "DDWDWDLWDWWWWWWD"
+        },
+        "selfplay_48": {
+          "reference": "WDDWWWWDDWWLWWWD"
+        },
+        "selfplay_64": {
+          "reference": "DDDDDDDWWWLLDDWW"
+        },
+        "fixed_8": {
+          "reference": "WDLLWDWLLDLWWWWL"
+        },
+        "fixed_16": {
+          "reference": "LLWWWLWWLLWWWDDW"
+        },
+        "fixed_32": {
+          "reference": "LDWWWLWWWWLDWWDW"
+        },
+        "fixed_48": {
+          "reference": "WWWDWLWWLWDWLWWD"
+        },
+        "fixed_64": {
+          "reference": "WDWWWDWWLDWWLWWD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DLDDLLLDLDLWDLLL"
+        },
+        "selfplay_8": {
+          "reference": "LDDWWWWLDDLDDLDD"
+        },
+        "selfplay_16": {
+          "reference": "DDDDWWWDLDLDWWLW"
+        },
+        "selfplay_32": {
+          "reference": "WDWWDDLWWWLWWLWW"
+        },
+        "selfplay_48": {
+          "reference": "DDWDWDDDWWWLWLDW"
+        },
+        "selfplay_64": {
+          "reference": "DDWWWWWWWDWWWWWD"
+        },
+        "fixed_8": {
+          "reference": "DWWLDLLLWDLWLWDW"
+        },
+        "fixed_16": {
+          "reference": "DDWWDDWWWWLWDWLW"
+        },
+        "fixed_32": {
+          "reference": "WDLWDWLDLWWWLLWL"
+        },
+        "fixed_48": {
+          "reference": "WWWWWDLWLWLWDWWL"
+        },
+        "fixed_64": {
+          "reference": "WDWLWWLWWWLWDLWL"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDLLLDLWLDDLLL"
+        },
+        "selfplay_8": {
+          "reference": "DLDDDDWWDDDLWWWD"
+        },
+        "selfplay_16": {
+          "reference": "DDWWDWWWLWDWWLWW"
+        },
+        "selfplay_32": {
+          "reference": "DDWWWWDWWDDWDLDW"
+        },
+        "selfplay_48": {
+          "reference": "DDWWDWDWWDDWWLWW"
+        },
+        "selfplay_64": {
+          "reference": "DDWWWWWWWWDWDWWW"
+        },
+        "fixed_8": {
+          "reference": "DDDWWLWWWDDDWDWD"
+        },
+        "fixed_16": {
+          "reference": "LLLWWDDWWWLDLLDW"
+        },
+        "fixed_32": {
+          "reference": "DWWWWLWWWWLDWWWL"
+        },
+        "fixed_48": {
+          "reference": "LWWLWDWWWWWWWLWW"
+        },
+        "fixed_64": {
+          "reference": "LDWLWWWWWWWWWLWD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLLDDLLLDLDDLDLL"
+        },
+        "selfplay_8": {
+          "reference": "DDLWWDWLWWLDDLWL"
+        },
+        "selfplay_16": {
+          "reference": "DDDWDLWWDWLWLDDW"
+        },
+        "selfplay_32": {
+          "reference": "WWWWDLWWWWLWWLWW"
+        },
+        "selfplay_48": {
+          "reference": "WDWDDLWWWWWWDLDD"
+        },
+        "selfplay_64": {
+          "reference": "DWWWWWWWDDWWLDDD"
+        },
+        "fixed_8": {
+          "reference": "DDLLDLWDDLLWDLDW"
+        },
+        "fixed_16": {
+          "reference": "DLWWWWWLLLWDLLDL"
+        },
+        "fixed_32": {
+          "reference": "DDDLWWWWLLWWLLWW"
+        },
+        "fixed_48": {
+          "reference": "LWWLWWDWWDWWLLWW"
+        },
+        "fixed_64": {
+          "reference": "DWWDWWDWWWWWWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "WLDLLLLLDDDWLLLL"
+        },
+        "selfplay_8": {
+          "reference": "WLLWLDDLLWLWWDDL"
+        },
+        "selfplay_16": {
+          "reference": "DDDDDWDDWDLWWWDL"
+        },
+        "selfplay_32": {
+          "reference": "WWDWDWWLDDDWDWDD"
+        },
+        "selfplay_48": {
+          "reference": "WWDDDWDLDDDDLDDD"
+        },
+        "selfplay_64": {
+          "reference": "WWDWDDDLDDDDDDDW"
+        },
+        "fixed_8": {
+          "reference": "WDWWWDLLLDLWDWWL"
+        },
+        "fixed_16": {
+          "reference": "LWWDWWWWWLLDLLLW"
+        },
+        "fixed_32": {
+          "reference": "LWWWWLWWDWWWLWDW"
+        },
+        "fixed_48": {
+          "reference": "WLWWWWDWDWWWDWWW"
+        },
+        "fixed_64": {
+          "reference": "WWWWWDWWWWLWDWDW"
+        }
+      }
+    },
+    "workshop-v2-1090104": {
+      "731101": {
+        "initial": {
+          "reference": "DDDLDDDDDDDDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "DWLDDWWDDDDDDDLW"
+        },
+        "selfplay_16": {
+          "reference": "WWDWLWWWDDDDDDWW"
+        },
+        "selfplay_32": {
+          "reference": "WLDWWWWDDWWWDDDL"
+        },
+        "selfplay_48": {
+          "reference": "LDDDDDWDWDWWDDLW"
+        },
+        "selfplay_64": {
+          "reference": "LWDWWDDDDDWWDDDW"
+        },
+        "fixed_8": {
+          "reference": "DWDDLDWDDDDDDDDW"
+        },
+        "fixed_16": {
+          "reference": "DDDDWDDDDDWWDDWL"
+        },
+        "fixed_32": {
+          "reference": "DWDDWWDDDDDDDWWD"
+        },
+        "fixed_48": {
+          "reference": "WWDWWDWLWDWWWWWL"
+        },
+        "fixed_64": {
+          "reference": "DWDWWDDLDWWDWWLD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDDDDLDDDDDLDDD"
+        },
+        "selfplay_8": {
+          "reference": "LWDDDDWLLDLDDLDL"
+        },
+        "selfplay_16": {
+          "reference": "LDDWLDDLDDDWDWWD"
+        },
+        "selfplay_32": {
+          "reference": "DDDWWDDDDDWDDDWW"
+        },
+        "selfplay_48": {
+          "reference": "DDDDWWWLDDWDWWWD"
+        },
+        "selfplay_64": {
+          "reference": "DWDDDDDDDDDDDDLW"
+        },
+        "fixed_8": {
+          "reference": "DWWDDDDDDDWLWDLL"
+        },
+        "fixed_16": {
+          "reference": "DDDWDWWLLDWWWWWL"
+        },
+        "fixed_32": {
+          "reference": "LWLWDDWLWDWWDWWD"
+        },
+        "fixed_48": {
+          "reference": "LWDWWWDLWDLDLWLW"
+        },
+        "fixed_64": {
+          "reference": "LDDWWDWLDDDLWLWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDLDDLDDDDDWDWD"
+        },
+        "selfplay_8": {
+          "reference": "LWDWDDWDDDDDWWDD"
+        },
+        "selfplay_16": {
+          "reference": "WWDWLDWDDDDDWDWD"
+        },
+        "selfplay_32": {
+          "reference": "DDDDWDDLDDWWWDWD"
+        },
+        "selfplay_48": {
+          "reference": "DWWDWDDLDDDDWDWW"
+        },
+        "selfplay_64": {
+          "reference": "DWDDDWDLWDWDWDWD"
+        },
+        "fixed_8": {
+          "reference": "LWDDDWLLDDDLWWWW"
+        },
+        "fixed_16": {
+          "reference": "DLWWLWLDDWWDWDLD"
+        },
+        "fixed_32": {
+          "reference": "DWLWDDWWDWWDWWWL"
+        },
+        "fixed_48": {
+          "reference": "WDWDLDLDDDWWWDWL"
+        },
+        "fixed_64": {
+          "reference": "DDWWWDWLDDLWWDLW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDDDDDLDLLWD"
+        },
+        "selfplay_8": {
+          "reference": "DDWDDDDDDDWLDDWW"
+        },
+        "selfplay_16": {
+          "reference": "DDDWWDWDDDLDDDWW"
+        },
+        "selfplay_32": {
+          "reference": "LDDDWDDLDDWDDDWW"
+        },
+        "selfplay_48": {
+          "reference": "LWDDDWWLDDWDDDDL"
+        },
+        "selfplay_64": {
+          "reference": "LDDDDWWLDDWDWDWW"
+        },
+        "fixed_8": {
+          "reference": "DWDDDDDDDDDWDDWD"
+        },
+        "fixed_16": {
+          "reference": "WWDDLWWDDDWWWDWD"
+        },
+        "fixed_32": {
+          "reference": "WWWWWLDLWLWLWDLW"
+        },
+        "fixed_48": {
+          "reference": "DLDDDWWLWDLWWWLD"
+        },
+        "fixed_64": {
+          "reference": "WWLWDWWLDWWLDWLW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDDDLDDDDDDDDW"
+        },
+        "selfplay_8": {
+          "reference": "WDDDDLDLDDLWDDDD"
+        },
+        "selfplay_16": {
+          "reference": "DWWDDDDDDDDLDDDW"
+        },
+        "selfplay_32": {
+          "reference": "DWDWLDWLDDWLWDDW"
+        },
+        "selfplay_48": {
+          "reference": "DDDDDWDDDDWDDWDD"
+        },
+        "selfplay_64": {
+          "reference": "DDDDDDDDDDWDLDWL"
+        },
+        "fixed_8": {
+          "reference": "WWWDDLDDDDWDDDDL"
+        },
+        "fixed_16": {
+          "reference": "LDDWLDWDDWWDDDDW"
+        },
+        "fixed_32": {
+          "reference": "DWWLLWWWDWDDWDDW"
+        },
+        "fixed_48": {
+          "reference": "WWWDWDWWDDLWWWWL"
+        },
+        "fixed_64": {
+          "reference": "WDWWWDDWDWWWLWDD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDDDDDDLDLLWD"
+        },
+        "selfplay_8": {
+          "reference": "WWDDDDLDDDDLDWLD"
+        },
+        "selfplay_16": {
+          "reference": "DDWLWDDDDDDDDDDD"
+        },
+        "selfplay_32": {
+          "reference": "DDDDDDDDDDDDDDDD"
+        },
+        "selfplay_48": {
+          "reference": "DDDLDDDDDDDDLDWW"
+        },
+        "selfplay_64": {
+          "reference": "DDDDDDDDDWDDDDLW"
+        },
+        "fixed_8": {
+          "reference": "DDDDWLWDDDDDWDWD"
+        },
+        "fixed_16": {
+          "reference": "WDWDLDDWDDDLWDDD"
+        },
+        "fixed_32": {
+          "reference": "DWLLWDDLDDWWWDWW"
+        },
+        "fixed_48": {
+          "reference": "DDDLWLWWDWWWWDDD"
+        },
+        "fixed_64": {
+          "reference": "DWLWWWWWDWLWWWDW"
+        }
+      }
+    },
+    "workshop-v2-1090105": {
+      "731101": {
+        "initial": {
+          "reference": "LDDDLLDDDLDDDDLD"
+        },
+        "selfplay_8": {
+          "reference": "WLLWDLDWDDLWWWWW"
+        },
+        "selfplay_16": {
+          "reference": "LDWLWLWDDDDDDDDD"
+        },
+        "selfplay_32": {
+          "reference": "DWDDWWDLDDDDWDDW"
+        },
+        "selfplay_48": {
+          "reference": "DDWDWWDWDDDWWWLW"
+        },
+        "selfplay_64": {
+          "reference": "DDWDWWDDWDDDDDWL"
+        },
+        "fixed_8": {
+          "reference": "WLWDWDWLLWDDDDLD"
+        },
+        "fixed_16": {
+          "reference": "DDDDWWWWDDDDDDLL"
+        },
+        "fixed_32": {
+          "reference": "WDDDLWWWWWDWWWLW"
+        },
+        "fixed_48": {
+          "reference": "WLWDWLLWWDDWDWLL"
+        },
+        "fixed_64": {
+          "reference": "WWWLWWLWLDDDDWWL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDLDLDWLDDDDDDD"
+        },
+        "selfplay_8": {
+          "reference": "DDWLLDDDDLDLDDDD"
+        },
+        "selfplay_16": {
+          "reference": "DDWDLWDLDDLDLDDW"
+        },
+        "selfplay_32": {
+          "reference": "WDDLWWWWWWDDDWDW"
+        },
+        "selfplay_48": {
+          "reference": "DWDDDDDDWWWDWDDL"
+        },
+        "selfplay_64": {
+          "reference": "DWWDDWDDDDDDDDDW"
+        },
+        "fixed_8": {
+          "reference": "LLWWLWDLLDDLDDWW"
+        },
+        "fixed_16": {
+          "reference": "DDWWWLWWWDWWWWDD"
+        },
+        "fixed_32": {
+          "reference": "DLWLDLDWWWWDLWDW"
+        },
+        "fixed_48": {
+          "reference": "WWWDWWWWDWDWDWLW"
+        },
+        "fixed_64": {
+          "reference": "WWWWWLLDDWDWDWWL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDLLWDDDDDDDDD"
+        },
+        "selfplay_8": {
+          "reference": "DWDWLLWLDDLDWLWD"
+        },
+        "selfplay_16": {
+          "reference": "WDWWWDWDDWDDWDWW"
+        },
+        "selfplay_32": {
+          "reference": "DWWDWWDDDWDDWDWW"
+        },
+        "selfplay_48": {
+          "reference": "DDWDWWDWLWDWDDWD"
+        },
+        "selfplay_64": {
+          "reference": "WDLWWWDLDWDWDDDW"
+        },
+        "fixed_8": {
+          "reference": "DDLDLWDDLWWDDDLW"
+        },
+        "fixed_16": {
+          "reference": "DDDDDWDWLDWDDDWL"
+        },
+        "fixed_32": {
+          "reference": "WDWDLLWLWLLWWWWW"
+        },
+        "fixed_48": {
+          "reference": "DDLDWLWLLLWWWWWD"
+        },
+        "fixed_64": {
+          "reference": "DWWLWWWWWDWWWDWD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDWLWLLDDDDDLD"
+        },
+        "selfplay_8": {
+          "reference": "DWLLDWWLDWDWDDLW"
+        },
+        "selfplay_16": {
+          "reference": "DDWDLLWLLLDWDDLW"
+        },
+        "selfplay_32": {
+          "reference": "WDDWWWWDLDDDDDWW"
+        },
+        "selfplay_48": {
+          "reference": "DDLDDWWDWLWWDWWW"
+        },
+        "selfplay_64": {
+          "reference": "DDWWDWWWWLDWDWDW"
+        },
+        "fixed_8": {
+          "reference": "LDWDLWWWDDDDDDDW"
+        },
+        "fixed_16": {
+          "reference": "WDWWWLWWDWDDDDLW"
+        },
+        "fixed_32": {
+          "reference": "WWLWWLWWWDWDDDDW"
+        },
+        "fixed_48": {
+          "reference": "WWWLWLWWWWLDDDLW"
+        },
+        "fixed_64": {
+          "reference": "WDWDWWWWWWWWWLWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDLDWWWDDDDDWDLD"
+        },
+        "selfplay_8": {
+          "reference": "DLLWWWLWDDDDDDDW"
+        },
+        "selfplay_16": {
+          "reference": "DDDLWLDWWWDDDWWW"
+        },
+        "selfplay_32": {
+          "reference": "WDWDDLDWWWWDWDWW"
+        },
+        "selfplay_48": {
+          "reference": "DDWDWWWWWWDWWLDW"
+        },
+        "selfplay_64": {
+          "reference": "WDDDWWWWDDWDWDDW"
+        },
+        "fixed_8": {
+          "reference": "DDWDLWDDWWWDLDDL"
+        },
+        "fixed_16": {
+          "reference": "WDDDDWWLLLDLDWDW"
+        },
+        "fixed_32": {
+          "reference": "WWLDLLWWDDDDWWWW"
+        },
+        "fixed_48": {
+          "reference": "WWWWLLDWLLWDWWWW"
+        },
+        "fixed_64": {
+          "reference": "LWWDWLDWLLDDDWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDLDLLLDDDDDDDLD"
+        },
+        "selfplay_8": {
+          "reference": "DDDDDWDDLWDDDDDD"
+        },
+        "selfplay_16": {
+          "reference": "DDWLDWWWDDDDDDDW"
+        },
+        "selfplay_32": {
+          "reference": "DDWDWWLWDDDDLDLD"
+        },
+        "selfplay_48": {
+          "reference": "DDDDWWWWWDDDDDDD"
+        },
+        "selfplay_64": {
+          "reference": "DDDWWWDWDLDDLDLD"
+        },
+        "fixed_8": {
+          "reference": "WDDDWWWWDDDDDDDW"
+        },
+        "fixed_16": {
+          "reference": "WDWLWWWWWDWWDLDW"
+        },
+        "fixed_32": {
+          "reference": "WWLLWLWLWLDWLWWW"
+        },
+        "fixed_48": {
+          "reference": "WWWDWLWLWWWWWWWL"
+        },
+        "fixed_64": {
+          "reference": "WDWLWLWLWWDWWWWW"
+        }
+      }
+    }
+  }
+}

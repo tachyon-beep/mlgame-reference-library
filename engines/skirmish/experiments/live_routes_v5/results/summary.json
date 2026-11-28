@@ -1,0 +1,324 @@
+{
+  "protocol_sha256": "3484ce3f25016bed3010f280971ae59949b7baa8e8a0a0f242fc13f81f361afb",
+  "policies_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+  "strata": {
+    "rookie_ref0": {
+      "games": 384,
+      "wins": 24,
+      "draws": 244,
+      "losses": 116,
+      "win_rate": 0.0625,
+      "score": 0.3802083333333333,
+      "first_vertical": {
+        "ladder": 212,
+        "stairs": 145,
+        "none": 27
+      },
+      "first_vertical_changed": {
+        "game": 90,
+        "reference": 124,
+        "opponent": 219
+      }
+    },
+    "regular_ref0": {
+      "games": 384,
+      "wins": 80,
+      "draws": 236,
+      "losses": 68,
+      "win_rate": 0.20833333333333334,
+      "score": 0.515625,
+      "first_vertical": {
+        "ladder": 188,
+        "stairs": 152,
+        "none": 44
+      },
+      "first_vertical_changed": {
+        "game": 124,
+        "reference": 163,
+        "opponent": 235
+      }
+    },
+    "veteran_ref0": {
+      "games": 384,
+      "wins": 160,
+      "draws": 190,
+      "losses": 34,
+      "win_rate": 0.4166666666666667,
+      "score": 0.6640625,
+      "first_vertical": {
+        "ladder": 205,
+        "stairs": 122,
+        "none": 57
+      },
+      "first_vertical_changed": {
+        "game": 89,
+        "reference": 136,
+        "opponent": 230
+      }
+    },
+    "rookie_ref1": {
+      "games": 384,
+      "wins": 28,
+      "draws": 260,
+      "losses": 96,
+      "win_rate": 0.07291666666666667,
+      "score": 0.4114583333333333,
+      "first_vertical": {
+        "ladder": 208,
+        "stairs": 144,
+        "none": 32
+      },
+      "first_vertical_changed": {
+        "game": 89,
+        "reference": 112,
+        "opponent": 203
+      }
+    },
+    "regular_ref1": {
+      "games": 384,
+      "wins": 109,
+      "draws": 225,
+      "losses": 50,
+      "win_rate": 0.2838541666666667,
+      "score": 0.5768229166666666,
+      "first_vertical": {
+        "stairs": 162,
+        "none": 25,
+        "ladder": 197
+      },
+      "first_vertical_changed": {
+        "game": 99,
+        "reference": 118,
+        "opponent": 202
+      }
+    },
+    "veteran_ref1": {
+      "games": 384,
+      "wins": 173,
+      "draws": 184,
+      "losses": 27,
+      "win_rate": 0.4505208333333333,
+      "score": 0.6901041666666666,
+      "first_vertical": {
+        "stairs": 206,
+        "none": 29,
+        "ladder": 149
+      },
+      "first_vertical_changed": {
+        "game": 73,
+        "reference": 101,
+        "opponent": 217
+      }
+    }
+  },
+  "first_route_mismatch_on_tier_swap": {
+    "0": {
+      "rookie_vs_regular": 167,
+      "regular_vs_veteran": 213,
+      "rookie_vs_veteran": 206
+    },
+    "1": {
+      "rookie_vs_regular": 162,
+      "regular_vs_veteran": 163,
+      "rookie_vs_veteran": 183
+    }
+  },
+  "seat_contrasts": {
+    "ref0_regular_minus_rookie_win_rate": {
+      "estimate": 0.14583333333333334,
+      "simultaneous_ci95": [
+        0.08086445851137357,
+        0.2108022081552931
+      ]
+    },
+    "ref0_regular_minus_rookie_score": {
+      "estimate": 0.13541666666666666,
+      "simultaneous_ci95": [
+        0.08092296585784273,
+        0.1899103674754906
+      ]
+    },
+    "ref0_veteran_minus_regular_win_rate": {
+      "estimate": 0.20833333333333334,
+      "simultaneous_ci95": [
+        0.12571983203723563,
+        0.29094683462943105
+      ]
+    },
+    "ref0_veteran_minus_regular_score": {
+      "estimate": 0.1484375,
+      "simultaneous_ci95": [
+        0.08836297147159104,
+        0.20851202852840894
+      ]
+    },
+    "ref1_regular_minus_rookie_win_rate": {
+      "estimate": 0.2109375,
+      "simultaneous_ci95": [
+        0.14222825078474416,
+        0.27964674921525584
+      ]
+    },
+    "ref1_regular_minus_rookie_score": {
+      "estimate": 0.16536458333333334,
+      "simultaneous_ci95": [
+        0.11014260942436155,
+        0.22058655724230514
+      ]
+    },
+    "ref1_veteran_minus_regular_win_rate": {
+      "estimate": 0.16666666666666666,
+      "simultaneous_ci95": [
+        0.078125,
+        0.2552083333333333
+      ]
+    },
+    "ref1_veteran_minus_regular_score": {
+      "estimate": 0.11328125,
+      "simultaneous_ci95": [
+        0.05590515895408068,
+        0.17065734104591931
+      ]
+    }
+  },
+  "positive_all_lower_bounds": true,
+  "same_state": {
+    "0": {
+      "opportunities": 383,
+      "games": 384,
+      "mean_vertical_mass": {
+        "rookie": 0.19480694649627853,
+        "regular": 0.1743697846392489,
+        "veteran": 0.08699354764526687
+      },
+      "pairs": {
+        "rookie_vs_regular": {
+          "mean_category_total_variation": 0.12103829494348944,
+          "common_draw_disagreements": 66
+        },
+        "regular_vs_veteran": {
+          "mean_category_total_variation": 0.31260363168839156,
+          "common_draw_disagreements": 148
+        },
+        "rookie_vs_veteran": {
+          "mean_category_total_variation": 0.4327328253521655,
+          "common_draw_disagreements": 194
+        }
+      }
+    },
+    "1": {
+      "opportunities": 384,
+      "games": 384,
+      "mean_vertical_mass": {
+        "rookie": 0.19719843184097952,
+        "regular": 0.20859740776959965,
+        "veteran": 0.22972626506149904
+      },
+      "pairs": {
+        "rookie_vs_regular": {
+          "mean_category_total_variation": 0.12512726355025114,
+          "common_draw_disagreements": 56
+        },
+        "regular_vs_veteran": {
+          "mean_category_total_variation": 0.295840901843527,
+          "common_draw_disagreements": 151
+        },
+        "rookie_vs_veteran": {
+          "mean_category_total_variation": 0.412545693316013,
+          "common_draw_disagreements": 194
+        }
+      }
+    }
+  },
+  "live_examples": {
+    "rookie_vs_regular": {
+      "seed": 641000021,
+      "decision": 2,
+      "same_prior_events": 1,
+      "reference_side": 0,
+      "policies": {
+        "rookie": {
+          "choice": {
+            "fighter": 2,
+            "kind": "aim",
+            "target": null
+          },
+          "route": "other",
+          "route_probability": 0.18639745126936275,
+          "action_probability": 0.18639745126936275,
+          "from_label": "East stairwell",
+          "target_label": null,
+          "text": "B1 takes aim.",
+          "round": 1,
+          "same_state_action_probabilities": {
+            "rookie": 0.18639745126936275,
+            "regular": 0.14557197654119536
+          }
+        },
+        "regular": {
+          "choice": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "perch"
+          },
+          "route": "stairs",
+          "route_probability": 0.2161747849124692,
+          "action_probability": 0.2161747849124692,
+          "from_label": "East stairwell",
+          "target_label": "East platform",
+          "text": "B1 moves to East platform via stairs.",
+          "round": 1,
+          "same_state_action_probabilities": {
+            "rookie": 0.22315825759174232,
+            "regular": 0.2161747849124692
+          }
+        }
+      }
+    },
+    "regular_vs_veteran": {
+      "seed": 641000020,
+      "decision": 2,
+      "same_prior_events": 1,
+      "reference_side": 0,
+      "policies": {
+        "regular": {
+          "choice": {
+            "fighter": 3,
+            "kind": "aim",
+            "target": null
+          },
+          "route": "other",
+          "route_probability": 0.1507518364931695,
+          "action_probability": 0.1507518364931695,
+          "from_label": "East quay",
+          "target_label": null,
+          "text": "B2 takes aim.",
+          "round": 1,
+          "same_state_action_probabilities": {
+            "regular": 0.1507518364931695,
+            "veteran": 0.03721909015705292
+          }
+        },
+        "veteran": {
+          "choice": {
+            "fighter": 3,
+            "kind": "move",
+            "target": "south"
+          },
+          "route": "ladder",
+          "route_probability": 0.08973431539403175,
+          "action_probability": 0.08973431539403175,
+          "from_label": "East quay",
+          "target_label": "East gantry",
+          "text": "B2 moves to East gantry via ladder.",
+          "round": 1,
+          "same_state_action_probabilities": {
+            "regular": 0.18828408137564884,
+            "veteran": 0.08973431539403175
+          }
+        }
+      }
+    }
+  },
+  "fixture_sha256": "0605ace40efadbb9c56837ba8ed98d9892c670352d682fca7f280f47392f7954"
+}

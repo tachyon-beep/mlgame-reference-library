@@ -1,0 +1,6 @@
+Fixed-arena route audit, predeclared v5 protocol
+===============================================
+
+Use the frozen v5 Reference, Rookie and Veteran pack certified by artifacts/v5/evaluation.json (SHA256 637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af). Sample all 256 consecutive fresh seeds from 269000000 through 269000255, with Reference in both seats for each opponent, for 1,024 live matches. Select rules version 5 explicitly. Keep the demo arena and starting locations fixed.
+
+Use the measures and selection rules in route-diversity-v4-protocol.rst. Report per-game traversal, Hold, unmoved fighter, and stationary gang incidence, the six exclusive route patterns, and their diversity by tier, seat and gang. For the normal deployment, look for the same opponent fighter climbing stairs or ladder as its gang's first ascent in different games of the same tier. Compare the first policy-dependent action on a matched seed and verify the preceding state and random streams. Use the same tie-breaks as the v4 audit. Use the already frozen v5 ammo audit's first Veteran immediate shot after a successful reload as an independent presenter example. Examples illustrate decisions and do not determine the aggregate.

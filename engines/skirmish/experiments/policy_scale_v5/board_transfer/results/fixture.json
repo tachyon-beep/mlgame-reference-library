@@ -1,0 +1,44 @@
+{
+  "workshop-v2-3685360911": {
+    "row": {
+      "cluster": 0,
+      "layout_id": 3685360911,
+      "family": "workshop",
+      "arena": "workshop-v2-3685360911",
+      "seed": 934800000,
+      "reference_side": 0,
+      "target_outcome": "loss",
+      "decisions": 56,
+      "rounds": 10,
+      "reason": "elimination"
+    },
+    "west_east_model_digests": [
+      "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0"
+    ],
+    "first_action": "B1 moves to East floor station via walk.",
+    "verified": "Verified 56 decisions from seed 934800000.",
+    "replay_sha256": "0d167b2dbe2f8f3ba77622e2f774d10d90c155cb14d81cf152f46614ca805cd9"
+  },
+  "demo": {
+    "row": {
+      "cluster": 0,
+      "layout_id": 3685360911,
+      "family": "demo",
+      "arena": "demo",
+      "seed": 934800000,
+      "reference_side": 0,
+      "target_outcome": "win",
+      "decisions": 46,
+      "rounds": 8,
+      "reason": "elimination"
+    },
+    "west_east_model_digests": [
+      "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0"
+    ],
+    "first_action": "B1 moves to East stairwell via walk.",
+    "verified": "Verified 46 decisions from seed 934800000.",
+    "replay_sha256": "c836389e3c75d87b289d6e9d3746ab8a102ae5e21312537fa6c944855d586366"
+  }
+}

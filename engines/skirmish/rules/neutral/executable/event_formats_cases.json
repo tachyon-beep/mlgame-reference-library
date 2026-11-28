@@ -1,0 +1,4597 @@
+[
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "commander",
+      "legal_starting_choices": [
+        "s",
+        "ability"
+      ],
+      "choice": "s"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "s",
+      "price": 0
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "deputy",
+      "legal_starting_choices": [
+        "s",
+        "ability"
+      ],
+      "choice": "ability"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "ability",
+      "price": 0
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "commander",
+      "legal_starting_choices": [
+        "s",
+        "ability"
+      ],
+      "choice": "x"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "line",
+      "legal_starting_choices": [
+        "s",
+        "ability"
+      ]
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "commander",
+      "legal_starting_choices": [
+        "s",
+        "ability"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "request": "choose_starting_skill_or_ability",
+      "choices": [
+        "s",
+        "ability"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_founding_limit",
+    "inputs": {
+      "budget": 1250,
+      "spent": 1200,
+      "listed": 10,
+      "hires": 1,
+      "support": 1,
+      "minimum": 10,
+      "maximum": 12
+    },
+    "expected": {
+      "legal": true,
+      "minimum_count": 10,
+      "maximum_count": 12,
+      "unspent_lost_if_founded": 50,
+      "starting_wealth": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_founding_limit",
+    "inputs": {
+      "budget": 1250,
+      "spent": 1200,
+      "listed": 9,
+      "hires": 1,
+      "support": 1,
+      "minimum": 10,
+      "maximum": 12
+    },
+    "expected": {
+      "legal": false,
+      "minimum_count": 9,
+      "maximum_count": 11,
+      "unspent_lost_if_founded": 50,
+      "starting_wealth": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_founding_limit",
+    "inputs": {
+      "budget": 1250,
+      "spent": 1200,
+      "listed": 10,
+      "hires": 1,
+      "support": 2,
+      "minimum": 10,
+      "maximum": 12
+    },
+    "expected": {
+      "legal": false,
+      "minimum_count": 10,
+      "maximum_count": 13,
+      "unspent_lost_if_founded": 50,
+      "starting_wealth": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_founding_limit",
+    "inputs": {
+      "budget": 1250,
+      "spent": 1251,
+      "listed": 10,
+      "hires": 1,
+      "support": 1,
+      "minimum": 10,
+      "maximum": 12
+    },
+    "expected": {
+      "legal": false,
+      "minimum_count": 10,
+      "maximum_count": 12,
+      "unspent_lost_if_founded": 0,
+      "starting_wealth": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_founding_limit",
+    "inputs": {
+      "budget": 2200,
+      "spent": 1200,
+      "listed": 10,
+      "hires": 1,
+      "support": 1,
+      "minimum": null,
+      "maximum": null
+    },
+    "expected": {
+      "legal": true,
+      "minimum_count": 10,
+      "maximum_count": 12,
+      "unspent_lost_if_founded": 1000,
+      "starting_wealth": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_register_members",
+    "inputs": {
+      "template_composition_legal": true,
+      "members": [
+        {
+          "id": "u",
+          "card": true,
+          "profile": true,
+          "equipment_recorded": true,
+          "representation": true
+        }
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "missing": {}
+    },
+    "pages": [
+      96,
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_register_members",
+    "inputs": {
+      "template_composition_legal": false,
+      "members": [
+        {
+          "id": "u",
+          "card": true,
+          "profile": true,
+          "equipment_recorded": true,
+          "representation": true
+        }
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "missing": {}
+    },
+    "pages": [
+      96,
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_register_members",
+    "inputs": {
+      "template_composition_legal": true,
+      "members": [
+        {
+          "id": "u",
+          "card": true,
+          "profile": true,
+          "equipment_recorded": true,
+          "representation": true
+        },
+        {
+          "id": "support",
+          "card": true,
+          "profile": true,
+          "equipment_recorded": true,
+          "representation": false
+        }
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "missing": {
+        "support": [
+          "representation"
+        ]
+      }
+    },
+    "pages": [
+      96,
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "market",
+      "price": 35,
+      "rarity": 10,
+      "access_limit": 10
+    },
+    "expected": {
+      "legal": true,
+      "price": 35,
+      "destination": "unit"
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "market",
+      "price": 35,
+      "rarity": 11,
+      "access_limit": 10
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "market",
+      "price": 35,
+      "rarity": 10,
+      "access_limit": null
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "market",
+      "price": 35,
+      "rarity": 10,
+      "access_limit": 10,
+      "can_equip": false
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "market",
+      "price": 35,
+      "rarity": 10,
+      "access_limit": 10,
+      "can_equip": false,
+      "assign_now": false
+    },
+    "expected": {
+      "legal": true,
+      "price": 35,
+      "destination": "reserve"
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_rare_equipment",
+    "inputs": {
+      "source": "own_list",
+      "price": 35,
+      "rarity": 10,
+      "access_limit": null
+    },
+    "expected": {
+      "legal": true,
+      "price": 35,
+      "destination": "unit"
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_fixed_rating",
+    "inputs": {
+      "predetermined_rating": 1250
+    },
+    "expected": {
+      "rating": 1250,
+      "wealth": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_fixed_rating",
+    "inputs": {
+      "predetermined_rating": 1250,
+      "previous_wealth": 15,
+      "scenario_wealth": 35
+    },
+    "expected": {
+      "rating": 1250,
+      "wealth": 50
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {},
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1301,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {},
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 6,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1500,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {},
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 6,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1501,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {
+        "a": [
+          "primary",
+          "secondary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 1,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {
+        "b": [
+          "primary",
+          "primary"
+        ]
+      },
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [
+        "b"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {
+        "e": [
+          "primary"
+        ]
+      },
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [
+        "e"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {
+        "c": [
+          "secondary"
+        ]
+      },
+      "agreed_specialist_limit": 1
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "allocations": {},
+      "agreed_specialist_limit": 0
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      319,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "roster_ids": [
+        "a",
+        "b",
+        "line"
+      ],
+      "recipients": [
+        "a",
+        "line"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "roster_ids": [
+        "a",
+        "b",
+        "line"
+      ],
+      "recipients": [
+        "a",
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 2,
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "roster_ids": [
+        "a",
+        "b",
+        "line"
+      ],
+      "recipients": [
+        "a",
+        "b",
+        "line"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 2,
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 6,
+      "roster_ids": [
+        "a",
+        "b",
+        "line"
+      ],
+      "recipients": [
+        "a",
+        "b",
+        "line"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "limit": 3,
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "roster_ids": [
+        "a",
+        "b",
+        "line"
+      ],
+      "recipients": [
+        "off_roster"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "limit": 2,
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "equal_start": true,
+      "standing": 5,
+      "support_capacity": 2
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        5,
+        5
+      ],
+      "capacity_schedule": "one_day"
+    },
+    "expected": {
+      "equal_start": true,
+      "standing": 5,
+      "support_capacity": 1
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        5,
+        5
+      ],
+      "capacity_schedule": "alternate_roster"
+    },
+    "expected": {
+      "equal_start": true,
+      "standing": 5,
+      "support_capacity": 1
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        5,
+        10
+      ]
+    },
+    "expected": {
+      "equal_start": false
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        15,
+        15
+      ],
+      "capacity_schedule": "two_day",
+      "purchased": 3,
+      "later_standing": 4,
+      "tiebreak_uses_standing": true
+    },
+    "expected": {
+      "equal_start": true,
+      "standing": 15,
+      "support_capacity": 3,
+      "retained_after_standing_loss": 3
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_standing",
+    "inputs": {
+      "starting_standings": [
+        7,
+        7
+      ],
+      "cap_by_standing": {
+        "7": 4
+      }
+    },
+    "expected": {
+      "equal_start": true,
+      "standing": 7,
+      "support_capacity": 4
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 3,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 4,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 0,
+      "support": 2,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 2
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 7,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 7,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3,
+      "support_minimum_reading": "general_excludes_support"
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 7,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3,
+      "support_minimum_reading": "pack_excludes_hires_only"
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5,
+      "organizer_override": "count_support_toward_minimum"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1245,
+      "listed": 8,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3,
+      "all_support_represented": false
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "one_day",
+      "spent": 1251,
+      "listed": 8,
+      "hires": 0,
+      "support": 1,
+      "designated_specialists": 3,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1250,
+      "minimum": 8,
+      "maximum": 12,
+      "support_cap": 1,
+      "specialist_cap": 3,
+      "starting_standing": 5,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "one_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 9
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "one_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 10
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "one_day",
+      "source": "market",
+      "price": 45,
+      "rarity": null
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "one_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 9,
+      "can_equip": false
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "one_day",
+      "source": "own_list",
+      "price": 45,
+      "rarity": 14
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary",
+          "primary"
+        ],
+        "b": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [
+        "a",
+        "b"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "d": [
+          "secondary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "a",
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "a": "commander",
+        "b": "trainee",
+        "c": "trainee",
+        "d": "trainee",
+        "e": "trainee",
+        "f": "trainee",
+        "g": "trainee"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "e": 0,
+        "f": 0,
+        "g": 0
+      },
+      "allocations": {
+        "b": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ],
+        "d": [
+          "primary"
+        ],
+        "e": [
+          "primary"
+        ],
+        "f": [
+          "primary"
+        ],
+        "g": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 7,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 8,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 0,
+      "support": 4,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 3
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 9,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 9,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4,
+      "support_minimum_reading": "general_excludes_support"
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 9,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4,
+      "support_minimum_reading": "pack_excludes_hires_only"
+    },
+    "expected": {
+      "legal": true,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5,
+      "organizer_override": "count_support_toward_minimum"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1745,
+      "listed": 10,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4,
+      "all_support_represented": false
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 5
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_roster",
+    "inputs": {
+      "pack": "two_day",
+      "spent": 1751,
+      "listed": 10,
+      "hires": 0,
+      "support": 3,
+      "designated_specialists": 4,
+      "eligible_line_members": 4
+    },
+    "expected": {
+      "legal": false,
+      "budget": 1750,
+      "minimum": 10,
+      "maximum": 20,
+      "support_cap": 3,
+      "specialist_cap": 4,
+      "starting_standing": 15,
+      "starting_wealth": 0,
+      "unspent_lost_if_founded": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "two_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 11
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "two_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 12
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "two_day",
+      "source": "market",
+      "price": 45,
+      "rarity": null
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "two_day",
+      "source": "market",
+      "price": 45,
+      "rarity": 11,
+      "can_equip": false
+    },
+    "expected": {
+      "legal": false,
+      "price": null,
+      "destination": null
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_market",
+    "inputs": {
+      "pack": "two_day",
+      "source": "own_list",
+      "price": 45,
+      "rarity": 16
+    },
+    "expected": {
+      "legal": true,
+      "price": 45,
+      "destination": "unit"
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary",
+          "primary"
+        ],
+        "b": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "d": [
+          "secondary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "a",
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "deputy",
+        "c": "specialist",
+        "d": "trainee",
+        "e": "line"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "allocations": {
+        "a": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "a": "commander",
+        "b": "trainee",
+        "c": "trainee",
+        "d": "trainee",
+        "e": "trainee",
+        "f": "trainee",
+        "g": "trainee"
+      },
+      "existing_skills": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "e": 0,
+        "f": 0,
+        "g": 0
+      },
+      "allocations": {
+        "b": [
+          "primary"
+        ],
+        "c": [
+          "primary"
+        ],
+        "d": [
+          "primary"
+        ],
+        "e": [
+          "primary"
+        ],
+        "f": [
+          "primary"
+        ],
+        "g": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "d",
+        "e"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_crew_policy",
+    "inputs": {
+      "roster": [
+        "a",
+        "b",
+        "c"
+      ],
+      "use_whole_roster": true,
+      "scenario_crew": [
+        "a"
+      ]
+    },
+    "expected": {
+      "crew": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selection": "whole_roster"
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_crew_policy",
+    "inputs": {
+      "roster": [
+        "a",
+        "b",
+        "c"
+      ],
+      "use_whole_roster": false
+    },
+    "expected": {
+      "request": "scenario_crew"
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_crew_policy",
+    "inputs": {
+      "roster": [
+        "a",
+        "b",
+        "c"
+      ],
+      "use_whole_roster": false,
+      "scenario_crew": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "crew": [
+        "b",
+        "a"
+      ],
+      "selection": "scenario"
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_board_format",
+    "inputs": {
+      "chosen": "open"
+    },
+    "expected": {
+      "board": "open",
+      "setup": "m.terrain_open_board",
+      "suggest_compact": false,
+      "suggest_lower_budget": false,
+      "may_allocate_format_per_day": false
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_board_format",
+    "inputs": {
+      "chosen": "walled",
+      "games_today": 4
+    },
+    "expected": {
+      "board": "walled",
+      "setup": "m.tile_place",
+      "suggest_compact": true,
+      "suggest_lower_budget": false,
+      "may_allocate_format_per_day": false
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_board_format",
+    "inputs": {
+      "chosen": "open",
+      "limited_space": true,
+      "two_day_event": true
+    },
+    "expected": {
+      "board": "open",
+      "setup": "m.terrain_open_board",
+      "suggest_compact": true,
+      "suggest_lower_budget": true,
+      "may_allocate_format_per_day": true
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_moderated_play",
+    "inputs": {
+      "participants": 2,
+      "enabled": true,
+      "controlled_elements": [
+        "terrain",
+        "neutral_units"
+      ]
+    },
+    "expected": {
+      "suggested": false,
+      "enabled": true,
+      "moderated_elements": [
+        "terrain",
+        "neutral_units"
+      ]
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_moderated_play",
+    "inputs": {
+      "participants": 3,
+      "enabled": false,
+      "controlled_elements": [
+        "terrain",
+        "neutral_units"
+      ]
+    },
+    "expected": {
+      "suggested": true,
+      "enabled": false,
+      "moderated_elements": []
+    },
+    "pages": [
+      321
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ]
+    },
+    "expected": {
+      "home": "B"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "applies": false
+    },
+    "expected": {
+      "home": null
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        }
+      ]
+    },
+    "expected": {
+      "roll_off": {
+        "request": "roll_off_dice",
+        "participants": [
+          "A",
+          "B"
+        ],
+        "rolls_used": 1
+      }
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "scenario_home": "A"
+    },
+    "expected": {
+      "request": "assignment_precedence",
+      "scenario_home": "A",
+      "general_home": "B"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "scenario_home": "A",
+      "precedence": "scenario"
+    },
+    "expected": {
+      "home": "A"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_home_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "scenario_home": "A",
+      "precedence": "general"
+    },
+    "expected": {
+      "home": "B"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_rescue_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "winner_role": "holder",
+      "rosters": {
+        "A": [
+          "u"
+        ],
+        "B": [
+          "v"
+        ]
+      },
+      "detainee": "u",
+      "method": "chosen",
+      "convention": "general"
+    },
+    "expected": {
+      "legal": true,
+      "rescuer": "A",
+      "holder": "B",
+      "detainee": "u",
+      "encounter_home": null
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_rescue_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "winner_role": "holder",
+      "rosters": {
+        "A": [
+          "u"
+        ],
+        "B": [
+          "v"
+        ]
+      },
+      "detainee": "u",
+      "method": "chosen",
+      "convention": "specific_encounter"
+    },
+    "expected": {
+      "legal": false,
+      "rescuer": "A",
+      "holder": "B"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_rescue_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "winner_role": "holder",
+      "rosters": {
+        "A": [
+          "u"
+        ],
+        "B": [
+          "v"
+        ]
+      },
+      "detainee": "u",
+      "method": "sampled",
+      "convention": "specific_encounter"
+    },
+    "expected": {
+      "legal": true,
+      "rescuer": "A",
+      "holder": "B",
+      "detainee": "u",
+      "encounter_home": "B"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_rescue_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "winner_role": "rescuer",
+      "rosters": {
+        "A": [
+          "u"
+        ],
+        "B": [
+          "v"
+        ]
+      },
+      "detainee": "u",
+      "method": "chosen",
+      "convention": "general"
+    },
+    "expected": {
+      "legal": false,
+      "rescuer": "B",
+      "holder": "A"
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_rescue_assignment",
+    "inputs": {
+      "sides": [
+        "A",
+        "B"
+      ],
+      "rounds": [
+        {
+          "A": 2,
+          "B": 2
+        },
+        {
+          "A": 3,
+          "B": 4
+        }
+      ],
+      "winner_role": "rescuer",
+      "rosters": {
+        "A": [
+          "u"
+        ],
+        "B": [
+          "v"
+        ]
+      },
+      "detainee": "v",
+      "method": "chosen",
+      "convention": "general"
+    },
+    "expected": {
+      "legal": true,
+      "rescuer": "B",
+      "holder": "A",
+      "detainee": "v",
+      "encounter_home": null
+    },
+    "pages": [
+      321,
+      343
+    ]
+  },
+  {
+    "rule": "m.event_reset_units",
+    "inputs": {
+      "founding_records": {
+        "a": {
+          "skills": [
+            "s"
+          ],
+          "rating": 3
+        },
+        "b": {
+          "skills": [],
+          "rating": 4
+        }
+      },
+      "casualties": [
+        "a"
+      ]
+    },
+    "expected": {
+      "next_game_records": {
+        "a": {
+          "skills": [
+            "s"
+          ],
+          "rating": 3
+        },
+        "b": {
+          "skills": [],
+          "rating": 4
+        }
+      },
+      "returned_healthy": [
+        "a"
+      ],
+      "experience_gained": 0,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      320,
+      322
+    ]
+  },
+  {
+    "rule": "m.event_reset_units",
+    "inputs": {
+      "founding_records": {
+        "a": {
+          "skills": [
+            "s"
+          ],
+          "rating": 3
+        },
+        "b": {
+          "skills": [],
+          "rating": 4
+        }
+      },
+      "casualties": []
+    },
+    "expected": {
+      "next_game_records": {
+        "a": {
+          "skills": [
+            "s"
+          ],
+          "rating": 3
+        },
+        "b": {
+          "skills": [],
+          "rating": 4
+        }
+      },
+      "returned_healthy": [],
+      "experience_gained": 0,
+      "persistent_injury_rolls": 0
+    },
+    "pages": [
+      320,
+      322
+    ]
+  },
+  {
+    "rule": "m.event_scoring",
+    "inputs": {
+      "outcome": "win",
+      "prior_points": 4
+    },
+    "expected": {
+      "added": 3,
+      "points": 7
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_scoring",
+    "inputs": {
+      "outcome": "draw",
+      "prior_points": 4
+    },
+    "expected": {
+      "added": 1,
+      "points": 5
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_scoring",
+    "inputs": {
+      "outcome": "loss",
+      "prior_points": 4
+    },
+    "expected": {
+      "added": 0,
+      "points": 4
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "win",
+      "margin": 5
+    },
+    "expected": {
+      "margin_bonus": 0,
+      "capture_bonus": 0,
+      "added": 0
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "win",
+      "margin": 5,
+      "large_win": 5
+    },
+    "expected": {
+      "margin_bonus": 1,
+      "capture_bonus": 0,
+      "added": 1
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "win",
+      "margin": 4,
+      "large_win": 5
+    },
+    "expected": {
+      "margin_bonus": 0,
+      "capture_bonus": 0,
+      "added": 0
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "loss",
+      "margin": 1,
+      "narrow_loss": 1,
+      "enemy_captives": 2,
+      "capture_bonus": true
+    },
+    "expected": {
+      "margin_bonus": 1,
+      "capture_bonus": 2,
+      "added": 3
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "loss",
+      "margin": 2,
+      "narrow_loss": 1
+    },
+    "expected": {
+      "margin_bonus": 0,
+      "capture_bonus": 0,
+      "added": 0
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_optional_points",
+    "inputs": {
+      "outcome": "draw",
+      "margin": 5,
+      "enemy_captives": 1,
+      "capture_bonus": true
+    },
+    "expected": {
+      "margin_bonus": 0,
+      "capture_bonus": 1,
+      "added": 1
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 1,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ]
+    },
+    "expected": {
+      "pairs": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "d",
+          "b"
+        ]
+      ],
+      "unmatched": [],
+      "basis": "random"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 1,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
+      "first_round_order": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "pairs": [
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "unmatched": [],
+      "basis": "organiser_adjusted"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 2,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
+      "score_by_side": {
+        "a": 3,
+        "b": 3,
+        "c": 0,
+        "d": 0
+      }
+    },
+    "expected": {
+      "pairs": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "unmatched": [],
+      "basis": "score"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 2,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
+      "score_by_side": {
+        "a": 3,
+        "b": 3,
+        "c": 3,
+        "d": 0
+      }
+    },
+    "expected": {
+      "pairs": [
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "unmatched": [
+        "b",
+        "d"
+      ],
+      "basis": "score"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 2,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
+      "basis": "record",
+      "records": {
+        "a": [
+          1,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0,
+          1
+        ],
+        "c": [
+          0,
+          0,
+          1
+        ],
+        "d": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "expected": {
+      "pairs": [
+        [
+          "a",
+          "d"
+        ],
+        [
+          "c",
+          "b"
+        ]
+      ],
+      "unmatched": [],
+      "basis": "record"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_pairing",
+    "inputs": {
+      "round_number": 2,
+      "draw_order": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
+      "basis": "both",
+      "score_by_side": {
+        "a": 4,
+        "b": 3,
+        "c": 0,
+        "d": 0
+      },
+      "records": {
+        "a": [
+          1,
+          0,
+          0
+        ],
+        "b": [
+          1,
+          0,
+          0
+        ],
+        "c": [
+          0,
+          0,
+          1
+        ],
+        "d": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "expected": {
+      "pairs": [
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "unmatched": [
+        "a",
+        "b"
+      ],
+      "basis": "both"
+    },
+    "pages": [
+      322
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 20
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 3,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "winner": "b",
+      "unresolved": null
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 8,
+          "wealth": 0
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 3,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "winner": "a",
+      "unresolved": null
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 3,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "winner": null,
+      "unresolved": "all_tiebreaks_equal"
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 20
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 3,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      },
+      "postgame_by_side": {
+        "a": {
+          "standing": 1,
+          "territory": 2,
+          "wealth": 5
+        }
+      }
+    },
+    "expected": {
+      "postgame_records": {
+        "a": {
+          "points": 5,
+          "standing": 8,
+          "wealth": 25,
+          "territory": 2
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 3,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      },
+      "rank_groups": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "winner": "a",
+      "unresolved": null
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 20
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 5,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "winner": null,
+      "unresolved": "more_than_two_top_tied"
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 20
+        },
+        "b": {
+          "points": 5,
+          "standing": 7,
+          "wealth": 30
+        },
+        "c": {
+          "points": 5,
+          "standing": 8,
+          "wealth": 90
+        },
+        "d": {
+          "points": 3,
+          "standing": 2,
+          "wealth": 0
+        }
+      },
+      "extend_to_multiple": true
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "c"
+        ],
+        [
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "winner": "c",
+      "unresolved": null
+    },
+    "pages": [
+      320,
+      323
+    ]
+  },
+  {
+    "rule": "m.event_team_draw",
+    "inputs": {
+      "draw_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "template_by_side": {
+        "a": "x",
+        "b": "x",
+        "c": "y",
+        "d": "y"
+      }
+    },
+    "expected": {
+      "teams": {
+        "a": "x",
+        "b": "x",
+        "c": "y",
+        "d": "y"
+      },
+      "pairs": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "unmatched": []
+    },
+    "pages": [
+      323
+    ]
+  },
+  {
+    "rule": "m.event_team_draw",
+    "inputs": {
+      "draw_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "template_by_side": {
+        "a": "x",
+        "b": "x",
+        "c": "x",
+        "d": "z"
+      }
+    },
+    "expected": {
+      "teams": {
+        "a": "x",
+        "b": "x",
+        "c": "x",
+        "d": "z"
+      },
+      "pairs": [
+        [
+          "a",
+          "d"
+        ]
+      ],
+      "unmatched": [
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      323
+    ]
+  },
+  {
+    "rule": "m.event_map_ranking",
+    "inputs": {
+      "territory": {
+        "x": 3,
+        "y": 3
+      },
+      "changes": {
+        "x": 1,
+        "y": -1
+      }
+    },
+    "expected": {
+      "territory": {
+        "x": 4,
+        "y": 2
+      },
+      "leaders": [
+        "x"
+      ],
+      "winner": "x",
+      "unresolved": null
+    },
+    "pages": [
+      323
+    ]
+  },
+  {
+    "rule": "m.event_map_ranking",
+    "inputs": {
+      "territory": {
+        "x": 3,
+        "y": 3
+      }
+    },
+    "expected": {
+      "territory": {
+        "x": 3,
+        "y": 3
+      },
+      "leaders": [
+        "x",
+        "y"
+      ],
+      "winner": null,
+      "unresolved": "equal_largest_territory"
+    },
+    "pages": [
+      323
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.resolve.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.ranged.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.concealment.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.concealment.1",
+      "price": 0,
+      "effects": [
+        "m.skill_rear_strength"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.concealment.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.concealment.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.contact.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.contact.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.resolve.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.resolve.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_extra_die"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.resolve.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.resolve.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_extra_die"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.command.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.command.1",
+      "price": 0,
+      "effects": [
+        "m.skill_group_capacity"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.ranged.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.ranged.1",
+      "price": 0,
+      "effects": [
+        "m.skill_repeat_shot"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.contact.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1500,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.resolve.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 6,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1501,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.resolve.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 1,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.physical.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1",
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.physical.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1501,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.mobility.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.mobility.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "recipients": [
+        "line",
+        "lead"
+      ],
+      "roster_ids": [
+        "lead",
+        "line"
+      ],
+      "campaign_capped_choices": {
+        "line": {
+          "rating": "t.ranged_accuracy",
+          "current": 4,
+          "base": 4
+        },
+        "lead": {
+          "rating": "t.strength",
+          "current": 4,
+          "base": 3
+        }
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "rating_change": 0,
+      "changes": {
+        "line": {
+          "t.ranged_accuracy": 3
+        },
+        "lead": {
+          "t.strength": 5
+        }
+      }
+    },
+    "pages": [
+      144,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "recipients": [
+        "line",
+        "lead"
+      ],
+      "roster_ids": [
+        "lead",
+        "line"
+      ],
+      "campaign_capped_choices": {
+        "line": {
+          "rating": "t.ranged_accuracy",
+          "current": 4,
+          "base": 4
+        },
+        "lead": {
+          "rating": "t.strength",
+          "current": 5,
+          "base": 3
+        }
+      }
+    },
+    "expected": {
+      "legal": false,
+      "limit": 2,
+      "rating_change": 0,
+      "changes": {},
+      "at_cap": "lead"
+    },
+    "pages": [
+      144,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "lead": "t.commander",
+        "second": "t.deputy"
+      },
+      "existing_skills": {
+        "lead": [
+          "skill.command.1"
+        ],
+        "second": [
+          "skill.contact.1"
+        ]
+      },
+      "allocations": {
+        "lead": [
+          "primary",
+          "primary"
+        ],
+        "second": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "lead",
+        "second"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [
+        "lead",
+        "second"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "lead": "t.commander",
+        "second": "t.deputy"
+      },
+      "existing_skills": {
+        "lead": [
+          "skill.command.1"
+        ],
+        "second": [
+          "skill.contact.1"
+        ]
+      },
+      "allocations": {
+        "lead": [
+          "primary",
+          "primary"
+        ],
+        "second": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "lead",
+        "second"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_moderated_play",
+    "pages": [
+      323
+    ],
+    "inputs": {
+      "participants": 2,
+      "enabled": false,
+      "controlled_elements": [
+        "unit-A"
+      ],
+      "campaign_event": true
+    },
+    "expected": {
+      "suggested": false,
+      "enabled": true,
+      "moderated_elements": [
+        "unit-A"
+      ],
+      "moderator": "event_organizer",
+      "independent_rosters_permitted": true
+    }
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "extra_skill_count": 2,
+      "recipients": [
+        "A"
+      ],
+      "roster_ids": {
+        "A": "t.specialist",
+        "B": "t.support_member"
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "rating_change": 0
+    }
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "extra_skill_count": 2,
+      "recipients": [
+        "B"
+      ],
+      "roster_ids": {
+        "A": "t.specialist",
+        "B": "t.support_member"
+      }
+    },
+    "expected": {
+      "legal": false,
+      "limit": 1,
+      "rating_change": 0
+    }
+  },
+  {
+    "rule": "m.event_standing",
+    "pages": [
+      320
+    ],
+    "inputs": {},
+    "expected": {
+      "equal_start": true,
+      "standing": 1,
+      "support_capacity": 1
+    }
+  },
+  {
+    "rule": "m.event_standing",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "starting_standings": [
+        1,
+        15
+      ],
+      "organized_event": false
+    },
+    "expected": {
+      "equal_start": false,
+      "sides": [
+        {
+          "equal_start": true,
+          "standing": 1,
+          "support_capacity": 1
+        },
+        {
+          "equal_start": true,
+          "standing": 15,
+          "support_capacity": 4
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "line"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": []
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [
+        "u"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "t.line_member"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {},
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "support"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {},
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "hire"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": []
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [
+        "u"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "t.specialist"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 4,
+          "standing": 2,
+          "wealth": 5,
+          "territory": 1
+        },
+        "b": {
+          "points": 4,
+          "standing": 2,
+          "wealth": 5,
+          "territory": 8
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "winner": null,
+      "unresolved": "all_tiebreaks_equal"
+    },
+    "pages": [
+      323
+    ]
+  }
+]

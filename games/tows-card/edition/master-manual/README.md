@@ -1,6 +1,6 @@
 # The One Who Stayed · publication pipeline
 
-This pipeline builds the TOWS Comprehensive Rulebook and the books derived from it, and publishes the document set. The reference A4 master and the white-ground printing are two renderings of the same book. [Current PDFs and play kits](../../../../print-and-play/The-One-Who-Stayed/README.md).
+This pipeline builds the TOWS Comprehensive Rulebook and the books derived from it, and publishes the document set. The reference A4 master and the white-ground printing are two renderings of the same book. [Current PDFs and play kits](../../print-and-play/README.md).
 
 ## Build from a checkout
 

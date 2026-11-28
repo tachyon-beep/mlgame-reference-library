@@ -401,12 +401,12 @@ export function applyRule(s, data, seat, a) {
       if (a.price != null && +a.price !== price) { desc += ` (price ${+a.price}, printed ${price})`; price = +a.price; }
       pay(s, "world", price, v, "That intervention");
       applyChanges(at, a.changes || [], v);
-      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; talked over ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
+      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; talked over ${a.suppress.map((x) => x.pid === "*" ? `every ${x.cap}` : `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
       spend(s, "world", price);
       s.players.world.responses--;
       if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
       at.intervention = { source: a.source || null, desc, prevent: !!a.prevent, negate: !!a.negate, changes: a.changes || [], cancelled: false };
-      at.suppress.push(...(a.suppress || []).filter((x) => s.pieces[x.pid] && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
+      at.suppress.push(...(a.suppress || []).filter((x) => (x.pid === "*" || s.pieces[x.pid]) && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
       if (a.blockAssist && CAPS.includes(a.blockAssist)) at.blockAssist.push(a.blockAssist);
       at.step = "reply";
       return out;
@@ -695,7 +695,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     let val = sourceCaps(data, c.p)[c.cap] || 0;
     if (boost && boost.friend === c.source) val += 1;
     alloc.push({ source: c.source, cap: c.cap, val });
-    if (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (talked over)`); val = 0; }
+    if (talkedOver(at, c.source, c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (talked over)`); val = 0; }
     else lines.push(`${name(c.p)} ${c.cap} ${val}`);
     if (c.cap === "Signal" && !(at.reply?.broadcast && c.source === at.reply.card)) transmitted = true;
     tot[c.cap] = (tot[c.cap] || 0) + val;
@@ -756,6 +756,10 @@ function cueReply(s, data, a, v, need, P, name, n, on) {
   };
 }
 // Changed panels: reread the declared route on the current panel, keep the frozen allocation and the surviving modifiers.
+// A suppression names one source's capability, or "*" for every contribution of that capability (W10),
+// including one from a Reply played after the intervention.
+const talkedOver = (at, pid, cap) => at.suppress.some((x) => (x.pid === pid || x.pid === "*") && x.cap === cap);
+
 // A power that breaks cancels its pending obstruction, including suppression: recompute the frozen allocation without it.
 function recheck(s, data, prog, at) {
   const broken = (pid) => { const q = pid && s.pieces[pid]; return !q || ((q.kind === "power" || cardType(data, q) === "Power") && (q.counters.strain || 0) >= 3); };
@@ -788,7 +792,7 @@ function recheck(s, data, prog, at) {
   let tot = at.result.totals || {};
   if (suppressionChanged && at.result.alloc) {
     tot = {};
-    for (const c of at.result.alloc) tot[c.cap] = (tot[c.cap] || 0) + (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap) ? 0 : c.val);
+    for (const c of at.result.alloc) tot[c.cap] = (tot[c.cap] || 0) + (talkedOver(at, c.source, c.cap) ? 0 : c.val);
     at.result.totals = tot;
   }
   at.result.gaps = at.clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));

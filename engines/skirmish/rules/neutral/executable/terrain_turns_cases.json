@@ -1,0 +1,779 @@
+[
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": false,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "move_due": false
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {},
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "unresolved": "no_fighter_to_pursue"
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": null
+    },
+    "expected": {
+      "request": "two_d6_for_this_section"
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "visible": 8,
+        "hidden": 8
+      },
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "allowance": 8,
+      "request": "table_tie_break",
+      "nearest": [
+        "hidden",
+        "visible"
+      ]
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "visible": 8,
+        "hidden": 8
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "target": "visible",
+      "route_to_target_stop": 7
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "visible",
+      "distance": 7,
+      "reached_one_inch": true
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        1,
+        1
+      ],
+      "route_to_target_stop": 7,
+      "first_other_stop": null
+    },
+    "expected": {
+      "allowance": 2,
+      "target": "hidden",
+      "distance": 2,
+      "reached_one_inch": false
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        6,
+        6
+      ],
+      "route_to_target_stop": 7,
+      "first_other_stop": null
+    },
+    "expected": {
+      "allowance": 12,
+      "target": "hidden",
+      "distance": 7,
+      "reached_one_inch": true
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "route_to_target_stop": 8,
+      "first_other_stop": null
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "distance": 8,
+      "reached_one_inch": true
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "route_to_target_stop": 10,
+      "first_other_stop": null
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "distance": 8,
+      "reached_one_inch": false
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "route_to_target_stop": 10,
+      "first_other_stop": 3.5
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "distance": 3.5,
+      "reached_one_inch": true
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "request": "table_route_avoiding_impassable"
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8,
+        "visible": 12
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "route_to_target_stop": 7,
+      "crosses_impassable": true
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "request": "table_route_avoiding_impassable"
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 1
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "starts_near_other_model": false,
+      "table_start_distance": null
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "request": "table_ruling_starting_within_one_inch"
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 0.5
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "starts_near_other_model": false,
+      "table_start_distance": 0
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "distance": 0,
+      "used_table_start_ruling": true
+    }
+  },
+  {
+    "rule": "m.pursuing_feature_move",
+    "pages": [
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "fighter_gaps": {
+        "hidden": 8
+      },
+      "faces": [
+        4,
+        4
+      ],
+      "starts_near_other_model": true,
+      "table_start_distance": 2
+    },
+    "expected": {
+      "allowance": 8,
+      "target": "hidden",
+      "distance": 2,
+      "used_table_start_ruling": true
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": false,
+      "round_number": 2,
+      "prior_hits": 1,
+      "strength": 3
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 0,
+      "strength": 3
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 1,
+      "strength": 3,
+      "on_board": false
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 1,
+      "strength": 3,
+      "last_checked_round": 2
+    },
+    "expected": {
+      "check_due": false
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 4,
+      "strength": 3
+    },
+    "expected": {
+      "request": "strength_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 1,
+      "strength": 1,
+      "face": 1,
+      "last_checked_round": null
+    },
+    "expected": {
+      "check": {
+        "total": 1,
+        "threshold": 1,
+        "passed": true,
+        "dice_used": 1
+      },
+      "strength": 1,
+      "removed": false,
+      "last_checked_round": 2
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 3,
+      "strength": 1,
+      "face": 2,
+      "last_checked_round": null
+    },
+    "expected": {
+      "check": {
+        "total": 2,
+        "threshold": 1,
+        "passed": false,
+        "dice_used": 1
+      },
+      "strength": 0,
+      "removed": true,
+      "last_checked_round": 2
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 1,
+      "strength": 3,
+      "face": 3,
+      "last_checked_round": null
+    },
+    "expected": {
+      "check": {
+        "total": 3,
+        "threshold": 3,
+        "passed": true,
+        "dice_used": 1
+      },
+      "strength": 3,
+      "removed": false,
+      "last_checked_round": 2
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 8,
+      "strength": 3,
+      "face": 4,
+      "last_checked_round": 1
+    },
+    "expected": {
+      "check": {
+        "total": 4,
+        "threshold": 3,
+        "passed": false,
+        "dice_used": 1
+      },
+      "strength": 2,
+      "removed": false,
+      "last_checked_round": 2
+    }
+  },
+  {
+    "rule": "m.terrain_snare_attrition",
+    "pages": [
+      7,
+      38
+    ],
+    "inputs": {
+      "final_phase": true,
+      "round_number": 2,
+      "prior_hits": 2,
+      "strength": 6,
+      "face": 6,
+      "last_checked_round": 1
+    },
+    "expected": {
+      "check": {
+        "total": 6,
+        "threshold": 6,
+        "passed": true,
+        "dice_used": 1
+      },
+      "strength": 6,
+      "removed": false,
+      "last_checked_round": 2
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": false,
+      "patch_gap": 0
+    },
+    "expected": {
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2.01
+    },
+    "expected": {
+      "hits": 0
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 0
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 2,
+      "resistance": 3,
+      "check_resistance": 3
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "injury": null
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 3,
+      "resistance": 3,
+      "check_resistance": 4
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "injury": null
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 5,
+      "resistance": 3,
+      "check_resistance": 7
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "injury": null
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 3,
+      "resistance": 3
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "request": "one_injury_die"
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 6,
+      "resistance": 3,
+      "check_resistance": 7
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "request": "one_injury_die"
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 5,
+      "resistance": 3,
+      "check_resistance": 5,
+      "posture": "t.upright_free",
+      "reserve": 2,
+      "injury_die": 1
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "injury": {
+        "reserve": 2,
+        "injury_dice_used": 1,
+        "posture": "t.upright_free",
+        "resistance": 2,
+        "minor_faces": 1,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_spore_exposure",
+    "pages": [
+      38,
+      86
+    ],
+    "inputs": {
+      "ends_activation": true,
+      "patch_gap": 2,
+      "face": 6,
+      "resistance": 3,
+      "check_resistance": 7,
+      "posture": "t.upright_free",
+      "reserve": 1,
+      "injury_die": 6
+    },
+    "expected": {
+      "hits": 1,
+      "property": "m.profile_direct_condition",
+      "allow_protective_gear": true,
+      "injury": {
+        "reserve": 1,
+        "injury_dice_used": 1,
+        "posture": null,
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": true
+      }
+    }
+  }
+]

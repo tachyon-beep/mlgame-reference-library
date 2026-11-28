@@ -720,3 +720,22 @@ test("RC1 card data: desks, Familiar and the Years later reading", () => {
   assert.ok(!y.crewWin.handover.some((t) => /CC BY/.test(t)), "credit line is not part of the Handover");
   assert.ok(y.prompts.after && y.prompts.crew && y.prompts.world && y.prompts.draw);
 });
+
+test("an attempt-wide suppression (\"*\", as W10 talks over every Signal) also catches contributions named later", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  const prog = board(s)[0];
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  const fcap = Object.keys(parseCaps(data.friends.find((x) => x.id === f.ref).caps))[0];
+  const has = s.night.attempt.clauses.some((x) => x.cap === fcap);
+  apply(s, data, "world", { type: "nightIntervene", changes: has ? [] : [{ op: "add", cap: fcap, by: 1 }], suppress: [{ pid: "*", cap: fcap }] });
+  assert.deepEqual(s.night.attempt.suppress.map((x) => [x.pid, x.cap]), [["*", fcap]]);
+  apply(s, data, "crew", { type: "nightNoReply" });
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: f.pid, cap: fcap }] });
+  assert.equal(s.night.attempt.result.totals[fcap], 0);
+});

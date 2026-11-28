@@ -1,0 +1,601 @@
+{
+  "rules_version": 5,
+  "policy_file_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "arena": "demo",
+  "reference_side": 0,
+  "first_seed": 241000000,
+  "consecutive_seeds": 128,
+  "examples": "First event per category in ascending seed/decision order.",
+  "opponents": {
+    "rookie": {
+      "games": 128,
+      "reference_wins": 38,
+      "draws": 83,
+      "reference_losses": 7,
+      "opponent_win_rate": 0.0546875,
+      "reference_win_rate": 0.296875,
+      "reference_score_rate": 0.62109375,
+      "ammunition": {
+        "reference": {
+          "decisions": 6533,
+          "shots": 1362,
+          "firepower_check_triggered": 220,
+          "rifle_emptied_by_shot": 111,
+          "decisions_offering_reload": 683,
+          "offered_with_nonreload_alternative": 683,
+          "sum_reload_probability": 130.7477942807865,
+          "sum_masked_reload_probability": 127.05214636853991,
+          "reload_mass_changed_by_new_features": 683,
+          "reloads": 126,
+          "discretionary_reloads": 126,
+          "successful_reloads": 68,
+          "failed_reloads": 58,
+          "successful_reloads_offering_immediate_shot": 22,
+          "immediate_shots_after_reload": 17,
+          "mean_reload_probability_when_offered": 0.19143161680935067,
+          "mean_reload_probability_when_offered_zero_ammo_weights": 0.18602071210620777
+        },
+        "opponent": {
+          "decisions": 5941,
+          "shots": 714,
+          "firepower_check_triggered": 97,
+          "rifle_emptied_by_shot": 45,
+          "decisions_offering_reload": 199,
+          "offered_with_nonreload_alternative": 199,
+          "sum_reload_probability": 38.57072200384257,
+          "sum_masked_reload_probability": 39.7922274863899,
+          "reload_mass_changed_by_new_features": 199,
+          "reloads": 48,
+          "discretionary_reloads": 48,
+          "successful_reloads": 28,
+          "failed_reloads": 20,
+          "successful_reloads_offering_immediate_shot": 6,
+          "immediate_shots_after_reload": 4,
+          "mean_reload_probability_when_offered": 0.19382272363739986,
+          "mean_reload_probability_when_offered_zero_ammo_weights": 0.1999609421426628
+        }
+      },
+      "examples": {
+        "reference": {
+          "rifle_emptied_by_shot": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 60,
+            "round": 10,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 2
+            },
+            "ammo": {
+              "firepower": 1,
+              "check": 3,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.35637440920086555
+          },
+          "successful_reload": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 67,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 4,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.22919420283168504
+          },
+          "discretionary_reload": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 67,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 4,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.22919420283168504
+          },
+          "reload_offering_immediate_shot": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 67,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 4,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.22919420283168504
+          },
+          "immediate_shot_after_reload": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 68,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 2
+            },
+            "ammo": {
+              "firepower": 2,
+              "check": null,
+              "target": 4,
+              "passed": null,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.5321593238682075
+          },
+          "failed_reload": {
+            "arena": "demo",
+            "seed": 241000000,
+            "reference_side": 0,
+            "decision": 73,
+            "round": 12,
+            "action": {
+              "fighter": 0,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 2,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.31927451725734446
+          }
+        },
+        "opponent": {
+          "rifle_emptied_by_shot": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 29,
+            "round": 5,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            },
+            "ammo": {
+              "firepower": 1,
+              "check": 1,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.10361621425328384
+          },
+          "failed_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 42,
+            "round": 7,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 1,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.08704469100784562
+          },
+          "discretionary_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 42,
+            "round": 7,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 1,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.08704469100784562
+          },
+          "successful_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 61,
+            "round": 9,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.23705811872119592
+          },
+          "reload_offering_immediate_shot": {
+            "arena": "demo",
+            "seed": 241000024,
+            "reference_side": 0,
+            "decision": 60,
+            "round": 12,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.19147548079871618
+          },
+          "immediate_shot_after_reload": {
+            "arena": "demo",
+            "seed": 241000024,
+            "reference_side": 0,
+            "decision": 61,
+            "round": 12,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 1
+            },
+            "ammo": {
+              "firepower": 4,
+              "check": null,
+              "target": 4,
+              "passed": null,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.2261028004169937
+          }
+        }
+      }
+    },
+    "veteran": {
+      "games": 128,
+      "reference_wins": 12,
+      "draws": 64,
+      "reference_losses": 52,
+      "opponent_win_rate": 0.40625,
+      "reference_win_rate": 0.09375,
+      "reference_score_rate": 0.34375,
+      "ammunition": {
+        "reference": {
+          "decisions": 5622,
+          "shots": 972,
+          "firepower_check_triggered": 151,
+          "rifle_emptied_by_shot": 77,
+          "decisions_offering_reload": 454,
+          "offered_with_nonreload_alternative": 454,
+          "sum_reload_probability": 99.27875920172455,
+          "sum_masked_reload_probability": 96.54536031478759,
+          "reload_mass_changed_by_new_features": 454,
+          "reloads": 104,
+          "discretionary_reloads": 104,
+          "successful_reloads": 44,
+          "failed_reloads": 60,
+          "successful_reloads_offering_immediate_shot": 9,
+          "immediate_shots_after_reload": 5,
+          "mean_reload_probability_when_offered": 0.2186756810610673,
+          "mean_reload_probability_when_offered_zero_ammo_weights": 0.212654978666933
+        },
+        "opponent": {
+          "decisions": 5860,
+          "shots": 1728,
+          "firepower_check_triggered": 272,
+          "rifle_emptied_by_shot": 131,
+          "decisions_offering_reload": 337,
+          "offered_with_nonreload_alternative": 337,
+          "sum_reload_probability": 201.115275373531,
+          "sum_masked_reload_probability": 112.8356249988596,
+          "reload_mass_changed_by_new_features": 337,
+          "reloads": 208,
+          "discretionary_reloads": 208,
+          "successful_reloads": 114,
+          "failed_reloads": 94,
+          "successful_reloads_offering_immediate_shot": 30,
+          "immediate_shots_after_reload": 27,
+          "mean_reload_probability_when_offered": 0.5967812325624066,
+          "mean_reload_probability_when_offered_zero_ammo_weights": 0.33482381305299586
+        }
+      },
+      "examples": {
+        "opponent": {
+          "rifle_emptied_by_shot": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 23,
+            "round": 4,
+            "action": {
+              "fighter": 3,
+              "kind": "shoot",
+              "target": 0
+            },
+            "ammo": {
+              "firepower": 1,
+              "check": 1,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.7223461741506978
+          },
+          "successful_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 24,
+            "round": 4,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.7926602897932589
+          },
+          "discretionary_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 24,
+            "round": 4,
+            "action": {
+              "fighter": 3,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.7926602897932589
+          },
+          "failed_reload": {
+            "arena": "demo",
+            "seed": 241000001,
+            "reference_side": 0,
+            "decision": 106,
+            "round": 18,
+            "action": {
+              "fighter": 2,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 3,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.8047052675884825
+          },
+          "reload_offering_immediate_shot": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 37,
+            "round": 6,
+            "action": {
+              "fighter": 2,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.4044080931549435
+          },
+          "immediate_shot_after_reload": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 38,
+            "round": 6,
+            "action": {
+              "fighter": 2,
+              "kind": "shoot",
+              "target": 0
+            },
+            "ammo": {
+              "firepower": 5,
+              "check": null,
+              "target": 4,
+              "passed": null,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.41443683277464954
+          }
+        },
+        "reference": {
+          "rifle_emptied_by_shot": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 56,
+            "round": 9,
+            "action": {
+              "fighter": 1,
+              "kind": "blind_fire",
+              "target": 2
+            },
+            "ammo": {
+              "firepower": 1,
+              "check": 2,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.37601627096057
+          },
+          "failed_reload": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 67,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 2,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.2717713543034317
+          },
+          "discretionary_reload": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 67,
+            "round": 11,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 2,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.2717713543034317
+          },
+          "successful_reload": {
+            "arena": "demo",
+            "seed": 241000002,
+            "reference_side": 0,
+            "decision": 82,
+            "round": 14,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 4,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.33655775611032107
+          },
+          "reload_offering_immediate_shot": {
+            "arena": "demo",
+            "seed": 241000017,
+            "reference_side": 0,
+            "decision": 95,
+            "round": 18,
+            "action": {
+              "fighter": 1,
+              "kind": "reload",
+              "target": null
+            },
+            "ammo": {
+              "firepower": null,
+              "check": 5,
+              "target": 4,
+              "passed": true,
+              "out_of_ammo": false
+            },
+            "choice_probability": 0.29025367355204695
+          },
+          "immediate_shot_after_reload": {
+            "arena": "demo",
+            "seed": 241000017,
+            "reference_side": 0,
+            "decision": 96,
+            "round": 18,
+            "action": {
+              "fighter": 1,
+              "kind": "shoot",
+              "target": 3
+            },
+            "ammo": {
+              "firepower": 1,
+              "check": 2,
+              "target": 4,
+              "passed": false,
+              "out_of_ammo": true
+            },
+            "choice_probability": 0.2999851114142692
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Terra xhigh and Astra medium independently read the 25-plate folio against the A4 illustrated rules and expanded concept bible. Their first reports include both passes, all individual verdicts and priority triage. They then inspected candidate paintings in three further exchanges. The editor selected the masters and rebuilt the publications. Plate numbers here follow the art library. Manual and bible citations count the cover as PDF page 1.
 
-[Terra’s independent review](terra-first-pass.md) · [Astra’s independent review](astra-first-pass.md) · [Current publications and editable components](../../../print-and-play/The-One-Who-Stayed/README.md)
+[Terra’s independent review](terra-first-pass.md) · [Astra’s independent review](astra-first-pass.md) · [Current publications and editable components](../print-and-play/README.md)
 
 ## Decisions for the printed set
 

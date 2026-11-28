@@ -4,7 +4,7 @@ services:
     name: tows-table
     runtime: node
     plan: free
-    rootDir: constructed-games/themes/the-one-who-stayed/web-table
+    rootDir: games/tows-card/web-table
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /healthz

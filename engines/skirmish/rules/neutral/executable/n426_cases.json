@@ -1,0 +1,2142 @@
+[
+  {
+    "rule": "m.card_restricted_accuracy",
+    "inputs": {
+      "roster_id": "roster_097",
+      "attack_method": "blind",
+      "normal_accuracy": 4
+    },
+    "expected": {
+      "use_normal_ranged_accuracy": 4
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_restricted_accuracy",
+    "inputs": {
+      "roster_id": "roster_097",
+      "attack_method": "through_duct",
+      "normal_accuracy": 4
+    },
+    "expected": {
+      "use_normal_ranged_accuracy": 4
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_restricted_accuracy",
+    "inputs": {
+      "roster_id": "roster_097",
+      "attack_method": "normal",
+      "normal_accuracy": 4
+    },
+    "expected": {
+      "use_normal_ranged_accuracy": null
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_crew_expansion",
+    "inputs": {
+      "roster_id": "roster_097",
+      "extra_face": 2,
+      "shuffled_available": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "added": [
+        "a",
+        "b"
+      ],
+      "exceeds_cap_allowed": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_crew_expansion",
+    "inputs": {
+      "roster_id": "roster_097",
+      "extra_face": 2,
+      "shuffled_available": [
+        "a"
+      ]
+    },
+    "expected": {
+      "unresolved": "short_extra_crew_draw",
+      "required": 2
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_phase_morale_pass",
+    "inputs": {
+      "roster_id": "roster_097",
+      "test_required": false
+    },
+    "expected": {
+      "automatic_pass": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_phase_morale_pass",
+    "inputs": {
+      "roster_id": "roster_097",
+      "test_required": true
+    },
+    "expected": {
+      "automatic_pass": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_commander_composure",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "commander_casualty"
+    },
+    "expected": {
+      "trigger": "each_friendly_immediate_composure_check"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_commander_composure",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "commander_check",
+      "rating": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "total": 8,
+      "passed": true,
+      "gain_panic": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_commander_composure",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "triggered_ally_check",
+      "rating": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "passed": false,
+      "gain_panic": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_exposure_site",
+    "inputs": {
+      "roster_id": "roster_097",
+      "site_kind": "terrain",
+      "diameter": 6,
+      "event": "entered",
+      "die": 4
+    },
+    "expected": {
+      "test": true,
+      "applied": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_exposure_site",
+    "inputs": {
+      "roster_id": "roster_097",
+      "site_kind": "terrain",
+      "diameter": 5.99,
+      "event": "entered",
+      "die": null
+    },
+    "expected": {
+      "test": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_exposure_site",
+    "inputs": {
+      "roster_id": "roster_097",
+      "site_kind": "tile",
+      "diameter": null,
+      "event": "began_turn_in_area",
+      "die": 3
+    },
+    "expected": {
+      "test": true,
+      "applied": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_exposure_site",
+    "inputs": {
+      "roster_id": "roster_097",
+      "site_kind": "tile",
+      "diameter": null,
+      "event": "left_area",
+      "die": null
+    },
+    "expected": {
+      "test": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_failed_check_charge",
+    "inputs": {
+      "roster_id": "roster_097",
+      "failed_composure": false,
+      "enemy_in_charge_range": true
+    },
+    "expected": {
+      "replace_failure": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_failed_check_charge",
+    "inputs": {
+      "roster_id": "roster_097",
+      "failed_composure": true,
+      "enemy_in_charge_range": true
+    },
+    "expected": {
+      "replace_failure": true,
+      "effect": "charge_nearest_enemy"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_failed_check_charge",
+    "inputs": {
+      "roster_id": "roster_097",
+      "failed_composure": true,
+      "enemy_in_charge_range": false
+    },
+    "expected": {
+      "replace_failure": true,
+      "effect": "suppressed"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_act_while_burning",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly": true,
+      "burning": true
+    },
+    "expected": {
+      "normal_movement_and_actions": true,
+      "ordinary_burn_damage": true,
+      "contact_adds_burning": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_act_while_burning",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly": false,
+      "burning": true
+    },
+    "expected": {
+      "normal_movement_and_actions": false,
+      "ordinary_burn_damage": false,
+      "contact_adds_burning": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_act_while_burning",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly": true,
+      "burning": false
+    },
+    "expected": {
+      "normal_movement_and_actions": false,
+      "ordinary_burn_damage": false,
+      "contact_adds_burning": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_rank_bonus",
+    "inputs": {
+      "roster_id": "roster_097",
+      "rank": "commander",
+      "previous_friendly_casualties": 1
+    },
+    "expected": {
+      "strength_bonus": 1,
+      "attack_bonus": 1
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_rank_bonus",
+    "inputs": {
+      "roster_id": "roster_097",
+      "rank": "deputy",
+      "previous_friendly_casualties": 8
+    },
+    "expected": {
+      "strength_bonus": 3,
+      "attack_bonus": 3
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_rank_bonus",
+    "inputs": {
+      "roster_id": "roster_097",
+      "rank": "line",
+      "previous_friendly_casualties": 3
+    },
+    "expected": {
+      "strength_bonus": 0,
+      "attack_bonus": 0
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_ranged_burning",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly": true,
+      "ranged_item": true
+    },
+    "expected": {
+      "add_burning": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_ranged_burning",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly": true,
+      "ranged_item": false
+    },
+    "expected": {
+      "add_burning": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_worst_recovery",
+    "inputs": {
+      "roster_id": "roster_097",
+      "enemy_incapacitated": true,
+      "resistance": 3,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "card_applies": true,
+      "worst_indices": [
+        1
+      ],
+      "outcomes": [
+        {
+          "posture": "t.incapacitated",
+          "resistance": 3,
+          "minor_faces": 0,
+          "removed": false
+        }
+      ]
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_worst_recovery",
+    "inputs": {
+      "roster_id": "roster_097",
+      "enemy_incapacitated": true,
+      "resistance": 1,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "card_applies": true,
+      "worst_indices": [
+        0
+      ],
+      "outcomes": [
+        {
+          "posture": null,
+          "resistance": 0,
+          "minor_faces": 1,
+          "removed": true
+        }
+      ]
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_worst_recovery",
+    "inputs": {
+      "roster_id": "roster_097",
+      "enemy_incapacitated": true,
+      "resistance": 2,
+      "faces": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "card_applies": true,
+      "worst_indices": [
+        0
+      ],
+      "outcomes": [
+        {
+          "posture": null,
+          "resistance": 2,
+          "minor_faces": 0,
+          "removed": true
+        }
+      ]
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_area_hit",
+    "inputs": {
+      "roster_id": "roster_097",
+      "friendly_casualty": true,
+      "models_under_marker": [
+        "ally",
+        "opponent"
+      ]
+    },
+    "expected": {
+      "hit_units": [
+        "ally",
+        "opponent"
+      ],
+      "diameter": 3,
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "displacement": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_forced_advance_and_retry",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "wound_roll",
+      "friendly": true,
+      "initial_wound_success": true
+    },
+    "expected": {
+      "must_reroll": true
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_forced_advance_and_retry",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "activation",
+      "friendly": true,
+      "engaged": true,
+      "charge_possible": true
+    },
+    "expected": {
+      "required_action": null
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_forced_advance_and_retry",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "activation",
+      "friendly": true,
+      "engaged": false,
+      "charge_possible": true
+    },
+    "expected": {
+      "required_action": "charge_nearest"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_forced_advance_and_retry",
+    "inputs": {
+      "roster_id": "roster_097",
+      "event": "activation",
+      "friendly": true,
+      "engaged": false,
+      "charge_possible": false
+    },
+    "expected": {
+      "required_action": "spend_activation_approaching"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_visible_command",
+    "inputs": {
+      "roster_id": "roster_097",
+      "chosen_rank": "deputy",
+      "ally_rank": "line",
+      "ally_sees_chosen": true,
+      "chosen_passed": true
+    },
+    "expected": {
+      "ally_auto_passes_flight": true,
+      "chosen_benefits_from_cover": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_visible_command",
+    "inputs": {
+      "roster_id": "roster_097",
+      "chosen_rank": "deputy",
+      "ally_rank": "commander",
+      "ally_sees_chosen": true,
+      "chosen_passed": true
+    },
+    "expected": {
+      "ally_auto_passes_flight": false,
+      "chosen_benefits_from_cover": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_visible_command",
+    "inputs": {
+      "roster_id": "roster_097",
+      "chosen_rank": "commander",
+      "ally_rank": "deputy",
+      "ally_sees_chosen": false,
+      "chosen_passed": true
+    },
+    "expected": {
+      "ally_auto_passes_flight": false,
+      "chosen_benefits_from_cover": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_visible_command",
+    "inputs": {
+      "roster_id": "roster_097",
+      "chosen_rank": "commander",
+      "ally_rank": "deputy",
+      "ally_sees_chosen": true,
+      "chosen_passed": false
+    },
+    "expected": {
+      "ally_auto_passes_flight": false,
+      "chosen_benefits_from_cover": false
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_contact_advancement",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_source": true,
+      "enemy_casualty": true,
+      "contact_trait": true,
+      "contact_accuracy": 4
+    },
+    "expected": {
+      "attach": true,
+      "effective_target": 3
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_contact_advancement",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_source": true,
+      "enemy_casualty": true,
+      "contact_trait": false,
+      "contact_accuracy": 4
+    },
+    "expected": {
+      "attach": false,
+      "effective_target": 4
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_ranged_hit_free_move",
+    "inputs": {
+      "roster_id": "roster_122",
+      "upright_free_friendly": true,
+      "ranged_hit": true,
+      "choose_move": false
+    },
+    "expected": {
+      "prevent_suppression": true,
+      "immediate_repeatable_move": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_ranged_hit_free_move",
+    "inputs": {
+      "roster_id": "roster_122",
+      "upright_free_friendly": true,
+      "ranged_hit": true,
+      "choose_move": true
+    },
+    "expected": {
+      "prevent_suppression": true,
+      "immediate_repeatable_move": true
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_ranged_hit_free_move",
+    "inputs": {
+      "roster_id": "roster_122",
+      "upright_free_friendly": false,
+      "ranged_hit": true,
+      "choose_move": true
+    },
+    "expected": {
+      "prevent_suppression": false,
+      "immediate_repeatable_move": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_finisher_restoration",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_finisher": true,
+      "remaining_minor_injuries": 1,
+      "enemy_printed_wounds": 4
+    },
+    "expected": {
+      "remaining_minor_injuries": 0
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_finisher_restoration",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_finisher": true,
+      "remaining_minor_injuries": 4,
+      "enemy_printed_wounds": 2
+    },
+    "expected": {
+      "remaining_minor_injuries": 2
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_remove_enemy_readiness",
+    "inputs": {
+      "roster_id": "roster_122",
+      "enemy_ready": true,
+      "gap": 9,
+      "visible_from_friendly": true,
+      "rating": 7,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "lose_readiness": true,
+      "immediate_panic_style_move": true
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_remove_enemy_readiness",
+    "inputs": {
+      "roster_id": "roster_122",
+      "enemy_ready": true,
+      "gap": 9,
+      "visible_from_friendly": true,
+      "rating": 7,
+      "dice": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "lose_readiness": false,
+      "immediate_panic_style_move": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_remove_enemy_readiness",
+    "inputs": {
+      "roster_id": "roster_122",
+      "enemy_ready": true,
+      "gap": 9.01,
+      "visible_from_friendly": true,
+      "rating": 7,
+      "dice": null
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_remove_enemy_readiness",
+    "inputs": {
+      "roster_id": "roster_122",
+      "enemy_ready": true,
+      "gap": 9,
+      "visible_from_friendly": false,
+      "rating": 7,
+      "dice": null
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_contact_critical_damage",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly": true,
+      "contact_trait": true
+    },
+    "expected": {
+      "grant": "m.profile_six_wound_damage"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_contact_critical_damage",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly": true,
+      "contact_trait": false
+    },
+    "expected": {
+      "grant": null
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_nearby_casualty_fight",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_casualty": true,
+      "chosen_friendly_upright_engaged": true,
+      "gap": 9,
+      "sees_casualty": true,
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "immediate_basic_fight": true
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_nearby_casualty_fight",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_casualty": true,
+      "chosen_friendly_upright_engaged": true,
+      "gap": 9.01,
+      "sees_casualty": true,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "immediate_basic_fight": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_nearby_casualty_fight",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly_casualty": true,
+      "chosen_friendly_upright_engaged": true,
+      "gap": 4,
+      "sees_casualty": false,
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "immediate_basic_fight": false
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_basic_charge_cost",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly": true,
+      "performed_discounted_charge": true,
+      "contact_accuracy": 4
+    },
+    "expected": {
+      "charge_slots": 1,
+      "basic_charge": true,
+      "contact_accuracy_target": 5
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_basic_charge_cost",
+    "inputs": {
+      "roster_id": "roster_122",
+      "friendly": true,
+      "performed_discounted_charge": false,
+      "contact_accuracy": 4
+    },
+    "expected": {
+      "charge_slots": 1,
+      "basic_charge": true,
+      "contact_accuracy_target": 4
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_engagement_attack_bonus",
+    "inputs": {
+      "roster_id": "roster_122",
+      "own_standing_engaged": true,
+      "engaged_enemies": 3
+    },
+    "expected": {
+      "added_attacks": 3
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_engagement_attack_bonus",
+    "inputs": {
+      "roster_id": "roster_122",
+      "own_standing_engaged": false,
+      "engaged_enemies": 3
+    },
+    "expected": {
+      "added_attacks": 0
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_outside_arc_ranged_bonus",
+    "inputs": {
+      "roster_id": "roster_099",
+      "ranged_attack": true,
+      "attacker_outside_target_arc": true
+    },
+    "expected": {
+      "hit_modifier": 2
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_outside_arc_ranged_bonus",
+    "inputs": {
+      "roster_id": "roster_099",
+      "ranged_attack": true,
+      "attacker_outside_target_arc": false
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_stop_shot",
+    "inputs": {
+      "roster_id": "roster_099",
+      "enemy_ranged_attack": true,
+      "reasoning": 7,
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "automatic_miss": true,
+      "end_activation": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_stop_shot",
+    "inputs": {
+      "roster_id": "roster_099",
+      "enemy_ranged_attack": true,
+      "reasoning": 7,
+      "dice": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "automatic_miss": false,
+      "end_activation": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "play",
+      "round_number": 1,
+      "after_priority": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "play",
+      "round_number": 2,
+      "after_priority": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "play",
+      "round_number": 2,
+      "after_priority": true
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "final_phase",
+      "round_number": 3,
+      "opponent_die": null
+    },
+    "expected": {
+      "darkness_persists": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "final_phase",
+      "round_number": 3,
+      "opponent_die": 5
+    },
+    "expected": {
+      "darkness_persists": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "final_phase",
+      "round_number": 3,
+      "opponent_die": 6
+    },
+    "expected": {
+      "darkness_persists": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_opposing_commander_penalty",
+    "inputs": {
+      "roster_id": "roster_099",
+      "opposing_commander_available": true
+    },
+    "expected": {
+      "discard": false,
+      "opposing_commander_composure_modifier": -1
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_opposing_commander_penalty",
+    "inputs": {
+      "roster_id": "roster_099",
+      "opposing_commander_available": false
+    },
+    "expected": {
+      "discard": true,
+      "opposing_commander_composure_modifier": 0
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_optics",
+    "inputs": {
+      "roster_id": "roster_099",
+      "already_equipped": false,
+      "action_type": "basic_shoot",
+      "target_upright_free": true,
+      "choose_ignore_cover": true
+    },
+    "expected": {
+      "gains_optics": true,
+      "can_ignore_cover": false,
+      "ignore_cover": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_optics",
+    "inputs": {
+      "roster_id": "roster_099",
+      "already_equipped": true,
+      "action_type": "basic_shoot",
+      "target_upright_free": true,
+      "choose_ignore_cover": true
+    },
+    "expected": {
+      "gains_optics": false,
+      "can_ignore_cover": true,
+      "ignore_cover": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_optics",
+    "inputs": {
+      "roster_id": "roster_099",
+      "already_equipped": true,
+      "action_type": "double_shoot",
+      "target_upright_free": true,
+      "choose_ignore_cover": true
+    },
+    "expected": {
+      "gains_optics": false,
+      "can_ignore_cover": false,
+      "ignore_cover": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_optics",
+    "inputs": {
+      "roster_id": "roster_099",
+      "already_equipped": true,
+      "action_type": "basic_shoot",
+      "target_upright_free": false,
+      "choose_ignore_cover": true
+    },
+    "expected": {
+      "gains_optics": false,
+      "can_ignore_cover": false,
+      "ignore_cover": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_swap_two_units",
+    "inputs": {
+      "roster_id": "roster_099",
+      "units": [
+        {
+          "id": "x",
+          "position": "q1",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "line"
+        },
+        {
+          "id": "y",
+          "position": "q2",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "line"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "positions": {
+        "x": "q2",
+        "y": "q1"
+      }
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_swap_two_units",
+    "inputs": {
+      "roster_id": "roster_099",
+      "units": [
+        {
+          "id": "x",
+          "position": "q1",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "line"
+        },
+        {
+          "id": "y",
+          "position": "q2",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "deputy"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "positions": {
+        "x": "q1",
+        "y": "q2"
+      }
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_swap_two_units",
+    "inputs": {
+      "roster_id": "roster_099",
+      "units": [
+        {
+          "id": "x",
+          "position": "q1",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "line"
+        },
+        {
+          "id": "y",
+          "position": "q2",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "heavy_auxiliary"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "positions": {
+        "x": "q1",
+        "y": "q2"
+      }
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_swap_two_units",
+    "inputs": {
+      "roster_id": "roster_099",
+      "units": [
+        {
+          "id": "x",
+          "position": "q1",
+          "friendly_on_board": true,
+          "severely_injured": false,
+          "role": "line"
+        },
+        {
+          "id": "y",
+          "position": "q2",
+          "friendly_on_board": true,
+          "severely_injured": true,
+          "role": "line"
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "positions": {
+        "x": "q1",
+        "y": "q2"
+      }
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_untargetable",
+    "inputs": {
+      "roster_id": "roster_099",
+      "assigned_unit_attacks_enemy": false
+    },
+    "expected": {
+      "card_active": true,
+      "enemy_may_target": false,
+      "ignore_mutual_enemy_one_inch_exclusion": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_untargetable",
+    "inputs": {
+      "roster_id": "roster_099",
+      "assigned_unit_attacks_enemy": true
+    },
+    "expected": {
+      "card_active": false,
+      "enemy_may_target": true,
+      "ignore_mutual_enemy_one_inch_exclusion": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_ranged_evasion",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "ranged_attack"
+    },
+    "expected": {
+      "ranged_hit_modifier": -1
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_ranged_evasion",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "final_phase",
+      "face": 1
+    },
+    "expected": {
+      "discard": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_ranged_evasion",
+    "inputs": {
+      "roster_id": "roster_099",
+      "stage": "final_phase",
+      "face": 2
+    },
+    "expected": {
+      "discard": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_alter_obstacles",
+    "inputs": {
+      "roster_id": "roster_099",
+      "option": "move",
+      "face": 2,
+      "displacements": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "count": 2,
+      "legal": true
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_alter_obstacles",
+    "inputs": {
+      "roster_id": "roster_099",
+      "option": "move",
+      "face": 1,
+      "displacements": [
+        3.1
+      ]
+    },
+    "expected": {
+      "count": 1,
+      "legal": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_alter_obstacles",
+    "inputs": {
+      "roster_id": "roster_099",
+      "option": "remove",
+      "face": 3,
+      "displacements": null
+    },
+    "expected": {
+      "operation": "remove",
+      "count": 3
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_alter_obstacles",
+    "inputs": {
+      "roster_id": "roster_099",
+      "option": "add",
+      "face": 2,
+      "displacements": null
+    },
+    "expected": {
+      "operation": "add",
+      "count": 2
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_grant_group_deployment",
+    "inputs": {
+      "roster_id": "roster_099",
+      "face": 2,
+      "crew": [
+        "a",
+        "b",
+        "c"
+      ],
+      "chosen": [
+        "c",
+        "b"
+      ]
+    },
+    "expected": {
+      "units": [
+        "c",
+        "b"
+      ],
+      "skill": "m.skill_deferred_deployment"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_grant_group_deployment",
+    "inputs": {
+      "roster_id": "roster_099",
+      "face": 2,
+      "crew": [
+        "a"
+      ],
+      "chosen": [
+        "a"
+      ]
+    },
+    "expected": {
+      "unresolved": "short_crew",
+      "required": 2
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_redirect_enemy_move",
+    "inputs": {
+      "roster_id": "roster_099",
+      "enemy_repeatable_move": true,
+      "face": 5,
+      "chosen_direction": "west",
+      "first_terrain_gap": 2.5
+    },
+    "expected": {
+      "replaced": true,
+      "direction": "west",
+      "distance": 2.5
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_redirect_enemy_move",
+    "inputs": {
+      "roster_id": "roster_099",
+      "enemy_repeatable_move": true,
+      "face": 5,
+      "chosen_direction": "west",
+      "first_terrain_gap": null
+    },
+    "expected": {
+      "replaced": true,
+      "direction": "west",
+      "distance": 5
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_redirect_enemy_move",
+    "inputs": {
+      "roster_id": "roster_099",
+      "enemy_repeatable_move": false,
+      "face": 5,
+      "chosen_direction": "west",
+      "first_terrain_gap": null
+    },
+    "expected": {
+      "replaced": false
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_expand_random_cap",
+    "inputs": {
+      "roster_id": "roster_099",
+      "method": "random",
+      "normal_count": 6,
+      "elect": true,
+      "face": 3
+    },
+    "expected": {
+      "crew_draw": 9
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_expand_random_cap",
+    "inputs": {
+      "roster_id": "roster_099",
+      "method": "random",
+      "normal_count": 6,
+      "elect": false,
+      "face": null
+    },
+    "expected": {
+      "crew_draw": 6
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_expand_random_cap",
+    "inputs": {
+      "roster_id": "roster_099",
+      "method": "selected",
+      "normal_count": 6,
+      "elect": true,
+      "face": null
+    },
+    "expected": {
+      "crew_draw": 6
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_end_on_failed_morale",
+    "inputs": {
+      "roster_id": "roster_099",
+      "final_phase": true,
+      "just_failed_side_morale": true,
+      "friendly_on_board": [
+        "engaged",
+        "free"
+      ]
+    },
+    "expected": {
+      "end_battle": true,
+      "remove": [
+        "engaged",
+        "free"
+      ]
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_end_on_failed_morale",
+    "inputs": {
+      "roster_id": "roster_099",
+      "final_phase": false,
+      "just_failed_side_morale": true,
+      "friendly_on_board": [
+        "engaged",
+        "free"
+      ]
+    },
+    "expected": {
+      "end_battle": false,
+      "remove": []
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_end_on_failed_morale",
+    "inputs": {
+      "roster_id": "roster_099",
+      "final_phase": true,
+      "just_failed_side_morale": false,
+      "friendly_on_board": [
+        "engaged",
+        "free"
+      ]
+    },
+    "expected": {
+      "end_battle": false,
+      "remove": []
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_restricted_accuracy",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_crew_expansion",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_phase_morale_pass",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_commander_composure",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_exposure_site",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_failed_check_charge",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_act_while_burning",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_rank_bonus",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_ranged_burning",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_worst_recovery",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_casualty_area_hit",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_forced_advance_and_retry",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_visible_command",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      426
+    ]
+  },
+  {
+    "rule": "m.card_contact_advancement",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_ranged_hit_free_move",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_finisher_restoration",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_remove_enemy_readiness",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_contact_critical_damage",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_nearby_casualty_fight",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_basic_charge_cost",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_engagement_attack_bonus",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      427
+    ]
+  },
+  {
+    "rule": "m.card_outside_arc_ranged_bonus",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_stop_shot",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_round_darkness",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_opposing_commander_penalty",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_optics",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_swap_two_units",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_untargetable",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_temporary_ranged_evasion",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_alter_obstacles",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_grant_group_deployment",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_redirect_enemy_move",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_expand_random_cap",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  },
+  {
+    "rule": "m.card_end_on_failed_morale",
+    "inputs": {
+      "roster_id": "roster_000"
+    },
+    "expected": {
+      "eligible": false,
+      "reason": "restricted_deck"
+    },
+    "pages": [
+      428
+    ]
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "rates": {
+    "regular": {
+      "overall": {
+        "opponent_win": {
+          "count": 508,
+          "percent": 24.8046875
+        },
+        "draw": {
+          "count": 1198,
+          "percent": 58.49609375
+        },
+        "reference_win": {
+          "count": 342,
+          "percent": 16.69921875
+        }
+      },
+      "by_reference_side": {
+        "west": {
+          "opponent_win": {
+            "count": 228,
+            "percent": 22.265625
+          },
+          "draw": {
+            "count": 598,
+            "percent": 58.3984375
+          },
+          "reference_win": {
+            "count": 198,
+            "percent": 19.3359375
+          }
+        },
+        "east": {
+          "opponent_win": {
+            "count": 280,
+            "percent": 27.34375
+          },
+          "draw": {
+            "count": 600,
+            "percent": 58.59375
+          },
+          "reference_win": {
+            "count": 144,
+            "percent": 14.0625
+          }
+        }
+      }
+    },
+    "Scaled": {
+      "overall": {
+        "opponent_win": {
+          "count": 478,
+          "percent": 23.33984375
+        },
+        "draw": {
+          "count": 1227,
+          "percent": 59.912109375
+        },
+        "reference_win": {
+          "count": 343,
+          "percent": 16.748046875
+        }
+      },
+      "by_reference_side": {
+        "west": {
+          "opponent_win": {
+            "count": 209,
+            "percent": 20.41015625
+          },
+          "draw": {
+            "count": 612,
+            "percent": 59.765625
+          },
+          "reference_win": {
+            "count": 203,
+            "percent": 19.82421875
+          }
+        },
+        "east": {
+          "opponent_win": {
+            "count": 269,
+            "percent": 26.26953125
+          },
+          "draw": {
+            "count": 615,
+            "percent": 60.05859375
+          },
+          "reference_win": {
+            "count": 140,
+            "percent": 13.671875
+          }
+        }
+      }
+    }
+  },
+  "scaled_minus_regular": {
+    "opponent_win": {
+      "delta_pp": -1.46484375,
+      "simultaneous_interval_pp": [
+        -4.345703125,
+        1.416015625
+      ],
+      "status": "inside"
+    },
+    "draw": {
+      "delta_pp": 1.416015625,
+      "simultaneous_interval_pp": [
+        -2.05078125,
+        4.8828125
+      ],
+      "status": "inside"
+    },
+    "reference_win": {
+      "delta_pp": 0.048828125,
+      "simultaneous_interval_pp": [
+        -2.5390625,
+        2.685546875
+      ],
+      "status": "inside"
+    }
+  },
+  "decision": "equivalent",
+  "rules_version": 5,
+  "arena": "demo",
+  "games": 4096,
+  "seed_blocks": 1024,
+  "games_per_opponent": 2048,
+  "ledger_sha256": "8cf8c109f69f78a331e0d21d1afd49dfbc8ed52903ab81367f729b74fd1a07a3",
+  "inputs": {
+    "experiments/policy_scale_v5/regular_substitution/protocol.rst": "3c5aa0b7c4653ad99a58b1a92a46e39902c4cc268535aba37547f36b837ab674",
+    "artifacts/v5/policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "experiments/middle_v5/results/policies.json": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+    "experiments/policy_scale_v5/target_win_rate/recalibration/results/veteran-0.35.json": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07"
+  },
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "linear",
+      "model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "regular": {
+      "id": "regular",
+      "label": "Regular",
+      "type": "linear",
+      "model_sha256": "ee0796af6a4fd626f9215599895ec60d01cd850118e2a9d81ee603f731d0f1a5",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "Scaled": {
+      "id": "Scaled",
+      "label": "Scaled",
+      "type": "linear",
+      "model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+      "checkpoint_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+      "file": "veteran-0.35.json",
+      "key": "veteran"
+    }
+  },
+  "replay_verified_games": 32,
+  "example": {
+    "reference_side": 0,
+    "seed": 3409217000,
+    "decision": 18,
+    "choices": {
+      "regular": {
+        "action": {
+          "fighter": 2,
+          "kind": "shoot",
+          "target": 0
+        },
+        "caption": "B1 fires at A1: miss.",
+        "probability": 0.34239457191306105
+      },
+      "Scaled": {
+        "action": {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        "caption": "B1 takes aim.",
+        "probability": 0.04858384746486982
+      }
+    }
+  }
+}

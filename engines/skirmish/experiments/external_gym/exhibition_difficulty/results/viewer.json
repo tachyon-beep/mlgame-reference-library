@@ -1,0 +1,145 @@
+{
+  "format": "underhive-series-v1",
+  "arena": "demo",
+  "rules_version": 5,
+  "lineup": "scales",
+  "series_identity": "080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a",
+  "first_seed": 3417164000,
+  "planned_seeds": 1,
+  "completed_seeds": 1,
+  "completed_games": 4,
+  "opponents": [
+    "scale_0",
+    "scale_100"
+  ],
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "numpy_tanh_v1",
+      "model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+      "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+      "replica_seed": 516101,
+      "stage": "trained",
+      "file": "actors.json",
+      "key": "516101:trained"
+    },
+    "scale_0": {
+      "id": "scale_0",
+      "label": "Veteran \u00d70",
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_100": {
+      "id": "scale_100",
+      "label": "Veteran \u00d71",
+      "type": "linear",
+      "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    }
+  },
+  "standings": {
+    "scale_0": {
+      "wins": 0,
+      "draws": 2,
+      "losses": 0
+    },
+    "scale_100": {
+      "wins": 0,
+      "draws": 2,
+      "losses": 0
+    }
+  },
+  "fixtures": [
+    {
+      "seed": 3417164000,
+      "rules_version": 5,
+      "games": [
+        {
+          "opponent": "scale_0",
+          "reference_side": 0,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 116
+        },
+        {
+          "opponent": "scale_0",
+          "reference_side": 1,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 98
+        },
+        {
+          "opponent": "scale_100",
+          "reference_side": 0,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 95
+        },
+        {
+          "opponent": "scale_100",
+          "reference_side": 1,
+          "rounds": 18,
+          "winner": null,
+          "reason": "round_limit",
+          "decisions": 82
+        }
+      ],
+      "first_differences": [
+        {
+          "decision": 2,
+          "round": 1,
+          "actions": [
+            {
+              "fighter": 2,
+              "kind": "aim",
+              "target": null,
+              "actor_name": "B1"
+            },
+            {
+              "fighter": 2,
+              "kind": "move",
+              "target": "south",
+              "actor_name": "B1",
+              "target_name": "East gantry",
+              "route": "ladder"
+            }
+          ],
+          "events": [
+            "B1 takes aim.",
+            "B1 moves to East gantry via ladder."
+          ]
+        },
+        {
+          "decision": 14,
+          "round": 3,
+          "actions": [
+            {
+              "fighter": 1,
+              "kind": "aim",
+              "target": null,
+              "actor_name": "A2"
+            },
+            {
+              "fighter": 0,
+              "kind": "move",
+              "target": "north",
+              "actor_name": "A1",
+              "target_name": "West gantry",
+              "route": "ladder"
+            }
+          ],
+          "events": [
+            "A2 takes aim.",
+            "A1 moves to West gantry via ladder."
+          ]
+        }
+      ],
+      "series_identity": "080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a"
+    }
+  ]
+}

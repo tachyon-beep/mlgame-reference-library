@@ -1,0 +1,38 @@
+{
+  "rules_version": 5,
+  "arena": "demo",
+  "held_out_seeds": 1024,
+  "reference_model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+  "opponents": {
+    "scale_0": {
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "opponent_wins": 73,
+      "draws": 1477,
+      "reference_wins": 498
+    },
+    "scale_25": {
+      "model_sha256": "b2e8b8cce29fefd6d56a8152fa8a5b0b56b805c04ece2add98f2d71936575e7c",
+      "opponent_wins": 302,
+      "draws": 1387,
+      "reference_wins": 359
+    },
+    "scale_50": {
+      "model_sha256": "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9",
+      "opponent_wins": 567,
+      "draws": 1245,
+      "reference_wins": 236
+    },
+    "scale_75": {
+      "model_sha256": "dcbe26b2e5f03a3a55ac4a57a6fbc1d53287ffa7b7448ca46415c0a1c55d4d28",
+      "opponent_wins": 755,
+      "draws": 1111,
+      "reference_wins": 182
+    },
+    "scale_100": {
+      "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "opponent_wins": 792,
+      "draws": 1089,
+      "reference_wins": 167
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.roster_retirement",
+      "pages": [
+        404,
+        405
+      ],
+      "setup": [
+        "m.exit_setup",
+        "m.exit_layout",
+        "m.exit_deployment",
+        "m.exit_defender_options"
+      ],
+      "during_battle": [
+        "m.exit_gates",
+        "m.exit_arrivals",
+        "m.exit_board",
+        "m.exit_start_transport",
+        "m.exit_deadline"
+      ],
+      "ending": [
+        "m.exit_final_result"
+      ],
+      "campaign_rewards": [
+        "m.exit_final_result"
+      ],
+      "arguments": {}
+    }
+  ]
+}

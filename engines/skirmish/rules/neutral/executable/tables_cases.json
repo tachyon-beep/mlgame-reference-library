@@ -1,0 +1,1468 @@
+[
+  {
+    "rule": "m.skill_repeat_shot",
+    "inputs": {
+      "has_skill": false,
+      "item_has_cumbersome_trait": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_shot",
+    "inputs": {
+      "has_skill": false,
+      "item_has_cumbersome_trait": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_shot",
+    "inputs": {
+      "has_skill": true,
+      "item_has_cumbersome_trait": false
+    },
+    "expected": {
+      "applies": true,
+      "action_class": "t.repeatable_action",
+      "slot_cost": 1
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_shot",
+    "inputs": {
+      "has_skill": true,
+      "item_has_cumbersome_trait": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.automatic_reload",
+    "inputs": {
+      "eligible_reload_declared": false,
+      "has_abundant_supply": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      87
+    ]
+  },
+  {
+    "rule": "m.automatic_reload",
+    "inputs": {
+      "eligible_reload_declared": false,
+      "has_abundant_supply": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      87
+    ]
+  },
+  {
+    "rule": "m.automatic_reload",
+    "inputs": {
+      "eligible_reload_declared": true,
+      "has_abundant_supply": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      87
+    ]
+  },
+  {
+    "rule": "m.automatic_reload",
+    "inputs": {
+      "eligible_reload_declared": true,
+      "has_abundant_supply": true
+    },
+    "expected": {
+      "applies": true,
+      "depleted": false,
+      "slot_cost": 1,
+      "dice_used": 0
+    },
+    "pages": [
+      87
+    ]
+  },
+  {
+    "rule": "m.home_rally",
+    "inputs": {
+      "home_advantage": false,
+      "rally_check": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.home_rally",
+    "inputs": {
+      "home_advantage": false,
+      "rally_check": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.home_rally",
+    "inputs": {
+      "home_advantage": true,
+      "rally_check": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.home_rally",
+    "inputs": {
+      "home_advantage": true,
+      "rally_check": true
+    },
+    "expected": {
+      "applies": true,
+      "roll_modifier": 1
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": false,
+      "taking_second_ordinary_move": false,
+      "elects_bonus": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": false,
+      "taking_second_ordinary_move": false,
+      "elects_bonus": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": false,
+      "taking_second_ordinary_move": true,
+      "elects_bonus": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": false,
+      "taking_second_ordinary_move": true,
+      "elects_bonus": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": true,
+      "taking_second_ordinary_move": false,
+      "elects_bonus": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": true,
+      "taking_second_ordinary_move": false,
+      "elects_bonus": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": true,
+      "taking_second_ordinary_move": true,
+      "elects_bonus": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_second_move",
+    "inputs": {
+      "has_skill": true,
+      "taking_second_ordinary_move": true,
+      "elects_bonus": true
+    },
+    "expected": {
+      "applies": true,
+      "movement_multiplier": 2
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_climb",
+    "inputs": {
+      "has_skill": false,
+      "ordinary_climb": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_climb",
+    "inputs": {
+      "has_skill": false,
+      "ordinary_climb": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_climb",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_climb": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_climb",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_climb": true
+    },
+    "expected": {
+      "applies": true,
+      "cost_per_vertical_inch": 1
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_charge_contact_bonus",
+    "inputs": {
+      "has_skill": true,
+      "charge_followup": true,
+      "contact_trait": true
+    },
+    "expected": {
+      "applies": true,
+      "strength_modifier": 1,
+      "grant_displacement_trait": true
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_charge_contact_bonus",
+    "inputs": {
+      "has_skill": true,
+      "charge_followup": false,
+      "contact_trait": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_charge_contact_bonus",
+    "inputs": {
+      "has_skill": false,
+      "charge_followup": true,
+      "contact_trait": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_heavy_grip",
+    "inputs": {
+      "has_skill": true,
+      "cumbersome": true,
+      "use_single_hand": true
+    },
+    "expected": {
+      "applies": true,
+      "hands_required": 1,
+      "carried_slots": 2
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_heavy_grip",
+    "inputs": {
+      "has_skill": true,
+      "cumbersome": true,
+      "use_single_hand": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_heavy_grip",
+    "inputs": {
+      "has_skill": false,
+      "cumbersome": true,
+      "use_single_hand": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_unarmed_defense",
+    "inputs": {
+      "has_skill": true,
+      "unarmed": true,
+      "contact_attack": true
+    },
+    "expected": {
+      "applies": true,
+      "resistance_modifier": 2
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_unarmed_defense",
+    "inputs": {
+      "has_skill": true,
+      "unarmed": false,
+      "contact_attack": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_unarmed_defense",
+    "inputs": {
+      "has_skill": false,
+      "unarmed": true,
+      "contact_attack": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_contact",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_contact_action": true
+    },
+    "expected": {
+      "applies": true,
+      "action_class": "t.repeatable_action",
+      "slot_cost": 1
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_contact",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_contact_action": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_repeat_contact",
+    "inputs": {
+      "has_skill": false,
+      "ordinary_contact_action": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      91
+    ]
+  },
+  {
+    "rule": "m.skill_short_target_only",
+    "inputs": {
+      "has_skill": true,
+      "prone": true,
+      "has_short_band": true,
+      "beyond_short": true
+    },
+    "expected": {
+      "applies": true,
+      "eligible_target": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_short_target_only",
+    "inputs": {
+      "has_skill": true,
+      "prone": true,
+      "has_short_band": false,
+      "beyond_short": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_short_target_only",
+    "inputs": {
+      "has_skill": false,
+      "prone": true,
+      "has_short_band": true,
+      "beyond_short": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_charge_extra_die",
+    "inputs": {
+      "has_skill": true,
+      "charge_followup": true
+    },
+    "expected": {
+      "applies": true,
+      "extra_attack_dice": 1
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_charge_extra_die",
+    "inputs": {
+      "has_skill": true,
+      "charge_followup": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_charge_extra_die",
+    "inputs": {
+      "has_skill": false,
+      "charge_followup": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_long_followup",
+    "inputs": {
+      "has_skill": true,
+      "followup_move": true
+    },
+    "expected": {
+      "applies": true,
+      "max_inches": 4
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_long_followup",
+    "inputs": {
+      "has_skill": true,
+      "followup_move": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_long_followup",
+    "inputs": {
+      "has_skill": false,
+      "followup_move": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_waive_suppression",
+    "inputs": {
+      "has_skill": true,
+      "would_suppress": true,
+      "composure_passed": true,
+      "declines_suppression": true
+    },
+    "expected": {
+      "applies": true,
+      "prevent_suppression": true
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_waive_suppression",
+    "inputs": {
+      "has_skill": true,
+      "would_suppress": true,
+      "composure_passed": false,
+      "declines_suppression": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_waive_suppression",
+    "inputs": {
+      "has_skill": false,
+      "would_suppress": true,
+      "composure_passed": true,
+      "declines_suppression": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_group_capacity",
+    "inputs": {
+      "has_skill": true,
+      "leading_group": true
+    },
+    "expected": {
+      "applies": true,
+      "extra_nomination_capacity": 1
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_group_capacity",
+    "inputs": {
+      "has_skill": true,
+      "leading_group": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_group_capacity",
+    "inputs": {
+      "has_skill": false,
+      "leading_group": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_follow_finisher",
+    "inputs": {
+      "has_skill": true,
+      "completed_finisher": true,
+      "elects_move": true
+    },
+    "expected": {
+      "applies": true,
+      "max_inches": 2
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_follow_finisher",
+    "inputs": {
+      "has_skill": true,
+      "completed_finisher": true,
+      "elects_move": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_follow_finisher",
+    "inputs": {
+      "has_skill": false,
+      "completed_finisher": true,
+      "elects_move": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_engaged_panic",
+    "inputs": {
+      "has_skill": true,
+      "panic_check": true,
+      "engaged_enemy": true
+    },
+    "expected": {
+      "applies": true,
+      "passed": true,
+      "dice_used": 0
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_engaged_panic",
+    "inputs": {
+      "has_skill": true,
+      "panic_check": true,
+      "engaged_enemy": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_engaged_panic",
+    "inputs": {
+      "has_skill": false,
+      "panic_check": true,
+      "engaged_enemy": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_aim_reasoning",
+    "inputs": {
+      "has_skill": true,
+      "preparing_shot": true,
+      "reasoning_passed": true
+    },
+    "expected": {
+      "applies": true,
+      "additional_hit_modifier": 1
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_aim_reasoning",
+    "inputs": {
+      "has_skill": true,
+      "preparing_shot": true,
+      "reasoning_passed": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_aim_reasoning",
+    "inputs": {
+      "has_skill": false,
+      "preparing_shot": true,
+      "reasoning_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_paired_sidearms",
+    "inputs": {
+      "has_skill": true,
+      "paired_sidearms": true
+    },
+    "expected": {
+      "applies": true,
+      "pair_modifier": 0,
+      "different_targets_permitted": true
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_paired_sidearms",
+    "inputs": {
+      "has_skill": true,
+      "paired_sidearms": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_paired_sidearms",
+    "inputs": {
+      "has_skill": false,
+      "paired_sidearms": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_natural_six_save",
+    "inputs": {
+      "has_skill": true,
+      "ranged_attack": true,
+      "natural_six": true,
+      "circular_trait": false
+    },
+    "expected": {
+      "applies": true,
+      "armor_save_permitted": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_natural_six_save",
+    "inputs": {
+      "has_skill": true,
+      "ranged_attack": true,
+      "natural_six": true,
+      "circular_trait": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_natural_six_save",
+    "inputs": {
+      "has_skill": false,
+      "ranged_attack": true,
+      "natural_six": true,
+      "circular_trait": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_composure_rescue",
+    "inputs": {
+      "has_skill": true,
+      "friendly_within_six": true,
+      "composure_failed": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": true,
+      "composure_passed": true
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_composure_rescue",
+    "inputs": {
+      "has_skill": true,
+      "friendly_within_six": false,
+      "composure_failed": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_composure_rescue",
+    "inputs": {
+      "has_skill": false,
+      "friendly_within_six": true,
+      "composure_failed": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_side_morale_bonus",
+    "inputs": {
+      "has_skill": true,
+      "on_board": true,
+      "incapacitated": false
+    },
+    "expected": {
+      "applies": true,
+      "side_morale_modifier": -1
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_side_morale_bonus",
+    "inputs": {
+      "has_skill": true,
+      "on_board": true,
+      "incapacitated": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_side_morale_bonus",
+    "inputs": {
+      "has_skill": false,
+      "on_board": true,
+      "incapacitated": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_nearby_experience",
+    "inputs": {
+      "has_skill": true,
+      "other_friendly_within_six": true,
+      "one_point_earned": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": true,
+      "experience_for_point": 2
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_nearby_experience",
+    "inputs": {
+      "has_skill": true,
+      "other_friendly_within_six": true,
+      "one_point_earned": true,
+      "command_passed": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_nearby_experience",
+    "inputs": {
+      "has_skill": false,
+      "other_friendly_within_six": true,
+      "one_point_earned": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_rally_nearby",
+    "inputs": {
+      "has_skill": true,
+      "upright_free": true,
+      "elects_check": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": true,
+      "clear_condition": "t.withdrawal_condition",
+      "radius_inches": 6,
+      "friendly_only": true
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_rally_nearby",
+    "inputs": {
+      "has_skill": true,
+      "upright_free": false,
+      "elects_check": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_rally_nearby",
+    "inputs": {
+      "has_skill": false,
+      "upright_free": true,
+      "elects_check": true,
+      "command_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      93
+    ]
+  },
+  {
+    "rule": "m.skill_charge_gate",
+    "inputs": {
+      "has_skill": true,
+      "charge_attacks_bearer": true,
+      "charger_resolve_passed": false
+    },
+    "expected": {
+      "applies": true,
+      "move_allowed": false,
+      "end_activation": true
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_charge_gate",
+    "inputs": {
+      "has_skill": true,
+      "charge_attacks_bearer": true,
+      "charger_resolve_passed": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_charge_gate",
+    "inputs": {
+      "has_skill": false,
+      "charge_attacks_bearer": true,
+      "charger_resolve_passed": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      92
+    ]
+  },
+  {
+    "rule": "m.skill_contact_minor_repair",
+    "inputs": {
+      "has_skill": true,
+      "qualifying_unsaved_wound": true,
+      "has_prior_injury": true,
+      "elects_remove": true
+    },
+    "expected": {
+      "applies": true,
+      "minor_injuries_removed": 1,
+      "resistance_restored": 1
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_contact_minor_repair",
+    "inputs": {
+      "has_skill": true,
+      "qualifying_unsaved_wound": false,
+      "has_prior_injury": true,
+      "elects_remove": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_contact_minor_repair",
+    "inputs": {
+      "has_skill": false,
+      "qualifying_unsaved_wound": true,
+      "has_prior_injury": true,
+      "elects_remove": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_contact_speed_growth",
+    "inputs": {
+      "has_skill": true,
+      "qualifying_unsaved_wound": true
+    },
+    "expected": {
+      "applies": true,
+      "movement_delta_inches": 1,
+      "expires": "battle_end"
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_contact_speed_growth",
+    "inputs": {
+      "has_skill": true,
+      "qualifying_unsaved_wound": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_contact_speed_growth",
+    "inputs": {
+      "has_skill": false,
+      "qualifying_unsaved_wound": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_market_duty",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_version": true,
+      "eligible_for_duties": true,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": true,
+      "extra_purchase_duties": 1
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_market_duty",
+    "inputs": {
+      "has_skill": true,
+      "ordinary_version": true,
+      "eligible_for_duties": false,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_market_duty",
+    "inputs": {
+      "has_skill": false,
+      "ordinary_version": true,
+      "eligible_for_duties": true,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_salvage_duty",
+    "inputs": {
+      "has_skill": true,
+      "late_scarcity": true,
+      "eligible_for_duties": true,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": true,
+      "extra_salvage_duties": 1
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_salvage_duty",
+    "inputs": {
+      "has_skill": true,
+      "late_scarcity": false,
+      "eligible_for_duties": true,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_bonus_salvage_duty",
+    "inputs": {
+      "has_skill": false,
+      "late_scarcity": true,
+      "eligible_for_duties": true,
+      "elects_duty": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_assist_retry_removal",
+    "inputs": {
+      "has_skill": true,
+      "assisting_friendly": true,
+      "initial_removal_face": true
+    },
+    "expected": {
+      "applies": true,
+      "reroll_this_face": true,
+      "accept_replacement": true
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_assist_retry_removal",
+    "inputs": {
+      "has_skill": true,
+      "assisting_friendly": true,
+      "initial_removal_face": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_assist_retry_removal",
+    "inputs": {
+      "has_skill": false,
+      "assisting_friendly": true,
+      "initial_removal_face": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_supply_retry_nearby",
+    "inputs": {
+      "has_skill": true,
+      "self_or_friendly_within_six": true,
+      "supply_failed": true,
+      "eligible_reroll": true
+    },
+    "expected": {
+      "applies": true,
+      "reroll_permitted": true
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_supply_retry_nearby",
+    "inputs": {
+      "has_skill": true,
+      "self_or_friendly_within_six": false,
+      "supply_failed": true,
+      "eligible_reroll": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_supply_retry_nearby",
+    "inputs": {
+      "has_skill": false,
+      "self_or_friendly_within_six": true,
+      "supply_failed": true,
+      "eligible_reroll": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      94
+    ]
+  },
+  {
+    "rule": "m.skill_ignore_target_priority",
+    "inputs": {
+      "has_skill": true,
+      "eligible_target": true
+    },
+    "expected": {
+      "applies": true,
+      "target_priority_check": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_ignore_target_priority",
+    "inputs": {
+      "has_skill": true,
+      "eligible_target": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_ignore_target_priority",
+    "inputs": {
+      "has_skill": false,
+      "eligible_target": true
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      95
+    ]
+  }
+]

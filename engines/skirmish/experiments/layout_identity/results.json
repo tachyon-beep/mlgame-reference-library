@@ -1,0 +1,723 @@
+{
+  "rules_version": 5,
+  "unique_identifiers": 288,
+  "distinct_boards": {
+    "geometry": {
+      "distinct": 288,
+      "pairs": 0,
+      "example": null
+    },
+    "policy": {
+      "distinct": 288,
+      "pairs": 0,
+      "example": null
+    },
+    "typed_movement": {
+      "distinct": 172,
+      "pairs": 188,
+      "example": [
+        "workshop-v1-170100",
+        "workshop-v1-890037"
+      ]
+    },
+    "movement": {
+      "distinct": 172,
+      "pairs": 188,
+      "example": [
+        "workshop-v1-170100",
+        "workshop-v1-890037"
+      ]
+    }
+  },
+  "within": {
+    "demo": {
+      "n": 1,
+      "geometry": 1,
+      "policy": 1,
+      "typed_movement": 1,
+      "movement": 1
+    },
+    "prior_teacher_fit": {
+      "n": 3,
+      "geometry": 3,
+      "policy": 3,
+      "typed_movement": 3,
+      "movement": 3
+    },
+    "tier_fit": {
+      "n": 9,
+      "geometry": 9,
+      "policy": 9,
+      "typed_movement": 9,
+      "movement": 9
+    },
+    "tier_calibration": {
+      "n": 6,
+      "geometry": 6,
+      "policy": 6,
+      "typed_movement": 6,
+      "movement": 6
+    },
+    "tier_confirmation": {
+      "n": 24,
+      "geometry": 24,
+      "policy": 24,
+      "typed_movement": 23,
+      "movement": 23
+    },
+    "regular_calibration": {
+      "n": 24,
+      "geometry": 24,
+      "policy": 24,
+      "typed_movement": 20,
+      "movement": 20
+    },
+    "regular_confirmation": {
+      "n": 48,
+      "geometry": 48,
+      "policy": 48,
+      "typed_movement": 45,
+      "movement": 45
+    },
+    "external_fit": {
+      "n": 9,
+      "geometry": 9,
+      "policy": 9,
+      "typed_movement": 9,
+      "movement": 9
+    },
+    "external_confirmation": {
+      "n": 16,
+      "geometry": 16,
+      "policy": 16,
+      "typed_movement": 15,
+      "movement": 15
+    },
+    "external_crossplay": {
+      "n": 20,
+      "geometry": 20,
+      "policy": 20,
+      "typed_movement": 19,
+      "movement": 19
+    },
+    "one_layout_fit": {
+      "n": 6,
+      "geometry": 6,
+      "policy": 6,
+      "typed_movement": 6,
+      "movement": 6
+    },
+    "four_layout_fit": {
+      "n": 24,
+      "geometry": 24,
+      "policy": 24,
+      "typed_movement": 22,
+      "movement": 22
+    },
+    "layout_count_holdout": {
+      "n": 40,
+      "geometry": 40,
+      "policy": 40,
+      "typed_movement": 39,
+      "movement": 39
+    },
+    "tier_survey": {
+      "n": 64,
+      "geometry": 64,
+      "policy": 64,
+      "typed_movement": 54,
+      "movement": 54
+    }
+  },
+  "cross_bank_pair_columns": [
+    "left",
+    "right",
+    "same_identifiers",
+    "geometry",
+    "policy",
+    "typed_movement",
+    "movement"
+  ],
+  "cross_bank_nonzero_pairs": [
+    [
+      "tier_fit",
+      "regular_calibration",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_fit",
+      "regular_confirmation",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_fit",
+      "external_fit",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_fit",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_fit",
+      "external_crossplay",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_fit",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "tier_fit",
+      "tier_survey",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "tier_calibration",
+      "regular_calibration",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_calibration",
+      "regular_confirmation",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_calibration",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_calibration",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_calibration",
+      "tier_survey",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "tier_confirmation",
+      "regular_calibration",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "tier_confirmation",
+      "regular_confirmation",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "tier_confirmation",
+      "external_fit",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_confirmation",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_confirmation",
+      "external_crossplay",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "tier_confirmation",
+      "four_layout_fit",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "tier_confirmation",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "tier_confirmation",
+      "tier_survey",
+      0,
+      0,
+      0,
+      7,
+      7
+    ],
+    [
+      "regular_calibration",
+      "regular_confirmation",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "regular_calibration",
+      "external_fit",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "regular_calibration",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "regular_calibration",
+      "external_crossplay",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "regular_calibration",
+      "one_layout_fit",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "regular_calibration",
+      "four_layout_fit",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "regular_calibration",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "regular_calibration",
+      "tier_survey",
+      0,
+      0,
+      0,
+      11,
+      11
+    ],
+    [
+      "regular_confirmation",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "regular_confirmation",
+      "external_crossplay",
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    [
+      "regular_confirmation",
+      "one_layout_fit",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "regular_confirmation",
+      "four_layout_fit",
+      0,
+      0,
+      0,
+      5,
+      5
+    ],
+    [
+      "regular_confirmation",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      9,
+      9
+    ],
+    [
+      "regular_confirmation",
+      "tier_survey",
+      0,
+      0,
+      0,
+      18,
+      18
+    ],
+    [
+      "external_fit",
+      "external_confirmation",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "external_fit",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "external_confirmation",
+      "external_crossplay",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "external_confirmation",
+      "one_layout_fit",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "external_confirmation",
+      "four_layout_fit",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "external_confirmation",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      5,
+      5
+    ],
+    [
+      "external_confirmation",
+      "tier_survey",
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      "external_crossplay",
+      "four_layout_fit",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "external_crossplay",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    [
+      "external_crossplay",
+      "tier_survey",
+      0,
+      0,
+      0,
+      5,
+      5
+    ],
+    [
+      "one_layout_fit",
+      "four_layout_fit",
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    [
+      "one_layout_fit",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "one_layout_fit",
+      "tier_survey",
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "four_layout_fit",
+      "layout_count_holdout",
+      0,
+      0,
+      0,
+      5,
+      5
+    ],
+    [
+      "four_layout_fit",
+      "tier_survey",
+      0,
+      0,
+      0,
+      9,
+      9
+    ],
+    [
+      "layout_count_holdout",
+      "tier_survey",
+      0,
+      0,
+      0,
+      8,
+      8
+    ]
+  ],
+  "holdout_maps_matching_own_fit": [
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      }
+    },
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      }
+    },
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 2,
+        "movement": 2
+      }
+    },
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 1,
+        "movement": 1
+      }
+    },
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 1,
+        "movement": 1
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 1,
+        "movement": 1
+      }
+    },
+    {
+      "one": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 0,
+        "movement": 0
+      },
+      "four": {
+        "geometry": 0,
+        "policy": 0,
+        "typed_movement": 1,
+        "movement": 1
+      }
+    }
+  ],
+  "positive_and_negative_controls": {
+    "rotated_reflected_reordered": {
+      "geometry": true,
+      "policy": true,
+      "typed_movement": true,
+      "movement": true
+    },
+    "same_seed_other_compiler": {
+      "geometry": true,
+      "policy": true,
+      "typed_movement": true,
+      "movement": true
+    },
+    "known_tangent_other_compiler": {
+      "geometry": true,
+      "policy": false,
+      "typed_movement": true,
+      "movement": true
+    }
+  },
+  "repeated_route_example": {
+    "maps": [
+      "workshop-v1-170100",
+      "workshop-v1-890037"
+    ],
+    "same_named_typed_routes": true,
+    "covered_stations": [
+      3,
+      5
+    ],
+    "directed_shot_pairs": [
+      154,
+      158
+    ],
+    "directed_crawl_steps": [
+      24,
+      28
+    ],
+    "ramp_can_shoot_east": [
+      false,
+      true
+    ]
+  },
+  "bank_membership_sha256": "80ac435a632cd53dfc7e418b6f1dde4f7416af89aa53b7aaac021db2dd658344"
+}

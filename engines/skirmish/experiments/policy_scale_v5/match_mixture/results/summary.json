@@ -1,0 +1,125 @@
+{
+  "arms": {
+    "A": {
+      "games": 4096,
+      "wins": 1003,
+      "draws": 2460,
+      "losses": 633,
+      "outright_win_rate": 0.244873046875,
+      "mean_opening_entropy": 0.9911926153089954,
+      "by_reference_seat": {
+        "west": {
+          "games": 2048,
+          "wins": 443,
+          "draws": 1235,
+          "losses": 370,
+          "outright_win_rate": 0.21630859375
+        },
+        "east": {
+          "games": 2048,
+          "wins": 560,
+          "draws": 1225,
+          "losses": 263,
+          "outright_win_rate": 0.2734375
+        }
+      }
+    },
+    "B": {
+      "games": 4096,
+      "wins": 962,
+      "draws": 2362,
+      "losses": 772,
+      "outright_win_rate": 0.23486328125,
+      "mean_opening_entropy": 0.9643579989041214,
+      "by_reference_seat": {
+        "west": {
+          "games": 2048,
+          "wins": 447,
+          "draws": 1180,
+          "losses": 421,
+          "outright_win_rate": 0.21826171875
+        },
+        "east": {
+          "games": 2048,
+          "wins": 515,
+          "draws": 1182,
+          "losses": 351,
+          "outright_win_rate": 0.25146484375
+        }
+      }
+    }
+  },
+  "B_by_selected_endpoint": {
+    "scale_0": {
+      "games": 1895,
+      "wins": 82,
+      "draws": 1265,
+      "losses": 548,
+      "outright_win_rate": 0.04327176781002638,
+      "mean_opening_entropy": 1.0
+    },
+    "scale_100": {
+      "games": 2201,
+      "wins": 880,
+      "draws": 1097,
+      "losses": 224,
+      "outright_win_rate": 0.39981826442526125,
+      "mean_opening_entropy": 0.933671223767052
+    }
+  },
+  "B_interval": [
+    0.222412109375,
+    0.24755859375
+  ],
+  "B_status": "inside",
+  "secondary_B_minus_A": {
+    "outright_win_rate": -0.010009765625,
+    "interval": [
+      -0.02734375,
+      0.007568359375
+    ]
+  },
+  "descriptive_entropy": {
+    "B_minus_A": -0.02683461640487391,
+    "interval": [
+      -0.027854333563172472,
+      -0.025812946510418277
+    ],
+    "absent": 0,
+    "empty_bootstrap_draws": 0
+  },
+  "archive_sha256": "1a3f52ada355f3e261a5f9274113b94c9dd433e70abe08705ec31e5567124dc2",
+  "protocol_sha256": "30938ac4ea7f15dd865583f38e50410c930465ac4b0e8801dbd2d7e2791056b7",
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "linear",
+      "model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "scale_0": {
+      "id": "scale_0",
+      "label": "Veteran \u00d70",
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_100": {
+      "id": "scale_100",
+      "label": "Veteran \u00d71",
+      "type": "linear",
+      "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "Calibrated": {
+      "id": "Calibrated",
+      "label": "Calibrated",
+      "type": "linear",
+      "model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+      "checkpoint_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+      "file": "veteran-0.35.json",
+      "key": "veteran"
+    }
+  }
+}

@@ -1,0 +1,1189 @@
+[
+  {
+    "rule": "m.patrol_pool",
+    "inputs": {
+      "scenario_guard_ids": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "reserve_ids": [],
+      "initial_ready_guards": []
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_pool",
+    "inputs": {
+      "shuffled_eligible_ids": [
+        "b",
+        "a",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "withheld_ids": [
+        "g"
+      ]
+    },
+    "expected": {
+      "patrol_pool": [
+        "b",
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "reserve_ids": [
+        "f",
+        "g"
+      ],
+      "initial_ready_guards": []
+    },
+    "pages": [
+      327,
+      334,
+      341,
+      343
+    ]
+  },
+  {
+    "rule": "m.patrol_pool",
+    "inputs": {
+      "shuffled_eligible_ids": [
+        "a"
+      ],
+      "withheld_ids": [
+        "b"
+      ]
+    },
+    "expected": {
+      "status": "insufficient_cards_for_five",
+      "available_ids": [
+        "a"
+      ],
+      "withheld_ids": [
+        "b"
+      ]
+    },
+    "pages": [
+      334,
+      341,
+      343
+    ]
+  },
+  {
+    "rule": "m.patrol_draw",
+    "inputs": {
+      "patrol_pool": [
+        "b",
+        "a"
+      ],
+      "drawn_guard": "b",
+      "after_final_attacker": true
+    },
+    "expected": {
+      "activated": "b",
+      "activation_mode": "patrol",
+      "patrol_pool": [
+        "b",
+        "a"
+      ],
+      "general_alarm": false,
+      "end_phase_by_patrol_rule": true
+    },
+    "pages": [
+      327,
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_draw",
+    "inputs": {
+      "patrol_pool": [
+        "a",
+        "b",
+        "c"
+      ],
+      "drawn_guard": "a",
+      "detecting_guards": [
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "activated": "a",
+      "activation_mode": "patrol",
+      "patrol_pool": [
+        "a"
+      ],
+      "general_alarm": false,
+      "end_phase_by_patrol_rule": false
+    },
+    "pages": [
+      327,
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_draw",
+    "inputs": {
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "drawn_guard": "a",
+      "detecting_guards": [
+        "a"
+      ]
+    },
+    "expected": {
+      "activated": "a",
+      "activation_mode": "patrol",
+      "patrol_pool": [
+        "b"
+      ],
+      "general_alarm": false,
+      "end_phase_by_patrol_rule": false
+    },
+    "pages": [
+      327,
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_draw",
+    "inputs": {
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "drawn_guard": "a",
+      "activation_alarm_device_die": 6,
+      "after_final_attacker": true
+    },
+    "expected": {
+      "activated": "a",
+      "activation_mode": "ordinary",
+      "patrol_pool": [],
+      "general_alarm": true,
+      "end_phase_by_patrol_rule": false
+    },
+    "pages": [
+      327,
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_draw",
+    "inputs": {
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "drawn_guard": "a",
+      "activation_alarm_device_die": 5
+    },
+    "expected": {
+      "activated": "a",
+      "activation_mode": "patrol",
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "general_alarm": false,
+      "end_phase_by_patrol_rule": false
+    },
+    "pages": [
+      327,
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_move",
+    "inputs": {
+      "attacker_die": 2,
+      "defender_die": 2
+    },
+    "expected": {
+      "request": "scatter_facing",
+      "mover": "defender"
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_move",
+    "inputs": {
+      "attacker_die": 3,
+      "defender_die": 3,
+      "scatter_facing": 120,
+      "final_facing": 40,
+      "doors": [
+        {
+          "door": "x",
+          "timing": "before",
+          "choice": "open",
+          "distance_at_operation": 1
+        },
+        {
+          "door": "y",
+          "timing": "after",
+          "choice": "close",
+          "distance_at_operation": 1.1
+        }
+      ]
+    },
+    "expected": {
+      "mover": "defender",
+      "move_actions": 1,
+      "move_required": true,
+      "initial_random_facing": 120,
+      "chosen_final_facing": 40,
+      "door_operations": [
+        {
+          "door": "x",
+          "timing": "before",
+          "choice": "open",
+          "allowed": true
+        },
+        {
+          "door": "y",
+          "timing": "after",
+          "choice": "close",
+          "allowed": false
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_move",
+    "inputs": {
+      "attacker_die": 6,
+      "defender_die": 1,
+      "make_move": false
+    },
+    "expected": {
+      "mover": "attacker",
+      "move_actions": 0,
+      "move_required": false,
+      "initial_random_facing": null,
+      "chosen_final_facing": null,
+      "door_operations": []
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_move",
+    "inputs": {
+      "attacker_die": 6,
+      "defender_die": 1,
+      "final_facing": 180
+    },
+    "expected": {
+      "mover": "attacker",
+      "move_actions": 1,
+      "move_required": false,
+      "initial_random_facing": null,
+      "chosen_final_facing": 180,
+      "door_operations": []
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.terrain_spore_detection",
+    "inputs": {
+      "range_dice": [
+        2,
+        4
+      ],
+      "attacker_to_patch": null
+    },
+    "expected": {
+      "range": 6,
+      "bonus": 0
+    },
+    "pages": [
+      38,
+      327
+    ]
+  },
+  {
+    "rule": "m.terrain_spore_detection",
+    "inputs": {
+      "range_dice": [
+        2,
+        4
+      ],
+      "attacker_to_patch": 2
+    },
+    "expected": {
+      "range": 7,
+      "bonus": 1
+    },
+    "pages": [
+      38,
+      327
+    ]
+  },
+  {
+    "rule": "m.terrain_spore_detection",
+    "inputs": {
+      "range_dice": [
+        2,
+        4
+      ],
+      "attacker_to_patch": 2.01
+    },
+    "expected": {
+      "range": 6,
+      "bonus": 0
+    },
+    "pages": [
+      38,
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        2,
+        3
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 5,
+          "cover": "partial",
+          "inside_arc": true,
+          "prone": false,
+          "spot_die": 4
+        },
+        {
+          "guard": "b",
+          "attacker": "u",
+          "distance": 5,
+          "cover": "full",
+          "inside_arc": true,
+          "prone": false,
+          "spot_die": 5
+        },
+        {
+          "guard": "c",
+          "attacker": "v",
+          "distance": 6,
+          "cover": "full",
+          "inside_arc": true,
+          "prone": true,
+          "attacker_to_patch": 2,
+          "spot_die": 6
+        },
+        {
+          "guard": "c",
+          "attacker": "w",
+          "distance": 6,
+          "cover": "open",
+          "inside_arc": true,
+          "prone": false,
+          "spot_die": 6
+        }
+      ]
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 5,
+          "threshold": 4,
+          "status": "detected",
+          "modified_roll": 4
+        },
+        {
+          "guard": "b",
+          "attacker": "u",
+          "range": 5,
+          "threshold": 6,
+          "status": "missed",
+          "modified_roll": 5
+        },
+        {
+          "guard": "c",
+          "attacker": "v",
+          "range": 6,
+          "threshold": 6,
+          "status": "missed",
+          "modified_roll": 5
+        },
+        {
+          "guard": "c",
+          "attacker": "w",
+          "range": 5,
+          "threshold": 2,
+          "status": "outside_range"
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        2,
+        2
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 3,
+          "cover": "full",
+          "inside_arc": false,
+          "prone": false,
+          "spot_die": 2
+        },
+        {
+          "guard": "a",
+          "attacker": "v",
+          "distance": 3.01,
+          "cover": "partial",
+          "inside_arc": false,
+          "prone": false,
+          "spot_die": 6
+        }
+      ]
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 4,
+          "threshold": 2,
+          "status": "arc_reading_required",
+          "require_arc": "outside_arc",
+          "use_table": "test"
+        },
+        {
+          "guard": "a",
+          "attacker": "v",
+          "range": 4,
+          "threshold": 4,
+          "status": "outside_arc"
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        3,
+        3
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 5,
+          "cover": "open",
+          "inside_arc": false,
+          "prone": true,
+          "spot_die": 3
+        }
+      ],
+      "arc_reading": "require_arc"
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 6,
+          "threshold": 2,
+          "status": "outside_arc"
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        3,
+        3
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 5,
+          "cover": "open",
+          "inside_arc": false,
+          "prone": true,
+          "spot_die": 3
+        }
+      ],
+      "arc_reading": "use_table"
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 6,
+          "threshold": 2,
+          "status": "detected",
+          "modified_roll": 2
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        2,
+        2
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 4,
+          "cover": "full",
+          "inside_arc": false,
+          "prone": false,
+          "has_detection_sensor": true,
+          "spot_die": 5
+        },
+        {
+          "guard": "b",
+          "attacker": "u",
+          "distance": 3,
+          "cover": "full",
+          "inside_arc": false,
+          "prone": false,
+          "has_detection_sensor": true,
+          "spot_die": 1
+        },
+        {
+          "guard": "c",
+          "attacker": "u",
+          "distance": 4,
+          "cover": "partial",
+          "inside_arc": false,
+          "prone": true,
+          "has_detection_sensor": true,
+          "spot_die": 4
+        }
+      ]
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 4,
+          "threshold": 6,
+          "status": "detected",
+          "modified_roll": 6
+        },
+        {
+          "guard": "b",
+          "attacker": "u",
+          "range": 4,
+          "threshold": 2,
+          "status": "missed",
+          "modified_roll": 2
+        },
+        {
+          "guard": "c",
+          "attacker": "u",
+          "range": 4,
+          "threshold": 4,
+          "status": "detected",
+          "modified_roll": 4
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_detect",
+    "inputs": {
+      "range_dice": [
+        6,
+        6
+      ],
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "distance": 12,
+          "cover": "open",
+          "inside_arc": true,
+          "prone": false
+        }
+      ]
+    },
+    "expected": {
+      "observations": [
+        {
+          "guard": "a",
+          "attacker": "u",
+          "range": 12,
+          "threshold": 2,
+          "status": "spot_die_required"
+        }
+      ]
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_contact",
+    "inputs": {
+      "attacker": "u",
+      "guard": "b",
+      "moved_to_engage": true
+    },
+    "expected": {
+      "detected_by": [
+        "b"
+      ],
+      "attacker": "u"
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_contact",
+    "inputs": {
+      "attacker": "u",
+      "guard": "b",
+      "moved_to_engage": false
+    },
+    "expected": {
+      "detected_by": [],
+      "attacker": "u"
+    },
+    "pages": [
+      327
+    ]
+  },
+  {
+    "rule": "m.patrol_mark",
+    "inputs": {
+      "patrol_pool": [
+        "a",
+        "b"
+      ],
+      "ready_guard_ids": [
+        "c"
+      ],
+      "detecting_guard": "b"
+    },
+    "expected": {
+      "patrol_pool": [
+        "a"
+      ],
+      "ready_guard_ids": [
+        "c",
+        "b"
+      ]
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_mark",
+    "inputs": {
+      "patrol_pool": [
+        "a"
+      ],
+      "ready_guard_ids": [
+        "b"
+      ],
+      "detecting_guard": "b"
+    },
+    "expected": {
+      "patrol_pool": [
+        "a"
+      ],
+      "ready_guard_ids": [
+        "b"
+      ]
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": true,
+      "take_response": true
+    },
+    "expected": {
+      "reflex_check_passed": null,
+      "available_response": "contact_retaliation",
+      "immediate_response": "contact_retaliation"
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": false,
+      "reflex_rating": 4,
+      "reflex_die": 3,
+      "take_response": true
+    },
+    "expected": {
+      "reflex_check_passed": false,
+      "available_response": null,
+      "immediate_response": null
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": false,
+      "reflex_rating": 4,
+      "reflex_die": 4
+    },
+    "expected": {
+      "reflex_check_passed": true,
+      "available_response": "shoot_spotted_attacker",
+      "immediate_response": null
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": false,
+      "reflex_rating": 4,
+      "reflex_die": 5,
+      "take_response": true
+    },
+    "expected": {
+      "reflex_check_passed": true,
+      "available_response": "shoot_spotted_attacker",
+      "immediate_response": "shoot_spotted_attacker"
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": false,
+      "reflex_rating": 4,
+      "reflex_die": 6,
+      "targetable": false,
+      "take_response": true
+    },
+    "expected": {
+      "reflex_check_passed": true,
+      "available_response": null,
+      "immediate_response": null
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.patrol_respond",
+    "inputs": {
+      "engaged": false
+    },
+    "expected": {
+      "request": "reflex_check_against_rating"
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_marker",
+    "inputs": {
+      "defender_due_to_activate": false,
+      "ready_guard_ids": [
+        "a"
+      ],
+      "exempt_guard_ids": []
+    },
+    "expected": {
+      "raise_alarm": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_marker",
+    "inputs": {
+      "defender_due_to_activate": true,
+      "ready_guard_ids": [],
+      "exempt_guard_ids": []
+    },
+    "expected": {
+      "raise_alarm": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_marker",
+    "inputs": {
+      "defender_due_to_activate": true,
+      "ready_guard_ids": [
+        "a"
+      ],
+      "exempt_guard_ids": [
+        "a"
+      ]
+    },
+    "expected": {
+      "raise_alarm": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_marker",
+    "inputs": {
+      "defender_due_to_activate": true,
+      "ready_guard_ids": [
+        "a",
+        "b"
+      ],
+      "exempt_guard_ids": [
+        "a"
+      ]
+    },
+    "expected": {
+      "raise_alarm": true
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": true,
+      "silent": true
+    },
+    "expected": {
+      "raise_alarm": false,
+      "dice_used": 0
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": true,
+      "strength": "unrated"
+    },
+    "expected": {
+      "status": "numeric_profile_strength_required"
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": true,
+      "strength": 3,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "raise_alarm": false,
+      "total": 9,
+      "dice_used": 2
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": true,
+      "strength": 3,
+      "dice": [
+        2,
+        3
+      ],
+      "area_profile": true
+    },
+    "expected": {
+      "raise_alarm": true,
+      "total": 10,
+      "dice_used": 2
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": true,
+      "strength": 4,
+      "dice": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "raise_alarm": true,
+      "total": 10,
+      "dice_used": 2
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_noise",
+    "inputs": {
+      "attacker_fired": true,
+      "resolved": false
+    },
+    "expected": {
+      "raise_alarm": false,
+      "dice_used": 0
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_late",
+    "inputs": {
+      "round_number": 4,
+      "attacker_priority_die": 1
+    },
+    "expected": {
+      "raise_alarm": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_late",
+    "inputs": {
+      "round_number": 5,
+      "attacker_priority_die": 2
+    },
+    "expected": {
+      "raise_alarm": true
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_late",
+    "inputs": {
+      "round_number": 5,
+      "attacker_priority_die": 3
+    },
+    "expected": {
+      "raise_alarm": false
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_late",
+    "inputs": {
+      "round_number": 8,
+      "attacker_priority_die": 1
+    },
+    "expected": {
+      "raise_alarm": true
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_transition",
+    "inputs": {
+      "patrol_guard_ids": [
+        "a",
+        "b"
+      ],
+      "ready_ids": [
+        "z",
+        "b"
+      ],
+      "alarm_triggered": false
+    },
+    "expected": {
+      "ready_ids": [
+        "z",
+        "b"
+      ],
+      "defender_activation_mode": "patrol"
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.alarm_transition",
+    "inputs": {
+      "patrol_guard_ids": [
+        "a",
+        "b"
+      ],
+      "ready_ids": [
+        "z",
+        "b"
+      ],
+      "alarm_triggered": true
+    },
+    "expected": {
+      "ready_ids": [
+        "z",
+        "b",
+        "a"
+      ],
+      "defender_activation_mode": "ordinary"
+    },
+    "pages": [
+      328
+    ]
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88,
+      328
+    ],
+    "inputs": {
+      "sentry_encounter": true,
+      "darkness": true,
+      "concealed": true
+    },
+    "expected": {
+      "noise": {
+        "raise_alarm": false,
+        "dice_used": 0
+      },
+      "replace_concealment_with_revealed": false
+    }
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88,
+      328
+    ],
+    "inputs": {
+      "sentry_encounter": true,
+      "darkness": true,
+      "concealed": true,
+      "silent": false,
+      "strength": 3,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "noise": {
+        "raise_alarm": true,
+        "total": 10,
+        "dice_used": 2
+      },
+      "replace_concealment_with_revealed": true
+    }
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88
+    ],
+    "inputs": {
+      "sentry_encounter": false,
+      "darkness": false,
+      "concealed": false
+    },
+    "expected": {
+      "noise": null,
+      "replace_concealment_with_revealed": false
+    }
+  }
+]

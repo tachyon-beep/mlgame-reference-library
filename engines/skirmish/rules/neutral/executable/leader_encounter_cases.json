@@ -1,0 +1,540 @@
+[
+  {
+    "rule": "m.leader_encounter_crews",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "chosen_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "commander": "k",
+      "shuffled_other_defenders": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 1,
+      "defender_d3": 1
+    },
+    "expected": {
+      "attacking_crew": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "defending_crew": [
+        "k",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "defender_reserve": []
+    }
+  },
+  {
+    "rule": "m.leader_encounter_crews",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "chosen_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "commander": "k",
+      "shuffled_other_defenders": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "q"
+      ],
+      "attacker_d3": 1,
+      "defender_d3": 1
+    },
+    "expected": {
+      "attacking_crew": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "defending_crew": [
+        "k",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "defender_reserve": [
+        "q"
+      ]
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "central_group",
+      "distance": 12,
+      "nearest_enemy": null,
+      "die": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "central_group",
+      "distance": 12.1,
+      "nearest_enemy": null,
+      "die": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "additional_defender",
+      "distance": 8,
+      "nearest_enemy": null,
+      "die": 4
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "additional_defender",
+      "distance": 8.1,
+      "nearest_enemy": null,
+      "die": 4
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "additional_defender",
+      "distance": 20,
+      "nearest_enemy": null,
+      "die": 5
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "attacker",
+      "distance": 2,
+      "nearest_enemy": 6,
+      "die": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.leader_encounter_placement",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "stage": "attacker",
+      "distance": 1,
+      "nearest_enemy": 5.9,
+      "die": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_opening",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 1
+    },
+    "expected": {
+      "priority_override": "attacker",
+      "defender_action_cap": 1
+    }
+  },
+  {
+    "rule": "m.leader_encounter_opening",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 2
+    },
+    "expected": {
+      "priority_override": null,
+      "defender_action_cap": null
+    }
+  },
+  {
+    "rule": "m.leader_encounter_arrivals",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 1,
+      "reading": null
+    },
+    "expected": {
+      "count": 0
+    }
+  },
+  {
+    "rule": "m.leader_encounter_arrivals",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 2,
+      "reading": null
+    },
+    "expected": {
+      "unresolved": "arrival_side_differs_from_prepared_reserve",
+      "count": 1
+    }
+  },
+  {
+    "rule": "m.leader_encounter_arrivals",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 3,
+      "reading": "named_arrival_side"
+    },
+    "expected": {
+      "count": 1,
+      "side": "attacker",
+      "draw": "random",
+      "placement": "m.reserve_deploy"
+    }
+  },
+  {
+    "rule": "m.leader_encounter_arrivals",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_number": 2,
+      "reading": "prepared_reserve_side"
+    },
+    "expected": {
+      "count": 1,
+      "side": "defender",
+      "draw": "random",
+      "placement": "m.reserve_deploy"
+    }
+  },
+  {
+    "rule": "m.leader_encounter_ending",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        0,
+        2
+      ],
+      "commander_incapacitated": true,
+      "commander_casualty": false
+    },
+    "expected": {
+      "ended": true,
+      "winner": "attacker"
+    }
+  },
+  {
+    "rule": "m.leader_encounter_ending",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        1,
+        0
+      ],
+      "commander_incapacitated": false,
+      "commander_casualty": false
+    },
+    "expected": {
+      "ended": true,
+      "winner": "defender"
+    }
+  },
+  {
+    "rule": "m.leader_encounter_ending",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        1,
+        2
+      ],
+      "commander_incapacitated": false,
+      "commander_casualty": true
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_ending",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_end": false,
+      "present": [
+        0,
+        0
+      ],
+      "commander_incapacitated": false,
+      "commander_casualty": true
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_ending",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        0,
+        0
+      ],
+      "commander_incapacitated": false,
+      "commander_casualty": true
+    },
+    "expected": {
+      "ended": true,
+      "winner": "attacker"
+    }
+  },
+  {
+    "rule": "m.leader_encounter_experience",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "participated": true,
+      "attacker_wounded_commander": true,
+      "is_uninjured_defending_commander": false,
+      "bonus_face": 3
+    },
+    "expected": {
+      "experience": 4
+    }
+  },
+  {
+    "rule": "m.leader_encounter_experience",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "participated": true,
+      "attacker_wounded_commander": false,
+      "is_uninjured_defending_commander": true,
+      "bonus_face": 2
+    },
+    "expected": {
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.leader_encounter_experience",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "participated": true,
+      "attacker_wounded_commander": false,
+      "is_uninjured_defending_commander": false,
+      "bonus_face": null
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.leader_encounter_standing",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "commander_incapacitated": true,
+      "commander_casualty": false,
+      "commander_on_board": true,
+      "failed_morale": [
+        true,
+        false
+      ],
+      "attacker_face": 2,
+      "defender_face": 3
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "rule": "m.leader_encounter_standing",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "commander_incapacitated": false,
+      "commander_casualty": true,
+      "commander_on_board": false,
+      "failed_morale": [
+        true,
+        false
+      ],
+      "attacker_face": 6,
+      "defender_face": null
+    },
+    "expected": {
+      "standing_delta": [
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.leader_encounter_standing",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "commander_incapacitated": false,
+      "commander_casualty": false,
+      "commander_on_board": true,
+      "failed_morale": [
+        true,
+        false
+      ],
+      "attacker_face": null,
+      "defender_face": 1
+    },
+    "expected": {
+      "standing_delta": [
+        -1,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.leader_encounter_moderator",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "enabled": false,
+      "chooses_external_units": true
+    },
+    "expected": {
+      "attacking_crew_builder": "attacker",
+      "allow_external_unit_profiles": false
+    }
+  },
+  {
+    "rule": "m.leader_encounter_moderator",
+    "pages": [
+      360
+    ],
+    "inputs": {
+      "enabled": true,
+      "chooses_external_units": true
+    },
+    "expected": {
+      "attacking_crew_builder": "moderator",
+      "allow_external_unit_profiles": true
+    }
+  }
+]

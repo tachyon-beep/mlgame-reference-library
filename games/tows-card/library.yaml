@@ -1,0 +1,12 @@
+kind: game
+name: tows-card
+title: The One Who Stayed (card game)
+engine: card
+setting: bellweather-basin
+# Edition sources, playtest, cards, web table and print kit. Imported from
+# ml_card_game constructed-games/themes/the-one-who-stayed/ with full history (S2).
+# The setting text is CC BY 4.0 from illustrated edition r3; earlier CC0 dedications
+# still cover what they covered. Code MIT, data CC0. See LICENSING.md.
+licence: "CC-BY-4.0 (code MIT, data CC0-1.0; see LICENSING.md)"
+ml_clean: true
+status: active

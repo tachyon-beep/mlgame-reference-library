@@ -1,0 +1,467 @@
+[
+  {
+    "rule": "m.card_temporary_command",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "rank": "trainee",
+      "ready": true,
+      "chosen_gaps": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "legal_group": true
+    }
+  },
+  {
+    "rule": "m.card_temporary_command",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "rank": "line_member",
+      "ready": true,
+      "chosen_gaps": [
+        4.1
+      ]
+    },
+    "expected": {
+      "legal_group": false
+    }
+  },
+  {
+    "rule": "m.card_unarmed_minor",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "unarmed_contact_hit": true,
+      "saved": false
+    },
+    "expected": {
+      "minor_injuries": 1,
+      "roll_wound": false,
+      "roll_injury": false
+    }
+  },
+  {
+    "rule": "m.card_unarmed_minor",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "unarmed_contact_hit": true,
+      "saved": true
+    },
+    "expected": {
+      "minor_injuries": 0,
+      "roll_wound": false,
+      "roll_injury": false
+    }
+  },
+  {
+    "rule": "m.card_aid_attack",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "gap_to_incapacitated": 3,
+      "chosen": "contact_attack"
+    },
+    "expected": {
+      "extra_action": "contact_attack"
+    }
+  },
+  {
+    "rule": "m.card_aid_attack",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "gap_to_incapacitated": 3.01,
+      "chosen": "contact_attack"
+    },
+    "expected": {
+      "extra_action": null
+    }
+  },
+  {
+    "rule": "m.card_prone_support",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "incapacitated": true
+    },
+    "expected": {
+      "count_as_standing_for_contact_support": true
+    }
+  },
+  {
+    "rule": "m.card_scatter_item",
+    "pages": [
+      432
+    ],
+    "inputs": {},
+    "expected": {
+      "ranges": [
+        4,
+        8
+      ],
+      "hit_modifiers": [
+        2,
+        0
+      ],
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "supply_target": 6,
+      "automatic_reload": true,
+      "scatter_hits": true,
+      "expires": "battle_end",
+      "item_category": "basic_ranged"
+    }
+  },
+  {
+    "rule": "m.card_cover_flight",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "actor_active": true,
+      "target_active": true,
+      "gap": 9,
+      "nerve_check_passed": false
+    },
+    "expected": {
+      "test": true,
+      "run_for_cover": true,
+      "apply_broken": false
+    }
+  },
+  {
+    "rule": "m.card_last_activation",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "incapacitated": true
+    },
+    "expected": {
+      "stand_and_activate": true,
+      "remove_as_casualty_at_activation_end": true
+    }
+  },
+  {
+    "rule": "m.card_command_recovery",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "rank": "deputy",
+      "caused_contact_casualty": true,
+      "friendly_broken": [
+        "u",
+        "v"
+      ],
+      "suppressed_distances": {
+        "x": 6,
+        "y": 6.01
+      }
+    },
+    "expected": {
+      "rally": [
+        "u",
+        "v"
+      ],
+      "may_stand": [
+        "x"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_neighbor_composure",
+    "pages": [
+      432
+    ],
+    "inputs": {
+      "nearest_other_friendly": 6
+    },
+    "expected": {
+      "automatic_composure_pass": true
+    }
+  },
+  {
+    "rule": "m.card_replace_recovery",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "elect": true,
+      "resistance": 1
+    },
+    "expected": {
+      "minor_injuries": 1,
+      "resistance": 0,
+      "posture": "removed"
+    }
+  },
+  {
+    "rule": "m.card_replace_recovery",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "elect": true,
+      "resistance": 2
+    },
+    "expected": {
+      "minor_injuries": 1,
+      "resistance": 1,
+      "posture": "suppressed"
+    }
+  },
+  {
+    "rule": "m.card_chemical_resistance",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "resistance": 3,
+      "poison_trait": true,
+      "gas_trait": true
+    },
+    "expected": {
+      "effective_resistance": 4
+    }
+  },
+  {
+    "rule": "m.card_extended_rally",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "rank": "deputy"
+    },
+    "expected": {
+      "unlimited_rally_action_range": false,
+      "command_example_range": 12
+    }
+  },
+  {
+    "rule": "m.card_extended_rally",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "rank": "commander"
+    },
+    "expected": {
+      "unlimited_rally_action_range": true,
+      "command_example_range": 18
+    }
+  },
+  {
+    "rule": "m.card_prepared_reasoning",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "check_on_assignee": true
+    },
+    "expected": {
+      "automatic_reasoning_pass": true
+    }
+  },
+  {
+    "rule": "m.card_obscured_shot",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "blocks_sight": true,
+      "impassable": true
+    },
+    "expected": {
+      "special_shot_permitted": false
+    }
+  },
+  {
+    "rule": "m.card_obscured_shot",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "blocks_sight": true,
+      "impassable": false
+    },
+    "expected": {
+      "special_shot_permitted": true,
+      "hit_modifier": -2,
+      "target_armour_improvement": 1
+    }
+  },
+  {
+    "rule": "m.card_extend_item",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "long_range": 18,
+      "strength": 3
+    },
+    "expected": {
+      "long_range": 24,
+      "strength": 4,
+      "automatic_reload": false,
+      "cannot_reload": true
+    }
+  },
+  {
+    "rule": "m.card_extra_supply_dice",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "multi_hit": true,
+      "elect": true
+    },
+    "expected": {
+      "extra_supply_dice": 2,
+      "fail_supply_after_attack": true
+    }
+  },
+  {
+    "rule": "m.card_assist_recovery",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "original_pool_size": 2,
+      "rolled": [
+        "minor",
+        "casualty",
+        "incapacitated"
+      ],
+      "keep_index": 0
+    },
+    "expected": {
+      "retained": "minor"
+    }
+  },
+  {
+    "rule": "m.card_ignore_ranged_penetration",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "ranged": true
+    },
+    "expected": {
+      "ignore_penetration_for_armour": true
+    }
+  },
+  {
+    "rule": "m.card_energy_strength",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "item_family": "light",
+      "strength": 3
+    },
+    "expected": {
+      "strength": 5
+    }
+  },
+  {
+    "rule": "m.card_energy_strength",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "item_family": "thermal",
+      "strength": 3
+    },
+    "expected": {
+      "strength": 3
+    }
+  },
+  {
+    "rule": "m.card_contact_strength",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "contact_item": true,
+      "strength": 4
+    },
+    "expected": {
+      "strength": 6
+    }
+  },
+  {
+    "rule": "m.card_free_shot",
+    "pages": [
+      433
+    ],
+    "inputs": {},
+    "expected": {
+      "extra_standard_shoot_actions": 1,
+      "normal_slots_spent": 0
+    }
+  },
+  {
+    "rule": "m.card_supply_bonus",
+    "pages": [
+      433
+    ],
+    "inputs": {},
+    "expected": {
+      "supply_check_modifier": 1,
+      "expires": "battle_end"
+    }
+  },
+  {
+    "rule": "m.card_half_command_cost",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "opposing_rank": "commander",
+      "cost": 145
+    },
+    "expected": {
+      "currency": 73
+    }
+  },
+  {
+    "rule": "m.card_half_command_cost",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "opposing_rank": "deputy",
+      "cost": 145
+    },
+    "expected": {
+      "currency": 73
+    }
+  },
+  {
+    "rule": "m.card_half_command_cost",
+    "pages": [
+      433
+    ],
+    "inputs": {
+      "opposing_rank": "line_member",
+      "cost": 145
+    },
+    "expected": {
+      "currency": 0
+    }
+  }
+]

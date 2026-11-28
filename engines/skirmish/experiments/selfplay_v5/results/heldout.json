@@ -1,0 +1,2506 @@
+{
+  "protocol_sha256": "485bf9d4454845c067156581f0c59cd4dad262659c530a2d7fb323f4a31029e8",
+  "training_sha256": "da43a677149012bbb18595e939abb3177adef747831a7e040eb8b5a0a99e1647",
+  "anchor_sha256": {
+    "linear": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "external": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef"
+  },
+  "games": {
+    "workshop-v2-1100100": {
+      "731101": {
+        "initial": {
+          "reference": "DLDDDLDLDDLDDDDLDDDDDLDDDDWDDDLD",
+          "veteran": "DLDDLDDLLLDDLDDLLDDLLLLDLDLDLLDD",
+          "external-516101": "DDDDDLDLLDDDWDDWDDDDLDDDDLDLDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDWDDDDWDDDDWDDWDDWDDDDWLDWWDD",
+          "veteran": "DDDDDDDDLDLDDDDWDDWWWDDDDDDDWWDD",
+          "external-516101": "WDDDDDDDDDDDDDDDDWDWDDDDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "DWDDLWLWDDDDWDWWWWWLDWDDWDWWWWDW",
+          "veteran": "DLDDLDDDWDDLDDDWLDLLLDDDLDDWDDLL",
+          "external-516101": "DWWWLLLLWDWDWDLWWWLWWDDDDWDLWDWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DLDDDLDDDDLLDDDLLDLDDDDDDDLDDDDD",
+          "veteran": "DWDDLLDDLLLLLDLLLDLDLLLLLDLDLLDD",
+          "external-516101": "DDDDDLDDLDDLDDDDDDLDDDDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DDDDDDDDDWDDDDDWDDWDDDDDDDDDDDDD",
+          "veteran": "DDDDDDDDDLDDDDDDDLWDLDLDDLDDDDDD",
+          "external-516101": "DLDDDDDWDWDDWDDWDDDDDDDDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WWDDDWWWWWDWDDWDWWWDWLLDDDLLDWDW",
+          "veteran": "DLDDDDDLLWDDDDLWDLLLWDDDDDLDDLDL",
+          "external-516101": "WLDDWLDWDLWWWWLLWWWLDWDDWDDDLDDW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DLDDDLDDDDLLDDDDLDLDLDDDDDLLDLDD",
+          "veteran": "LLDDLLDLDLLLLDLLLDLDDDLLDLLDLLDD",
+          "external-516101": "DDDDDDLDLDDLDDDDDDDDDDDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDDDDDDDDLDWWDDDWDDWDDWDDDWWD",
+          "veteran": "DDDDDDWDDDDDDDDDLDDDDWDDDDDDDLDD",
+          "external-516101": "DLDDDDWLDDWWDDWDDDWLDDWDDDDDWWDD"
+        },
+        "fixed": {
+          "reference": "WDWDWWWDLLLWDLDWWWDWWWDDWDDWWWDD",
+          "veteran": "LDDLDWDLLLLDWDLDLLDLDWDLLDDLDLLD",
+          "external-516101": "LWDDDWDDLWDLWLLWWDDWWLWDDDLWLDDW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DLDDDLDDDDLDDDDLWDDDDLDDDDLDDDDD",
+          "veteran": "LLDDLDDDDLLDLDLLDDDDLLLLLDLLLWDD",
+          "external-516101": "DDDDDLDDDDDDDDDDDDDDDDDDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDDDDWDDWDDWWDDDDDDLDDDDDDWWD",
+          "veteran": "DDDDDDDDDDWLDDDDLWDDWDDDDDWDDLDD",
+          "external-516101": "LDDDDWDDDWDWDDDDDDDWDDDDDDWDLWDW"
+        },
+        "fixed": {
+          "reference": "WWDWDWWDLDDWDLWLWWLDLLDDDWLWWWDL",
+          "veteran": "WDLDLLDWLWDLLDDWWDLLLDDDDDDDDDDW",
+          "external-516101": "LLDDWLWDLDDDLDWDWWWWDLDWWDWDLDDD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLDDDDLLDLLDWDDDLDDDLLDDDDLDDDLD",
+          "veteran": "DDDDLLLLLLLLDDDLLDDDLLLLLLDLLLDD",
+          "external-516101": "DDDDDDDDLDDDDDDLDLDLLDLDDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDWDWDDDLWWDWWDDWDDDDDDDDDDDD",
+          "veteran": "DDDDDDDLLDLDDDWDLDDLWDDDLDDLDDDD",
+          "external-516101": "DDDDDDDDDDDDWDDDDWWDDDDDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WWDWWDWDWWLDDDDWLWLWWDWDDLLWWLDD",
+          "veteran": "LDDDWLLDDDLDDLLLDLLWDDDDLDLDDDLD",
+          "external-516101": "WLDLDWDWDWLLWDDWLWLWWDDDDDDLWWDD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DLDLDLDDDDDDLDDDWDDDLLLDDDLDDDDW",
+          "veteran": "LLDDLLDDLLLDLDLLLDLDDLDLDDLDLLDD",
+          "external-516101": "DDDDDLLDLDDDDDDDDDDDDDDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DLDDDDDDDDDLLDDDDWDDDDDDDDDDDDDD",
+          "veteran": "DDDDDDDDWDDDDDDDDLDDDDDDDDDLLLDD",
+          "external-516101": "DDDDDDDDDDDDLDDDDDLLDDDDWDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWDWLWWWLDDWDWWWWWWWWDWLDDDWDDDD",
+          "veteran": "DLDDDDDLLLWWDDLDLWDDDWDWLDDLDLLD",
+          "external-516101": "WLWDWDWDLWLLDWWLDLWWLLWWWDWLWDWD"
+        }
+      }
+    },
+    "workshop-v2-1100101": {
+      "731101": {
+        "initial": {
+          "reference": "DDDDLLDDDDWDWLDLDDDDDDDWDWDDLDDD",
+          "veteran": "WDLLDLLLDWWLDDDLDLDDDDLLDDDDLDLD",
+          "external-516101": "DLWDDLLDDDDLDDLDDDLLDDDDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DWDDDDDWDDDWDDDDDDDWDDWWDDDDDWDD",
+          "veteran": "DDDLLDDDDDWDDDDLDDDDDDDDDDDDDDDD",
+          "external-516101": "WWWWDDDDDDDWDDDDWDDDDDLDDLDDWWDD"
+        },
+        "fixed": {
+          "reference": "WDWWDDDWDDLLDWWDDDDLWLWWDWLDDLDD",
+          "veteran": "WDDWDDWDDDDLDDDDLWLDLDLDDDWLDDDD",
+          "external-516101": "LDWLWWWWDDDWWLWWWWWWWWWWDWDDLLDW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDLDDDDDDWDLDDLWLDDDDDLDDLDLDDD",
+          "veteran": "DDLDDDLLLDDLLLLLLLDLLDLLDLLLLLDD",
+          "external-516101": "DDDDDDDDLDDLDDLLDDDDDDLDDDLDLLDD"
+        },
+        "selfplay": {
+          "reference": "DDLDDDDDDDWDDWWWWDDDDDDDDDDLWWDL",
+          "veteran": "DDDLDLDDDDDDDDLWDDDDDDDDDDDDDDDD",
+          "external-516101": "DWWDWDWWWDWWDDWDDWDDDDDWLDDDWWDD"
+        },
+        "fixed": {
+          "reference": "WDWWWDWWWWWLWDDWDDWLDLWDWDDDLWWD",
+          "veteran": "WDWDDLLLLDWLLDLDLDLDDDWWDDDDDDDD",
+          "external-516101": "LLWDDDLDDLWWDWWLWWWWDDWWWLWLWWDD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDDLDLDDDWLDDLDLDDDDLLDDLWDDDD",
+          "veteran": "LDDDDLLLDLWWDDDLLLDLLDLLLDLDLLDD",
+          "external-516101": "DDDDLDDDLDDLDDLLLDDDDDLDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DWWWDDDDDDWWWWWDWDDDDDLWDDDWDWDD",
+          "veteran": "DDDLDDDDDDDWDDLLDLDLDDDWDLDDDDDD",
+          "external-516101": "DDDWDWDDDDLWWDDWWWDDDDDDDDLDWDDW"
+        },
+        "fixed": {
+          "reference": "WWWDLDDWDDWLDWLWWDDDWDDWWWWWWLDW",
+          "veteran": "WDDDDDWLDDWLLDDWLDDDDLWDWDDDLLDD",
+          "external-516101": "WLWLWDWWWDLWWLWDWWWWDLWDDWWDDWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDDDDDDDLDDDDDDDDDLLDDLDLDLD",
+          "veteran": "DDLDDDLLDWWLLDLLLLDLLDLDLLLDLDDD",
+          "external-516101": "DLWLDDDLLDDLDDWLLDDDDDLLDDWDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDLDDDDLDWWDDDDWWWDWDWDDDDDDWWD",
+          "veteran": "DDDLDDDDDDWDDDDDWDWWDDDWDWWDDDDD",
+          "external-516101": "WDWWDDWDDWWWDDDDDWDDDDWWDDWDWDDD"
+        },
+        "fixed": {
+          "reference": "WWWLDDWWWWWLWDDDLWWLDDWWDLDDLWDW",
+          "veteran": "DDLWLDWDDDDLLDDWLDDWDDWDDWWDWLDD",
+          "external-516101": "DLWLWWLWWDWWDWWLWWDLWWWWWDWWWWWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDLDDDDDDDLDDLLLDLDDDDDDDDLDDD",
+          "veteran": "LDLDDDLLDWWWLDDLLLDLLDLLLDLLLDDD",
+          "external-516101": "DDWDDDDLLDDLDDLDDDDDDDDDDDWDLLDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDDWWDDDWLWWDDDDDWDWWDDWDDDDW",
+          "veteran": "DDDLDWWDDLWDDLDWDDLDDDWDLLWDLDDD",
+          "external-516101": "WWWDDDWDDWWWWDWDWDDDDDDDDDDWWDDL"
+        },
+        "fixed": {
+          "reference": "LDDWWWWWDDLLWDWWDDWLWLWWWDWWLLWW",
+          "veteran": "DLDDDWWDDDLWDDLWDDLDDLDDLLDLLDDD",
+          "external-516101": "WLDDWDDLLWWWDWWWWWDDDWDWDDWDDDWD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDLDDDDDDLDDWDDDDDDDLDDLDLLDD",
+          "veteran": "LDLLDDLLDWWWLDLLLLDDLLLLLLLDLDLD",
+          "external-516101": "DLWDLDDDDDDLDDLLLLDDDDDLDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DDLDLDDWDDDLDDDWLLDLLDDLLDLWDDDD",
+          "veteran": "DLLLDDLLLLDLDDDWDWDLLDLDDLDDLLDD",
+          "external-516101": "DWDWWDWDDDDDDDDDDDDDWDDDDDDWDDDD"
+        },
+        "fixed": {
+          "reference": "LLDDDDWDWWLLDDLWWDDLWWWDWWWWWDDD",
+          "veteran": "DWLLLLLDDDLLDDLWLDDDLDLDDWWDLLDD",
+          "external-516101": "LLWWWDWWWWWWWDWWWDDLDWWWWWWWDDWD"
+        }
+      }
+    },
+    "workshop-v2-1100102": {
+      "731101": {
+        "initial": {
+          "reference": "DDDLLDLDLDLDDDDLLDDDDDLDDDLDDDDD",
+          "veteran": "LDLLDLLDLDLWDLDLDLDDDLLLLDLLLDLL",
+          "external-516101": "DDDLDLLDDDDDDDWDDLLDLLDDDDDDLDWL"
+        },
+        "selfplay": {
+          "reference": "WDDWWDDLDDDDWWLDDWDDDWWWDDWDWDDL",
+          "veteran": "DWDDDDWLDDDDDDWDDDDLLDLWDDDDDDDL",
+          "external-516101": "DDDDWDDDWWDWDDDDDDWWWDDWDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "WLWLDWWDWLDWWDLWDWLLLWLWWWLWWWWD",
+          "veteran": "LWWWDDLDLDDDLDLWWDLWDLDDDWLDLLLL",
+          "external-516101": "LLWWWDDDLWWWWWLDLWLWWDDWWDLWWWDW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDLWLWDLDDDDLDDLDLDDDDDLDLLDDDD",
+          "veteran": "LDLLDLDDLDLWLDDDDLDLDLLLLDLLLDLL",
+          "external-516101": "DLDDDLDDWWDDDDDDDLLDLWLDDDLDDLWL"
+        },
+        "selfplay": {
+          "reference": "DDDDDDWDDWDDDWDWDDDDDWWDLDDDDWDW",
+          "veteran": "DWDLDDDDLDDWWDDDDDDLDDDDDLWDDDWL",
+          "external-516101": "DWWDWWWDDWDWDDDDDDDDWWDLWDDDWDWD"
+        },
+        "fixed": {
+          "reference": "WDWWDLWWWWLLWDDWLWLLWWWWLDWWLWDL",
+          "veteran": "LWDLWDWLLWLDDDDDDLDDLLLWDLLDDWLD",
+          "external-516101": "WDWWWWWDWWWDWDDDDDDWLDWWDWDDWWWL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDLWDDDLDDDDDDLLLDDDDDDDLLLDDWL",
+          "veteran": "DLDLDLLLLDLLLDDLDLDLDLLLLDLLLLLL",
+          "external-516101": "DDDLDLDDWLDDDDDDDLLDLLLDDDLDDLWL"
+        },
+        "selfplay": {
+          "reference": "WWDDDWDDWWDDDWLDWWDDWWDWLDDDDWDL",
+          "veteran": "DWDDWLDDDDWDDDDDDDWLDDDDDWDDDDDL",
+          "external-516101": "WWWLWWWDWDDDDDDWDWDDWDWDDDDDWDDD"
+        },
+        "fixed": {
+          "reference": "LWWLLWLLWLDWWDLWWWWWWLWDWDWWDDDD",
+          "veteran": "LDDWLDDDLDLDDDDDDLWLLLLDDLDDDLLL",
+          "external-516101": "LLWWWDWDWWWWWWDWWLWWLWWWLWDWDWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDLDLLDLDDDDLDLLDLDDLDDDDLDLDWL",
+          "veteran": "LLLLDLLDLDLWLDDLDLDDWWLLLDLLLLLL",
+          "external-516101": "LDDDDLDDWWDDDWDDDLLDLDLDDDLDDDWL"
+        },
+        "selfplay": {
+          "reference": "LDDWLDWDWDWDDDDWDDWDWWDWDDDDDWDL",
+          "veteran": "DWDWDDDDDWDLWDDDDLWLDDLWWDDDDDDL",
+          "external-516101": "DDWWWDDDWWDWDDDDDDWDWDWWDDWWWDWD"
+        },
+        "fixed": {
+          "reference": "WWWWLLDWWWDDWDDWWWWWWWLLWWDDWLLL",
+          "veteran": "LDDWLLLLWLDDLDLDDDWLWLLDDLDDLDLD",
+          "external-516101": "WLWWDLDDWWDWWLWWLLLWDLWWWWWWWLWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDLLWWLDLLDDWDDLLLDDDDDDLDLDDWWD",
+          "veteran": "DDLLDLLDLDLLDDDLDLDDWLLLDLLWLLLL",
+          "external-516101": "DDDWDLDDWWDDDDDDDLLDLLLDDDDDLDWD"
+        },
+        "selfplay": {
+          "reference": "WWWDDDDDDWWWDWWDWDWDDDWDDDWWDWDW",
+          "veteran": "DWWDWDDDWWDDDDDDDWWLDWDWDDDWDDLL",
+          "external-516101": "WDWDDWWWLWDDWDWWWDDDWDWDDDDDWWWD"
+        },
+        "fixed": {
+          "reference": "LWWLWWWDLDWDLLLWWDLWWWWLWWWWWDWL",
+          "veteran": "LDWWWDLDDLWDLDDLWLDLLLDLDLLDLWLL",
+          "external-516101": "LWWWWWWDWDLDWDDWLWLWWWWDWDLWWDWL"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDLLWDDDLDDDDDDLLLDDDLDDDDLDLDDL",
+          "veteran": "LLLLDLWWDDLLDDDLDLDWDWLLLDLLLLLL",
+          "external-516101": "DDDLDLDDWWDDDDDDDLLDLDLDDDLDDDDL"
+        },
+        "selfplay": {
+          "reference": "DWWWWDWDDWWDWWLWDDLDWDWDDDDWDLDW",
+          "veteran": "LLLDWLDLDLDDWDDDDDDLDDLDDWDDDLLL",
+          "external-516101": "DDDDDDWDWDDDDDDDDLWWDWLDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WWWLWLWWWLWWDLLDDDLWWWWWWWLWWDLL",
+          "veteran": "LWDWDWWDWLLDLLDLDLLLWDLLLDDDLLLD",
+          "external-516101": "WWWWLLWLLLWDWWDDLWWWDLWWDWLWWWWD"
+        }
+      }
+    },
+    "workshop-v2-1100103": {
+      "731101": {
+        "initial": {
+          "reference": "DLLDLDDDDDLDDLDDDDDDLLLLDLDLDDDD",
+          "veteran": "DLDLLDLLLLDDDLDLLDDLLLLLLDDDLDDD",
+          "external-516101": "DDDDLDDDDDDDDLLLLLDLLDDDDDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "WDDDDWDDWWDWDDWDWWDDDDDWLWLWDLWD",
+          "veteran": "DDDDDDDDDDDDWDDDDDDLLDDDDDDDDDLD",
+          "external-516101": "WLDWWDWDWWDDWDWLDWWDDDWDDDDDWDWD"
+        },
+        "fixed": {
+          "reference": "DWWWWWWWWLWWLWDWWDWWWLWDDLLDLDDD",
+          "veteran": "LLWDDWLLLLDLLDDLDLLLLDLDDDDDLWDD",
+          "external-516101": "WWDWWDDLWDWWWWWWLWWWDLWLLWWDWWWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DLDLDLLDDLDDDDDDDDDLLLDLDDDDDDWD",
+          "veteran": "LDDLLDLLLLDDDLLLLLLLLLDLLDDDLDDD",
+          "external-516101": "LDDDLDLDDWLDDDDLLLLDDDDDDDLDDLDW"
+        },
+        "selfplay": {
+          "reference": "WDDDLWDWDDDDDDDDDDDWDDDDDDDWLDWW",
+          "veteran": "DDWLWDDDDDDDLDDWLDDWDDDLDDDDWDWD",
+          "external-516101": "WDDWLWWDDLDDWDDDDDDDDDDDDWDDDWDD"
+        },
+        "fixed": {
+          "reference": "WLWDWWWDWLWWDWDWDDWWWWWLWWWDLLWD",
+          "veteran": "DDDLWDDDLLDWDDWDDWLDLDWDDDDWLLDD",
+          "external-516101": "WWWLLWDDWWDWWLLDLDWWWWWWWWWWWWWL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DLDLLDDDDLDDDDDDDDDDLLDDDDDDDDDD",
+          "veteran": "DLDLLDLDWLDDLLLDLLLDLLLDLLLDLDLD",
+          "external-516101": "LLDDDDDDDDDDDLDDLDDLDDDDDDDDDWLL"
+        },
+        "selfplay": {
+          "reference": "DLWDDWDWDWDDWDWDDDDDWDDWWDDDLWWD",
+          "veteran": "LDDLDDDWDDDLLWDDDWDDDLDDDDDDWDWW",
+          "external-516101": "WWDDDDDWLDDLDDWWDDDDWDWDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WLWDWWWLWWDWLDWWWDWDWWLWDDWLLWWD",
+          "veteran": "DLWDWDLDWLDWDLLLDWDWDDLDLDDDDLWL",
+          "external-516101": "WWWDWWDWLWWDWDWWLDWWWDWWDWWWWWLW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DLDLLLDDDLDDDLDDDDDDDLLLDLDDDDDD",
+          "veteran": "LLDLLDLDLWDDDLDDLDLLLLLDDDDLLWDD",
+          "external-516101": "LLDDDDDDDDDDDDDLDDDDDDDDDDLDDLDD"
+        },
+        "selfplay": {
+          "reference": "WLDDDWWDWDDWDWWDWWWWWDDWDDWWDWLD",
+          "veteran": "DDDDDDDDWLDLDDLDDDDDLDDDDDDDDDDD",
+          "external-516101": "WWDWWDLDWDWLDDDWDDDWDDDDDDWWDWWW"
+        },
+        "fixed": {
+          "reference": "WWWLDLDWWWWWWWDLWWWWWWWWDDLDDDDL",
+          "veteran": "DLDDDLDLDLDLDDLLDWDDLDWWDDWDLLLL",
+          "external-516101": "WLWWWWWDLWLWWDWDDWDWWLWDWDWWWWWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "WLDLLDDDLWDDDWDDLDDDLDDDDLDDLDLD",
+          "veteran": "LLDDDDLLLLLDLLLDLLDLLDLLLLLLLDLD",
+          "external-516101": "LDDDDDDDDLLDDLDDLDDLLDDDDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDLWWDWLDWDDWWDDDDWWDDDDDDDLWLL",
+          "veteran": "LWWDDDDLDLDDDDDDDDWDLDDDDDWDDLLW",
+          "external-516101": "DWDWWWDDWLWLDDDWLWWDWWWDDWDDDWWD"
+        },
+        "fixed": {
+          "reference": "WWDLWWLWWLWDDWDWWWWWWWWLLDWDWWWW",
+          "veteran": "DWWDDDDDWLDLWDDDWWWDWDDDDDDLDDDL",
+          "external-516101": "WWWWWDDWLWDLDDDWDWLWWWWWDWWWWWWL"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DLDLDLDDDLDDDLDDDDDDLLLLDDDDDLDD",
+          "veteran": "DLDLLDLDLLDDLLDDLLLLLLLDDLDDLDLD",
+          "external-516101": "DLDDDDDDDLDDDLDDLDDLDWDDDDDDDWLD"
+        },
+        "selfplay": {
+          "reference": "DLWLWDWDLDLDDDWDDDDDDDDDDDLDDLDD",
+          "veteran": "DDDLDLDDLWDDWDDDDDLLLDDDDDDDLDWL",
+          "external-516101": "LLDDDDLWDWDWDDDDLDDDDWWDDDDDDLDW"
+        },
+        "fixed": {
+          "reference": "WLWWDLDWWWWWDDDWWLWWWDDWWWLWDLWD",
+          "veteran": "DWWLWDWLDLLLDWLLLLDDWDLWWDDLDDWD",
+          "external-516101": "DWWWWDWDWWLWDDWLWLWDLWWWDDDDWWLW"
+        }
+      }
+    },
+    "workshop-v2-1100104": {
+      "731101": {
+        "initial": {
+          "reference": "DWLLDWDDDDDLLDDDDLDDDDDDDDDDDLLD",
+          "veteran": "LDLLDDDDDLDLLLLDDLLDLLLLLLDDDDLL",
+          "external-516101": "DWLLDWDDDDDDDWDDDDLLLLLLDWDDDLLD"
+        },
+        "selfplay": {
+          "reference": "DDWWDWDDWDWWLWDDWDWWDWDDWDDWWDDW",
+          "veteran": "DLDLDDDDDDWDLLDDDLDDDLDLLDDDDDDD",
+          "external-516101": "WWWDDDWDDDWDLDWWDWDWDWWDWDDDDDDD"
+        },
+        "fixed": {
+          "reference": "DWWWDDDLWWWWWWWLLWDLLWWDWDWDWWWW",
+          "veteran": "WDDDDLDLDDDDDWLWLDDWDLWDDLLWDDWD",
+          "external-516101": "WLWDDDWDDWWWWLDDLDLLWWLDWWDWLDWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DLDDDWDDDDDLLDDDDLDDDDLDDDDDDLDD",
+          "veteran": "LLLLDDLLDDDLLDLLDDLDDDDLLLDDDLLW",
+          "external-516101": "DDDLDWDDDDDDDLDDDDDLLLDDDDDLDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDDDDDDDDDDDDDDWWDDDDWWDDDWDD",
+          "veteran": "DDLDDDDDDDDDDLDDDDLLLLDDDDDDDDLD",
+          "external-516101": "WWWLDDDDDDDDDDDWDWLDDDDDWDDWDDDD"
+        },
+        "fixed": {
+          "reference": "LWWLDLWWDWWWLLWLDDWWWWWWWDWWWWWW",
+          "veteran": "DLDLWDLLDDWDWDWDDDDLLLDDDDDLDDLL",
+          "external-516101": "WDWWLDDWWDWWWDWDWLDWWWLWDWDDWDLD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DWDDDWDDDDDLLDDDDLDDDLDDDDDDDLLD",
+          "veteran": "LDLLDDDDDDDLDLLDDDLLLLLLLLLDDLDW",
+          "external-516101": "DDDLDWDDDDDDDLDDDDDLLDDDDDDLDDDD"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDDDDDDDWDDDDDDDWDDDDWWDDDL",
+          "veteran": "DDLLDDDDDDDDLWDWDDDLDDDDDDDDDDDD",
+          "external-516101": "DWWDDDDDDWLDDDWDWDWWWWWWDWDWDWWD"
+        },
+        "fixed": {
+          "reference": "WWWLWDDLWWLDWWWWWLWWWLDWWWDWWDDL",
+          "veteran": "DDDDLLDWDLWDDLDLLDDWLWWLLLDLWDLL",
+          "external-516101": "LDWWDWLDWWWDWWLWDWWWWWWWWWWWWWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LLDDDWLDDDDLLDDDDLDDDLWDDDDDDLDD",
+          "veteran": "LLLLDDLDDLDLDLLDDLLLLLLLLLLDDLLL",
+          "external-516101": "LWDLDDLDDDDDDLDWDDDLLDLDDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DWWWDDWWDWDDDDDDWWWDDLDWWDDDDWDD",
+          "veteran": "DDDLDDDDDDWDWLDDDDDDDDDDDDDDDDWL",
+          "external-516101": "WDWDDWWDDDDDDDDDWWWDWWDDDDDWWDDD"
+        },
+        "fixed": {
+          "reference": "WWLDDWWDWDDWDWWDDDDWLLWWWWDWWWLW",
+          "veteran": "WDDDWDLDWLDDDDLDLDDLDWLDDDDLDDWD",
+          "external-516101": "LDWWDWLWWWWDWDWLLLWDDDDWWLWWWDWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLDDDWLDDDDLLDDDDDLDLLDDDDLDDDDD",
+          "veteran": "LDLLDLDDDDDLDLLDLLLDLDDLLLLDDLLL",
+          "external-516101": "LWLLDDDWDDDDDWDDLDDLDDDDDDDLDDLD"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDDDDDDDDDDDWWLDWDDDWDDWWDD",
+          "veteran": "DDDLDDDDWDWDDWDDDDDDLDLDDDLDDDDD",
+          "external-516101": "DWWDDDDWDDDDWWDDDDWDWLWWDDDWWDWD"
+        },
+        "fixed": {
+          "reference": "WWWDDWDLWLLDWLWDDLWWLWDWDWDWDDWL",
+          "veteran": "LDDWLDLWLLDLDLLLLDDDDLWDLLLLDDDD",
+          "external-516101": "LLLLWWLLWWWWWDWWDDDLDWDLDLWLDWWD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDDDWDLDDDLDDDDDLDDDLWDLLDDDLLD",
+          "veteran": "LDLLDDDDDLDLDLLDDLLLDLLLLLLDDDLL",
+          "external-516101": "LWLLLLDDDDDLDDDWLDDDDDDDDDDLDDDD"
+        },
+        "selfplay": {
+          "reference": "DLDDDDLDDWDLDWDDDDLDWLWDDDDDDDDD",
+          "veteran": "LLLLDLDDLDDLWDDDDLDLDWDLDDDLLLLL",
+          "external-516101": "LDWLDDDLDDDDLDDDLDDDLLLDDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWWLWDLLDWLWDLWWDLDDLLLLWWWDWDDW",
+          "veteran": "LLDWDDLDDLDDWDDLLDDDWLLLLLLLDDLL",
+          "external-516101": "WDWLDWWDWWLWWLLWWDDWDWDDDDWWDDWW"
+        }
+      }
+    },
+    "workshop-v2-1100105": {
+      "731101": {
+        "initial": {
+          "reference": "LDLDDDLLLLDLDDDDDDDDLLLDLDLLDLDD",
+          "veteran": "DLLLDDLLLLDDLLLLLLDWLLDLDLLWLDLL",
+          "external-516101": "LDLDDDLDLDDDDDDDDLLDLLLLDDDWDDDD"
+        },
+        "selfplay": {
+          "reference": "WDWWWWDWWWDWLWDWWWDWWWWDDDWDWWDD",
+          "veteran": "LDDLDLDWLDLLLDWDWLDDLLDLDDWLLLWD",
+          "external-516101": "DWWWWWWWWDDDDDWDLDWWWWDLDDLWLWDW"
+        },
+        "fixed": {
+          "reference": "WWLLLWLLWWDWDDWDWWWWWWWWWWWWWWDW",
+          "veteran": "LDLLWDWDLWDDLDWLLLLLWLDDLWLWWWDL",
+          "external-516101": "WWWLWDDWLLWWDWLDWLWWWWWDWWWWWLWD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LLDLDDLLLLDLDDDDWDLLLLLDLDDLDLDD",
+          "veteran": "LLLLDDLDLLDLDLLLDLDLLLLLDLLWDDLD",
+          "external-516101": "DDDLLDLWDLDDDLDDLLLDLLDLLDLWDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDLWDWWLDLWDWDDWDWWWLDLWLDLDWD",
+          "veteran": "DDDDDDDWLLLLDDWLDDDLDDDDDDLLLWDD",
+          "external-516101": "WDWLWDWWLWWWWDDDDWDLWDWWDDDWDWDD"
+        },
+        "fixed": {
+          "reference": "WDWWWDWWWWWWWWLDWDWWWLWWWWLWWWWW",
+          "veteran": "DDLLWDLDDWLDWDLLLDWLWWLLDLLWDWDD",
+          "external-516101": "WWDLWWLDLWDDWWLLLWWWWLWLWDLLWWDW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LLDLDDLLLLLLDDDDDDDLLLLDLDLLDLDD",
+          "veteran": "DLLLDDLLLLDLLLLDDLDLLLLLDLLWLDLD",
+          "external-516101": "LDDLLDLLLWDDDDDDLLLWLLDLDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "DWLWDWWWWWWDDDDDDDLWWDDWDWDLDDWW",
+          "veteran": "LLLWDDDLDDLDLDWDLDLLLDDDDDLLWWDD",
+          "external-516101": "DDLDWWWDLWDWDDWWDWDWWWWWDDDDLDDD"
+        },
+        "fixed": {
+          "reference": "WWWWWWDWWWWLWWWDWWWWLDLLWWWWWDDW",
+          "veteran": "LLDWLDDWLLDWWDWLLDLWLLDDDDWWLLDL",
+          "external-516101": "DWLWWDLWWWWLWWLDLLWWLWWWWWWWWLDW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LDDDDDLDLLDDWDDDLDDDLLLDLDLLDLDD",
+          "veteran": "LLLDDDLLLLDDDLLLLLDLLLLLDLLWDDLD",
+          "external-516101": "LDDWDDLWLDDDDLDDDLLDLDLLLDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WWWDWDWWWWWDDWDWWDWWWLDWWDWDDWWL",
+          "veteran": "LLDDDWDWLWLDLDWDLLDLLLDWDDLLDLDD",
+          "external-516101": "DDWWWWWDDWWDDDLWLDWWWLDWWDWDDLWW"
+        },
+        "fixed": {
+          "reference": "WDLWLWWWWWWWDWDWWWWWLLWWWWLWWWWD",
+          "veteran": "LDLWWDDDWWDLWDDLDDWWWWDDDWLWWLDL",
+          "external-516101": "WDDWWLWWLLDLWWWLWWWWWWWWWWWLWWLD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDDLDDLLLLLLDLDLDDDDLLLDLDLDDLDD",
+          "veteran": "DLLLDLDDLLDDDLLDLLDDLLLLDLLDLDLD",
+          "external-516101": "DDLLDDLLDDDDDDLDDDLDLDDLLDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDWWDWDLWWLDDDDWDDDWWWWLLWDWLWDW",
+          "veteran": "DDDLDDDLLWDDDWWLDDLLWDDWLDLWLDDW",
+          "external-516101": "WWWWWDDDDWDDDDWLLDWWWDWDDDLWLDDW"
+        },
+        "fixed": {
+          "reference": "WWWWDDWDLWWWWDDDWWDLWWWLLWWWLWLL",
+          "veteran": "DDLDDDLLLWDWWDLLDDWLWLDDDDWWLLLL",
+          "external-516101": "LLWWDWLWLDWWWWWWLWWWWLDWWWLLWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDLDDLDLDLLWDDDLDLLLLLDLDLLDLDD",
+          "veteran": "DLLLDDLDLLDDDLLDLLDLLLDLDLLWLDLD",
+          "external-516101": "LDDLDDLDDDDDDLDDLLLDLLLLDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDWLLWDDDWLDWDDWDDDDWWDLDWLWWDDD",
+          "veteran": "DDLLDDLWLDLDDDLDLDLLDDLLDDWLDDDD",
+          "external-516101": "DDLDDDDWDDDDDDDWDWDDWWDDDDDDDLDD"
+        },
+        "fixed": {
+          "reference": "DWWWDDWWWWDLWWDDWWDWWWLWWWWWLWWW",
+          "veteran": "LLWDDDWWLWWLWDLLDLWDLLWDDWWWLWDL",
+          "external-516101": "WLWWWWLLWWWWWWWLLWWWWWWWWWDWWWWW"
+        }
+      }
+    },
+    "workshop-v2-1100106": {
+      "731101": {
+        "initial": {
+          "reference": "LDWWLLDDLDDDWLDDLLLDDDDDDDDDDDLL",
+          "veteran": "DDDDLDLLLDLDWDLLDDDLDDLLDDWDLDLD",
+          "external-516101": "DDLLDDLLLDWDLWDWDDLLDDDDDLDDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDDWWDDDWDDDWLWWDWWWWDDDWDWDDDWD",
+          "veteran": "WLDDDDDWDDDDDDDDLDDDDDDDDDDWWDDD",
+          "external-516101": "DDWDDWDDDDDDWDWWDWDDDDWWDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "WWLWLWWDWWDWWWWWWDDDDDDDDDDWDDLW",
+          "veteran": "DDLDLLDLDLWLDWDDLLWLDDDLDLLWDWDL",
+          "external-516101": "DWWWLWWDWWWDWWDWDDWWWDDWDDDDDWWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDWLLLDLLDDLDLDDLLLDDDDDDDDDDLLL",
+          "veteran": "DDLLLLDDLDDDDLLLLDDLDDLLDLLDDDDD",
+          "external-516101": "DDLDLDLDLDWDLWLDDDLLDDDDDDDDDDLL"
+        },
+        "selfplay": {
+          "reference": "DDLDWWDDWLDWWDDDDWDDDDWDDDWDDDDW",
+          "veteran": "WDWDDDDDDLDDDLDLDLDDDDLDDDDDDDDD",
+          "external-516101": "DWDDWWDWWDDWWDDWDWDDWDDWDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WDLDWLLWDDDDLWLWLWWDWWLWDWWDWDDL",
+          "veteran": "WDLWDLLDDLDDWDLWDLDDLDDLDDLDDDLW",
+          "external-516101": "WWLWLWDDDDWWDLDDWDWDWWDWDDWDWDWL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDWWLLDDLDDLDLLDLLDDDDDDDDDDDLLL",
+          "veteran": "LDDLLLDLLDDDLDLLLDLLDDDLDDDDLLLL",
+          "external-516101": "DDLDLDLDLLDDLWDWDDLDDDLDDDDLDLLL"
+        },
+        "selfplay": {
+          "reference": "DDDWWLWDDLDDWWWDWDDDDDWWWDDDDDDD",
+          "veteran": "DDLDDWDDDDDDDDDDWDLDDDDDDDDDWDDW",
+          "external-516101": "DWWLDWDWDDDDWDDLDWWDWDDWWDDWDWWD"
+        },
+        "fixed": {
+          "reference": "DWLDWWWLDWDDWDWDLDLWDWLDDWDDDDDD",
+          "veteran": "WWLDLDDLDLDLLLWLDWLLDDLLLDDDLLDL",
+          "external-516101": "DDWWLLWDWDDDWLLDDDWWDDLWWDLDDLLL"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDLLLDLLLDLLLDDDLLDDDDDDDDDDDLL",
+          "veteran": "LDLLLLDDLDDDLDLLDDDLDDDLDLLDLDDD",
+          "external-516101": "DDLLLDLDLLDDLDWDDDLDDDDDDDDLDDLL"
+        },
+        "selfplay": {
+          "reference": "DWDDWWDDWWDWDDDDDWDWDWWWWDDDWDWW",
+          "veteran": "DDDDDDDDDLDDDDDDDWLDDDLDDDDDDDDD",
+          "external-516101": "WDWWDWWWDDDDWWWDDDDDDWWDWDDWDDWW"
+        },
+        "fixed": {
+          "reference": "DWLWLWDDDLWWLLWWWDDDWDDWLDDDDLLL",
+          "veteran": "WWLDWLDDDLDDDWLLDDLDDDDDLDDDDDLD",
+          "external-516101": "DWLWWLWWWWWDWLLDWDWDDDWWDLDDDWDL"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDLLDLLDDDLDDDDLLLDDDDDDDDDDLD",
+          "veteran": "LLWDLDLDLDDDLDDLLDDDDLDLDLDDLLLD",
+          "external-516101": "DDLDLDLLLDWDLWLWDDLDDDDDDDDDDDDL"
+        },
+        "selfplay": {
+          "reference": "WDDWWWDDWLDDWWWWDLLWWWWWDDDDDDWD",
+          "veteran": "LDWDDWDDWDDDDDLDDLDDDDDDDDDDDDDD",
+          "external-516101": "DDWDDWWDWWDWDDWDDDWDDDDWDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "LDLLWWWDDLWDWWWWWDWDWLWDDWDWDDWD",
+          "veteran": "LDLDLDDDDLWLLLDWDDDDDDDDDLDWDLLL",
+          "external-516101": "WWWWLDWLWWWDWLLWDDDDDDDWWDDWDDLD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDWLLLDLLWDDLDWDLLLDDDDDDDDDDLLL",
+          "veteran": "LDDLLLDLLDDDDDLLLDDLLDLLDDLDLLLD",
+          "external-516101": "LDLDDDLDLDLDLWLDDDLDDDDDDDDDDDDL"
+        },
+        "selfplay": {
+          "reference": "DWDDDWDDWDDDWDDDWDWDDDDDDLWDWDLW",
+          "veteran": "DDDLLLDDDDDDDLLDDDLDDDDDDDDDLDDL",
+          "external-516101": "DDWDWDDDLWDDDLDDDWWDDDDLDDDDWDDL"
+        },
+        "fixed": {
+          "reference": "WWLWDWWDDDWWWWWWWWLWDDDDDLDDWWLW",
+          "veteran": "LDLLLLWDDLWDLWLWDDWDLDLDLLLDDLLW",
+          "external-516101": "DWDDDDWWWWDDWLLWWDDWDWDWDDWDDDDL"
+        }
+      }
+    },
+    "workshop-v2-1100107": {
+      "731101": {
+        "initial": {
+          "reference": "LDDDDDDDLDLDDDDDLLDDDLDLDDLDDDDD",
+          "veteran": "LDDLDLDLLDLLDDDDLLDDDLDDLLLDLLLD",
+          "external-516101": "DLDDDDLLDWDDDDLLDLDDDDDDDDLDLDDL"
+        },
+        "selfplay": {
+          "reference": "WDDWDDWDWDWDDDDDDWDWDDDLDDDDDDDW",
+          "veteran": "DDWWDDDDDDDDWDDDDLWWDDWDDDDDDDDD",
+          "external-516101": "DDWDDDWWWDLDWDDDWDWDDDDDDDWDDDDW"
+        },
+        "fixed": {
+          "reference": "DDDWLDLWWLLWWDWWWWWDDDLWDDWWWWWD",
+          "veteran": "LDDDDDLDLDLDDLLDWLWWLDWDDDDDLDLD",
+          "external-516101": "WDWDDDWDWDLWDDLDWLWLLWWWDDWDDDDW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDLDDDDLLDDDDDDDLLDLDDLLDDDDDDDD",
+          "veteran": "LDWLDDDLDDDLLLDDLLLLLDLLLLDDLDDL",
+          "external-516101": "DDLLDDDLDWLDDLLDDLDDDDWDDDDDLDDL"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDDDDDDDDDDDDDWDWDDLDDDWDDD",
+          "veteran": "DDDDDDDLDDDDDDDDDDDDDLDWDDDDLDDD",
+          "external-516101": "DLDWDWLDDWWDDDDDDDDWDDDWDLWDDDDD"
+        },
+        "fixed": {
+          "reference": "WDWLWLWDWWWDLWDWWWWLWWDWDWLWDDWD",
+          "veteran": "DDDLLLLDLDDDDLDDLDDWDDWLWDDLLDWD",
+          "external-516101": "DLWWWWWWDWDDWDDDDLWLDWWWWDWDDWLL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDLDDLDLDLDLDDDDDLDDDLDDDLDDDDDD",
+          "veteran": "LDDDDLDDLDDLLLDDLLLLLDDDDLLDLDLL",
+          "external-516101": "DDLLDDDLDWLDDDLDDLDLDDDDDDLDLDDL"
+        },
+        "selfplay": {
+          "reference": "WLWDDDWDDDWDDDDDWWWWWWDDLDDDWWDD",
+          "veteran": "LDDDDDDLDDDLDDDDDDLDDDWLDDDDDDDD",
+          "external-516101": "DWDDDDWDDDDDDDDDWWDWWDWDDDDDDWDW"
+        },
+        "fixed": {
+          "reference": "DDWWDLWWWWWDDDWLWWWLDDWWDWDLWWDD",
+          "veteran": "LLDDDDLDDDDDDLDDLWDLLLDDDDLDDLWL",
+          "external-516101": "WWWLDWWWLWWWWDDDDDWLDWWWDWWWWWDD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDLDLLDDDLDDDDDDLLWLDDDDDDDDDDDD",
+          "veteran": "LDDDDDDDLLDDLLDDLLLLDDDDDLDDLDDD",
+          "external-516101": "DDLDDDDWDWDLDDLDDLDDDDDDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDDDWDDDWDDWDDWDDWWDWDDWDDD",
+          "veteran": "DDWDDDLDDDDDDWDDWWWWDDDDDDDDLDDD",
+          "external-516101": "DWDDWDWWDDWDDDDDWLWDDWDDDLWDDWDD"
+        },
+        "fixed": {
+          "reference": "DLWDDLWDLWWLWDWWDLWDDDWLDWDDWDDW",
+          "veteran": "DLLLDDLDLLDLDDDDDWWDDDDDDDDWDLDL",
+          "external-516101": "WDWWDDWLLWWDDDDDWLWWDDWWDWWDDDWD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLLDDDDLLDDDDLDDLLDLLDLLDDDDDLDD",
+          "veteran": "LDDLDDDDLDDLLDDDLLDLLDLDLWLDLLLL",
+          "external-516101": "DDDDDDDDDDDDDDDDDLLLDDWDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DWDDDDDDLDDLDDDDWWDWDWWWDLDDWLWW",
+          "veteran": "DDDWDDDWDDLDDDDDLDDDLDDDDLDDDDDD",
+          "external-516101": "DDDWDWDLWDDLDDDDWDDDLDWDWDDDWDDD"
+        },
+        "fixed": {
+          "reference": "DLWWDLWWLWWDWWDWWWWDDLWLDWWDDDDD",
+          "veteran": "DLLLDDLLDLDWWLDDLWDWDLWLLDDDLDWD",
+          "external-516101": "LDWWDWWWWDWWWDDDWWWDWWLWDDWLWWLW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDLDLLDDLLDWDDDDLLDDDLDDDDDDDDDD",
+          "veteran": "LDDLDDDLLDLDLLDDLLLLLDDDDWDDLLDD",
+          "external-516101": "DDLDDDDWDWDLDDLDDLLDDDDDDDDDLDDL"
+        },
+        "selfplay": {
+          "reference": "DDDDDDDLDLLDDDDDDDLDDDDWDDDDWDDD",
+          "veteran": "DDDLDLDDLDLDDDDDDLDDDDDWLLDDDDDD",
+          "external-516101": "DDDDDDLDDDWDDDDDDDDLWDDDDDLDWDDD"
+        },
+        "fixed": {
+          "reference": "LDWWWDLDWLLWWWDDLLWDDDWWDWWWWDWD",
+          "veteran": "LLDDLDLLDLLLDLDDLDDWDDDLDDLDWDWD",
+          "external-516101": "WWDWLDWWDWDLWWDDDLWDLWWWDLDWWLWW"
+        }
+      }
+    },
+    "workshop-v2-1100108": {
+      "731101": {
+        "initial": {
+          "reference": "DDDDDDDDDDDDDDDDWDDDLDLDDDLDDLDD",
+          "veteran": "DDLLDLDDDDDDLDDLWLLDDLLDDDDDDLDD",
+          "external-516101": "DDDDDDDWDDDDDLDDDDDDDDDDDDWDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDDDDWDDDWDDDWDDDLDWDDDDDDWDWDWW",
+          "veteran": "WDDLLLWDDDDDDDDDDDDWDDDDDDDDDDDW",
+          "external-516101": "DDDDDDDWDDDDDDDDDDDWDDDWDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WWWDWWWWWWLWDDWDDLWWWLLDDWWDWWWW",
+          "veteran": "DDDDDLLWDDDDLDDWLLDDWDLDDDDLWLLL",
+          "external-516101": "WWDDLWWDDWWLWDWWDLDDDDLWDLWDWDLW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDDLDWDDDLDLDDDWLDLLDDDDDLLLDLD",
+          "veteran": "LDDDLLWDDDLDLLDLLLDDDLLDDDDLDLDL",
+          "external-516101": "DDDDDLLLDDDDDLDDLLLDDLDDDDDLDDLD"
+        },
+        "selfplay": {
+          "reference": "DWDWDWWDDWDDDWDDDWDDWWDDDDWWWDWW",
+          "veteran": "WDDDDDDDDDDDWWDDDDDDDDDDDDDDDDDW",
+          "external-516101": "DWDWDDDDDDDWDDDDDWDWDWDDWDWDWDDD"
+        },
+        "fixed": {
+          "reference": "WWWDDWWWWWWWWWWWWWDWWDWWDWDWWWLD",
+          "veteran": "DDDDWWDDDDLDLLDDLLLDDLDDWDDDLLDL",
+          "external-516101": "WLWWWWWWDWWWWWDLDLDWLDDWDDDWWWDL"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LDDDDDDDDDLDWDDDDLDDLDLDDDLLLLDD",
+          "veteran": "LDDDLLWLDDDLLLDLLLDDDLLLDDDDDDDD",
+          "external-516101": "DDDDWDLDDDDDLLLDDLLDDDDDDDWDLLDD"
+        },
+        "selfplay": {
+          "reference": "DWDDDWDDDDDDDWDDDDDDDWDDWDWWWWWD",
+          "veteran": "WWDDDDDLLDDDDWDDLDWDDDDDDDDDDDDD",
+          "external-516101": "DWDDDDDDDDDDDDWDDDDWDDDWDWDDDDWD"
+        },
+        "fixed": {
+          "reference": "DDWWLDDWDWWWWDDWWWLWWWDWDDWLWLWL",
+          "veteran": "LDDLLDLDWLWDDWDDDWLLDDLDDDLLDLLW",
+          "external-516101": "DLWDDLWWWDDLDLWDWLWWWWLDWDWDWLWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LDLDDDDDDDDLLDDDWLLDLDLDDDLLLDDD",
+          "veteran": "LLDDLLWLDDLLDLDLDLLDDLLDDDDDLLDL",
+          "external-516101": "DDDDLDDDDDDDDLDDLDDDDDLDDDDLDDDD"
+        },
+        "selfplay": {
+          "reference": "DLDWDDDDDDWDDWDDDLDDDDLDDDWWWWWD",
+          "veteran": "WDDDDWDDDDDDDDDDDWDDDDDDDDDDDDDD",
+          "external-516101": "DDWDWWDDDWDDDDDDDLDDDLDWWDDDDDWD"
+        },
+        "fixed": {
+          "reference": "DWDWWWDWDWDWDWWDDWLWWDLWWDWWWWWW",
+          "veteran": "DLLDDDLLLDLDWDLDWLWLDLLDDLDDLWLL",
+          "external-516101": "WLWWWWDWLWWLWLWLDLWDWWWDWDWWWLLD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLDDDWLLDDDLDDLDWDDDLDDLDDLLDLDL",
+          "veteran": "LDDLDLLDDDLLLLDLLLLDLLLDDDLLLLLD",
+          "external-516101": "DDDDDDDDDDDDDLDDDDLDDDDDDDDLDLDD"
+        },
+        "selfplay": {
+          "reference": "LWDWWWDWDDDDWWDDDWLDDDDDDDWLWWDD",
+          "veteran": "WDDDDDDDDDDLWDDDDDLDDDDDDDDDDDDD",
+          "external-516101": "DDDDWWDLDDLDDDDDDDDDDDDWDDWDDWDD"
+        },
+        "fixed": {
+          "reference": "WDWWWDWDDDWWLDDWWWWWDWLLDLWWWWDW",
+          "veteran": "DDDDDLDLLWLLDLDDDLDDLWWLDDDLWWDW",
+          "external-516101": "WLWWWWWLWDWDLLWWLLWDDWWWWDWLWDDW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDDDDDDDDWDDDDDLDLDLDDDLLLDDD",
+          "veteran": "LDDDLLDDDDDDLLDLLLLDDLLLDDDLLLDD",
+          "external-516101": "LDDDDDDDDDDDDLDDLDDDDDDDDDDLLDDD"
+        },
+        "selfplay": {
+          "reference": "DDDDDDDDDDDDDDDDWDDDWDDLDDDWWWWD",
+          "veteran": "DDWLDWLDDDLDDDDDLDDDDWDDDDDLDLDD",
+          "external-516101": "WWDDWDDLDDDDDLDWWWDDDDDWDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WDWDWDWWWWDWDWWLLWWWWDWDWLWDLWWW",
+          "veteran": "DDDDDLLLDDDLLLDDWDDLWDLLDDDDDDWW",
+          "external-516101": "WLDDLWDWWDWWLWWWWLLWLWLDWDWWWWWW"
+        }
+      }
+    },
+    "workshop-v2-1100109": {
+      "731101": {
+        "initial": {
+          "reference": "LLDLDDLDDDDDLLLWLDDDDDLDDDLDLDDD",
+          "veteran": "LLLLLLLDDDLLLLLLLLLLDLLWLLDLLLLL",
+          "external-516101": "DLDDDDDDDDDDDDDLDDLLDDDLDWLLDDDL"
+        },
+        "selfplay": {
+          "reference": "WLWWDDWDDLDDDWWWDDLDLDLWWWDWWWLW",
+          "veteran": "WLLDDWDDDDDDDDDWLLDDLDDDDWDDWDWD",
+          "external-516101": "WWWDDWWDDDWDDWWWWWWDDWDDDWDDDWDD"
+        },
+        "fixed": {
+          "reference": "WWDWDDWDLDWDWWWWWWWWWWWLWWWDWWDW",
+          "veteran": "WLDLDDLWDDLLDDLWLDDDDWLLLWLLWWDW",
+          "external-516101": "WLWLWWWWLWWDWWWDDWWWWWWWLWWWWWDL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LLLDLDLDDDLDLLLLLLDLDLLLLDLLLLDD",
+          "veteran": "LLLLLLLDDDLDLLLLLLLLDLLLLLWLLLLD",
+          "external-516101": "LDDDLDDDLDDDDDLLDDDLDDDDDWLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDWWDDWDDDDWDWWLDDDDLDLDDDDWLDWW",
+          "veteran": "DLDLDDLLDWDDDDLLLLDDDDLWLDWDDLDD",
+          "external-516101": "WLDDDDDDDDWWDDLWDDDWDDDLDWLDDWWW"
+        },
+        "fixed": {
+          "reference": "WWWDWWLWWDLWWWLLWLWWWWWLWDWWWWWD",
+          "veteran": "WWLWLLDDDDLLDDWWWLDDLDLLLDDDDLDD",
+          "external-516101": "WLWLWWLWWWWLDWWLDWWWDWWWWWWWWWWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LLLDDDDDDDLDDLLLLLDDLDLWLWLLLDDD",
+          "veteran": "LLLLLDLDDDLLLLLLLLLLLLLWLLWLLLLL",
+          "external-516101": "LLDWDLDDDDDDDDLLDDDLLDDDDDLDDLDD"
+        },
+        "selfplay": {
+          "reference": "WLDWDDDWDDDWDWLDWDDDWDWWDDWDWWWW",
+          "veteran": "LDWDDDDDDDWLWLWWDDDWDDWWLWLDDDDD",
+          "external-516101": "DWWDWDDDDWWDDDWDDDWDDLWDWDDDLDDW"
+        },
+        "fixed": {
+          "reference": "WLWWWLDWWDWWWDLWWDWWWWWWWWWWWWLW",
+          "veteran": "WWDWDDDDDDLDDWWWDDLLDDDLLLLWDLWD",
+          "external-516101": "WDWWWWWWWDWWDWWLLDWWDLWWLWWWWWWL"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LLWDDLLDDDDDLLLLDLDDLDLDDWLLWLDD",
+          "veteran": "LLLLLLLLDDLLLLLLLLLLLLLLLLWLLLLL",
+          "external-516101": "LWDDDDDDDDDDDDLLDDDLDDLDDDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "WDWDDLDDDDDDDWWWDWWWDDWDWWDDWWWW",
+          "veteran": "WDLLDDDDDDDDDDWLDLDDLWDDLWDDWWDD",
+          "external-516101": "WDWWDDWWWDWLDDWWDLDWWWWWDWWWWDDD"
+        },
+        "fixed": {
+          "reference": "WLWWWWWWDDDWWDLWWLLDWWWWDWWWWWDW",
+          "veteran": "WWDDDWDDWDDLDDLWLWLDWLWDWDLDDDDW",
+          "external-516101": "WWWWWWWWLDWDWDWWWDDWDLWWWWWWWWWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LLLLDDLDDDLDDDLLDDDLLDLDDDLLLDDD",
+          "veteran": "LLLLLLLLDDLLDLLLLLLLLLLDLLWLLLLL",
+          "external-516101": "LLDDDDDDDDDDWLLLDDLDLDDLDWLDDLDD"
+        },
+        "selfplay": {
+          "reference": "WDDWDWDDDDDWDWDLDWDDLWWLDDDLDDDD",
+          "veteran": "LLWWDWLDDDDDDDLWWDLDDDLDLDWDDWDD",
+          "external-516101": "LWWWWDWDDDWDDWDDWDWDWDLWDWDWDDWD"
+        },
+        "fixed": {
+          "reference": "WDWLWLDWDDWWWWWWWDWWWWLLWLWDDLDW",
+          "veteran": "WLDWDDDDLDLLDLWWLDDDWWLLLLLWDDDW",
+          "external-516101": "WDWLWWWDDWWWLWLWDLWWWWWLWWWLWWWL"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LLLLLDDDDDLDDLLLLDDDDDLLDDLLLLDD",
+          "veteran": "LDLLLLLLDDLLLLLLLLLLDLLWLLWLLLLL",
+          "external-516101": "DLDDDDDDDDDDDDLLDDDLDDDLDDLDDDLL"
+        },
+        "selfplay": {
+          "reference": "DDLDDLDDDDDDWWWLDLDDLDDDDDLDDWDD",
+          "veteran": "DDLDLDDDDDWWDLLDDDLDDWDLDLWDDLWD",
+          "external-516101": "DWLDDDDDDDDLDDDDDWWDDDDLLDLDWWDD"
+        },
+        "fixed": {
+          "reference": "WWLLWWDDWLWWWWWWWDWWWLLDDDWWWWWD",
+          "veteran": "WLDWLWDDLDDDLLWWDDLDLWLWLDLDLDWW",
+          "external-516101": "WWDDWWDWWWWDWWLWWLWWWLWDWWWWWWWD"
+        }
+      }
+    },
+    "workshop-v2-1100110": {
+      "731101": {
+        "initial": {
+          "reference": "LLLWDDLLDWDDDLLDDDDDWLDDLLDDDDLL",
+          "veteran": "DDDDLDDDLLLLLLLLDDDLLLDLLDLDDDLL",
+          "external-516101": "DDDLLDDWDWDDDDDDDDLLLDDDDLDDDLLL"
+        },
+        "selfplay": {
+          "reference": "DWLWWDDDWWWWWWDDDWWDWWWWDWLDDWWD",
+          "veteran": "DLDDDDDDDDDDLWWLDLDDWWLDLDDLWWDW",
+          "external-516101": "DDWDWDDDWWLDDLDWDWWDLWDWDWWDDWDW"
+        },
+        "fixed": {
+          "reference": "DDLLDLLDWWDWDWDWDDWDWWLDWWDWWWWW",
+          "veteran": "DLLDDWWDLDWWWLLDDDDDWWLLWWLDWLLW",
+          "external-516101": "DDWDWDDLWLWDWWLWLWWDWWWWWLDWDDWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDLDDLDDLWLDLDDDLLDDDWDDLLDDDDLL",
+          "veteran": "DLDDLDDDLLLLLLDLDDLLLLDLLDDDLDLL",
+          "external-516101": "DLLDLDDDLLDDDDLDLDDLWDDDDDDLDDLL"
+        },
+        "selfplay": {
+          "reference": "WDDDDDWDLLWDWLWWDDDDWDDDWWDDDDDW",
+          "veteran": "DDLDDLDWLDLDDWDWDDDLWLDWDWDDDDDD",
+          "external-516101": "DDDWWDDDDLDWDWDDDDDDLDDDDWDDDDWW"
+        },
+        "fixed": {
+          "reference": "DWWWWWWWWDWLWLWWLWDDWLWLWWWLWDWW",
+          "veteran": "DLDWWLDWDDLDDDDDWDWLWLLDLDDLLLLL",
+          "external-516101": "WWWWWDDWLLLWDWWWLWWDDWWWWDWLWDLW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LWLDWDDDLWDDLLLDDDDDDWDDLDDDDDLL",
+          "veteran": "DDLLLLDLLLLDLLLLDDLLLLDLLDDLDDLL",
+          "external-516101": "LDDDLDDDDLLLDDLDDDDLLDDDDLDDDLLL"
+        },
+        "selfplay": {
+          "reference": "DDDWDDWDWLDWWDDDDDDDDDWWDDDDDDWW",
+          "veteran": "DDDDDDDDDDDDDDWDDLLDWWDDDDDDDDDD",
+          "external-516101": "WWWDWDDDWDWDWDWDWDDDDLDLDWDLDDDW"
+        },
+        "fixed": {
+          "reference": "WLDWDWWLWLWWWWDLLWDLDWWWDLWDLDWW",
+          "veteran": "DWLDDWDDWLLDDWLDWLWWLLDDWLLLDLLL",
+          "external-516101": "WWWDWWLDWWDWLLLWDWWLWLLWDDWDWDLL"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDLWDDDDLWDDLLLDDDLDDWDDLDDDDDLL",
+          "veteran": "LLDDLDDLLLLLLLDDDLDLLLLLLLDLLDLL",
+          "external-516101": "DDDLLDLDDLDDLDLDDDLLLDDDDDDDDDLL"
+        },
+        "selfplay": {
+          "reference": "WDWDDWDWLWWWWWDWDWDDDWDWWWDDDDWW",
+          "veteran": "DDLDDWDDLLDWDDDDDDDDWDLWLWDDDDLW",
+          "external-516101": "WWDDWDDDWWDDDDLDWWWDWWDWLDDDDWDW"
+        },
+        "fixed": {
+          "reference": "WWLWWDLWWLWWWWWWLWDWWWWWWWWDWWWL",
+          "veteran": "LDLDWWDLLLLDWDDWWLDLWLWDWDWLLWLL",
+          "external-516101": "DWWWWWWDWWLWWDWWLWDWLLLWWWWLWDWL"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDLLDDDDLWLDLDDDDDDDDLWLLLDDDDLL",
+          "veteran": "DDDLLDDDLLLDLLDDDDDLLLLLLDLLDDLL",
+          "external-516101": "DDDDLDDDDWDDDLLDDDLLLLDDLLDDDDLL"
+        },
+        "selfplay": {
+          "reference": "WWDWWDDWWWDWLDDDDLWDWWWWWWWDWDWD",
+          "veteran": "DDLDDLDDLDDWLLDDDLDDLDLLLDDDLLLW",
+          "external-516101": "DWDDLDWDWWWDWDDDDDWWLWDDDWDWDDDW"
+        },
+        "fixed": {
+          "reference": "DWLWDLWWWWWWWWWWWWWDWWLWLLWDDWLD",
+          "veteran": "DDWWWWDDLLDLLWDWWLWDLLLWWDDLDDWW",
+          "external-516101": "WWDWLWWWLWDLWWDWDWWDWLWDWWWDDLWL"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LWLLWDDDDWDWLDLDDDDDDLDDLWDDDDLL",
+          "veteran": "LLLDLDDLLLLDLLLLDLDLLDLLLDDLDDLL",
+          "external-516101": "DDDDLDDDWWDDLDLDDDLLLDDDDDDDDLLL"
+        },
+        "selfplay": {
+          "reference": "DDDDDDDDDWWWWDDDDDDDWWDDLLDDDDWD",
+          "veteran": "DLLDDDDDDDDLDDDLDDDLDDDLLDDDDDWW",
+          "external-516101": "DWDDDDDDWWDDDDDDWDDLLWDLDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "LLDWDWWWWWWWWWWWWWWWWLWWLWWDWWLW",
+          "veteran": "LDLWWWWDLLLWWDLWWLDDDLLWLLDLDLLL",
+          "external-516101": "LDWWDWWWWWWWWWWWDWWDWLWWWWWDWLLW"
+        }
+      }
+    },
+    "workshop-v2-1100111": {
+      "731101": {
+        "initial": {
+          "reference": "DDLLDLDLDDLLDDLLDWDLDLLDLDLWDDLL",
+          "veteran": "LLLWLLDLLLLDDLDLDDLLLLLDDLDDLLWL",
+          "external-516101": "LDDLLDDDDWLDDDLDDDLLLDDDDDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDDWDLLDWWDWDDWDDDWWDDDDDDWWLDWL",
+          "veteran": "DDDWDDDDLDDWLDWDDDDDWDDDDDWDDDDD",
+          "external-516101": "DDDDDDDDDDDDDLDDDDDDDWWWDDWWWWDW"
+        },
+        "fixed": {
+          "reference": "WLWWWWLWWWWLWDLLWLWLDWDDDWDDWWWD",
+          "veteran": "DDDDWDLDLDDDWDDDDDWDLDDLDLLWDLLD",
+          "external-516101": "WLWDWWDWWDLWDLLDWDWDWDWDDWWWWWLW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDLLDDDDDDDLDDDDDWDDDDDDDDLDDDDL",
+          "veteran": "DDLLLDDLLDLLDDDLDDLLDDDDLLDDDLLL",
+          "external-516101": "LDDDDLLDDWLDDDLDLDLDLDDDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDDDWDDDDWDDWWDDDDWWDWWWDDW",
+          "veteran": "DDDLDDDDDDWDDDDDDDDDDLDDWDDDDDDD",
+          "external-516101": "DDDDDWWDDWDDDDDDDDDDDDDDDDLWWWDD"
+        },
+        "fixed": {
+          "reference": "LWDLWWWWWDLWDDDWLWWLWWDWLLWWLLWW",
+          "veteran": "DDDLDLLDDLLDDDLDDDLLLWDDLDLDDLLD",
+          "external-516101": "WDLDWWWWDDWWWDLDDDLWLLWLDWWWWWWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LDLLDLDDDDDDDDWDDDLLDLLDDDLDDDLL",
+          "veteran": "DDLDDLDDDDLDDLDLDDLLDDLDLLDDDDLL",
+          "external-516101": "LDDDDDLDDWDLDDLLDLDDLLLDDDDLDDDD"
+        },
+        "selfplay": {
+          "reference": "DDDDWDDDDDDDDDWWDDWLDWDWWDWDWDLD",
+          "veteran": "DDDLDDWDDDDLDDDDLDDDWDDDDDLLLDDD",
+          "external-516101": "DDDWDDDDWLDDDDDDDDDWWWDDDDWDDDDD"
+        },
+        "fixed": {
+          "reference": "WWLLLWWWWWWWWDDDWWWDWWDWLDLWWWWD",
+          "veteran": "WLDLDDWLDWDDDLLDDDDWLDLDDLDDWWWD",
+          "external-516101": "DLWWWWWWDWWLWDDWDDWWLLWWWDWDDWWD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LDLLDWDDDWDLDDLDDDDLDDDDDDDDDDDL",
+          "veteran": "DLLDLLDDLLDDDLDLDDLLLLDDDDDLLLLL",
+          "external-516101": "LDDDLWLLDDDDDLLDDDWDLDDDDDDLLDDD"
+        },
+        "selfplay": {
+          "reference": "WLWDDWDDDDDDDDWDDDWDDDDDWDDWDDDW",
+          "veteran": "DDDDDDDDDDDDDDDDDDLDWDDDDLWDDDWD",
+          "external-516101": "DWDDDDDDDLDLDDDWWDDDDDDDDWDDDLWW"
+        },
+        "fixed": {
+          "reference": "WDWLWWWWWWLWWWLWWDWLLWDDLDWDDWDW",
+          "veteran": "LLDDLWWDLLDWDDDDDLDLWWDDDDDLDDLD",
+          "external-516101": "WWWWDWWWLDDWWLLWWDDWWWWDWDDDWLLW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLLLDWDLDDLLDDLDDDDDDLDDDDLDDDDD",
+          "veteran": "DDLDLLDLLLLLWDDLDDLLDDLDLLDDDDWL",
+          "external-516101": "DDDLDDLDDWDLDDLLDDWDLLDDDDDDLDLD"
+        },
+        "selfplay": {
+          "reference": "DWDDDDWDDDWDDDWDDDWLDWWDWWWDDDWD",
+          "veteran": "DDDDDLWLDDWDDDDLDDDDDLDDDLLDWDWD",
+          "external-516101": "DDLDDDDDDDDWDDDLDWDDDDDWDDWDDDDD"
+        },
+        "fixed": {
+          "reference": "WWLDDWLWWWWWWWWDWWWLWWWLDDLWWWWL",
+          "veteran": "LDDWDLDDDDDDLLDDLLWLLDDDLDLLDWWD",
+          "external-516101": "WDWDLWWWDDLWLWDDLDLDLWDDWLWWWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDLLDWDDDDDDDDLDDLLDDLDDDDLDDDDL",
+          "veteran": "DDLDDLDDLLLDDLDLDDLLLDDDDLLLLDDL",
+          "external-516101": "LDDLDDLDDLDDDDLLDDDDLLLDDDDLLDDD"
+        },
+        "selfplay": {
+          "reference": "LLDDDDDDDDDDDDWDDDDDLDDDDDWDWLDL",
+          "veteran": "DDDDWDLDDDLLLDDDDWDLDWDDDLDDDLLL",
+          "external-516101": "DDDDDDLDDDDDDDLDWLDWDDDDDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WDLWDWLLLLLLWLDWWWDWWWWDLWDDLWWW",
+          "veteran": "DLDDWWWLDDLLDLDWDDDLLDDDDDDDDLWL",
+          "external-516101": "DWWLLWWWWWDWWWLWLWWWLWDLDLLWWWWL"
+        }
+      }
+    },
+    "workshop-v2-1100112": {
+      "731101": {
+        "initial": {
+          "reference": "DDLLDLWLDDLLLDLDDLLDLLDDDLDDDDDD",
+          "veteran": "LLDLLLWLLDDLDLLDLLLDDDLLDLLDLLLL",
+          "external-516101": "LDDDLDDLLDLLLLDLLLLLDDDLDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDLDDWWDDDDWWDDWDDDDDWDDDDW",
+          "veteran": "DDDDDDWDWDDLLLDDDWWWLWLDDWDWWWDD",
+          "external-516101": "DWWDDDWDWDWWWWDDWLDWDDWWDDDWWWDW"
+        },
+        "fixed": {
+          "reference": "WWWDWDWLDLWWWWDWLWWLWWWDWDWWWWDL",
+          "veteran": "LDLLDDWLLWLWLDDDLWLLLDLLWLLDWDLD",
+          "external-516101": "WLDWWWDWDWLWWWDDWWLLWWDLWWLWWDWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDDDDWLDDLLDDLDDLLDDDDDDLDDDDLD",
+          "veteran": "LLDLLLWLDDLLDWLDLLLLDDLLLLDDDLLD",
+          "external-516101": "LDDLDDDLLDLLLLLLLLDLDDDLWLLLDLDD"
+        },
+        "selfplay": {
+          "reference": "WWWLDDDDDLDDWWDDWDDLWWDWWDWWDDDD",
+          "veteran": "DDWDLDDDDDDWDDLDDWWLLDWLWDDDDDDD",
+          "external-516101": "WDDWWWWDDDWDDDDWDDDWWDWDWDWLDDDD"
+        },
+        "fixed": {
+          "reference": "DWLLWDWWWWWWWWWDWWWWWLDWDLDLDDLW",
+          "veteran": "DDLDWDWDDWWLWWDDWWWLDLWLLLLDDDDD",
+          "external-516101": "DLWWWWDWWDWWWLWWWLWWDLWWWWWWLDDD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DLDDDDWLDDLDLDLDLLLLLLLLDLLLDDDD",
+          "veteran": "LLDLLLWLLLLWDLLLLLLLDDLLDLLLDLLL",
+          "external-516101": "LDDDDDDLDDLDLLDLLLLLDDDDDLDLDLDD"
+        },
+        "selfplay": {
+          "reference": "DDWWWDWWDWWWWLWDWDLDDDDWWWWWWDDW",
+          "veteran": "DWLWDDWDDDWDDLDDDWWLLDDDDDDLWDDD",
+          "external-516101": "DDWWDDDDDDWWDDDWWWWWWDWDWDWWLDDD"
+        },
+        "fixed": {
+          "reference": "WDDDWLWDWDWWWWWDWWLLDLLWDDWLWWDL",
+          "veteran": "WDLLDLWDDLWDWDDLLWLLDDDDLLLDWWDL",
+          "external-516101": "LDDLWWDWWWLWWWDDWWWWDWDLWWWWWDLW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDWDDDWLDDLDWDLDLLLDDLDLDLLLDDDD",
+          "veteran": "DLDLLLWLLDLLDLLDLLLDDLLLLDLLDLLL",
+          "external-516101": "DDDLDDDLLDLLLLDDLLDLDLDDDLDLDLDD"
+        },
+        "selfplay": {
+          "reference": "WWDDDDWDDDWWDWWWWWWWWWDWDDDDWDDD",
+          "veteran": "WDLDDWWDLDLLDWDDDWLLLDDLDWDDWWLL",
+          "external-516101": "WWDWWWDDDWWWDWLDWWWWDDLWDDDWWDDD"
+        },
+        "fixed": {
+          "reference": "WLWLDDWWWDWWWLDWWWLLWLWDLLLLDWWW",
+          "veteran": "DDLDDDWLDDWDWLWDWWDLDDWDWDDLWLWL",
+          "external-516101": "WLLWWWLWDWLWWWWLWLDWDLWWWLWWDDLW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LLLDDDWLDDLWLDLDLLLLLLDLDLLLLDLD",
+          "veteran": "LLDLLLWLDLLWDLLDLLLDDLLLLDLLDLLL",
+          "external-516101": "LDLLWDDDDDLDDDDDLLLLDDDLWLDDDDWD"
+        },
+        "selfplay": {
+          "reference": "WWDDDDWDDWWLWWDWWWDDWWWDWLDDWDWD",
+          "veteran": "LDWLDWWDLDLDLDDDWWWDLDDLWDDDWDLD",
+          "external-516101": "DDDDWDWDDDDWLWDWWDWWDWWWWLLWDWDD"
+        },
+        "fixed": {
+          "reference": "WLWWWLWLWWWWWWWDWLWDWLWWDDLWDDWD",
+          "veteran": "LDLLDWWLLLLWLWLLWWLDWDDLLLWDWDLL",
+          "external-516101": "WWLWWDWWLDWWLWWWWWWLWWDDWLLDLLLW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DLDDDDWLDDLDLDLDLLLLDLLLDLDLLLDD",
+          "veteran": "LLDLLLWLDDLLDLLLLLLDDLDLLLLDDLLL",
+          "external-516101": "LDDDDDLLDDLDLLDLLLWLDDDLDLLDDDDD"
+        },
+        "selfplay": {
+          "reference": "LDDDDDDDDDWWDDDDWLDDWWWDWDDDDWDD",
+          "veteran": "LDDLDDLDLDDDDDDDWDDLDLLLDDDLDWDL",
+          "external-516101": "WDDLDDWDDDWDDDDDDWLLDLWWWDDLDDDL"
+        },
+        "fixed": {
+          "reference": "WWWWWWWWWWWWWWDWWWWWLWDLWWWWDWLL",
+          "veteran": "DLLWLDWLLWLWWWLLWWDLDDWLLDDDWLLL",
+          "external-516101": "DDLWWDWWLDWWLWWWWWWWLWLWWWLDWDLW"
+        }
+      }
+    },
+    "workshop-v2-1100113": {
+      "731101": {
+        "initial": {
+          "reference": "DLDDLDDDDDDDDDDLDLDDLLDLDDDDDLLD",
+          "veteran": "LLLLLDDDDLDDDLDDDLLDLDLLDDWLDLLL",
+          "external-516101": "DDDLLDDDDDDLWDDDLLDDDLDDDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "DDWWWWLDDDDDWDDDWDWDDDDDDDDDDWDD",
+          "veteran": "WDDDWWDDDDDDDDDDWDDLDDDWDDDDDDDD",
+          "external-516101": "DWDWDDDDDWDWDDDDLWWDWWDWDDDWDDWD"
+        },
+        "fixed": {
+          "reference": "WWDWWWDWWDDWDLWDWLDWDWDWWWDWWDDW",
+          "veteran": "LDLLDLDWDDDDDWLDLWLLDDDDDLDDDDDD",
+          "external-516101": "WWWLWWWWDWWDLLDDWDWWLDWDLDDDDDWD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDLDDDDDDDDDWDDDDDDDLDLDLLDLL",
+          "veteran": "DDLLLLDLDDDDWDLDLLLDDDLLDDDDDLLL",
+          "external-516101": "DDDLLDDDLDDDDLDDLLDLDLDDLDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDWWWDDDWDDDWDWDDDWLWDWWWWWWDWDD",
+          "veteran": "DDWDWDDDDDDDDDDDWDWDDLDDDDDDDDDL",
+          "external-516101": "DDDDWLWDDDDDDDDDLWDDWWDDDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "DDWLWWDDWWDDWLLLDLLDWWLDWDWLDLLL",
+          "veteran": "DDDWLLDDDLDLWDDDLLDLDDDLLDLDDDDW",
+          "external-516101": "DWWWLWDWWLDWLWWDWWDWWLDWDDWDDWWD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDLLDDDDDDWDDDDDDLDDLLDDDLLLLD",
+          "veteran": "DLLLLDDDDDLDDLDDDLLDDLLLDDDLDLLL",
+          "external-516101": "DDWDLDDDLLDLDDDDLLDDDLLDDDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DWWDWLDDWWDDWDDDLDDWWDWDDWWDDDDD",
+          "veteran": "DDDDWLDDDDDDDDDDDDDLDDDDDDDLDDDD",
+          "external-516101": "DDDWDDWDLDDDWWDWDWWWDWDDWDDLDWWD"
+        },
+        "fixed": {
+          "reference": "WWDLWWDWWDWDDDLLWLDWDWLWWWWWDDDW",
+          "veteran": "DWDWLLLWWLDDDWDDLLLDDDLDDLDDWLWD",
+          "external-516101": "DDWWLWDDDDDDDWDWLWLWDLDLDDDWWWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDDDDLDDDDDDDLWDDLLLDDDLLDLD",
+          "veteran": "DLLLDLDDLLLDWDDDDLLLLLLDDDDDDLLL",
+          "external-516101": "DLDDLDDDDDDLDDDDLLDDDLDDDDLLDDLL"
+        },
+        "selfplay": {
+          "reference": "DDDWLWWDDDWDDDDWWWDDDWLWDWDWDDDD",
+          "veteran": "DLDDWDDDLLDDDWDDWDWLDLWLDWWDDDDD",
+          "external-516101": "DDDWWDWDDDDDDDWDWWWDLDDDDWWDWDWD"
+        },
+        "fixed": {
+          "reference": "DDWDWDDWWDDWDDWWWLWLLWLWDDWDLDLD",
+          "veteran": "WDWWLWWWWDLDWWDDLWLLDDDDLDWDDDDW",
+          "external-516101": "DWWWLWWDWDWWDWWWLWLWDDWDWWWDDWDW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDLDLLLDDDDDDDDDDDWLDDLLDDDDDLLD",
+          "veteran": "LDDLLLLDLLDDDWDDLLLLLLLLDDDLLLLD",
+          "external-516101": "DDDDLDDDDLDDDLDDWLDLDLLDLDLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DWDDWWDDDDDDWWDWWDWDWDDWDWDWDWWD",
+          "veteran": "DDLDDLDDDWWDWDDDLWWDDDDDDDLDLDDD",
+          "external-516101": "WLDWDWDDDLDDDWDDLWWWWDWWDWDDLDWL"
+        },
+        "fixed": {
+          "reference": "DWDWWLDWDDWDWLWWLLDLWWWWDWLDWWDD",
+          "veteran": "DWLWLLDWDDDDWDLLLLDLLDDDDLDDDDLD",
+          "external-516101": "DDDWWWDDWWDDWDWWLWWWWLLLWDWWWWLD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDLDDDWDDWDDDDDDLDDDLDDDLDLLL",
+          "veteran": "DDLLDLLLDLLDDLDLDLLLLLDDDDDDDLLL",
+          "external-516101": "DDDDLDDDDDDLDLDDWLDLDLWDLDLDDDDL"
+        },
+        "selfplay": {
+          "reference": "DDWDWLDDDDWDWWDDDWDWDDWDWDDDDWWD",
+          "veteran": "LDLLLDDDLDDDLDDLDDDLDDDDDDDDDDDD",
+          "external-516101": "DDDDDDDDLWDDWWDDWWDDLDDDDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "WWWWWLDWWDDDDLWWLLLDWLLDWWDDWWDD",
+          "veteran": "DDLWLDDDLDDDWDDDLLWDDDLLWDDDDDDD",
+          "external-516101": "WDDWWWDDLLWDWWWWWDDWDDWDDDWWWWDW"
+        }
+      }
+    },
+    "workshop-v2-1100114": {
+      "731101": {
+        "initial": {
+          "reference": "DDDDDDDDDWLDLDDDLDDWLLWDDDDDDLDD",
+          "veteran": "DLLDDDLDLLLLDLDDDDLDLLDLLLDDDLDL",
+          "external-516101": "DLDDDDWDDDDLDDDDLDLDDWDDDDLLDDDD"
+        },
+        "selfplay": {
+          "reference": "DWDDWDDLWDDDDDDDDWWWWDWWWWWDDDWW",
+          "veteran": "DDWDLLDLLWLDWLDDDDDWDWDDDWLLDDLW",
+          "external-516101": "DDDWWDWDDWWWDDDDDDDDDDDWDLLWWWDD"
+        },
+        "fixed": {
+          "reference": "DWWWWWWWWWLLWWWWDDWLWDWLLWWLLWWW",
+          "veteran": "LDWLWDWWLWLLWLDLDDDDWWDLWLLWLLDD",
+          "external-516101": "LWWLWWWWWWWDWWLLDWWWLDWLWWWWWWWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDDDLDDDWLDLDDDDDDLLDLDDLLLLLDD",
+          "veteran": "DWLDLLLDLLLLDLDDDLLLLDLLDLLLLLLL",
+          "external-516101": "DLDDLDWLDDDLDDDDDDDDLDLDDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDDDDWDDDWWDDWDDWWWWLWDLWDLDDD",
+          "veteran": "DWDWDDDDDDDWDLDDDDWDWDWWLDDDDDDW",
+          "external-516101": "DDDWWDDDDDDWWDDDDDDDWWDDDDWWDLWD"
+        },
+        "fixed": {
+          "reference": "LLWWDLWDWLWLWLLLLDWWWWWLWWWWWDWD",
+          "veteran": "LWLWWLLWLLLWDWLWDDWLLWWLLWLWDLLD",
+          "external-516101": "WLLLWWWWLLLWDWDWWDLWWWLLWWWWWDLW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDLDDDDWLDDDDDDDDDLDLLDDWLLLDD",
+          "veteran": "LWDLLLLDLLLWDLLDLDLLLLLLDLLLLLDL",
+          "external-516101": "DLDDLDWLDDDLDDLDDDDDLWLDDLLLWLLD"
+        },
+        "selfplay": {
+          "reference": "DDDWDWDDDDDDDLDDDDLLDDLLDDDDDDDD",
+          "veteran": "DDDDDWDWWDDDDDDDDDWDDWDDLDDDLLDW",
+          "external-516101": "DDWWDDWDDDDDDDDWDDDDDDDWDWWWLDLD"
+        },
+        "fixed": {
+          "reference": "DDWWWDWWWWWWDLLWLWWWWWDWDWWWWDWW",
+          "veteran": "LWLLWLWLLWWDDLWLLLLLLWWLLLWLLLLW",
+          "external-516101": "WWLWWLLWDWWWWWWWLDWWWLWLDWWLWDWD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LDDDDDDDDWDWWDDDDDDLDDLWDDDDDLLD",
+          "veteran": "DWLDLLLDLLLLDLDLDLLDLLDLDLLLLLLD",
+          "external-516101": "DDDDLDWDLDDLDDDDDDDWLWDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WWWWWDDWDWDDWDWDDDLWLDWLWDWWLWDW",
+          "veteran": "DDWLWLLDLLDDDDLDDDLDDWLDDDWWLDLD",
+          "external-516101": "DDDWWDWDDWWDDLDDDWDDDDDWDDLDWDDW"
+        },
+        "fixed": {
+          "reference": "WDLWWWWWWWWLWLLWLWWWWWDWWLWWLWLL",
+          "veteran": "DDLDLDWWWWWDWDLLWLDDLWDWDLWLWDLW",
+          "external-516101": "LLLLDWLDWWWLWWDWDLLWWDLLWWWLLDWL"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDDLDDDDLDLLDDDDDWLDLDDLDLLDDD",
+          "veteran": "LLLLDLLDDLLLDLLDLDDLLDLLDLDLLDLL",
+          "external-516101": "LLDDDDWLDDDLDDLWDDWDLDLDDDLLDLDD"
+        },
+        "selfplay": {
+          "reference": "LWDDLDDWDWDWWDWWWWLWWWLDDWDLDDWD",
+          "veteran": "DDLDDDDWLDWLDLDDDDLWDLLDDDWWDWDW",
+          "external-516101": "DDWDWWDDWDLDWDDDDLWDWWDWWWWDDDDD"
+        },
+        "fixed": {
+          "reference": "DWLWDWWWWDWWWWLWWWWLWWWWWLWWWLWD",
+          "veteran": "WWWLWWWWLWLLLLDDDDDLLWDDDWDLLLLD",
+          "external-516101": "DDLWWWWLWWWLWDWWWWWWWWWWWLLLLWLW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDDDLLDDDLDDDDDDLDWLDDDDLDLDLDD",
+          "veteran": "DLDDLLLDLLDLDLLDDLLLLLLLDLLDWLLD",
+          "external-516101": "DLLDDDWLLDDDDDDDDDLDLWDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DDDWDLDWWDLDDDDDDDDWDWDDDDDWDWDL",
+          "veteran": "WDLDDDDLDDWDLDDLDDDWDDDDDDLWLLLL",
+          "external-516101": "DDLDDDDDDDWLDDWDDDLDDWDDDDDDDLDD"
+        },
+        "fixed": {
+          "reference": "WDWWWLWLDWWLWDWLWWWLWWLWWWLWLLWW",
+          "veteran": "DDLDDWLWDWLDDLLWWDDDLDDLDDLLWLLD",
+          "external-516101": "WWLDWWWWWWWWWWWWDWWWWWWWWLWWLLDW"
+        }
+      }
+    },
+    "workshop-v2-1100115": {
+      "731101": {
+        "initial": {
+          "reference": "DDDDDWLDDDDLDDDDDDLDWDLLLDDDDDLL",
+          "veteran": "DLDDLLDDDDDLDLDLLLDLLLLLDDLDLLWL",
+          "external-516101": "LDDDLDDDDDDLWDDLDDDDDDLDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDWWDWDWWDDDDDDDWLWDLWDDDDDDWDWW",
+          "veteran": "DDDDDDDDWLDLLDDDDWWLLWDDDDDWWDLD",
+          "external-516101": "DDDWWWWDDDDWWDDDWLWDDLWWDWDDWWWD"
+        },
+        "fixed": {
+          "reference": "WDWDWWWLWWLDDWLDWLDDWWWWLWDDWLWL",
+          "veteran": "DDDWLWDDLLLDLDDLLWDDLDDLDDLDLLLL",
+          "external-516101": "WWWDWWWDDLWDWDDDLLWWWDWWWWDWDWLL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDDLDDDDDDLLLDLDDWDLLLDWDDDDL",
+          "veteran": "DDLDDLDLDDLLDDLLLDDLDLLLLLLDLLDL",
+          "external-516101": "DDDDDWDDDDDDDDDDDDDDDDLDDDDLDLLD"
+        },
+        "selfplay": {
+          "reference": "WDDDLDDDWDDDDWWDDWDDDWDWDDDDDLWW",
+          "veteran": "DDDWDDDDDDLDDDDDDDDDLLDDDDDDDDWL",
+          "external-516101": "DDWLDWDDWDDDDDWDDDDDDDDDDLDDDWWL"
+        },
+        "fixed": {
+          "reference": "WWWWWDDWLWDWWWLWLDWWWDDWDDWLWWDW",
+          "veteran": "DLDDLDLLLLDDDDDLLDDDWDWLDDLLDDWW",
+          "external-516101": "WDDDWDWDWWWWWDWWDLWWWWWWWWWWWDWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDWDDDDDDLDLLDDWDDWDLLLDLDDLWL",
+          "veteran": "LLLDLLDLDDLDLDLLLLDLDLLLLLLDDLDL",
+          "external-516101": "LDDDLDDDDDDDDDDDDDDDLDDDDDDWDLLD"
+        },
+        "selfplay": {
+          "reference": "WDLDWWDWDDDDWWDDDDDDDWWDDDWLWDWL",
+          "veteran": "DLWDLDLDDDDDDLDDDLDLDLLDDDDLDWLW",
+          "external-516101": "DWDDDDDDDDWDDDDDWDWWDDDWDDDDDDWW"
+        },
+        "fixed": {
+          "reference": "DDDDDWWWWDWDLWWWDDLDWWDWWWWWWDWW",
+          "veteran": "DDWLDLLWLLDDWLDDLDLWDLDDDDDLDWDW",
+          "external-516101": "WWWWDWDDDWDWWWWLWWDWLLDDWWDWDDWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDLDDDDLDDLDDDDLDWLLDDDDDLDL",
+          "veteran": "DLDLDLDDDDLLLLLDLLDLLLLLLDLDLLDL",
+          "external-516101": "DDDDDLDDDDDDDDDWDDDDDDDDDDDDDLDD"
+        },
+        "selfplay": {
+          "reference": "WDDWDDDWWDDDDDWWDDLWDDWDDDDDWWWD",
+          "veteran": "DDLDDDDDWDDDDDLDDWLLDDDDLDDDLDDD",
+          "external-516101": "WDDDDWWDDDWDWDDWDDDDWDDDDWDDWDWW"
+        },
+        "fixed": {
+          "reference": "DLDWLDLWWDWWWWWWWDWWWWLLWWWWWWWW",
+          "veteran": "LLDLLDDDLDDDWDDDLWDLDLLDLDDDDDLW",
+          "external-516101": "LWWWWLWWDWWWDDWDDWWWWWWWDDWWWWWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDLWLDDDDDDLLDDDLDWDLDLDDDDDDL",
+          "veteran": "LLDDDLDLDDLDLLLLDDDLLLLLDLLDDLWL",
+          "external-516101": "LDDDLDDDDDDLDDDDDDDDDDDDDDDDDLDD"
+        },
+        "selfplay": {
+          "reference": "WLDWWWDDDDDWDWDDWDWDDDDWWDDDDWWL",
+          "veteran": "DDLLLWDDDDDDDDLLDDDDLDDDDDDDDDLD",
+          "external-516101": "DDDDDDDDDDDWDDWDDWWWDWDWDDDDWDWW"
+        },
+        "fixed": {
+          "reference": "LWDWDWWWWDLWWWWLWDLDWLDDDDWWWWLL",
+          "veteran": "DDDLLLLDDDLDDDDDDWDWLWDDDDLLDDDD",
+          "external-516101": "WWWWWWWWDLLWDDWWWWWDWDWWDLWWDLWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDLLDDDDDLDDLDDDDDDDLLDDDDWDLL",
+          "veteran": "LDDLDLLLDDLDLLLLLDDLLLLLDLLDLLDL",
+          "external-516101": "DDDDLDDDDDDDDLDWLDDDLWDDDDDDLLLD"
+        },
+        "selfplay": {
+          "reference": "DDDDDDDDDDDWDWWWDDWDDLDDLDDDDLWD",
+          "veteran": "DDLDLLDLDLLDDDDDDDDDDLDDLDDLDDLL",
+          "external-516101": "DDDWWDDDDDDDLDDDDDDDWDDDDDWDWDDW"
+        },
+        "fixed": {
+          "reference": "DWWDWWDWWWDDWLWWWDWLDWDWWLDWWWWW",
+          "veteran": "DLDDWLLDLLDDLDDWWWLDDLDDLDWLLLLL",
+          "external-516101": "DDLDWWDWWWWWDWWWDWWWLDWWDWWWWLWW"
+        }
+      }
+    },
+    "workshop-v2-1100116": {
+      "731101": {
+        "initial": {
+          "reference": "LLDDDDDDDLLDDLDDWDLDWLDDDLDDDDDD",
+          "veteran": "LDDDLDDDLLLLLLDDLWLLDDDLLLLDDDLD",
+          "external-516101": "DWDWLDLDDDDDLDLDDLDDDDWLDDDDLDLL"
+        },
+        "selfplay": {
+          "reference": "WWWDDDDWWDWWWDWDDDWWWDWDWWDWWDDD",
+          "veteran": "LLDDLDDDDDDDDDLDDWWDDWDDWDDDDDDW",
+          "external-516101": "DDDDDDDDWDWDDDWWWDDDDDDDWDDDWDDD"
+        },
+        "fixed": {
+          "reference": "WDDWWDDDWDWWWWDWWDDWLDDDWDWWWWDD",
+          "veteran": "LDDLDDLWWDLWLDDLLLDLDDDDDDWDLWDL",
+          "external-516101": "WWDWWWWWWWLWLWLDDDLWDDWWWWDDLLWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LLDDDDDLDLLWLLDWDDLWDLDDDLDDDDDD",
+          "veteran": "LDLDLLDLLLDLLLLDLLDLDDDDDLDDDDLD",
+          "external-516101": "DDDDDDDDDDDDDDDDDDLDDDDLDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WWWDDWDWDDDWDWDDWDWWWWDWDDDDDDDD",
+          "veteran": "DDDDDDDDDDDDDDWDDDDWDDDDDDDWDDDD",
+          "external-516101": "DDDDDDDDDLDDDDDDDDDDWDDWDDDDDDWD"
+        },
+        "fixed": {
+          "reference": "WLDDLWWWWDDLWWWWWWDDWWLDDWWDWWDW",
+          "veteran": "DWDDDDDDDDLLWDWLWDLLDDLDLDLDDLDD",
+          "external-516101": "WLDWLWWWWDDWWWLWDLLLWWDWWDDWWDDD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LLDDDDDDDLLDLLDDWDLLDLLDDLDDDDDD",
+          "veteran": "LDLDLLLLLDLLDLLDLLDDLDDLDLDDDDLD",
+          "external-516101": "WWDDLDDDDDDDDLDLLDLDDDDDDDDDLDDD"
+        },
+        "selfplay": {
+          "reference": "WWDDDDDWDDDWDDDWDWLWWWDDWDDWWDDW",
+          "veteran": "WWDWDDDDDDLDDDDDWDDDDDDDDDDDDDDD",
+          "external-516101": "WWDDDDDDDDLWDDDDWLDWDDDDWDDDDWDD"
+        },
+        "fixed": {
+          "reference": "WDDDWWDDDWLWWDWLWLWDLDWDWWWWLDDW",
+          "veteran": "LWLDLDDWLWLDWWDDDLWDWLDWLLLDWDDD",
+          "external-516101": "WLDWLWWLWWWWWWWDWLLWWWWDLWDWDWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LLDDLLDLLLLWWDDWDLLWDDDDDLWDDDDD",
+          "veteran": "LDLDDLLLLDLLDLLDLLDLDDDDDLDDDDLD",
+          "external-516101": "DDDDDDDLDLDDDDDDDLLWDDDDDDDDDLLD"
+        },
+        "selfplay": {
+          "reference": "WDDDDWWDWWLWWWDWDLDWWDDWDDDDWWDD",
+          "veteran": "LWDDWWDLWDDDLWDDDLWDDDDDWDDDDDDL",
+          "external-516101": "DWWWDWDDDWWWDDWDWDDWWWDDDWDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWLWDWDWWDWWWWDWDWWWLDDLWWWWLDWW",
+          "veteran": "LDDLDDWDDWDLDDDLWLDDDDLWWWDLDDLD",
+          "external-516101": "LWDDDLWLWWDWWWWWWWLWDWDLWWWWWDWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LLDDWWDDDWDDLDLLDLLDDLDDLLDDDDDD",
+          "veteran": "LDDDLLDDLLLDDDDDLLLDLDDDLLDDDDLD",
+          "external-516101": "DDDWLDDLDDLDDLWLDDDLDDWDDDDDDDLL"
+        },
+        "selfplay": {
+          "reference": "DDWWDWDDWWDWDDWDWDWWDWDDWDDLDDDD",
+          "veteran": "WLDDLDLDDDDWDWDDDDDWDDDDLDDDWDDD",
+          "external-516101": "DWDDDDDDDWDWDDDDWDDWWDWDWDDWDWWD"
+        },
+        "fixed": {
+          "reference": "WLWWWWWWLWWWWDDWDDWWWLDDWDDWWWLW",
+          "veteran": "LDLWWDDWWLLWLDDDWWDDLDDLLLDLDDLL",
+          "external-516101": "WWDLWLWWLWWWWDDWLDLWDWDWWWLDLWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LLDDDDDDDLLDLDDWWDLWLDDDDLDDDDDD",
+          "veteran": "LDDDDLDDLDLLDLWDLLLLLDDDLLDDDDLD",
+          "external-516101": "DDDLDDDDDDDDDDDDDDLWDDDDDDDDDDLD"
+        },
+        "selfplay": {
+          "reference": "LDWDDDDDWLDDDDDDDDLDWLDDWDDDLWDD",
+          "veteran": "DDDDLDDWLDDDDDDDDDDDDDDDLWDDDDDD",
+          "external-516101": "DDDDDLDDDLDWDDDWWLDLDDDDDDDDDDDW"
+        },
+        "fixed": {
+          "reference": "WWWWWWDDWDWDLWDWWLDWDDDDDWWWWDWW",
+          "veteran": "LLDLLDDDLWLDDWDLLDLDDWWDLLDDDLDD",
+          "external-516101": "WWWDLWDDDLDWWDDWWWLWLWDDDWLDDWWW"
+        }
+      }
+    },
+    "workshop-v2-1100117": {
+      "731101": {
+        "initial": {
+          "reference": "LDDDDDDLDDDLWLDDDWDDDLDLDDDWLLDD",
+          "veteran": "LDLDLDDLLLDLLLLLLLLLDLLDLLLDLWLD",
+          "external-516101": "LDDDDDDLDDDDDLLLDDDDLDDLDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DWWWDWWWWDDDDLWWLWDWDDDDDWWWDWDW",
+          "veteran": "WLDDDDLDDDDDLDLDDDDLDDLDDDDDLDDD",
+          "external-516101": "DDDDDWDDWDWLWLDWDDDWDDWDWWDDDDDD"
+        },
+        "fixed": {
+          "reference": "LWDDLWLWWWWDDWWDWDWDWDWWWWWWLWWW",
+          "veteran": "LDDDLDDDDDWDLLWWDDDLDDDDLDDLLLDD",
+          "external-516101": "DWDDLWDDWDWDWLWWDWWWDDWWLDDWDWDD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDDDDDDLDDLWDDDDDDDDDLDDDLDDD",
+          "veteran": "LDLLDDDDLLWDLLLLLDLLLLLDLLDLLDDL",
+          "external-516101": "LLLDDDDDDWDDDDLLDDDDLDLLDLDDLDDD"
+        },
+        "selfplay": {
+          "reference": "LDWDWDDDDDDWDDDWDDDDDDDDDDWDDDDD",
+          "veteran": "DDDLLDDDDDDDLWLDDDDLDDWDLWDDLDDL",
+          "external-516101": "DDDWLDDDDDDWDDDWWDDDWDWDWDWDDDDD"
+        },
+        "fixed": {
+          "reference": "WWDWWWLWWWWDWLWWWDDLDWDWWWWWWLWW",
+          "veteran": "LLLDDWDDDDDDWLDWDLWDWDDDWWWLLWLD",
+          "external-516101": "LWWWDWDDWWWWWLWLDDWWDLWWDLLDDWWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LDLDLDDDDDLDWLDDDDDDDLDLDDDWLLDD",
+          "veteran": "LLLLDDDDLLLDLLLDLDLLDDLLLLDLLDDD",
+          "external-516101": "LDDDDDDLDDDDDDLLDDDDLDLLDLLWDDDD"
+        },
+        "selfplay": {
+          "reference": "DWDDDDDWDDDWDWDDDWWDDWDWWDWDDWDD",
+          "veteran": "DDDLDDLDDDDDDLDDDDDDDDDDDLDDDDDD",
+          "external-516101": "WDWDDWDDDDDDWDDDDWDDDDDWDWDLDDDW"
+        },
+        "fixed": {
+          "reference": "LLWWDDDDWWLDDWLWDWWWDWDWWLWWWWLW",
+          "veteran": "LLDDDDDDDDLDWWLWDLWDLWLDDLDDDWLL",
+          "external-516101": "WLDWDLWWWWWWLLWLDDLWWDLWDDWDDDDD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DLDDDDLDDDLDDLDDLDDDWLWDDDDDDDDD",
+          "veteran": "LDLLLDLDDLLDLLLDLDLLLLLLLDLLLDLD",
+          "external-516101": "LLLDLDDDDDDDWLLDDDLDLDLDDDLDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDDDWWDWWDWDDLDWDWDWDLWWDLWWLWDD",
+          "veteran": "LLDDDDDDDDDDDDLWDDDDDDDDDDWDLWLD",
+          "external-516101": "WWWDDDDDDDDDWDWDDWDDWLWWDWDDDWDD"
+        },
+        "fixed": {
+          "reference": "DLLDWWDWWDWWWWWWDWDLDWWDWLWWWWDW",
+          "veteran": "LLDDLWDDDDDDDDDWWDDDLDDWLWDLDDDD",
+          "external-516101": "WWWWDWDLWWWDWDWWDWWWWLWWDDWDDDDD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDLDDLDLDDDDWLDDLDWDDDDLDLLDLLDD",
+          "veteran": "LDLDDDLDLLDDLLLWDLLLLLLLLDLLLLDL",
+          "external-516101": "LLLDDDDDLLDDDLLLDDDLLDLDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WDWDDWDDDDWDWDLDDDWDDWWDDWWWWWWD",
+          "veteran": "DDDDDDDWDLDWWLLDDLDDDDDDDDDDLLDD",
+          "external-516101": "DWDDLWDWDDDLDDDWWWDLDLWWWLWDWLDD"
+        },
+        "fixed": {
+          "reference": "LWWLDWDWWWWDWDWWWWLWDWWDWDWWDDDD",
+          "veteran": "LLDWDDLWDDLDLLLWDLDDLDLWDWLDDDWL",
+          "external-516101": "LWDWDDDLWLWDWLWWWDDWDDDWLWWDDWDW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDDDDDDDDLDWLDWDDDDDLDLDDDDDLDD",
+          "veteran": "LDLDDDDDDLLDLLLDDLDLLLLLLLLDLLLL",
+          "external-516101": "LLLDDDDLDDDDDDLDDDDDLDLLDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WWDDWDDDDDWDDLLLLDDDDDWDDDDDLWDW",
+          "veteran": "LDDDLDLDWDLDLLLLDDLLDLWLLDDDDLDD",
+          "external-516101": "DDDDDDDDDDDDDDDLDDDDDDDDDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWDWLWWWWWWWLLWWWWWDWWLWWDWWWWWD",
+          "veteran": "LLDDDDLDWLLWDLLWLLLDLDDWLLLLDLDL",
+          "external-516101": "WDDWDLDLDWLDWLWWWWWWDDWDWWWWDWWW"
+        }
+      }
+    },
+    "workshop-v2-1100118": {
+      "731101": {
+        "initial": {
+          "reference": "DWDDWDDWDDDDDDDLDLLDLLDDDDDDLDDW",
+          "veteran": "DLDDLLLLLDLLDDLDDLLLLLLLLLLLLDDL",
+          "external-516101": "DLDDLLWDLDDDDDDDDDDDLLDDDDLDLDDD"
+        },
+        "selfplay": {
+          "reference": "WWDWWWWWWWWWWDDDWDDDWDWWLDDWDWDW",
+          "veteran": "DDDDLLDDDLDDDDLDWDWDLLDLDDWDDWLD",
+          "external-516101": "DDWWDWDDWDDWDDDWDWWDWWWWWDWDDWDD"
+        },
+        "fixed": {
+          "reference": "WWWLWDWWWWLLDDWWLDWDDWWWDWWLWWDW",
+          "veteran": "DDDWLWDLDDWDDDDDLLDDDWDDDDDWDLLD",
+          "external-516101": "DDWDWWDDWWWDWWWWWDDWWWWLWWWDDWDW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDWDDDDDLDDDDDLLLDDLDDWDDLLLDD",
+          "veteran": "DDDDLLLLLLLLDDLDDLDDLLLLDLLLLLLL",
+          "external-516101": "LDDDLDLLLDDDDDDLLDDDDDDDDLDDDDDD"
+        },
+        "selfplay": {
+          "reference": "DDDDLWDDWDWWDDDWDDDDDWDWDDWDDWDW",
+          "veteran": "DLDDDDDDDDDDDDDDDDDDLLDDDLWWLDLD",
+          "external-516101": "DDDDWDDDDDDWWWDDWDDDDWDWLDDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWWDWWWWWDLDDWWWWWWDLWWDWWLWDWWD",
+          "veteran": "DLDDWLLDDDLDDDDDDDDDLWLDWLWWLWWD",
+          "external-516101": "LLDDWWWWWWWWWWDWWWLWWLWWWWWDLWDW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LWDDLWLDDDDDDDDDLLLDLLLDWDDLLLDL",
+          "veteran": "DLDDLLLLLLLLDDLDDLLDLLLLDLLLLLLL",
+          "external-516101": "DLDDLWDLDLDDDDDLLDDDDDDDDDDDDDDD"
+        },
+        "selfplay": {
+          "reference": "WWDDWWDDDDDDDDDWDDDWDLWDDLWWDDDD",
+          "veteran": "DWDLWLDDDDDLDDDDLLWLDDDDDLDDDDDD",
+          "external-516101": "WDDDWDDWDDDDLDWWWLDDWWDDWDDLDWDD"
+        },
+        "fixed": {
+          "reference": "WLWWWWWDWWWWDWLWWWDDWWWLWWLWDWWW",
+          "veteran": "DWDDWLLDWDLLDDLDWDDDLWDDDLWWWWDD",
+          "external-516101": "LWDWLDDWLDWWDDWWWWWWWWWWDWDWWWWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDWLLWDDDLDDDDDDLLLDLLDDLDDDLLDL",
+          "veteran": "DDDDLLLLLLLLLDLDLLDDLLLLLLLLLLDL",
+          "external-516101": "LDDDLWLLDDDDDDDLLDDDDDDDDDWDLDDD"
+        },
+        "selfplay": {
+          "reference": "DWDWWLWWDWDDDLWDWDWWWLWDDWDWDWDW",
+          "veteran": "DWDDDLDDDDDDDDDDDLDDLLLDDDDDDDDD",
+          "external-516101": "WDWDDDWDWWDLDDWWDDDWWLDDDWDDDWDW"
+        },
+        "fixed": {
+          "reference": "WWDWWWWWWWWWWWWWWWDDLLDWWWLWDWLW",
+          "veteran": "DLDLWWLWDLDDLWDDWDDDLLDLDLWLDWWD",
+          "external-516101": "DWDDWDWWWWWWWWWWWWDWWLWWDWDWDWWW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDWWLDLDDDLDDDDDLDLLLDDDDDLLDD",
+          "veteran": "DLDDLLLLLLLLDDLLWLDDLLLLDLLLLLLL",
+          "external-516101": "DDDDLWDLLWDDDDDLDDDDDLDDDDDDDDDL"
+        },
+        "selfplay": {
+          "reference": "WWDDWWDWDDDDLWDWDDDDWWWWWDWWDDWW",
+          "veteran": "WDWDWWWDDWDDLDDWDDDDWLDDDLDDDDLD",
+          "external-516101": "DDWDWWDDDWWWWDWWDWDDWWDDDDWWDWLD"
+        },
+        "fixed": {
+          "reference": "WWWDWWWWDDDWDWDWDDWDLWWWWWDWDWDW",
+          "veteran": "DLDDDLLDDDLDDDDDWDDDLDDDDDWWDWDD",
+          "external-516101": "DWWWWWWWLDWDDDWWDLDWWWWWWDWWWWDW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "LDDDLWLDDLDLDDDDDLLDDLDDLDDDLLDL",
+          "veteran": "DDDDLLLLLLLLDDLDDLLDLLLLDLLLLLDL",
+          "external-516101": "DDDDLDDLLLDDDDDLDDDDDDDDDDDWDDDD"
+        },
+        "selfplay": {
+          "reference": "DLLDWWDDDWDDDDDWDDDDDLDLDDDWDDDD",
+          "veteran": "LLDDWWLDLLDDWDLDDLLDLLLDLLWDDDWD",
+          "external-516101": "DDDDLDDDDDDDDLDDDDDDDDDDDLDDDLDD"
+        },
+        "fixed": {
+          "reference": "WWDWWWWWWWWDDWDWWWDDWLWWWWLWWWDW",
+          "veteran": "DDDDWWLDDDDDDDLDWDDLLLDDDLWLDWWD",
+          "external-516101": "LWDDWWWWLWWWLDWWWWDWWLWWWWWWWWWW"
+        }
+      }
+    },
+    "workshop-v2-1100119": {
+      "731101": {
+        "initial": {
+          "reference": "DLDDDDDDDDDDDLDDDLLLDLDDLLLDLLLL",
+          "veteran": "DLDLLDDLDDLLLDDDLLLLLDDLLDLDLLDL",
+          "external-516101": "DDDDDDDDDDDDDLDDLDLDLLDDLDDDDDDL"
+        },
+        "selfplay": {
+          "reference": "DDWWWWDDWLDDWDDDDWDDDWDWWWDWDDWD",
+          "veteran": "DDDLDDDWWDDWWDDDWLLDDLDDWLDDDWDD",
+          "external-516101": "DDWDDDWDDDDWWWDDWWLDDDDDWDWDWDWD"
+        },
+        "fixed": {
+          "reference": "DDDWDWDDWDWWWWDDLWWWWDDDWWLWLWLD",
+          "veteran": "WDDDDLLLDLLDWLDDWLLWDDWLDLDDLWLL",
+          "external-516101": "WDWDWWLLDDLWDLDDLWLWDDWWWWDWLWWL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDLDDLDDLDWDDLDDDDDDDLLLDLDLL",
+          "veteran": "DLDLDLLLDDLDDDDDLLLLLLDLDLLDLDDL",
+          "external-516101": "LDLDDDDLLDDDLLDDLDLDDLDDDDDLDDDL"
+        },
+        "selfplay": {
+          "reference": "DDWDDDDWDDDWWDDDWWWDDWDDDWWDDWLD",
+          "veteran": "DDDDDDLDDDDWDDDDLWLDDLDDLLLDWLLL",
+          "external-516101": "DDWDDDDWDDLWWDDDWDLDDDDDDDDDDDDW"
+        },
+        "fixed": {
+          "reference": "DWLWWDWWWWLDWWDDDWWWDDWDDLDWWWLW",
+          "veteran": "DDDLWWLWDDLWDDDWWDLDDLLLLLDLWWLL",
+          "external-516101": "WDWLWWDDLDWWLDDWDWLWWWLWWWWDWWLD"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDWLDDDDDDLDDDLDLDLDDDLLLDLDLL",
+          "veteran": "DLDLLLLLDDDDDDDDDLLLLDDLLLDDLLLL",
+          "external-516101": "LDDDDDDLLDLDDDDDWDLLWLDDLDLLDDDD"
+        },
+        "selfplay": {
+          "reference": "DDWLDWDLWDDLDDDDDLWDDWDDWWDWDDDW",
+          "veteran": "DDDDDDLDWDLWDDWDLDDWDDDDDWDWLDLL",
+          "external-516101": "WDWDDDDDWDDWDDDDWDDDDDDWWWDDDDDW"
+        },
+        "fixed": {
+          "reference": "DDLLWWWWWLWWDDDDDWLWWWWWWLWWDWLW",
+          "veteran": "DDLDDDWDLDLLDDWLDWLDDDDDDLLDLLLD",
+          "external-516101": "WDLDWDWLLLDLLDDWWWLWDLWLWWDLWWLW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDDDDDDDDDDLLDDDDDLDDDDDDLLDLLLL",
+          "veteran": "LLDLLDLDDDLLLLDDLLLLLLDDLLLDLLDL",
+          "external-516101": "DDDDDDDLLDLDLLDDLLLDWLDDDDDLDLDL"
+        },
+        "selfplay": {
+          "reference": "DDWWWDDWWDDDWDDDDWDWDDDDWWLDWWDW",
+          "veteran": "DDDDDWWDWDDDWDWDDLLLDDWDWLDDDWDL",
+          "external-516101": "DDDWWDWDWDDWWWDDDDLWWDDDWDDDDDDW"
+        },
+        "fixed": {
+          "reference": "DDWDWWWWWDWWWDDDDWWWDWDDLWDWWLLW",
+          "veteran": "DDDLLDWWDLLDDDDDDLLDDDWLDWDWDDWD",
+          "external-516101": "DDWLDDDLDDDWWDWDLWLWWDWWDWDDWDLL"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDDWLDDWDLLDDDDDLLDDDDDLLWDDLLL",
+          "veteran": "DDDLDLDDDDLLLDDDDDLLDLDLLLLLLDDL",
+          "external-516101": "LDDDDLDLLDLDLDDDWLLDDDDDLDLDDDLL"
+        },
+        "selfplay": {
+          "reference": "DDWDWDDDDDDWWDDDDWDWDDDDLDWWDDWW",
+          "veteran": "DDDDLLDDDDDWDDDDWLDDDDDDLDDDLLWL",
+          "external-516101": "DDDDDLDDDDWWWDDDWWDDDDDDWDDWLWWW"
+        },
+        "fixed": {
+          "reference": "WDLDWDWWDWWWDDDDWWWDWDWWLWWWWDLW",
+          "veteran": "DDDWDDDWDDLDDDDDLLLLDDWDLLLWWDLW",
+          "external-516101": "DDDWWWWDDDDWLDDWWWLWWWWDWWWWWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDWWDDDDLLLDDDLLLLLDDDLLLDLLLL",
+          "veteran": "DLDLDLDLDDDLDDDDLLLLLLDLLLLDLDDL",
+          "external-516101": "LDLDDDDLLDLDDLDDLLLDDLDDDDDLDDDL"
+        },
+        "selfplay": {
+          "reference": "DLWDDDDDDLLDDWDDLDDDWDDDLDWDDDLD",
+          "veteran": "LDLDLDDDWLDDLDDDDLDLDDDLDLLDLDLL",
+          "external-516101": "DDDWDDDDDDDLDDDDDLDDDDDDDDDWLDDW"
+        },
+        "fixed": {
+          "reference": "WWWLDWLLLWWWLLWDLWDWLDWWWLDWWLWL",
+          "veteran": "DDDDDWWDDDLWDWDDWLLLDDWLDLLWLLWD",
+          "external-516101": "DDWWDLWWDDDLDLDWLWLWDDWWWWWWWLWL"
+        }
+      }
+    },
+    "workshop-v2-1100120": {
+      "731101": {
+        "initial": {
+          "reference": "DDLLDLDDLLLDDDDDDDDDDLDDDDLDDLDD",
+          "veteran": "LDDLLDLDLLLLDLLDLDDDDLDDLDLDLLDD",
+          "external-516101": "LDDDDWDDLDDWDDDDDDDDLDDDDLDDDDLD"
+        },
+        "selfplay": {
+          "reference": "DDDWDDDDDWDWWDWWDDWDWDDDDDDWDDDD",
+          "veteran": "DDDLDDDDDWDDDLDDDDLWDDDDDDDLLDDL",
+          "external-516101": "DDDDDLDDDDDWDWDDDDDDWDDDDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "DWDWWLDWLWDWWDLWWDLDLLWWWWDWLWDD",
+          "veteran": "DDLDWLLLDDDDLLDDDDDLDDDDDDDDLLDD",
+          "external-516101": "WDDWWWDWDWWLLWDLWWDWWWDWDDWWWWWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDLLDLDDDLDDDDDDDDDDDDDDDDLDDLDL",
+          "veteran": "LDLDLDDDLLLDDDLDLLDDDLDDLLLDLLDD",
+          "external-516101": "DDDWLDDDDDDWDDDDDLDDDDDDDDLLDDLD"
+        },
+        "selfplay": {
+          "reference": "DDDDDDWWDWDDDDWWDDDDDDDWDDDWDDDD",
+          "veteran": "DDLDDDDDDWDDDDDDDDDLDDDDDDDDWDDD",
+          "external-516101": "DDWDDDDDDDDWDWDDDDDWWDWDDDWDDDDD"
+        },
+        "fixed": {
+          "reference": "DWLWWWWWWDDLDDWWDDDWWWWDWDLWWDDW",
+          "veteran": "DDLWDLDLWDDDLDLWDLDLDDDDLDDDDLDL",
+          "external-516101": "DWWLWWWWWDLDWWWWWWLDWWDWLWWWDWWW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDLLDLDDDLDDDDDLDDDDDLDDDDLDDLDL",
+          "veteran": "LDDDLDDDDLLLLDLDLLDLDLDDLLLDLLDD",
+          "external-516101": "DDDDLDLDDLDLDDDDDDDDLDWDDLLLDLLD"
+        },
+        "selfplay": {
+          "reference": "DWWLWDDDDWDWDDLWDDDDWDDDDDDDDDDL",
+          "veteran": "DDLDDDDDDDDDDDDDDDWLLDDDDDWLDDDD",
+          "external-516101": "DDDDDDDDDDDLDWDDDDDWWDWDDDDDDDDD"
+        },
+        "fixed": {
+          "reference": "DDWDWWWWWDLWWWWLDDDWLWDDWDDWWDWW",
+          "veteran": "LDLWLDDDDLDDLDDDDWDLLDDDLLDDLDLL",
+          "external-516101": "DDLWWWWWWWWDWWWWDWLWDWDLWDDLLWWD"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DLLLLLDDDLLDDDDLDDDLDDDDLDLDDLDL",
+          "veteran": "LDLDLDDDLLWDDDLDLDDDDLDDLLLDLDDD",
+          "external-516101": "DDDDLDDDLDDDDDDDDDDDDDDDDDLLDDLD"
+        },
+        "selfplay": {
+          "reference": "WDDWWDDDDWDDDDDDDDDDWDDDWWWWWWDD",
+          "veteran": "DLDLDDDDWLDDDDDDDDWWDDDDDDDDLDDD",
+          "external-516101": "DDDWWWDDWDWWDWWWDDDDDWDDDDWDDWDD"
+        },
+        "fixed": {
+          "reference": "WLWWWDWWDLDWDDWWDLWWWWDWWLDWWDWW",
+          "veteran": "DDDWLDDLDDDLLDDDDDDWWDDDDLDDDLDL",
+          "external-516101": "WDLWWWWWWDLWWWWWWLDWWWDWLWWLDWDW"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDLLLDDDLLDWWDLLDLDDDDDDWDLDDLDD",
+          "veteran": "LLDLLDDDLDLLDLLDLDDLDLLDLLLDLLDL",
+          "external-516101": "DLDDLWDDDDLLDDDLDWDDDDDDDLLDDDLD"
+        },
+        "selfplay": {
+          "reference": "WDDDDWDWDWDDDDLWDLDDDDDDDDDWWWDD",
+          "veteran": "DDDWDDDDDDLDDDLDDDDLDWDDDDDDWDDD",
+          "external-516101": "DDLWWWDDDDDWDWDWWWDDDWDWDDDDDWDD"
+        },
+        "fixed": {
+          "reference": "DDWWWDWWWWDWDDDDLDDWDWDWDDWWDWDD",
+          "veteran": "DWLDDLDDDLDDDDLDDDDDDDLDDLDDDLLL",
+          "external-516101": "WWWWWLDWWWWDWDWWWWLWWDDLWDDLDDWD"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDLLLDDDDLDDDDDLDDDDDLDDDDLDDDDL",
+          "veteran": "LLLDLDDDDLLLDDLDLLDDDLLDLLLDLLDD",
+          "external-516101": "DDDDLWDDLDDLDDDDDDDWDDWDDLLDDDLD"
+        },
+        "selfplay": {
+          "reference": "DLWLLWDDDDDDDDLLDDDDLLLDDDDWWWLL",
+          "veteran": "DDLLLLDDDDDDDDDDDDLLLLDDDLDDLDDD",
+          "external-516101": "DLDWDWDDDDDDDDDLDDDDDDDDLDDDDDLD"
+        },
+        "fixed": {
+          "reference": "DDWWDLDDWLWWLDWWLLDWDWLDDWDWDWWD",
+          "veteran": "DDLWLDDDDLLLDLDLDDDLDDDDDLDDLWDW",
+          "external-516101": "DDLWWWWLWWWWLWWWDLDWDLDDWDLLLDWD"
+        }
+      }
+    },
+    "workshop-v2-1100121": {
+      "731101": {
+        "initial": {
+          "reference": "DDDDDLLDDDDLLWDDDDLWDDDDDDLDLDDD",
+          "veteran": "DDDLDDDLLLDLWDLDLLLLLLLDDLLLDLLL",
+          "external-516101": "DDDDDDDDDDDDLLDDDDLLDWDLDLDDWDLD"
+        },
+        "selfplay": {
+          "reference": "WDWDLDWLDWDLDWWDLDDLWWDDDDDLWWDW",
+          "veteran": "DDDDDDWDWDDDWDDDDLLDLDDLDDDWDWDD",
+          "external-516101": "DWWWDDDWWDDDDWLWWDWWWDDDDDWWWDDW"
+        },
+        "fixed": {
+          "reference": "DDLWLDDWWDLWWWWDWWLLWWWWLDDWWWWW",
+          "veteran": "WDDLDDLLLDLLDWDDDDLDWLDDLDDDLDWL",
+          "external-516101": "WWDWDDWWWDWLLLLWWDWLLWLWWWWDWLWW"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DDDDDLLDDDWDLWLDDLLLDDDDLDLDDLLD",
+          "veteran": "LDLDDLDLLLLLWDDDLDLLDDLDLLLDLLLL",
+          "external-516101": "DDDLDDLDDDDDWWDDDDLDDDLLDLDLWDLL"
+        },
+        "selfplay": {
+          "reference": "WDDWLDDDDWDWWWDWDDDWWDWDDDDDWDDL",
+          "veteran": "LDDDDDWDDDWDDDLDDDLWDWDDDDDLDWDW",
+          "external-516101": "DDDDDDDDDWDDDDDWDDDWWLLWDDWDWWDD"
+        },
+        "fixed": {
+          "reference": "WWDDWDLDWWWWLDWWLDLLWWLWWDDWWWDW",
+          "veteran": "DDLWDDLDDWDLLWDDWLWLLLDDLDDWLLLL",
+          "external-516101": "DWWWWDWWDWWWWWLDWWWWWWLWLWWWWWLW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DDDDDDLLDDDDLWDDDDWWDDLDLDLDDDLL",
+          "veteran": "DDDLDLDLLLLLWDLDLLLLLLLDDLLDLLLL",
+          "external-516101": "DDDDDDLLLDDDWLLDDDLDDDDLDLDDLDLL"
+        },
+        "selfplay": {
+          "reference": "DWWDDWDDDWDDWLDWWWWDWWDDWDDDWWDL",
+          "veteran": "DDDDDDDWDDDDDDLWLWLWDDWDDWDWLDDD",
+          "external-516101": "DDWDDDDDDWDDDWWLWWDWDDDDDDWWDWDD"
+        },
+        "fixed": {
+          "reference": "WWWWLWWWWWLWWLDLWWLWWWWWWDLDWWWW",
+          "veteran": "DDWDDDDLDLDLDWWDDDDLWDLDDDDDLWDW",
+          "external-516101": "DWWDLDWWWWDLDWWDWDWWLWDWDWWDWLWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDLDDWLLDDDDLWDWLLDWDDDLLDLDDDLD",
+          "veteran": "DDLLDDDLDWLLWLLLLDLLLLLDDLLDLLLL",
+          "external-516101": "DLDDDDLDDDDDWLLDDDLDLDDLDDDDDLLL"
+        },
+        "selfplay": {
+          "reference": "WDWDDWWWDWDDDDWDWDDWDWWWDDDDWDWD",
+          "veteran": "DDDDDDWDDLDDDDLDDDLWDDDLLDDDDDWL",
+          "external-516101": "DDWWDDDDWDLDDWDDWDWWWWWDDDDWWDDL"
+        },
+        "fixed": {
+          "reference": "DWWLDWDDDDWWWWDWWWLLWWWWWDLDWLWW",
+          "veteran": "WLDDDDDDWLDDWDDDDDLLLLLDLLDLLWDL",
+          "external-516101": "WWWWWDDWWLWWLLDWWWWWLWWWDWWDWWWD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DDDLDDLDDDLLLWDDDLLWDDLDLDLDLDDL",
+          "veteran": "DDLLDDDLLDDDWLLLLDLLLLLDDLLLLLDL",
+          "external-516101": "DDWDDDDDLDLDLDDDDDLLDLDLLLDDLLLL"
+        },
+        "selfplay": {
+          "reference": "DDDWDWDDDDWDWWDDDWDWWDWWDDWDWDWW",
+          "veteran": "DDDDDWDDDDLDLDDDLLDWDDDDDDDWDDDL",
+          "external-516101": "DWWWDDDWDDDDDDDDWWWWDLLDDDWDWWDL"
+        },
+        "fixed": {
+          "reference": "WWWDDWLWWWLDWWLWWWDWWWWWWWWDWDWW",
+          "veteran": "DLLDDDLDDDDLDWLDLLLDDLWDLDWLDLLL",
+          "external-516101": "WWWDDDWWLWDWWLLLWDWWWLLWDWWDLLWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDDDLDDLLDLWDDLLDWDDLDDLLDDLLL",
+          "veteran": "DDLDDLLLLDDLWLLDLDLLLLLLDLLLLLDL",
+          "external-516101": "LLLDDDLDDDLLWDDDDDLDDDDLDLDDLLLD"
+        },
+        "selfplay": {
+          "reference": "WWDWDDDLDDWDDWDDDDDWDDWDDDDLLDWW",
+          "veteran": "DDDLDDDLDLDLDDLDDDLLWLDDDDDDLDDL",
+          "external-516101": "WDWDDWDLWLLDDWLDDLDWDDDWDDDDLDDL"
+        },
+        "fixed": {
+          "reference": "WWWDLWWDWWLWWWDWWWLLLWWWLWDDDWWW",
+          "veteran": "DDWLLLLLWLDLLLDDDLLWWLWDLLDDWDLL",
+          "external-516101": "LDWWDDWWWDDDWWLDDLWWLWWWDWDDWWWD"
+        }
+      }
+    },
+    "workshop-v2-1100122": {
+      "731101": {
+        "initial": {
+          "reference": "DWLDDDDDDDLLDDDDDLDLDDDLLWLLLLLD",
+          "veteran": "DLLDDLDDDDLDLLLDLLDLDDDDDDLLLLDL",
+          "external-516101": "DLWDDDDDDDDDDLDDDWLDDDWDDDDDDLLD"
+        },
+        "selfplay": {
+          "reference": "DDDWDLDDWDDDWDWWDWWDDWDDDWWDDDWD",
+          "veteran": "DDDDDDDLDDDDDDDLLDDDDDDDDDDDDDLD",
+          "external-516101": "DWWWLDDDDDDDWWWDWDDDDDWDDDWDWDDD"
+        },
+        "fixed": {
+          "reference": "WWWWDDDWWWDWDDWDWWWDWDWDLDWDWWWD",
+          "veteran": "DDDDDDLDLLDWDDLLDDDLDLDLDDWLDLWD",
+          "external-516101": "WLWDDWWDWWLLLLLWLWWDDDDWLDLWWWDD"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "DLLDDWDDDDDLLDDWDLDDLLDDDDLLDLLD",
+          "veteran": "LLLLDLDDDLDLLDLDLDLLDDDLDDLLDLDD",
+          "external-516101": "DLLDDDLDDDDDDLDDDDDDDDDDDDDDLLDD"
+        },
+        "selfplay": {
+          "reference": "DDDDWDDWDWDWWDDDWWDDDDDDDWDWLWWD",
+          "veteran": "DDDDDWDLDDDDWDWDDDDDDWWDDWLDWDWD",
+          "external-516101": "DDDDWDDDDDWDDLDWDDDDDDWDDDWDDDDD"
+        },
+        "fixed": {
+          "reference": "WDWDDDDDWWWLWDWWWWDLWLWWLLWWWWWD",
+          "veteran": "LDLLDDLDDDLDWLLDDDWDLDDDWLDLLLLL",
+          "external-516101": "WWWWDWWWWDDWLLDWLLDWDWDDWDLWWWDW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "DLLDDLDDDDDLLDDLDLDLLDDDDDLLDLLD",
+          "veteran": "DLLLDLDLDLLLLDLLLDDLDDDDDDLLDLDD",
+          "external-516101": "WLLLDDDDDDDDDLDDDDDDDDWDDDDLLDDD"
+        },
+        "selfplay": {
+          "reference": "DWLWDWDDDDWWDDWDDDWWDDDWDDDWWWDD",
+          "veteran": "DDDDDDDDDDDDWDDDDDDDDDDDDDDWDLDD",
+          "external-516101": "DDDDDDWDDDDDWWWWDWDDDDDWDDWDWDDD"
+        },
+        "fixed": {
+          "reference": "WLWWDWWLDLWWLWWLDWDWDDWDLDWLWLLW",
+          "veteran": "WLDWDDLDLDLDLDDLLWDDDDDDWLDLDDDD",
+          "external-516101": "DDWLWDWLDWLLLWLDLWDDLWDDLWWLWLLW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "DDLDDDDDDDDLLWDLDLDDDDDDDDLDDLLD",
+          "veteran": "DLDDDLDDDLLDLDLLLDDLDDDDDDLDDLLD",
+          "external-516101": "DDDDDDLDLDDDDLDDDDDDDDDDDDDDLWDD"
+        },
+        "selfplay": {
+          "reference": "WDWDDDDWDWDDDWWWDDDWLDWDWDWDDWDD",
+          "veteran": "DWDDDDDDDDDLWDDWDDWDDDDDDLWDDDDL",
+          "external-516101": "DDWDDDWDDDDDWDDWWDDDDDWDDDWDDWDD"
+        },
+        "fixed": {
+          "reference": "DLDWDWWLDWWDWWLWDWWLDDWLDDWWWWDD",
+          "veteran": "LLDDDDDLDDLDLLLDDWDDLLDDWLDDLLLL",
+          "external-516101": "WWDLWDWWDWWLLWLDLWDWDWWWWDWWWDLD"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "DLDDDLDLDDLDDWDDLLDDLDDDDWDLLLDD",
+          "veteran": "DLDLDLDLDLLDLDLLDLDLDDDDDLLDDLLD",
+          "external-516101": "LLDLDDDDDDLLDLDDDDDDDDDDDDDDLLDD"
+        },
+        "selfplay": {
+          "reference": "LWDWDDDWDDWDWDWDDWWDWDDDDWWDWDWD",
+          "veteran": "DDDDDDDLDDDDDDDLDDDDDDDDDDDDDDDL",
+          "external-516101": "DDWWDDWDDDDDDDDDDDWLDDDDDWWDWDDW"
+        },
+        "fixed": {
+          "reference": "WWDDDWWWWWDWDWWDWWWDWDDWLDWWDDWW",
+          "veteran": "DDLLDDLDDDLWWLDLLLDDDLDLDLWLDWDL",
+          "external-516101": "LDLDLWWDWWDLLDLWLWDWLWWDDDWWWWWW"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DLLLDDDDDDLDLWLDDLDDLDDDDDDLDLLD",
+          "veteran": "DLDLDLDDDLLLLDLLLDDLDDDDDDLLWLLD",
+          "external-516101": "DLDLDDDDDDLDDLDDDDDDDDDDLDDDLLDD"
+        },
+        "selfplay": {
+          "reference": "DDDLDDDDDDDWDDWDDDDDDDDDDWDWLWDD",
+          "veteran": "DDDDDDDDLDDWLWDDDDWDDLDDLDDDWLDD",
+          "external-516101": "DDDDDDDLDDDDWDWWDDDWDDDDDDDDWWDD"
+        },
+        "fixed": {
+          "reference": "WWWWDWWLWDDWWWLLLWDLDDLDDDWLWDWD",
+          "veteran": "LDDDDDDDLWLWLLDLLDDLDWDDWLDLDLDL",
+          "external-516101": "DDWDWWWDDLWWDWLWLLDWWDDLDDWDWDDD"
+        }
+      }
+    },
+    "workshop-v2-1100123": {
+      "731101": {
+        "initial": {
+          "reference": "DDDLDDWDDLDLDDLDDDDLWLDDLDLDDWLD",
+          "veteran": "LDLDLDLLLLLLDDLLLLDLDDLLLDLLDDLL",
+          "external-516101": "DLDDDDLLLDDDDDLDDDWLDDDDLDDLDDLL"
+        },
+        "selfplay": {
+          "reference": "DLDDDWDWWWLDWDWWDDDLWWDDWDDWWDDW",
+          "veteran": "DDDDDDDWDDWDDDDDDDWLLDWDLDWDDDLD",
+          "external-516101": "WDDDDWWDDWWDDDDDDDWDDDDDDWWDDWWD"
+        },
+        "fixed": {
+          "reference": "WWDWWWWWLWDDWWWWWLWDDDLWWDWDWWLL",
+          "veteran": "WLDLLDDLDDDDLDLWDWLLLDLDDDLLLDLW",
+          "external-516101": "WWWWWWDWWLWLWDWWLLWDDWDLLLWDWWWL"
+        }
+      },
+      "731103": {
+        "initial": {
+          "reference": "LDDLDDLDDLDLDWLDLDLDDDLDDLLDDLLW",
+          "veteran": "DLDDLDDLLLLDDDLLLLDLDDDDDDLLDDDL",
+          "external-516101": "DDDDDDDLLDDLDDLDDDDDLDDDDLWLDDDD"
+        },
+        "selfplay": {
+          "reference": "DWDDLWWDDWDDDDWWWWLWDDLWLDDDWDLW",
+          "veteran": "DDWDDDDDDDDDDDWDLWWDDDDDDDLLDDLD",
+          "external-516101": "DWDWWDDDDDDWDDWDDDDDDWWWDDWWWDDW"
+        },
+        "fixed": {
+          "reference": "WDDLWWWWDWWWDWWWDWWWDWLWWWWLWWWL",
+          "veteran": "DLDWDDLLLLDLDDDLLLLLDLLWLLDDDDDW",
+          "external-516101": "WWDDWWWLDDLLWDWWDLWWWDWWWDWWWWDW"
+        }
+      },
+      "731107": {
+        "initial": {
+          "reference": "LDDLLDDDDLDLDWDLDDDLDDDDLDLDDDLW",
+          "veteran": "LLDDLDDLLLLLDLLLLLLLDDLDLDLLDDDL",
+          "external-516101": "DDDDWDDLDDDLDDLDDLLDDDLDDLDLWLLD"
+        },
+        "selfplay": {
+          "reference": "DWDDDWWDWWWDWDWWDLWWDDLWDDWDWDDW",
+          "veteran": "DWDDDDWWDDDDDDLDLDDDWDDLDDDLDDLD",
+          "external-516101": "DWDWDDDDWWWDDLWDWDDWWWDDWWDWDDDW"
+        },
+        "fixed": {
+          "reference": "DDDWLWWDDDWWLWWLLDLWDLWLLWWDWWLW",
+          "veteran": "DDLDDDDLDDLLDDLWLDLDDLDDLDLWDLLL",
+          "external-516101": "WWDDWWDWDWWLDWWWWDWWWWWWWDDWWDWW"
+        }
+      },
+      "731109": {
+        "initial": {
+          "reference": "LDDDLDDLDLDLDLDDDDDLDDLDLDLDDDLW",
+          "veteran": "LDDLLWDLLLLLDLLLLLDLDDDDDDLLDDDL",
+          "external-516101": "DDDWDDDLLDDLDDLDDDLDDDDDDLDLDLDD"
+        },
+        "selfplay": {
+          "reference": "WWDWWWLDWWWDWDWDDDWWWDLDDWLDWDDL",
+          "veteran": "DDDDDLDWLDDDDDDDDLWDWDWDLDDDDDLD",
+          "external-516101": "WWDDWWWDDDWDDDDWDLWDDWDDLWWWDWWL"
+        },
+        "fixed": {
+          "reference": "LDWWLWWDWWWDWWWWDLWWWDDDDWDLWWWW",
+          "veteran": "LDDWLDLWLLDLDDLLLWWLWLLLDDLLLLLW",
+          "external-516101": "WWLDWDDLDLWLWLWLLLWWWWDWLWWDLWDL"
+        }
+      },
+      "731113": {
+        "initial": {
+          "reference": "LDDDLDDLDLDLDDLLDDDLDLDDLDDDDWLW",
+          "veteran": "DDDDLDLLLLLLDDLLLLDLLDLDLDLLDDDL",
+          "external-516101": "LLDDDWDDDDLLDDLDDLLLLDLDDLLLLLDD"
+        },
+        "selfplay": {
+          "reference": "DDWDWWDDWWDWDDWWLDLDLDDDDDWDDDDW",
+          "veteran": "DDDDDWDDLDDLWDDDDDDDLWDDDDWWDDWW",
+          "external-516101": "WDDDDDDDDDDDWDDDWDDDWDDWWWDWDDDL"
+        },
+        "fixed": {
+          "reference": "WDDDWWWWWDWWDWWWWWWWWDDWWWLLWWWL",
+          "veteran": "DDLDLWDDDLDDWDLDLWLWLLWLDLWLDLLD",
+          "external-516101": "WDLWLDWWWDDWWWLLDWWLWWDDWLDLDWDL"
+        }
+      },
+      "731117": {
+        "initial": {
+          "reference": "DDDDLDDLWLDLDWLLDDDLDLDLDLLDDDLW",
+          "veteran": "DDDDLWDLLLLLLDLLLLLLDDLDDDLLDDDL",
+          "external-516101": "LDDWDDDDLDDLDDDDDLLDDDLDDDDLDWDD"
+        },
+        "selfplay": {
+          "reference": "DDDDDWWLLDDLDLDDDDDDLDLDDDWLWWWD",
+          "veteran": "DDDDLDDDDLDDDLDDDDLLDDLLLDDLWLDD",
+          "external-516101": "LDDDDDDDDDDDDDLDDDWDWLWLDWDDDDDD"
+        },
+        "fixed": {
+          "reference": "WWDWWWWDLWDLDWWWWWLDDLWLWDWDWWWL",
+          "veteran": "DLDWLDLLLWLLDLDLLLWDDLLLDDWLDLLD",
+          "external-516101": "WWWWWWDWDWWDDWWWWDWLDWLDWDWLLDWL"
+        }
+      }
+    }
+  }
+}

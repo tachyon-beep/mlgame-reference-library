@@ -1,0 +1,743 @@
+{
+  "test_layouts": [
+    3714415780,
+    3719066848,
+    3715794355,
+    3716656079,
+    3716512271,
+    3711973323,
+    3719390560,
+    3711497325,
+    3714769713,
+    3712850387,
+    3712264197,
+    3713945126,
+    3717577222,
+    3716059027,
+    3718521673,
+    3710516032
+  ],
+  "order": "layout, match seed, learner side 0/1",
+  "rows": [
+    {
+      "pair": 0,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddddddddddddddlllddddldlwlddddddddddlddddddddddddddlddwdlddlldddddddddddddddddwddddwlddddddddllddwwlddlwdldddddwdddldldlddddddddddllwdddwddldldlwllldddwldddwddddddddddwdddwldwddddddldddddddllddwdldlddlddddddlddddldddlwdwdddddddddddlldddddlddddddlddddddd",
+      "counts": {
+        "learner_decisions": 13553,
+        "forced_decisions": 570,
+        "discretionary_decisions": 12983,
+        "decisions_with_padding_masked_out": 13553,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 0,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddldddwddldlddddddwdldldldlllddddwlddldlddddllllddddldwdlldllldddddddddldddddllllddldwddddddddllldllllddldlllldwwdldlddddllllldldddllllllllddldlddldddddldwlldwdllddddldddddddllllddllwldwdldllwddddllllddddlddlllllddldddldllllddddddlddlddlddddddldddlddldll",
+      "counts": {
+        "learner_decisions": 11717,
+        "forced_decisions": 899,
+        "discretionary_decisions": 10818,
+        "decisions_with_padding_masked_out": 11717,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 0,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddddddddddlddddddlddddwwwwldddddddddddddddlldddddddddddldlldwddddddddddddwddddddddddddddddddddlldwwwdddddddwddlddwddwdddddddddlwdddldwdddddwddddllwlddwdwwldldwldwdwdwldddwwdddwddddldlddlddldwwwddddddddlddddddlddwddddldddddddlddddwdwwddddwdwdlddldlwddddww",
+      "counts": {
+        "learner_decisions": 12368,
+        "forced_decisions": 506,
+        "discretionary_decisions": 11862,
+        "decisions_with_padding_masked_out": 12368,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 0,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddldlwlddlddldlddlllwdwldldlldldldddllldlllldldldddwdllllldddddddllddllddddldddddddddddlldldddlldlddldllddddldddllldldlddllddddddddlllllddldllllddlddddlwdllddlldddddddddwllllddddlddlllddlldllwlddllwdllldlldlldddwdddwldllllllddddddllddddllwwddllldwlddddll",
+      "counts": {
+        "learner_decisions": 10647,
+        "forced_decisions": 780,
+        "discretionary_decisions": 9867,
+        "decisions_with_padding_masked_out": 10647,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "ddddllddddddddwwdddldddddddwlldddwdddddddddwdlwddddlddddwwdddddwddddddddddddddddddddddddddddddddlldddwwdddddddldddwlllddldddddwddddddwddddddddddddddddddddwdldddwddddddlldwddddddlddldddldddlddlwdddddldllddwdddddldddddldwdddwdldddddddwdddddddddddddddddddddld",
+      "counts": {
+        "learner_decisions": 12891,
+        "forced_decisions": 605,
+        "discretionary_decisions": 12286,
+        "decisions_with_padding_masked_out": 12891,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddllldlddldlldldddwldddlllldddlddwldlddllddlddddlldddddlllldlddlddddddlddwlddddlldddwdldddddddlllddddldlddwlldldlldwddlldllldlldldllllddlddwldlldlddddldddllllwdldldldlllldddlwldwdlldlldddddldddldddddllldllddddlddddldddlldldlllddddlddddlldlddlddddlldllddl",
+      "counts": {
+        "learner_decisions": 11286,
+        "forced_decisions": 837,
+        "discretionary_decisions": 10449,
+        "decisions_with_padding_masked_out": 11286,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddllwdddldllwddddlddddddwdldddlddddddddddddddldddlddddwdwldwwdddllddddddddddwddddddddddddddddddlddddddddddwddddddwdldwdddwdldddlldlwdldddddwddddddllddddwdddlddddddddddddwddddldddldddldwllddddlddddllldddldddddlddddwldwlddwdlddlddddwddddddddldddddddddddddw",
+      "counts": {
+        "learner_decisions": 12802,
+        "forced_decisions": 612,
+        "discretionary_decisions": 12190,
+        "decisions_with_padding_masked_out": 12802,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddldlllddldldldldllldlllldldwdddlwddddddlddllldllllddddldlwllldddddddlldlwlddddlddddddddddddddwllddldlwdlldlwlldllllddlldllldddlddlllldldldwddldddddlddddllddlddldddldddldldlddlldldlllldldddlldwdlddldlllddddddldldldddddldlldldlddddddlldddlldwdlldlllddddll",
+      "counts": {
+        "learner_decisions": 10955,
+        "forced_decisions": 864,
+        "discretionary_decisions": 10091,
+        "decisions_with_padding_masked_out": 10955,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddddddwddddwdddddwddddwddldddddldddddddddlldddddlddlddlwdddddddddddwddddddldddddddddddddddddwddddlldlddddwdddddlwdddddddddddddwlddddwdddddlddddldwlddldwlddddwdddddddddddddllldldldldllddddddwlddwdddldlddddddddldddddddddddddddlddwdlwlddddddldddddddlddldld",
+      "counts": {
+        "learner_decisions": 12827,
+        "forced_decisions": 610,
+        "discretionary_decisions": 12217,
+        "decisions_with_padding_masked_out": 12827,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "dlddldldlddldddldldldlllldldllddlldwddldldddlldllldddddlldllwldldddwdddlddddlddddlldddldddddldddllllwldddlldllllllldldlldddllddddllddlldlldldddlllldlllldddllllldldddddddlldldddldldldllllllddldddlwlddldlddldlddllldlddldddlldllddldlddlddldddddddddldwlldllddl",
+      "counts": {
+        "learner_decisions": 10774,
+        "forced_decisions": 821,
+        "discretionary_decisions": 9953,
+        "decisions_with_padding_masked_out": 10774,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddlldddddddlddldlldwddlwdwdlddddldddddddddlddlddlwddddlddddddlddddddddddddddddddddldddddddddddwlddldllddddddddddldddddwldldddddldddlldddddddddddlddlddldwlddlddwdddwddddddwdddddddldddlwddddddwdddddddddddddldddlddddddddddwdwdlddldddddddddldddddddlddlddldld",
+      "counts": {
+        "learner_decisions": 12983,
+        "forced_decisions": 563,
+        "discretionary_decisions": 12420,
+        "decisions_with_padding_masked_out": 12983,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddddlddddddllllldldlddddlddlllddlddddlldddlllllldldddddldldddlddlddddlllldllddddldddldddddlddddlddwlddldlddlddlldlddldldddddldldlldlddllddddldlddlwddldlddddlddddddddddldlddddwdllldlddldldlllllwdllllddddldlddlldllddlddlllllllddddldlddlldlddwdddldwlldlllll",
+      "counts": {
+        "learner_decisions": 11398,
+        "forced_decisions": 873,
+        "discretionary_decisions": 10525,
+        "decisions_with_padding_masked_out": 11398,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 3,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddlddddddddwddddldwddlwwdddddddlddddlddddlddlwddddddddwdlddddwdlddddddlwdddddddddddddwlddddddllddlwlldlddddllwlwdddwdddwldddldllddldlddldddddlwlddldddwdddddddlddddddddldddwdwlddddlwlwdllldddldddlddddddddldddddlddddddddlddlddddddddwdddddddlddddldldddddlw",
+      "counts": {
+        "learner_decisions": 12500,
+        "forced_decisions": 630,
+        "discretionary_decisions": 11870,
+        "decisions_with_padding_masked_out": 12500,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 3,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddldldddwlddlddldlllddllldldddldlwldllddldlldldddllddddllddlldddldldldddddldddddldddddddddddddwlldlwldldldddlllddllldllddddldldldlwllddlllldllldddlddlllllllllldddldddddddddddllddddldlllllldldddwlddldldddddddldlddddldlllddllldlddddllllldldldddddllllddddll",
+      "counts": {
+        "learner_decisions": 11003,
+        "forced_decisions": 854,
+        "discretionary_decisions": 10149,
+        "decisions_with_padding_masked_out": 11003,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 3,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddldddddddddwlddllwwddlwdwlwlddddddddddddddddddddwdddddwwddddddddddddwwdldddddddddddddddddldddldldlwdldddddddldwddlddddldlddddddddlldddlwdddddlwddllwwwlwlllddddddddldldwdwddddldddddllwdldlllddddldlddddddddddwdlwddddddlwddwdlwlddddwddddwdddlddwdddllldlddw",
+      "counts": {
+        "learner_decisions": 12645,
+        "forced_decisions": 547,
+        "discretionary_decisions": 12098,
+        "decisions_with_padding_masked_out": 12645,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 3,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddlwdllddddllldldlwlddldldddldddwdldlddddddldddddldldwdllddddldlwdldldddddldddddddddllddddldddllddlwllddllwddddddldldddlllddllddlddldllddlddllldldlddddldlllldddldlwdlllddddddlddlwwllwlddldlldwlddlldddddllddldlldddddldllddldddddlllldllddldldddddddllldllll",
+      "counts": {
+        "learner_decisions": 11300,
+        "forced_decisions": 840,
+        "discretionary_decisions": 10460,
+        "decisions_with_padding_masked_out": 11300,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 4,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "ddddllddddwldddddddldwddldllwddddldddddddddddddddlldddldwllwdddwdlddldddddddddddddddddddddddldddldddldddwddddddwddldddddlldddlddwdddwldldlddddddddddddddldwwldddddddddddlddlddldddddddwdldwddddddldwdddddddldddddddddlddlddddwdddddlddddwddddddddwddddddldddddlw",
+      "counts": {
+        "learner_decisions": 13511,
+        "forced_decisions": 658,
+        "discretionary_decisions": 12853,
+        "decisions_with_padding_masked_out": 13511,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 4,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddldddddllddllllddlddddlllddddldldddlddldddllldlddddlddldllddldddddddddddddddddlddddddddddddddwdlddlllldlddlllddllddlldddlddwddllldlddlddddddllddlddldddldddlddddddddddddddlldldlddddlllllldldlldldddddddddldlddldllddldllldllllddddddddlldddldldddlddlldlldlw",
+      "counts": {
+        "learner_decisions": 11993,
+        "forced_decisions": 961,
+        "discretionary_decisions": 11032,
+        "decisions_with_padding_masked_out": 11993,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 4,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "dddddddddddddddddldwdddlddldddwdddddddddwdddlldldddlldlddwddddddddddddddddddddldddwdddddddddddddwwdddwdlddlddddddddlllddlddddddddddddddldwddddddddldwwddlddlldlddldddddddwdwdlldldddwdddddddddllddddwddddddwldddddddwddddlldddwdddddddddldddddddddddddddldddddlw",
+      "counts": {
+        "learner_decisions": 12981,
+        "forced_decisions": 585,
+        "discretionary_decisions": 12396,
+        "decisions_with_padding_masked_out": 12981,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 4,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ldddldldldddddllllddwldwldlllldddlddddllldddwlddlllddldldldwwddddddddddldldddddddldddddddddlddddwddlddldldddwdldddllllddddddldddddlllldddlddllddldddlldlddllldwddlddlddllddddddlddddddddllldllddlddlddlwddddldldldllddddllllldllddldllldlwdldddlldddddddllldldlw",
+      "counts": {
+        "learner_decisions": 11242,
+        "forced_decisions": 805,
+        "discretionary_decisions": 10437,
+        "decisions_with_padding_masked_out": 11242,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 5,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddldwddddddwdwdldllddddddwdddddddddddwddddlwdddddddddlwldldddddddddddldddddddddddddddddddldddwllddwddwwddddddddddddwdddddldwddddddwdlddwdddddddldwddddwwddwdddddddddddwwddddddwddldldwddldwdddddddwwdwdldlddwddwdldddddwldlldddddddddddlddldddwddddwwwwdddddl",
+      "counts": {
+        "learner_decisions": 12371,
+        "forced_decisions": 535,
+        "discretionary_decisions": 11836,
+        "decisions_with_padding_masked_out": 12371,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 5,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "dddddlddldlldldldlddldddwdddlllddlldlddddddddldddwldddddlddddddddddddddddwddldddddddddddddddddddldddddwlldddddlldddlldldllwldddlllddddldddddldddlddllldlldwddddldddwddddddlllddlldddddlldllldldlllldldddldlllddldlldddddldldddlldldddddddldldddllwdddddwlldddddl",
+      "counts": {
+        "learner_decisions": 10801,
+        "forced_decisions": 759,
+        "discretionary_decisions": 10042,
+        "decisions_with_padding_masked_out": 10801,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 5,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddddddwddddwddwdddddddddddldddlddddddddddddldddddddwldwddldwdlwddddddddddldddddddlddddddddddddwwdddwdwddddddddddlldddddlwdddddddddlddddddwddddldldwldlddddddddddddddwdddddddddwdddddldldddwlddddlddddlwddddldddddlddddddwdwddddlldddwdlwldddddddddddwdwwddddww",
+      "counts": {
+        "learner_decisions": 12599,
+        "forced_decisions": 619,
+        "discretionary_decisions": 11980,
+        "decisions_with_padding_masked_out": 12599,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 5,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddlwdlldddddldlldlwldddlddllddddldlddddldldlddddddddldldddddddddldddddddddlldddldddddddlddddddlldllldlldddldldddllwdllldllddlldldddlllddldddddddddlddlddldddlddwlddddlddldllddllddldwllllddlddllwldllldllllddddlddldldldlldddddllddldllddddddllddddddwllldddll",
+      "counts": {
+        "learner_decisions": 10646,
+        "forced_decisions": 801,
+        "discretionary_decisions": 9845,
+        "decisions_with_padding_masked_out": 10646,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 6,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddlddlddddldddwwlddddddlddwwldddddddddddddddldddwdwddddldwldwddwdwdddlddddlddddwdddddwdddddwdddwlwddwdddlwdwwddlwldddwdddwddwdldddddwlwdwdwdddllwlllddwwwddddwdlddddwddddlddlddddddddldwwdwwlwdlddddldddwddddlwdddlldddddwdwdwddwldddddwwlddwlddwddldddllddldlw",
+      "counts": {
+        "learner_decisions": 13215,
+        "forced_decisions": 554,
+        "discretionary_decisions": 12661,
+        "decisions_with_padding_masked_out": 13215,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 6,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "dddlddlllddlddldllllllddlldddwlddddwlddddddddllllddlddddlddddddlddldldddldddlddddddwddddddddddddllddlllddwllwlwlldwdldddddllddldddlllllwdllddddllddldlldlwdddllddlwdddddldddlddddldwdldllldldldldddlddlllldlddddldwlldddddwlddwddwdldlddwdddddddddddwdddwlddldlw",
+      "counts": {
+        "learner_decisions": 11676,
+        "forced_decisions": 783,
+        "discretionary_decisions": 10893,
+        "decisions_with_padding_masked_out": 11676,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 6,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "dddddwdddwddddlwdllddwdddldldldwdldddddwdddddddldldddddddlwwwwdwwdddlddlddlddddddwddddlddllddldwwwwwwwllwwlddwdwdwlllldddlwdddddwdwdwwdwdlwwdwwddwlldwdlddlddwldwddddwddwdwdddddwlddddwllwdwldlddlddwddddwwlwdddddddwddwwdwdllwdwdwwddddlldddwddldddlwddwldwldlw",
+      "counts": {
+        "learner_decisions": 12538,
+        "forced_decisions": 544,
+        "discretionary_decisions": 11994,
+        "decisions_with_padding_masked_out": 12538,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 6,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "lddddldddldlddddlldldlddwlwdlldlldldlddlllwdldwdddldddddlwddddddddlldddllddllldlldllddddldddddddlwdlwwddddllwllllwllllddddlllllddddlddlldlllldddldldlldddwdddllddlddldlllllddlddlwldwdlldddwldddlddlldlldldlddldlddlldddlddllddlllddllddlddllwldlldwdlllwldllllw",
+      "counts": {
+        "learner_decisions": 11462,
+        "forced_decisions": 797,
+        "discretionary_decisions": 10665,
+        "decisions_with_padding_masked_out": 11462,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 7,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddwdddddwddwdwwldddddddddlddddddddwdddlddwdddddldddwdwddlwdddddddlwwdldddlddddddddddddddddddddwwdwwddlddlwdddwwldlldwwlwdddwldllddddddwddddddldldldddddwddwldwddddddddwdddddwwlddlwdldwddwwdldddddddddldddddddddddldddwwdddwdwlddddldwwddddlddlddddddllddlwlw",
+      "counts": {
+        "learner_decisions": 12533,
+        "forced_decisions": 492,
+        "discretionary_decisions": 12041,
+        "decisions_with_padding_masked_out": 12533,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 7,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddddldddlddddddldddlddllwdlddlddldddddddddldldddllddlddldwddldddddddddddddlddlddddddddddddddddllddwwdwdldddddlldldllddddddddldlldldlllddldddlldddwlldldldlldlddlddddldwdwddwddwdddldldddwlldddwwwdddllddddddddldddlwddlddllddldwwdldddldlddwdldlddldddllwdldwd",
+      "counts": {
+        "learner_decisions": 11298,
+        "forced_decisions": 698,
+        "discretionary_decisions": 10600,
+        "decisions_with_padding_masked_out": 11298,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 7,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddwwddddldlddwlddldlldlddwlddddllddddddwdldddwdwdddwddddddddddddddddwwddddddddddddddwdldddddldwwwdlwdddwwlwdddddddddwddlddwddlldlddlldddddwwddldlwwwddddwddwlddwlddwdddddddddwddddwlddwddddldldwdddldddddlddddldwwdddddddlwdwwdlddddddwddddddddddddddwllddddll",
+      "counts": {
+        "learner_decisions": 12734,
+        "forced_decisions": 506,
+        "discretionary_decisions": 12228,
+        "decisions_with_padding_masked_out": 12734,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 7,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "dddddddlddldddlddlddwldlllldldlddldddddldddddlllddldddldlllwldllddddddddllddlldddddddddwldddddddlldwldlldddddlllddddlllddldldddldddddldldldddwllldwdllddlddwldllddldddddddddddlwwdddwdlldwdllddldwdlddlldddlldddldlldwdddddlldllldddldddlwdllddllwdlddddllddddwl",
+      "counts": {
+        "learner_decisions": 11223,
+        "forced_decisions": 730,
+        "discretionary_decisions": 10493,
+        "decisions_with_padding_masked_out": 11223,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 8,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "ddddlddddddddddddldddwdwwwwwdldwdddddddddddldldldwddddddwwlwwdwwdldddddddwdddddddddddddwldddddddwlwdwwlldwdlwwldddddwwdddddddddddlddlwdwwlddddddddwlwwddddwdddlddddwwddddwwdddwddwddwwdlwwldddwdldddddwdwddlddldwdwwldddddwwddddwddwwdddwddddddwdlddwdwdlldddlll",
+      "counts": {
+        "learner_decisions": 12540,
+        "forced_decisions": 538,
+        "discretionary_decisions": 12002,
+        "decisions_with_padding_masked_out": 12540,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 8,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "dddldllwlddldldldldlwldlwldddlldwdlddddlddwddlddlllwddddlwddddddddddldldddddddlldddddddddwddldddlldlwdwwlldlwlwdddwlllldwdddllddddldllddlldllldddwdlllddldlddddwdlddddldddddddlddlldlllwlllddlddlldlddddddllddddldwlldddddddddwdlldlddddwlwdlddwdddldldlldldllll",
+      "counts": {
+        "learner_decisions": 11055,
+        "forced_decisions": 762,
+        "discretionary_decisions": 10293,
+        "decisions_with_padding_masked_out": 11055,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 8,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddlldldddddddwddwddwddwwdddddlddddddddddwddddddddldlldddldwdddddldddldddddddddddddddwdddddddddwlddwdwldwddwddddddllwdddddddllddldddddwddddwdddddddldddlddllwlddlwdlddddddddlddddddwdwdlwddddddddlddddddddwdwdddllddlddddwdddddddddddddwwdwddddwdddddddldddddlw",
+      "counts": {
+        "learner_decisions": 12256,
+        "forced_decisions": 523,
+        "discretionary_decisions": 11733,
+        "decisions_with_padding_masked_out": 12256,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 8,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddddddddllddldlldlllddlwddlwddddldldddddlddldldddlddddlddlllddddddddddddddldlldlddddddddldddddwddldwddldddldlwdldldwdwldldldddllllldddldddlwdllldldlldddddlllldddldddlwlddlldddwdddlddlldddldllwdlddddldlldlddddddldwddldlldlwllddwdlddddddwdddldddddddlldddlw",
+      "counts": {
+        "learner_decisions": 10802,
+        "forced_decisions": 689,
+        "discretionary_decisions": 10113,
+        "decisions_with_padding_masked_out": 10802,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 9,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "ddddddddddddddwdwdddddwddwddddwddddddddwdwddddwwddwwlddwwdwdddddddddddddddddddddddddddddddddwdddwldddwdddddddddddddddwddwlwddddlddlddddddwdddddddldddwddddwwdwddwdddddddddwdddddddddddddwwwdwdwdwddddddddddwddddddddwdddldwdddwddldldddddwdddddddwddwdddddddddwd",
+      "counts": {
+        "learner_decisions": 12803,
+        "forced_decisions": 397,
+        "discretionary_decisions": 12406,
+        "decisions_with_padding_masked_out": 12803,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 9,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddldddldldddddwdddllddlwdwlddddddddddddlddllldwldddddlwddddddddddddddddddddddwwldddddddddddddlwwlldllwldwdwdwldddllwwwddddddlddldlllldlddddldllddwldddldddddddddddddddddldddwlldddldlddldlddddllwldllwdddlddwdddddldddldddddwddddwdddddldddddldwdddddddlddddld",
+      "counts": {
+        "learner_decisions": 11362,
+        "forced_decisions": 613,
+        "discretionary_decisions": 10749,
+        "decisions_with_padding_masked_out": 11362,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 9,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddlwdddwdddlddwwwwldddwwdwwddldddddddddlwwdddwwwdwddlddlddddwddddddwwldwddddwddwdddwdddddddwddwwwwwwwwlwddwwldddlwlddwddddlwdddddllwdldldwdddwldwwwwddldwddddddddddwwwwddwlwddddddwdlwwlwddwddwdwlwdddwddwddwdwdwdddwddddldddldddddwwddwdddddwdwddwddwwdddddww",
+      "counts": {
+        "learner_decisions": 12408,
+        "forced_decisions": 448,
+        "discretionary_decisions": 11960,
+        "decisions_with_padding_masked_out": 12408,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 9,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddddldlldldddddddwdlwlwwdwdddwddlllddddddllldddldlddddddddlddlddddddddddddlddlddddddlddddddldllwwlwdddldwlwdlldwdwldlddlllddwdwwddwllwddlddlddlddldllddwddddldwwlldlddldddlddddlldwllddwddddddwwdddllddlddddddldllwldddddlwldddllddddldwdlddwddlddddlwldwlddlw",
+      "counts": {
+        "learner_decisions": 11219,
+        "forced_decisions": 645,
+        "discretionary_decisions": 10574,
+        "decisions_with_padding_masked_out": 11219,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 10,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "ddddldddddddddddddddwwdddwlwlwlddldddddlddddddddddddddddwwdddwlwdddddddddddddddddwdddddddddddddddwddlwdddddddlddddddddwddlddwdddwdldddlddddddddddddlwdldlddwdddldldlldddddddddddldlddddlldwdlldddwddlddlwldddlddddwddddddddddddlddddddwdlddwddddddddddddldwdldll",
+      "counts": {
+        "learner_decisions": 13619,
+        "forced_decisions": 731,
+        "discretionary_decisions": 12888,
+        "decisions_with_padding_masked_out": 13619,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 10,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddlddllddlldddwllddldllwdddddddddddddddldddlddllldwdldlldlddlddddddddddddddddddddddddldddlddddllddddldldldwddlddwdlldddddldldldddldlddddddddddlldddldddddddlllddldddddddlldddwlldlwllldldldldddddlldlllllldddddllllldddddldllldllllldllwdlddddllldddddllddddld",
+      "counts": {
+        "learner_decisions": 12246,
+        "forced_decisions": 1007,
+        "discretionary_decisions": 11239,
+        "decisions_with_padding_masked_out": 12246,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 10,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddwdddddlddldlddddwddddwddddddddlddwwddddddddldddlddddldldddlddlddddddddddddddddddddddddddddddwldldwdddddddddddwlwddddddlddddddddddddwddddldddddddllldldwdddddddddlwddddddddldddddddddddwddddlwdddddlldlddddddddldldddddldwdddddddddddwlddddddddddddddldddldww",
+      "counts": {
+        "learner_decisions": 13345,
+        "forced_decisions": 713,
+        "discretionary_decisions": 12632,
+        "decisions_with_padding_masked_out": 13345,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 10,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddllddddwllddldlddlddddddlldlllddddlldddddlddldldlddlddldldddwddddlddddddddddddddddddddddddddddlwdlwdlldddwlwddddlllddddddddlddddldldddldwdddddddllddddlddwlldwldldddddddlddlldlllddlllldldldlddddlddddlldlddddddlldldddllllllddldlddddldlddlddlddddddlldlddll",
+      "counts": {
+        "learner_decisions": 11787,
+        "forced_decisions": 952,
+        "discretionary_decisions": 10835,
+        "decisions_with_padding_masked_out": 11787,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 11,
+      "arm": "fixed",
+      "opponent": "scale_25",
+      "outcomes": "dddddddddddddddddlwdlddddddlwwldlddddldldddddldddddwddddwwlldddwdwdlddddddddddddlddddddddwdddddddldwdwddddddlwdldddlddddddwwddwlddddlddddddddwddddldwdddddwdlddddddddlddldldddldddddddddldddlwdddldlwdddllddddldddddddddddwdddddddddddddwdwddddddldddddddwddldwd",
+      "counts": {
+        "learner_decisions": 13040,
+        "forced_decisions": 659,
+        "discretionary_decisions": 12381,
+        "decisions_with_padding_masked_out": 13040,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 11,
+      "arm": "fixed",
+      "opponent": "scale_75",
+      "outcomes": "ddddlldldddlddllwldlllldllllllddlddddddldddddldddddlddddllwddddddddldddddldddddddllddlddddddddddlldllwdlddldwlldddllldldldlllddlddlwlldllldldlddlldwllwddwdllldddddddddddldlddldldddldddddlldlddlddddllldddwdlddlddddlddldddldddllddldddlddddlddlldddddlllddddll",
+      "counts": {
+        "learner_decisions": 11494,
+        "forced_decisions": 866,
+        "discretionary_decisions": 10628,
+        "decisions_with_padding_masked_out": 11494,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 11,
+      "arm": "varied",
+      "opponent": "scale_25",
+      "outcomes": "ddddlldldwdlddddddllddddlwdwwdldddddlddddddddddddwdwddddlddddddddddlwdddddddddddddddddddddddddddldddlwddddddddlwdlddddwdldwwddddddldddlddldddddddldddddlldwwddddddddldddddddddlddddwlddwddlwdddlwwlddlldwwdddddddddldddddlldddlwdldddddddwddwdlddddddddddddlldww",
+      "counts": {
+        "learner_decisions": 13181,
+        "forced_decisions": 667,
+        "discretionary_decisions": 12514,
+        "decisions_with_padding_masked_out": 13181,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    },
+    {
+      "pair": 11,
+      "arm": "varied",
+      "opponent": "scale_75",
+      "outcomes": "ddddllddldwlddllldddllddldldlldddddllddddldddddddldlddldlllwlddlddddddldddlddddddldddddwddddldddlwlllldllddlwlldldlldlddldldddlldldddllldlddddwddlddlldlldddllllwdddddddllllddlldwlwlddlwldllddddldwdldldlddddlddldlldllddllldlldlddldddldldldldllddddllllddllll",
+      "counts": {
+        "learner_decisions": 11093,
+        "forced_decisions": 842,
+        "discretionary_decisions": 10251,
+        "decisions_with_padding_masked_out": 11093,
+        "invalid_actions": 0,
+        "external_truncations": 0,
+        "complete_games": 256
+      }
+    }
+  ]
+}

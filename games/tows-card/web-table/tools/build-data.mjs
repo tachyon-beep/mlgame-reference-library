@@ -251,7 +251,17 @@ const yearsLater = (() => {
     if (m) kept[m[1]] = clean(text);
     else if (title === "The Handover") handover = [clean(text), ...cw.slice(i + 1).map(clean)];
   }
+  // Each program's three endings, shown at the table when it departs.
+  const endings = {};
+  for (const block of md.split(/\n## /).slice(1)) {
+    const m = block.match(/^(P\d\d) — /); if (!m) continue;
+    const e = { Secure: [], Salvage: [], Airs: [] };
+    for (const x of block.matchAll(/^\*\*(Secure|Salvage|Airs)(?: · ([^*]+?))?\.\*\*\s*(.*)$/gm)) e[x[1]].push({ label: x[2] ? clean(x[2]) : "", text: clean(x[3]) });
+    endings[m[1]] = e;
+  }
+  if (Object.keys(endings).length !== 30 || Object.values(endings).some((e) => !e.Secure.length || !e.Salvage.length || !e.Airs.length)) throw new Error("programme-endings.md: each program needs Secure, Salvage and Airs");
   const out = {
+    endings,
     prompts: { after: prompt("After the final score"), crew: prompt("Crew victory"), world: prompt("World victory"), draw: clean((rb.match(/On a draw, ([^.]*\.)/) || [])[0] || "") },
     intro, lines, codas,
     worldWin: { intro: clean(ww[0]), glimpses },

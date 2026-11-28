@@ -1,0 +1,236 @@
+[
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"setup": true, "centre_gaps": [0, 12]},
+    "expected": {"recommended_count": [1, 2], "recommended_maximum_centre_gap": 12, "within_guidance": true},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"setup": true, "centre_gaps": [12.01]},
+    "expected": {"recommended_count": [1, 2], "recommended_maximum_centre_gap": 12, "within_guidance": false},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"setup": true, "centre_gaps": [1, 2, 3]},
+    "expected": {"recommended_count": [1, 2], "recommended_maximum_centre_gap": 12, "within_guidance": false},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 1, "state": {"counters": 0, "present": true, "last_tick_round": 0, "last_test_round": 0}},
+    "expected": {"state": {"counters": 0, "present": true, "last_tick_round": 0, "last_test_round": 0}, "added": 0, "next": null},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 2, "state": {"counters": 0, "present": true, "last_tick_round": 0, "last_test_round": 0}},
+    "expected": {"state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}, "added": 1, "next": null},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 3, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}, "final_phase": false},
+    "expected": {"state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}, "added": 0, "next": null},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 3, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}},
+    "expected": {"state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "added": 1, "next": "m.timed_hazard_resolve"},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}},
+    "expected": {"state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "added": 0, "next": "m.timed_hazard_resolve"},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "added": 0, "next": null},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 4, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}, "added": 0, "next": null},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_tick",
+    "inputs": {"round_number": 4, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}},
+    "expected": {"state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "added": 0, "next": "m.timed_hazard_resolve", "pending_round": 3},
+    "pages": [37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_engaged", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.suppressed", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3.01, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "in_activation": false},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 1, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": false, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}, "actions_spent": 0},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"eligible": true, "choices": ["t.reasoning", "t.composure", "decline"], "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "choice": "decline"},
+    "expected": {"eligible": true, "actions_spent": 0, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "choice": "t.composure", "rating": 8},
+    "expected": {"eligible": true, "request": "2d6", "rating": "t.composure", "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "choice": "t.composure", "rating": 8, "faces": [4, 4]},
+    "expected": {"eligible": true, "actions_spent": 2, "check": {"total": 8, "threshold": 8, "passed": true, "dice_used": 2}, "removed_counters": 1, "state": {"counters": 1, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}, "choice": "t.reasoning", "rating": 8, "faces": [3, 4]},
+    "expected": {"eligible": true, "actions_spent": 2, "check": {"total": 7, "threshold": 8, "passed": false, "dice_used": 2}, "removed_counters": 0, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_reduce",
+    "inputs": {"posture": "t.upright_free", "gap": 3, "slots": 2, "state": {"counters": 0, "present": true, "last_tick_round": 3, "last_test_round": 3}, "choice": "t.reasoning", "rating": 3, "faces": [2, 6]},
+    "expected": {"eligible": true, "actions_spent": 2, "check": {"total": 8, "threshold": 3, "passed": true, "dice_used": 2}, "removed_counters": 0, "state": {"counters": 0, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 23, 37]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 2, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}},
+    "expected": {"tested": false, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"tested": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 4, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}},
+    "expected": {"tested": false, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "final_phase": false},
+    "expected": {"tested": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}},
+    "expected": {"tested": false, "state": {"counters": 1, "present": true, "last_tick_round": 2, "last_test_round": 0}, "next": "m.timed_hazard_tick"},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}},
+    "expected": {"request": "d6", "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "face": 2},
+    "expected": {"tested": true, "triggered": false, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 3}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 8, "state": {"counters": 7, "present": true, "last_tick_round": 8, "last_test_round": 7}, "face": 6},
+    "expected": {"tested": true, "triggered": true, "state": {"counters": 7, "present": false, "last_tick_round": 8, "last_test_round": 8}, "injury_radius": 6, "injury_dice_per_local_unit": 1, "armour_save": false, "reflex_area": "whole_board"},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.timed_hazard_resolve",
+    "inputs": {"round_number": 3, "state": {"counters": 2, "present": true, "last_tick_round": 3, "last_test_round": 0}, "face": 1, "units": {"near": {"gap": 6, "posture": "t.upright_free", "resistance": 3, "injury_die": 1, "reflex": 4, "reflex_die": 3}, "outside": {"gap": 6.001, "posture": "t.upright_free", "resistance": 3, "reflex": 3, "reflex_die": 3}, "far": {"gap": 100, "posture": "t.upright_free", "resistance": 3, "reflex": 4, "reflex_die": 2}, "gone": {"gap": 2, "posture": "t.suppressed", "resistance": 4, "injury_die": 6}, "down": {"gap": 0, "posture": "t.upright_free", "resistance": 3, "injury_die": 3, "reflex": 5, "reflex_die": 1}, "engaged": {"gap": 10, "posture": "t.upright_engaged", "resistance": 2, "reflex": 4, "reflex_die": 2}}},
+    "expected": {"tested": true, "triggered": true, "state": {"counters": 2, "present": false, "last_tick_round": 3, "last_test_round": 3}, "injury_radius": 6, "injury_dice_per_local_unit": 1, "armour_save": false, "reflex_area": "whole_board", "units": {"near": {"injury": {"posture": "t.upright_free", "resistance": 2, "minor_faces": 1, "removed": false}, "posture": "t.suppressed", "resistance": 2, "reflex_check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "suppression_triggered": true}, "outside": {"injury": null, "posture": "t.upright_free", "resistance": 3, "reflex_check": {"total": 3, "threshold": 3, "passed": true, "dice_used": 1}, "suppression_triggered": false}, "far": {"injury": null, "posture": "t.suppressed", "resistance": 3, "reflex_check": {"total": 2, "threshold": 4, "passed": false, "dice_used": 1}, "suppression_triggered": true}, "gone": {"injury": {"posture": null, "resistance": 4, "minor_faces": 0, "removed": true}, "posture": null, "resistance": 4, "reflex_check": null, "suppression_triggered": false}, "down": {"injury": {"posture": "t.incapacitated", "resistance": 3, "minor_faces": 0, "removed": false}, "posture": "t.incapacitated", "resistance": 3, "reflex_check": {"total": 1, "threshold": 5, "passed": false, "dice_used": 1}, "suppression_triggered": true}, "engaged": {"injury": null, "posture": "t.upright_engaged", "resistance": 2, "reflex_check": {"total": 2, "threshold": 4, "passed": false, "dice_used": 1}, "suppression_triggered": true}}},
+    "pages": [7, 37, 47]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": false, "minimum_path_gap": 0},
+    "expected": {"check_due": false, "hits": 0},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3.001},
+    "expected": {"check_due": false, "hits": 0},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3, "reflex": 4},
+    "expected": {"check_due": true, "request": "reflex_d6"},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3, "reflex": 4, "reflex_die": 4},
+    "expected": {"check": {"total": 4, "threshold": 4, "passed": true, "dice_used": 1}, "hits": 0},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3, "reflex": 4, "reflex_die": 3},
+    "expected": {"check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 2, "penetration": -3, "damage": 1}},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3, "reflex": 4, "reflex_die": 3, "recipient": {"id": "walker", "posture": "t.upright_free", "resistance": 2, "reserve": 2, "armour_target": 3}, "wound_die": 4, "save_die": 6},
+    "expected": {"check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 2, "penetration": -3, "damage": 1}, "impact": {"recipients": [{"id": "walker", "posture": "t.upright_free", "resistance": 2, "reserve": 2, "armour_target": 3}], "hits": [{"target": "walker", "wounded": true, "saved": true}]}},
+    "pages": [7, 39]
+  },
+  {
+    "rule": "m.passing_hazard_hit",
+    "inputs": {"movement_complete": true, "minimum_path_gap": 3, "reflex": 4, "reflex_die": 3, "recipient": {"id": "walker", "posture": "t.upright_free", "resistance": 2, "reserve": 2, "armour_target": 3}, "wound_die": 4, "save_die": 5},
+    "expected": {"check": {"total": 3, "threshold": 4, "passed": false, "dice_used": 1}, "hits": 1, "profile": {"strength": 2, "penetration": -3, "damage": 1}, "impact": {"recipients": [{"id": "walker", "posture": "t.upright_free", "resistance": 2, "reserve": 1, "armour_target": 3}], "hits": [{"target": "walker", "wounded": true, "saved": false, "removed": false}]}},
+    "pages": [7, 39]
+  }
+]

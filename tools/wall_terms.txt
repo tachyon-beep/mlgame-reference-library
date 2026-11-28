@@ -1,0 +1,82 @@
+# Wall denylist: encumbered terms that must not appear outside impaired/.
+#
+# One term per line. Matching is case-insensitive and whole-word: a term
+# matches only where it is not part of a longer word. Straight and curly
+# apostrophes match each other, and any run of whitespace in a term matches
+# any run of whitespace in a file.
+# Lines starting with # are comments.
+#
+# Choose distinctive proper nouns and card titles. Avoid common English words
+# and plain first names, which would fail innocent files.
+#
+# Source: Night Over Wernford RC1.0 card and situation titles
+# (impaired/night-over-wernford, systems/data) and the r6 playtest manuscript.
+
+# The game itself, and its old working name
+Wernford
+Night Over Wernford
+amrunner
+Mythic Europe
+
+# Places and districts
+Greybank
+Saint Oran
+Weir Mill
+Wern District
+Drowned Scriptorium
+Unfinished Tower
+Ash Monastery
+Failing Seal
+Charnel Gate
+Moneylenders' Row
+Bailiff's Muster Hall
+Bailiff's Flying Office
+Pilgrims' Hostel
+Locksmiths' Common Table
+
+# Characters and factions
+Aelia
+Ysabel
+Caterina
+Exacting Bailiff
+Sadistic Fey
+Bound Savant
+Ward Custodian
+Custodian Under Water
+Choir of Unsettled Dead
+Reed-Crowned Guest
+Ferry-Pact Notary
+Culvert Fellowship
+Millwright's Foreman
+Hedge Tutor
+Lantern-Bearer at Noon
+Keeper of Unmarked Paths
+Examiner of Hands
+Gossip With Two Voices
+Merchant of Unlikely Certainties
+Commissioner No One Has Met
+Thing Beneath the Weir
+
+# Capability names (the distinctive one; the others are common words)
+Lockwork
+
+# Card and situation titles
+Covenant Workbench
+Bounded Working Diagram
+Winter Aegis
+Winter Caravan
+Beast That Was a Word
+Sleep That Walks Through Town
+Storm That Answers Curses
+Queen Rides Through
+Saint's Bones Go Missing
+Writ of Personal Attendance
+Letters of Safe Conduct
+Surveyor's Thread
+Mechanist's Roll
+Lantern, Shutter and Chalk
+Shoring Frame and Tackle
+Quiet Passage Kit
+Field Concordance
+Workshop That Never Closes
+Ledger Nobody Can Read

@@ -1,0 +1,1249 @@
+[
+  {
+    "rule": "m.spreading_area_setup",
+    "inputs": {
+      "board": "tile",
+      "pools": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v"
+        ]
+      ],
+      "selected": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u"
+        ]
+      ],
+      "starting_values": [
+        700,
+        899
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "crews": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u"
+        ]
+      ],
+      "initial_site": "central_tile",
+      "opening_random": [
+        2,
+        2
+      ],
+      "optional_extra_random": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_setup",
+    "inputs": {
+      "board": "open",
+      "pools": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v"
+        ]
+      ],
+      "selected": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u"
+        ]
+      ],
+      "starting_values": [
+        850,
+        650
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.terrain_open_board",
+        "m.deploy_halves"
+      ],
+      "crews": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u"
+        ]
+      ],
+      "initial_site": "board_centre",
+      "opening_random": [
+        2,
+        2
+      ],
+      "optional_extra_random": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_setup",
+    "inputs": {
+      "board": "tile",
+      "pools": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o"
+        ]
+      ],
+      "selected": [
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k"
+        ],
+        [
+          "l",
+          "m",
+          "n",
+          "o"
+        ]
+      ],
+      "starting_values": [
+        500,
+        400
+      ]
+    },
+    "expected": {
+      "unresolved": "short_starting_crew",
+      "required": 10
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "open",
+      "marker_gaps": [
+        12
+      ]
+    },
+    "expected": {
+      "covered": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "open",
+      "marker_gaps": [
+        12.01,
+        18
+      ]
+    },
+    "expected": {
+      "covered": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "open",
+      "marker_gaps": [
+        11,
+        11
+      ]
+    },
+    "expected": {
+      "covered": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "open",
+      "marker_gaps": []
+    },
+    "expected": {
+      "covered": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "tile",
+      "unit_tile": "x",
+      "marked_tiles": [
+        "x",
+        "y"
+      ]
+    },
+    "expected": {
+      "covered": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_coverage",
+    "inputs": {
+      "board": "tile",
+      "unit_tile": "z",
+      "marked_tiles": [
+        "x",
+        "y"
+      ]
+    },
+    "expected": {
+      "covered": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_exposure",
+    "inputs": {
+      "covered": true,
+      "activation_boundary": "start",
+      "on_board": true,
+      "already_burning": false,
+      "die": 4
+    },
+    "expected": {
+      "tested": true,
+      "applied": true,
+      "burning": true
+    },
+    "pages": [
+      85,
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_exposure",
+    "inputs": {
+      "covered": true,
+      "activation_boundary": "end",
+      "on_board": true,
+      "already_burning": true,
+      "die": 2
+    },
+    "expected": {
+      "tested": true,
+      "applied": false,
+      "burning": true
+    },
+    "pages": [
+      85,
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_exposure",
+    "inputs": {
+      "covered": true,
+      "activation_boundary": "other",
+      "on_board": true,
+      "already_burning": false,
+      "die": null
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      85,
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_exposure",
+    "inputs": {
+      "covered": false,
+      "activation_boundary": "end",
+      "on_board": true,
+      "already_burning": false,
+      "die": null
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      85,
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_exposure",
+    "inputs": {
+      "covered": true,
+      "activation_boundary": "end",
+      "on_board": false,
+      "already_burning": false,
+      "die": null
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      85,
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_restriction",
+    "inputs": {
+      "covered": true,
+      "respirator": false,
+      "move_actions_already": 0,
+      "severely_injured": false
+    },
+    "expected": {
+      "removed": false,
+      "move_permitted_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_restriction",
+    "inputs": {
+      "covered": true,
+      "respirator": false,
+      "move_actions_already": 1,
+      "severely_injured": false
+    },
+    "expected": {
+      "removed": false,
+      "move_permitted_by_area": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_restriction",
+    "inputs": {
+      "covered": true,
+      "respirator": true,
+      "move_actions_already": 1,
+      "severely_injured": false
+    },
+    "expected": {
+      "removed": false,
+      "move_permitted_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_restriction",
+    "inputs": {
+      "covered": true,
+      "respirator": true,
+      "move_actions_already": 2,
+      "severely_injured": true
+    },
+    "expected": {
+      "removed": true,
+      "move_permitted_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_restriction",
+    "inputs": {
+      "covered": false,
+      "respirator": false,
+      "move_actions_already": 1,
+      "severely_injured": true
+    },
+    "expected": {
+      "removed": false,
+      "move_permitted_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_sight",
+    "inputs": {
+      "whole_line_inches": 23,
+      "covered_path_inches": 0
+    },
+    "expected": {
+      "blocked_by_area": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_sight",
+    "inputs": {
+      "whole_line_inches": 6,
+      "covered_path_inches": 6
+    },
+    "expected": {
+      "blocked_by_area": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_sight",
+    "inputs": {
+      "whole_line_inches": 6.01,
+      "covered_path_inches": 6.01
+    },
+    "expected": {
+      "blocked_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_sight",
+    "inputs": {
+      "whole_line_inches": 12,
+      "covered_path_inches": 7.5
+    },
+    "expected": {
+      "blocked_by_area": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_sight",
+    "inputs": {
+      "whole_line_inches": 7,
+      "covered_path_inches": 3
+    },
+    "expected": {
+      "unresolved": "partial_crossing_measurement"
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_spread",
+    "inputs": {
+      "starting_markers": [
+        "a",
+        "b",
+        "c"
+      ],
+      "spread_dice": [
+        3,
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "stop_before_spread": false,
+      "roll_direction_for": [
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_spread",
+    "inputs": {
+      "starting_markers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "spread_dice": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "stop_before_spread": false,
+      "roll_direction_for": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_spread",
+    "inputs": {
+      "starting_markers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "spread_dice": []
+    },
+    "expected": {
+      "stop_before_spread": true,
+      "roll_direction_for": []
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "open",
+      "edge_gap_inches": 18
+    },
+    "expected": {
+      "distance_inches": 12,
+      "touches_edge": false
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "open",
+      "edge_gap_inches": 12
+    },
+    "expected": {
+      "distance_inches": 12,
+      "touches_edge": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "open",
+      "edge_gap_inches": 4
+    },
+    "expected": {
+      "distance_inches": 4,
+      "touches_edge": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "open",
+      "edge_gap_inches": 0
+    },
+    "expected": {
+      "distance_inches": 0,
+      "touches_edge": true
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "tile",
+      "edge_gap_inches": 14,
+      "directional_tile_gaps": {
+        "centre": 10,
+        "flank": 8
+      }
+    },
+    "expected": {
+      "tile": "flank"
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "tile",
+      "edge_gap_inches": 14,
+      "directional_tile_gaps": {
+        "a": 2,
+        "b": 2
+      }
+    },
+    "expected": {
+      "unresolved": "equidistant_tiles",
+      "eligible_tiles": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_placement",
+    "inputs": {
+      "board": "tile",
+      "edge_gap_inches": 14,
+      "directional_tile_gaps": {}
+    },
+    "expected": {
+      "touches_edge": true,
+      "unresolved": "tile_assignment_at_edge"
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_moderator",
+    "inputs": {
+      "added_sites": [
+        "a"
+      ]
+    },
+    "expected": {
+      "sites": [
+        "a"
+      ],
+      "destruction_rule": "m.terrain_grove_clearance",
+      "added_units": []
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_moderator",
+    "inputs": {
+      "added_sites": [
+        "a",
+        "c"
+      ],
+      "extra_units": true,
+      "dice": [
+        1,
+        3
+      ],
+      "distances_by_site": {
+        "a": [
+          6.01
+        ],
+        "c": [
+          6,
+          0,
+          3
+        ]
+      }
+    },
+    "expected": {
+      "sites": [
+        "a",
+        "c"
+      ],
+      "destruction_rule": "m.terrain_grove_clearance",
+      "unit_profile": "m.injured_search_profile",
+      "added_units": [
+        {
+          "site": "a",
+          "count": 1,
+          "legal": [
+            false
+          ]
+        },
+        {
+          "site": "c",
+          "count": 3,
+          "legal": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "pages": [
+      39,
+      356,
+      369
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": false,
+      "previous_damage": 3,
+      "hit": true,
+      "tapered": true,
+      "burning_trait": true,
+      "gas_trait": false
+    },
+    "expected": {
+      "added_damage": 0,
+      "damage": 3,
+      "remove_site": false
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 3,
+      "hit": true,
+      "tapered": false,
+      "burning_trait": true,
+      "gas_trait": false
+    },
+    "expected": {
+      "added_damage": 0,
+      "damage": 3,
+      "remove_site": false
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 3,
+      "hit": false,
+      "tapered": true,
+      "burning_trait": true,
+      "gas_trait": false
+    },
+    "expected": {
+      "added_damage": 0,
+      "damage": 3,
+      "remove_site": false
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 3,
+      "hit": true,
+      "tapered": true,
+      "burning_trait": false,
+      "gas_trait": true,
+      "die": 2
+    },
+    "expected": {
+      "added_damage": 0,
+      "damage": 3,
+      "remove_site": false
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 3,
+      "hit": true,
+      "tapered": true,
+      "burning_trait": true,
+      "gas_trait": false,
+      "die": 3
+    },
+    "expected": {
+      "added_damage": 1,
+      "damage": 4,
+      "remove_site": false
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 4,
+      "hit": true,
+      "tapered": true,
+      "burning_trait": true,
+      "gas_trait": false,
+      "die": 5
+    },
+    "expected": {
+      "added_damage": 1,
+      "damage": 5,
+      "remove_site": true
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.terrain_grove_clearance",
+    "inputs": {
+      "optional_destruction": true,
+      "previous_damage": 3,
+      "hit": true,
+      "tapered": true,
+      "burning_trait": true,
+      "gas_trait": false,
+      "die": 6
+    },
+    "expected": {
+      "added_damage": 2,
+      "damage": 5,
+      "remove_site": true
+    },
+    "pages": [
+      39
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": true,
+      "round_end": false,
+      "marker_count": 8,
+      "on_board": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": true,
+      "round_end": false,
+      "marker_count": 9,
+      "on_board": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": false,
+      "round_end": true,
+      "marker_count": 9,
+      "on_board": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": false,
+      "round_end": true,
+      "marker_count": 3,
+      "on_board": [
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": true,
+      "round_end": false,
+      "marker_count": 10,
+      "on_board": [
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_result",
+    "inputs": {
+      "final_phase_start": false,
+      "round_end": true,
+      "marker_count": 1,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_experience",
+    "inputs": {
+      "participated": true
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_experience",
+    "inputs": {
+      "participated": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_standing",
+    "inputs": {
+      "on_board_at_end": [
+        2,
+        3
+      ],
+      "failed_morale": [
+        true,
+        false
+      ],
+      "die": null
+    },
+    "expected": {
+      "standing_change": [
+        -1,
+        0
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_standing",
+    "inputs": {
+      "on_board_at_end": [
+        0,
+        2
+      ],
+      "failed_morale": [
+        true,
+        true
+      ],
+      "die": 3
+    },
+    "expected": {
+      "standing_change": [
+        -1,
+        2
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_standing",
+    "inputs": {
+      "on_board_at_end": [
+        0,
+        0
+      ],
+      "failed_morale": [
+        false,
+        false
+      ],
+      "die": null
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      369
+    ]
+  },
+  {
+    "rule": "m.spreading_area_standing",
+    "inputs": {
+      "on_board_at_end": [
+        1,
+        0
+      ],
+      "failed_morale": [
+        true,
+        false
+      ],
+      "die": 1
+    },
+    "expected": {
+      "standing_change": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      369
+    ]
+  }
+]

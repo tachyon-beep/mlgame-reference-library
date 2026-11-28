@@ -1,0 +1,675 @@
+[
+  {
+    "rule": "m.status_item_access",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "role": "deputy",
+      "shared_collectible": false
+    },
+    "expected": {
+      "permitted": true,
+      "destination": "recipient"
+    }
+  },
+  {
+    "rule": "m.status_item_access",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "role": "line",
+      "shared_collectible": false
+    },
+    "expected": {
+      "permitted": false,
+      "destination": "recipient"
+    }
+  },
+  {
+    "rule": "m.status_item_access",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "role": "line",
+      "shared_collectible": true
+    },
+    "expected": {
+      "permitted": true,
+      "destination": "reserve_inventory"
+    }
+  },
+  {
+    "rule": "m.status_item_finished_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "failed_supply": true,
+      "elect": true,
+      "used_this_battle": false
+    },
+    "expected": {
+      "command_improvement": 1,
+      "reroll_supply": true,
+      "used_this_battle": true
+    }
+  },
+  {
+    "rule": "m.status_item_quality_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "hit",
+      "failed": true,
+      "elect": true,
+      "used_this_round": false
+    },
+    "expected": {
+      "reroll_hit": true,
+      "used_this_round": true
+    }
+  },
+  {
+    "rule": "m.status_item_finished_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "failed_supply": true,
+      "elect": true,
+      "used_this_battle": true
+    },
+    "expected": {
+      "command_improvement": 1,
+      "reroll_supply": false,
+      "used_this_battle": true
+    }
+  },
+  {
+    "rule": "m.status_item_quality_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "hit",
+      "failed": true,
+      "elect": true,
+      "used_this_round": true
+    },
+    "expected": {
+      "reroll_hit": false,
+      "used_this_round": true
+    }
+  },
+  {
+    "rule": "m.status_item_quality_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "purchase",
+      "price": 115,
+      "replace_equipped": true
+    },
+    "expected": {
+      "price": 145,
+      "ordinary_copy_to_reserve": true
+    }
+  },
+  {
+    "rule": "m.status_item_quality_weapon",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "purchase",
+      "is_weapon": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.status_item_hire_discount",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "hire",
+      "fee": 30,
+      "elect": true,
+      "die": 5
+    },
+    "expected": {
+      "fee": 10,
+      "used": true
+    }
+  },
+  {
+    "rule": "m.status_item_hire_discount",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "settlement",
+      "used_this_game": true,
+      "die": 1,
+      "commander_died_and_removed": false
+    },
+    "expected": {
+      "remove_hire": true,
+      "remove_collectible": true
+    }
+  },
+  {
+    "rule": "m.status_item_hire_discount",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "settlement",
+      "used_this_game": false,
+      "die": null,
+      "commander_died_and_removed": true
+    },
+    "expected": {
+      "remove_hire": false,
+      "remove_collectible": true
+    }
+  },
+  {
+    "rule": "m.status_item_hire_discount",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "event": "settlement",
+      "used_this_game": true,
+      "die": 2,
+      "commander_died_and_removed": false
+    },
+    "expected": {
+      "remove_hire": false,
+      "remove_collectible": false
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 1,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": null
+    },
+    "expected": {
+      "sold": true,
+      "income": 15,
+      "reserve": 24
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 2,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": null
+    },
+    "expected": {
+      "sold": true,
+      "income": 50,
+      "reserve": 59
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 3,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": null
+    },
+    "expected": {
+      "sold": true,
+      "income": 50,
+      "reserve": 59
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 4,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": null
+    },
+    "expected": {
+      "sold": true,
+      "income": 100,
+      "reserve": 109
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 5,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": null
+    },
+    "expected": {
+      "sold": true,
+      "income": 100,
+      "reserve": 109
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 6,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "sold": true,
+      "income": 250,
+      "reserve": 259
+    }
+  },
+  {
+    "rule": "m.status_item_sale",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "elect": true,
+      "reserve": 9,
+      "table_face": 6,
+      "value_face": 5,
+      "reasoning": 7,
+      "reasoning_faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "sold": true,
+      "income": 100,
+      "reserve": 109
+    }
+  },
+  {
+    "rule": "m.status_item_income",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "injury_absence": true,
+      "face": 6
+    },
+    "expected": {
+      "extra_income": 0
+    }
+  },
+  {
+    "rule": "m.status_item_income",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "injury_absence": false,
+      "face": 6
+    },
+    "expected": {
+      "extra_income": 30
+    }
+  },
+  {
+    "rule": "m.status_item_trade_clothing",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "performs_trade": true,
+      "rarity_total": 8
+    },
+    "expected": {
+      "rarity_total": 9
+    }
+  },
+  {
+    "rule": "m.status_item_medical_fee",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "original_fee": 20,
+      "elect": true,
+      "rerolled_fee": 90
+    },
+    "expected": {
+      "fee": 90
+    }
+  },
+  {
+    "rule": "m.status_item_medical_fee",
+    "pages": [
+      83
+    ],
+    "inputs": {
+      "original_fee": 50,
+      "elect": true
+    },
+    "expected": {
+      "request": "reroll_fee_dice"
+    }
+  },
+  {
+    "rule": "m.status_item_support_marker",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "event": "position",
+      "owner_gap": 2
+    },
+    "expected": {
+      "legal": true,
+      "ignore_terrain": true,
+      "can_fall": false
+    }
+  },
+  {
+    "rule": "m.status_item_support_marker",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "event": "position",
+      "owner_gap": 2.01
+    },
+    "expected": {
+      "legal": false,
+      "ignore_terrain": true,
+      "can_fall": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_area",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "covered": true,
+      "attack_face": 3,
+      "owner_face": null
+    },
+    "expected": {
+      "leave_at_position": true,
+      "remove_for_battle": false,
+      "delete_from_roster": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_area",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "covered": true,
+      "attack_face": 4,
+      "owner_face": 1
+    },
+    "expected": {
+      "leave_at_position": false,
+      "remove_for_battle": true,
+      "delete_from_roster": true
+    }
+  },
+  {
+    "rule": "m.status_item_marker_area",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "covered": true,
+      "attack_face": 6,
+      "owner_face": 2
+    },
+    "expected": {
+      "leave_at_position": false,
+      "remove_for_battle": true,
+      "delete_from_roster": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_recovery",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "assisted": true,
+      "other_extra_dice": 1
+    },
+    "expected": {
+      "roll_injury_dice": 4,
+      "choose_results": 1
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "event": "spot",
+      "within_detection_range": true,
+      "detection_target": 2,
+      "face": 1
+    },
+    "expected": {
+      "spotted": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "event": "spot",
+      "within_detection_range": true,
+      "detection_target": 4,
+      "face": 3
+    },
+    "expected": {
+      "spotted": true
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "event": "aim",
+      "aimed_earlier_this_activation": true,
+      "other_hit_modifier": -1
+    },
+    "expected": {
+      "hit_modifier": 1
+    }
+  },
+  {
+    "rule": "m.status_item_marker_shot",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "owner_has_ranged_weapon": true,
+      "target": "b",
+      "owner_target": "b",
+      "marker_sees_target": true,
+      "target_priority_satisfied": false,
+      "marker_range": 4,
+      "cover": "open",
+      "posture": "t.upright_free",
+      "hit_die": 4,
+      "supply_face": 5
+    },
+    "expected": {
+      "may_fire": true,
+      "target": "b",
+      "hits": 2,
+      "profiles": {
+        "marker": "ready"
+      },
+      "strength": 2,
+      "damage": 1,
+      "penetration": 0,
+      "owner_eligible_for_stray_hit": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_shot",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "owner_has_ranged_weapon": true,
+      "target": "b",
+      "owner_target": "c",
+      "marker_sees_target": true,
+      "target_priority_satisfied": false,
+      "marker_range": 4,
+      "cover": "open",
+      "posture": "t.upright_free",
+      "hit_die": 4,
+      "supply_face": 5
+    },
+    "expected": {
+      "may_fire": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_shot",
+    "pages": [
+      84
+    ],
+    "inputs": {
+      "owner_has_ranged_weapon": true,
+      "target": "b",
+      "owner_target": "b",
+      "marker_sees_target": true,
+      "target_priority_satisfied": false,
+      "marker_range": 13,
+      "cover": "open",
+      "posture": "t.upright_free",
+      "hit_die": null,
+      "supply_face": 1,
+      "supply_checks": [
+        [
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "may_fire": true,
+      "target": "b",
+      "hits": 0,
+      "profiles": {
+        "marker": "restricted_empty"
+      },
+      "strength": 2,
+      "damage": 1,
+      "penetration": 0,
+      "owner_eligible_for_stray_hit": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71
+    ],
+    "inputs": {
+      "event": "spot",
+      "equipment": "scanner",
+      "within_detection_range": true,
+      "detection_target": 4,
+      "face": 3
+    },
+    "expected": {
+      "spotted": true
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71
+    ],
+    "inputs": {
+      "event": "spot",
+      "equipment": "scanner",
+      "within_detection_range": true,
+      "detection_target": 2,
+      "face": 1
+    },
+    "expected": {
+      "spotted": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71,
+      84
+    ],
+    "inputs": {
+      "event": "aim",
+      "equipment": "scanner",
+      "aimed_earlier_this_activation": true,
+      "other_hit_modifier": -1
+    },
+    "expected": {
+      "hit_modifier": 0
+    }
+  }
+]

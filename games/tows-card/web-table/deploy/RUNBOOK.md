@@ -7,8 +7,8 @@ This covers a Linux server behind Cloudflare, sized for a few dozen players. One
 **With Docker (recommended).** On the server:
 
 ```sh
-git clone https://github.com/tachyon-beep/ml_card_game.git /opt/ml_card_game
-cd /opt/ml_card_game/constructed-games/themes/the-one-who-stayed/web-table
+git clone https://github.com/tachyon-beep/mlgame-reference-library.git /opt/mlgame-reference-library   # private repo: use a deploy key or token
+cd /opt/mlgame-reference-library/games/tows-card/web-table
 echo "ADMIN_KEY=$(openssl rand -hex 16)" > .env      # keep this; it opens /admin
 docker compose up -d --build
 curl -s http://127.0.0.1:8047/healthz                # prints ok
@@ -19,7 +19,7 @@ The container listens on `127.0.0.1:8047` only, restarts on its own, and keeps g
 **Without Docker.** Install Node 20 or later. Then:
 
 ```sh
-cd /opt/ml_card_game/constructed-games/themes/the-one-who-stayed/web-table
+cd /opt/mlgame-reference-library/games/tows-card/web-table
 npm ci --omit=dev && npm run build
 sudo useradd --system --no-create-home tows
 echo "ADMIN_KEY=$(openssl rand -hex 16)" | sudo tee /etc/tows-table.env
@@ -57,8 +57,8 @@ The page connects back with `wss://` when it is served over HTTPS, so Cloudflare
 ## 4. Update
 
 ```sh
-cd /opt/ml_card_game && git pull
-cd constructed-games/themes/the-one-who-stayed/web-table
+cd /opt/mlgame-reference-library && git pull
+cd games/tows-card/web-table
 docker compose up -d --build        # or: npm ci --omit=dev && npm run build && sudo systemctl restart tows-table
 ```
 

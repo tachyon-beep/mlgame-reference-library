@@ -1,0 +1,442 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter VII · Independent units and devices | ML Game Reference Library</title>
+<style>:root{--ink:#202823;--green:#305448;--line:#c4cdc6;--paper:#fcfbf6;--quiet:#4d5a53;font-family:"Source Sans 3","Liberation Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main,.bar{max-width:58rem;margin:auto;padding:0 3.5rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:.86rem}.bar i{color:#829087;padding:0 .5em}.bar a{margin-left:1em}
+article{padding:2.25rem 0 5rem}p,li{font:1.07rem/1.56 "Source Serif 4","Liberation Serif",Georgia,serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{color:#142b22}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover{border-top:.65rem solid var(--green);border-bottom:1px solid var(--green);padding:1.1rem 0 1.3rem;margin-bottom:2.4rem}.series,.imprint,.number,.spec{font:600 .78rem/1.5 "IBM Plex Mono","Liberation Mono",monospace;letter-spacing:.07em}.series{display:flex;justify-content:space-between}.series span,.number,.spec{text-transform:uppercase;color:var(--green)}.titleblock{padding:5.6rem 0 4rem}.titleblock h1{font:normal clamp(4.4rem,10vw,7.2rem)/1 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.055em;margin:0}.titleblock p{font:1.35rem/1.3 "Source Sans 3",Arial,sans-serif;margin:.7rem 0}.imprint{display:flex;justify-content:space-between;gap:1em;font-size:.72rem;letter-spacing:0;font-weight:normal}
+.chapter{border-top:5px solid var(--green);padding-top:1.25rem}.chapter h1{font:normal 3.5rem/1.06 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.035em;max-width:18em;margin:1.15rem 0 2rem}.topics{font-size:.85rem;line-height:1.8;border-block:1px solid var(--line);padding:.9rem 0}
+h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-top:1px solid var(--green);padding-top:.65em;margin:2.1em 0 .6em}h3{font-size:1.2rem}.spec{border-left:4px solid var(--green);padding:.55em .9em;background:#e8ede7;margin:1.6em 0 .7em}h4{font-size:1.22rem;margin:1.6em 0 .65em}p strong{font:600 .92em/1.3 "Source Sans 3",Arial,sans-serif}.identifier,.refs{font:normal .82rem/1.55 "Source Sans 3",Arial,sans-serif;color:var(--quiet)}code{font-family:"IBM Plex Mono","Liberation Mono",monospace;overflow-wrap:anywhere}.identifier{border-bottom:1px solid var(--line);padding-bottom:1em}
+.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.37;font-variant-numeric:tabular-nums}td,th{padding:.42em .55em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8ede7;border-top:1px solid var(--green);font-weight:600}.wide{font-size:.79rem}tr:nth-child(even){background:#f4f5ef}
+@media(max-width:640px){main,.bar{padding-inline:1.1rem}.chapter h1{font-size:2.5rem}.titleblock{padding:4rem 0}.imprint{flex-direction:column}.bar a{margin-left:.6em}}
+@page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
+@media print{.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+.series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
+@media print{:root{background:white}}
+
+caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
+.deployment{break-inside:avoid;margin:1.25em 0}.deployment svg{display:block;width:54mm;max-width:100%;font:2.6px sans-serif;fill:currentColor}
+.deployment figcaption{font-size:.88em;margin-top:.5em}
+@media print{
+  .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
+  .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
+  .print-topics li>a{min-width:0}
+  .print-topics .folio{flex:none;white-space:nowrap}
+  caption{break-after:avoid}
+}
+
+.reference-table{font-size:.94rem;overflow-wrap:normal;word-break:normal}
+.reference-table caption{color:var(--green);font-size:.98em}
+.fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
+.fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.fields col:first-child{width:28%}
+.reference-table .table-context th{width:auto;text-align:left;border-bottom:0;background:white;color:var(--green)}
+.roles th:first-child{width:34%}.roles th:last-child{width:19%}
+.faces th:first-child{width:12%}.faces th:last-child{width:18%}
+.cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
+.revisions th:first-child{width:13%}
+@media print{
+  .reference-table{font-size:9.5pt;line-height:1.32}
+  .reference-table th,.reference-table td{padding:.29em .45em}
+}
+
+.action-menu,.encounter-finder{table-layout:fixed}
+.action-menu th:nth-child(1){width:18%}.action-menu th:nth-child(2){width:16%}
+.action-menu th:nth-child(3){width:38%}
+.encounter-finder th:first-child{width:25%}.encounter-finder th:nth-child(2){width:13%}
+@media print{.action-lookup,.roster-finder{break-inside:avoid}}
+@media print{
+  .print-finder th:first-child{width:21%}
+  .print-finder th:nth-child(2){width:11%}
+  .print-finder th:nth-child(3){width:11%}
+}
+@media print{.revision-register{break-before:page}h5{break-after:avoid}}
+.page-reference{white-space:nowrap}
+h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
+.boxed-setups{table-layout:fixed}.boxed-setups th:nth-child(1){width:6%}.boxed-setups th:nth-child(2){width:37%}.boxed-setups th:nth-child(3){width:23%}.boxed-setups th:nth-child(4){width:19%}
+@media print{.rank-profiles,.boxed-setups,.boxed-setup-lookup{break-inside:avoid}}
+@media print{[id="01-battle--play-one-round"]{break-before:page}}
+
+.deployment svg{width:78mm;font-size:2.2px}
+@media print{.glossary-entry,.replay-step,.boundary-examples{break-inside:avoid}}
+.deck-lookup,.glossary-finder{table-layout:fixed}
+.deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
+.glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
+@media print{.faces{break-inside:avoid}}
+
+@media print{[id="appendix-d-example--fixed-replay"]{break-before:page}.play-step{break-inside:avoid}.play-step .print-topics ul{margin-block:.4em .8em}}
+
+h4:has(+.identifier){margin-bottom:.25em}
+h4+.identifier{margin-top:0;border-bottom:0;padding-bottom:0}
+@media print{
+  h4+.identifier,.table-intro{break-after:avoid}
+  p:has(>strong:only-child):has(+ul){break-after:avoid}
+}
+
+/* Front matter */
+.cover .series{display:block;font:600 1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:.015em}
+.cover .series strong{margin-right:.25em}
+.titleblock .purpose{max-width:34em;margin-top:1.3em;font:1.1rem/1.45 "Source Serif 4","Liberation Serif",serif}
+.cover .imprint{display:flex;justify-content:flex-start;gap:3em;flex-wrap:wrap;margin-top:0}
+.imprint dt,.directory-heading .column-label{font:600 .86rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.imprint dd{margin:.3em 0 0;font:1rem/1.3 "Source Sans 3","Liberation Sans",sans-serif}
+.book-directory .directory-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+.book-directory h3{margin:.7em 0 .3em}
+.book-directory ul{list-style:none;padding:0;margin:.3em 0 .8em}
+.book-directory li{font:1rem/1.4 "Source Sans 3","Liberation Sans",sans-serif;padding:.28em 0}
+#contents .book-directory li a{display:flex;gap:.7em;align-items:baseline}
+#contents .book-directory a:has(.folio)::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.citation{break-inside:avoid}
+@media print{
+  #contents .book-directory li{display:block;font:10.5pt/1.35 "Source Sans 3","Liberation Sans",sans-serif}
+  #contents h2{margin:.2em 0 .5em;font-size:23pt}
+  #contents h2[id$="open-board"]{break-before:page}
+  #contents h2[id$="read-a-rule"]{font-size:17pt;margin-top:.8em}
+  #contents .reference-table{table-layout:fixed}
+  #contents .reference-table th:first-child{width:20%}
+  #contents .reference-table th:last-child{width:29%}
+  .book-directory .folio{font-size:9pt}
+  .cover .series{font-size:12pt}
+  .cover .purpose{font-size:13pt}
+}
+
+.attack-ratings,.attack-properties {font-variant-numeric:tabular-nums}
+.attack-ratings :is(td,th):nth-child(n+5),.attack-ratings :is(td,th):nth-child(2),
+.attack-properties :is(td,th):nth-child(2) {text-align:right}
+@media print {
+  .attack-ratings :is(th,td) {padding-inline:.31em}
+  .attack-properties th:first-child {width:16%}
+  .attack-properties th:nth-child(2) {width:9%}
+}
+
+.deployment-coordinates :is(th,td):not(:first-child) {text-align:right}
+
+@media print, (min-width: 700px) {
+  .deployment-setup {display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; break-inside:avoid}
+  .deployment-setup .table-wrap,.deployment-setup figure {margin:.5em 0}
+}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html#directory">Contents</a> <a href="06-encounters.html">Previous</a> <a href="08-tactical-cards.html">Next</a></div></nav><main><article id="07-independent-units"><header class="chapter"><div class="number">Chapter VII</div><h1>Independent units and devices</h1></header><nav class="topics" aria-label="Chapter topics"><a href="07-independent-units.html#topic-406">Independent bystanders and compulsory pursuers</a> · <a href="07-independent-units.html#topic-407">Variable allegiance and proximity or isolation hazards</a> · <a href="07-independent-units.html#topic-408">Minor independent units and alternate profiles</a> · <a href="07-independent-units.html#topic-413">Major independent units</a> · <a href="07-independent-units.html#topic-417">Controllable devices and infiltrating units</a></nav>
+<h2 id="topic-406">Independent bystanders and compulsory pursuers</h2>
+<p><strong>Bystanders.</strong> The moderator chooses how many enter and where to put them. In the final phase the moderator or a third participant activates them and chooses their actions. Assign equipment before play. The protected agent uses a different profile and normally has a sidearm, ordinary protection and a displacement field. <a href="06-encounters.html#m.crowd_profile">Bystander ratings</a> · <a href="06-encounters.html#m.protected_profile">Agent ratings and equipment</a></p>
+<h3>Activate a compulsory pursuer</h3>
+<p>Pursuers activate only in the final phase. The participant holding priority controls the first pursuer. Alternate control of one pursuer at a time. For each activation, use the first row that applies.</p>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Condition, in order</th><th scope="col">Compulsory action</th></tr></thead><tbody><tr><td>1. The pursuer is engaged.</td><td>Spend its actions fighting.</td></tr><tr><td>2. It can charge a participant’s unit.</td><td>Charge a participant’s unit.</td></tr><tr><td>3. Neither condition applies.</td><td>Spend its actions moving towards the nearest participant’s unit.</td></tr></tbody></table></div>
+<p>Use unarmed attacks and apply each of the three defensive skills whenever able. <a href="01-battle.html#m.skill_reduce_injury_pool">Injury dice</a> · <a href="01-battle.html#m.skill_prepare_recovery">Recovery</a> · <a href="01-battle.html#m.skill_waive_suppression">Suppression</a>.</p>
+<p><a href="06-encounters.html#m.surrounded_setup">Pursuer ratings</a> · <a href="06-encounters.html#m.external_schedule">Activation order</a> · <a href="06-encounters.html#m.external_pursuit">Pursuit</a> · Source pp. 395, 406.</p>
+<h3 class="spec">Specification</h3>
+<h4 id="m.civilian_control">Assign independent bystander activations</h4>
+<p class="identifier"><code>m.civilian_control</code> · Source p. 406</p>
+<p><strong>When</strong> — At setup and in the final phase of a scenario using neutral bystanders.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.participant">Participant</a></p>
+<p><strong>Applies when</strong> — The moderator adds independent bystanders.</p>
+<p><strong>Choice</strong> — The moderator chooses their number and deployment. The moderator or a third participant chooses their actions.</p>
+<p><strong>Result</strong> — Activate the bystanders under that controller in the final phase.</p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a> · <a href="appendix-a-glossary.html#t.activation">Activation</a> · <a href="appendix-a-glossary.html#t.campaign_manager">Campaign organizer</a></p>
+<h4 id="m.independent_profile_catalog">Choose the independent profile and apply its own equipment guidance</h4>
+<p class="identifier"><code>m.independent_profile_catalog</code> · Source pp. 406–407</p>
+<p><strong>When</strong> — Before deploying independent units.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.campaign_manager">Campaign organizer</a></p>
+<p><strong>Applies when</strong> — A scenario or its moderator includes one of these independent profiles.</p>
+<p><strong>Choice</strong> — Bystanders receive equipment at the moderator’s discretion, preferably inexpensive ordinary arms. For the protected agent the listed armour, displacement field and sidearm are usual equipment. For a recruitable unit agree on the represented equipment before play.</p>
+<p><strong>Result</strong> — Use the linked twelve-rating profile for the chosen type. Pursuers use the unarmed profile, activate in the final phase and must use their three defensive skills when able. For recruitable units the common profile is suggested. Their two possible controllers agree on equipment even if the loadout is expensive.</p>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="06-encounters.html#m.crowd_profile">Use the bystander profile in the crowd encounter</a> · <a href="06-encounters.html#m.protected_profile">Assign the protected member its profile and equipment</a> · <a href="06-encounters.html#m.surrounded_setup">Deal small crews and count the independent units</a> · <a href="06-encounters.html#m.recruit_setup">Select four units on each side and agree on recruit profiles</a> · <a href="07-independent-units.html#m.civilian_control">Assign independent bystander activations</a> · <a href="06-encounters.html#m.external_schedule">Activate independent units in rotation</a> · <a href="06-encounters.html#m.external_pursuit">Resolve compulsory pursuit</a></p>
+<p><strong>Procedures specified elsewhere</strong></p>
+<p><a href="06-encounters.html#m.external_schedule">Activate independent units in rotation</a> · <a href="06-encounters.html#m.protected_profile">Assign the protected member its profile and equipment</a> · <a href="06-encounters.html#m.surrounded_setup">Deal small crews and count the independent units</a> · <a href="06-encounters.html#m.external_pursuit">Resolve compulsory pursuit</a> · <a href="06-encounters.html#m.crowd_profile">Use the bystander profile in the crowd encounter</a></p>
+<h2 id="topic-407">Variable allegiance and proximity or isolation hazards</h2>
+<p><strong>Recruitable unit.</strong> Agree on the equipment shown for each recruit before the battle. Either side can gain control, so include expensive equipment only by mutual agreement. For the suggested common profile, use movement 5″, contact and ranged accuracy 4+, strength and resistance 3, one wound, reflex 4+, one attack, command 8+, composure and resolve 7+, and reasoning 8+. The recruitment encounter supplies the action for gaining or changing allegiance. <a href="06-encounters.html#m.scenario_convert_bystander">Recruitment action</a></p>
+<p><strong>Stationary hazard.</strong> If both participants agree, after both crews deploy the defender may place one marker more than 6″ from every unit. With no defender, the roll-off winner places it. A 32 mm base is suggested. At the end of any unit’s activation within 6″, roll a D6. A natural 6 or a roll higher than the distance in inches triggers one immediate attack against that unit. At exactly 4″, for example, a 5 or 6 triggers it.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Column group 1 of 2</caption><thead><tr><th scope="col">Hazard</th><th scope="col">Movement</th><th scope="col">Contact accuracy</th><th scope="col">Ranged accuracy</th><th scope="col">Strength</th><th scope="col">Resistance</th><th scope="col">Wounds</th></tr></thead><tbody><tr><td>Stationary marker</td><td>—</td><td>4+</td><td>—</td><td>6</td><td>4</td><td>3</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="reference-table "><caption>Column group 2 of 2</caption><thead><tr><th scope="col">Hazard</th><th scope="col">Reflex</th><th scope="col">Attacks</th><th scope="col">Command</th><th scope="col">Composure</th><th scope="col">Resolve</th><th scope="col">Reasoning</th></tr></thead><tbody><tr><td>Stationary marker</td><td>—</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>Its contact attack reaches from base contact to 6″ with no accuracy adjustment, uses bearer strength, has penetration −2 and damage 3, and can displace the target. The marker stays upright and immobile. Units can approach within 1″ or enter base contact without charging. Ranged and contact attacks can damage it. Remove it at zero wounds. <a href="06-encounters.html#m.proximity_trigger">Attack and displacement</a></p>
+<p><strong>Isolation hazard.</strong> In a scenario using this rule, check when a unit activates. If there is no other unit from either side within 8″, roll once.</p>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">D6</th><th scope="col">Effect on this activation</th></tr></thead><tbody><tr><td>1</td><td>Resolve a strength-6 hit, penetration −1, damage 2. If it incapacitates the unit, remove it as a casualty.</td></tr><tr><td>2–3</td><td>The unit takes no actions.</td></tr><tr><td>4–5</td><td>The unit can take one action.</td></tr><tr><td>6</td><td>Activate normally.</td></tr></tbody></table></div>
+<p>Source p. 407.</p>
+<h3 class="spec">Specification</h3>
+<p><strong>Procedures specified elsewhere</strong></p>
+<p><a href="06-encounters.html#m.proximity_place">Add an optional stationary hazard</a> · <a href="07-independent-units.html#m.independent_profile_catalog">Choose the independent profile and apply its own equipment guidance</a> · <a href="06-encounters.html#m.isolation_event">Resolve an isolated activation</a> · <a href="06-encounters.html#m.recruit_setup">Select four units on each side and agree on recruit profiles</a> · <a href="06-encounters.html#m.proximity_trigger">Test the nearby hazard</a></p>
+<h2 id="topic-408">Minor independent units and alternate profiles</h2>
+<h3>Choose an ordinary minor unit</h3>
+<p>Use the minor unit called for by the encounter or an appropriate substitute. Against a small target, apply −1 to ranged attack rolls and exclude the unit when assigning stray hits. <a href="07-independent-units.html#m.small_external_target">Small targets</a>.</p>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Ordinary profile</th><th scope="col">Small target?</th><th scope="col">Protection save</th><th scope="col">Source p.</th></tr></thead><tbody><tr><td>Generic unarmed</td><td>Yes</td><td>None listed</td><td>408</td></tr><tr><td>Armoured infiltrator</td><td>No</td><td>Ordinary 4+</td><td>408</td></tr><tr><td>Resilient converter</td><td>No</td><td>None listed</td><td>408</td></tr><tr><td>Evasive contact</td><td>Yes</td><td>4+, unaffected by penetration</td><td>409</td></tr><tr><td>Armoured contact</td><td>No</td><td>Ordinary 5+</td><td>409</td></tr><tr><td>Linked guardian</td><td>Yes</td><td>None listed</td><td>409</td></tr></tbody></table></div>
+<p>Use the same profile name to find its twelve ratings and attack options in Chapter VI. For a group of resilient converters, the moderator uses the one-action movement, injury and recovery rules. <a href="06-encounters.html#m.minor_ordinary_profile">Ordinary ratings and attacks</a> · <a href="07-independent-units.html#m.random_contact_move">Converter movement</a> · <a href="07-independent-units.html#m.replacement_injury">Injury</a> · <a href="07-independent-units.html#m.replacement_recovery">Recovery</a>.</p>
+<h3>Optional adaptations</h3>
+<p>The editor identifies the five profiles on Source pp. 410–412 as adaptations of earlier material. If the organizer or participants choose one, use that variant’s ratings, protection, attacks and abilities. <a href="07-independent-units.html#m.minor_editorial_profile">Adapted profiles</a>.</p>
+<p>The binding climber’s quiet template skips the sentry noise check and lets a hidden user remain concealed when firing in darkness. Test to wound before applying binding. <a href="01-battle.html#silent-profile">Quiet attacks</a> · <a href="01-battle.html#m.binding_hit">Binding</a>.</p>
+<h3 class="spec">Specification</h3>
+<h4 id="m.small_external_target">Apply a small-unit target profile</h4>
+<p class="identifier"><code>m.small_external_target</code> · Source pp. 408, 409, 410, 412</p>
+<p><strong>When</strong> — During ranged target and stray-hit resolution.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — The external unit’s selected profile has the small-target property.</p>
+<p><strong>Result</strong> — Apply −1 to ranged attack rolls against it and exclude it from potential recipients of stray hits.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>One nimble profile also has an intrinsic 4+ save unaffected by the attack’s penetration modifier. Other small profiles do not inherit that save.</li>
+</ul>
+<p class="refs"><strong>Related rules</strong> — <a href="01-battle.html#m.shot_roll">Check an ordinary ranged hit</a> · <a href="01-battle.html#m.shot_stray">Resolve an intervening recipient</a> · <a href="01-battle.html#m.impact_save">Resolve one protection check</a></p>
+<h4 id="m.random_contact_move">Move the resilient independent unit</h4>
+<p class="identifier"><code>m.random_contact_move</code> · Source p. 408</p>
+<p><strong>When</strong> — During activation of a unit with the random-movement profile.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — This profile is in use.</p>
+<p><strong>Check</strong> — Roll 2D6 inches for a move.</p>
+<p><strong>Result</strong> — Allow one action each activation. A move ending in base contact with an enemy counts as a charge and grants an immediate attack.</p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.profile">Profile</a> · <a href="appendix-a-glossary.html#t.action">Action</a></p>
+<h4 id="m.replacement_injury">Apply the resilient injury override</h4>
+<p class="identifier"><code>m.replacement_injury</code> · Source pp. 86, 408</p>
+<p><strong>When</strong> — When resolving injury or suppression on the random-movement profile.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — The independent unit uses the resilient profile.</p>
+<p><strong>Result</strong> — Ignore suppression and every injury-die result except immediate removal. Convert that result into incapacitation and leave the unit on the board. The unit automatically passes composure checks.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>Only a finishing action against this unit while it is incapacitated can take it off the board. Burning does not automatically cause panic and the unit cannot attempt to extinguish itself.</li>
+<li>An item that explicitly overrides this injury protection follows its own effect.</li>
+</ul>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.random_contact_move">Move the resilient independent unit</a> · <a href="appendix-a-glossary.html#t.profile">Profile</a> · <a href="appendix-a-glossary.html#t.incapacitated">Incapacitated</a> · <a href="appendix-a-glossary.html#t.suppressed">Suppressed</a> · <a href="appendix-a-glossary.html#t.composure">Composure</a> · <a href="01-battle.html#m.property_special_target_damage">Resolve the anti-vegetation profile against two special target types</a></p>
+<h4 id="m.replacement_recovery">Restore the resilient unit</h4>
+<p class="identifier"><code>m.replacement_recovery</code> · Source p. 408</p>
+<p><strong>When</strong> — At its recovery step.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — The resilient unit remains on the board incapacitated.</p>
+<p><strong>Result</strong> — Return the unit to standing. It takes no other action in this recovery step.</p>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.replacement_injury">Apply the resilient injury override</a> · <a href="appendix-a-glossary.html#t.round">Round</a> · <a href="appendix-a-glossary.html#t.recovery_attempt">Recovery attempt</a></p>
+<h4 id="m.end_conversion">Replace a defeated enemy</h4>
+<p class="identifier"><code>m.end_conversion</code> · Source p. 408</p>
+<p><strong>When</strong> — During the final phase.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.battle">Battle</a></p>
+<p><strong>Applies when</strong> — A unit with the random-movement profile removed an opposing unit as a casualty.</p>
+<p><strong>Result</strong> — Place a unit with that profile in place of the removed enemy. At battle end the original enemy enters campaign recovery with no further effects from conversion.</p>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.random_contact_move">Move the resilient independent unit</a> · <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a> · <a href="appendix-a-glossary.html#t.campaign_absence">Injury absence</a></p>
+<h4 id="m.guardian_block">Protect an attached unit’s owner</h4>
+<p class="identifier"><code>m.guardian_block</code> · Source p. 409</p>
+<p><strong>When</strong> — When an enemy attempts a finishing action against the owner.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — A bystander’s attached guardian is standing and within 3 inches of its owner.</p>
+<p><strong>Result</strong> — Disallow the finishing action against that owner.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>The guardian qualifies in either standing posture, including when engaged.</li>
+</ul>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.linked_companion">Linked unit</a> · <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a> · <a href="appendix-a-glossary.html#t.upright_engaged">Upright and engaged</a></p>
+<h4 id="m.minor_editorial_profile">Select one of five optional editorial minor-unit profiles</h4>
+<p class="identifier"><code>m.minor_editorial_profile</code> · Source pp. 73, 88, 89, 410, 411, 412</p>
+<p><strong>When</strong> — When the organizer or participants select a legacy-derived minor-unit alternative.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.participant">Participant</a></p>
+<p><strong>Applies when</strong> — The optional adaptation block beginning on Source p. 410 is enabled.</p>
+<p><strong>Choice</strong> — Choose a profile suitable for this encounter.</p>
+<p><strong>Result</strong> — Use the profile’s twelve ratings, attack options, protection and individual abilities. The two flying forms have unarmed attacks, small-target protection and a contact accuracy penalty against them. The first climber has the small-target property. The two other climbing forms both have 6+ protection, a charge check and straight-line movement equipment. The faster one uses a reserve-bypassing contact item; the slower one has a silent binding template with supply 2+.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>The two protected climbing forms do not list the small-target property. The attaching flier replaces its ordinary contact attack sequence with attachment except where its entry permits unarmed reactions. The source labels this block an optional editorial update of older material.</li>
+</ul>
+<p><strong>Optional minor profiles.</strong> Movement is in inches. Accuracy, reflex, command, composure, resolve and reasoning are success thresholds.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Column group 1 of 3</caption><thead><tr><th scope="col">Source p.</th><th scope="col">Profile</th><th scope="col">Move (inches)</th><th scope="col">Contact</th><th scope="col">Ranged</th><th scope="col">Strength</th><th scope="col">Resistance</th></tr></thead><tbody><tr><td>410</td><td>Flying casualty modifier</td><td>8</td><td>3+</td><td>—</td><td>2</td><td>2</td></tr><tr><td>410</td><td>Small climber</td><td>5</td><td>3+</td><td>—</td><td>1</td><td>3</td></tr><tr><td>411</td><td>Fast climber</td><td>8</td><td>4+</td><td>6+</td><td>4</td><td>3</td></tr><tr><td>411</td><td>Binding climber</td><td>4</td><td>4+</td><td>6+</td><td>3</td><td>3</td></tr><tr><td>412</td><td>Attaching flier</td><td>8</td><td>5+</td><td>—</td><td>1</td><td>2</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="reference-table "><caption>Column group 2 of 3</caption><thead><tr><th scope="col">Source p.</th><th scope="col">Profile</th><th scope="col">Wounds</th><th scope="col">Reflex</th><th scope="col">Attacks</th><th scope="col">Command</th><th scope="col">Composure</th><th scope="col">Resolve</th></tr></thead><tbody><tr><td>410</td><td>Flying casualty modifier</td><td>1</td><td>4+</td><td>1</td><td>10+</td><td>8+</td><td>10+</td></tr><tr><td>410</td><td>Small climber</td><td>1</td><td>4+</td><td>1</td><td>10+</td><td>8+</td><td>10+</td></tr><tr><td>411</td><td>Fast climber</td><td>1</td><td>2+</td><td>1</td><td>9+</td><td>6+</td><td>6+</td></tr><tr><td>411</td><td>Binding climber</td><td>1</td><td>2+</td><td>1</td><td>9+</td><td>6+</td><td>6+</td></tr><tr><td>412</td><td>Attaching flier</td><td>1</td><td>3+</td><td>1</td><td>10+</td><td>8+</td><td>10+</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="reference-table "><caption>Column group 3 of 3</caption><thead><tr><th scope="col">Source p.</th><th scope="col">Profile</th><th scope="col">Reasoning</th></tr></thead><tbody><tr><td>410</td><td>Flying casualty modifier</td><td>9+</td></tr><tr><td>410</td><td>Small climber</td><td>9+</td></tr><tr><td>411</td><td>Fast climber</td><td>12+</td></tr><tr><td>411</td><td>Binding climber</td><td>12+</td></tr><tr><td>412</td><td>Attaching flier</td><td>9+</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Profile</th><th scope="col">Attack</th><th scope="col">Protection and special procedures</th></tr></thead><tbody><tr><td>Flying casualty modifier</td><td>Unarmed contact, bearer strength, penetration 0, damage 1.</td><td>Small target. Use <a href="07-independent-units.html#m.editorial_free_flight">flight</a> and the <a href="07-independent-units.html#m.editorial_casualty_supplement">additional casualty roll</a>.</td></tr><tr><td>Small climber</td><td>Contact, penetration −2, no listed strength or damage. Apply the <a href="01-battle.html#m.profile_reserve_bypassing_injury">direct injury check</a>.</td><td>Small target. Use <a href="07-independent-units.html#m.editorial_climber">full-rate climbing</a>.</td></tr><tr><td>Fast climber</td><td>Same contact attack as the small climber.</td><td>6+ armour. Use full-rate climbing, the <a href="07-independent-units.html#m.editorial_charge_check">incoming charge check</a> and <a href="01-battle.html#m.straight_transit">direct movement equipment</a>.</td></tr><tr><td>Binding climber</td><td>Quiet <a href="01-battle.html#m.area_taper_place">template</a>, strength 2, penetration 0, no numerical damage, supply 2+. A successful wound check <a href="01-battle.html#m.binding_hit">binds the recipient</a>.</td><td>Same 6+ armour, climbing, charge check and movement equipment as the fast climber.</td></tr><tr><td>Attaching flier</td><td>Use <a href="07-independent-units.html#m.editorial_adhesion">attachment</a> in place of ordinary contact attacks. A disengaging enemy can provoke an <a href="07-independent-units.html#m.editorial_pre_attachment">unarmed reaction</a> before attachment, with bearer strength, penetration 0 and damage 1.</td><td>Small target. Use <a href="07-independent-units.html#m.editorial_free_flight">flight</a>, <a href="07-independent-units.html#m.editorial_detach">release</a> and the <a href="07-independent-units.html#m.editorial_attachment_injury">replacement injury table</a>.</td></tr></tbody></table></div>
+<p>All five attack entries have no accuracy modifiers. Only the binding template lists a supply check. Only the two 6+ armour rows have an ordinary protection roll in these profiles.</p>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a> · <a href="appendix-a-glossary.html#t.profile">Profile</a> · <a href="appendix-a-glossary.html#t.attack_profile">Attack profile</a> · <a href="07-independent-units.html#m.small_external_target">Apply a small-unit target profile</a> · <a href="07-independent-units.html#m.editorial_free_flight">Optional editor adaptation for flying units</a> · <a href="07-independent-units.html#m.editorial_climber">Optional editor adaptation for climbing units</a> · <a href="07-independent-units.html#m.editorial_casualty_supplement">Roll an additional campaign consequence after a casualty</a> · <a href="07-independent-units.html#m.editorial_charge_check">Test a charge against either protected climbing profile</a> · <a href="01-battle.html#m.straight_transit">Use direct movement equipment</a> · <a href="01-battle.html#m.profile_silent_attack">Skip sentry noise and retain concealment for a quiet attack</a> · <a href="01-battle.html#m.binding_hit">Bind a recipient after a successful wound check</a> · <a href="01-battle.html#m.profile_reserve_bypassing_injury">Replace the normal wound check with a direct injury check</a> · <a href="07-independent-units.html#m.editorial_adhesion">Optional editor adaptation for attachment</a> · <a href="07-independent-units.html#m.editorial_detach">Optional editor adaptation for release</a> · <a href="07-independent-units.html#m.editorial_pre_attachment">Allow contact or disengagement before attachment</a> · <a href="07-independent-units.html#m.editorial_attachment_injury">Replace persistent injury for a casualty caused by the attaching flier</a></p>
+<h4 id="m.editorial_free_flight">Optional editor adaptation for flying units</h4>
+<p class="identifier"><code>m.editorial_free_flight</code> · Source pp. 410, 412</p>
+<p><strong>When</strong> — During movement when the participants select one of the adapted flying profiles.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — Optional editorial adaptation. Choose an eligible adapted profile.</p>
+<p><strong>Result</strong> — Ignore traversable terrain and move freely between levels. This unit cannot fall. Its base may not finish over an obstacle or another unit.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>Walls and impassable features still block travel. Eligible adapted flight profiles also impose −2 on opposing contact hit rolls.</li>
+</ul>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.obstacle">Low obstacle</a> · <a href="appendix-a-glossary.html#t.position">Position</a> · <a href="01-battle.html#m.distance">Measure a distance</a></p>
+<h4 id="m.editorial_casualty_supplement">Roll an additional campaign consequence after a casualty</h4>
+<p class="identifier"><code>m.editorial_casualty_supplement</code> · Source p. 410</p>
+<p><strong>When</strong> — After a unit is removed as a casualty by the first optional flying profile.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Check</strong> — Make the normal persistent-injury roll and roll another D6. A 1–3 on the extra die triggers a second D6 on the supplement.</p>
+<p><strong>Result</strong> — On the second die, 1 adds no effect. A 2 or 3 forces campaign recovery even if the ordinary result gave no absence. A 4–6 permanently removes the unit and destroys its weapons, protection and other equipment. A 4–6 on the first die adds no effect.</p>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>gate faces</td><td>1, 2, 3</td></tr><tr><td>outcomes</td><td>1 = no addition · 2-3 = campaign absence · 4-6 = permanent removal and inventory destruction</td></tr></tbody></table></div>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="01-battle.html#m.injury_persistent_roll">Roll for each removal result</a> · <a href="appendix-a-glossary.html#t.campaign_absence">Injury absence</a> · <a href="appendix-a-glossary.html#t.persistent_outcome">Lasting injury result</a> · <a href="07-independent-units.html#m.minor_editorial_profile">Select one of five optional editorial minor-unit profiles</a></p>
+<h4 id="m.editorial_climber">Optional editor adaptation for climbing units</h4>
+<p class="identifier"><code>m.editorial_climber</code> · Source pp. 410, 411, 414</p>
+<p><strong>When</strong> — When using an adapted climbing profile on a vertical route.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — Optional editorial adaptation. The profile grants full-movement allowance climbing.</p>
+<p><strong>Result</strong> — Use the same vertical rate as on a ladder even without a ladder.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>Other printed abilities depend on which adapted profile was selected.</li>
+</ul>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.movement_allowance">Movement allowance</a> · <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<h4 id="m.editorial_charge_check">Test a charge against either protected climbing profile</h4>
+<p class="identifier"><code>m.editorial_charge_check</code> · Source pp. 7, 92, 411</p>
+<p><strong>When</strong> — When an opposing unit declares a charge targeting this optional profile, before moving.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Check</strong> — Make a resolve check against the charging unit’s threshold.</p>
+<p><strong>Result</strong> — Failure prevents movement and ends that action immediately. On success continue normal charge resolution.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>The optional profile specifies the end of this action. The separate general charge-deterrence skill on Source p. 92 expressly ends the activation and has a different targeting condition.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>failure scope</td><td>charge action</td></tr></tbody></table></div>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.resolve">Resolve</a> · <a href="01-battle.html#m.characteristic_check">Test a unit rating</a> · <a href="01-battle.html#m.skill_charge_gate">Require resolve before charging this unit</a> · <a href="07-independent-units.html#m.minor_editorial_profile">Select one of five optional editorial minor-unit profiles</a></p>
+<h4 id="m.editorial_adhesion">Optional editor adaptation for attachment</h4>
+<p class="identifier"><code>m.editorial_adhesion</code> · Source pp. 410, 412</p>
+<p><strong>When</strong> — When replacing ordinary contact combat on the selected adapted profile.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — Optional editorial adaptation. An enemy is available and has no other attached unit of this profile.</p>
+<p><strong>Choice</strong> — Use its single attachment action.</p>
+<p><strong>Check</strong> — Roll D6. A natural 1 succeeds. Otherwise compare the result strictly below the stated reflex value.</p>
+<p><strong>Result</strong> — On success the victim becomes prone and unable to move or shoot while attached. Treat it as incapacitated while in contact combat.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>The text refers to the unit’s reflex without clearly distinguishing the attacker from the target. Several fliers may try against the same victim until one succeeds. Once one attaches, direct further attempts elsewhere.</li>
+</ul>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.contact">Engagement</a> · <a href="appendix-a-glossary.html#t.reflex">Reflex</a> · <a href="appendix-a-glossary.html#t.prone">Prone</a> · <a href="appendix-a-glossary.html#t.incapacitated">Incapacitated</a></p>
+<h4 id="m.editorial_detach">Optional editor adaptation for release</h4>
+<p class="identifier"><code>m.editorial_detach</code> · Source pp. 410, 412</p>
+<p><strong>When</strong> — When either the victim or attached unit activates, and again during recovery.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Applies when</strong> — Optional editorial adaptation. The unit remains attached.</p>
+<p><strong>Check</strong> — Roll 2D6 against the victim’s strength, adding strength of friendly units in base contact that assist.</p>
+<p><strong>Result</strong> — A total at or below effective strength removes the attached unit from play. A higher total leaves it attached and inflicts a strength-4 hit that disallows ordinary armour saves. Reaching zero wound reserve from this attacker causes immediate removal.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>A failed recovery-step roll inflicts no hit. The alternative lasting-injury table omits the valid D66 result 36.</li>
+</ul>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.editorial_adhesion">Optional editor adaptation for attachment</a> · <a href="appendix-a-glossary.html#t.strength">Strength</a> · <a href="appendix-a-glossary.html#t.reserve_points">Wound reserve</a> · <a href="appendix-a-glossary.html#t.persistent_outcome">Lasting injury result</a></p>
+<h4 id="m.editorial_pre_attachment">Allow contact or disengagement before attachment</h4>
+<p class="identifier"><code>m.editorial_pre_attachment</code> · Source p. 412</p>
+<p><strong>When</strong> — When a unit faces an attaching flier that has not secured an attachment.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Choice</strong> — The target may try a contact attack before attachment or may disengage while still unattached.</p>
+<p><strong>Result</strong> — When the target disengages, the flier may resolve unarmed reaction attacks. Once attached, the victim instead uses the release procedure.</p>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>conditional reaction</td><td>unarmed</td></tr></tbody></table></div>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="appendix-a-glossary.html#t.reaction">Reaction attack</a> · <a href="appendix-a-glossary.html#t.contact">Engagement</a> · <a href="07-independent-units.html#m.editorial_adhesion">Optional editor adaptation for attachment</a> · <a href="07-independent-units.html#m.editorial_detach">Optional editor adaptation for release</a> · <a href="01-battle.html#m.contact_select">Select contact attacks</a></p>
+<h4 id="m.editorial_attachment_injury">Replace persistent injury for a casualty caused by the attaching flier</h4>
+<p class="identifier"><code>m.editorial_attachment_injury</code> · Source pp. 92, 145, 412</p>
+<p><strong>When</strong> — At persistent injury resolution for this optional profile’s victim.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Check</strong> — Roll one ordered D66 using the replacement table.</p>
+<p><strong>Result</strong> — 11–16 causes campaign recovery and grants charge deterrence, or strengthens the test if already owned. 21–26 causes recovery and permanently improves composure and command by one each. 31–35 uses ordinary recovery-only injury. 41–46 applies the ordinary ranged-accuracy injury, 51–53 the combined reasoning/resolve injury, 54–56 the resistance injury, and 61–66 the ordinary immediate-death outcome.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>The printed table contains no entry for 36. The ordinary outcome table does not fill the gap. Standard penalties and the conditional attacker experience on the death outcome use their normal rules.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>table</td><td>11-16 = gain or enhance deterrence and absence · 21-26 = improve command composure and absence · 31-35 = standard 31 · 36 = unassigned · 41-46 = standard 52 · 51-53 = standard 51 · 54-56 = standard 56 · 61-66 = standard 66</td></tr></tbody></table></div>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.editorial_scar_check">Resolve an enhanced charge-deterrence check</a> · <a href="01-battle.html#m.injury_persistent_table">Apply a lasting injury result</a> · <a href="03-campaigns.html#m.injury_persistent_bounds">Apply permanent statistic floors</a> · <a href="01-battle.html#m.skill_charge_gate">Require resolve before charging this unit</a> · <a href="appendix-a-glossary.html#t.campaign_absence">Injury absence</a> · <a href="07-independent-units.html#m.editorial_detach">Optional editor adaptation for release</a></p>
+<h4 id="m.editorial_scar_check">Resolve an enhanced charge-deterrence check</h4>
+<p class="identifier"><code>m.editorial_scar_check</code> · Source pp. 7, 92, 412</p>
+<p><strong>When</strong> — When an enemy must test against a unit that gained the repeated deterrence result.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.unit">Unit</a></p>
+<p><strong>Applies when</strong> — The persistent outcome granting deterrence occurred while the affected unit already had that skill.</p>
+<p><strong>Check</strong> — Roll three D6, remove one highest face, and test the sum of the two remaining dice against the opposing unit’s resolve threshold.</p>
+<p><strong>Result</strong> — Apply the normal deterrence result. Failure prevents the charge move and ends the charger’s activation.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>With a tied largest face, discard only one die. An ordinary first grant of deterrence keeps its standard two-die test.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>dice</td><td>3</td></tr><tr><td>discard highest</td><td>1</td></tr></tbody></table></div>
+<p><em>Optional rule.</em></p>
+<p class="refs"><strong>Related rules</strong> — <a href="01-battle.html#m.skill_charge_gate">Require resolve before charging this unit</a> · <a href="07-independent-units.html#m.editorial_attachment_injury">Replace persistent injury for a casualty caused by the attaching flier</a> · <a href="01-battle.html#m.characteristic_check">Test a unit rating</a> · <a href="appendix-a-glossary.html#t.resolve">Resolve</a></p>
+<p><strong>Procedures specified elsewhere</strong></p>
+<p><a href="01-battle.html#m.skill_contact_crowd">Ignore crowding and assist while engaged</a> · <a href="06-encounters.html#m.minor_ordinary_profile">Select one of six ordinary minor independent-unit profiles</a> · <a href="01-battle.html#m.straight_transit">Use direct movement equipment</a></p>
+<h2 id="topic-413">Major independent units</h2>
+<p>Choose the opponent before play. Unless the moderator directs it, resolve its behaviour at the start of each final phase using <a href="07-independent-units.html#m.external_hunter">the automatic target order</a>.</p>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">Source p.</th><th scope="col">Build</th><th scope="col">How to play it</th></tr></thead><tbody><tr><td>413</td><td>Armoured leader</td><td>Bring two companions using the armoured infiltrator row on Source p. 408. The leader’s contact attack uses current strength, penetration −3 and damage 2. Both shooting and charging it require the attacker to test resolve on the lowest two of 3D6. <a href="04-moderated-play.html#m.major_fixed_profile">Leader</a> · <a href="06-encounters.html#m.minor_ordinary_profile">Companions</a></td></tr><tr><td>413</td><td>Randomized roster member</td><td>Roll once for each of six ratings when added to the roster. Roll movement again for each move or charge. It can only move, charge, fight unarmed or finish an incapacitated opponent. <a href="02-rosters.html#m.major_rolled_profile">Rating table</a> · <a href="02-rosters.html#m.major_restricted_action">Movement and actions</a> · <a href="02-rosters.html#m.major_condition_override">Injury</a> · <a href="02-rosters.html#m.major_wrap_restraint">Retention after battle</a></td></tr><tr><td>414</td><td>Fixed alternatives</td><td>The adapted climber has a quiet binding template and two contact attacks, 4+ armour and a resolve gate against shooting or charging. The evasive striker may carry the two listed contact items. The slow opponent has a charge-only resolve gate, ignores suppression and resists finishing actions. <a href="04-moderated-play.html#m.major_fixed_profile">Ratings, items and skills</a> · <a href="04-moderated-play.html#m.external_resolve_gate">Resolve gates</a></td></tr><tr><td>415</td><td>Graded ability user</td><td>Choose a grade. Its unmodifiable save is 6+, 5+ or 4+ in grade order. All have elevation movement and a burning template attack. Roll a D6 for each additional ability, one, two or three rolls respectively. Each activation the controller can use two actions or choose D3. Only the highest grade requires an ordinary resolve check from an enemy targeting it with a basic fight or shoot action. <a href="04-moderated-play.html#m.major_caster_profile">Ratings and skills</a> · <a href="04-moderated-play.html#m.external_profile_grade">Ability table</a></td></tr><tr><td>416</td><td>Custom opponent</td><td>Agree on the build before battle or use the moderator’s design. Pick one of three rows within the chosen grade. Grades one to three allow respectively one, two or three attack items and the same number of equipment items, with two, three or four skills. The five attack options include a 3″ restraining attack, a 1″ double-damage attack and the quiet binding template. <a href="04-moderated-play.html#m.external_build_slots">Nine rating rows, items and skill groups</a></td></tr></tbody></table></div>
+<h3 class="spec">Specification</h3>
+<h4 id="m.external_hunter">Control a major opponent at the final-phase opening</h4>
+<p class="identifier"><code>m.external_hunter</code> · Source pp. 363, 413, 414</p>
+<p><strong>When</strong> — At the start of each final phase.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — A scenario requests the ordinary major independent target; one of the catalogue profiles may substitute. No moderator is controlling it.</p>
+<p><strong>Check</strong> — Check base contact first. Otherwise find the nearest unit. If there is no visible enemy, determine the closest enemy without requiring visibility.</p>
+<p><strong>Result</strong> — Fight contacted units. With no contacts, charge a nearest unit when in range or move toward it. If no enemy is visible use the explicit move toward the closest enemy.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>Under moderator control this automatic direction rule does not apply. There is no tie rule for equally near units. If used as a separately generated campaign complication, that module specifies its own controller and activation.</li>
+</ul>
+<p class="refs"><strong>Related rules</strong> — <a href="04-moderated-play.html#m.complication_control">Control an independent unit at round closure</a> · <a href="06-encounters.html#m.hunt_behaviour">Resolve the primary target’s final-phase action</a> · <a href="04-moderated-play.html#m.major_fixed_profile">Select one of four fixed independent-unit builds</a> · <a href="appendix-a-glossary.html#t.contact">Engagement</a> · <a href="appendix-a-glossary.html#t.round">Round</a></p>
+<p><strong>Procedures specified elsewhere</strong></p>
+<p><a href="04-moderated-play.html#m.external_build_slots">Build a graded custom independent unit</a> · <a href="01-battle.html#m.ability_ignore_elevation">Bypass ordinary elevation costs</a> · <a href="04-moderated-play.html#m.external_variable_budget">Exchange two actions for a random allowance</a> · <a href="01-battle.html#m.ability_induce_panic">Force a penalized panic test</a> · <a href="02-rosters.html#m.major_condition_override">Ignore specified conditions and restrain on casualty removal</a> · <a href="01-battle.html#m.ability_improve_mobility">Increase movement and improve three checks</a> · <a href="01-battle.html#m.ability_nearby_action_cap">Limit nearby units to one action</a> · <a href="04-moderated-play.html#m.major_template_cast">Make an immediate tapered attack after a successful cast</a> · <a href="04-moderated-play.html#m.major_displace">Move a visible enemy or obstacle after a successful ability hit</a> · <a href="07-independent-units.html#m.editorial_climber">Optional editor adaptation for climbing units</a> · <a href="01-battle.html#m.ability_force_supply_check">Require an immediate supply check</a> · <a href="04-moderated-play.html#m.external_profile_grade">Resolve graded protection and generate additional abilities</a> · <a href="02-rosters.html#m.major_wrap_restraint">Resolve the randomized roster member’s retention after battle</a> · <a href="02-rosters.html#m.major_restricted_action">Restrict actions and roll movement on every attempt</a> · <a href="02-rosters.html#m.major_rolled_profile">Roll six independent permanent characteristics</a> · <a href="04-moderated-play.html#m.major_caster_profile">Select a grade of independent ability user</a> · <a href="04-moderated-play.html#m.major_fixed_profile">Select one of four fixed independent-unit builds</a> · <a href="02-rosters.html#m.major_check_override">Set four mental-check outcomes without dice</a> · <a href="01-battle.html#m.ability_add_burning_trait">Temporarily add a condition property to one item</a> · <a href="04-moderated-play.html#m.external_resolve_gate">Test before an enemy targets a major opponent</a> · <a href="01-battle.html#m.straight_transit">Use direct movement equipment</a></p>
+<h2 id="topic-417">Controllable devices and infiltrating units</h2>
+<p><strong>Device (Source p. 417).</strong> Start powered down unless the moderator directs otherwise. A unit on either side within 1″ may spend a repeatable action and test reasoning. On success the device immediately becomes ready and joins that side until it powers down in the final phase. It ignores suppression. <a href="06-encounters.html#m.vault_profile">Ratings and loadout</a> · <a href="06-encounters.html#m.device_start">Power up</a> · <a href="06-encounters.html#m.device_shutdown">Shut down</a></p>
+<p><strong>Concealed infiltrator (Source pp. 417–418).</strong> When a weapon with a numerical damage rating hits and causes a wound, the wounded unit’s owner rolls a D6. On 5+, replace that unit with the infiltrator without recording incapacitation or casualty removal for the host. The current priority holder controls the infiltrator, which counts as friendly to neither side. On reveal, that participant rolls one D6 for the directive. <a href="06-encounters.html#m.infiltrator_profile">Ratings, attacks and equipment</a> · <a href="07-independent-units.html#m.infiltrator_recovery">Recovery</a></p>
+<div class="table-wrap"><table class="reference-table "><thead><tr><th scope="col">D6</th><th scope="col">Directive</th></tr></thead><tbody><tr><td>1–2</td><td>Fight when engaged. Otherwise shoot visible units, allocating shooting actions as evenly as possible, nearest first. Test composure normally to pass over a nearer target. Without a visible target, move toward the nearest unit.</td></tr><tr><td>3–4</td><td>Follow the attack directive against commanders. Fight another unit only if it engages the infiltrator or blocks its path to a commander.</td></tr><tr><td>5–6</td><td>When the infiltrator is revealed, find the board edge most distant from its position. The participant with priority chooses a point along that edge. Each activation it must make at least one move closer if possible. The controller may also shoot under the usual nearest-first directive. Remove the infiltrator if it ends a round touching the chosen point.</td></tr></tbody></table></div>
+<h3 class="spec">Specification</h3>
+<h4 id="m.device_reference_initial">Set the independent device’s initial power state</h4>
+<p class="identifier"><code>m.device_reference_initial</code> · Source p. 417</p>
+<p><strong>When</strong> — Before using the general device entry in a battle.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.campaign_manager">Campaign organizer</a></p>
+<p><strong>Choice</strong> — The moderator may override the default inactive state.</p>
+<p><strong>Result</strong> — Use the twelve device ratings, protection, ranged and contact item profiles and suppression immunity in the shared device profile. Start powered down unless the moderator chooses otherwise. During play use ordinary activation and final-phase shutdown.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>Starting active by moderator choice is distinct from being activated by a successful operator check. The general entry does not assign a starting controller or readiness marker to an initially active device. The separate defended-door scenario has a more specific referee-controlled alternative.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>default powered</td><td>No</td></tr><tr><td>moderator override</td><td>Yes</td></tr></tbody></table></div>
+<p class="refs"><strong>Related rules</strong> — <a href="06-encounters.html#m.vault_profile">Apply the device ratings, loadout and suppression immunity</a> · <a href="06-encounters.html#m.device_start">Take temporary control of an inactive device</a> · <a href="06-encounters.html#m.device_shutdown">Release the default device</a> · <a href="appendix-a-glossary.html#r.device_control">Device control</a> · <a href="appendix-a-glossary.html#t.activatable_device">Controllable device</a> · <a href="appendix-a-glossary.html#t.campaign_manager">Campaign organizer</a></p>
+<h4 id="m.infiltrator_module_entry">Enable the optional concealed-unit reference</h4>
+<p class="identifier"><code>m.infiltrator_module_entry</code> · Source pp. 417–418</p>
+<p><strong>When</strong> — Before using the concealed infiltrator outside its dedicated encounter.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.participant">Participant</a></p>
+<p><strong>Choice</strong> — Use the module when all participants agree or the moderator directs its use.</p>
+<p><strong>Result</strong> — Begin with the unit concealed. Apply the owner’s reveal check only when the qualifying wound occurs. On revelation use the reference profile and three-result directive table; the current priority holder controls the revealed unit under its directive and it counts as friendly to neither side.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>Including this reference alone provides no separate victory, reward, hidden-host roster or initial profile roll. The dedicated encounter supplies its own additional procedures.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>participant consent</td><td>all</td></tr><tr><td>moderator instructions suffice</td><td>Yes</td></tr><tr><td>revealed at setup</td><td>No</td></tr></tbody></table></div>
+<p class="refs"><strong>Related rules</strong> — <a href="06-encounters.html#m.infiltrator_reveal">Reveal a hidden independent unit</a> · <a href="06-encounters.html#m.infiltrator_profile">Instantiate the revealed independent unit</a> · <a href="07-independent-units.html#m.infiltrator_recovery">Override infiltrator injury and recovery</a> · <a href="06-encounters.html#m.infiltrator_directive">Assign the infiltrator’s objective</a> · <a href="06-encounters.html#m.infiltrator_attack">Execute an attack directive</a> · <a href="06-encounters.html#m.infiltrator_extract">Execute an exit directive</a> · <a href="appendix-a-glossary.html#t.campaign_manager">Campaign organizer</a></p>
+<h4 id="m.infiltrator_injury_pool">Apply a mixed injury pool to the revealed unit</h4>
+<p class="identifier"><code>m.infiltrator_injury_pool</code> · Source pp. 47, 48, 417</p>
+<p><strong>When</strong> — When one or more injury faces are resolved on the independent infiltrator.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Check</strong> — Read each injury die. Faces 1–2 reduce resistance by one, faces 3–5 incapacitate, and face 6 also incapacitates via the unit’s override.</p>
+<p><strong>Result</strong> — Resolve all minor faces and convert all direct injury-die removals to incapacitation. An incapacitated unit at zero resistance stays on the board, cannot recover, may still crawl and is vulnerable to a legal finishing action. Use actual remaining resistance for this zero check. A reference-profile recovery check at positive resistance disregards previous minor injuries for its threshold.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>The printed zero-resistance sentence describes crawling, recovery and a finishing action without setting a new posture for an upright unit reduced to zero solely by minor-injury faces. Preserve the unresolved transition instead of silently applying an ordinary automatic removal.</li>
+<li>The ordinary injury-face override does not grant general immunity to distinct rules that remove a unit directly.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>minor faces</td><td>1, 2</td></tr><tr><td>incapacitating faces</td><td>3, 4, 5, 6</td></tr><tr><td>converted removal face</td><td>6</td></tr><tr><td>recovery impossible at</td><td>0</td></tr></tbody></table></div>
+<p class="refs"><strong>Related rules</strong> — <a href="07-independent-units.html#m.infiltrator_recovery">Override infiltrator injury and recovery</a> · <a href="01-battle.html#m.injury_outcome">Resolve each injury face</a> · <a href="01-battle.html#m.prone_crawl">Move while prone</a> · <a href="01-battle.html#m.finish_injured">Remove an incapacitated opponent</a> · <a href="appendix-a-glossary.html#t.resistance">Resistance</a> · <a href="appendix-a-glossary.html#t.incapacitated">Incapacitated</a> · <a href="appendix-a-glossary.html#t.minor_injury">Minor injury</a></p>
+<h4 id="m.infiltrator_recovery">Override infiltrator injury and recovery</h4>
+<p class="identifier"><code>m.infiltrator_recovery</code> · Source p. 417</p>
+<p><strong>When</strong> — When resolving injury or final-phase recovery of the revealed infiltrator.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — The independent infiltrator profile is in play.</p>
+<p><strong>Check</strong> — For recovery make a roll at or below resistance, ignoring previous minor-injury penalties for this check.</p>
+<p><strong>Result</strong> — Convert injury-die removal to incapacitation. While incapacitated skip the usual injury die. A successful recovery costs one minor injury.</p>
+<p><strong>Exceptions and limits</strong></p>
+<ul>
+<li>Until resistance reaches zero a finishing action has no effect. At zero it cannot recover, may still crawl and can be removed by a finishing action. It ignores sensory-disruption, gas and toxin properties, cannot be suppressed, and may act while burning.</li>
+</ul>
+<p class="refs"><strong>Related rules</strong> — <a href="06-encounters.html#m.infiltrator_reveal">Reveal a hidden independent unit</a> · <a href="01-battle.html#m.recovery_outcome">Apply the selected recovery face</a> · <a href="01-battle.html#m.prone_crawl">Move while prone</a> · <a href="appendix-a-glossary.html#t.minor_injury">Minor injury</a></p>
+<h4 id="m.infiltrator_shot_permission">Check an assigned target against ordinary shot priority</h4>
+<p class="identifier"><code>m.infiltrator_shot_permission</code> · Source pp. 7, 43, 418</p>
+<p><strong>When</strong> — After the directive assigns the next ranged action to a target.<br />
+<strong>Actor</strong> — <a href="appendix-a-glossary.html#t.external_unit">Scenario-controlled unit</a></p>
+<p><strong>Applies when</strong> — The assigned unit is a legal ranged target of the current directive.</p>
+<p><strong>Choice</strong> — Use an ordinary exception if the closest eligible target is incapacitated or harder to hit than the more distant target.</p>
+<p><strong>Check</strong> — Otherwise test composure before directing the action past the nearest ordinary eligible unit.</p>
+<p><strong>Result</strong> — When the check succeeds use the assigned target. If it fails, retain ordinary priority for the nearest eligible target that the directive allows. Equal-distance nearest targets do not require a distance-bypass test solely for being tied.</p>
+<p><strong>Qualified ruling · exceptions and limits</strong></p>
+<ul>
+<li>Sequential distribution spreads actions nearest-first as evenly as possible; it does not waive the composure check. Under the commander-only directive a closer unit outside the directive can still affect ordinary target priority. If the check fails and no ordinary fallback satisfies the directive, the page gives no new choice.</li>
+</ul>
+<div class="table-wrap"><table class="reference-table fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>ordinary composure target</td><td>3</td></tr><tr><td>dice</td><td>2</td></tr><tr><td>die sides</td><td>6</td></tr></tbody></table></div>
+<p class="refs"><strong>Related rules</strong> — <a href="06-encounters.html#m.infiltrator_attack">Execute an attack directive</a> · <a href="06-encounters.html#m.infiltrator_directive">Assign the infiltrator’s objective</a> · <a href="06-encounters.html#m.infiltrator_extract">Execute an exit directive</a> · <a href="01-battle.html#m.shot_priority">Select the target by priority</a> · <a href="01-battle.html#m.characteristic_check">Test a unit rating</a> · <a href="01-battle.html#m.shot_sight">Determine visibility</a> · <a href="appendix-a-glossary.html#t.composure">Composure</a></p>
+<p><strong>Procedures specified elsewhere</strong></p>
+<p><a href="06-encounters.html#m.vault_profile">Apply the device ratings, loadout and suppression immunity</a> · <a href="06-encounters.html#m.infiltrator_directive">Assign the infiltrator’s objective</a> · <a href="06-encounters.html#m.infiltrator_attack">Execute an attack directive</a> · <a href="06-encounters.html#m.infiltrator_extract">Execute an exit directive</a> · <a href="06-encounters.html#m.infiltrator_profile">Instantiate the revealed independent unit</a> · <a href="06-encounters.html#m.device_shutdown">Release the default device</a> · <a href="06-encounters.html#m.infiltrator_reveal">Reveal a hidden independent unit</a> · <a href="06-encounters.html#m.device_start">Take temporary control of an inactive device</a> · <a href="06-encounters.html#m.infiltrator_encounter_injury">Use the encounter version of independent-unit injury and recovery</a></p>
+</article></main></body></html>

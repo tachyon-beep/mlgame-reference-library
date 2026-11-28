@@ -22,7 +22,7 @@ Use this register for facts that connect scenes across time. The thirty [r6 prog
 
 **Objects with continuity consequences.** The station’s shop listing and its feed can disagree. The public carbon copy and its private original can travel separately. A posted timetable and the pickup book serve different passengers. The Goodnight Song is a shared closing routine; hearing it alone does not identify a persona. When writing a scene, identify which copy someone can see, when they saw it, who can change it and what could still exist elsewhere.
 
-[Released Bellweather opening](../edition/bellweather.md) · [Illustrated concept bible, especially pp. 4–9 and 11–20](../../../externalities/the-one-who-stayed-concept-bible-v2.1.pdf)
+[Released Bellweather opening](../edition/bellweather.md) · [Illustrated concept bible, especially pp. 4–9 and 11–20](../externalities/the-one-who-stayed-concept-bible-v2.1.pdf)
 
 The Morrow Flat specimen evening has three independently timed records (bible p. 19). At 17:40 the dining-room book refers to a coat at the back bench. At 17:45 the contractor’s sheet shows a full bus until the store. At 18:00 the son’s note is inside the surgery. People on the bus cannot see that note. Ross recognises handwriting, Jules can phone the surgery and Noel can amend the run. The three timestamps establish when evidence was available in this example. No record supplies a home address or confirms a reunion.
 

@@ -1,0 +1,245 @@
+{
+  "demo": {
+    "baseline_wdl": [
+      223,
+      244,
+      45
+    ],
+    "decision_counts": {
+      "baseline": {
+        "aims": 3467,
+        "decisions": 23464,
+        "exposed_decisions": 14000,
+        "removed_mass_sum": 3447.544273657846,
+        "singleton": 642,
+        "unfollowable_aims": 3442
+      },
+      "filtered": {
+        "aims": 28,
+        "decisions": 22248,
+        "direct_replacements": 3381,
+        "exposed_decisions": 14392,
+        "games_with_any_changed_action": 510,
+        "games_with_direct_replacement": 509,
+        "permitted_reshuffles": 1599,
+        "removed_mass_sum": 3405.893080759457,
+        "replacement_blind_fire": 5,
+        "replacement_crawl": 11,
+        "replacement_hold": 821,
+        "replacement_move": 2482,
+        "replacement_new_actor": 71,
+        "replacement_reload": 49,
+        "replacement_shoot": 12,
+        "replacement_stand_up": 1,
+        "singleton": 661
+      }
+    },
+    "draw_rate_delta": -0.00390625,
+    "filtered_wdl": [
+      232,
+      242,
+      38
+    ],
+    "pair_count": 512,
+    "paired_95ci": {
+      "draw_rate": [
+        -0.05859375,
+        0.048828125
+      ],
+      "score": [
+        -0.0205078125,
+        0.050805664062499645
+      ]
+    },
+    "score_delta": 0.015625,
+    "seats": [
+      {
+        "baseline_wdl": [
+          122,
+          110,
+          24
+        ],
+        "draw_rate_delta": 0.0078125,
+        "filtered_wdl": [
+          127,
+          112,
+          17
+        ],
+        "pair_count": 256,
+        "score_delta": 0.0234375,
+        "transitions_baseline_to_filtered": {
+          "DD": 61,
+          "DL": 6,
+          "DW": 43,
+          "LD": 7,
+          "LL": 7,
+          "LW": 10,
+          "WD": 44,
+          "WL": 4,
+          "WW": 74
+        }
+      },
+      {
+        "baseline_wdl": [
+          101,
+          134,
+          21
+        ],
+        "draw_rate_delta": -0.015625,
+        "filtered_wdl": [
+          105,
+          130,
+          21
+        ],
+        "pair_count": 256,
+        "score_delta": 0.0078125,
+        "transitions_baseline_to_filtered": {
+          "DD": 82,
+          "DL": 10,
+          "DW": 42,
+          "LD": 7,
+          "LL": 3,
+          "LW": 11,
+          "WD": 41,
+          "WL": 8,
+          "WW": 52
+        }
+      }
+    ],
+    "transitions_baseline_to_filtered": {
+      "DD": 143,
+      "DL": 16,
+      "DW": 85,
+      "LD": 14,
+      "LL": 10,
+      "LW": 21,
+      "WD": 85,
+      "WL": 12,
+      "WW": 126
+    }
+  },
+  "pack_sha256": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+  "passes_gate": false,
+  "protocol_sha256": "726cb2508d58518ad3cf246b27b6341b7b7138f3fd26523e156273911431c4c1",
+  "rules_version": 5,
+  "workshop": {
+    "baseline_wdl": [
+      664,
+      767,
+      105
+    ],
+    "decision_counts": {
+      "baseline": {
+        "aims": 10145,
+        "decisions": 70432,
+        "exposed_decisions": 41941,
+        "removed_mass_sum": 10037.903786589646,
+        "singleton": 2140,
+        "unfollowable_aims": 10050
+      },
+      "filtered": {
+        "aims": 77,
+        "decisions": 66072,
+        "direct_replacements": 9759,
+        "exposed_decisions": 41926,
+        "games_with_any_changed_action": 1529,
+        "games_with_direct_replacement": 1508,
+        "permitted_reshuffles": 4631,
+        "removed_mass_sum": 9766.14696312791,
+        "replacement_aim": 3,
+        "replacement_blind_fire": 3,
+        "replacement_crawl": 16,
+        "replacement_hold": 2725,
+        "replacement_move": 6842,
+        "replacement_new_actor": 192,
+        "replacement_reload": 138,
+        "replacement_shoot": 27,
+        "replacement_stand_up": 5,
+        "singleton": 1678
+      }
+    },
+    "draw_rate_delta": -0.006510416666666667,
+    "filtered_wdl": [
+      668,
+      757,
+      111
+    ],
+    "pair_count": 1536,
+    "paired_95ci": {
+      "draw_rate": [
+        -0.05078125,
+        0.036458333333333336
+      ],
+      "score": [
+        -0.02963053385416666,
+        0.028645833333333332
+      ]
+    },
+    "score_delta": -0.0006510416666666666,
+    "seats": [
+      {
+        "baseline_wdl": [
+          346,
+          372,
+          50
+        ],
+        "draw_rate_delta": 0.009114583333333334,
+        "filtered_wdl": [
+          336,
+          379,
+          53
+        ],
+        "pair_count": 768,
+        "score_delta": -0.008463541666666666,
+        "transitions_baseline_to_filtered": {
+          "DD": 207,
+          "DL": 19,
+          "DW": 146,
+          "LD": 27,
+          "LL": 7,
+          "LW": 16,
+          "WD": 145,
+          "WL": 27,
+          "WW": 174
+        }
+      },
+      {
+        "baseline_wdl": [
+          318,
+          395,
+          55
+        ],
+        "draw_rate_delta": -0.022135416666666668,
+        "filtered_wdl": [
+          332,
+          378,
+          58
+        ],
+        "pair_count": 768,
+        "score_delta": 0.007161458333333333,
+        "transitions_baseline_to_filtered": {
+          "DD": 215,
+          "DL": 16,
+          "DW": 164,
+          "LD": 30,
+          "LL": 12,
+          "LW": 13,
+          "WD": 133,
+          "WL": 30,
+          "WW": 155
+        }
+      }
+    ],
+    "transitions_baseline_to_filtered": {
+      "DD": 422,
+      "DL": 35,
+      "DW": 310,
+      "LD": 57,
+      "LL": 19,
+      "LW": 29,
+      "WD": 278,
+      "WL": 57,
+      "WW": 329
+    }
+  }
+}

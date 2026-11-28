@@ -1,5 +1,5 @@
 # Self-hosted TOWS playtest table.
-# Build from the theme folder so the card builder can read ../playtest and ../edition:
+# Build from the game folder (games/tows-card) so the card builder can read ../playtest and ../edition:
 #   docker build -f web-table/Dockerfile -t tows-table ..      (run inside web-table)
 # or just: docker compose up -d --build   (see docker-compose.yml)
 FROM node:22-alpine AS build

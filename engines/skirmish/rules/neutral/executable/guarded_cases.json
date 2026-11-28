@@ -1,0 +1,517 @@
+[
+  {
+    "rule": "m.guarded_setup",
+    "inputs": {
+      "defender_die": 1
+    },
+    "expected": {
+      "tiles": 6,
+      "chosen_attackers": 10,
+      "random_defenders": 4,
+      "deployment": "m.tile_deploy",
+      "cards": "guarded_supplies",
+      "roles": "m.cross_ambush_roles"
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_setup",
+    "inputs": {
+      "defender_die": 6
+    },
+    "expected": {
+      "tiles": 6,
+      "chosen_attackers": 10,
+      "random_defenders": 9,
+      "deployment": "m.tile_deploy",
+      "cards": "guarded_supplies",
+      "roles": "m.cross_ambush_roles"
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_place",
+    "inputs": {
+      "contents": [
+        "supply",
+        "empty",
+        "supply",
+        "hazard",
+        "supply"
+      ],
+      "in_defender_zone": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nearest_edge_inches": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "public_contents": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_place",
+    "inputs": {
+      "contents": [
+        "supply",
+        "empty",
+        "supply",
+        "hazard",
+        "supply"
+      ],
+      "in_defender_zone": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nearest_edge_inches": [
+        4,
+        4,
+        4,
+        4,
+        3.99
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "public_contents": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_place",
+    "inputs": {
+      "contents": [
+        "supply",
+        "empty",
+        "supply",
+        "hazard",
+        "supply"
+      ],
+      "in_defender_zone": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "nearest_edge_inches": [
+        4,
+        4,
+        4,
+        4,
+        8
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "public_contents": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.container_fixed",
+    "inputs": {
+      "attacker": true,
+      "contents": "empty"
+    },
+    "expected": {
+      "opened": true,
+      "revealed": "empty",
+      "trigger_hazard": false,
+      "remove_container": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.container_fixed",
+    "inputs": {
+      "attacker": true,
+      "contents": "supply"
+    },
+    "expected": {
+      "opened": true,
+      "revealed": "supply",
+      "trigger_hazard": false,
+      "remove_container": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.container_fixed",
+    "inputs": {
+      "attacker": true,
+      "contents": "hazard"
+    },
+    "expected": {
+      "opened": true,
+      "revealed": "hazard",
+      "trigger_hazard": true,
+      "remove_container": true
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.container_fixed",
+    "inputs": {
+      "attacker": false,
+      "contents": "hazard"
+    },
+    "expected": {
+      "opened": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "opened_supplies": 2,
+      "unopened": 2,
+      "voluntary_exit": null
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "safe_remaining_rewards": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "opened_supplies": 2,
+      "unopened": 1,
+      "voluntary_exit": null
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "safe_remaining_rewards": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        3
+      ],
+      "opened_supplies": 2,
+      "unopened": 1,
+      "voluntary_exit": null
+    },
+    "expected": {
+      "status": "ongoing"
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        2,
+        3
+      ],
+      "opened_supplies": 0,
+      "unopened": 5,
+      "voluntary_exit": 1
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "safe_remaining_rewards": true
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        2,
+        3
+      ],
+      "opened_supplies": 2,
+      "unopened": 1,
+      "voluntary_exit": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "safe_remaining_rewards": false
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_income",
+    "inputs": {
+      "opened_supplies": 1,
+      "unopened_supplies": 2,
+      "attacker_dice": [
+        2
+      ],
+      "defender_dice": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "defender_voluntary_exit": false
+    },
+    "expected": {
+      "currency": [
+        20,
+        100
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_income",
+    "inputs": {
+      "opened_supplies": 0,
+      "unopened_supplies": 3,
+      "attacker_dice": [
+        1,
+        2,
+        3
+      ],
+      "defender_dice": [],
+      "defender_voluntary_exit": true
+    },
+    "expected": {
+      "currency": [
+        60,
+        0
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_income",
+    "inputs": {
+      "opened_supplies": 3,
+      "unopened_supplies": 0,
+      "attacker_dice": [
+        6,
+        6,
+        6
+      ],
+      "defender_dice": [],
+      "defender_voluntary_exit": false
+    },
+    "expected": {
+      "currency": [
+        180,
+        0
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_experience",
+    "inputs": {
+      "participated": false,
+      "attacking_commander": true,
+      "opened_supplies": 2
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_experience",
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "opened_supplies": 3
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_experience",
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "opened_supplies": 1
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_experience",
+    "inputs": {
+      "participated": false,
+      "attacking_commander": false,
+      "opened_supplies": 2
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_standing",
+    "inputs": {
+      "opened_supplies": 2,
+      "opened_hazard": true,
+      "first_meeting": [
+        true,
+        true
+      ],
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "delta": [
+        2,
+        -2
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_standing",
+    "inputs": {
+      "opened_supplies": 0,
+      "opened_hazard": true,
+      "first_meeting": [
+        false,
+        false
+      ],
+      "failed_morale": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "delta": [
+        -2,
+        0
+      ]
+    },
+    "pages": [
+      336
+    ]
+  },
+  {
+    "rule": "m.guarded_standing",
+    "inputs": {
+      "opened_supplies": 3,
+      "opened_hazard": false,
+      "first_meeting": [
+        false,
+        false
+      ],
+      "failed_morale": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "delta": [
+        3,
+        -3
+      ]
+    },
+    "pages": [
+      336
+    ]
+  }
+]

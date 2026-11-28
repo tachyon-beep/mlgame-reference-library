@@ -1,0 +1,2822 @@
+{
+  "reviewer": "Cobalt",
+  "seed": 34296637076179303496595838425777923850,
+  "draw": {
+    "seed": 34296637076179303496595838425777923850,
+    "source_sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+    "full_pages": [
+      464,
+      432,
+      151,
+      225,
+      196,
+      330
+    ],
+    "paragraphs": [
+      {
+        "page": 305,
+        "unit_count": 12,
+        "selected_unit": 1
+      },
+      {
+        "page": 346,
+        "unit_count": 5,
+        "selected_unit": 3
+      },
+      {
+        "page": 461,
+        "unit_count": 11,
+        "selected_unit": 3
+      },
+      {
+        "page": 274,
+        "unit_count": 7,
+        "selected_unit": 4
+      },
+      {
+        "page": 92,
+        "unit_count": 13,
+        "selected_unit": 13
+      },
+      {
+        "page": 446,
+        "unit_count": 5,
+        "selected_unit": 5
+      },
+      {
+        "page": 317,
+        "unit_count": 10,
+        "selected_unit": 2
+      },
+      {
+        "page": 414,
+        "unit_count": 12,
+        "selected_unit": 5
+      },
+      {
+        "page": 381,
+        "unit_count": 15,
+        "selected_unit": 13
+      },
+      {
+        "page": 74,
+        "unit_count": 14,
+        "selected_unit": 6
+      },
+      {
+        "page": 303,
+        "unit_count": 17,
+        "selected_unit": 6
+      },
+      {
+        "page": 80,
+        "unit_count": 19,
+        "selected_unit": 4
+      }
+    ]
+  },
+  "method": "Rendered each physical page of the pinned PDF before corpus lookup. Counted visually separate prose blocks in column order, including bullet and table cells that contain sentences. Headings, numeric tables and bare skill lists are not prose. Each observed map projects the named paths from the returned JSON. Each probe runs through the neutral executable registry with its recorded keyword arguments.",
+  "findings": [
+    {
+      "page": 464,
+      "printed_page": 464,
+      "sample_kind": "full_page",
+      "locator": "Four blocks above the folio",
+      "summary": "An empty side ends play. Two escapes win for the attacking side in standalone play. Campaign participation, individual escapes, defending removals and side standing have separate awards. The amount per defending removal is unspecified.",
+      "ids": [
+        "m.legacy_captive_result",
+        "m.legacy_captive_rewards"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.legacy_captive_result",
+            "arguments": {
+              "on_board": [
+                0,
+                2
+              ],
+              "escaped": 1
+            }
+          },
+          {
+            "rule": "m.legacy_captive_result",
+            "arguments": {
+              "on_board": [
+                0,
+                2
+              ],
+              "escaped": 2
+            }
+          },
+          {
+            "rule": "m.legacy_captive_rewards",
+            "arguments": {
+              "participants": [
+                "c",
+                "d",
+                "z"
+              ],
+              "captive_crew": [
+                "c",
+                "d"
+              ],
+              "escaped": [
+                "c"
+              ],
+              "defender_removals": {
+                "z": 1
+              },
+              "defender_face": 2
+            }
+          },
+          {
+            "rule": "m.legacy_captive_rewards",
+            "arguments": {
+              "participants": [
+                "c",
+                "d"
+              ],
+              "captive_crew": [
+                "c",
+                "d"
+              ],
+              "escaped": [
+                "c",
+                "d"
+              ],
+              "defender_removals": {},
+              "all_escape_face": 3
+            }
+          }
+        ],
+        "expected": [
+          {
+            "ends": true,
+            "winner": "defender"
+          },
+          {
+            "ends": true,
+            "winner": "attacker"
+          },
+          {
+            "experience": {
+              "c": 3,
+              "d": 1,
+              "z": 1
+            },
+            "standing": [
+              3,
+              4
+            ],
+            "unpriced_defender_removals": {
+              "z": 1
+            }
+          },
+          {
+            "standing": [
+              8,
+              1
+            ]
+          }
+        ],
+        "observed": [
+          {
+            "ends": true,
+            "winner": "defender"
+          },
+          {
+            "ends": true,
+            "winner": "attacker"
+          },
+          {
+            "experience": {
+              "c": 3,
+              "d": 1,
+              "z": 1
+            },
+            "standing": [
+              3,
+              4
+            ],
+            "unpriced_defender_removals": {
+              "z": 1
+            }
+          },
+          {
+            "standing": [
+              8,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 432,
+      "printed_page": 432,
+      "sample_kind": "full_page",
+      "locator": "All nine rows, including both timing and resolution columns",
+      "summary": "Ready junior command covers two nearby allies. Unarmed hits bypass two rolls. The nearby casualty grants an attack. Incapacitated support starts at round opening but its stated turn expiry has no clear boundary. The temporary item expires at battle end. Flight can occur without panic. A final activation ends in removal. A command casualty rallies allies and can restore nearby suppressed allies. Proximity can guarantee composure.",
+      "ids": [
+        "m.card_temporary_command",
+        "m.card_unarmed_minor",
+        "m.card_aid_attack",
+        "m.card_prone_support",
+        "m.card_scatter_item",
+        "m.card_cover_flight",
+        "m.card_last_activation",
+        "m.card_command_recovery",
+        "m.card_neighbor_composure"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.card_temporary_command",
+            "arguments": {
+              "rank": "trainee",
+              "ready": true,
+              "chosen_gaps": [
+                4,
+                3
+              ]
+            }
+          },
+          {
+            "rule": "m.card_unarmed_minor",
+            "arguments": {
+              "unarmed_contact_hit": true,
+              "saved": false
+            }
+          },
+          {
+            "rule": "m.card_aid_attack",
+            "arguments": {
+              "gap_to_incapacitated": 3,
+              "chosen": "contact_attack"
+            }
+          },
+          {
+            "rule": "m.card_prone_support",
+            "arguments": {
+              "incapacitated": true
+            }
+          },
+          {
+            "rule": "m.card_scatter_item",
+            "arguments": {}
+          },
+          {
+            "rule": "m.card_cover_flight",
+            "arguments": {
+              "actor_active": true,
+              "target_active": true,
+              "gap": 9,
+              "nerve_check_passed": false
+            }
+          },
+          {
+            "rule": "m.card_last_activation",
+            "arguments": {
+              "incapacitated": true
+            }
+          },
+          {
+            "rule": "m.card_command_recovery",
+            "arguments": {
+              "rank": "deputy",
+              "caused_contact_casualty": true,
+              "friendly_broken": [
+                "u"
+              ],
+              "suppressed_distances": {
+                "v": 6,
+                "w": 6.1
+              }
+            }
+          },
+          {
+            "rule": "m.card_neighbor_composure",
+            "arguments": {
+              "nearest_other_friendly": 6.1
+            }
+          }
+        ],
+        "expected": [
+          {
+            "legal_group": true
+          },
+          {
+            "minor_injuries": 1,
+            "roll_wound": false,
+            "roll_injury": false
+          },
+          {
+            "extra_action": "contact_attack"
+          },
+          {
+            "count_as_standing_for_contact_support": true
+          },
+          {
+            "ranges": [
+              4,
+              8
+            ],
+            "expires": "battle_end"
+          },
+          {
+            "run_for_cover": true,
+            "apply_broken": false
+          },
+          {
+            "stand_and_activate": true,
+            "remove_as_casualty_at_activation_end": true
+          },
+          {
+            "rally": [
+              "u"
+            ],
+            "may_stand": [
+              "v"
+            ]
+          },
+          {
+            "automatic_composure_pass": false
+          }
+        ],
+        "observed": [
+          {
+            "legal_group": true
+          },
+          {
+            "minor_injuries": 1,
+            "roll_wound": false,
+            "roll_injury": false
+          },
+          {
+            "extra_action": "contact_attack"
+          },
+          {
+            "count_as_standing_for_contact_support": true
+          },
+          {
+            "ranges": [
+              4,
+              8
+            ],
+            "expires": "battle_end"
+          },
+          {
+            "run_for_cover": true,
+            "apply_broken": false
+          },
+          {
+            "stand_and_activate": true,
+            "remove_as_casualty_at_activation_end": true
+          },
+          {
+            "rally": [
+              "u"
+            ],
+            "may_stand": [
+              "v"
+            ]
+          },
+          {
+            "automatic_composure_pass": false
+          }
+        ]
+      }
+    },
+    {
+      "page": 151,
+      "printed_page": 151,
+      "sample_kind": "full_page",
+      "locator": "Postbattle steps C\u2013E, alternate loadout paragraphs and reporting",
+      "summary": "Apply controlled holding grants before equipment distribution. Observe role and slot limits, value assigned items at the applicable roster price, and retain assigned weapons. Multiple sets share a single identity, injuries and improvements. Select one set before a random draw. Use the previous rating until recalculation, then report the sides, outcome, holding, removals, ratings and wealth. Highest individual set value is explicit here, while the earlier side-rating definition can give another total.",
+      "ids": [
+        "m.asset_noncash_benefits",
+        "m.asset_distribute_item",
+        "m.market_template_precedence",
+        "m.roster_slot_budget",
+        "m.asset_parallel_cards",
+        "m.roster_alternate_set",
+        "m.asset_freeze_rating",
+        "m.campaign_result_ledger"
+      ],
+      "mechanical": "source_ambiguity",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.asset_noncash_benefits",
+            "arguments": {
+              "held_grants": [
+                {
+                  "kind": "recruit",
+                  "controlled": true,
+                  "earned": false,
+                  "id": "a"
+                },
+                {
+                  "kind": "equipment",
+                  "controlled": true,
+                  "earned": true,
+                  "id": "b"
+                }
+              ]
+            }
+          },
+          {
+            "rule": "m.asset_distribute_item",
+            "arguments": {
+              "rank": "commander",
+              "cards": [
+                "a",
+                "b"
+              ],
+              "item": "i",
+              "destination_cards": [
+                "a",
+                "b"
+              ],
+              "legal_after": true,
+              "item_available": true
+            }
+          },
+          {
+            "rule": "m.asset_distribute_item",
+            "arguments": {
+              "rank": "commander",
+              "cards": [
+                "a"
+              ],
+              "item": "i",
+              "destination_cards": [
+                "a"
+              ],
+              "legal_after": true,
+              "item_available": true,
+              "remove_existing_weapon": true
+            }
+          },
+          {
+            "rule": "m.market_template_precedence",
+            "arguments": {
+              "roster_listing": {
+                "price": 12
+              },
+              "market_listing": {
+                "price": 17
+              }
+            }
+          },
+          {
+            "rule": "m.roster_slot_budget",
+            "arguments": {
+              "weapons": [
+                {
+                  "double_slot": true,
+                  "class": "x"
+                },
+                {
+                  "double_slot": true,
+                  "class": "x"
+                }
+              ],
+              "permitted_classes": [
+                "x"
+              ]
+            }
+          },
+          {
+            "rule": "m.asset_parallel_cards",
+            "arguments": {
+              "rank": "deputy",
+              "card_values": {
+                "a": 49,
+                "b": 58
+              },
+              "injuries": [
+                "i"
+              ],
+              "upgrades": [
+                "g"
+              ],
+              "suitable_models": true
+            }
+          },
+          {
+            "rule": "m.roster_alternate_set",
+            "arguments": {
+              "cards_by_member": {
+                "u": [
+                  "a",
+                  "b"
+                ]
+              },
+              "random_crew": true
+            }
+          },
+          {
+            "rule": "m.asset_freeze_rating",
+            "arguments": {
+              "old_rating": 711,
+              "at_rating_update": false
+            }
+          },
+          {
+            "rule": "m.campaign_result_ledger",
+            "arguments": {
+              "side_totals": {
+                "a": {
+                  "battles": 0,
+                  "enemy_casualties": 1
+                },
+                "b": {
+                  "battles": 0,
+                  "enemy_casualties": 1
+                }
+              },
+              "participants": [
+                "a",
+                "b"
+              ],
+              "casualties_by_side": {
+                "a": 2,
+                "b": 1
+              },
+              "final_wealth": {
+                "a": 180,
+                "b": 130
+              },
+              "final_standing": {
+                "a": 3,
+                "b": 1
+              },
+              "controlling_sides": {
+                "h": "a"
+              },
+              "pending_unclaimed": [],
+              "rating_by_side": {
+                "a": 155,
+                "b": 60
+              },
+              "winner": "a",
+              "acquired_holding": "h"
+            }
+          }
+        ],
+        "expected": [
+          {
+            "recruit": [],
+            "equipment": [
+              "b"
+            ]
+          },
+          {
+            "allowed": true,
+            "consume_inventory_copies": 1
+          },
+          {
+            "allowed": false
+          },
+          {
+            "unit_card_item_value": 12
+          },
+          {
+            "used": 4,
+            "legal": false
+          },
+          {
+            "extra_card_cost": 0,
+            "roster_entries": 1,
+            "unit_value": 58,
+            "shared_records": {
+              "a": {
+                "injuries": [
+                  "i"
+                ],
+                "upgrades": [
+                  "g"
+                ]
+              },
+              "b": {
+                "injuries": [
+                  "i"
+                ],
+                "upgrades": [
+                  "g"
+                ]
+              }
+            }
+          },
+          {
+            "request": "random_variant_draw"
+          },
+          {
+            "rating": 711
+          },
+          {
+            "report.acquired_holding": "h",
+            "side_totals.a.enemy_casualties": 3,
+            "report.roster_ratings.b": 60,
+            "side_totals.b.wealth": 130
+          }
+        ],
+        "observed": [
+          {
+            "recruit": [],
+            "equipment": [
+              "b"
+            ]
+          },
+          {
+            "allowed": true,
+            "consume_inventory_copies": 1
+          },
+          {
+            "allowed": false
+          },
+          {
+            "unit_card_item_value": 12
+          },
+          {
+            "used": 4,
+            "legal": false
+          },
+          {
+            "extra_card_cost": 0,
+            "roster_entries": 1,
+            "unit_value": 58,
+            "shared_records": {
+              "a": {
+                "injuries": [
+                  "i"
+                ],
+                "upgrades": [
+                  "g"
+                ]
+              },
+              "b": {
+                "injuries": [
+                  "i"
+                ],
+                "upgrades": [
+                  "g"
+                ]
+              }
+            }
+          },
+          {
+            "request": "random_variant_draw"
+          },
+          {
+            "rating": 711
+          },
+          {
+            "report.acquired_holding": "h",
+            "side_totals.a.enemy_casualties": 3,
+            "report.roster_ratings.b": 60,
+            "side_totals.b.wealth": 130
+          }
+        ]
+      }
+    },
+    {
+      "page": 225,
+      "printed_page": 225,
+      "sample_kind": "full_page",
+      "locator": "Main paragraphs, dark reserve box and both price tables",
+      "summary": "Own-list availability and value override market offers. Occupancy and accessory marks constrain assignment. Eligible equipment can be recovered and reused, including free reserve allocation at recruitment. Buying new personal gear permits replacing an existing nonweapon item and returning it to reserve. Checked all 28 offer prices and rarity scores in printed column order.",
+      "ids": [
+        "m.market_list_225",
+        "m.market_template_precedence",
+        "m.roster_slot_budget",
+        "m.attachment_attachment_market",
+        "m.injury_inventory_recovery",
+        "m.asset_distribute_item",
+        "m.asset_return_old_gear"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 1
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 2
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 3
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 4
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 5
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 6
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 7
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 8
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 9
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 10
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 11
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 12
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 13
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 14
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 15
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 16
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 17
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 18
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 19
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 20
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 21
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 22
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 23
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 24
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 25
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 26
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 27
+            }
+          },
+          {
+            "rule": "m.market_list_225",
+            "arguments": {
+              "row": 28
+            }
+          },
+          {
+            "rule": "m.attachment_attachment_market",
+            "arguments": {
+              "row": 52,
+              "host_class": "basic",
+              "installed_rows": [
+                50
+              ]
+            }
+          },
+          {
+            "rule": "m.injury_inventory_recovery",
+            "arguments": {
+              "removal": "dead",
+              "items": [
+                "a",
+                "b"
+              ],
+              "armour": [
+                "a"
+              ],
+              "friendly_present_at_end": true,
+              "died_during_escort": false
+            }
+          },
+          {
+            "rule": "m.asset_distribute_item",
+            "arguments": {
+              "rank": "line_member",
+              "cards": [
+                "u"
+              ],
+              "item": "prior_market_item",
+              "destination_cards": [
+                "u"
+              ],
+              "legal_after": true,
+              "item_available": true,
+              "at_recruitment": true
+            }
+          },
+          {
+            "rule": "m.asset_return_old_gear",
+            "arguments": {
+              "bought_new_gear": true,
+              "old_item": "old",
+              "old_item_is_weapon": false,
+              "equipped_gear": [
+                "old",
+                "other"
+              ],
+              "elect": true
+            }
+          },
+          {
+            "rule": "m.asset_return_old_gear",
+            "arguments": {
+              "bought_new_gear": true,
+              "old_item": "old",
+              "old_item_is_weapon": true,
+              "equipped_gear": [
+                "old",
+                "other"
+              ],
+              "elect": true
+            }
+          },
+          {
+            "rule": "m.asset_return_old_gear",
+            "arguments": {
+              "bought_new_gear": true,
+              "old_item": "old",
+              "old_item_is_weapon": false,
+              "equipped_gear": [
+                "old",
+                "other"
+              ],
+              "elect": false
+            }
+          }
+        ],
+        "expected": [
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 55,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 70,
+            "effective_score": 7
+          },
+          {
+            "class": "rare",
+            "quoted_price": 30,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 30,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 20,
+            "effective_score": 9
+          },
+          {
+            "class": "rare",
+            "quoted_price": 15,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 10,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 10,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 45,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 65,
+            "effective_score": 10
+          },
+          {
+            "class": "rare",
+            "quoted_price": 50,
+            "effective_score": 10
+          },
+          {
+            "class": "rare",
+            "quoted_price": 110,
+            "effective_score": 11
+          },
+          {
+            "class": "rare",
+            "quoted_price": 80,
+            "effective_score": 11
+          },
+          {
+            "class": "rare",
+            "quoted_price": 40,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 75,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 30,
+            "effective_score": 9
+          },
+          {
+            "class": "rare",
+            "quoted_price": 50,
+            "effective_score": 9
+          },
+          {
+            "class": "common",
+            "quoted_price": 5,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 5,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 5,
+            "effective_score": 7
+          },
+          {
+            "class": "rare",
+            "quoted_price": 90,
+            "effective_score": 9
+          },
+          {
+            "exclusive_conflict": true,
+            "may_attach": false
+          },
+          {
+            "reserve": [
+              "b"
+            ],
+            "lost": [
+              "a"
+            ]
+          },
+          {
+            "allowed": true,
+            "equipment_cost": 0,
+            "consume_inventory_copies": 1
+          },
+          {
+            "add_to_reserve": [
+              "old"
+            ],
+            "equipped_after": [
+              "other"
+            ]
+          },
+          {
+            "add_to_reserve": [],
+            "equipped_after": [
+              "old",
+              "other"
+            ]
+          },
+          {
+            "add_to_reserve": [],
+            "equipped_after": [
+              "old",
+              "other"
+            ]
+          }
+        ],
+        "observed": [
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 55,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 70,
+            "effective_score": 7
+          },
+          {
+            "class": "rare",
+            "quoted_price": 30,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 15,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 30,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 20,
+            "effective_score": 9
+          },
+          {
+            "class": "rare",
+            "quoted_price": 15,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 10,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 10,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 45,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 65,
+            "effective_score": 10
+          },
+          {
+            "class": "rare",
+            "quoted_price": 50,
+            "effective_score": 10
+          },
+          {
+            "class": "rare",
+            "quoted_price": 110,
+            "effective_score": 11
+          },
+          {
+            "class": "rare",
+            "quoted_price": 80,
+            "effective_score": 11
+          },
+          {
+            "class": "rare",
+            "quoted_price": 40,
+            "effective_score": 8
+          },
+          {
+            "class": "rare",
+            "quoted_price": 75,
+            "effective_score": 8
+          },
+          {
+            "class": "common",
+            "quoted_price": 10,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 30,
+            "effective_score": 9
+          },
+          {
+            "class": "rare",
+            "quoted_price": 50,
+            "effective_score": 9
+          },
+          {
+            "class": "common",
+            "quoted_price": 5,
+            "effective_score": null
+          },
+          {
+            "class": "common",
+            "quoted_price": 5,
+            "effective_score": null
+          },
+          {
+            "class": "rare",
+            "quoted_price": 5,
+            "effective_score": 7
+          },
+          {
+            "class": "rare",
+            "quoted_price": 90,
+            "effective_score": 9
+          },
+          {
+            "exclusive_conflict": true,
+            "may_attach": false
+          },
+          {
+            "reserve": [
+              "b"
+            ],
+            "lost": [
+              "a"
+            ]
+          },
+          {
+            "allowed": true,
+            "equipment_cost": 0,
+            "consume_inventory_copies": 1
+          },
+          {
+            "add_to_reserve": [
+              "old"
+            ],
+            "equipped_after": [
+              "other"
+            ]
+          },
+          {
+            "add_to_reserve": [],
+            "equipped_after": [
+              "old",
+              "other"
+            ]
+          },
+          {
+            "add_to_reserve": [],
+            "equipped_after": [
+              "old",
+              "other"
+            ]
+          }
+        ]
+      },
+      "initial_failure": "Before correction, loadout had no recruitment or replacement transition. The existing ledger mapped the reserve sidebar to ordinary distribution and death recovery, neither of which could return replaced personal gear to reserve or identify a no-charge grant at recruitment.",
+      "correction": "The distribution rule now expressly allows no-charge recruitment allocation. The separate replacement procedure permits moving old nonweapon gear from equipped items into reserve on an elected replacement.",
+      "retest": "The final four checks verify a no-charge transfer, optional replacement, refusal to discard an assigned weapon and declining the return.",
+      "new_chapter_signoff": "Part III re-signed by the campaign reviewer after corrective verification. The cross-chapter recheck included 71 fresh probes and 24 saved fixtures."
+    },
+    {
+      "page": 196,
+      "printed_page": 196,
+      "sample_kind": "full_page",
+      "locator": "Holdings, closing distinctions, calendar and founding paragraphs",
+      "summary": "Holdings start intact and can change state and owner. Track awards across allegiances. A moderator schedules three active periods on each side of a break and may change their real-time duration. Register allegiance, legal 1,000-currency rosters, reserve funds, individual records, equipped rating and standing with a floor of one.",
+      "ids": [
+        "m.scarcity_phase_schedule",
+        "m.conflict_register",
+        "m.conflict_found",
+        "m.conflict_alignment",
+        "m.scarcity_final_awards",
+        "m.scarcity_holding_schedule"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.scarcity_phase_schedule",
+            "arguments": {
+              "week": 4
+            }
+          },
+          {
+            "rule": "m.conflict_found",
+            "arguments": {
+              "side": "a",
+              "template": "roster_113",
+              "allegiance": "one",
+              "members": [
+                {
+                  "id": "u",
+                  "role": "t.commander",
+                  "base_value": 500,
+                  "items": {
+                    "a": 20,
+                    "b": 30
+                  },
+                  "sets": [
+                    [
+                      "a"
+                    ],
+                    [
+                      "b"
+                    ]
+                  ]
+                },
+                {
+                  "id": "v",
+                  "role": "t.line_member",
+                  "base_value": 200,
+                  "items": {},
+                  "sets": [
+                    []
+                  ]
+                }
+              ],
+              "reserve_items": {
+                "spare": 10
+              },
+              "composition_legal": true,
+              "holding_ids": [
+                "h",
+                "r1",
+                "r2"
+              ]
+            }
+          },
+          {
+            "rule": "m.conflict_register",
+            "arguments": {
+              "participant_ids": [
+                "a",
+                "b"
+              ],
+              "founded": [
+                "a",
+                "b"
+              ],
+              "allegiance_by_side": {
+                "a": "one",
+                "b": "one"
+              },
+              "manager": "a",
+              "dates_shared": true
+            }
+          },
+          {
+            "rule": "m.scarcity_final_awards",
+            "arguments": {
+              "sides": {
+                "a": {
+                  "wins_for_two": 0,
+                  "wins_for_one": 4,
+                  "rations_accumulated": 60,
+                  "final_roster_size": 10,
+                  "final_standing": 7,
+                  "unit_deaths": 2
+                },
+                "b": {
+                  "wins_for_two": 3,
+                  "wins_for_one": 2,
+                  "rations_accumulated": 54,
+                  "final_roster_size": 12,
+                  "final_standing": 7,
+                  "unit_deaths": 4
+                }
+              }
+            }
+          },
+          {
+            "rule": "m.scarcity_holding_schedule",
+            "arguments": {
+              "profile": "21",
+              "ruined": false,
+              "controlling": true,
+              "ration_rules_active": true,
+              "salvage_rules_active": true
+            }
+          },
+          {
+            "rule": "m.scarcity_holding_schedule",
+            "arguments": {
+              "profile": "21",
+              "ruined": true,
+              "controlling": true,
+              "ration_rules_active": true,
+              "salvage_rules_active": true
+            }
+          },
+          {
+            "rule": "m.conflict_alignment",
+            "arguments": {
+              "template": "roster_113",
+              "chosen": "one"
+            }
+          }
+        ],
+        "expected": [
+          {
+            "phase": "break",
+            "active_week_yield": false
+          },
+          {
+            "reserve_currency": 240,
+            "roster_rating": 750,
+            "standing": 1,
+            "individual_cards": [
+              "u",
+              "v"
+            ],
+            "holdings": {
+              "h": "intact",
+              "r1": "intact",
+              "r2": "intact"
+            }
+          },
+          {
+            "ready": true,
+            "both_allegiances_represented": false
+          },
+          {
+            "awards.wins_for_one.winner": "a",
+            "awards.wins_for_two.winner": "b",
+            "awards.final_standing.tie_unresolved": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "weekly_save_d6": 6
+          },
+          {
+            "weekly_save_d6": 5
+          },
+          {
+            "permitted": true
+          }
+        ],
+        "observed": [
+          {
+            "phase": "break",
+            "active_week_yield": false
+          },
+          {
+            "reserve_currency": 240,
+            "roster_rating": 750,
+            "standing": 1,
+            "individual_cards": [
+              "u",
+              "v"
+            ],
+            "holdings": {
+              "h": "intact",
+              "r1": "intact",
+              "r2": "intact"
+            }
+          },
+          {
+            "ready": true,
+            "both_allegiances_represented": false
+          },
+          {
+            "awards.wins_for_one.winner": "a",
+            "awards.wins_for_two.winner": "b",
+            "awards.final_standing.tie_unresolved": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "weekly_save_d6": 6
+          },
+          {
+            "weekly_save_d6": 5
+          },
+          {
+            "permitted": true
+          }
+        ]
+      }
+    },
+    {
+      "page": 330,
+      "printed_page": 330,
+      "sample_kind": "full_page",
+      "locator": "Scenario setup, scoring, ending and right-column awards",
+      "summary": "Use four or six tiles with the corresponding chosen crew size and ordinary deployment. Two chosen cards and optional draws depend on the starting-value gap. Opposing flight and casualty use rank-weighted points. Resolve an empty board side only at round close and compare scores, including ties. In campaign play use different dice for wins, losses and ties, award participants and the winning commander separately, and combine first-meeting and morale standing modifiers.",
+      "ids": [
+        "m.tile_ranked_setup",
+        "m.tile_ranked_cards",
+        "m.tile_score",
+        "m.tile_score_end",
+        "m.tile_ranked_income",
+        "m.tile_ranked_experience",
+        "m.tile_ranked_standing"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.tile_ranked_setup",
+            "arguments": {
+              "tile_count": 4
+            }
+          },
+          {
+            "rule": "m.tile_ranked_setup",
+            "arguments": {
+              "tile_count": 6
+            }
+          },
+          {
+            "rule": "m.tile_ranked_cards",
+            "arguments": {
+              "crew_values": [
+                300,
+                499
+              ],
+              "scenario": "ranked_departures"
+            }
+          },
+          {
+            "rule": "m.tile_score",
+            "arguments": {
+              "current_score": 4,
+              "opposing_rank": "commander",
+              "departure": "flight"
+            }
+          },
+          {
+            "rule": "m.tile_score",
+            "arguments": {
+              "current_score": 4,
+              "opposing_rank": "deputy",
+              "departure": "casualty"
+            }
+          },
+          {
+            "rule": "m.tile_score",
+            "arguments": {
+              "current_score": 4,
+              "opposing_rank": "line_member",
+              "departure": "flight"
+            }
+          },
+          {
+            "rule": "m.tile_score_end",
+            "arguments": {
+              "round_end": false,
+              "on_board": [
+                0,
+                2
+              ],
+              "points": [
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "rule": "m.tile_score_end",
+            "arguments": {
+              "round_end": true,
+              "on_board": [
+                0,
+                2
+              ],
+              "points": [
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "rule": "m.tile_ranked_income",
+            "arguments": {
+              "points": [
+                3,
+                2
+              ],
+              "scenario": "ranked_departures",
+              "dice": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "m.tile_ranked_income",
+            "arguments": {
+              "points": [
+                3,
+                3
+              ],
+              "scenario": "ranked_departures",
+              "dice": [
+                [
+                  5
+                ],
+                [
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "rule": "m.tile_ranked_experience",
+            "arguments": {
+              "own_points": 3,
+              "opposing_points": 2,
+              "participated": false,
+              "commander": true
+            }
+          },
+          {
+            "rule": "m.tile_ranked_standing",
+            "arguments": {
+              "own_points": 2,
+              "opposing_points": 1,
+              "first_meeting": true,
+              "failed_side_morale": true
+            }
+          }
+        ],
+        "expected": [
+          {
+            "chosen_units_per_side": 6,
+            "deployment_rule": "m.tile_deploy"
+          },
+          {
+            "chosen_units_per_side": 10,
+            "deployment_rule": "m.tile_deploy"
+          },
+          {
+            "chosen": [
+              2,
+              2
+            ],
+            "optional_random_max": [
+              1,
+              0
+            ]
+          },
+          {
+            "score": 7
+          },
+          {
+            "score": 6
+          },
+          {
+            "score": 5
+          },
+          {
+            "status": "ongoing"
+          },
+          {
+            "status": "draw"
+          },
+          {
+            "currency": [
+              70,
+              10
+            ]
+          },
+          {
+            "currency": [
+              50,
+              10
+            ]
+          },
+          {
+            "experience": 1
+          },
+          {
+            "standing_delta": 2
+          }
+        ],
+        "observed": [
+          {
+            "chosen_units_per_side": 6,
+            "deployment_rule": "m.tile_deploy"
+          },
+          {
+            "chosen_units_per_side": 10,
+            "deployment_rule": "m.tile_deploy"
+          },
+          {
+            "chosen": [
+              2,
+              2
+            ],
+            "optional_random_max": [
+              1,
+              0
+            ]
+          },
+          {
+            "score": 7
+          },
+          {
+            "score": 6
+          },
+          {
+            "score": 5
+          },
+          {
+            "status": "ongoing"
+          },
+          {
+            "status": "draw"
+          },
+          {
+            "currency": [
+              70,
+              10
+            ]
+          },
+          {
+            "currency": [
+              50,
+              10
+            ]
+          },
+          {
+            "experience": 1
+          },
+          {
+            "standing_delta": 2
+          }
+        ]
+      }
+    },
+    {
+      "page": 305,
+      "printed_page": 305,
+      "sample_kind": "paragraph",
+      "locator": "Introductory block beside the six-row table",
+      "summary": "Select the optional environment after choosing the scenario and before placing board pieces. Roll once on the six-way mapping, subject to board-specific redraws.",
+      "ids": [
+        "m.field_environment_generate"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 1,
+              "walled": false
+            }
+          },
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 2,
+              "walled": false
+            }
+          },
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 3,
+              "walled": false
+            }
+          },
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 4,
+              "walled": false
+            }
+          },
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 5,
+              "walled": false
+            }
+          },
+          {
+            "rule": "m.field_environment_generate",
+            "arguments": {
+              "face": 6,
+              "walled": false
+            }
+          }
+        ],
+        "expected": [
+          {
+            "environment": "industrial"
+          },
+          {
+            "environment": "abyss"
+          },
+          {
+            "environment": "sea"
+          },
+          {
+            "environment": "vegetation"
+          },
+          {
+            "environment": "unstable_mind"
+          },
+          {
+            "environment": "unstable_structure"
+          }
+        ],
+        "observed": [
+          {
+            "environment": "industrial"
+          },
+          {
+            "environment": "abyss"
+          },
+          {
+            "environment": "sea"
+          },
+          {
+            "environment": "vegetation"
+          },
+          {
+            "environment": "unstable_mind"
+          },
+          {
+            "environment": "unstable_structure"
+          }
+        ]
+      },
+      "selected_unit": 1,
+      "paragraph_locators_in_visual_order": [
+        "environment roll",
+        "industrial description",
+        "terrain quantity",
+        "trigger adjustment",
+        "income",
+        "abyss description",
+        "layout restriction",
+        "falling",
+        "flood description",
+        "layout restriction",
+        "falling",
+        "swimming activation"
+      ]
+    },
+    {
+      "page": 346,
+      "printed_page": 346,
+      "sample_kind": "paragraph",
+      "locator": "Left column, second experience bullet",
+      "summary": "A successful exit gives its unit one extra experience, with one further point if it carries a container through the exit.",
+      "ids": [
+        "m.central_exit_experience"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.central_exit_experience",
+            "arguments": {
+              "participated": true,
+              "used_exit": true,
+              "carried_container_through_exit": false
+            }
+          },
+          {
+            "rule": "m.central_exit_experience",
+            "arguments": {
+              "participated": true,
+              "used_exit": true,
+              "carried_container_through_exit": true
+            }
+          }
+        ],
+        "expected": [
+          {
+            "experience": 2
+          },
+          {
+            "experience": 3
+          }
+        ],
+        "observed": [
+          {
+            "experience": 2
+          },
+          {
+            "experience": 3
+          }
+        ]
+      },
+      "selected_unit": 3,
+      "paragraph_locators_in_visual_order": [
+        "exit proceeds",
+        "participation",
+        "exit and carrier",
+        "successful side exit",
+        "container standing"
+      ]
+    },
+    {
+      "page": 461,
+      "printed_page": 461,
+      "sample_kind": "paragraph",
+      "locator": "First event, nested treatment table middle row",
+      "summary": "A middle-band result fully heals the recipient and increases three ratings by one for the next battle.",
+      "ids": [
+        "m.legacy_event_55"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.legacy_event_55",
+            "arguments": {
+              "face": 1
+            }
+          },
+          {
+            "rule": "m.legacy_event_55",
+            "arguments": {
+              "face": 2
+            }
+          },
+          {
+            "rule": "m.legacy_event_55",
+            "arguments": {
+              "face": 5
+            }
+          },
+          {
+            "rule": "m.legacy_event_55",
+            "arguments": {
+              "face": 6
+            }
+          }
+        ],
+        "expected": [
+          {
+            "fully_heal": false,
+            "next_battle_strength_resistance_reserve_bonus": 0
+          },
+          {
+            "fully_heal": true,
+            "next_battle_strength_resistance_reserve_bonus": 1
+          },
+          {
+            "fully_heal": true,
+            "next_battle_strength_resistance_reserve_bonus": 1
+          },
+          {
+            "fully_heal": false,
+            "next_battle_strength_resistance_reserve_bonus": 0
+          }
+        ],
+        "observed": [
+          {
+            "fully_heal": false,
+            "next_battle_strength_resistance_reserve_bonus": 0
+          },
+          {
+            "fully_heal": true,
+            "next_battle_strength_resistance_reserve_bonus": 1
+          },
+          {
+            "fully_heal": true,
+            "next_battle_strength_resistance_reserve_bonus": 1
+          },
+          {
+            "fully_heal": false,
+            "next_battle_strength_resistance_reserve_bonus": 0
+          }
+        ]
+      },
+      "selected_unit": 3,
+      "initial_failure": {
+        "inputs": {
+          "face": 5
+        },
+        "expected": {
+          "fully_heal": true,
+          "next_battle_strength_resistance_reserve_bonus": 1
+        },
+        "observed": {
+          "eligible": true,
+          "cost": 0,
+          "recovery": false,
+          "remove_member": false,
+          "bar_roster_for_cycle": false,
+          "next_battle_strength_resistance_reserve_bonus": 1
+        },
+        "detail": "No explicit restoration-to-full-health instruction in the output."
+      },
+      "correction": "The procedure now emits an explicit health restoration instruction throughout the middle range.",
+      "retest": "The original five and the other three range boundaries returned the correct restoration and bonus fields.",
+      "paragraph_locators_in_visual_order": [
+        "optional provider",
+        "nested 1",
+        "nested 2\u20135",
+        "nested 6",
+        "event 56",
+        "event 61",
+        "event 62",
+        "event 63",
+        "event 64",
+        "event 65",
+        "event 66"
+      ],
+      "new_chapter_signoff": "Part IX re-signed by the campaign reviewer after corrective verification. The cross-chapter recheck included 71 fresh probes and 24 saved fixtures."
+    },
+    {
+      "page": 274,
+      "printed_page": 274,
+      "sample_kind": "paragraph",
+      "locator": "Third numbered private objective, fourth prose block",
+      "summary": "Randomly designate a starting member and improve one carried weapon in two ratings for the battle. Victory pays a three-sided standing result.",
+      "ids": [
+        "m.private_improved_item"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.private_improved_item",
+            "arguments": {
+              "stage": "setup",
+              "crew": [
+                "x",
+                "y"
+              ],
+              "drawn": "y",
+              "selected_item": "i",
+              "strength": 4,
+              "damage": 2
+            }
+          },
+          {
+            "rule": "m.private_improved_item",
+            "arguments": {
+              "stage": "battle_end",
+              "won": true,
+              "reward_faces": [
+                3
+              ]
+            }
+          },
+          {
+            "rule": "m.private_improved_item",
+            "arguments": {
+              "stage": "battle_end",
+              "won": false,
+              "reward_faces": [
+                3
+              ]
+            }
+          }
+        ],
+        "expected": [
+          {
+            "assigned": "y",
+            "improved_item": "i",
+            "strength": 5,
+            "damage": 3
+          },
+          {
+            "completed": true,
+            "standing": 3
+          },
+          {
+            "completed": false
+          }
+        ],
+        "observed": [
+          {
+            "assigned": "y",
+            "improved_item": "i",
+            "strength": 5,
+            "damage": 3
+          },
+          {
+            "completed": true,
+            "standing": 3
+          },
+          {
+            "completed": false
+          }
+        ]
+      },
+      "selected_unit": 4,
+      "paragraph_locators_in_visual_order": [
+        "introduction",
+        "rank 1",
+        "rank 2",
+        "rank 3",
+        "rank 4",
+        "rank 5",
+        "rank 6"
+      ]
+    },
+    {
+      "page": 92,
+      "printed_page": 92,
+      "sample_kind": "paragraph",
+      "locator": "Right column, last skill paragraph",
+      "summary": "At recovery on a qualifying roll, erase one existing minor injury. Without one, add a recovery die and discard one.",
+      "ids": [
+        "m.skill_prepare_recovery"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.skill_prepare_recovery",
+            "arguments": {
+              "die": 5,
+              "minor_injuries": 0,
+              "resistance": 3,
+              "recovery_faces": [
+                1,
+                4
+              ],
+              "selected_index": 1
+            }
+          },
+          {
+            "rule": "m.skill_prepare_recovery",
+            "arguments": {
+              "die": 5,
+              "minor_injuries": 1,
+              "resistance": 2,
+              "recovery_faces": [
+                4
+              ],
+              "selected_index": 0
+            }
+          }
+        ],
+        "expected": [
+          {
+            "prior_minor_injuries_removed": 0,
+            "skill_extra_dice": 1,
+            "recovery.selected_face": 4
+          },
+          {
+            "prior_minor_injuries_removed": 1,
+            "skill_extra_dice": 0,
+            "recovery.resistance": 3
+          }
+        ],
+        "observed": [
+          {
+            "prior_minor_injuries_removed": 0,
+            "skill_extra_dice": 1,
+            "recovery.selected_face": 4
+          },
+          {
+            "prior_minor_injuries_removed": 1,
+            "skill_extra_dice": 0,
+            "recovery.resistance": 3
+          }
+        ]
+      },
+      "selected_unit": 13,
+      "paragraph_locators_in_visual_order": [
+        "rear attacks",
+        "editorial exception",
+        "retreat and custody",
+        "uncovered target",
+        "forward setup",
+        "prone target",
+        "interrupt",
+        "charge attacks",
+        "charge gate",
+        "follow-up",
+        "composure",
+        "injury pool",
+        "recovery preparation"
+      ]
+    },
+    {
+      "page": 446,
+      "printed_page": 446,
+      "sample_kind": "paragraph",
+      "locator": "Second paragraph under deployment",
+      "summary": "The roll-off winner can pass opening priority. Its holder sets up the whole crew first within twelve of one edge and the opponent uses the opposite edge. Carry priority into the first round.",
+      "ids": [
+        "m.legacy_setup_deploy"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.legacy_setup_deploy",
+            "arguments": {
+              "pairs": [
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "winner_keeps": false,
+              "distances": [
+                [
+                  12
+                ],
+                [
+                  9
+                ]
+              ],
+              "opposite_edges": true
+            }
+          },
+          {
+            "rule": "m.legacy_setup_deploy",
+            "arguments": {
+              "pairs": [
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "winner_keeps": false,
+              "distances": [
+                [
+                  12.1
+                ],
+                [
+                  9
+                ]
+              ],
+              "opposite_edges": true
+            }
+          }
+        ],
+        "expected": [
+          {
+            "deployment_order": [
+              0,
+              1
+            ],
+            "first_round_priority": 0,
+            "legal": true
+          },
+          {
+            "deployment_order": [
+              0,
+              1
+            ],
+            "first_round_priority": 0,
+            "legal": false
+          }
+        ],
+        "observed": [
+          {
+            "deployment_order": [
+              0,
+              1
+            ],
+            "first_round_priority": 0,
+            "legal": true
+          },
+          {
+            "deployment_order": [
+              0,
+              1
+            ],
+            "first_round_priority": 0,
+            "legal": false
+          }
+        ]
+      },
+      "selected_unit": 5,
+      "paragraph_locators_in_visual_order": [
+        "crew methods",
+        "random crew",
+        "chosen crew",
+        "deployment introduction",
+        "opposite edges and priority"
+      ]
+    },
+    {
+      "page": 317,
+      "printed_page": 317,
+      "sample_kind": "paragraph",
+      "locator": "First benefit cell in the upper table",
+      "summary": "A successor with the holdings award draws one extra holding from the full pool after all sides choose their initial holdings.",
+      "ids": [
+        "m.cycle_successor_awards"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.cycle_successor_awards",
+            "arguments": {
+              "founded_successor": true,
+              "awards": [
+                "holdings"
+              ],
+              "old_recruits": [],
+              "xp_recipients": [],
+              "previous_starting_choices_finished": false,
+              "available_holdings": [
+                "x",
+                "y"
+              ],
+              "random_holding": null
+            }
+          },
+          {
+            "rule": "m.cycle_successor_awards",
+            "arguments": {
+              "founded_successor": true,
+              "awards": [
+                "holdings"
+              ],
+              "old_recruits": [],
+              "xp_recipients": [],
+              "previous_starting_choices_finished": true,
+              "available_holdings": [
+                "x",
+                "y"
+              ],
+              "random_holding": "y"
+            }
+          }
+        ],
+        "expected": [
+          {
+            "extra_random_holding_now": false,
+            "random_holding": null
+          },
+          {
+            "extra_random_holding_now": true,
+            "random_holding": "y"
+          }
+        ],
+        "observed": [
+          {
+            "extra_random_holding_now": false,
+            "random_holding": null
+          },
+          {
+            "extra_random_holding_now": true,
+            "random_holding": "y"
+          }
+        ]
+      },
+      "selected_unit": 2,
+      "paragraph_locators_in_visual_order": [
+        "successor introduction",
+        "holding award",
+        "experience award",
+        "reserve award",
+        "battle award",
+        "support award",
+        "expiry",
+        "compensation basis",
+        "calculation timing",
+        "selection constraints"
+      ]
+    },
+    {
+      "page": 414,
+      "printed_page": 414,
+      "sample_kind": "paragraph",
+      "locator": "First profile, third special rule",
+      "summary": "The adapted climbing profile has the ranged-hit suppression-resistance skill. Resolve a composure check and permit declining suppression when it succeeds.",
+      "ids": [
+        "m.major_fixed_profile",
+        "m.skill_waive_suppression"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.major_fixed_profile",
+            "arguments": {
+              "kind": "adapted_climber"
+            }
+          },
+          {
+            "rule": "m.skill_waive_suppression",
+            "arguments": {
+              "has_skill": true,
+              "would_suppress": true,
+              "composure_passed": true,
+              "declines_suppression": true
+            }
+          },
+          {
+            "rule": "m.skill_waive_suppression",
+            "arguments": {
+              "has_skill": true,
+              "would_suppress": true,
+              "composure_passed": false,
+              "declines_suppression": true
+            }
+          }
+        ],
+        "expected": [
+          {
+            "effects.1": "m.skill_waive_suppression",
+            "editorial_alternative": true
+          },
+          {
+            "applies": true
+          },
+          {
+            "applies": false
+          }
+        ],
+        "observed": [
+          {
+            "effects.1": "m.skill_waive_suppression",
+            "editorial_alternative": true
+          },
+          {
+            "applies": true
+          },
+          {
+            "applies": false
+          }
+        ]
+      },
+      "selected_unit": 5,
+      "paragraph_locators_in_visual_order": [
+        "first profile introduction",
+        "its equipment",
+        "vertical movement",
+        "protection",
+        "suppression resistance",
+        "transit equipment",
+        "targeting check",
+        "second profile equipment",
+        "third profile introduction",
+        "third profile equipment",
+        "charge check",
+        "round close"
+      ]
+    },
+    {
+      "page": 381,
+      "printed_page": 381,
+      "sample_kind": "paragraph",
+      "locator": "Right column, second individual experience paragraph",
+      "summary": "Converting a recruit away from opposing control awards the acting member one extra experience in this campaign.",
+      "ids": [
+        "m.recruit_experience"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.recruit_experience",
+            "arguments": {
+              "participated": true,
+              "converted_opponent": true
+            }
+          },
+          {
+            "rule": "m.recruit_experience",
+            "arguments": {
+              "participated": true,
+              "converted_opponent": false
+            }
+          }
+        ],
+        "expected": [
+          {
+            "experience": 2
+          },
+          {
+            "experience": 1
+          }
+        ],
+        "observed": [
+          {
+            "experience": 2
+          },
+          {
+            "experience": 1
+          }
+        ]
+      },
+      "selected_unit": 13,
+      "paragraph_locators_in_visual_order": [
+        "cards",
+        "ending",
+        "victory",
+        "ordinary currency",
+        "participation",
+        "conversion",
+        "win standing",
+        "failed morale",
+        "early currency",
+        "late rations",
+        "salvage",
+        "participation",
+        "conversion",
+        "win standing",
+        "failed morale"
+      ]
+    },
+    {
+      "page": 74,
+      "printed_page": 74,
+      "sample_kind": "paragraph",
+      "locator": "Right column, second equipment paragraph",
+      "summary": "Using the opening tool adds four strength to forcing a door. Successful opening permanently removes the door.",
+      "ids": [
+        "m.equipment_open_remove_door"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.equipment_open_remove_door",
+            "arguments": {
+              "strength": 3,
+              "elect": true,
+              "opened": true
+            }
+          },
+          {
+            "rule": "m.equipment_open_remove_door",
+            "arguments": {
+              "strength": 3,
+              "elect": true,
+              "opened": false
+            }
+          }
+        ],
+        "expected": [
+          {
+            "effective_strength": 7,
+            "remove_door_if_opened": true
+          },
+          {
+            "effective_strength": 7,
+            "remove_door_if_opened": false
+          }
+        ],
+        "observed": [
+          {
+            "effective_strength": 7,
+            "remove_door_if_opened": true
+          },
+          {
+            "effective_strength": 7,
+            "remove_door_if_opened": false
+          }
+        ]
+      },
+      "selected_unit": 6,
+      "paragraph_locators_in_visual_order": [
+        "protective gear introduction",
+        "protective gear effects",
+        "holding item introduction",
+        "conversion",
+        "ally composure",
+        "door tool",
+        "restraints",
+        "random device introduction",
+        "face 1",
+        "face 2",
+        "face 3",
+        "face 4",
+        "face 5",
+        "face 6"
+      ]
+    },
+    {
+      "page": 303,
+      "printed_page": 303,
+      "sample_kind": "paragraph",
+      "locator": "Lower left column, final equipment paragraph",
+      "summary": "Choose each ordinary party member\u2019s loadout independently. One choice supplies a long item and the other supplies a sidearm plus blade.",
+      "ids": [
+        "m.delegate_workshop_party"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.delegate_workshop_party",
+            "arguments": {
+              "worker_kits": [
+                "long",
+                "short",
+                "long"
+              ]
+            }
+          }
+        ],
+        "expected": [
+          {
+            "members.worker_1.equipment": [
+              "salvaged_automatic_rifle"
+            ],
+            "members.worker_2.equipment": [
+              "salvaged_auto_sidearm",
+              "fighting_blade"
+            ],
+            "members.worker_3.equipment": [
+              "salvaged_automatic_rifle"
+            ]
+          }
+        ],
+        "observed": [
+          {
+            "members.worker_1.equipment": [
+              "salvaged_automatic_rifle"
+            ],
+            "members.worker_2.equipment": [
+              "salvaged_auto_sidearm",
+              "fighting_blade"
+            ],
+            "members.worker_3.equipment": [
+              "salvaged_automatic_rifle"
+            ]
+          }
+        ]
+      },
+      "selected_unit": 6,
+      "paragraph_locators_in_visual_order": [
+        "background 1",
+        "background 2",
+        "composition",
+        "commander equipment",
+        "deputy equipment",
+        "worker equipment",
+        "commander skills",
+        "deputy skills",
+        "special group introduction",
+        "roles",
+        "within-group activation",
+        "outside-group prohibition",
+        "morale leadership",
+        "lasting outcomes",
+        "ordinary treatment",
+        "hit transfer",
+        "loss of both command units"
+      ]
+    },
+    {
+      "page": 80,
+      "printed_page": 80,
+      "sample_kind": "paragraph",
+      "locator": "Upper-left outcome table, second result",
+      "summary": "While this continuous power is maintained, one carried ranged item gains the burning property.",
+      "ids": [
+        "m.harvest_ranged_condition"
+      ],
+      "mechanical": "pass",
+      "terminology": "pass",
+      "probe": {
+        "inputs": [
+          {
+            "rule": "m.harvest_ranged_condition",
+            "arguments": {
+              "carried": true,
+              "ranged_item": true,
+              "maintained": true
+            }
+          },
+          {
+            "rule": "m.harvest_ranged_condition",
+            "arguments": {
+              "carried": false,
+              "ranged_item": true,
+              "maintained": true
+            }
+          },
+          {
+            "rule": "m.harvest_ranged_condition",
+            "arguments": {
+              "carried": true,
+              "ranged_item": true,
+              "maintained": false
+            }
+          }
+        ],
+        "expected": [
+          {
+            "has_property": true
+          },
+          {
+            "has_property": false
+          },
+          {
+            "has_property": false
+          }
+        ],
+        "observed": [
+          {
+            "has_property": true
+          },
+          {
+            "has_property": false
+          },
+          {
+            "has_property": false
+          }
+        ]
+      },
+      "selected_unit": 4,
+      "paragraph_locators_in_visual_order": [
+        "first substance description",
+        "initial draw",
+        "power 1",
+        "power 2",
+        "power 3",
+        "power 4",
+        "power 5",
+        "power 6",
+        "aftermath",
+        "second substance description",
+        "rating checks",
+        "aftermath",
+        "third substance description",
+        "action test",
+        "aftermath",
+        "fourth substance description and effect",
+        "movement",
+        "expiry",
+        "aftermath continuing on next page"
+      ]
+    }
+  ]
+}

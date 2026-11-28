@@ -1,0 +1,149 @@
+{
+  "by_player": {
+    "reference": {
+      "pooled": {
+        "games": 1024,
+        "wins": 255,
+        "draws": 585,
+        "losses": 184,
+        "win_rate": 0.2490234375
+      },
+      "player_west": {
+        "games": 512,
+        "wins": 127,
+        "draws": 297,
+        "losses": 88,
+        "win_rate": 0.248046875
+      },
+      "player_east": {
+        "games": 512,
+        "wins": 128,
+        "draws": 288,
+        "losses": 96,
+        "win_rate": 0.25
+      }
+    },
+    "rookie": {
+      "pooled": {
+        "games": 1024,
+        "wins": 355,
+        "draws": 622,
+        "losses": 47,
+        "win_rate": 0.3466796875
+      },
+      "player_west": {
+        "games": 512,
+        "wins": 157,
+        "draws": 330,
+        "losses": 25,
+        "win_rate": 0.306640625
+      },
+      "player_east": {
+        "games": 512,
+        "wins": 198,
+        "draws": 292,
+        "losses": 22,
+        "win_rate": 0.38671875
+      }
+    },
+    "regular": {
+      "pooled": {
+        "games": 1024,
+        "wins": 218,
+        "draws": 591,
+        "losses": 215,
+        "win_rate": 0.212890625
+      },
+      "player_west": {
+        "games": 512,
+        "wins": 103,
+        "draws": 297,
+        "losses": 112,
+        "win_rate": 0.201171875
+      },
+      "player_east": {
+        "games": 512,
+        "wins": 115,
+        "draws": 294,
+        "losses": 103,
+        "win_rate": 0.224609375
+      }
+    },
+    "veteran": {
+      "pooled": {
+        "games": 1024,
+        "wins": 121,
+        "draws": 547,
+        "losses": 356,
+        "win_rate": 0.1181640625
+      },
+      "player_west": {
+        "games": 512,
+        "wins": 47,
+        "draws": 258,
+        "losses": 207,
+        "win_rate": 0.091796875
+      },
+      "player_east": {
+        "games": 512,
+        "wins": 74,
+        "draws": 289,
+        "losses": 149,
+        "win_rate": 0.14453125
+      }
+    }
+  },
+  "differences_vs_reference": {
+    "rookie": {
+      "rate_difference": 0.09765625,
+      "simultaneous_95_percent_interval": [
+        0.052734375,
+        0.14453125
+      ]
+    },
+    "regular": {
+      "rate_difference": -0.0361328125,
+      "simultaneous_95_percent_interval": [
+        -0.076171875,
+        0.00390625
+      ]
+    },
+    "veteran": {
+      "rate_difference": -0.130859375,
+      "simultaneous_95_percent_interval": [
+        -0.169921875,
+        -0.0927734375
+      ]
+    }
+  },
+  "outcome_perspective": "fixed target",
+  "bootstrap_seed": 867351024,
+  "replicates": 20000,
+  "paired_seed_blocks": 512,
+  "quantiles": [
+    0.008333333333333333,
+    0.9916666666666667
+  ],
+  "games": 4096,
+  "decisions": 386937,
+  "ledger_sha256": "387224aeb0f8e53098702c101f6ca9b43dc8c702107f4f1ef41991a0b6b427f0",
+  "source_sha256": {
+    "experiments/policy_scale_v5/player_transfer/protocol.rst": "9ac7e1200ea79686ac0f0d778674636aac2034433dfc177fc0ed2f499b50e655",
+    "experiments/policy_scale_v5/player_transfer/run.py": "c20686b638a805909641e9e914f003fbc65ad2966df11c2a31b1f5d577de60cd",
+    "experiments/policy_scale_v5/target_win_rate/run.py": "68bfd3f847f7ab16412d4fe43148a4a934a4a32384e1270834cb5b637a3a77bc",
+    "experiments/policy_scale_v5/target_win_rate/recalibration/results/summary.json": "f900a0e4d5c8a11e6d5fa453feb450edc5d396c9cdf58463a05df17edacc6154",
+    "experiments/middle_v5/results/policies.json": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+    "experiments/policy_scale_v5/target_win_rate/recalibration/results/veteran-0.35.json": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+    "engine.py": "0a065d0d22d839d8c03f9fff643a438099ba1ec2cd05f3b127de9671053a842b",
+    "policy.py": "5f449ced8ed72ffc7980af0ca3ea26cc4068d760058dcc5a9f0074224faac181",
+    "spectator_policies.py": "e08bffdc5d0b74e7d33d8d8652c581f5e0f59ec5193b48a7cf01ee3f92dfc43f",
+    "experiments/workshop_v2_tiers/validate_tiers.py": "1de32631b6d830e09c8567cb04c73e72d806402fd91667a5c3f96b16ff8050b5"
+  },
+  "target_model": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0",
+  "player_models": {
+    "reference": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+    "rookie": "589c96c751dc52d522d24216374b419ec47add382a2d3dc065b336302c756fa3",
+    "regular": "ee0796af6a4fd626f9215599895ec60d01cd850118e2a9d81ee603f731d0f1a5",
+    "veteran": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683"
+  }
+}

@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 PACK = GAME / "playtest"
-REPO = GAME.parents[1]
+REPO = GAME.parents[1]  # library root; externalities/ now lives in GAME
 OUT = HERE / "master-manual/build/kit"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(PACK))
@@ -492,7 +492,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as td:
         work=Path(td)
-        subprocess.run(["pdfimages","-j",str(REPO/"externalities/the-one-who-stayed-concept-bible-v2.1.pdf"),str(work/"plate")],check=True)
+        subprocess.run(["pdfimages","-j",str(GAME/"externalities/the-one-who-stayed-concept-bible-v2.1.pdf"),str(work/"plate")],check=True)
         assert all(checksum(work/f"plate-{i:03}.jpg")==value for i,value in ART.items())
         manuscript = source_manual(work)
         with ThreadPoolExecutor(max_workers=2) as pool:

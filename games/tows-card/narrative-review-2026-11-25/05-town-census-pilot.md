@@ -14,4 +14,4 @@
 
 For each addition, record a stable name or descriptive label, home or route, ordinary job, one source locator, adoption status, linked component IDs and any fact the fiction must leave open. Record events by relative order where that suffices. Keep session outcomes in the replay. A specialist profile can have several instances; assigning a unique resident’s biography to the whole profile would create a continuity error.
 
-[Released setting](../edition/bellweather.md) · [Component directory](../playtest/directory.md) · [Concept bible v2.1](../../../externalities/the-one-who-stayed-concept-bible-v2.1.pdf)
+[Released setting](../edition/bellweather.md) · [Component directory](../playtest/directory.md) · [Concept bible v2.1](../externalities/the-one-who-stayed-concept-bible-v2.1.pdf)

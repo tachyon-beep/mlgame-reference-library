@@ -1,9 +1,0 @@
-/.aws/
-/.codex/
-/.agents/
-.ruff_cache/
-__pycache__/
-*.pyc
-*:Zone.Identifier
-node_modules/
-.venv/

@@ -1,0 +1,1337 @@
+{
+  "timestamp": "2026-11-21T05:06:48.786650+00:00",
+  "scope": "Four independent CLI compositions and boundary probes",
+  "command": [
+    "python3",
+    "-m",
+    "rules.neutral.executable",
+    "run",
+    "RULE_ID",
+    "JSON_INPUTS"
+  ],
+  "source_pdf_sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+  "decoded_source_pages": {
+    "12": "99946ce8f5bbe25d7bfad4dbadf60426557381337e301eff9ccde5a26383d664",
+    "17": "7171067f57f6a2f43e5887786aec1f57afee6ebcc457c89a94b1d353fc5e5f17",
+    "21": "6733f38b6c4fa8b000416de0eb192ddf08f6bd0874cb32333a76152fc79783ad",
+    "22": "679a064db600ca25d5641b1be53a86fd92a4f6951232525a973c14e83cd54f53",
+    "24": "3aca258beed828e11bef6e2e7cfb711c18bb0d441e6fb8ccadc557faecc17c93",
+    "43": "fe4d4ddb63219d89eb297c4d7f21b1707f1b6564adc0c59a0722d75f4c79f68a",
+    "45": "443f1586ea45df9c28c0377648cc883a57aea92e838dfa9b97d6837aca8f7283",
+    "46": "211082dbcffa8efe13b903de3dbf047a130f62a95cce3c9796cc42b069e3dba1",
+    "47": "a36c704d43c4ecdb2b721e2a60e105a83abafe59118bfd86285136a3491a74ed",
+    "48": "e224221f4288c761e05f7ba9a856025ea3bf7cb7f67833714ac55137a0061afc",
+    "76": "42b57100c5617deb04182982042e51aed9fa49dffc6aca6a9781a1f94585a5a0",
+    "79": "b79b5ae419e9d173c2c18d186113da57273fd29df5c859b3e78d03a4e3b064fa",
+    "86": "289e9a5334b40b1c5f85ce8357ad601f11348f36e7166af84b2d21e24e03570b",
+    "90": "50b89c14f86cb9a0655036e6d997700e8248a3569495eda4fdeafbff9c62d5ab",
+    "91": "d235fb9502a249286ad884cc95a16d72905bd94f757c00ffe3712ddd140d7d0a",
+    "92": "12aae8f5410350a40da73ca288efbaec43def1350550b243c1d1d5eccd2c396b",
+    "93": "bc7ec9c499f094f85beec5ee9fe73259a10f635bbef891949c8071b16e7518fc",
+    "96": "d92edf149c12cda911abc0d3d3d31a385785119ce89f65e94965eff07515bc13"
+  },
+  "families": {
+    "roster": [
+      {
+        "rule": "m.roster_select_founders",
+        "inputs": {
+          "affiliation": "a",
+          "mode": "campaign",
+          "funds": 120,
+          "purchases": [
+            {
+              "list": "a",
+              "price": 35,
+              "role_permits": true
+            }
+          ],
+          "exchanged_starting_gear": [
+            "old"
+          ]
+        },
+        "expected_fields": {
+          "permitted": true,
+          "funds": 85,
+          "returned_to_stock": [
+            "old"
+          ]
+        },
+        "actual": {
+          "permitted": true,
+          "funds": 85,
+          "returned_to_stock": [
+            "old"
+          ]
+        },
+        "passed": true,
+        "pages": [
+          96
+        ],
+        "source_reason": "A listed permitted purchase may replace starting gear, which moves into reserve.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.roster_record_members",
+        "inputs": {
+          "member": "u",
+          "ratings": {
+            "movement": 4
+          },
+          "equipment": [
+            "new"
+          ],
+          "roster_members": [],
+          "mode": "campaign"
+        },
+        "expected_fields": {
+          "members": [
+            "u"
+          ],
+          "card": {
+            "member": "u",
+            "ratings": {
+              "movement": 4
+            },
+            "equipment": [
+              "new"
+            ]
+          }
+        },
+        "actual": {
+          "members": [
+            "u"
+          ],
+          "card": {
+            "member": "u",
+            "ratings": {
+              "movement": 4
+            },
+            "equipment": [
+              "new"
+            ]
+          },
+          "roster_mode": "campaign"
+        },
+        "passed": true,
+        "pages": [
+          96
+        ],
+        "source_reason": "Register the independently costed purchase on an individual card.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.roster_budget",
+        "inputs": {
+          "mode": "other_campaign",
+          "eligible_member_costs": [
+            80
+          ],
+          "eligible_equipment_costs": [
+            35
+          ],
+          "limit": 120
+        },
+        "expected_fields": {
+          "permitted": true,
+          "spent": 115,
+          "reserve": 5
+        },
+        "actual": {
+          "permitted": true,
+          "spent": 115,
+          "reserve": 5
+        },
+        "passed": true,
+        "pages": [
+          96
+        ],
+        "source_reason": "Carry the same five unspent credits into campaign reserve, or discard them in the independent game.",
+        "uses_prior_steps": [
+          1,
+          2
+        ]
+      },
+      {
+        "rule": "m.roster_budget",
+        "inputs": {
+          "mode": "independent",
+          "eligible_member_costs": [
+            80
+          ],
+          "eligible_equipment_costs": [
+            35
+          ],
+          "limit": 120
+        },
+        "expected_fields": {
+          "permitted": true,
+          "spent": 115,
+          "reserve": 0
+        },
+        "actual": {
+          "permitted": true,
+          "spent": 115,
+          "reserve": 0
+        },
+        "passed": true,
+        "pages": [
+          96
+        ],
+        "source_reason": "Carry the same five unspent credits into campaign reserve, or discard them in the independent game.",
+        "uses_prior_steps": [
+          1,
+          2
+        ]
+      },
+      {
+        "rule": "m.roster_select_founders",
+        "inputs": {
+          "affiliation": "a",
+          "mode": "campaign",
+          "funds": 120,
+          "purchases": [
+            {
+              "list": "market",
+              "price": 35,
+              "role_permits": true,
+              "market_permitted": true
+            }
+          ],
+          "exchanged_starting_gear": [
+            "old"
+          ]
+        },
+        "expected_fields": {
+          "permitted": false,
+          "funds": 120
+        },
+        "actual": {
+          "permitted": false,
+          "funds": 120
+        },
+        "passed": true,
+        "pages": [
+          96
+        ],
+        "source_reason": "Campaign founding still restricts an item that an independent event would allow.",
+        "uses_prior_steps": []
+      }
+    ],
+    "combat": [
+      {
+        "rule": "m.shot_aim",
+        "inputs": {
+          "posture": "t.upright_free",
+          "slots": 2
+        },
+        "expected_fields": {
+          "allowed": true,
+          "slots_remaining": 1,
+          "next_shoot_action_modifier_this_activation": 1
+        },
+        "actual": {
+          "allowed": true,
+          "slots_remaining": 1,
+          "next_shoot_action_modifier_this_activation": 1
+        },
+        "passed": true,
+        "pages": [
+          21
+        ],
+        "source_reason": "Spend the first action to improve the following ranged attack.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.shot_declare",
+        "inputs": {
+          "posture": "t.upright_free",
+          "slots": 1,
+          "used_shoot": false,
+          "item": "long",
+          "profile": "regular",
+          "target": "foe",
+          "carried_usable_profiles": {
+            "long": [
+              "regular"
+            ]
+          },
+          "eligible_targets": [
+            "foe"
+          ]
+        },
+        "expected_fields": {
+          "allowed": true,
+          "slots_remaining": 0
+        },
+        "actual": {
+          "allowed": true,
+          "slots_remaining": 0,
+          "declaration": [
+            "long",
+            "regular",
+            "foe"
+          ],
+          "choice_binding": false
+        },
+        "passed": true,
+        "pages": [
+          21,
+          43
+        ],
+        "source_reason": "Use the remaining slot for the carried item against the eligible target.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.shot_cover",
+        "inputs": {
+          "obscured_fraction": 0.5
+        },
+        "expected_fields": {
+          "cover": "full"
+        },
+        "actual": {
+          "cover": "full"
+        },
+        "passed": true,
+        "pages": [
+          12
+        ],
+        "source_reason": "Exactly half the target obscured invokes full cover.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.shot_roll",
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_free",
+          "cover": "full",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 1,
+          "hit_die": 5
+        },
+        "expected_fields": {
+          "hit": true,
+          "required": 5
+        },
+        "actual": {
+          "required": 5,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        },
+        "passed": true,
+        "pages": [
+          21,
+          43
+        ],
+        "source_reason": "Aim reduces the two-point cover penalty by one, so the hit requires five.",
+        "uses_prior_steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "rule": "m.shot_pin",
+        "inputs": {
+          "posture": "t.upright_free"
+        },
+        "expected_fields": {
+          "posture": "t.suppressed",
+          "newly_suppressed": true
+        },
+        "actual": {
+          "posture": "t.suppressed",
+          "newly_suppressed": true
+        },
+        "passed": true,
+        "pages": [
+          43
+        ],
+        "source_reason": "A ranged hit pins an upright free target before injury resolution.",
+        "uses_prior_steps": [
+          4
+        ]
+      },
+      {
+        "rule": "m.impact_wound",
+        "inputs": {
+          "strength": 4,
+          "resistance": 3,
+          "die": 3
+        },
+        "expected_fields": {
+          "wounded": true,
+          "required": 3
+        },
+        "actual": {
+          "required": 3,
+          "wounded": true
+        },
+        "passed": true,
+        "pages": [
+          47
+        ],
+        "source_reason": "Strength exceeding resistance needs a three.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.impact_save",
+        "inputs": {
+          "armour_target": 5,
+          "penetration": -1,
+          "die": 5
+        },
+        "expected_fields": {
+          "saved": false,
+          "required": 6
+        },
+        "actual": {
+          "required": 6,
+          "roll_available": true,
+          "saved": false
+        },
+        "passed": true,
+        "pages": [
+          47
+        ],
+        "source_reason": "Penetration makes the five insufficient.",
+        "uses_prior_steps": [
+          6
+        ]
+      },
+      {
+        "rule": "m.impact_damage",
+        "inputs": {
+          "reserve": 1,
+          "damage": 1,
+          "posture": "t.suppressed",
+          "resistance": 3,
+          "injury_dice": [
+            4
+          ]
+        },
+        "expected_fields": {
+          "removed": false,
+          "posture": "t.incapacitated",
+          "reserve": 0
+        },
+        "actual": {
+          "reserve": 0,
+          "injury_dice_used": 1,
+          "posture": "t.incapacitated",
+          "resistance": 3,
+          "minor_faces": 0,
+          "removed": false
+        },
+        "passed": true,
+        "pages": [
+          47,
+          48
+        ],
+        "source_reason": "Deplete the single reserve point, then the injury die incapacitates the pinned target.",
+        "uses_prior_steps": [
+          5,
+          7
+        ]
+      },
+      {
+        "rule": "m.shot_pin",
+        "inputs": {
+          "posture": "t.upright_engaged"
+        },
+        "expected_fields": {
+          "posture": "t.upright_engaged",
+          "newly_suppressed": false
+        },
+        "actual": {
+          "posture": "t.upright_engaged",
+          "newly_suppressed": false
+        },
+        "passed": true,
+        "pages": [
+          43
+        ],
+        "source_reason": "Engagement is a pinning exception.",
+        "uses_prior_steps": []
+      }
+    ],
+    "skills": [
+      {
+        "rule": "m.skill_draw_outcomes",
+        "inputs": {
+          "group": "concealment",
+          "face": 6
+        },
+        "expected_fields": {
+          "effects": [
+            "m.skill_interrupt_visible_action"
+          ]
+        },
+        "actual": {
+          "skill": "skill.concealment.6",
+          "effects": [
+            "m.skill_interrupt_visible_action"
+          ]
+        },
+        "passed": true,
+        "pages": [
+          90,
+          92
+        ],
+        "source_reason": "The sixth concealment table result grants an interrupt to a ready observer.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.skill_interrupt_visible_action",
+        "inputs": {
+          "posture": "t.upright_free",
+          "visible_enemy": true,
+          "action_declared": true,
+          "ready": true,
+          "elect": true,
+          "target_before_shot": "t.upright_free",
+          "target_after_shot": "t.suppressed"
+        },
+        "expected_fields": {
+          "interrupt": true,
+          "ready": false,
+          "target_activation_ends": true
+        },
+        "actual": {
+          "interrupt": true,
+          "ready": false,
+          "used": true,
+          "shot_target": "declarer",
+          "target_activation_ends": true
+        },
+        "passed": true,
+        "pages": [
+          22,
+          43,
+          92
+        ],
+        "source_reason": "The observer spends readiness. Ending the enemy activation requires the interrupt to cause the qualifying state. A pre-existing injury or suppression alone does not end it.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.skill_interrupt_visible_action",
+        "inputs": {
+          "posture": "t.upright_free",
+          "visible_enemy": true,
+          "action_declared": true,
+          "ready": true,
+          "elect": true,
+          "target_before_shot": "t.suppressed",
+          "target_after_shot": "t.suppressed"
+        },
+        "expected_fields": {
+          "interrupt": true,
+          "ready": false,
+          "target_activation_ends": false
+        },
+        "actual": {
+          "interrupt": true,
+          "ready": false,
+          "used": true,
+          "shot_target": "declarer",
+          "target_activation_ends": false
+        },
+        "passed": true,
+        "pages": [
+          22,
+          43,
+          92
+        ],
+        "source_reason": "The observer spends readiness. Ending the enemy activation requires the interrupt to cause the qualifying state. A pre-existing injury or suppression alone does not end it.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.skill_interrupt_visible_action",
+        "inputs": {
+          "posture": "t.upright_free",
+          "visible_enemy": true,
+          "action_declared": true,
+          "ready": true,
+          "elect": true,
+          "target_before_shot": "t.suppressed",
+          "target_after_shot": "t.incapacitated"
+        },
+        "expected_fields": {
+          "interrupt": true,
+          "ready": false,
+          "target_activation_ends": true
+        },
+        "actual": {
+          "interrupt": true,
+          "ready": false,
+          "used": true,
+          "shot_target": "declarer",
+          "target_activation_ends": true
+        },
+        "passed": true,
+        "pages": [
+          22,
+          43,
+          92
+        ],
+        "source_reason": "The observer spends readiness. Ending the enemy activation requires the interrupt to cause the qualifying state. A pre-existing injury or suppression alone does not end it.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.skill_interrupt_visible_action",
+        "inputs": {
+          "posture": "t.upright_free",
+          "visible_enemy": true,
+          "action_declared": true,
+          "ready": true,
+          "elect": true,
+          "target_before_shot": "t.incapacitated",
+          "target_after_shot": "t.incapacitated"
+        },
+        "expected_fields": {
+          "interrupt": true,
+          "ready": false,
+          "target_activation_ends": false
+        },
+        "actual": {
+          "interrupt": true,
+          "ready": false,
+          "used": true,
+          "shot_target": "declarer",
+          "target_activation_ends": false
+        },
+        "passed": true,
+        "pages": [
+          22,
+          43,
+          92
+        ],
+        "source_reason": "The observer spends readiness. Ending the enemy activation requires the interrupt to cause the qualifying state. A pre-existing injury or suppression alone does not end it.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.skill_interrupt_visible_action",
+        "inputs": {
+          "posture": "t.upright_free",
+          "visible_enemy": true,
+          "action_declared": true,
+          "ready": true,
+          "elect": true,
+          "target_before_shot": "t.suppressed",
+          "target_after_shot": null
+        },
+        "expected_fields": {
+          "interrupt": true,
+          "ready": false,
+          "target_activation_ends": true
+        },
+        "actual": {
+          "interrupt": true,
+          "ready": false,
+          "used": true,
+          "shot_target": "declarer",
+          "target_activation_ends": true
+        },
+        "passed": true,
+        "pages": [
+          22,
+          43,
+          92
+        ],
+        "source_reason": "The observer spends readiness. Ending the enemy activation requires the interrupt to cause the qualifying state. A pre-existing injury or suppression alone does not end it.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.skill_custody_escape_bonus",
+        "inputs": {
+          "captured": true,
+          "has_item": true,
+          "attempt": true,
+          "add_bonus": true,
+          "face": 6
+        },
+        "expected_fields": {
+          "unresolved": "no_seventh_table_result"
+        },
+        "actual": {
+          "attempted": true,
+          "total": 7,
+          "unresolved": "no_seventh_table_result"
+        },
+        "passed": true,
+        "pages": [
+          76,
+          92
+        ],
+        "source_reason": "A legal optional +1 on six falls beyond the printed escape table.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.reaction_equipment_trait",
+        "inputs": {
+          "natural_hit_die": 5,
+          "matching_skill": true
+        },
+        "expected_fields": {
+          "unarmed_reactions_for_this_combat": true
+        },
+        "actual": {
+          "unarmed_reactions_for_this_combat": true
+        },
+        "passed": true,
+        "pages": [
+          86,
+          91
+        ],
+        "source_reason": "Underlying property keys on a natural hit-roll face. The existing-property skill extends that trigger to five.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.skill_contact_strip_items",
+        "inputs": {
+          "contact_property": true,
+          "already_has_property": true,
+          "hit": false,
+          "natural_face": 5
+        },
+        "expected_fields": {
+          "unarmed_reactions_this_combat": true
+        },
+        "actual": {
+          "grants_property": true,
+          "natural_threshold": 5,
+          "unarmed_reactions_this_combat": true,
+          "items_removed": 0
+        },
+        "passed": true,
+        "pages": [
+          86,
+          91
+        ],
+        "source_reason": "A final natural five can miss after modifiers but still satisfies the stated face trigger. Keep the skill adapter aligned with its underlying property.",
+        "uses_prior_steps": []
+      }
+    ],
+    "equipment": [
+      {
+        "rule": "m.consumable_supplier",
+        "inputs": {
+          "item_type": "x",
+          "established_types": [],
+          "quantity": 2,
+          "allocations": {
+            "user": 1
+          }
+        },
+        "expected_fields": {
+          "add_to_reserve": 1,
+          "established_types": [
+            "x"
+          ],
+          "check_supplier_after_purchase": false
+        },
+        "actual": {
+          "type": "x",
+          "allocations": {
+            "user": 1
+          },
+          "add_to_reserve": 1,
+          "this_purchase_common_from_source": false,
+          "check_supplier_after_purchase": false,
+          "established_types": [
+            "x"
+          ]
+        },
+        "passed": true,
+        "pages": [
+          79
+        ],
+        "source_reason": "The first purchase establishes a supplier; allocating one of two doses leaves a dose in reserve.",
+        "uses_prior_steps": []
+      },
+      {
+        "rule": "m.consumable_use",
+        "inputs": {
+          "charges": 1,
+          "window": "before_battle"
+        },
+        "expected_fields": {
+          "applied": true,
+          "charges": 0,
+          "repeatable_actions_spent": 0
+        },
+        "actual": {
+          "applied": true,
+          "charges": 0,
+          "repeatable_actions_spent": 0,
+          "default_duration": "this_battle"
+        },
+        "passed": true,
+        "pages": [
+          79
+        ],
+        "source_reason": "Using the issued dose before the game consumes it with no activation action.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.consumable_supplier",
+        "inputs": {
+          "item_type": "x",
+          "established_types": [
+            "x"
+          ],
+          "quantity": 1,
+          "allocations": {}
+        },
+        "expected_fields": {
+          "this_purchase_common_from_source": true,
+          "check_supplier_after_purchase": true
+        },
+        "actual": {
+          "type": "x",
+          "allocations": {},
+          "add_to_reserve": 1,
+          "this_purchase_common_from_source": true,
+          "check_supplier_after_purchase": true,
+          "established_types": [
+            "x"
+          ]
+        },
+        "passed": true,
+        "pages": [
+          79
+        ],
+        "source_reason": "A repeat purchase of the same type uses common availability and requires checking the supplier.",
+        "uses_prior_steps": [
+          1
+        ]
+      },
+      {
+        "rule": "m.consumable_supply_loss",
+        "inputs": {
+          "type_purchased": "x",
+          "established_types": [
+            "x"
+          ],
+          "through_established_source": true,
+          "die": 1
+        },
+        "expected_fields": {
+          "next_purchase_common": false
+        },
+        "actual": {
+          "established_types": [],
+          "next_purchase_common": false
+        },
+        "passed": true,
+        "pages": [
+          79
+        ],
+        "source_reason": "After a purchase from the established source, one exhausts it; two preserves it.",
+        "uses_prior_steps": [
+          3
+        ]
+      },
+      {
+        "rule": "m.consumable_supply_loss",
+        "inputs": {
+          "type_purchased": "x",
+          "established_types": [
+            "x"
+          ],
+          "through_established_source": true,
+          "die": 2
+        },
+        "expected_fields": {
+          "next_purchase_common": true
+        },
+        "actual": {
+          "established_types": [
+            "x"
+          ],
+          "next_purchase_common": true
+        },
+        "passed": true,
+        "pages": [
+          79
+        ],
+        "source_reason": "After a purchase from the established source, one exhausts it; two preserves it.",
+        "uses_prior_steps": [
+          3
+        ]
+      },
+      {
+        "rule": "m.consumable_use",
+        "inputs": {
+          "charges": 0,
+          "window": "activation",
+          "standing": true
+        },
+        "expected_fields": {
+          "applied": false,
+          "charges": 0,
+          "repeatable_actions_spent": 0
+        },
+        "actual": {
+          "applied": false,
+          "charges": 0,
+          "repeatable_actions_spent": 0,
+          "default_duration": null
+        },
+        "passed": true,
+        "pages": [
+          24,
+          79
+        ],
+        "source_reason": "An expended dose cannot be reused.",
+        "uses_prior_steps": [
+          2
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rules": [
+        "m.skill_interrupt_visible_action",
+        "m.skill_interrupt_charge_shot"
+      ],
+      "pages": [
+        43,
+        92,
+        93
+      ],
+      "status": "fixed",
+      "evidence": "Originally inspected the final target posture alone. A target already suppressed can declare an action under page 22. An interrupt that misses it cannot cancel the action as a newly imposed suppression. Compare both target states.",
+      "fixture": "rules/neutral/executable/skill_extensions_cases.json"
+    },
+    {
+      "rules": [
+        "m.skill_contact_strip_items",
+        "m.reaction_equipment_trait"
+      ],
+      "pages": [
+        86,
+        91
+      ],
+      "status": "fixed",
+      "evidence": "The skill adapter incorrectly required a successful hit in addition to the final natural die. Both the printed property and its strengthened skill version specify the unmodified hit-roll result. A natural five after adverse modifiers now agrees with the underlying property."
+    }
+  ],
+  "equipment_follow_up": {
+    "reviewed_modules": 8,
+    "reviewed_rule_ids": 78,
+    "passing_fixture_cases": 223,
+    "verified_corrections": [
+      {
+        "id": "m.status_item_marker_shot",
+        "pages": [
+          43,
+          44,
+          55,
+          84
+        ],
+        "result": "A declared shot beyond the range limit misses and still tests supply."
+      },
+      {
+        "id": "m.equipment_accuracy_field",
+        "pages": [
+          73
+        ],
+        "result": "The stationary concealment item precludes this field."
+      },
+      {
+        "id": "m.attachment_exclusion",
+        "pages": [
+          62
+        ],
+        "result": "Under the optional treatment, an eligible mode permits installation. Excluded modes receive no benefit."
+      },
+      {
+        "id": "m.unknown_device_phase",
+        "pages": [
+          78
+        ],
+        "result": "Ability effects remain effective while other attacks are ignored."
+      },
+      {
+        "id": "m.equipment_scenario_map",
+        "pages": [
+          75
+        ],
+        "result": "A result of five grants the deployment skill until the scenario ends."
+      }
+    ]
+  },
+  "cross_family_regressions": [
+    {
+      "step": 1,
+      "rule": "m.contact_dice",
+      "inputs": {
+        "attack_rating": 2,
+        "items": [
+          {
+            "id": "primary",
+            "sidearm": true
+          },
+          {
+            "id": "reserve",
+            "sidearm": true
+          }
+        ],
+        "odd_item": "primary",
+        "sidearm_supply": {
+          "primary": {
+            "has_supply_rating": true,
+            "face": 1
+          },
+          "reserve": {
+            "has_supply_rating": true,
+            "single_use": true
+          }
+        }
+      },
+      "expected_fields": {
+        "allocation": {
+          "primary": 1,
+          "reserve": 1,
+          "unarmed": 1
+        }
+      },
+      "pages": [
+        44,
+        45,
+        88
+      ],
+      "uses_steps": [],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "rule": "m.supply_check",
+      "inputs": {
+        "profiles": {
+          "primary": "ready"
+        },
+        "selected": "primary",
+        "supply_target": 4,
+        "dice": [
+          3
+        ]
+      },
+      "expected_fields": {
+        "profiles": {
+          "primary": "depleted"
+        },
+        "attack_continues": true
+      },
+      "pages": [
+        44
+      ],
+      "uses_steps": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "step": 3,
+      "rule": "m.equipment_deploy_mobile_token",
+      "inputs": {
+        "token_count": 2,
+        "already_placed_this_turn": false,
+        "profile": "carried",
+        "supply_target": 4,
+        "supply_faces": [
+          3
+        ],
+        "reasoning": 7,
+        "reasoning_faces": [
+          3,
+          4
+        ],
+        "selected_distance": 2,
+        "chosen_direction": 45
+      },
+      "expected_fields": {
+        "operator_profile_state": "exhausted_for_battle",
+        "stored_profile": "carried"
+      },
+      "pages": [
+        71,
+        86
+      ],
+      "uses_steps": [],
+      "passed": true
+    },
+    {
+      "step": 4,
+      "rule": "m.supply_reload",
+      "inputs": {
+        "profiles": {
+          "carried": "exhausted_for_battle"
+        },
+        "selected": "carried",
+        "posture": "t.upright_free",
+        "supply_target": 4,
+        "dice": [],
+        "ignore_restriction": true
+      },
+      "expected_fields": {
+        "eligible": false,
+        "slot_cost": 0
+      },
+      "pages": [
+        86
+      ],
+      "uses_steps": [
+        3
+      ],
+      "passed": true
+    },
+    {
+      "step": 5,
+      "rule": "m.equipment_mobile_token_endpoint",
+      "inputs": {
+        "unit_gaps": [
+          1
+        ],
+        "other_mobile_token_gaps": [],
+        "stored_profile": "carried",
+        "die": 2
+      },
+      "expected_fields": {
+        "remove_token": true,
+        "resolve_profile": "carried"
+      },
+      "pages": [
+        71
+      ],
+      "uses_steps": [
+        3
+      ],
+      "passed": true
+    },
+    {
+      "step": 6,
+      "rule": "m.contact_followup",
+      "inputs": {
+        "original_opponents": [
+          {
+            "id": "target",
+            "posture": "t.incapacitated",
+            "target_in_forward_arc": false,
+            "target_gap": 1
+          }
+        ],
+        "attacker_posture": "t.upright_free"
+      },
+      "expected_fields": {
+        "finish_targets": [],
+        "maximum_move": 2
+      },
+      "pages": [
+        21,
+        45
+      ],
+      "uses_steps": [],
+      "passed": true
+    },
+    {
+      "step": 7,
+      "rule": "m.qualified_line_purchase",
+      "inputs": {
+        "campaign": "scarcity",
+        "profile_eligible": true,
+        "purchase": {
+          "choice": "chosen_primary_skill",
+          "group": "logistics",
+          "tier": "primary",
+          "chosen_face": 2,
+          "experience": 12,
+          "value": 110,
+          "advancements": 0
+        }
+      },
+      "expected_fields": {
+        "role": "t.line_member",
+        "skill": "skill.logistics.2",
+        "effects": [
+          "m.skill_bonus_salvage_duty"
+        ]
+      },
+      "pages": [
+        94,
+        204
+      ],
+      "uses_steps": [],
+      "passed": true
+    }
+  ],
+  "cover_modifier_handoff": {
+    "rules": [
+      "m.attachment_cover_optic",
+      "m.skill_cover_accuracy",
+      "m.shot_roll"
+    ],
+    "pages": [
+      43,
+      62,
+      95
+    ],
+    "cases": [
+      {
+        "grade": "open",
+        "optic": true,
+        "skill": false,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "open",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": 0
+        },
+        "required": 5,
+        "observed": {
+          "required": 5,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        }
+      },
+      {
+        "grade": "open",
+        "optic": true,
+        "skill": true,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "open",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": 0,
+          "engagement_modifier": 0
+        },
+        "required": 4,
+        "observed": {
+          "required": 4,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        }
+      },
+      {
+        "grade": "partial",
+        "optic": true,
+        "skill": false,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "partial",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": 0
+        },
+        "required": 5,
+        "observed": {
+          "required": 5,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        }
+      },
+      {
+        "grade": "partial",
+        "optic": true,
+        "skill": true,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "partial",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": 0,
+          "engagement_modifier": 0
+        },
+        "required": 4,
+        "observed": {
+          "required": 4,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        }
+      },
+      {
+        "grade": "full",
+        "optic": true,
+        "skill": false,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "full",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": -1
+        },
+        "required": 6,
+        "observed": {
+          "required": 6,
+          "exceptional": false,
+          "hit": false,
+          "dice_used": 1
+        }
+      },
+      {
+        "grade": "full",
+        "optic": true,
+        "skill": true,
+        "inputs": {
+          "accuracy": 4,
+          "target_posture": "t.upright_engaged",
+          "cover": "full",
+          "long_band": false,
+          "band_modifier": 0,
+          "other_modifier": 0,
+          "hit_die": 5,
+          "cover_modifier": -1,
+          "engagement_modifier": 0
+        },
+        "required": 5,
+        "observed": {
+          "required": 5,
+          "exceptional": false,
+          "hit": true,
+          "dice_used": 1
+        }
+      }
+    ]
+  }
+}

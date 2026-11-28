@@ -1,0 +1,691 @@
+[
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "effects"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ]
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "effects",
+      "module_enabled": false
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": []
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "module_enabled": false
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [],
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.suppressed",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": false,
+      "reasoning": 7
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "action_available": false
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1.01,
+      "linked_panel": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "request": "reasoning_2d6"
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        4
+      ],
+      "choice": "shutdown"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": false,
+        "total": 6,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      },
+      "choices": [
+        "trigger",
+        "shutdown",
+        "decline"
+      ]
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "choice": "trigger",
+      "effect": "m.terrain_lift_cargo"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      },
+      "trigger_now": "m.terrain_lift_cargo"
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_engaged",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "choice": "trigger",
+      "effect": "m.terrain_lift_strike"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      },
+      "trigger_now": "m.terrain_lift_strike"
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "choice": "decline"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "choice": "shutdown"
+    },
+    "expected": {
+      "shutdown_until": 5,
+      "available_effects": [],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "end_phase",
+      "shutdown_until": 5
+    },
+    "expected": {
+      "shutdown_until": 5,
+      "available_effects": []
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 5,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "effects",
+      "shutdown_until": 5
+    },
+    "expected": {
+      "shutdown_until": 5,
+      "available_effects": []
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_smoke_vent"
+      ],
+      "stage": "effects"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_smoke_vent"
+      ]
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "shutdown_until": 5,
+      "faces": [
+        4,
+        4
+      ],
+      "choice": "restart"
+    },
+    "expected": {
+      "shutdown_until": 5,
+      "available_effects": [],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": false,
+        "total": 6,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "shutdown_until": 5,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "shutdown_until": 5,
+      "available_effects": [],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      },
+      "choices": [
+        "restart",
+        "decline"
+      ]
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 4,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "stage": "access",
+      "posture": "t.upright_free",
+      "panel_gap": 1,
+      "linked_panel": true,
+      "reasoning": 7,
+      "shutdown_until": 5,
+      "faces": [
+        4,
+        5
+      ],
+      "choice": "restart"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "legal": true,
+      "action": "once",
+      "check": {
+        "threshold": 7,
+        "passed": true,
+        "total": 7,
+        "dice_used": 2
+      }
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 5,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "shutdown_until": 5,
+      "stage": "end_phase"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ]
+    }
+  },
+  {
+    "rule": "m.panel_use",
+    "pages": [
+      23,
+      30,
+      31
+    ],
+    "inputs": {
+      "round_number": 6,
+      "effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ],
+      "shutdown_until": 5,
+      "stage": "effects"
+    },
+    "expected": {
+      "shutdown_until": null,
+      "available_effects": [
+        "m.terrain_lift_cargo",
+        "m.terrain_lift_strike"
+      ]
+    }
+  }
+]
