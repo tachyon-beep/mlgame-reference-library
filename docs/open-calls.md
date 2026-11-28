@@ -20,7 +20,6 @@ Source: [`adr/ADR-0001-rules-lore-and-games.md`](adr/ADR-0001-rules-lore-and-gam
 
 | # | The call | Why it matters | Recommendation |
 |---|---|---|---|
-| B4 | Who writes down what each engine lets a game configure. | Neither engine states in one place what is a rule and what is game data. ADR-0001's line between them depends on it. | The engine's owner lane, as a section of each engine reference titled for what a game may set. |
 | B5 | What the kinds of book are called. | The names appear on every cover. | "Engine reference", "setting bible" and "game", with companions and primers named as such. |
 
 Decided already: B1 where the ADRs and bibles live (this library). B2 invariants are listed in the bible, and B3 the order of authority (see Decided).
@@ -53,3 +52,4 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 | 28 Nov 2026 | C5 the Wednesday supper | Settled by the setting's owner: weekly in Bellweather, not Sam's kitchen. |
 | 28 Nov 2026 | B2 invariants in the bible | Every setting bible formally lists its invariants, either as a closing chapter or as a section closing each chapter: everything that will always hold for that setting. Anything not on the list has room for maneuver (someone can be out of town for a few days). An invariant has no exceptions (ADR-0001, rule 5). Which of the two forms the Basin bible takes is for the setting's owner. |
 | 28 Nov 2026 | B3 order of authority | The formal spec is authoritative, then the engine's reference book. A game's book carries an engine serial and a lore serial tying it to the exact parent books, is authoritative for that pairing, and is never authoritative on its own (ADR-0001, "Which gives way" and rule 13). Follows from it: setting bibles need serials as engine references have. Read in by this lane, not ruled by John: executable checks rank after the book, and the book stands first where an engine has no formal spec yet. |
+| 28 Nov 2026 | B4 what a game may set | Part of the engine's reference book, where necessary. A game assumes zero change to its engine, but pushing a change upstream is always possible: if every other game consuming the rules can be convinced the proposal is better, it goes into the core (ADR-0001, "What travels back up"). |

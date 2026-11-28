@@ -78,6 +78,10 @@ A game is also where weaknesses in its parents become visible. Discoveries trave
 | **Setting discovery:** a missing or unclear fact about the world | Proposed as a setting addition (ADR-0003) |
 | **Design discovery:** a lesson that holds beyond this game | Written into the design wiki |
 
+A game's lane starts from the assumption that its engine will not change, and works as though that were certain. Proposing a change upstream is nonetheless always open, in the way a kernel contributor sends a patch expecting to have to argue for it. The test is whether the proposal is better for every other game that uses those rules. If each of them can be shown that it is, the change goes into the core rules under a new serial. If not, it does not, and the game adapts.
+
+What an engine lets a game set, as against what is a rule, is stated in the engine's reference book where it needs stating. It is part of the rules and carries their authority. It is not a separate document.
+
 The design wiki is a record of what has been learned, with the kind of evidence behind each entry. Its principles are to be weighed where they apply and stay open to counterexamples. A wiki entry does not override an engine or a setting unless it is adopted into that parent through the parent's own change process.
 
 ### Which gives way
@@ -155,7 +159,7 @@ The record is accepted with these questions still open. They are tracked, with a
 2. ~~Whether a setting's lore invariants are printed in its bible.~~ **Settled by John, 28 November 2026:** yes, as a formal list. See rule 5.
 3. ~~When an engine's reference book, executable checks and formal spec disagree, which one is taken as right.~~ **Settled by John, 28 November 2026:** the formal spec, then the reference book. A game's book is authoritative only for the pairing of serials it names. See "Which gives way".
 
-4. Who writes down what each engine lets a game configure. Neither the Skirmish book nor the card engine states it in one place.
+4. ~~Who writes down what each engine lets a game configure.~~ **Settled by John, 28 November 2026:** it is part of the engine's reference book, where necessary. See "What travels back up".
 5. What the two kinds of book are called. "Engine reference" and "setting reference" have been suggested, alongside the game and the design wiki. This record says "engine", "setting" and "setting bible" until John names them.
 
 **Settled in review (28 November 2026):** an addition to a setting does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
