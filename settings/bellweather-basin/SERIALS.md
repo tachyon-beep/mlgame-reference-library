@@ -15,6 +15,7 @@ A game book names the lore version and the engine version it was built from, and
 | Version | Commit on `rc2` | SHA-256 of `setting-bible.md` | What changed |
 |---|---|---|---|
 | 0001.20261128T1120Z | bb5aca3 | `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef` | First tracked version |
+| 0001.20261128T1138Z | 85c9885 | `0a42d5ca6208f967255ad9f5dea2f5c8f08816250f67bc467606796117510faf` | RC2-18: every standing setting fact the card game prints, captured in chapter 8 (five new sections); conflicts listed in games/tows-card/rc2/lore-audit-2026-11-28.md |
 
 Add a row for each pushed update to the bible: the UTC time of the commit, its short hash, the file's hash and one line on what changed.
 
@@ -22,7 +23,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game (RC2) | 0001.20261128T1120Z | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
+| The One Who Stayed card game (RC2) | 0001.20261128T1138Z | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
 
 ## Cutting a new serial
 
