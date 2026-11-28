@@ -1,10 +1,10 @@
-# Card engine reference rules
+# Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1211Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1215Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
-The engine's permanent name has not been chosen. Until it is, this document calls it "the card engine".
+The engine is called **Docket**. These rules also call it "the card engine".
 
 ## 0. Authority and how to read these rules
 
@@ -203,7 +203,7 @@ Setter actions:
 
 **PP-16 Contain.** Pay 1 Supply. Reduce one power's positive Strain by up to 2, even in the reserve. A power below 3 is unbroken again; its use and Drive marks are not reset. Containing does not reveal it.
 
-**PP-17 Demobilize (`DEMOBILIZE`).** Pay 1 Supply. Remove one of your powers at Strain 0. A face-down power is revealed as it goes.
+**PP-17 Demobilize (`DEMOBILIZE`).** Pay 1 Supply. Remove one of your powers at Strain 0, even in the reserve. A face-down power is revealed as it goes.
 
 **PP-18 Recruit (`RECRUIT`).** Pay 2 Supplies to create any specialist profile at a live problem whose zone holds a Setter holding and has a free support place. Choose the profile now. It enters face up and unused. Never into the reserve.
 

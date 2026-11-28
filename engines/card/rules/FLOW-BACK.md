@@ -70,5 +70,5 @@ Draft 1 also named the current game inside the rules (its term column, its numbe
 
 1. Specialists in the current game intervene only on stage challenges. The earlier game let a specialist follow whatever window it printed, which could include anchors. The engine text follows the current game (CH-03). Confirm.
 2. The finale's open playtest points (difficulty at I, whether a finale entering at cycle 5 should enter at II, and the option in which a Setter bump of a marked problem also books) stay open. Difficulty is card data. The other two would change FN-02 or FN-05 for every game.
-3. Demobilize: the current game's Contain clearly works on the reserve; it is not clear whether Stand Down does. The rules now follow the literal text (it does not, PP-17). Removing a reserve power would free its Unique name, so this matters.
-4. Confirm C10, in particular that a Setter's own transmitting Plan should not fire a "Solver transmits" Drive.
+3. **Resolved (John, 28 November 2026).** Stand Down works on a power in the reserve too, as Contain does (PP-17, "even in the reserve"). Removing it frees its Unique name under PK-08. The current game's book takes the same wording.
+4. **Resolved (John, 28 November 2026).** C10 confirmed with no rule change: a Drive names whose key events it watches, so a Drive watching the Solver ignores the Setter's own Keyed Plans. A card meant to watch both says so ("any role").

@@ -14,6 +14,6 @@ The neutral rules of the shared card engine, with no setting. This is document 1
 
 **Changing a rule.** A change here must work for every game on the engine. Make it here first, as a new version of the current serial, then in each game's book. New serials are deliberate releases. A game may not change these rules for itself; it supplies its own data (section 16 of the rules).
 
-**Engine name.** The engine's permanent name is not chosen yet.
+**Engine name.** The engine is called **Docket** (John, 28 November 2026). Engine names are deliberately plain: one common noun.
 
 Current serial: 0001; versions are time-stamped within it (see [SERIALS.md](SERIALS.md)). Licensed CC BY 4.0.

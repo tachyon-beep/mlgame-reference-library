@@ -8,7 +8,7 @@ Working name until the engine gets its real name. This folder holds the rules of
 - [`EDITION-1-SCOPE.md`](EDITION-1-SCOPE.md), [`DESTINATIONS-AND-VICTORY.md`](DESTINATIONS-AND-VICTORY.md), [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`variants/deferred-ml-scope.md`](variants/deferred-ml-scope.md): the first-edition scope, the v26.03 destination and victory rulings, the repository architecture proposal and the deferred ML scope.
 - [`constructed-formal/`](constructed-formal/README.md): reserved for future formal models of the constructed games.
 
-Games on this engine live under `games/` (for example [`games/tows-card/`](../../games/tows-card/README.md)). The shared engine the games use (NR+) now has neutral rules text of its own, draft 1, in [`rules/`](rules/README.md); its README says how those rules relate to each game's book. `ENGINE-TERMS.md` keeps the engine references.
+Games on this engine live under `games/` (for example [`games/tows-card/`](../../games/tows-card/README.md)). The shared engine the games use (Docket) now has neutral rules text of its own, draft 1, in [`rules/`](rules/README.md); its README says how those rules relate to each game's book. `ENGINE-TERMS.md` keeps the engine references.
 
 ## Paths and commands
 
