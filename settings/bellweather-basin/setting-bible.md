@@ -112,9 +112,9 @@ By the time the friends go back, a normal evening on Channel 47 runs from about 
 
 A **local program** takes much more arranging than the next episode from a crate. A repair club wants one demonstration. A librarian owes a former viewer an appointment. A driver needs a new bus stop announced before anyone sets out. Some jobs happen behind the broadcast: a wet shelf to clear, an invoice to settle, a second key to find.
 
-The station has a handful of these local jobs in hand at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. The listings show what is coming next. Three bigger productions sit to one side of the schedule from the start: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night. The station can even pull an ordinary production forward in the schedule.
+The station has a handful of these local jobs in hand at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. The listings show what is coming next. Three bigger productions sit to one side of the schedule from the start: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night.
 
-**What the station promised.** Most nights the station isn't particular about what goes out. It wants to be part of the evening, and one program does that about as well as another. A few programs are different, because the station has told somebody they would happen. A man on nights at the elevator was told the ball game would be on when he got in. A widow in Alder Landing was told the Thursday hymn hour would run through the winter. When the friends stop one of those, however good their reasons, the station has gone back on its word to a person who was counting on it. It doesn't argue and it doesn't punish anybody. It clears a place in the schedule for one of the three it has been saving, and this time it minds how the evening turns out. If the friends never give it cause, it runs one anyway a few nights on.
+**What the station promised.** Most nights the station isn't particular about what goes out. It wants to be part of the evening, and one program does that about as well as another. A few programs are different, because the station has told somebody they would happen. A man on nights at the elevator was told the ball game would be on when he got in. A widow in Alder Landing was told the Thursday hymn hour would run through the winter. When the friends stop one of those, however good their reasons, the station has gone back on its word to a person who was counting on it. It doesn't argue and it doesn't punish anybody. It clears a place in the schedule for one of the three it has been saving, and this time it minds how the evening turns out. Sooner or later it runs one of them anyway.
 
 ### The voice after midnight
 
@@ -208,7 +208,7 @@ Nothing has gone away. Channel 47 is what the town's need for connection became 
 
 ### The first evening after
 
-The friends have won. Across the Basin, the early driver calls Cal about the bend. Gloria asks before she names anyone. Nobody calls the booth to ask where they're needed.
+The friends have held. Across the Basin, the early driver calls Cal about the bend. Gloria asks before she names anyone. Nobody calls the booth to ask where they're needed.
 
 At the station the red light comes on at seven, the way it does every night. Mara sets out six mugs. Nobody puts one back in the cupboard.
 
@@ -386,12 +386,12 @@ None of these is a program. They are what the station's evenings look like from 
 It starts with Jo's weekday half-hour in 1991 and the sale in 1997. The six grow up. The voice returns after midnight. Then, in this telling:
 
 - **Vee's Friday.** The friends get Vee's goodbye onto the main channel and keep Mara out of the reunion insert. The friends don't reach the shop in time. The woman in Morrow Flat and her brother have had a good phone call, and Vee has a reason to walk past the window in the morning. That local win still matters, even in a history the station goes on to win.
-- **The repeats.** Later, Engineering takes it on itself to restart a reel whenever it finishes. At the program's final stage the Host asks for another showing for Arthur, who is working nights. Next in the listings is a reel Arthur helped make. At another shift change, the night shift hears voices at the end of a recording. A worker recognizes her sister and puts her box down. “Shall I keep it till tomorrow?” the Host asks. It has learned when to let a silence run.
+- **The repeats.** Later, Engineering takes it on itself to restart a reel whenever it finishes. As the program winds up the Host asks for another showing for Arthur, who is working nights. Next in the listings is a reel Arthur helped make. At another shift change, the night shift hears voices at the end of a recording. A worker recognizes her sister and puts her box down. “Shall I keep it till tomorrow?” the Host asks. It has learned when to let a silence run.
 - **The farewell.** In this history the thanks to Mara airs. Katie and her dad stay on the line through the commercials. Mara's conversation at the shop is hers to finish.
 
 ### “Where do you need me first?”
 
-The station has won. The night driver calls the booth. Usually she tells them where she'll stop so they can put it on air. Tonight she says, “You've got the calls there. Where do you need me first?”
+The station has the town. The night driver calls the booth. Usually she tells them where she'll stop so they can put it on air. Tonight she says, “You've got the calls there. Where do you need me first?”
 
 **Mara, once the station has the town.** The Host no longer needs her yes. Someone says it for her. Her mother, perhaps: Pam worked late all those years and has always been glad something kept Mara company. This time she would like to be the one who answers for her. She is pleased to be asked, and the station treats the matter as settled. Mara is still saying no. To be heard now, she would have to correct the whole town.
 

@@ -136,6 +136,11 @@ BIBLE_EDITS = [
     ("The friends spent ten evenings holding a line. From the booth they were ten evenings on air, some fuller than others.",
      "The friends spent their evenings holding a line. From the booth they were evenings on air, some fuller than others."),
     ("At twenty the station no longer arranges lucky coincidences.", "At the far end the station no longer arranges lucky coincidences."),
+    ("The friends have won. Across the Basin,", "The friends have held. Across the Basin,"),
+    ("The station has won. The night driver calls the booth.", "The station has the town. The night driver calls the booth."),
+    ("At the program's final stage the Host asks for another showing", "As the program winds up the Host asks for another showing"),
+    (" The station can even pull an ordinary production forward in the schedule.", ""),
+    ("If the friends never give it cause, it runs one anyway a few nights on.", "Sooner or later it runs one of them anyway."),
 ]
 
 # Tone, for the bible: the parts of the Lore Guide's tone calibration that do not depend on any game.
