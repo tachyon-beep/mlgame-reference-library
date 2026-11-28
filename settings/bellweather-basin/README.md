@@ -9,7 +9,7 @@ Lore Guide manuscript on 28 November 2026, and every game set in the Basin reads
 `Bellweather-Basin-Setting-Bible.pdf` is the illustrated edition typeset from it.
 
 A game adds its own short chapter that joins the setting to its rules. The card game's is
-`games/tows-card/edition/lore-guide/card-game-chapter.md`. Such a chapter never
+`games/tows-card/edition/setting-companion/card-game-chapter.md`. Such a chapter never
 states a fact about the world that is not in the bible.
 
 ## In the library

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Publish the Bellweather art library, Lore Guide and print kits."""
+"""Publish the Bellweather art library, Setting Companion and print kits."""
 from pathlib import Path
 import re
 import shutil
@@ -86,7 +86,7 @@ def previews(manual=None):
         sheet.save(kit.OUT / "illustrated-rules-preview.jpg", quality=89)
 
 
-LORE_GUIDE = "TOWS-Lore-Guide.pdf"
+LORE_GUIDE = "TOWS-Setting-Companion.pdf"
 # Every book published before the document set was named carried this prefix.
 RETIRED = "The-One-Who-Stayed-*"
 
@@ -96,9 +96,9 @@ def publish():
     with TemporaryDirectory() as directory:
         work = Path(directory)
         art_library(work)
-    # The Lore Guide is a lead document beside the rulebook. Its PDF is typeset from
+    # The Setting Companion is the lead document beside the rulebook. Its PDF is typeset from
     # the Bellweather Basin setting bible and the card-game chapter outside this pipeline and committed beside it.
-    shutil.copyfile(kit.HERE / "lore-guide" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
+    shutil.copyfile(kit.HERE / "setting-companion" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
     # The kit folder persists between builds, and the release copies every PDF in
     # it, so remove books published under earlier names.
     for old in kit.OUT.glob(RETIRED):

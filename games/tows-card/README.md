@@ -1,8 +1,8 @@
 # The One Who Stayed — development plan
 
-Use the [current publication and source index](print-and-play/README.md) for the two lead documents, the Comprehensive Rulebook and the Lore Guide, and the books derived from them.
+Use the [current publication and source index](print-and-play/README.md) for the two lead documents, the Comprehensive Rulebook and the Setting Companion, and the books derived from them.
 
-The [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) is the one source for the setting, and it replaced the Lore Guide manuscript. The [Lore Guide](print-and-play/TOWS-Lore-Guide.pdf) as published for RC1 is the lead document for the setting: the origin of the station, the desks, the six friends, the four towns, what is at stake, and the parts of the game that are not implemented. The rulebook is the lead document for how to play and for how the narrative and the rules engage. The Lore Guide replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/lore-guide/lore-guide.md) sits alongside the setting notes.
+The [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) is the one source for the setting: the origin of the station, the desks, the six friends, the four towns and what is at stake. The [Setting Companion](print-and-play/TOWS-Setting-Companion.pdf) is that bible with the card game's own [chapter](edition/setting-companion/card-game-chapter.md) bound in, and it replaced the Lore Guide. The rulebook is the lead document for how to play and for how the narrative and the rules engage.
 
 **Edition r13.** The [A4 and US Letter print kits](print-and-play/README.md) include the Comprehensive Rulebook, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
 

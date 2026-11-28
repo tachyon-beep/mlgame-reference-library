@@ -117,7 +117,7 @@ while i < len(md):
 flush_para()
 
 book = {
-    'meta': {'date': '27 November 2026', 'rev': 'Lore Guide', 'title': 'The One Who Stayed', 'subtitle': 'The Lore Guide'},
+    'meta': {'date': '28 November 2026', 'rev': 'Setting Companion', 'title': 'The One Who Stayed', 'subtitle': 'Setting Companion'},
     'chapters': chapters,
     'plates': base['plates'],
     'used_plates': sorted(used),

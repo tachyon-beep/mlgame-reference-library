@@ -9,7 +9,7 @@ BOOK = BUILD / "book.json"
 PLATE_ORIGINALS = ROOT / "manual/plates"
 ART_TXT = BUILD / "art.txt"
 VOCAB = [*sorted((ROOT.parent.parent / 'playtest').glob('*.md')),
-         *sorted(ROOT.parent.glob('*.md')), ROOT.parent / 'lore-guide' / 'card-game-chapter.md',
+         *sorted(ROOT.parent.glob('*.md')), ROOT.parent / 'setting-companion' / 'card-game-chapter.md',
          ROOT.parents[3] / 'settings' / 'bellweather-basin' / 'setting-bible.md']
 
 

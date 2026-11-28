@@ -196,3 +196,19 @@ John's direction: three primary documents. Neutral rules, one setting bible, and
 - **Outside this repository.** The skirmish game's short primer (`basin-bible.md` on the necro branch) is the remaining duplicate and is with its owner to redirect.
 - **Where the chapter prints** (John chose, 28 Nov). The game ships a companion volume assembled at release from the bible plus the card-game chapter (`edition/lore-guide/tools/bind.py`). The Rulebook is untouched, the game keeps its full setting, and there is one setting manuscript. The bible itself stays game-agnostic.
 - **Open with John.** The companion volume's name, now that "Lore Guide" is retired.
+
+### RC2-14 · What a World point is (proof note, 28 Nov)
+
+An outside proof note was right on the fact and its wording was not used. The card-game chapter said every station point "is something that aired", while the same chapter and the Rulebook also give the station points when the friends let part of a job go or run out of time. The sentence now reads: "Each of those points is something that aired, or part of a job the friends had to let go. What aired stays aired, and what was let go stays undone." Companion volume rebuilt (70 pages). The typesetting base file is now kept in `edition/lore-guide/tools/base.json`.
+
+### RC2-15 · The Floor Manager is not a person (John, 28 Nov)
+
+The bible already said nobody is employed at Channel 47 and that its faces are the station itself. After RC2-11 introduced the human floor manager of the 1990s, that needed saying outright. Three additions to the setting bible: the faces are not people (in "What Channel 47 is now"); the Floor Manager is Booking answering the way a floor manager would, not the old employee returned; and a writer note that the station's own staff can talk, ask, remember and act but never get a home, a past or a life outside the job. The chapter and the cards needed no change.
+
+### RC2 master documents rebuilt (28 Nov)
+
+Built in the library layout with the master-manual pipeline. The Rulebook is 103 pages and passed the release checks (overflow, links, plates). The setting bible is 55 pages and the companion volume 70, both with every change through RC2-15. The published set in `print-and-play/` on this branch is now the RC2 set, with r13 moved to `old-versions/`.
+
+### RC2-16 · The Setting Companion (John, 28 Nov)
+
+The game's companion volume is named **TOWS Setting Companion**, replacing the retired "Lore Guide" name. File `TOWS-Setting-Companion.pdf`, folder `edition/setting-companion/`, cover subtitle and PDF title all changed, and the publication index and build scripts follow. "Setting Bible" stays the name of the game-agnostic book. The full set was rebuilt after the rename: Rulebook 103 pages, Setting Companion 70, Setting Bible 55.

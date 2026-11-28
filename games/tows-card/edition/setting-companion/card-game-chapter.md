@@ -44,7 +44,7 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 ## Reading the final score
 
-**A Crew win is rarely a clean sweep, and the station's points don't vanish when the game ends.** Each of those points is something that aired, and it stays aired. The shop window still gets copied out, the people who learned to call the booth still call it, and none of that lapses because the friends finished ahead. The station has also had the six of them in its building most nights, and it remembers what it hears.
+**A Crew win is rarely a clean sweep, and the station's points don't vanish when the game ends.** Each of those points is something that aired, or part of a job the friends had to let go. What aired stays aired, and what was let go stays undone. The shop window still gets copied out, the people who learned to call the booth still call it, and none of that lapses because the friends finished ahead. The station has also had the six of them in its building most nights, and it remembers what it hears.
 
 ## Points are not verdicts
 
