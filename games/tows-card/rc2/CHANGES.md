@@ -133,4 +133,4 @@ About a quarter of the guide (roughly 5,000 words) is card-game chapter. The res
 
 **Checked.** No card-game term is left in the bible (scanned for score, points, Crew, World, card, player, Rulebook, program numbers and the counts). The bible builds as a 50-page proof with the Lore Guide tools. The chapter is Markdown only so far.
 
-**Two bibles exist.** The skirmish work has a 3,400-word digest of the same setting; this one is the Lore Guide's full setting text. One of them has to be the bible. Put to John.
+**Two bibles exist.** The skirmish work has a 3,400-word digest of the same setting; this one is the Lore Guide's full setting text. John chose (28 Nov): the full text is the bible, and the short one becomes its primer.
