@@ -78,10 +78,12 @@ The design wiki is a record of what has been learned, with the kind of evidence 
 
 ### Which gives way
 
+**Duplication is permitted, but authority is never in doubt.** A game's book repeats the rules it plays by and the part of the setting it uses, because a player should not need three books open. Repeating them gives the game no say over them. The parent engine is the authority on mechanics. The parent setting bible is the authority on the setting. A game's book is the authority only on its own choices: its names, its presentation, its selection and its game data. If a reader ever has to ask which book is right, the answer is already fixed and is the parent.
+
 - On **what happens at the table**, the engine wins.
 - On **what is true in the world**, the setting bible wins.
 - The **game chapter** is the only place that bends. It may rename, re-present, select and interpret. It may not alter either parent.
-- Where two books state the same fact differently, the setting bible is right and the other is corrected at its next revision.
+- Where a game's book states a rule or a fact of the world differently from its parent, the parent is right and the game's book is corrected at its next revision.
 - Where an engine's reference book, its executable checks and its formal spec disagree, that is a defect that blocks release. Nobody resolves it by picking the reading that suits the work in hand. It goes to the engine's owner.
 
 ### Who decides what
