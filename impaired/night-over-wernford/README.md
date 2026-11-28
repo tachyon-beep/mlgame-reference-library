@@ -2,12 +2,13 @@
 
 Read [../README.md](../README.md) before opening anything here. Nothing in this folder is ML-clean.
 
-Night Over Wernford is a two-player card game (Troupe against World) set in Mythic Europe, the *Ars Magica* setting. It has two bodies of work in the library, kept side by side and not merged:
+Night Over Wernford is a two-player card game (Troupe against World) set in Mythic Europe, the *Ars Magica* setting. It has two bodies of work in the library, kept side by side and not merged, plus its published releases:
 
 | Folder | What it is | From |
 |---|---|---|
 | [`rc1/`](rc1/) | The **RC1.0** edition: the rulebooks `manual.md` and `manual2.md`, chapter map, systems analysis and finding register (`.team/`), the implementation spec, data and test vectors (`systems/`), and the TypeScript app (npm workspaces: `packages/data`, `packages/engine`, `packages/testkit`, `apps/server`, `apps/web`), with Playwright e2e, Dockerfile and deploy notes, and the code reviews | The `night-over-wernford` repository, `main` at `c8a857e`, imported with all 132 commits (S5). Paths inside are unchanged; it works as its own package root |
 | [`ml_card_game/`](ml_card_game/) | The later **r6** card-game material adapted from RC1.0: the 2026-11-24 playtest manuscript and its notes, the r5/r6 print editions and their builders, the design comparison, the walled ENGINE-TERMS column, and the clean-doc excerpts removed from the rest of the library | The `ml_card_game` repository, with history, in its original relative layout (S2). Run its builders from `ml_card_game/constructed-games/` |
+| [`releases/`](releases/) | Published release bundles that carried Wernford material: the **2026-11-26** release's r6 Letter kit, credits and its original README, LICENSING and SHA256SUMS. Its clean files are in `archive/releases/2026-11-26/` and linked back by symlink | The `ml-card-game-release` repository, commit `3c9170d`, imported with history and split by licence (S6) |
 
 The r6 material says "Adapted from Night Over Wernford RC1.0 (3 November 2026)". The two share no files: RC1.0 is the baseline, and r6 revises it (Plans, Situations, Aftermath changes). The RC1.0 app is a Wernford-specific engine, not the library's shared card engine.
 
