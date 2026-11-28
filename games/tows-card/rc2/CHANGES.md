@@ -176,3 +176,6 @@ Lore Guide and setting bible only. No card or rule text changes, and no printed 
 - **The wealth.** Channel 47 was built when the Basin had the money to cable all four towns.
 - **The detective show** is a real 1980s series from the station's own library, in crates of tapes that mostly still play. This replaces "cheap bought-in television ... arrive in crates", which implied new deliveries.
 - **Judgement calls of mine.** The main building is placed below the low dam so it agrees with X04. Mail for every program came to the main building, which is how Mara's letter is in the building that came back.
+- **The mast** (John, decided on a card, same day). The main building stays below the low dam. The relay mast above the Garnet Crossing fire station was the old station's link to the outside, which ties the two towns without moving anything printed.
+- **Echoes** (John, same day). Writer note added: town habits a desk carries further are welcome, never in the station's voice, never blaming the town, and spread so no town becomes an argument about one issue.
+- **Still open with John:** which building *The Lantern Room* was made in. RC2-12 says the town studio; the printed evidence is mixed and it is one sentence to flip.
