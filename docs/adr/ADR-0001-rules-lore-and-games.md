@@ -95,7 +95,7 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 | Integration | Are the parent versions named, and which other games are affected? |
 | Editorial | Wording, terms, presentation, references |
 
-- **Someone else's world.** A setting taken from another party's protected work is a private mapping exercise only and is never published. A setting that is our own reading of a public-domain work (Alice) is ours. Each setting records where its material comes from. Whether and how a setting is published is a separate decision from whether it is sound.
+- **Where a setting comes from.** Each setting records the source of its material and the licence it carries. A setting that is our own invention, or our own reading of a public-domain work (Alice), is ours. A setting drawn from someone else's work is used only as far as its licence allows, and is judged by whether that licence suits ML research, not only by whether it allows publication (the card game repository's `LICENSING.md` holds the current position). A world we have no licence for is a private mapping exercise only. Whether and how a setting is published is a separate decision from whether it is sound.
 
 ## Options considered
 
