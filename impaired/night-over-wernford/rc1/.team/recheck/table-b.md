@@ -1,0 +1,18 @@
+### B. Partially fixed (14)
+
+| ID | Sev | New location | Residual gap |
+|---|---|---|---|
+| GAP-04 | Major | manual.md:777, :779–781, :783 | The undefined category "public creation choice" is replaced by an explicit public/private split: public = source/destination/type/payment/non-identity choices; private = opening/Recruit profiles and hand-deployed card;… |
+| GAP-13 | Minor | manual.md:739, manual.md:2443 | The term is now defined operationally and tied to the three intervention effect types (same wording in :739 and :2340), so the "undefined term / no referent" gap is closed. **Residual:** the special noun is retained… |
+| GAP-18 | Minor | manual.md:113 / manual2.md:134; residual manual.md:1807-1833 under manual.md:176 | Component accounting is clarified: the five copies need no extra reference pieces and the model is now explicitly nine profiles (verified: 4 token-only + 5 copies = 9 distinct escalation power names; 165/48 counts… |
+| EDGE-05 | Minor | manual.md:567 (also manual.md:2318) | The sequencing hole is largely closed: step 2 and the appendix state that invocation Drives/breaks resolve **before any following choice or step**, and the appendix Plan-invocation bullet says `before the next printed… |
+| EDGE-09 | Minor | manual.md:2430 vs :836, :843 | Rewritten Glossary now states the intended paid-then-mark semantics, but step 4 still marks on **record** and step 5 still unmakes payment; mark-then-unmark procedure survives. New conflict between glossary and step 4… |
+| DUP-03 | Minor | manual.md:434 vs :752; fixed-adjacent :2514 | New QR now states the Day rate: “Contain (1; power with Strain, including reserve, −2)” (`:2514`). But ch.7 still lists both forms with no rates (`:752`), Glossary Containment (`:2399`) still merges them, and no rename… |
+| DUP-07 | Minor | manual.md:781 | Source-holding sense removed, but "public source" adds an entry-origin sense; contributor source and Ethereal source remain. |
+| DUP-10 | Minor | manual.md:916, :925–926, :941, :949, :1010 | One of the five roles is gone: the **source-instance** role (and Glossary "Source holding") was removed by the named-profile redesign (:921 "Record no source"), leaving four roles (temporary/permanent lifecycle, reward… |
+| DUP-12 | Info | manual.md:779–781, :2420, :791–794, :400, :448, :563 | The identity/entry layer is substantially improved: public vs private parts of entry are enumerated, Glossary Face down now distinguishes unknown identity from public metadata, and the appendix adds a "Troupe reveal"… |
+| DUP-13 | Info | manual.md:739, :2340, :2443; unchanged tag rows :1042, :1051 | The revision now names modifier/restriction/suppression explicitly in break, appendix and glossary, which reduces the contribution-vs-source confusion for the break case (and EDGE-02). **Residual:** card wording still… |
+| DUP-14 | Info | manual.md:505; Glossary manual.md:2370–2510 | The new paragraph supplies part of the requested ending hierarchy (attempt vs endeavour) and the QR keeps `Fail`/`Attempt close` usage (M1:2529). Residual: the Glossary still has **no entries for Attempt, Fail or… |
+| DUP-17 | Major | manual.md:2514, :2518 | The four cited drifts are fixed: Seal legality, Demobilise Strain-0, Contain −2, and the Night line now gives the full Challenge/anchor / Reconnoitre-Regroup / Withdraw distinctions (`:2518`). Residual: QR is still a… |
+| DUP-19 | Info | manual.md:288 | M2 diagram updated (highest-reached removed); M1 diagram unchanged and still stale on track range; two diagrams remain. |
+| DUP-21 | Info | manual.md:443 | Tool-passive and crew-definition duplication unchanged; current/live-profile repetition partly changed by the profile redesign. |

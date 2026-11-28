@@ -1,0 +1,1371 @@
+{
+"m1": [
+[
+1,
+1,
+"Night Over Wernford \u2014 K3"
+],
+[
+3,
+3,
+"A two-player game of preparation, pressure and the price of a job done well"
+],
+[
+29,
+2,
+"Free to play, free to share"
+],
+[
+35,
+2,
+"What you need to play"
+],
+[
+41,
+3,
+"Getting the cards"
+],
+[
+48,
+2,
+"How the game works"
+],
+[
+66,
+2,
+"Two sides, two games"
+],
+[
+85,
+1,
+"The world of the game"
+],
+[
+102,
+1,
+"Components"
+],
+[
+128,
+2,
+"Resources at a glance"
+],
+[
+141,
+2,
+"Cards, hands and limits"
+],
+[
+158,
+1,
+"Setup"
+],
+[
+192,
+1,
+"Part One: The Rules"
+],
+[
+194,
+2,
+"1. Scoring and winning"
+],
+[
+217,
+2,
+"2. Situations"
+],
+[
+223,
+3,
+"The track"
+],
+[
+241,
+3,
+"Seals"
+],
+[
+261,
+3,
+"Zones and the reserve"
+],
+[
+276,
+3,
+"Permanents and zones"
+],
+[
+311,
+3,
+"How Situations move"
+],
+[
+329,
+3,
+"Due"
+],
+[
+335,
+3,
+"Requirements"
+],
+[
+365,
+2,
+"3. The cycle"
+],
+[
+377,
+3,
+"Dawn"
+],
+[
+393,
+3,
+"Day"
+],
+[
+444,
+3,
+"Dusk"
+],
+[
+460,
+2,
+"4. Night"
+],
+[
+466,
+3,
+"Actions"
+],
+[
+487,
+3,
+"Stages and how the endeavour ends"
+],
+[
+503,
+3,
+"One intervention, one Reply"
+],
+[
+531,
+2,
+"5. Challenges"
+],
+[
+537,
+3,
+"The Challenge in brief"
+],
+[
+550,
+3,
+"The Challenge step by step"
+],
+[
+601,
+3,
+"Sources and boosts"
+],
+[
+623,
+3,
+"Tools"
+],
+[
+629,
+3,
+"Concede or fail"
+],
+[
+651,
+3,
+"Ways the World says no"
+],
+[
+671,
+3,
+"Stun"
+],
+[
+689,
+2,
+"6. Fatigue"
+],
+[
+702,
+2,
+"7. Powers"
+],
+[
+710,
+3,
+"Activating a power"
+],
+[
+718,
+3,
+"Drives"
+],
+[
+727,
+3,
+"Breaking"
+],
+[
+736,
+3,
+"Anchors"
+],
+[
+740,
+3,
+"Containment"
+],
+[
+748,
+2,
+"8. Specialists"
+],
+[
+764,
+2,
+"9. Intel and reveals"
+],
+[
+766,
+3,
+"Hidden World creatures"
+],
+[
+793,
+3,
+"What each player knows"
+],
+[
+801,
+2,
+"10. Aftermath"
+],
+[
+850,
+3,
+"Departures and recovery"
+],
+[
+867,
+2,
+"11. Factions and holdings"
+],
+[
+871,
+3,
+"Creatures and holdings"
+],
+[
+879,
+3,
+"Factions"
+],
+[
+885,
+3,
+"Domains and details"
+],
+[
+899,
+3,
+"Holdings and Hire"
+],
+[
+922,
+3,
+"Live grog profiles"
+],
+[
+934,
+3,
+"Enhancing holdings"
+],
+[
+944,
+3,
+"Support places"
+],
+[
+948,
+3,
+"World grogs"
+],
+[
+956,
+3,
+"Troupe grogs"
+],
+[
+966,
+3,
+"Escalation lines"
+],
+[
+990,
+3,
+"Rewards"
+],
+[
+1009,
+2,
+"12. Tags"
+],
+[
+1015,
+3,
+"Tags at the table"
+],
+[
+1043,
+3,
+"Attached permanents"
+],
+[
+1055,
+3,
+"Working an anchor on a creature"
+],
+[
+1066,
+2,
+"13. Fine points"
+],
+[
+1068,
+3,
+"Price changes"
+],
+[
+1072,
+3,
+"Reading card text"
+],
+[
+1084,
+1,
+"Part Two: Worked Examples"
+],
+[
+1088,
+2,
+"Example 1: The drowned records"
+],
+[
+1104,
+3,
+"Dusk"
+],
+[
+1110,
+3,
+"Beat 1: Approach"
+],
+[
+1124,
+3,
+"Beat 2: Undertaking"
+],
+[
+1138,
+3,
+"Beat 3: Retry Undertaking"
+],
+[
+1150,
+3,
+"Beat 4: Regroup"
+],
+[
+1154,
+3,
+"Beat 5: Securing"
+],
+[
+1168,
+3,
+"Aftermath"
+],
+[
+1182,
+2,
+"Example 2: A crowded reckoning"
+],
+[
+1227,
+2,
+"Example 3: The bailiff bricks up the back stair"
+],
+[
+1255,
+2,
+"Example 4: Anchors and vanishing help"
+],
+[
+1285,
+1,
+"Part Three: Card Reference"
+],
+[
+1289,
+2,
+"The decks"
+],
+[
+1363,
+2,
+"Starting Troupe crew"
+],
+[
+1378,
+2,
+"Troupe tools"
+],
+[
+1404,
+2,
+"Troupe Plans"
+],
+[
+1501,
+2,
+"World powers"
+],
+[
+1554,
+2,
+"World Plans"
+],
+[
+1640,
+2,
+"Attached permanent cards"
+],
+[
+1664,
+2,
+"World specialists"
+],
+[
+1744,
+2,
+"Holdings"
+],
+[
+1811,
+2,
+"Situations"
+],
+[
+1818,
+3,
+"Raise the Winter Aegis"
+],
+[
+1833,
+3,
+"Below the Drowned Scriptorium"
+],
+[
+1848,
+3,
+"The Hunt Crosses Our Bounds"
+],
+[
+1863,
+3,
+"Levy at Saint Oran's Bridge"
+],
+[
+1878,
+3,
+"A Season of Open Tables"
+],
+[
+1895,
+3,
+"The River at the Covenant Gates"
+],
+[
+1910,
+3,
+"The Charter in the Strongroom"
+],
+[
+1925,
+3,
+"The Bailiff Calls the Households"
+],
+[
+1942,
+3,
+"The Observatory Before the Conjunction"
+],
+[
+1957,
+3,
+"The Working at the Unfinished Tower"
+],
+[
+1973,
+3,
+"The Stair Beneath the Ash Monastery"
+],
+[
+1988,
+3,
+"Conjunction Above the Unfinished Tower"
+],
+[
+2005,
+3,
+"The Sleep That Walks Through Town"
+],
+[
+2020,
+3,
+"Galleries Beneath the Failing Seal"
+],
+[
+2037,
+3,
+"Bring the Winter Caravan Through"
+],
+[
+2052,
+3,
+"The Boundaries That Moved"
+],
+[
+2066,
+3,
+"Court Where Borrowed Wonders Fail"
+],
+[
+2081,
+3,
+"Testimony at the Broken Seal"
+],
+[
+2098,
+2,
+"Situations of the factions"
+],
+[
+2102,
+3,
+"The Bargain at Weir Mill"
+],
+[
+2119,
+3,
+"Whispers Before the Assize"
+],
+[
+2134,
+3,
+"The Storm That Answers Curses"
+],
+[
+2149,
+3,
+"The Spring That Heals"
+],
+[
+2164,
+3,
+"The Saint's Bones Go Missing"
+],
+[
+2179,
+3,
+"The Midsummer Fair"
+],
+[
+2194,
+3,
+"The Disputation at the Observatory"
+],
+[
+2209,
+3,
+"The Beast That Was a Word"
+],
+[
+2224,
+3,
+"The Choir Sings at the Charnel Gate"
+],
+[
+2239,
+3,
+"The Queen Rides Through Wernford"
+],
+[
+2254,
+3,
+"The Wool Price Falls"
+],
+[
+2269,
+3,
+"The Debts Come Due"
+],
+[
+2284,
+1,
+"Timing and edge cases"
+],
+[
+2288,
+2,
+"Reading changed requirements"
+],
+[
+2307,
+2,
+"Ethereal at attempt close"
+],
+[
+2319,
+2,
+"Attachments when pieces leave"
+],
+[
+2332,
+1,
+"Glossary"
+],
+[
+2466,
+1,
+"Setup + Quick Reference"
+],
+[
+2506,
+1,
+"Credits and licence"
+],
+[
+2513,
+3,
+"Licence"
+]
+],
+"m2": [
+[
+1,
+1,
+"Night Over Wernford \u2014 K3 \u00b7 Manual 2"
+],
+[
+3,
+3,
+"A two-player game of preparation, pressure and the price of a job done well"
+],
+[
+23,
+2,
+"Wernford and the six from Greybank"
+],
+[
+44,
+2,
+"How a cycle feels"
+],
+[
+60,
+2,
+"Find your way through the book"
+],
+[
+66,
+2,
+"Read the table before you deal"
+],
+[
+87,
+3,
+"Table diagram"
+],
+[
+123,
+1,
+"Components"
+],
+[
+149,
+2,
+"Resources at a glance"
+],
+[
+162,
+2,
+"Cards, hands and limits"
+],
+[
+179,
+1,
+"Setup"
+],
+[
+213,
+1,
+"A first cycle, step by step"
+],
+[
+217,
+2,
+"Opening: the district and its arrivals"
+],
+[
+235,
+2,
+"Opening: hands and first Dawn"
+],
+[
+243,
+2,
+"Opening: Day"
+],
+[
+268,
+2,
+"Opening: Dusk"
+],
+[
+272,
+2,
+"Opening: beat 1, Approach"
+],
+[
+286,
+2,
+"Opening: beat 2, Undertaking"
+],
+[
+292,
+2,
+"Opening: beat 3, Securing"
+],
+[
+298,
+2,
+"Opening: Aftermath"
+],
+[
+308,
+2,
+"Opening: Dawn 2 and the next choices"
+],
+[
+368,
+1,
+"Part One: The Rules"
+],
+[
+370,
+2,
+"1. Scoring and winning"
+],
+[
+393,
+2,
+"2. Situations"
+],
+[
+399,
+3,
+"The track"
+],
+[
+417,
+3,
+"Seals"
+],
+[
+437,
+3,
+"Zones and the reserve"
+],
+[
+452,
+3,
+"Permanents and zones"
+],
+[
+487,
+3,
+"How Situations move"
+],
+[
+505,
+3,
+"Due"
+],
+[
+511,
+3,
+"Requirements"
+],
+[
+541,
+2,
+"3. The cycle"
+],
+[
+553,
+3,
+"Dawn"
+],
+[
+569,
+3,
+"Day"
+],
+[
+620,
+3,
+"Dusk"
+],
+[
+636,
+2,
+"4. Night"
+],
+[
+642,
+3,
+"Actions"
+],
+[
+663,
+3,
+"Stages and how the endeavour ends"
+],
+[
+679,
+3,
+"One intervention, one Reply"
+],
+[
+707,
+2,
+"5. Challenges"
+],
+[
+713,
+3,
+"The Challenge in brief"
+],
+[
+726,
+3,
+"The Challenge step by step"
+],
+[
+777,
+3,
+"Sources and boosts"
+],
+[
+799,
+3,
+"Tools"
+],
+[
+805,
+3,
+"Concede or fail"
+],
+[
+827,
+3,
+"Ways the World says no"
+],
+[
+847,
+3,
+"Stun"
+],
+[
+865,
+2,
+"6. Fatigue"
+],
+[
+878,
+2,
+"7. Powers"
+],
+[
+886,
+3,
+"Activating a power"
+],
+[
+894,
+3,
+"Drives"
+],
+[
+903,
+3,
+"Breaking"
+],
+[
+912,
+3,
+"Anchors"
+],
+[
+916,
+3,
+"Containment"
+],
+[
+924,
+2,
+"8. Specialists"
+],
+[
+940,
+2,
+"9. Intel and reveals"
+],
+[
+942,
+3,
+"Hidden World creatures"
+],
+[
+969,
+3,
+"What each player knows"
+],
+[
+977,
+2,
+"10. Aftermath"
+],
+[
+1026,
+3,
+"Departures and recovery"
+],
+[
+1043,
+2,
+"11. Factions and holdings"
+],
+[
+1047,
+3,
+"Creatures and holdings"
+],
+[
+1055,
+3,
+"Factions"
+],
+[
+1061,
+3,
+"Domains and details"
+],
+[
+1075,
+3,
+"Holdings and Hire"
+],
+[
+1098,
+3,
+"Live grog profiles"
+],
+[
+1110,
+3,
+"Enhancing holdings"
+],
+[
+1120,
+3,
+"Support places"
+],
+[
+1124,
+3,
+"World grogs"
+],
+[
+1132,
+3,
+"Troupe grogs"
+],
+[
+1142,
+3,
+"Escalation lines"
+],
+[
+1166,
+3,
+"Rewards"
+],
+[
+1185,
+2,
+"12. Tags"
+],
+[
+1191,
+3,
+"Tags at the table"
+],
+[
+1219,
+3,
+"Attached permanents"
+],
+[
+1231,
+3,
+"Working an anchor on a creature"
+],
+[
+1242,
+2,
+"13. Fine points"
+],
+[
+1244,
+3,
+"Price changes"
+],
+[
+1248,
+3,
+"Reading card text"
+],
+[
+1260,
+1,
+"Part Two: Worked Examples"
+],
+[
+1264,
+2,
+"Example 1: The drowned records"
+],
+[
+1289,
+3,
+"Dusk"
+],
+[
+1303,
+3,
+"Beat 1: Approach"
+],
+[
+1317,
+3,
+"Beat 2: Undertaking"
+],
+[
+1339,
+3,
+"Beat 3: Retry Undertaking"
+],
+[
+1356,
+3,
+"Beat 4: Regroup"
+],
+[
+1363,
+3,
+"Beat 5: Securing"
+],
+[
+1380,
+3,
+"Aftermath"
+],
+[
+1414,
+2,
+"Example 2: A crowded reckoning"
+],
+[
+1475,
+2,
+"Example 3: The bailiff bricks up the back stair"
+],
+[
+1503,
+2,
+"Example 4: Anchors and vanishing help"
+],
+[
+1566,
+1,
+"Part Three: Card Reference"
+],
+[
+1570,
+2,
+"The decks"
+],
+[
+1644,
+2,
+"Starting Troupe crew"
+],
+[
+1659,
+2,
+"Troupe tools"
+],
+[
+1685,
+2,
+"Troupe Plans"
+],
+[
+1782,
+2,
+"World powers"
+],
+[
+1835,
+2,
+"World Plans"
+],
+[
+1921,
+2,
+"Attached permanent cards"
+],
+[
+1945,
+2,
+"World specialists"
+],
+[
+2025,
+2,
+"Holdings"
+],
+[
+2092,
+2,
+"Situations"
+],
+[
+2099,
+3,
+"Raise the Winter Aegis"
+],
+[
+2114,
+3,
+"Below the Drowned Scriptorium"
+],
+[
+2129,
+3,
+"The Hunt Crosses Our Bounds"
+],
+[
+2144,
+3,
+"Levy at Saint Oran's Bridge"
+],
+[
+2159,
+3,
+"A Season of Open Tables"
+],
+[
+2176,
+3,
+"The River at the Covenant Gates"
+],
+[
+2191,
+3,
+"The Charter in the Strongroom"
+],
+[
+2206,
+3,
+"The Bailiff Calls the Households"
+],
+[
+2223,
+3,
+"The Observatory Before the Conjunction"
+],
+[
+2238,
+3,
+"The Working at the Unfinished Tower"
+],
+[
+2254,
+3,
+"The Stair Beneath the Ash Monastery"
+],
+[
+2269,
+3,
+"Conjunction Above the Unfinished Tower"
+],
+[
+2286,
+3,
+"The Sleep That Walks Through Town"
+],
+[
+2301,
+3,
+"Galleries Beneath the Failing Seal"
+],
+[
+2318,
+3,
+"Bring the Winter Caravan Through"
+],
+[
+2333,
+3,
+"The Boundaries That Moved"
+],
+[
+2347,
+3,
+"Court Where Borrowed Wonders Fail"
+],
+[
+2362,
+3,
+"Testimony at the Broken Seal"
+],
+[
+2379,
+2,
+"Situations of the factions"
+],
+[
+2383,
+3,
+"The Bargain at Weir Mill"
+],
+[
+2400,
+3,
+"Whispers Before the Assize"
+],
+[
+2415,
+3,
+"The Storm That Answers Curses"
+],
+[
+2430,
+3,
+"The Spring That Heals"
+],
+[
+2445,
+3,
+"The Saint's Bones Go Missing"
+],
+[
+2460,
+3,
+"The Midsummer Fair"
+],
+[
+2475,
+3,
+"The Disputation at the Observatory"
+],
+[
+2490,
+3,
+"The Beast That Was a Word"
+],
+[
+2505,
+3,
+"The Choir Sings at the Charnel Gate"
+],
+[
+2520,
+3,
+"The Queen Rides Through Wernford"
+],
+[
+2535,
+3,
+"The Wool Price Falls"
+],
+[
+2550,
+3,
+"The Debts Come Due"
+],
+[
+2565,
+1,
+"Timing and edge cases"
+],
+[
+2569,
+2,
+"Reading changed requirements"
+],
+[
+2588,
+2,
+"Ethereal at attempt close"
+],
+[
+2600,
+2,
+"Attachments when pieces leave"
+],
+[
+2613,
+1,
+"Glossary"
+],
+[
+2747,
+1,
+"Setup + Quick Reference"
+],
+[
+2787,
+1,
+"Credits and licence"
+],
+[
+2794,
+3,
+"Licence"
+]
+]
+}

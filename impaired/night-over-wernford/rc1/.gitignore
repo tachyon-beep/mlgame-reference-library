@@ -1,0 +1,28 @@
+# OS / editor / tooling noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc
+
+# scratch
+*.tmp
+
+# local baseline copy (original edition); committed baseline is in git history
+old/
+apps/server/data/
+.npm-cache/
+.playwright-browsers/
+test-results/
+playwright-report/
+
+# build output (built by `npm run build:web`, CI and Playwright)
+apps/web/dist/
+
+# TypeScript incremental state, coverage reports
+*.tsbuildinfo
+coverage/

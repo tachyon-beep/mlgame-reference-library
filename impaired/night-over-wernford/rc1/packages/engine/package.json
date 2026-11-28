@@ -1,0 +1,9 @@
+{
+  "name": "@rc1/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@rc1/data": "*" },
+  "scripts": { "test": "vitest run" }
+}
