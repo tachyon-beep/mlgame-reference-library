@@ -23,4 +23,4 @@ states a fact about the world that is not in the bible.
 
 `primer.md` and `proposals/` came from necro on `main` (S4); this branch has them once it merges `main`.
 
-`SERIALS.md` is the register of tracked versions. The current lore serial is 0001, provisional until the next rebuild of the books.
+`SERIALS.md` is the register of tracked versions. The current lore serial is 0001, and each update is tracked there as a timestamped version of it.

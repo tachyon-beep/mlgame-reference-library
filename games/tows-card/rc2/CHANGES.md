@@ -256,3 +256,5 @@ John's ruling: every setting bible lists its invariants formally, and invariants
 ### RC2-20 · Lore serial 0001 (John, 28 Nov)
 
 John's ruling on authority: each game book carries an engine serial and a lore serial tying it to the exact parent books, and is authoritative only for that pairing. The Basin setting bible now has a register, `settings/bellweather-basin/SERIALS.md`, and serial 0001 is issued for the bible as it stood after RC2-19. TOWS RC2 is paired with lore 0001 and card engine rules 0001. Not yet done: printing both serials in the front matter of the Rulebook and the Setting Companion, which waits for the engine rules branch to merge so the two can be stated together.
+
+Follow-up the same evening (John): serials are formal releases and are never cut automatically. Updates are tracked as timestamped versions, `0001.<UTC time>`. The register now lists versions of serial 0001, starting with 0001.20261128T1120Z.
