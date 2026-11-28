@@ -27,6 +27,25 @@ The purpose is to keep the conditions that produce discoveries, not to freeze th
 | **Setting** | History, people, places, tone | Its lore invariants: the short list of facts the world stops working without | The setting bible, which carries no rules, terms or scores |
 | **Game** | One engine met with one setting, plus the game's own authored data | Its term table, its data and the slice of the setting it uses | A game chapter, kept beside the engine, linking to the bible |
 
+### Why the boundaries are this rigid
+
+There are two reasons, and the second is the less obvious one.
+
+The first is the integrity of the reference. An engine that is quietly altered to make one product better is no longer the thing the other products, the checks and the specs refer to.
+
+The second is that the rigidity is how the project finds things out. A designer making one good game can always escape a hard trade-off by relaxing one side of it: lose a little depth for the story, alter the setting for the play, replace a rule that will not say what it should. Those are sound decisions for a single game. They also mean the hard corner is abandoned before anyone has looked into it. These rules close the usual exits, so someone has to look.
+
+What looks like a trade-off is often a habit of reading. "A skirmish engine means a violent game" and "a party-selection engine means a cast of companions" both looked fixed and were not. So when a fit feels impossible, the feeling is treated as information and sorted before it is resolved. It can be any of four things:
+
+- a real incompatibility between two requirements;
+- a rule being read more narrowly than it is written;
+- a missing idea that would join the two;
+- a design nobody has tried.
+
+From the inside the first feels the same as the other three. Only the first ends in "no game here".
+
+This also changes what counts as effort well spent. The project is not only producing games. It is producing knowledge that carries over to other games, so a long struggle with one awkward fit can pay for itself in a reusable idea, a wiki entry or a new check, and a crossing that fails can still be worth the work. The rules do not promise there is something past the difficulty. They make sure somebody goes and sees.
+
 ### Rules of the meeting point
 
 1. **The engine does not change at the meeting point.** A setting is fitted to an engine by bending the game's concept, never the rules. Every rule the engine prints is carried, including its native subject, reinterpreted as something else wherever possible. Work on a game may expose a weakness in its engine and propose a change upstream. The engine is not frozen. What it may not do is learn a lesson for one game only. A change has to be a universal lesson: justified at engine level, apart from the setting that exposed it, and then carried to every other game that uses those rules, each of which is rechecked against it. The worked case is the finale. The Basin card game showed that its story promised a climax its engine did not reliably deliver. The lesson was not patched into that one game. It was made general, as a finale the engine can book for any game, with each game supplying its own data for it. The same holds for a setting's lore invariants.
@@ -127,7 +146,7 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 ## Revision notes
 
-28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; setting provenance and licence stated. From a second outside review the same day: version pinning made explicit; story wrappers separated from preludes that change starting state; the engine-side match automated where checks exist; "administrative fixes" defined. Both reviews recommended a central home for ADRs and bibles and keeping lore invariants inside the bible, which matches the recommendations under Open.
+28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; setting provenance and licence stated. From a second outside review the same day: version pinning made explicit; story wrappers separated from preludes that change starting state; the engine-side match automated where checks exist; "administrative fixes" defined. Both reviews recommended a central home for ADRs and bibles and keeping lore invariants inside the bible, which matches the recommendations under Open. From John the same day: the engine is not frozen but its lessons must be universal, with the finale as the worked case; and the section on why the boundaries are rigid.
 
 ## Related
 
