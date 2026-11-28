@@ -9,7 +9,7 @@ This folder holds the current edition of every book in the set and nothing else.
 | Document | Read it | Authoritative for | Sources |
 |---|---|---|---|
 | **TOWS Comprehensive Rulebook** RC2, 28 November 2026 | [A4, paper ground](TOWS-Comprehensive-Rulebook-RC2.pdf) · [A4, white ground for printing](TOWS-Comprehensive-Rulebook-RC2-print.pdf) · [US Letter](TOWS-Comprehensive-Rulebook-RC2-Letter.pdf) | How to play. How the narrative and the rules engage. Card and program names and text. | [Rules and card sources](../playtest/), [opening](../edition/bellweather.md), [program endings](../edition/programme-endings.md), [teaching and layout sources](../edition/), assembled by [build_kit.py](../edition/build_kit.py) |
-| **The Setting and the Card Game** (the game's companion volume; the file keeps its earlier name) | [Read the companion](TOWS-Lore-Guide.pdf) · [Setting bible alone](../../../settings/bellweather-basin/Bellweather-Basin-Setting-Bible.pdf) | The Bellweather Basin setting bible in full, with the chapter that joins it to the card game. | [Setting bible](../../../settings/bellweather-basin/setting-bible.md), [card-game chapter](../edition/lore-guide/card-game-chapter.md), [how it is kept current](../edition/lore-guide/README.md) |
+| **TOWS Setting Companion** | [Read the Setting Companion](TOWS-Setting-Companion.pdf) · [Setting bible alone](../../../settings/bellweather-basin/Bellweather-Basin-Setting-Bible.pdf) | The Bellweather Basin setting bible in full, with the chapter that joins it to the card game. | [Setting bible](../../../settings/bellweather-basin/setting-bible.md), [card-game chapter](../edition/setting-companion/card-game-chapter.md), [how it is kept current](../edition/setting-companion/README.md) |
 
 ## Derived books
 
@@ -25,7 +25,7 @@ Each of these restates a lead for a purpose and adds nothing of its own.
 
 ## Which document wins
 
-1. **How to play: the Rulebook wins.** If any other document, including the companion volume and the web table, describes a procedure differently, it is wrong and gets corrected.
+1. **How to play: the Rulebook wins.** If any other document, including the Setting Companion and the web table, describes a procedure differently, it is wrong and gets corrected.
 2. **Fiction attached to a rule: the Rulebook wins.** Program endings, card names, what a consequence looks like in play.
 3. **The world and its meaning: the setting bible wins.** Origin, history, characters, towns, tone, the two arcs.
 4. **A shared fact that differs** (a name, a date, who did what): the setting bible is canon for the fact, and the Rulebook is corrected at its next revision.

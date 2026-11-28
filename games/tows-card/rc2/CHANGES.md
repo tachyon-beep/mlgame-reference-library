@@ -208,3 +208,7 @@ The bible already said nobody is employed at Channel 47 and that its faces are t
 ### RC2 master documents rebuilt (28 Nov)
 
 Built in the library layout with the master-manual pipeline. The Rulebook is 103 pages and passed the release checks (overflow, links, plates). The setting bible is 55 pages and the companion volume 70, both with every change through RC2-15. The published set in `print-and-play/` on this branch is now the RC2 set, with r13 moved to `old-versions/`.
+
+### RC2-16 · The Setting Companion (John, 28 Nov)
+
+The game's companion volume is named **TOWS Setting Companion**, replacing the retired "Lore Guide" name. File `TOWS-Setting-Companion.pdf`, folder `edition/setting-companion/`, cover subtitle and PDF title all changed, and the publication index and build scripts follow. "Setting Bible" stays the name of the game-agnostic book. The full set was rebuilt after the rename: Rulebook 103 pages, Setting Companion 70, Setting Bible 55.
