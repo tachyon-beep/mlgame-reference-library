@@ -14,7 +14,7 @@ Every addition is a fact about the world. None is a rule, and none assumes who t
 
 These are what the Basin stops working without. No addition may change or contradict one. A game need not use every one, but may not contradict any.
 
-The bible now carries its own list, "What every game keeps" (twelve items, rc2 at 806b779), and that list is the authority for games. The list below was written before it and is the stricter working list used to judge additions: it holds everything on the bible's list, plus limits that matter when adding to the world and not only when playing in it (items 1, 3, 7, 8, 9, 11, 13 and 14).
+The bible now carries its own list, "What every game keeps" (sixteen lines on rc2), and that list is the authority for games. The list below was written before it and is the stricter working list used to judge additions: it holds everything on the bible's list, plus limits that matter when adding to the world and not only when playing in it (items 1, 3, 7, 8, 9, 11, 13 and 14).
 
 1. **It came back by itself.** Channel 47 closed in 1997 and never reopened. No owner, lease, payroll, licence, sponsor or management. Nobody is employed there.
 2. **The letter.** Mara's letter asking Jo never to leave sat unread on a desk. Jo is alive, moved away, never worked for the station and has never seen it. Mara believes Jo read it and did not answer. Mara has said no to the reunion.
@@ -22,7 +22,7 @@ The bible now carries its own list, "What every game keeps" (twelve items, rc2 a
 4. **No hands.** In the first arc a desk can only put out what a station puts out: a picture, a ring, a card, a label, a listing. Anything more needs a person to say yes and do it. Everyone who helps has a good reason. No villains, monsters, cults or violence.
 5. **The help is real.** The town can go three ways: nobody does the jobs, the station does them its way, or the friends do them by hand. Poverty is not the menace.
 6. **The arc.** The return, a novelty, a habit, the first call, indispensable, and then the second arc, in which it changes what is there. Nothing lets the station act physically before the second arc. (The card game treats the second arc as backdrop. Whether another game may be set in it is John's call and not assumed either way here. Every addition below is written for the first arc.)
-7. **No cure.** If the friends hold, the station is satisfied, not gone, and the work is owed forever. Nothing can destroy, expose or switch off the station.
+7. **No cure.** If the friends hold, the station is still there and the work is still owed, with no end date. Nothing can destroy, expose or switch off the station.
 8. **Six friends.** Mara, Devon, Nadia, Heather, Sam and Travis, as printed. No seventh, no pairing off, no resolving their open threads.
 9. **Four towns, mid-2000s.** No fifth settlement. Nobody names the state. Landlines and answering machines.
 10. **What is left open stays open.** How much of Jo is in the Host, whether anything sits at the microphone, whether a finished goodbye would let it stop, where the letter is, what knocked on Heather's window, exact populations and the year.
