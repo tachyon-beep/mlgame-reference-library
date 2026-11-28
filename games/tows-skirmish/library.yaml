@@ -1,0 +1,16 @@
+kind: game
+name: tows-skirmish
+title: Main Street (The One Who Stayed on the skirmish engine)
+engine: skirmish
+setting: bellweather-basin
+# Main Street's chapter, main-street-mockup.md, imported from necro
+# rules/neutral/future/tows-skirmish-mockup.md (branch claude/project-thread-fpult3)
+# with full history (S4). Its header: "Design mock-up, third pass · 28 November 2026 ·
+# working title"; it changes no rule, number or table of the engine.
+# Licence: the chapter was written in necro, which grants no licence; the setting it
+# uses is CC BY 4.0 (settings/bellweather-basin). Until John picks terms for the
+# chapter, treat it as all rights reserved.
+licence: "No licence granted yet (all rights reserved; written in necro); the setting it uses is CC-BY-4.0"
+ml_clean: true
+# active: a design mock-up still being worked by the skirmish lane; nothing to play yet.
+status: active

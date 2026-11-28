@@ -1,5 +1,7 @@
 # ADR-0003: How a setting is grown to fit more games
 
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0003-growing-a-setting.md`). Paths in the text point at the library layout.
+
 **Status:** Proposed
 **Date:** 28 November 2026
 **Deciders:** John
@@ -110,4 +112,4 @@ A setting that fails one of these is not rejected. It is grown, by the steps abo
 
 - ADR-0001, ADR-0002.
 - The readiness tests were added on 28 November 2026 from an outside review John passed on. Six of its eight criteria were kept, merged, and two dropped as restating the others.
-- First use: the Basin setting-expansion proposal, `../basin-expansion-proposal.md`.
+- First use: the Basin setting-expansion proposal, [`settings/bellweather-basin/proposals/basin-expansion-proposal.md`](../../settings/bellweather-basin/proposals/basin-expansion-proposal.md).

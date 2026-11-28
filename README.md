@@ -10,12 +10,13 @@ The project designs original asymmetric games that people can download, print an
 |---|---|
 | [engines/card/](engines/card/README.md) | Card engine: the neutral base-Netrunner v26.03 reference in English and TLA+, and the shared engine terms |
 | [engines/skirmish/](engines/README.md) | Skirmish engine: the underhive policy arena, its rules, books and ML experiments |
-| `settings/bellweather-basin/` | Bellweather Basin, the setting of *The One Who Stayed* (its bible arrives with the rc2 branch) |
+| [settings/bellweather-basin/](settings/bellweather-basin/README.md) | Bellweather Basin, the setting of *The One Who Stayed* (its bible is on the rc2 branch; primer and proposals here) |
 | [settings/hromada-1/](settings/hromada-1/setting-bible.md) | Громада-1: The Inquiry |
 | `settings/sentence-first/` | Sentence First (Alice), paused; no setting text yet |
 | [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: editions, playtest, cards, web table and print kits |
 | [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
 | `games/sentence-first-card/` | Sentence First on the card engine, paused (drafts on the `card/alice-sentence-first` branch) |
+| [games/tows-skirmish/](games/tows-skirmish/main-street-mockup.md) | *Main Street*: Bellweather Basin on the skirmish engine, a design mock-up |
 | [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, reviews, templates |
 | [archive/](archive/README.md) | Superseded editions and proofs |
 | `impaired/` | Walled-off, licence-encumbered material: read `impaired/README.md` and [LICENSING.md](LICENSING.md) first |

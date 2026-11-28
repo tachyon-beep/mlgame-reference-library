@@ -1,5 +1,7 @@
 # ADR-0001: How rules, lore and the games made from them are managed
 
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0001-rules-lore-and-games.md`). Paths in the text point at the library layout.
+
 **Status:** Proposed
 **Date:** 28 November 2026
 **Deciders:** John
@@ -7,7 +9,7 @@
 
 ## Context
 
-The product line is a grid. One axis is engines: dry reference rule books with no setting in them (the Netrunner-derived card engine, the Skirmish book, and later anything from match-3 to grand strategy). The other axis is settings: books that describe a world and contain no rules (Bellweather Basin, Night Over Wernford, Alice). Each crossing of an engine and a setting is a game someone can download and play.
+The product line is a grid. One axis is engines: dry reference rule books with no setting in them (the Netrunner-derived card engine, the Skirmish book, and later anything from match-3 to grand strategy). The other axis is settings: books that describe a world and contain no rules (Bellweather Basin, the walled setting in impaired/, Alice). Each crossing of an engine and a setting is a game someone can download and play.
 
 Until now each game had one owner and one pair of books, so "the rules" and "the lore" could be argued about together. Once one setting feeds several engines, and one engine carries several settings, three questions come up constantly and need one standing answer:
 
@@ -120,7 +122,7 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 | Integration | Are the parent versions named, and which other games are affected? |
 | Editorial | Wording, terms, presentation, references |
 
-- **Where a setting comes from.** Each setting records the source of its material and the licence it carries. A setting that is our own invention, or our own reading of a public-domain work (Alice), is ours. A setting drawn from someone else's work is used only as far as its licence allows, and is judged by whether that licence suits ML research, not only by whether it allows publication (the card game repository's `LICENSING.md` holds the current position). A world we have no licence for is a private mapping exercise only. Whether and how a setting is published is a separate decision from whether it is sound.
+- **Where a setting comes from.** Each setting records the source of its material and the licence it carries. A setting that is our own invention, or our own reading of a public-domain work (Alice), is ours. A setting drawn from someone else's work is used only as far as its licence allows, and is judged by whether that licence suits ML research, not only by whether it allows publication (the library's [`LICENSING.md`](../../LICENSING.md) holds the current position). A world we have no licence for is a private mapping exercise only. Whether and how a setting is published is a separate decision from whether it is sound.
 
 ## Options considered
 
@@ -161,4 +163,4 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 - ADR-0002: how a setting is turned into a game on a fixed engine (the method, also kept as the `setting-onto-engine` skill).
 - ADR-0003: how a setting is grown to fit more games.
-- The worked example: `../tows-skirmish-mockup.md`.
+- The worked example: [`games/tows-skirmish/main-street-mockup.md`](../../games/tows-skirmish/main-street-mockup.md).

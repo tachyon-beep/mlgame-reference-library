@@ -1,14 +1,16 @@
-# Theme library and non-combat skins
+# Setting library and non-combat skins
 
-> **Terms (28 November 2026).** The project's word is now "setting", not "theme" or "skin" (ADR-0001). This note keeps its original wording and file name. Read "theme" and "skin" here as "setting".
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/theme-library-concept.md`). Paths in the text point at the library layout. "This repository" and "the skirmish repository" mean the skirmish engine, now `engines/skirmish/`.
 
-**Update, 28 November 2026.** John has since set a stricter rule for skins on this engine: every rule maps 1:1, including combat, and is reinterpreted rather than dropped. Where this note says a world may leave a mechanic unused or change how a game is won, that no longer applies. The first mock-up under the stricter rule is [Main Street](tows-skirmish-mockup.md). He has also settled open question 4: the skirmish game and the card game share a setting, not mechanics, so neither feeds the other and nothing here proposes moving or editing `ENGINE-TERMS.md`.
+> **Terms (28 November 2026).** The project's word is now "setting", not "theme" or "skin" (ADR-0001). This note keeps its original wording, except that the library renamed its file (it was `theme-library-concept.md`) and the headings that name the library. Read "theme" and "skin" here as "setting".
+
+**Update, 28 November 2026.** John has since set a stricter rule for skins on this engine: every rule maps 1:1, including combat, and is reinterpreted rather than dropped. Where this note says a world may leave a mechanic unused or change how a game is won, that no longer applies. The first mock-up under the stricter rule is [Main Street](../../games/tows-skirmish/main-street-mockup.md). He has also settled open question 4: the skirmish game and the card game share a setting, not mechanics, so neither feeds the other and nothing here proposes moving or editing [`ENGINE-TERMS.md`](../../engines/card/ENGINE-TERMS.md).
 
 **Concept note · exploratory · 27 November 2026.** Nothing here changes the corpus, the gym or any published book. It records an idea so it isn't lost: one library of worlds that can be projected onto either engine, a reading of the skirmish primitives that has nothing to do with fighting, and a first skin for *The One Who Stayed* (TOWS) with the C64 game *Shogun* (1986) as its touchstone.
 
 ## The grid (John, 28 November 2026)
 
-Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: Night Over Wernford, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](basin-bible.md), with its notes in [basin-bible-notes.md](basin-bible-notes.md).
+Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: the walled setting in impaired/, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](../../settings/bellweather-basin/primer.md), with its notes in [basin-bible-notes.md](../../settings/bellweather-basin/proposals/basin-bible-notes.md).
 
 ## The method: putting a setting onto an engine it wasn't made for
 
@@ -32,12 +34,12 @@ Abstracted from the Main Street sprint (28 November 2026). The job is odd: take 
 
 The idea extends two patterns the projects already use, rather than adding a new architecture.
 
-- **This repository** gives every term, relationship and mechanic a stable ID (`t.suppressed`, `r.view_cover`, `m.supply_check`) and names equipment neutrally by number (*Reference Automatic Firearm 1*). `future/benchmark-design.rst` already separates terms, mechanics and benchmark profiles. A world skin would be one more layer that binds names and meanings to those IDs.
-- **ml_card_game** already has a projection table: `constructed-games/ENGINE-TERMS.md` maps each engine reference to its Wernford and TOWS names, with the rule that language is free and meaning is fixed. Each game column there is a world projected onto the card engine.
+- **This repository** gives every term, relationship and mechanic a stable ID (`t.suppressed`, `r.view_cover`, `m.supply_check`) and names equipment neutrally by number (*Reference Automatic Firearm 1*). [`engines/skirmish/rules/neutral/future/benchmark-design.rst`](../../engines/skirmish/rules/neutral/future/benchmark-design.rst) already separates terms, mechanics and benchmark profiles. A world skin would be one more layer that binds names and meanings to those IDs.
+- **ml_card_game** already has a projection table: [`engines/card/ENGINE-TERMS.md`](../../engines/card/ENGINE-TERMS.md) maps each engine reference to its TOWS names (its column for the walled setting in impaired/ is kept there), with the rule that language is free and meaning is fixed. Each game column there is a world projected onto the card engine.
 
 One correction to the brainstorm this note started from. Equipment here is **not** defined as deltas from a baseline. Each item carries a full profile (ranges, hit modifiers, strength, penetration, damage, supply target, properties). The catalogue keys do read like deltas, for example `long_reduced_supply_burst`, so a derived "baseline plus differences" view is possible. See open question 3.
 
-## 1. The theme library
+## 1. The setting library
 
 ### Two layers
 
@@ -58,7 +60,7 @@ One correction to the brainstorm this note started from. Equipment here is **not
 
 **Engine projection.** One per world and engine, kept beside the engine. A table keyed by engine reference with four columns: the engine reference, the world's word for it, what it means in this world, and a verdict (*fits*, *strains* or *unused*). The verdict column is where the real design work shows. A world may leave a mechanic unused and may choose different victory conditions. If a world needs a rule to behave differently, that is a variant with its own ID, which matches how this repository already labels original variants.
 
-The TOWS column of `ENGINE-TERMS.md` is, in effect, the first projection already written. Nothing needs to move now. If the library is adopted, those columns can be lifted into per-world projection files later.
+The TOWS column of [`ENGINE-TERMS.md`](../../engines/card/ENGINE-TERMS.md) is, in effect, the first projection already written. Nothing needs to move now. If the library is adopted, those columns can be lifted into per-world projection files later.
 
 ### What to keep from the brainstorm, and what not to
 
@@ -70,7 +72,7 @@ The TOWS column of `ENGINE-TERMS.md` is, in effect, the first projection already
 
 ### Why this helps the research
 
-`clean-skin-plan.md` already proposes a paired label-swap test: same rosters, visible labels swapped, compare a model's legality errors. A world skin is a stronger version of the same test. The mechanics stay identical and the labels become meaningful and different. Does a model judge legality as well when `t.suppressed` is called "put on the spot" as when it is called "suppressed"? The library makes that test cheap to repeat across worlds.
+[`clean-skin-plan.md`](../../engines/skirmish/rules/neutral/reference-library/clean-skin-plan.md) already proposes a paired label-swap test: same rosters, visible labels swapped, compare a model's legality errors. A world skin is a stronger version of the same test. The mechanics stay identical and the labels become meaningful and different. Does a model judge legality as well when `t.suppressed` is called "put on the spot" as when it is called "suppressed"? The library makes that test cheap to repeat across worlds.
 
 ## 2. The skirmish primitives without combat
 

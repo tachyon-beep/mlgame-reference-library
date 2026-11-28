@@ -207,3 +207,43 @@ Line 33:
 ````text
 **Design record.** The World places the same two-Supply Plan in both runs. Its Day preparation adds a Hands 2 demand at either program. I chose a baseline Plan with a legal stage window at both because a Wiring-only intervention could never affect a stage at the studio. Its internal mechanical references to the dated baseline are kept in impaired/. The six capabilities preserve Lockwork/Wiring, Stealth/Privacy, Influence/Voice, Force/Hands, Lore/Memory and Magic/Signal. The fixed late-Day deal is a guided exercise.
 ````
+
+## S4: docs imported from necro fpult3
+
+When necro's fpult3 docs were imported (segment S4), the lines below named the walled setting and were rewritten to "the walled setting in impaired/" (or, in a table, an equivalent cell). Each original line is kept here verbatim, with its path and line number as of library commit `090ad91` (the S4 merge). The full files remain in history (`git show 090ad91:<path>`).
+
+### docs/adr/ADR-0001-rules-lore-and-games.md
+
+Line 10:
+
+````text
+The product line is a grid. One axis is engines: dry reference rule books with no setting in them (the Netrunner-derived card engine, the Skirmish book, and later anything from match-3 to grand strategy). The other axis is settings: books that describe a world and contain no rules (Bellweather Basin, Night Over Wernford, Alice). Each crossing of an engine and a setting is a game someone can download and play.
+````
+
+### docs/wiki/setting-library-concept.md
+
+Line 11:
+
+````text
+Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: Night Over Wernford, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](basin-bible.md), with its notes in [basin-bible-notes.md](basin-bible-notes.md).
+````
+
+Line 36:
+
+````text
+- **ml_card_game** already has a projection table: `constructed-games/ENGINE-TERMS.md` maps each engine reference to its Wernford and TOWS names, with the rule that language is free and meaning is fixed. Each game column there is a world projected onto the card engine.
+````
+
+### settings/bellweather-basin/proposals/basin-bible-notes.md
+
+Line 9:
+
+````text
+John's model: two independent axes. One is the dry mechanical reference games (for example *ML Reference Library · Reference Game Series · Skirmish*). The other is settings only (Night Over Wernford, TOWS, Alice and so on). Each intersection is a specific game someone can download and play.
+````
+
+Line 14:
+
+````text
+| **Wernford** | *Night Over Wernford* (exists) | |
+````

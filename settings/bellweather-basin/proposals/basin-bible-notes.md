@@ -1,17 +1,19 @@
 # Basin primer: provenance and handoff notes
 
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/basin-bible-notes.md`). Paths in the text point at the library layout. "This repository" and "the skirmish repository" mean the skirmish engine, now `engines/skirmish/`.
+
 **Superseded 28 November 2026.** The primer these notes sat beside is retired, and the one setting bible is on the card game's `rc2` branch. Kept for the record of how the digest was sourced.
 
-**28 November 2026.** Working notes that sit beside `basin-bible.md`. The bible itself is setting only. Everything about particular games is kept here.
+**28 November 2026.** Working notes that sit beside [`primer.md`](../primer.md). The bible itself is setting only. Everything about particular games is kept here.
 
 ## The grid
 
-John's model: two independent axes. One is the dry mechanical reference games (for example *ML Reference Library · Reference Game Series · Skirmish*). The other is settings only (Night Over Wernford, TOWS, Alice and so on). Each intersection is a specific game someone can download and play.
+John's model: two independent axes. One is the dry mechanical reference games (for example *ML Reference Library · Reference Game Series · Skirmish*). The other is settings only (the walled setting in impaired/, TOWS, Alice and so on). Each intersection is a specific game someone can download and play.
 
 | | The card engine | The skirmish engine |
 |---|---|---|
 | **Bellweather Basin** | *The One Who Stayed* (exists) | *Main Street* (mock-up) |
-| **Wernford** | *Night Over Wernford* (exists) | |
+| **The walled setting in impaired/** | Its card game (exists, kept in impaired/) | |
 | **Alice** | *Sentence First* (in design) | |
 
 So a setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them.
@@ -52,7 +54,7 @@ A game set in the Basin takes the bible as true and adds only how its own rules 
 | The friends' way | Doing a program so people are asked first | The same three habits, on the street |
 | What staying costs | Lost sleep, an overrun, a week at home | Room, and what's expected of you afterward |
 
-The card game's column is described fully in the Lore Guide and the Comprehensive Rulebook. Main Street's is in its own chapter, `tows-skirmish-mockup.md`.
+The card game's column is described fully in the Lore Guide and the Comprehensive Rulebook. Main Street's is in its own chapter, [`games/tows-skirmish/main-street-mockup.md`](../../../games/tows-skirmish/main-street-mockup.md).
 
 ## Open calls
 
@@ -63,6 +65,6 @@ Settled by John on 28 November: settings and engines are separate axes, so the b
 
 ## Source and status (28 November 2026)
 
-Drafts 0.1 to 0.3 were taken from the Lore Guide on the card game's `main` (e387841). Draft 0.4 is reconciled with the `rc2` branch (43bb0b7): the origin and Host passages, the three ways the town can go, why the friends go back, the friends' success as the station sees it, the far end ("counts by the town, never by the person") and the two writer notes on the station's limits. The bible has no score numbers, program numbers or card terms. Two things in rc2 were left for the card-game chapter: the three productions the station saves to one side (reunion, Jo's farewell, payday), which is schedule machinery, and the worked evenings. The RC2 lane's own map of the Lore Guide is in `rc2/CHANGES.md` under RC2-10 and agrees with the sorting table above.
+Drafts 0.1 to 0.3 were taken from the Lore Guide on the card game's `main` (e387841). Draft 0.4 is reconciled with the `rc2` branch (43bb0b7): the origin and Host passages, the three ways the town can go, why the friends go back, the friends' success as the station sees it, the far end ("counts by the town, never by the person") and the two writer notes on the station's limits. The bible has no score numbers, program numbers or card terms. Two things in rc2 were left for the card-game chapter: the three productions the station saves to one side (reunion, Jo's farewell, payday), which is schedule machinery, and the worked evenings. The RC2 lane's own map of the Lore Guide is in `games/tows-card/rc2/CHANGES.md` (on the `rc2` branch) under RC2-10 and agrees with the sorting table above.
 
-**Decision (John, 28 November 2026).** The full text on the card game's `rc2` branch, `constructed-games/settings/bellweather-basin/setting-bible.md`, is the Basin bible. `basin-bible.md` here is its short primer from draft 0.5, and uses the bible's naming of a first arc and a second arc. Where the one shared copy finally lives is still open.
+**Decision (John, 28 November 2026).** The full text on the card game's `rc2` branch, `settings/bellweather-basin/setting-bible.md`, is the Basin bible. [`primer.md`](../primer.md) is its short primer from draft 0.5, and uses the bible's naming of a first arc and a second arc. Where the one shared copy finally lives is still open.

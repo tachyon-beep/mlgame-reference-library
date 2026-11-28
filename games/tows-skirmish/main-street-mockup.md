@@ -1,8 +1,10 @@
 # Main Street: the Basin setting on the Skirmish engine
 
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/tows-skirmish-mockup.md`). Paths in the text point at the library layout. "This repository" and "the skirmish repository" mean the skirmish engine, now `engines/skirmish/`.
+
 **Design mock-up, third pass · 28 November 2026 · working title.** A playable sketch of the setting of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming, meaning and presentation layer over the Skirmish text edition.
 
-The world this sits in is described once, without any game's rules, in the Basin setting bible (`constructed-games/settings/bellweather-basin/setting-bible.md` on the card game's `rc2` branch, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
+The world this sits in is described once, without any game's rules, in the Basin setting bible (`settings/bellweather-basin/setting-bible.md` on the card game's `rc2` branch, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
 
 ## The brief
 
@@ -385,7 +387,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 - Whether the walled encounters may be played on an open board is not stated.
 - Which holding types exist beyond the handful read, and the partnership rules, which may be the closest printed fit for "taking calls".
 - Items for lists C to F come from the Skirmish profile rules, not the sample catalogue.
-- There is no TLA+ in this repository. The checkable source is `rules/neutral/executable/`.
+- There is no TLA+ in this repository. The checkable source is [`engines/skirmish/rules/neutral/executable/`](../../engines/skirmish/rules/neutral/executable/).
 
 ## Open calls
 

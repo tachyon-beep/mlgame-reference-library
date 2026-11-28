@@ -1,5 +1,7 @@
 # ADR-0002: How a setting is turned into a game on a fixed engine
 
+> **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0002-turning-a-setting-into-a-game.md`). Paths in the text point at the library layout.
+
 **Status:** Proposed
 **Date:** 28 November 2026
 **Deciders:** John
@@ -62,4 +64,4 @@ One game chapter, kept beside the engine and unmerged until John approves it: th
 ## Related
 
 - ADR-0001 (the layers and which gives way), ADR-0003 (growing a setting).
-- Worked example: `../tows-skirmish-mockup.md`.
+- Worked example: [`games/tows-skirmish/main-street-mockup.md`](../../games/tows-skirmish/main-street-mockup.md).

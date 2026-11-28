@@ -13,8 +13,7 @@ Present:
 - `tows-card/`: *The One Who Stayed* (setting `bellweather-basin`) on the card engine. Edition sources, playtest, cards, web table and print kits. Imported from ml_card_game with its history; the folder moved as one unit, so its internal paths are unchanged. Tests: `./test.sh` (web table and census).
 - `hromada-1-card/`: Громада-1 (setting `hromada-1`) on the card engine. Paused: a preliminary engine mapping only.
 - `sentence-first-card/`: Sentence First (Alice, setting `sentence-first`) on the card engine. Paused: on `main` only its manifest; the drafts are on the `card/alice-sentence-first` branch.
-
-Planned: `tows-skirmish/` (Main Street).
+- [tows-skirmish/](tows-skirmish/main-street-mockup.md): *Main Street*, the Bellweather Basin setting on the skirmish engine. A design mock-up (third pass): a naming, meaning and presentation layer that changes no engine rule. Imported from necro's fpult3 branch with its history. No tests.
 
 ## Current rules
 
