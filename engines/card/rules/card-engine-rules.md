@@ -20,7 +20,7 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 
 **AU-03 Serials and conformance.** Each tracked version of these rules has a serial number, listed with its source and date in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md).
 
-**AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 lists everything a game must supply.
+**AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 marks what is fixed engine and what is game data, and how the engine changes.
 
 **AU-05 Rule identifiers.** Each rule has an identifier such as `CH-05`. Identifiers are stable across drafts so that formal models, tests and rulings can cite them. A withdrawn rule keeps its number, marked withdrawn.
 
@@ -514,24 +514,43 @@ An optional short opening that teaches the operation before the first cycle. A g
 
 **VA-01 Open placement.** Agree before setup. Every Setter power enters face up, including later deployments. Public entry is not a Solver reveal. Hands and prepared Plans keep their usual secrecy, and intel and scouting can still reveal prepared Plans. A game may print variant text for cards whose reveal targets change.
 
-## 16. What a game supplies
+## 16. Fixed engine and game data
 
-A game built on these rules must supply, as data:
+**GD-01 The default is zero change.** Everything in sections 1 to 15 is fixed engine unless this section names it as game data. A game supplies its data and changes nothing else. A game does not need to use every engine feature its cards could reach, but it may not contradict one.
 
-- its words for every engine reference it uses, in a conformance record (AU-03)
-- Six capability names, and which one is keyed
-- the faction list and one base holding and helper per faction
-- the problem pool: tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels
-- the members and their capabilities (printed effort 3 each)
-- Two 40-card decks
-- specialist, helper, holding and token power profiles
-- the seed power
-- the Solver's starting holding
-- the signature tag word, and which problems carry its mark
-- finale problems (section 13), at least two
-- prologue data (section 14), or "none"
+**GD-02 Fixed engine.** These are engine rules for every game, not settings a game may choose:
 
-A game must not change the numbers in sections 1 to 13. A lesson that would change one is an engine change: it must hold for every game on the engine and is made here first.
+| Area | Fixed values |
+|---|---|
+| Seats and length | Two seats; at most ten cycles; victory at 10 points or after cycle 10 (ST-02) |
+| Board and queue | Five live problems; opening deal of five minors at I, II, III, I, II; queue of 13 (SU-02, RF-01) |
+| Resources | 5 Supplies at start, 3 per refresh, cap 12; five cards at start, one per refresh; hand of seven at commitment; decks of 40 cards (SU-07, RF-02, CM-01) |
+| Actions | Four preparation actions per seat; once-per-phase Steer; action prices in PP-04 to PP-19, including Rest 1, Disperse 3 and 1 effort, Steer 1, Introduce 1, Contain 1, Demobilize 1, Recruit 2, Seal 0, and a move price of 2 for any power |
+| Members | Printed effort 3; party of one to three; two carried items; base room of four holdings and three waiting helpers |
+| Zones | One power, one holding, four support places; intel cap 2; one seal per stage; three prepared Plans per seat |
+| The operation | Six ticks; three responses; one intervention and one Reply per attempt; power intervention 2, or 1 and 1 Strain; Setter helper intervention 1; Setter hand-play Costly 1, once per operation |
+| Settlement | The eight steps of ST-01; income cap 4 |
+| Requirements | Six capabilities; levels 1 to 3; at most three clauses (RQ-01, RQ-02) |
+| The finale | The trigger and cycles 3 and 5 (FN-02, FN-04, FN-05) |
+| Procedures | Every step order and timing rule in sections 5 to 12 |
+
+**GD-03 Game data.** A game supplies:
+
+- its words for every engine reference it uses, in a conformance record (AU-03);
+- six capability names, and which one is keyed;
+- the faction list and one base holding and helper per faction;
+- the problem pool: tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels;
+- the members and their capabilities (each with printed effort 3);
+- two decks of 40 cards;
+- specialist, helper, holding and token power profiles, including each specialist's price, move price and anchor;
+- the seed power;
+- the Solver's starting holding;
+- the signature tag word, and which problems carry its mark;
+- at least two finale problems (section 13);
+- prologue data (section 14), or "none";
+- card text, which may make exceptions for that card (AU-06).
+
+**GD-04 Changing the engine.** A game that needs something the engine does not allow proposes an engine change; it never changes the engine for itself. Anyone may propose a change upstream at any time. It goes into the engine if it holds for every game consuming these rules and each of them is better for it, or at least no worse. An accepted change that alters a mechanic gets the next serial (SERIALS.md); each conforming game is reconciled again before it moves to that serial.
 
 ## Appendix A. Engine references
 

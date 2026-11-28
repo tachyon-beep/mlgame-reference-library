@@ -67,7 +67,7 @@ TOWS also uses unchanged every word the engine lists as shared (Approach, Secure
 
 ## TOWS data under serial 0001
 
-| Engine item (section 16) | TOWS |
+| Game data (section 16, GD-03) | TOWS |
 |---|---|
 | Six capabilities; keyed capability | Wiring, Privacy, Voice, Hands, Memory, Signal; Signal is keyed |
 | Factions | F1 to F8, with base holdings H01 to H08 |
