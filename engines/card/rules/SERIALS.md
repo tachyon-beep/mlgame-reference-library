@@ -31,7 +31,7 @@ Each published change to the rules text between releases is a version of the cur
 
 | Ruleset | Engine serial | Setting serial | Record |
 |---|---|---|---|
-| The One Who Stayed card game (RC2) | 0001 | Not yet issued (Bellweather Basin setting bible) | [games/tows-card/ENGINE-CONFORMANCE.md](../../../games/tows-card/ENGINE-CONFORMANCE.md) |
+| The One Who Stayed card game (RC2) | 0001 (reconciled against 0001.20261128T1103Z) | Bellweather Basin lore serial 0001, version 0001.20261128T1120Z ([register](../../../settings/bellweather-basin/SERIALS.md)) | [games/tows-card/ENGINE-CONFORMANCE.md](../../../games/tows-card/ENGINE-CONFORMANCE.md) |
 
 Other rulesets on this engine have no serial until they conform to a tracked version. [FLOW-BACK.md](FLOW-BACK.md) lists what an older ruleset must change to reach serial 0001.
 
