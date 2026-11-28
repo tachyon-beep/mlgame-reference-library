@@ -27,6 +27,7 @@ A second reviewer, a different model asked for an outside view, read draft 2 wit
 - **Stage tags now name a stage.**
 - **Praise and process notes removed from the entries.**
 - **Echoes allowed.** The policy on customs that echo the station was disputed by this review and John settled it: they stay, marked.
+- **The two studio sites** (2.10, 2.11), from John's answer to open call 1.
 - **Grown and cut back** (John, 28 November). A module of what closed (Module 7), and Modules 3, 4 and 6 thinned.
 - **Not fixed in this draft, and said so:** the running things still outnumber the gone ones, and the cast still leans on Bellweather (see "Still missing").
 
@@ -108,6 +109,10 @@ Each entry ends with tags.
 
 **2.9 Back steps.** In Alder Landing help that is not to be mentioned goes to the back steps after six, is set down without a word, and is never thanked in public. *Town. Echo: the Ledger, which keeps what this custom leaves unsaid. Risk: low. The first draft made this a rule for all four towns, which took one town's printed question and made a printed Bellweather scene read as a second injury.*
 
+**2.10 Two sites.** *John's ruling, 28 November, written up here as intent.* When the Basin was one working township and could afford to wire four towns together, Channel 47 had two places. In Bellweather, beside the cable company counter, was a small street-door studio for community and public access work: anyone could walk in and have fifteen minutes. That room is part of the laundromat now, and the silver strip on the fire door is where its entrance was. Out past the last houses, below the low dam, was the serious site: the transmitter, the broadcast equipment, the phone banks, the larger studios for professional programs such as the evening news, and the library of bought-in programs. That building is the one whose lights are on. *Station and Lantern. Risk: low against printed text. It fits the silver strip, "the working studio is out past the last houses", the card with a box under Studio Three (so the building has several studios) and the transmitter card. Two things for the setting lane: the bible says bought-in shows "arrive in crates", and the ruling is that the crates were left in the building; and which of the two sites The Lantern Room was made in is not settled (open call 1).*
+
+**2.11 Fifteen minutes.** Plenty of people in the Basin over thirty-five once had a slot in the street-door studio: a recipe, a school band, a man explaining his bees, a council candidate. Most never saw it back. A few have it on a cassette, usually taped over (6.11). People remember who froze and who would not stop. *Town and Lantern. Echo: Booking, which also offers anyone a slot. Risk: low. It makes having been on Channel 47 an ordinary thing that happened to people, which is the fact the station's invitations lean on.*
+
 **Held for the setting lane, not proposed here:** where the depot is and whose it is, and which town has which clinic. The cards use both words in more than one way, and each needs reading against the program text before anything is fixed.
 
 ## Module 3. The calendar and the clock
@@ -176,7 +181,7 @@ Each entry ends with tags.
 
 **6.1 The station's cards.** Channel 47 has a few hand-lettered cards, eight or so, the ones it had in 1997: Sign-On, Tonight, Coming Up, One Moment Please, We'll Be Right Back, Please Stand By, Good Night. Under most plays a four-note chime everyone can hum. *Station. Stage: up to the first call; at the top the station no longer signs off. Risk: low. What fills the time between programs (a card, the crawl, the loop) is for the setting lane to settle in one place.*
 
-**6.2 The crates.** The bought-in shows have names: detective serials and three kinds of quiz show (colored categories, hidden letters, a ladder). Each crate holds a season in numbered slots, and reels are missing here and there. *Station. Risk: low. The first draft had the last reel always missing, so nobody had seen the ladder's bell rung. That was the unfinished farewell told a second time.*
+**6.2 The crates.** The bought-in shows are real programs the old station held in its library: a detective show from the 1980s, and three kinds of quiz show (colored categories, hidden letters, a ladder). Each crate holds a season in numbered slots. The tapes by and large still play, and one is missing here and there. *Station. Risk: low. The first draft had the last reel always missing, so nobody had seen the ladder's bell rung. That was the unfinished farewell told a second time.*
 
 **6.3 The weather loop.** Four lines in river order with Garnet Crossing set apart, and seven marks cut from white card: sun, cloud, rain, snow, fog, wind, and ice, a plain diamond. People read it like a clock. Because the loop would sooner repeat than show a blank, a diamond can stay up after the bend is dry. *Station. Risk: low.*
 
@@ -296,7 +301,7 @@ Main Street invented six town Circles and asked whether the setting really conta
 
 ## Open calls for John
 
-1. **Which building held the 1997 studio?** The bible says the old studio is out past the last houses, and also that a silver strip at the laundromat marks where the studio entrance used to be. It decides what can safely be said about the laundromat. Until it is answered, read Opal Rasmussen and Odell Varga, both placed at the laundromat in the cast, as provisional.
+1. **The 1997 studio.** Decided, 28 November: two sites (2.10). The street-door studio in Bellweather is gone and is part of the laundromat, so the laundromat can be described as an ordinary place, and Opal Rasmussen and Odell Varga are no longer provisional. Still open, and smaller: which site The Lantern Room was made in. The reunion is "back in the studio" and guests "drive out", which points to the big site. A children's show that read out local letters would also suit the room anyone could walk into. It decides where the painted window, the rug and the small chairs came from (6.15), and where Mara's letter sat.
 2. **How thin the valley is.** Decided, 28 November: grow and cut back. Module 7 adds twelve things that closed, and Modules 3, 4 and 6 now show much of what still runs as reduced. Nothing was deleted to get there: under the ruling that the bible should be as detailed as practicable, a thing that used to run is kept as detail of what it was.
 3. **Customs that echo the station.** Decided, 28 November: allowed. Entries 1.8, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11 and 6.12 are marked Echo with the desk each belongs to. The desk named on each is my reading and the setting lane should check it.
 4. **The kin ties between printed people** (5.3). Note that Bea and Etta as sisters joins two towns' local-desk stories in one family.
