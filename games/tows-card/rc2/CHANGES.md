@@ -111,7 +111,7 @@ The Lore Guide is 66 pages with these additions.
 
 ## RC2-10 Split the Lore Guide: setting bible plus card-game chapter (drafted, not adopted)
 
-John's decision (28 Nov): the product line is a grid. One axis is engine-only reference rules with no setting; the other is setting-only bibles (The One Who Stayed, Night Over Wernford, Alice). Each crossing is a game someone can download. So the Lore Guide becomes a setting bible that names no game, plus a chapter that belongs to the card game. The Lore Guide stays canon until the split lands. This entry is the map; no text has moved yet.
+John's decision (28 Nov): the product line is a grid. One axis is engine-only reference rules with no setting; the other is setting-only bibles (The One Who Stayed, the walled sibling setting, Alice). Each crossing is a game someone can download. So the Lore Guide becomes a setting bible that names no game, plus a chapter that belongs to the card game. The Lore Guide stays canon until the split lands. This entry is the map; no text has moved yet.
 
 **The bible is shared, not copied.** A first draft exists on the necro repository (branch `claude/project-thread-fpult3`, `rules/neutral/future/basin-bible.md`), taken from the Lore Guide section by section. It needs to be checked against this branch, because the Lore Guide here has changed since main: the register cleanup (RC2-03), "What the station promised" (RC2-01) and the Crew-win additions (RC2-09).
 
@@ -127,7 +127,7 @@ About a quarter of the guide (roughly 5,000 words) is card-game chapter. The res
 
 **Open points.** Where the one shared copy of the bible lives, since the two games are in different repositories. Whether the card game still ships one bound Lore Guide (bible plus chapter) or two files. Program numbers (P10, P28) appear in setting passages as shorthand and need plain names there.
 
-**Drafted 28 Nov, beside the Lore Guide.** John: go ahead, but do not break the card game until the split is ready. So the Lore Guide is unchanged and still builds. `rc2/tools/split_lore.py` reads it and writes two new files: `constructed-games/settings/bellweather-basin/setting-bible.md` (about 14,500 words, no game terms) and `edition/lore-guide/card-game-chapter.md` (about 5,800 words). Each rewrite in the script names the exact Lore Guide sentence it replaces, so if the Lore Guide changes the script stops and says where.
+**Drafted 28 Nov, beside the Lore Guide.** John: go ahead, but do not break the card game until the split is ready. So the Lore Guide is unchanged and still builds. `rc2/tools/split_lore.py` reads it and writes two new files: `settings/bellweather-basin/setting-bible.md` (about 14,500 words, no game terms) and `edition/lore-guide/card-game-chapter.md` (about 5,800 words). Each rewrite in the script names the exact Lore Guide sentence it replaces, so if the Lore Guide changes the script stops and says where.
 
 **What the rewrites do.** World scores became named stages (a novelty, a habit, the first call, indispensable, then the second arc as backdrop). "Crew win" and "World win" became "if the friends hold" and "if the station has the town". The friends' card ratings became plain descriptions. Player roles, what a point is, program cards, the Familiar mark, the three rules words for a bad night and the pointers to the Rulebook moved to the chapter, which opens with a table matching each stage to its World score. The bible gained a Tone section holding the parts of tone calibration that depend on no game.
 
