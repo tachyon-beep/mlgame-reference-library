@@ -136,9 +136,9 @@ BIBLE_EDITS = [
     ("American English, as a deliberate exception for this game.", "American English."),
     # --- world facts, not the card game's counts (review of 28 Nov) ---
     ("Three bigger productions sit to one side of the schedule from the start: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night.",
-     "The station is also saving a few bigger productions for the right night, the reunion and the farewell Jo never filmed among them. The friends can see what it is saving well before anyone knows which it will run, or when."),
+     "Three bigger productions are known to be waiting to one side of the schedule: the reunion, Jo's farewell and payday. Those are the three the friends can see. The other desks will have plans of their own that nobody has listed. The friends can see what the station is saving well before anyone knows which it will run, or when."),
     ("It clears a place in the schedule for one of the three it has been saving,", "It clears a place in the schedule for one of the productions it has been saving,"),
-    ("Then come the three opening programs: things that need doing,", "Then come its first small jobs: things that need doing,"),
+    ("Then come the three opening programs: things that need doing,", "Then come its first small jobs, three that anyone remembers. What the other desks were starting on that week, nobody recorded. They are things that need doing,"),
     ("Every later request it makes of her has the same catch in it.",
      "Every later request it makes of her has the same catch in it. The station needs a person to say yes to each thing it asks. It has never needed anyone to agree to being the one it asks."),
     ("The second is backdrop: what the first is the start of.",
@@ -234,7 +234,7 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 **How each side wins.** The Crew wins by reaching 10 first. In the bible's words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
 
-**Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. That there are exactly three finales and three openers, and that payday is one of the finales, are the card game's choices, not facts about the Basin.
+**Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
 
 **The Familiar mark.** The programs the station has promised to somebody carry the **Familiar** mark. The first time the Crew stops one, the World books a finale.
 
