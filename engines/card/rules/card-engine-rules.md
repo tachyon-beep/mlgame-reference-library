@@ -8,7 +8,13 @@ The engine's permanent name has not been chosen. Until it is, this document call
 
 ## 0. Authority and how to read these rules
 
-**AU-01 Authority.** These rules are the parent authority for the engine's mechanics. A game book may repeat any of them in its own words, and is encouraged to. Duplication is permitted, but authority is never in doubt: where a game's wording and these rules differ on a mechanic, these rules decide, and the game is corrected at its next revision. The game's setting bible is the parent authority for setting in the same way. A game book's own card data (its problems, decks and profiles) is authoritative for what each card says.
+**AU-01 Authority.** Duplication is permitted, but authority is never in doubt. For mechanics the order is:
+
+1. the **formal specification** of a serial, where one exists;
+2. **these rules**, at a stated serial;
+3. a **game book**, only for its own pairing of one engine serial and one setting (lore) serial, and only through those two parents.
+
+A game book may repeat these rules in its own words, and is encouraged to. It is never authoritative on its own: where its wording and these rules differ on a mechanic, these rules decide, and the book is corrected at its next revision. The setting bible, at its stated serial, is the parent for setting in the same way. Within its pairing, a game's card data (its problems, decks and profiles) is authoritative for what each card says. Serial 0001 has no formal specification yet, so these rules are its highest authority until one is written (SERIALS.md).
 
 **AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) lists the references. Each game keeps its own words for them in its conformance record.
 
