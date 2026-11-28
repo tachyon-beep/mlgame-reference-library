@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble the card game's companion volume: the Bellweather Basin setting bible
-with the card-game chapter bound in as chapter 8. There is one setting manuscript;
+with the card-game chapter bound in as chapter 9. There is one setting manuscript;
 this file only joins it to the chapter. Usage: bind.py OUT.md, then prep.py and md2book.py."""
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ bible = BIBLE.read_text()
 lines = []
 for line in CHAPTER.read_text().split("\n"):
     if line.startswith("# "):
-        line = "## 8. The card game"
+        line = "## 9. The card game"
     elif line.startswith("#"):
         line = "#" + line
     lines.append(line)

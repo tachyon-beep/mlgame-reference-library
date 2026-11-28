@@ -482,6 +482,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Lupe Morales | Morrow Flat | Post office window |
 | Noel Dunn | Morrow Flat | Runs the company buses |
 | Rudy Salazar | Morrow Flat | Delivers prescriptions |
+| Ines | Bellweather | The librarian at the Bellweather library |
 | Arthur | Not stated | Night worker; helped make a reel the Host keeps repeating |
 | Len | Not stated | Van driver on the pickup sheet |
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
@@ -536,14 +537,20 @@ A game set in the Basin can change scale, cast and subject. These it does not co
 
 ### Deliberately left open
 
-These are mysteries on purpose. Writers should keep them open rather than answer them.
+These are open hooks: things left unnamed or unanswered on purpose. They are not gaps waiting to be filled. Writers should keep them open rather than answer them. A game may settle an open number for itself, such as how many people live on its street, as long as it never claims that its answer is the whole Basin's.
 
 - How much of Jo, if anything, is in the Host. Its origin is set (the unread letter Mara left for Jo at the station), but it is not Jo. Jo is a real, living person who moved away to a new life and has never seen Mara's letter.
 - Whether anything sits at the Host's microphone, or the voice simply comes out of the set.
 - Whether a finished goodbye, with Mara in her seat, would let the Host stop. Nobody knows what happens if the running order ever gets an ending.
 - Where Mara's letter is now, whether Mara ever learns it went unread, and whether Jo ever hears of it.
 - What knocked on Heather's window.
-- Exact populations, and the present-day year.
+- Exact populations, distances, which town is largest now, and the present-day year.
+- The four unnamed figures: the woman at the TV shop, the woman in Morrow Flat and her brother in Alder Landing, the night driver and the mail carrier. They stay unnamed.
+- Who the colleague is whose voice reads the goodnight in Ines's scene.
+- What is in the room behind the laundromat's fire door.
+- Where the small chairs from *The Lantern Room* went.
+- The years between 1997 and now in which each thing closed. The order is set in chapter 8 and the dates are not.
+- What first took up the obligation in Mara's letter.
 
 ### Design notes
 
@@ -556,8 +563,215 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 - **What the station can't do.** It learns, remembers and gets better at arranging things. It never asks why it wants what it wants, and it can't tell what a call or a visit means to the people in it. Show that as things it misses, said in a kind voice. Don't write it cold or machine-like. Each desk sees a need and a way to meet it better, in its own terms, and nothing else. A desk never works against another desk's project, because to all of them it is the same work.
 - **No off switch.** The cable, the mast and the power can each be interrupted for an evening, and Channel 47 is on again the next night. Never write a breaker, a cut line or a locked door as a way to stop the station. When the picture does go to a slate, it is because the station asked somebody to do it.
 - **Town habits the station carries further.** A desk often takes up something the town already did and carries it further than the town would, and these echoes are welcome. Keep three limits. Never state the echo in the station's voice. Never write it so that the town is to blame for what the station does with it. Spread echoes across desks and towns, so that no town turns into an argument about one issue.
+- **The laundromat.** It is the one place in town where the station is close by, and it should stay small: a picture on the set, a card, a ring on the phone, and nothing more without somebody's yes. The people who work and wait there are ordinary. Never write them as witnesses, and never as clues to the letter or the room behind the door.
+- **Small things that don't add up.** The Basin is full of small private facts: a recording that is the third take, a light on late, a woman who can no longer follow the hymns and watches for the faces. None of them connects to another. A game must not assemble them into a mystery.
+- **Left out with care.** The pink sheet with the names torn off, a pickup announced with no name, a time left blank until the man had called. When a game wants something unfinished to mean something good, this is the pattern to reach for. A game built on completing sets should not make tidiness the point.
 - **Spelling and voice.** American English. The setting reads as a generic declined farming and mining basin, with no village vocabulary from elsewhere. Poverty is not used as menace.
 - **Names.** The station's community agents (the woman at the TV shop, the library volunteer, the church treasurer) are townspeople, not station staff. The Floor Manager, the Archivist, the announcer and the rest of the station's own staff are the reverse: they are the station and not people. They can talk, ask, remember and get things done by the station's means. Never give one a home, a past or a life outside the job, and never write one as the old employee returned.
+
+## 8. The Basin in detail
+
+**This chapter is the fine grain: streets, rooms, habits, things that closed and people to draw on.** No game needs all of it. It is here so that a game that needs a stop pole, a Tuesday or a name finds one waiting. Where a detail is only true at some point in the station's climb, the paragraph says which stage.
+
+### What the township left behind
+
+**Basin Township.** The four towns were once one township, Basin Township, and its council met in a room above the hall in Bellweather. It was wound up when the mine cut back. Its minute books went to the county records office. The cable company's own papers left with the sale and are not among them.
+
+**How people date things.** Older people date by township days, and the cable went in late in them. After that it is "before the cuts" and "after". Only people the friends' age say "the Jo years", and nobody else knows what they mean.
+
+**What nobody wound up.** A Water Board outlived the township because nobody moved to end it. It is one or two people and a file. There is also one typed page, the Winter Line agreement, which names a person in each of two towns to take turns on the winter phone line. Neither has any say over anything else.
+
+**The four colors.** The council kept its paperwork straight by color: yellow for Bellweather, red for Garnet Crossing, green for Alder Landing, copper orange for Morrow Flat. The colors are still on old route boards, hydrant caps and the dots on library spines.
+
+**Bus tokens.** The bus company sold fares as brass tokens stamped with a town's initial and never bought them back. They sit in jars on windowsills and count anything that needs counting: bingo squares, card stakes, parcels waiting at a counter. Most jars are heavy in the home town's token and short of the others.
+
+**The stop poles.** Every stop had a numbered steel pole, about forty in all. A few are gone, and people still name the missing ones and stand where they stood. Fewer than half still see a bus. Directions are given by pole. A new stop has no pole, which is one reason it has to be announced.
+
+**The hall.** The old hall closed in the sense that matters: it has no staff, no heat most nights and no regular bookings. It is not sealed. Whoever keeps the key will open it for one evening if asked. The urn, the long tables, the bingo cage, the lectern, the piano and about eighty folding chairs are still inside. They can be signed out on a typed sheet, and things drift: the last count of chairs came up short.
+
+**The Saturdays.** The township held a picnic late in June, and some years somebody tries to hold it again. Through the cold months there was a Saturday event most weeks, taking turns round the towns. Two or three survive: a chili feed, a tool swap, a breakfast when the river ice goes out. The rest lapsed when the Saturday bus went. By custom whoever did the work one year has it the next, so a revived Saturday often has two groups who each remember doing most of it.
+
+### Roads, rooms and keys
+
+**The roads.** The valley road follows the river from Morrow Flat through Bellweather to Alder Landing. The upper road climbs past the high bend to Garnet Crossing. A gravel haul road along the ridge joins Garnet Crossing to the mine, and it is the long way round. The road pinches at the high bend, at a swing gate at the foot of the upper road, at the Alder Landing bridge, on the dam road, at the mine gate when the shift changes, and below Morrow Flat where the river takes the shoulder most springs.
+
+**Ice season.** There is one salt truck and one salt shed, filled once in the fall. They are kept at the county road depot at the foot of the upper road, where a dispatcher takes the calls. The plowing order was set in township days and never reopened. Cal, Bea and Hector each hold a key to the swing gate, and only a key holder ever shuts it.
+
+**Two depots.** When people say "the depot" they mean one of two places, and the sentence usually tells you which. The road depot is the county's, by the swing gate. The bus depot is at Morrow Flat, where Noel runs the company buses.
+
+**Two clinics.** The mine's clinic at Morrow Flat has the Basin's one doctor and keeps day hours. The night clinic in Bellweather is a room with a nurse on call and a waiting room, opened by one volunteer with one set of keys.
+
+**Rooms with a set.** Some houses never had a cable tap. They watch at a neighbor's, or in a room that keeps a set: the diner, the laundromat, the fire hall, the co-op, the bunkhouse, the nursing home's day room and the little set by the library's returns tray.
+
+**The Bellweather block.** Main Street bends at the TV shop, so the shop's window can be read from any stoop on the middle block. The laundromat, the empty shoe shop and the diner are on the north side, with a gravel lane behind them. The library and its steps are on the south side, then an alley, then the corner of Canal Street, whose porches run down to the dam walk. Heather's bench is behind the TV shop.
+
+**Three rooms everyone knows.** The library has a front desk, the handover desk with its returns tray, a public terminal, the stacks, a workroom with the old tape deck, one heated room with a sign-in clipboard, and a cold room upstairs where the tape boxes are. The diner has stools, a window table, booths, and a back booth for anything that needs settling. The laundromat has washers, dryers, a folding table and a bench. Each has its regulars at fixed hours, and each has somebody who belongs to no group and would be missed within a day.
+
+**The other three towns on the ground.** Garnet Crossing is built round a gravel turnaround, and the high bend can't be seen from anywhere in town. Somebody has to drive down and look. Alder Landing's co-op is one long room, with a loading step out of earshot of the counter, and the low side of town is crossed on planks in a wet month. Morrow Flat is a single street. One end is gravel, with the church and the older houses. The other has a curb, the bunkhouse and the company rows. Which end you live at is the first thing you get asked.
+
+**Rooms that will seat a group.** There are not many: the library's heated room until eight, the diner's back booth if you order, a church basement, the fire hall bay, the co-op's back room with the stove, the bunkhouse dining room, and the old hall by arrangement. Each has an unpaid keeper who likes a day's notice.
+
+**Who can open what.** Most arrangements in the Basin come down to a key. The med cart is the shift lead's. The school is the custodian's. The fire shed key hangs on a nail any volunteer can find. The co-op's name drawer has no lock, and you lift the corner if you have been shown how. The station holds no keys.
+
+**Back steps.** In Alder Landing, help that is not to be talked about goes to the back steps after six. It is set down without a word and nobody is thanked for it in public.
+
+**Fifteen minutes.** Plenty of people over thirty-five once had a slot in the town studio: a recipe, the school band, a man explaining his bees, a candidate for council. Most never saw it played back. People remember who froze and who wouldn't stop.
+
+### The year, the week and the day
+
+**The year.** The salt goes in before the fall. Bus stops are set before school starts. The phone card is printed in October. At first frost the winter roster is signed. Deer season takes the volunteers away for a week. Then the spring runoff, and late in the summer the mine shuts for maintenance. Most of these are somebody's deadline, and between them things stay as they were decided.
+
+**The week.** Each weekday used to have a job, and about half still do. Tuesday is the repair club. The co-op's freight comes every second week now. The mine pays every second Friday, and the store cashes the checks. On Saturday the post office shuts at noon and there is no public bus. A part that misses the freight waits two weeks, and so does everyone waiting on it.
+
+**Dale's loop.** Dale drives the same round of the four towns each week and takes the upper road only when it is open. Each day's bundle is tied in that day's color of baling twine, so anyone can see how long a parcel has waited. He will carry anything one way. Getting it back is the sender's business, which is why half the borrowed things in the Basin are in the wrong town.
+
+**What still crosses between towns.** The day bus runs twice where it once ran six times. Besides that there are Dale, Rudy's prescription run, the mail and the company buses. Each town has a shelf where things wait to go along, tagged by hand and built for more than it holds now.
+
+**The day.** The mine, the warehouse and the nursing home keep three shift clocks that don't line up. At a change of shift a street is full for fifteen minutes, and then it is empty. The gaps between are when a ride is hardest to find, and people know who usually covers each one.
+
+**The money year.** The mine pays every second Friday, county checks come at the start of the month, and cattle money comes once in the fall. Between those the store keeps tabs in a notebook, and the things nobody is paid for run on jars and breakfasts.
+
+**The Wednesday supper.** One midweek supper used to go round the four towns. The round lapsed with the late bus. It is still held in Bellweather every week and in one other town when somebody feels up to it, and people who remember the round still call it "our Wednesday". It is not the same thing as Sam's church kitchen.
+
+### How neighbors organize
+
+**Circles.** A standing group of neighbors is called a circle. A circle has a place, a night, one thing it is known for, and somebody who keeps the list without being in charge. People are introduced by their circle before their job. A few people sit in a second circle in another town, and that is how most news travels. Most people could name eight circles, and half of those have thinned.
+
+**Some circles by name.** In Bellweather: the Warm Room, the library's volunteers, down to three; the Canal Street families; the Four-Forty, the warehouse's early shift; the Tuesday bench, which is the repair club and met in kitchens after the hall closed; the stools, the diner's last hour. In Garnet Crossing: the branches of Bea's phone tree, two of which have nobody at the head. In Alder Landing: the counter staff, the drivers, and the people who made the signs and the coffee, who are spoken of as a group and haven't met as one in years. In Morrow Flat: Darlene's breakfast regulars, and the ranch families on the store porch, fewer every fall.
+
+**How a circle fills and thins.** People join by marrying in, starting a shift, retiring or coming home for a parent, and they leave the same ways. Nobody is thrown out. *From the habit stage on:* a circle that gets listed in the TV shop window fills with people who saw the card, and by spring two of the old hands are sitting together at the end of the table.
+
+**The usual names.** Lay every roster in the Basin side by side and the same names come up. People say you shouldn't ask the same house twice before the season turns. In a hard month they ask anyway.
+
+**Who you ask.** A few questions come up in every household every month. Is the road open? Who is driving? Did my parcel come? Is school on? Who needs a meal? What is on this week? In each town people know who to ask for each.
+
+**The standing meetings.** There used to be more. Four are left, and two of those barely. At Roster Night, when Thursday has to be covered and a man isn't there, his name goes down in pencil. He is told that night and can rub it out. Mostly he lets it stand. At the co-op, a note left at the counter is read out, on the nights enough of the board turns up to meet. At the library they talk until nobody objects, which favors whoever can stay latest. The route breakfast has shrunk to one table: a stop stays on if a rider is there to ask for it.
+
+**Rounds.** A few people walk or drive the same round at the same hour, and a town tells the time by them. Someone reads the dam gauge in the morning. The mail comes. A box of books goes to the nursing home once a month. A man tries the doors of the empty shops at dusk because he promised the owners. In Garnet Crossing a woman walks a door round to the houses a phone can't be trusted to reach, and she has asked twice who will do it when she can't.
+
+**Two trees.** The fire-station phone tree and the newer school tree cut the same houses different ways. A household can get two correct answers that disagree within ten minutes.
+
+**Standing disagreements.** These have run for years, and both sides are right in each. Heat or hours at the library. The warehouse lights on Canal Street. Who has the missing chairs. Front seat or back for the night van. Whether to thank people out loud. The bus stop at the gravel end. One man's word about the bend, or word that everyone gets. Choir practice and the hymn hour wanting the same night. None has come to a vote, and people on opposite sides of one are usually on the same side of another.
+
+### More neighbors
+
+**Ines.** Ines is the librarian at the Bellweather library, and she is "the librarian" wherever a program at that library says so. On an ordinary day she is the person at the desk: she finds the box, threads the reel, lends the terminal and knows which room is warm. She has worked there since before the cuts. The Archive has a librarian of its own on the station's side, who is not Ines, and the library volunteer is someone else again.
+
+**Kin across towns.** Cal Tolliver in Garnet Crossing and Donna Tolliver in Morrow Flat are in-laws, with an empty house between them. Lupe Morales is Rudy Salazar's mother-in-law.
+
+**The day room.** Four residents of the nursing home settle what the day-room set shows and when it goes off: the township's last clerk, a mine hoist man who wants it off at nine, the last driver of the late bus, and the woman who ran the hall kitchen.
+
+**How the town knows the six.** Each of the friends is known singly, by a day job. Most people have met one or two of them and couldn't name all six.
+
+**Newcomers and returners.** *From the habit stage on.* A newcomer notices that directions are given by what used to be there, and that asking about the station gets a shrug and a true, dull answer: it's the local channel. Someone coming home notices that they still know the goodnight song, and that people assume they have heard about the reunion.
+
+**Neighbors who said yes.** The woman at the TV shop is the pattern, and she is not the only one. In each town a few people do one small thing when asked, each for a reason of their own. One keeps a set on to fill a slow hour. One reads the bulletin out where people are already standing. One copies the crawl to a corkboard, so the corkboard stays the place to look. Each was first asked by phone and could stop tomorrow. None of them knows about the others, and there is nothing at the middle joining them up.
+
+**The children who wrote in.** Hundreds of letters were read on *The Lantern Room* over six years. The six friends were among the children who wrote them. Many of the others still live in the Basin, and many left. The ones who left are being asked to the reunion by phone and on air, often through a mother or an aunt who says she will pass it on. Mara's card is the only one anybody knows of.
+
+### Things that come in kinds
+
+**The station's cards.** Channel 47 has a handful of hand-lettered cards, the ones it had in 1997: Sign-On, Tonight, Coming Up, One Moment Please, We'll Be Right Back, Please Stand By, Good Night. A four-note chime that everyone can hum plays under most of them. *At the top of the climb there is no Good Night, because the station no longer signs off.*
+
+**What fills the time between programs.** The bulletin board does: white capitals crawling up a blue screen. A card comes up for a few seconds at each join. The weather loop has its own slots through the evening, and it is what goes on if anything else would leave a blank.
+
+**The crates.** The bought-in shows are real programs from the old station's library: a detective show from the 1980s and three kinds of quiz, one with colored categories, one with hidden letters and one with a ladder. A crate holds a season in numbered slots. Most of the tapes still play, and here and there one is missing.
+
+**The weather loop.** It shows four lines in river order, with Garnet Crossing set apart, and seven marks cut from white card: sun, cloud, rain, snow, fog, wind and ice. Ice is a plain diamond. People read the loop like a clock. Because it would sooner repeat than go blank, a diamond can stay up after the bend is dry.
+
+**The crawl.** Thirty-two characters to a line, under a few old headings: RIDES, LOST AND FOUND, FOR SALE OR SWAP, NOTICES. The Basin has a crawl spelling of its own. *From the habit stage on,* a few people in Morrow Flat have started to be called by the version of their name that fits a line.
+
+**The pledge board.** The co-op's board is its old feed-price board: columns of slats with a lamp beside each. Pledges come in four kinds and four colors: money, rides, hours and goods. A slat goes up when a pledge is called in, and its lamp is lit when the pledge is made good. On the co-op's own board a slat carried the kind and the amount, and the names stayed in the drawer. *From the habit stage on,* Channel 47 reads the board top to bottom every night of the drive, lit and unlit alike, and the names are on it.
+
+**Triplicate.** The co-op's carbon ledger was a book in three copies. The white sheet had everything and stayed in the drawer. The yellow went home with whoever did the favor. The pink had the names torn off and was pinned up, so a volunteer could see what was needed without seeing who needed it.
+
+**The mail shelf.** The post office pigeonholes are labeled by road and not by family, because roads don't move away.
+
+**The card by the phone.** Every October the school and the fire auxiliary print a card of numbers, a different color each year, and the old ones stay pinned up underneath. What people add in pen is the real record. *From the habit stage on,* more kitchens have "47" written at the top. It is not on the printed card.
+
+**A set in the front room.** Sets sit in front rooms, so from the street you can tell a set is on, though not who is in the room. *As a novelty* that is a dozen houses. When one man's set was in the shop for a week, three neighbors knocked to see if he was all right, and one brought a spare.
+
+**Local games.** There is a bingo night in a church basement, monthly now where it was weekly, with a dozen players, bus tokens for markers and a caller whose names for the numbers are the Basin's own. Morrow Flat has two card games. Shift is fast, played in partners at the bunkhouse. Fence is slow, played in farm kitchens, and hardly anyone under sixty was taught it. Which one you learned says which end of the street you are from.
+
+**Taped over.** Blank tapes cost money, so the Basin taped over. A cassette that began as a council meeting got a birthday on it, then a ball game, then twenty minutes of Jo, and each old title is struck through once on the spine. *From the habit stage on,* people send tapes out to the studio with a neighbor. One comes back the same way with a clean label listing everything on it, and a line left for a name.
+
+**The feed calendar.** The co-op gave out a wall calendar with twelve pen drawings of the Basin and twelve sayings. The last one was printed the year the co-op was cut back. People left it up because they liked the pictures, and later because taking it down seemed like saying something.
+
+**The Lantern Room, most weeks.** The show ran the same few segments: lighting the lantern, the letter box, an answer to last week's question with the name of whoever knew it, and a story on the rug.
+
+**What became of the set.** The painted window is over Heather's bench. The rug went back to the library and is under the children's table.
+
+**Three tellings of 1997.** Bellweather remembers the weekend the set came down. Garnet Crossing remembers the week before the fire on the hill. Morrow Flat hardly remembers it at all: that was the year the contractor came.
+
+### What closed, and what is left standing
+
+**The order things went.** The cable sale and the station went first, in 1997, and the contractor came to the mine that same year. Then the mine cut back and the township was wound up. Then the hall. Then the co-op was cut back, and the library lost hours and rooms with it. Then the late bus, and after it the Saturday bus. All of that happened between 1997 and now, and the years in between are not fixed.
+
+**After the late bus.** People still say "after the late bus" to mean a little past ten at night. The last stop on its route kept its pole. Otis Ferris drove it. He lives at the nursing home now and can recite the stops in order.
+
+**The map on the wall.** The laminated map and its grease pencil still hang by the radiator at the Garnet Crossing fire station. Nobody has marked it since the school tree started, and nobody has taken it down. The last marks are several winters old, and a few of the houses marked are empty.
+
+**The pumps.** Garnet Crossing's shop used to sell fuel. The pumps are capped, and the canopy light still comes on at dusk on a timer nobody has reset.
+
+**The scale.** The grain side of the Alder Landing co-op closed when the co-op was cut back. The truck scale is still set in the yard, the scale house is locked, and drivers still slow down crossing it.
+
+**The landing.** Nothing has been landed at Alder Landing in a working lifetime. What is left is a boat ramp that one man keeps, and a row of iron rings in the bank that children are told not to swing on.
+
+**The second whistle.** The mine blew a whistle at each change of shift. The contractor kept the first and dropped the second. The older houses in Morrow Flat still eat supper by the one that no longer blows.
+
+**The other Sunday.** Morrow Flat and Alder Landing share a minister, who preaches in each on alternate Sundays. On the other Sunday each church is opened, warmed and sat in by whoever comes, and somebody reads.
+
+**The paper.** The Basin's weekly paper still comes out, thinner than it was, and a man still sells its ads. It gave up its street boxes. The one outside the Bellweather diner still stands, and people leave things in it for each other: a returned dish, a set of keys, a seed catalog.
+
+**The pay phones.** The phone company took the pay phones out one at a time. The shelf and the hood are still on the wall outside the diner and at the Morrow Flat store, and people still stand under them to wait for a ride.
+
+**The bakery.** Bellweather's bakery closed, and the day-old bread round to the nursing home and the bunkhouse ended with it. The store's bread comes on the freight. The woman who walked the round still walks it some mornings.
+
+**The dances.** The hall held a dance on the last Saturday of the month. The piano is still there and hasn't been tuned since. Bernadette Pellegrino, who ran the hall kitchen, can tell you who met whom at one.
+
+### A roster to draw from
+
+These people are available to any game. None of them is anybody's secret, and none of them knows anything about the station that the rest of the town doesn't. A name moves into the chapters above when a game uses it.
+
+| Name | Where | Who they are |
+| --- | --- | --- |
+| Opal Rasmussen | Bellweather | About 71. Worked the cable company counter for years before the sale. Folds at the laundromat now |
+| Curtis Vance | Bellweather | 44. Owns the diner and would like to close at midnight |
+| Russ Hobbs | Bellweather | 58. Warehouse shift lead. Lives on Canal Street under his own loading lights |
+| Jesse Larkin | Bellweather | 10. Wants a dog. Has a library book two years overdue |
+| Win Oakes | Bellweather | Has the key to the library's heated room |
+| Ada Pruitt | Bellweather | Three households eat on her Canal Street porch on Sundays |
+| Wes Webb | Bellweather | Keeps the early shift's swap sheet |
+| Odell Varga | Bellweather | Does one load at the laundromat on Thursday evenings and stays three hours |
+| Hazel Pike | Bellweather | Reads the dam gauge |
+| Abel Strand | Bellweather | Tries the doors of the empty shops at dusk |
+| Mrs. Eads | Bellweather | Walks her dog past everything |
+| Lorraine Beck | Bellweather | Works the diner's late shift |
+| Wanda Jarvi | Garnet Crossing | 63. School secretary. Runs the school tree |
+| Earl Sorensen | Garnet Crossing | 77. Lives at the far side of the turnaround, with a light on late because he worked nights for thirty years |
+| Tomas Quintero | Garnet Crossing | 31. Fire lieutenant. Works days in Bellweather |
+| Nell Curnow | Garnet Crossing | 84. Was snowed in the bad winter and would rather not be asked about it |
+| Joyce Maddox | Garnet Crossing | 49. Keeps the shop with the capped pumps |
+| Signe Aho | Garnet Crossing | Walks the door round |
+| Irene Harju | Alder Landing | 74. Her late husband led the Thursday hymn hour |
+| Hank Ostrander | Alder Landing | 52. Chairs the co-op board. Hasn't worked out how to thank Gloria |
+| Yolanda Delgado | Alder Landing | 38. Takes the feed orders |
+| Clyde Boyle | Alder Landing | 66. Keeps the boat ramp. Remembers one winter of rides differently from the ledger |
+| Tracy Novak | Alder Landing | 24. Back from the city with a two-year-old |
+| Rev. Louise Whitcomb | Morrow Flat and Alder Landing | 60. Preaches in both towns |
+| Frank Bozic | Morrow Flat | 69. Retired miner. Worked a shift with Nadia's grandfather |
+| June Yoder | Morrow Flat | 55. Keeps the store and its corkboard |
+| Marcus Teague | Morrow Flat | 40. The contractor's man. Wrote the bus sheet. Lives at the motel by the week |
+| Dr. Anjali Rao | Morrow Flat | 46. The doctor at the mine's clinic. Has stayed on past her contract |
+| Dot Friesen | Morrow Flat | Has called the bingo for thirty years |
+| Mabel Stroud | The nursing home | 91. The township's last clerk |
+| Alvin Penhale | The nursing home | 88. Ran the mine hoist |
+| Otis Ferris | The nursing home | 79. Drove the late bus |
+| Bernadette Pellegrino | The nursing home | 83. Ran the hall kitchen |
+| Dwight Lundgren | Not stated | 27. Wrote in to the show as a child |
+| Stacy Mercer | The city | 24. Wrote in to the show as a child |
+| Luis Castellanos | Not stated | 21. Wrote in to the show as a child |
+| Angela Voss | Garnet Crossing | 26. Wrote in to the show as a child. Teaches at the school |
 
 ### Credits
 
