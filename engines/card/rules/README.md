@@ -6,6 +6,7 @@ The neutral rules of the shared card engine, with no setting. This is document 1
 |---|---|
 | [card-engine-rules.md](card-engine-rules.md) | The rules. Parent authority for the engine's mechanics |
 | [FLOW-BACK.md](FLOW-BACK.md) | Changes older games must adopt, gaps filled, calls awaiting confirmation |
+| [SERIALS.md](SERIALS.md) | Serial register: each tracked version and the rulesets that conform to it |
 
 **Authority.** Duplication is permitted, but authority is never in doubt. A game book may restate these rules in its own words. Where it differs from them on a mechanic, these rules decide. The setting bible is the parent authority for setting in the same way.
 

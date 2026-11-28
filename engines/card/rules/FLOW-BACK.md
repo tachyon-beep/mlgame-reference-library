@@ -1,6 +1,6 @@
 # Changes that flow back to other games
 
-*Companion to [card-engine-rules.md](card-engine-rules.md) · draft 1, 28 November 2026*
+*Companion to [card-engine-rules.md](card-engine-rules.md) · for serial 0001, 28 November 2026*
 
 The neutral card engine rules formalise the current game's closed card rules (The One Who Stayed RC2). The engine's earlier game was written before several of those rules changed, and it was used only as a secondary reference. Where the two differ, the current game's rule is the engine rule, and the earlier game adopts it at its next revision. This file lists those changes by mechanic, plus the points where the neutral text had to fill a gap or make a call.
 
@@ -11,7 +11,7 @@ Under the authority rule (card-engine-rules.md, AU-01), nothing here waits for a
 | # | Mechanic | Engine rule now | Earlier game had | Rule |
 |---|---|---|---|---|
 | A1 | Member effort | Printed effort 3. Refresh raises available effort to 3; a Fatigued member gains none | Effort 2; a Fatigued member was raised to 1 | RF-02 |
-| A2 | Fatigue duration | One marker, removed at the next refresh after effort is restored | Two ages of Fatigue ("new" and "old"), old cleared at the end of settlement | RF-02, PC-09b |
+| A2 | Fatigue duration | One marker, removed at the next refresh after effort is restored | Two ages of Fatigue ("new" and "old"), old cleared at the end of settlement | RF-02, PC-10 |
 | A3 | Effort recovery during the operation | No operation action restores effort | A sixth operation action restored 1 effort to a party member | OP-02 |
 | A4 | Rest | Restores 1 effort, up to 3. (It needs no Fatigue clause, because Fatigue never survives into the preparation phase) | Also removed Fatigue; cap 2 | PP-11 |
 | A5 | Second resource and boost | One resource (Supplies) and one boost (push). The keyed capability (CH-11) records an event the cards can watch | A second, capped resource, a preparation action to make it, a second boost spending it, and a casting event tied to one capability | CH-08, CH-11 |
@@ -40,8 +40,13 @@ The current game's rulebook is compressed and leaves these points implicit. The 
 | PP-18 | Recruit never places into the reserve |
 | PK-08 | A Unique piece cannot be deployed, relocated or recovered into a zone while another of that name is in play |
 | DR-03 | A Plan moved by recovery has not been "prepared there" for cards that reward preparation at a place |
-| PC-21 | A summoned power's earlier events at its old problem do not follow it |
+| PE-12 | A summoned power's earlier events at its old problem do not follow it |
 | CH-13 | Concession points are permanent, and the sixth-tick concession cases |
+| AU-06 | Where a card and these rules conflict, the card wins for that card only (needed for cards that override a core rule) |
+| PC-11 | Targets are rechecked at resolution; a lost target spends the effect with no new choice or refund; the meaning of "here". (Restates the current game's lookup chapter) |
+| FN-03 | When the backstop books a finale, the unbooked ones leave, as when the trigger books one |
+| ST-01 step 3 | A concluding problem's tokens are set aside with it for step 5 (the current game removes it at step 3 and pays at step 5 without saying where the tokens wait) |
+| Minor clarifiers | No mulligan (SU-08); replacing a token power with its card readies nothing (PP-08); no core rule removes a tool, returns a discard or grants an action (PP-20); a face-down power is revealed before its intervention is paid (CH-03); Stun matching counts pending modifiers (CH-10); prepayment strengthens nothing unless a card says so (PK-03); duplicate keywords never add (PK-10); every card's own points are outside the income cap (ST-03; the current game names only one such card). None changes a result in the current game |
 
 ## C. Calls made in this draft (John to confirm or change)
 
@@ -55,8 +60,15 @@ The current game's rulebook is compressed and leaves these points implicit. The 
 | C6 | The engine's numbers (board of five, six ticks, three responses, four actions, effort 3, Supplies 3 and cap 12, hand seven, victory at 10 or after cycle 10, income cap 4, three prepared Plans, party of one to three, two carried items, four holdings and three waiting helpers at the base, zone room, intel cap 2, opening deal and queue of 13) are engine rules, not game data | They are identical in both games today. A game that wants a different number is proposing an engine change |
 | C7 | New engine references added in Appendix A (`SEAT_SOLVER`, `SEAT_SETTER`, `PROBLEM`, `PHASE_REFRESH` and the other phases, `TICK`, `MEMBER`, `BASE`, `RESERVE`, `INTEL`, `SCOUT`, `KEYED`, `PLAN_IMMEDIATE`, `PROLOGUE`, `RELOCATE`, `BUMP`, `NARROWED`) | The shared engine-terms table has none for these. It should gain them and point to the neutral rules as the authority. That file is outside this folder, so it is left for the owner of the current game's books |
 | C8 | The finale's trigger and its cycles (3 and 5) are engine rules, not game data | John made the finale core (28 Nov). The shared engine-terms table had listed them as per-game data; fixing them keeps the rule one rule. A game still chooses its finale cards and which problems carry the mark |
+| C9 | No Reply window in the preparation phase, so a Reply that answers scouting works only during the operation | The current game opens Reply windows only for operation actions; one card answers "Look In for Notes" without naming a phase. Its book should say the same |
+| C10 | Key events belong to a seat. Step 6 records a Solver key event, only from committed members and carried items; a Keyed Plan's event belongs to whoever invoked it; a Drive names whose events it watches | The current game's step 6 records a "crew transmission", and its Drives say "Crew transmits", while some Setter Plans also transmit. Read this way, a Setter's own transmitting Plan does not fire a Drive that watches the Solver |
+| C11 | A carried helper is a carried item but not a tool; cards that mean both name both | The current game's cards always name both. Draft 1 had said a helper counts as a tool for every rule, which had no source |
+
+Draft 1 also named the current game inside the rules (its term column, its numbers in section 16, a simulation note). Those are gone from serial 0001; the term mapping and data now live in the game's conformance record, `games/tows-card/ENGINE-CONFORMANCE.md`. C6's list of engine numbers now includes the move price of 2 for any power (PP-15).
 
 ## D. Open questions
 
 1. Specialists in the current game intervene only on stage challenges. The earlier game let a specialist follow whatever window it printed, which could include anchors. The engine text follows the current game (CH-03). Confirm.
 2. The finale's open playtest points (difficulty at I, whether a finale entering at cycle 5 should enter at II, and the option in which a Setter bump of a marked problem also books) stay open. Difficulty is card data. The other two would change FN-02 or FN-05 for every game.
+3. Demobilize: the current game's Contain clearly works on the reserve; it is not clear whether Stand Down does. The rules now follow the literal text (it does not, PP-17). Removing a reserve power would free its Unique name, so this matters.
+4. Confirm C10, in particular that a Setter's own transmitting Plan should not fire a "Solver transmits" Drive.

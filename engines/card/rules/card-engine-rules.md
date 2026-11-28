@@ -1,6 +1,6 @@
 # Card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · draft 1, 28 November 2026*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · 28 November 2026*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -10,9 +10,9 @@ The engine's permanent name has not been chosen. Until it is, this document call
 
 **AU-01 Authority.** These rules are the parent authority for the engine's mechanics. A game book may repeat any of them in its own words, and is encouraged to. Duplication is permitted, but authority is never in doubt: where a game's wording and these rules differ on a mechanic, these rules decide, and the game is corrected at its next revision. The game's setting bible is the parent authority for setting in the same way. A game book's own card data (its problems, decks and profiles) is authoritative for what each card says.
 
-**AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) maps every reference to the words used by The One Who Stayed, the engine's most current game.
+**AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) lists the references. Each game keeps its own words for them in its conformance record.
 
-**AU-03 Where this text came from.** This draft formalises the closed card rules of The One Who Stayed RC2 (rc2 branch, 28 November 2026), its rulings and its card reference. An earlier game on the engine served as a secondary reference for structure the first game leaves implicit. Where the two disagreed, the current game's rule is used here, and the difference is recorded in [FLOW-BACK.md](FLOW-BACK.md) as a change the earlier game must adopt. No game's text was copied; every rule is stated afresh.
+**AU-03 Serials and conformance.** Each tracked version of these rules has a serial number, listed with its source and date in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md).
 
 **AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 lists everything a game must supply.
 
@@ -60,7 +60,7 @@ Members who visit a problem during the operation (the **party**) and the items t
 |---|---|---|
 | Member | Starts in play at the base. Has printed effort and capabilities. Can lead, assist and spend effort. No anchor | None |
 | Power (`POWER`) | Optional: a game may make one member its lead figure; it is still a member | A card or token in a zone's one power slot. Strain, one local intervention per operation, one compulsory Drive, an anchor |
-| Specialist | None in the current game | A token assigned to a zone or the reserve. A printed intervention and usually an anchor. No effort, capabilities, Strain or Drive |
+| Specialist | None | A token assigned to a zone or the reserve. A printed intervention and usually an anchor. No effort, capabilities, Strain or Drive |
 | Helper | A token made at a Solver holding. Waits at the base, can be carried, contributes one capability | A token made at a Setter holding or by an arrival, bound to its problem. Raises one clause |
 
 Only figures with printed effort can gain or spend effort, lead, assist or join a party. A missing value (effort, Strain, anchor, capability) is absent, not zero, and sharing a figure type does not supply it.
@@ -77,13 +77,13 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-02 Tier.** Each problem is **minor** or **major**. Tier controls opening-deal eligibility (SU-02) and nothing else unless a card names it.
 
-**PR-03 The track.** A problem has positions I, II, III and so on to its printed **final position** (III or IV in the current game). It has one **panel** per position. Only the current position's panel applies. Panels never stack, and moving a problem never replays a panel's effect. A later panel need not be harder.
+**PR-03 The track.** A problem has positions I, II, III and so on to its printed **final position**. It has one **panel** per position. Only the current position's panel applies. Panels never stack, and moving a problem never replays a panel's effect. A later panel need not be harder.
 
 **PR-04 Stages and routes.** Each panel gives three **stages**, always worked in order: **Approach**, then **Undertaking**, then **Securing**. Each stage normally prints two **routes**, A and B. A finale prints one route per stage. A route is a list of one to three **clauses**, each a capability at a level from 1 to 3 (section 3).
 
 **PR-05 Route labels.** A game may print a few words beside each route to say what that route is in the story. The words belong to the route letter and do not change as the position changes. They change no requirement.
 
-**PR-06 Narrowing.** Each problem prints the position from which it is **narrowed** ("tight") and marks one route per stage as that stage's **hard route**. At and beyond that position, only the hard route of each stage may be declared, unless a seal decides otherwise (PP-12). Before it, both routes are open. A route already declared for an attempt stays declared if it closes during the attempt; its requirements are always read from the current panel.
+**PR-06 Narrowing.** Each problem prints the position from which it is **narrowed** ("tight") and marks one route per stage as that stage's **hard route**. At and beyond that position, only the hard route of each stage may be declared, unless a seal decides otherwise (PP-19). Before it, both routes are open. A route already declared for an attempt stays declared if it closes during the attempt; its requirements are always read from the current panel.
 
 **PR-07 Awards.** Each problem prints a **Secure award** (points to the Solver for a clean finish, 0–3) and a **conclusion award** (points to the Setter when it concludes, 0–3).
 
@@ -111,7 +111,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **RQ-03 Modifiers.** An **add** may raise an existing clause or create a missing one, within RQ-02. A **raise** needs an existing clause. Any increase must actually change the requirement: a modifier that would create a fourth clause, or raise a clause already at 3, is illegal and cannot be chosen. A card may instead **replace** a clause, **exchange** two clauses' levels, or lower one while raising another; it says how it rereads (RQ-05).
 
-**RQ-04 What the levels mean.** Level 1 is met by any one ordinary source. Level 2 is a member's speciality at its best unaided. Level 3 needs a member plus something: a push (CH-08), a second source on the same clause, or a stronger item. The current game prints member capabilities at 1 and 2.
+**RQ-04 What the levels mean.** Level 1 is met by any one ordinary source. Level 2 is a member's speciality at its best unaided. Level 3 needs a member plus something: a push (CH-08), a second source on the same clause, or a stronger item.
 
 **RQ-05 Rereading changed requirements.** When a panel changes during an attempt, keep the declared route and all named targets and capabilities. Read the route afresh from the new panel. Apply each surviving modifier once to those fresh printed values, rechecking its named clauses and conditions against them. If they no longer qualify, that modifier does nothing on this read; it keeps its costs and use marks, gives no new choice and no refund. Never apply a modifier to its own earlier result. Never reallocate frozen sources. An instant Supply gain or loss already resolved neither reverses nor repeats.
 
@@ -148,7 +148,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 1. **Advance** every surviving problem one position, stopping at its final position.
 2. **The finale** enters or is booked if this cycle requires it (FN-04, FN-05).
 3. **Refill** toward five live problems while the queue lasts. For each empty place, the Setter takes either of the first two problems in the queue, or the only one left. It may keep choosing the second. Choose the whole refill before resolving anything. A new problem enters at I, at the right-hand end, and does not advance this cycle.
-4. **Arrivals.** Resolve the arrivals of every problem that advanced or entered, in creation order (PC-20).
+4. **Arrivals.** Resolve the arrivals of every problem that advanced or entered, in creation order (PE-11).
 5. **Recovery**, if due (DR-03).
 
 **RF-02 Resets.** In every refresh phase, including the first:
@@ -193,17 +193,17 @@ Setter actions:
 
 **PP-14 Introduce.** Pay 1 Supply. Take one of the first two problems in the queue (the queue must not be empty) and bring it in at I. Resolve its arrivals at once. The board may briefly hold more than five. A finale is never in the queue and cannot be introduced.
 
-**PP-15 Relocate.** Pay a power's or specialist's printed move price to transfer it from a live zone or the reserve to another live zone with room. It keeps face, Strain, marks and attachments. Earlier events are not replayed. Setter helpers are bound and cannot relocate.
+**PP-15 Relocate.** Pay the move price (2 for any power; a specialist's is printed) to transfer it from a live zone or the reserve to another live zone with room. It keeps face, Strain, marks and attachments. Earlier events are not replayed. Setter helpers are bound and cannot relocate.
 
 **PP-16 Contain.** Pay 1 Supply. Reduce one power's positive Strain by up to 2, even in the reserve. A power below 3 is unbroken again; its use and Drive marks are not reset. Containing does not reveal it.
 
-**PP-17 Demobilize (`DEMOBILIZE`).** Pay 1 Supply. Remove one of your powers at Strain 0, even in the reserve. A face-down power is revealed as it goes.
+**PP-17 Demobilize (`DEMOBILIZE`).** Pay 1 Supply. Remove one of your powers at Strain 0. A face-down power is revealed as it goes.
 
 **PP-18 Recruit (`RECRUIT`).** Pay 2 Supplies to create any specialist profile at a live problem whose zone holds a Setter holding and has a free support place. Choose the profile now. It enters face up and unused. Never into the reserve.
 
 **PP-19 Seal.** No Supply cost. Choose one live problem, one stage and one route, A or B, of that stage. The stage's other route must be open at the current position. At most one seal per stage. From now on the sealed route is closed at every position and the other route stays open at every position, even when narrowed. Each seal adds 1 point to the Solver's Secure award for that problem; seals add nothing to a Salvage or to Setter awards. Seals survive every movement and break and leave with the problem. Sealing is not an invocation and fires no Drive. A stage with only one route cannot be sealed.
 
-**PP-20 Nothing else moves.** Apart from Relocate, summoning (PC-21), recovery and printed effects, powers and specialists do not move. No core rule removes a tool, returns a discarded Plan to hand or grants an extra action.
+**PP-20 Nothing else moves.** Apart from Relocate, summoning (PE-12), recovery and printed effects, powers and specialists do not move. No core rule removes a tool, returns a discarded Plan to hand or grants an extra action.
 
 ### Commitment
 
@@ -255,7 +255,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
 3. **Departures and awards.**
    - A Secured target: record its Secure award plus 1 per seal, and the Solver gains its Secure reward (section 8). It departs (DR-01) with the Secure cleanup.
    - A Salvaged target records nothing and departs. Its conceded points were recorded at the time.
-   - Each concluding problem is due the point tokens still on it; step 5 pays them. It departs.
+   - Each concluding problem is due the point tokens still on it: set them aside with it for step 5, which pays them. It departs.
    - After all these departures, the Setter gains any concluding problems' Setter rewards (even where step 5 will leave their points partly or wholly unpaid), in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
 4. **Hold.** For each remaining live problem at or past its hold mark that still has its hold token, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
 5. **Pay income.** Pay conclusions first, oldest first, then holds, oldest first, to a combined cap of **4** points per settlement. A conclusion can be paid in part; tokens the cap leaves unpaid return to the supply when the problem departs. A hold token left unpaid by the cap stays on its problem and remains eligible later. The cap does not limit Secure awards, concessions, overrun or card points.
@@ -287,7 +287,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
 3. **Solver Reply (optional).** The Solver may invoke one eligible Reply (CH-04), even if the Setter passed. Check its legality and price, then pay and reveal it together; record the invocation, the Solver reveal and any key event, and resolve Drives; then resolve the Reply. There is no further response and no reply to a Reply.
 4. **Apply effects.** Apply the pending effects that survived: modifiers (within RQ-02 and RQ-03), restrictions, suppression targets and Stuns already named. A surviving **Prevent** (`PREVENT`) releases the leader's reserved effort and ends the attempt here: no allocation, no concession, no key event from allocation.
 5. **Allocate and pay together.** Choose and pay the whole package at once (CH-05 to CH-08) and freeze it. Move each allocated carried item from ready to used for this operation, even if the check fails or its contribution is suppressed. Then resolve commitment Drives. A surviving **Negate** (`NEGATE`) ends the attempt here: costs stand, and there is no key event from allocation and no concession.
-6. **Key event.** If any committed member or carried item supplied the keyed capability, record one key event, even if that contribution is suppressed (CH-11). Resolve Drives before applying any effect that acts on keyed contributions at this step.
+6. **Key event.** If any committed member or carried item supplied the keyed capability, record one Solver key event, even if that contribution is suppressed (CH-11). Resolve Drives before applying any effect that acts on keyed contributions at this step.
 7. **Check.** Read the current requirements (RQ-05) against the frozen sources. Suppressed contributions count zero. Apply any effect that makes a clause count as met, using the capability fixed at allocation. Then:
    - **Every clause met:** the stage clears (or, for an anchor, the power breaks in place at Strain 3 or the specialist is removed).
    - **Gaps remain on a stage:** the Solver either fails the attempt and stays on the stage, or **concedes** every gap: record 1 Setter point per missing clause, and the stage clears. Conceding once marks the operation **Salvaging**; clearing Securing while Salvaging is a Salvage.
@@ -333,7 +333,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 **CH-10 Stun.** A legal target is a committed member who is not the leader and has available effort, or an unused carried item, offering a positive capability that matches the route (counting pending modifiers). Name it at invocation. A stunned member cannot lead, contribute, spend effort or use an ability, but stays in the party and can receive effort. A stunned item cannot contribute or use its ability and stays carried. Stun ends only at the next refresh. It removes no effort, gives no Fatigue and reverses nothing.
 
-**CH-11 The keyed capability.** The game names one capability as **keyed**. Supplying it in an allocation records one key event at step 6, even if suppressed. A Plan printed **Keyed** records a key event when invoked, including when cancelled, and does not record a second one from its own contribution. A key event gives no bonus of its own; it exists so that Drives and cards can watch for it.
+**CH-11 The keyed capability.** The game names one capability as **keyed**. At step 6 of an attempt, if a committed member or carried item supplied it, record one **Solver key event**; a contribution Reply supplying it records none at that step. A Plan printed **Keyed** records a key event for the seat that invoked it, when invoked and even if cancelled, and does not record a second one from its own contribution. A key event gives no bonus of its own; it exists so that Drives and cards can watch for it. A Drive or card that watches for key events names the seat whose events it watches.
 
 **CH-12 Clean.** Clean means no clause was conceded. A clean attempt may use Replies, pushes, satisfaction effects and Fatigue. A clean attempt does not undo an earlier concession: a Salvaging operation stays Salvaging.
 
@@ -365,43 +365,45 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **PC-09 Persistence of a specialist's effect.** Once a specialist's modifier has resolved on an attempt, removing or moving the specialist does not undo it for that attempt.
 
-**PC-09b Fatigue.** A member has at most one Fatigue marker. Fatigue prevents pushing and stops the next refresh from restoring that member's effort; it never removes effort the member already has. All Fatigue is removed in the refresh phase, after effort is restored (RF-02). Fatigue is gained by a push, Withdraw and overrun, and by card effects.
+**PC-10 Fatigue.** A member has at most one Fatigue marker. Fatigue prevents pushing and stops the next refresh from restoring that member's effort; it never removes effort the member already has. All Fatigue is removed in the refresh phase, after effort is restored (RF-02). Fatigue is gained by a push, Withdraw and overrun, and by card effects.
+
+**PC-11 Targets and "here".** Choose every target and capability an effect needs when it is invoked or played, and check that each is legal then. A target must still qualify when the effect resolves unless the effect says otherwise; an effect whose target no longer qualifies does nothing to it, gives no new choice and refunds nothing, and the attempt or invocation stays spent. "Here" means a stationed piece's current problem; for a Plan played from hand during the operation it means the target. A named member or item stays the named target even if the Solver then allocates a different source.
 
 ## 8. Pieces
 
 ### Powers
 
-**PC-10 Powers.** A Setter power sits in a zone's one power slot. It has Strain 0–3, one local intervention per operation (CH-03), one Drive (PC-07) and an anchor. Every power is **Unique** (PK-08). A power may be a deck card or a token named by an arrival.
+**PE-01 Powers.** A Setter power sits in a zone's one power slot. It has Strain 0–3, one local intervention per operation (CH-03), one Drive (PC-07) and an anchor. Every power is **Unique** (PK-08). A power may be a deck card or a token named by an arrival.
 
 ### Specialists
 
-**PC-11 Specialists.** A Setter specialist is a token made by a free placement, Recruit or an arrival. It is assigned to a zone or the reserve, intervenes once per operation at its own problem for its printed price, and has a printed move price. If it prints an anchor (every current specialist does), a clean anchor removes the specialist and discards its attachments; the problem does not move. Disperse also removes one.
+**PE-02 Specialists.** A Setter specialist is a token made by a free placement, Recruit or an arrival. It is assigned to a zone or the reserve, intervenes once per operation at its own problem for its printed price, and has a printed move price. If it prints an anchor (every current specialist does), a clean anchor removes the specialist and discards its attachments; the problem does not move. Disperse also removes one.
 
 ### Helpers and holdings
 
-**PC-12 Holdings.** A holding is a permanent that lets its controller hire a named helper (PP-09). It needs no slot of its own beyond the zone's one holding place or the base's four. A holding may be **temporary** (brought by an arrival; it stops existing when its problem departs) or **permanent** (a reward or a card's effect).
+**PE-03 Holdings.** A holding is a permanent that lets its controller hire a named helper (PP-09). It needs no slot of its own beyond the zone's one holding place or the base's four. A holding may be **temporary** (brought by an arrival; it stops existing when its problem departs) or **permanent** (a reward or a card's effect).
 
-**PC-13 Faction holdings.** The game lists one base holding per faction. An arrival that names "a faction helper" makes that faction's base helper, using the base holding's profile, even if no holding is present.
+**PE-04 Faction holdings.** The game lists one base holding per faction. An arrival that names "a faction helper" makes that faction's base helper, using the base holding's profile, even if no holding is present.
 
-**PC-14 Setter helpers.** A Setter helper has no effort or capabilities. Once per operation at its own problem it may intervene (CH-03). Its profile may narrow the clauses it can raise, or print Cheap, potent or fleeting. It is **bound** to the problem where it was made: it cannot relocate, and it stops existing when that problem departs. It enters face up.
+**PE-05 Setter helpers.** A Setter helper has no effort or capabilities. Once per operation at its own problem it may intervene (CH-03). Its profile may narrow the clauses it can raise, or print Cheap, potent or fleeting. It is **bound** to the problem where it was made: it cannot relocate, and it stops existing when that problem departs. It enters face up.
 
-**PC-15 Solver helpers.** A Solver helper waits at the base (at most three). At commitment it may be carried in place of a tool, within the two-item limit. At allocation it may be the external source, contributing one capability from its profile. It has no effort or anchor, cannot lead or assist, cannot be pushed and contributes at most once per operation. It counts as a carried tool for every rule except that an overrun removes it, and otherwise it returns to the base.
+**PE-06 Solver helpers.** A Solver helper waits at the base (at most three). At commitment it may be carried in place of a tool, within the two-item limit. At allocation it may be the external source, contributing one capability from its profile. It has no effort or anchor, cannot lead or assist, cannot be pushed and contributes at most once per operation. A carried helper is a **carried item** but not a tool: a card that affects both says so (for example "tools and carried helpers"). An overrun removes it; otherwise it returns to the base.
 
-**PC-16 Gaining a Solver holding.** A reward or card may grant a named holding at the base. If the base already has four, the Solver may discard one to make room; otherwise the new one is lost. Gaining a holding makes no helper. A card that offers a choice of holdings grants only one of them.
+**PE-07 Gaining a Solver holding.** A reward or card may grant a named holding at the base. If the base already has four, the Solver may discard one to make room; otherwise the new one is lost. Gaining a holding makes no helper. A card that offers a choice of holdings grants only one of them.
 
-**PC-17 Gaining a Setter holding.** A card may install a named permanent Setter holding in a live zone with an empty holding slot. It cannot replace a holding or go straight to the reserve.
+**PE-08 Gaining a Setter holding.** A card may install a named permanent Setter holding in a live zone with an empty holding slot. It cannot replace a holding or go straight to the reserve.
 
 ### Tools and attachments
 
-**PC-18 Tools.** A deployed tool stays at the base. Up to two carried items go with the party. A carried unused tool may fill the external slot, contributing one printed capability; it is then used for the operation. A tool's passive effect works while deployed, carried or not.
+**PE-09 Tools.** A deployed tool stays at the base. Up to two carried items go with the party. A carried unused tool may fill the external slot, contributing one printed capability; it is then used for the operation. A tool's passive effect works while deployed, carried or not.
 
-**PC-19 Attachments.** An attachment enters face up on one legal host, checked on entry, and follows that host. It uses no slot; several may share a host. It keeps its own owner. It is inactive in the reserve. If its host leaves play, discard the attachment. An attachment on a member returns home with that member. Removing an attachment leaves its host in place. Secure cleanup: DR-01.
+**PE-10 Attachments.** An attachment enters face up on one legal host, checked on entry, and follows that host. It uses no slot; several may share a host. It keeps its own owner. It is inactive in the reserve. If its host leaves play, discard the attachment. An attachment on a member returns home with that member. Removing an attachment leaves its host in place. Secure cleanup: DR-01.
 
 ### Arrivals and summoning
 
-**PC-20 When arrivals happen.** An arrival happens each time a problem reaches its position by moving forward, including entering play at a later position (it then resolves every arrival from I up to its start, in track order). Moving back brings nothing; the arrival comes again on the next forward crossing. A problem that stays at its final position at refresh gets nothing. In the refresh phase, all arrivals wait until the whole refill is chosen and then resolve in creation order. Outside the refresh phase, a problem's arrivals resolve immediately when it enters or moves forward.
+**PE-11 When arrivals happen.** An arrival happens each time a problem reaches its position by moving forward, including entering play at a later position (it then resolves every arrival from I up to its start, in track order). Moving back brings nothing; the arrival comes again on the next forward crossing. A problem that stays at its final position at refresh gets nothing. In the refresh phase, all arrivals wait until the whole refill is chosen and then resolve in creation order. Outside the refresh phase, a problem's arrivals resolve immediately when it enters or moves forward.
 
-**PC-21 What arrives.** A named holding (temporary unless stated), a named specialist (face up, unused), a faction helper (PC-13, face up, bound) or a named power (face up, Strain 0). Skip any arrival without room. A named power already in play anywhere, including the reserve, is **summoned** instead of created: it moves into this zone's empty power slot at once, revealed, keeping all its state and attachments; its "here" now means this problem, and later events at its old problem cannot fire its Drive. If the slot is full, it stays where it is. If several simultaneous refresh arrivals name the same power, the first in creation order summons it and the rest do nothing.
+**PE-12 What arrives.** A named holding (temporary unless stated), a named specialist (face up, unused), a faction helper (PE-04, face up, bound) or a named power (face up, Strain 0). Skip any arrival without room. A named power already in play anywhere, including the reserve, is **summoned** instead of created: it moves into this zone's empty power slot at once, revealed, keeping all its state and attachments; its "here" now means this problem, and later events at its old problem cannot fire its Drive. If the slot is full, it stays where it is. If several simultaneous refresh arrivals name the same power, the first in creation order summons it and the rest do nothing.
 
 ## 9. Hidden information and scouting
 
@@ -447,7 +449,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **MV-03 How a problem moves.** Only by the refresh advance, Steer, a power's break, or a printed effect. A move is legal only if the position changes. Reaching a position scores nothing by itself.
 
-**MV-04 No forced advance (`NO_FORCED_ADVANCE`).** No Setter effect moves a problem forward unless the Solver chooses it. A Setter card may offer the Solver a bargain that includes an advance; the Solver decides. (In a toy simulation of the current game, one free forced advance was worth about 6 points of win rate, and a repeatable group advance pushed one seat to about 90% wins.)
+**MV-04 No forced advance (`NO_FORCED_ADVANCE`).** No Setter effect moves a problem forward unless the Solver chooses it. A Setter card may offer the Solver a bargain that includes an advance; the Solver decides.
 
 ## 12. Departures and recovery
 
@@ -467,17 +469,17 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 2. Each seat secretly chooses a live problem for each of its unbound Plans, or leaves them unbound.
 3. Both reveal the destinations together, without revealing unknown identities. Plans already placed stay put. Recovery is no longer due.
 
-A Plan moved by recovery counts as prepared at its new problem for invocation, but has not been prepared there for any card that rewards preparation there.
+A Plan moved by recovery counts as prepared at its new problem for invocation, and invoking it there is still invoking it from preparation. It has not been prepared there for any card that rewards preparation at that particular problem.
 
 ## 13. The finale (`FINALE`)
 
-The finale is a core rule: every game on the engine has one. A game supplies only its finale problems (at least two, so that booking is a choice; the current game has three) and the signature marks on its other problems (PR-14). The trigger and the two cycles below are engine rules.
+The finale is a core rule: every game on the engine has one. A game supplies only its finale problems (at least two, so that booking is a choice) and the signature marks on its other problems (PR-14). The trigger and the two cycles below are engine rules.
 
 **FN-01 Setup.** The game's finale problems sit face up in the finale row from setup. They are never in the queue, the shuffle or the set-aside problems. A finale is a problem like any other on the board, except as stated here.
 
 **FN-02 The trigger.** The first time the Solver Secures or Salvages a problem that prints the signature tag mark (PR-14), at any position. Only the Solver can trigger it.
 
-**FN-03 Booking.** When the trigger first happens, at settlement step 3, the Setter books one finale of its choice. The others leave the game. A finale never books another, and a problem that is bumped or concludes books nothing.
+**FN-03 Booking.** When the trigger first happens, at settlement step 3, the Setter books one finale of its choice. Whenever a finale is booked, by the trigger or by the backstop (FN-05), the others leave the game. A finale never books another, and a problem that is bumped or concludes books nothing.
 
 **FN-04 Entry.** From the refresh of cycle 3, a booked finale takes the first empty place at refill, before the Setter chooses anything from the queue.
 
@@ -489,7 +491,7 @@ The finale is a core rule: every game on the engine has one. A game supplies onl
 
 An optional short opening that teaches the operation before the first cycle. A game either supplies the data below or states that it has none. Prologue rounds are not cycles; cycle 1 begins afterwards.
 
-**PL-01 Data.** The game supplies a small set of **opener** problems (the current game: three), each with an arrival at I, an outcome text, a text for when another opener was finished instead, a **head start** (a Solver bonus) and a **residue** (a Setter bonus). The current game's residue is one free faction helper.
+**PL-01 Data.** The game supplies a small set of **opener** problems, each with an arrival at I, an outcome text, a text for when another opener was finished instead, and a **head start** (a Solver bonus). The **residue** (the Setter's bonus) is one free faction helper (PL-04).
 
 **PL-02 Setup.** Put every opener face up at I with its arrival. The Setter places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The Setter takes 3 prologue Supplies. The Solver takes none. Every member starts at the base with 0 effort. No queue, decks or powers yet.
 
@@ -500,7 +502,7 @@ An optional short opening that teaches the operation before the first cycle. A g
 - **Operation.** Six ticks; the Solver may only Challenge or Withdraw. Openers are never narrowed. The Setter may intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. No scouting, no anchors.
 - **No points.** A concession makes the job Salvaging and records nothing. An overrun fatigues the party and records nothing.
 
-**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup (section 4). Then apply the result: add the head start to the Solver's starting position, or place the residue at one of the five opening problems within its room, under the ordinary helper rules.
+**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup (section 4). Then apply the result: add the head start to the Solver's starting position, or let the Setter place the residue: that problem's own faction helper, at one of the five opening problems, within its room, under the ordinary helper rules.
 
 ## 15. Variants
 
@@ -510,73 +512,77 @@ An optional short opening that teaches the operation before the first cycle. A g
 
 A game built on these rules must supply, as data:
 
-| Item | Current game |
-|---|---|
-| Names for every term it uses (Appendix A) | The One Who Stayed terms |
-| Six capability names, and which one is keyed | Six capabilities; one is keyed |
-| The faction list and one base holding and helper per faction | Eight factions |
-| The problem pool: tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels | 30 problems (27 in the shuffle, 3 finales) |
-| The members and their capabilities | Six members, effort 3, two capabilities each |
-| Two 40-card decks | 40 and 40 |
-| Specialist, helper, holding and token power profiles | 16 specialists, 28 holdings |
-| The seed power | One |
-| The Solver's starting holding | One |
-| The signature tag word, and which problems carry its mark | One word; eight marked problems in the shuffle |
-| Finale problems (section 13), at least two | Three finales |
-| Prologue data (section 14), or "none" | Three openers |
+- its words for every engine reference it uses, in a conformance record (AU-03)
+- Six capability names, and which one is keyed
+- the faction list and one base holding and helper per faction
+- the problem pool: tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels
+- the members and their capabilities (printed effort 3 each)
+- Two 40-card decks
+- specialist, helper, holding and token power profiles
+- the seed power
+- the Solver's starting holding
+- the signature tag word, and which problems carry its mark
+- finale problems (section 13), at least two
+- prologue data (section 14), or "none"
 
 A game must not change the numbers in sections 1 to 13. A lesson that would change one is an engine change: it must hold for every game on the engine and is made here first.
 
 ## Appendix A. Engine references
 
-The current game's words for each engine term. Other games keep their own column in the project's shared engine-terms table.
+The stable references for these rules. A game's conformance record (AU-03) gives its own word for each; the project's shared engine-terms table collects them.
 
-| Engine reference | These rules | The One Who Stayed |
-|---|---|---|
-| `SEAT_SOLVER` | Solver | Crew |
-| `SEAT_SETTER` | Setter | World |
-| `PROBLEM` | problem | program |
-| `QUEUE` | queue | Listings |
-| `PHASE_REFRESH` | Refresh | Dawn |
-| `PHASE_PREPARATION` | Preparation | Day |
-| `PHASE_COMMITMENT` | Commitment | Dusk |
-| `PHASE_OPERATION` | Operation | Night |
-| `PHASE_AFTERMATH` | Settlement | Sign-Off |
-| `PLAN_IMMEDIATE` | immediate Plan | Day Plan |
-| `TICK` | tick | cue |
-| `MEMBER` | member | friend |
-| `BASE` | base | home |
-| `RESERVE` | reserve | standby |
-| `INTEL` | intel | Notes |
-| `SCOUT` | Scout | Look In |
-| `CHALLENGE` | Challenge | Take |
-| `SUPPRESS` | suppress | Talk over (Talked over) |
-| `DISPERSE` | Disperse | Clear Out |
-| `CONCLUDE` | conclude | Airs (airing) |
-| `HOLD` | hold | Ratings |
-| `ADVANCE` | Advance | Advance |
-| `REWIND` | Rewind | Rewind |
-| `NO_FORCED_ADVANCE` | MV-04 | Rulebook, Advance and Rewind |
-| `HOME` | Home | Home |
-| `RERUN` | Rerun | Rerun |
-| `SIGNATURE_TAG` | signature tag | Familiar |
-| `KEYED` | keyed capability, key event, Keyed Plan | Signal, transmission, Broadcast |
-| `FINALE` | finale | Finale |
-| `PROLOGUE` | prologue, opener, head start, residue | Before the Schedule, opener, Head start, residue |
-| `STUN` | Stun | Called Away |
-| `NEGATE` | Negate | Cut Off |
-| `PREVENT` | Prevent | Prevent |
-| `POTENT` | potent | Insistent |
-| `FLEETING` | fleeting | Once Only |
-| `HIRE` | Hire | Ask |
-| `RECRUIT` | Recruit | Call In |
-| `POWER` | power | Fixture |
-| `DEMOBILIZE` | Demobilize | Stand Down |
-| `RELOCATE` | Relocate | Reroute |
-| `BUMP` | bump | bump |
-| `NARROWED` | narrowed | tight |
+| Engine reference | Term in these rules |
+|---|---|
+| `SEAT_SOLVER` | Solver |
+| `SEAT_SETTER` | Setter |
+| `PROBLEM` | problem |
+| `QUEUE` | queue |
+| `PHASE_REFRESH` | Refresh |
+| `PHASE_PREPARATION` | Preparation |
+| `PHASE_COMMITMENT` | Commitment |
+| `PHASE_OPERATION` | Operation |
+| `PHASE_AFTERMATH` | Settlement |
+| `PLAN_IMMEDIATE` | immediate Plan |
+| `TICK` | tick |
+| `MEMBER` | member |
+| `BASE` | base |
+| `RESERVE` | reserve |
+| `INTEL` | intel |
+| `SCOUT` | Scout |
+| `CHALLENGE` | Challenge |
+| `SUPPRESS` | suppress |
+| `DISPERSE` | Disperse |
+| `CONCLUDE` | conclude |
+| `HOLD` | hold |
+| `ADVANCE` | Advance |
+| `REWIND` | Rewind |
+| `NO_FORCED_ADVANCE` | MV-04 |
+| `HOME` | Home |
+| `RERUN` | Rerun |
+| `SIGNATURE_TAG` | signature tag |
+| `KEYED` | keyed capability, key event, Keyed Plan |
+| `FINALE` | finale |
+| `PROLOGUE` | prologue, opener, head start, residue |
+| `STUN` | Stun |
+| `NEGATE` | Negate |
+| `PREVENT` | Prevent |
+| `POTENT` | potent |
+| `FLEETING` | fleeting |
+| `HIRE` | Hire |
+| `RECRUIT` | Recruit |
+| `POWER` | power |
+| `DEMOBILIZE` | Demobilize |
+| `RELOCATE` | Relocate |
+| `BUMP` | bump |
+| `NARROWED` | narrowed |
+| `SEED_POWER` | seed power |
+| `POWER_SLOT` | power slot |
+| `ACTION_GAIN` | Gain or draw |
+| `REPLY_SATISFACTION` | satisfaction Reply |
+| `FINALE_ROW` | finale row |
+| `FRESH` | unfatigued |
 
-Words both games already share (Approach, Undertaking, Securing, Secure, Salvage, Seal, Steer, Introduce, Contain, Prepare, Reclaim, Deploy, Rest, Withdraw, anchor, Drive, Strain, Supplies, effort, Fatigue, Plan, Reply, intervention, response, route, clause, capability, push, specialist, helper, holding, attachment, tool, recovery, due) are used here unchanged.
+Words the engine's games already share are used here unchanged, with no separate reference: Approach, Undertaking, Securing, Secure, Salvage, Salvaging, Seal, Steer, Introduce, Contain, Prepare, Reclaim, Deploy, Rest, Withdraw, overrun, anchor, Drive, Strain, Supplies, effort, Fatigue, Plan, Reply, intervention, response, route, clause, capability, push, specialist, helper, holding, attachment, tool, recovery, due, unbound, bound, temporary, Cheap, Costly, Unique, Barred, minor and major.
 
 ---
 
