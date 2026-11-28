@@ -6,13 +6,15 @@
 
 The Basin was written for one game, a card game about evenings at a station, so it is rich in programs and thin in everything else a game might need: streets, standing groups, routes, calendars, things that come in sets. This proposal adds content so the same world can feed tactical, strategy, puzzle and story games.
 
-Every addition is a fact about the world. None is a rule, and none assumes who the players are or that there are two sides. The base text is the setting bible on the card game's `rc2` branch (`constructed-games/settings/bellweather-basin/setting-bible.md`, at ce95db4).
+Every addition is a fact about the world. None is a rule, and none assumes who the players are or that there are two sides. The base text is the setting bible on the card game's `rc2` branch (`constructed-games/settings/bellweather-basin/setting-bible.md`, read at ce95db4 and checked against 806b779).
 
 **How it was made.** Four drafters each read the full bible and the invariants below, and each proposed additions for one kind of game: tactical and spatial, strategy and logistics, abstract and puzzle, narrative and social. That gave 78 proposals. They are sorted here into six modules, with duplicates merged, clashes between drafters settled, and some declined. The drafters' full text is kept in `/mnt/project-files/necro-themes/expansion-working/` as raw material for final wording. It contains clashes this document resolves, so this document wins where they differ.
 
 ## The lore invariants
 
 These are what the Basin stops working without. No addition may change or contradict one. A game need not use every one, but may not contradict any.
+
+The bible now carries its own list, "What every game keeps" (twelve items, rc2 at 806b779), and that list is the authority for games. The list below was written before it and is the stricter working list used to judge additions: it holds everything on the bible's list, plus limits that matter when adding to the world and not only when playing in it (items 1, 3, 7, 8, 9, 11, 13 and 14).
 
 1. **It came back by itself.** Channel 47 closed in 1997 and never reopened. No owner, lease, payroll, licence, sponsor or management. Nobody is employed there.
 2. **The letter.** Mara's letter asking Jo never to leave sat unread on a desk. Jo is alive, moved away, never worked for the station and has never seen it. Mara believes Jo read it and did not answer. Mara has said no to the reunion.
@@ -28,6 +30,8 @@ These are what the Basin stops working without. No addition may change or contra
 12. **Tone.** Warm, ordinary, quietly uncanny. Harm is small, mundane and lasting, and often it is the choice never offered. Heavy beats are rare and the weight is spread across ages and kinds of people.
 13. **Printed facts stand.** Named people and places stay as printed.
 14. **No fixed sides.** Neighbors can pull against each other with the station as the thing that benefits.
+15. **It accepts the word no.** It never shouts, threatens or punishes. What changes as it climbs is what it does next.
+16. **A person's answer belongs to that person,** however the evening comes out.
 
 ## How to read the entries
 
