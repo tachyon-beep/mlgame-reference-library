@@ -194,4 +194,5 @@ John's direction: three primary documents. Neutral rules, one setting bible, and
 - **Print.** `Bellweather-Basin-Setting-Bible.pdf` (55 pages) is the setting book. `TOWS-Lore-Guide.pdf` keeps its file name for the pipeline and is now the bible with the card-game chapter bound in (70 pages).
 - **Build.** The Rulebook build read the Lore Guide manuscript for its word list; it now reads the bible and the chapter. The Rulebook is still 103 pages.
 - **Outside this repository.** The skirmish game's short primer (`basin-bible.md` on the necro branch) is the remaining duplicate and is with its owner to redirect.
-- **Open with John.** Where the card-game chapter prints (bound behind the setting as now, or inside the game book), and the Lore Guide's new name.
+- **Where the chapter prints** (John chose, 28 Nov). The game ships a companion volume assembled at release from the bible plus the card-game chapter (`edition/lore-guide/tools/bind.py`). The Rulebook is untouched, the game keeps its full setting, and there is one setting manuscript. The bible itself stays game-agnostic.
+- **Open with John.** The companion volume's name, now that "Lore Guide" is retired.
