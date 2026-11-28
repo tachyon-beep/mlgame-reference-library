@@ -165,3 +165,4 @@ John's clarification, written fresh into the Lore Guide's "What the station is" 
 - **The list is not closed.** If the Basin came to need something new, the station would grow a desk for it. The three local desks were already an instance of this.
 - **Why the desks get along.** Each desk knows only that something is needed and could be supplied better, in the terms of its own job. To all of them it is the same work, so no desk works against another's project. Added to the writer note "What the station can't do".
 - **Unchanged.** What first took the obligation up stays unexplained in print. Each desk keeps its "left undone in 1997" line as its seed.
+- **Each desk stands where a person once did more than their job** (John, same day). The pre-1997 floor manager's weekly ring-around had knock-on effects in all four towns that stopped when they left; Booking fills that place. Written as the worked example, with one sentence extending it to the other desks.

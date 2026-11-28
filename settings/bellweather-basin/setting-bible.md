@@ -80,6 +80,8 @@
 | **The Call-In Line** | The phones, ringing in an empty building | Every call answered | The phone | Keeps the line open after you say goodbye |
 | **Engineering** | The feed, cut to static before its goodnight | The signal never drops | Any screen that is on | Never signs off |
 
+**Each desk stands where a person once did more than their job.** Take the floor manager Channel 47 had before 1997. The job was a week on the phone, lining up guests from four towns. What it did for the Basin was more than the job. The choir had a date to rehearse for. The repair club picked up members after every spot. Each town heard what the other three were up to, because somebody rang around every week and asked. When the floor manager left, all of that stopped at once, and it was years before anyone could have said what was missing. Booking stands in that place now, and its Floor Manager makes the calls. The same goes for whoever kept the tapes, picked up the phones and watched the feed. The town never listed what those people did for it, and the station supplies it without knowing what it was for.
+
 **Each desk at its best and its worst.**
 
 - **The Host** remembers a child's evening with real tenderness. The reunion is its own project: everyone back where they belong. It could thank Mara on air in the same breath as giving someone else a longed-for goodbye, making her “no” hard to say.
