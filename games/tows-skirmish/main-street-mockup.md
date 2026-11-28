@@ -1,4 +1,4 @@
-# Main Street: a TOWS skin for the skirmish engine
+# Main Street: the Basin setting on the Skirmish engine
 
 **Design mock-up, third pass · 28 November 2026 · working title.** A playable sketch of the setting of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming, meaning and presentation layer over the Skirmish text edition.
 

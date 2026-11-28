@@ -27,6 +27,8 @@ The purpose is to keep the conditions that produce discoveries, not to freeze th
 | **Setting** | History, people, places, tone | Its lore invariants: the short list of facts the world stops working without | The setting bible, which carries no rules, terms or scores |
 | **Game** | One engine met with one setting, plus the game's own authored data | Its term table, its data and the slice of the setting it uses | A game chapter, kept beside the engine, linking to the bible |
 
+**The word is "setting".** Not "theme" or "skin", which suggest a coat of paint over a game. The work has shown a setting is not that: it changes what a game is about. Older notes that say "theme" mean setting.
+
 ### Why the boundaries are this rigid
 
 There are two reasons, and the second is the less obvious one.
