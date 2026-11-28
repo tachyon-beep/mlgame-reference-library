@@ -1,0 +1,61 @@
+# Changes that flow back to other games
+
+*Companion to [card-engine-rules.md](card-engine-rules.md) · draft 1, 28 November 2026*
+
+The neutral card engine rules formalise the current game's closed card rules (The One Who Stayed RC2). The engine's earlier game was written before several of those rules changed, and it was used only as a secondary reference. Where the two differ, the current game's rule is the engine rule, and the earlier game adopts it at its next revision. This file lists those changes by mechanic, plus the points where the neutral text had to fill a gap or make a call.
+
+Under the authority rule (card-engine-rules.md, AU-01), nothing here waits for a game to be updated: the engine rules already decide. This list is the work each game owes to catch up.
+
+## A. Changes every older game adopts
+
+| # | Mechanic | Engine rule now | Earlier game had | Rule |
+|---|---|---|---|---|
+| A1 | Member effort | Printed effort 3. Refresh raises available effort to 3; a Fatigued member gains none | Effort 2; a Fatigued member was raised to 1 | RF-02 |
+| A2 | Fatigue duration | One marker, removed at the next refresh after effort is restored | Two ages of Fatigue ("new" and "old"), old cleared at the end of settlement | RF-02, PC-09b |
+| A3 | Effort recovery during the operation | No operation action restores effort | A sixth operation action restored 1 effort to a party member | OP-02 |
+| A4 | Rest | Restores 1 effort, up to 3. (It needs no Fatigue clause, because Fatigue never survives into the preparation phase) | Also removed Fatigue; cap 2 | PP-11 |
+| A5 | Second resource and boost | One resource (Supplies) and one boost (push). The keyed capability (CH-11) records an event the cards can watch | A second, capped resource, a preparation action to make it, a second boost spending it, and a casting event tied to one capability | CH-08, CH-11 |
+| A6 | Hidden pieces | Only Setter powers may enter face down. Specialists (free placements and Recruit) and helpers always enter face up | Specialists and helpers could also enter face down | HI-01, HI-02, PP-18, SU-06 |
+| A7 | Hold income | Printed hold mark per problem, paid by moving a marked point token (an engine-level restatement of "award less one") | Hold defaulted to the position before final | PR-08 |
+| A8 | Signature tag | A header mark "tag from position", in force at and past that position; the finale trigger reads the printed mark at any position | A word the current panel gave the problem | PR-14 |
+| A9 | Finale module | Defined in the engine. A game supplies finale data or declares none | Not defined in the rules (listed as unused in the shared engine-terms table) | Section 13 |
+| A10 | Prologue module | Defined in the engine as optional. A game supplies opener data or declares none | Not present | Section 14 |
+| A11 | Route labels | A game may print a short label beside each route; it changes no requirement | Not present | PR-05 |
+| A12 | Recording points | Points go on the track the moment they arise; victory is checked only at settlement step 7. The result is identical to recording them and awarding all together at step 7 | Recorded, then awarded together | ST-02 |
+
+A1 to A5 change play. A6 changes what scouting can find. A7, A8 and A12 are the same result stated a different way and need only rewording, except that A8 changes which problems carry the tag if the earlier game's panel word comes and goes along a track. A9 to A11 cost nothing: declare "none" or leave the labels out.
+
+**A5 is the largest change.** It removes a whole resource, an action and a boost from the earlier game. If John wants that game to keep them, they cannot stay as a private game rule (the engine forbids games changing sections 1 to 12). They would have to come back into the engine as an optional module that every game can declare unused, the way the finale did. That is John's call.
+
+## B. Gaps filled from the secondary reference
+
+The current game's rulebook is compressed and leaves these points implicit. The neutral text states them, taking the earlier game's fuller treatment where it agrees with everything the current game says. None changes a result in the current game's printed rules or rulings. Each is a candidate for the current game's next book revision, so its text says the same thing.
+
+| Rule | What is now stated |
+|---|---|
+| OB-08 | Owner and controller, and that targeting changes neither |
+| OB-09 | The full list of public and private information |
+| OB-05 | Cards and tokens follow the same rules; a token stops existing when it leaves play |
+| PP-05 | A Solver Plan prepared at one problem can be invoked only there |
+| PP-18 | Recruit never places into the reserve |
+| PK-08 | A Unique piece cannot be deployed, relocated or recovered into a zone while another of that name is in play |
+| DR-03 | A Plan moved by recovery has not been "prepared there" for cards that reward preparation at a place |
+| PC-21 | A summoned power's earlier events at its old problem do not follow it |
+| CH-13 | Concession points are permanent, and the sixth-tick concession cases |
+
+## C. Calls made in this draft (John to confirm or change)
+
+| # | Call | Why |
+|---|---|---|
+| C1 | Seats are **Solver** and **Setter** | The shared engine-terms table says "defending seat" for the crew side, but the base reference spec in the same library folder uses "defender" for the other role. Solver and Setter avoid the clash and carry no setting |
+| C2 | Phases are **Refresh, Preparation, Commitment, Operation, Settlement**; the six operation actions are **ticks** | Both games name phases after times of day, which assumes a setting. Settlement keeps the existing reference `PHASE_AFTERMATH` |
+| C3 | Words both games already share (Approach, Secure, Seal, Steer, Supplies, Drive, Strain and so on) stay unchanged | They are already engine words in practice; renaming them would only add a mapping |
+| C4 | **Prologue** becomes an optional engine module (`PROLOGUE`) | It is a rules procedure, not setting, and other games may want one. No rule of the current game changes |
+| C5 | A problem with a hold mark must have a conclusion award of at least 1 | The token model (PR-08) needs a token to mark. Every current problem already satisfies this ("Ratings: none" is on the 0-point problem) |
+| C6 | The engine's numbers (board of five, six ticks, three responses, four actions, effort 3, Supplies 3 and cap 12, hand seven, victory at 10 or after cycle 10, income cap 4, three prepared Plans, party of one to three, two carried items, four holdings and three waiting helpers at the base, zone room, intel cap 2, opening deal and queue of 13) are engine rules, not game data | They are identical in both games today. A game that wants a different number is proposing an engine change |
+| C7 | New engine references added in Appendix A (`SEAT_SOLVER`, `SEAT_SETTER`, `PROBLEM`, `PHASE_REFRESH` and the other phases, `TICK`, `MEMBER`, `BASE`, `RESERVE`, `INTEL`, `SCOUT`, `KEYED`, `PLAN_IMMEDIATE`, `PROLOGUE`, `RELOCATE`, `BUMP`, `NARROWED`) | The shared engine-terms table has none for these. It should gain them and point to the neutral rules as the authority. That file is outside this folder, so it is left for the owner of the current game's books |
+
+## D. Open questions
+
+1. Specialists in the current game intervene only on stage challenges. The earlier game let a specialist follow whatever window it printed, which could include anchors. The engine text follows the current game (CH-03). Confirm.
+2. The finale's open playtest points (difficulty at I, whether a finale entering at the last refresh should enter at II, the bump option) stay open. They are game data, not engine rules, except the bump option, which would change FN-06 if adopted.
