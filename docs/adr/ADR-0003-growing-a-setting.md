@@ -53,7 +53,7 @@ Filling gaps ahead of need is worth doing for its own sake. Each gap filled make
 
 An addition does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
-One more check applies to a setting whose parts each carry a theme, as the Basin's towns do. Additions must not pile onto a part's theme until that part reads as an argument about one issue. A town is a place where many things are true, and its printed question is one of them. The reviewer counts, per town or per faction, how many additions bear on its theme, and flags any part where most of them do.
+One more check applies to a setting whose parts each carry a theme, as the Basin's towns do. Additions must not pile onto a part's theme until that part reads as an argument about one issue. A town is a place where many things are true, and its printed question is one of them. The reviewer counts, per town or per faction, how many additions bear on its theme, and flags any part where most of them do. The test is how a player meets it: a game may hold a coherent position overall, but a player who sees a particular town come up should never think "that one again" for any reason except that it is hard to play.
 
 ### The steps
 
