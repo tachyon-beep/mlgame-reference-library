@@ -17,9 +17,9 @@ Main Street shares a setting with the TOWS card game and nothing else. It propos
 
 ## Where this sits in the world
 
-**Scale.** The card game works at the level of the station's schedule. Main Street is the same weeks seen from the street: what the Lore Guide calls the station's evenings "from the other side of the set, the next morning, in the places people still meet". Its register is the Lore Guide's six small scenes. "Did you see our boy?" is a Main Street moment.
+**Scale.** The card game works at the level of the station's schedule. Main Street is the same weeks seen from the street: what the setting bible calls the station's evenings "from the other side of the set, the next morning, in the places people still meet". Its register is the Lore Guide's six small scenes. "Did you see our boy?" is a Main Street moment.
 
-**The four rules of the world, and how this game keeps them.** The bible gives the station four rules. Main Street never breaks one.
+**Four of the world's invariants, and how this game keeps them.** These are the four the game leans on hardest. The full list is checked under *Checked against the invariants*.
 
 | The world's rule | On Main Street |
 |---|---|
@@ -81,7 +81,7 @@ In a campaign a side may **call it**: elect to fail a morale test that is due, w
 
 A removed piece only has to stop counting. So nobody vanishes.
 
-- **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, reading the card in the glass. The Lore Guide already has the image: once the listings are in the shop window, "people have started stopping to check." They are fine. They are not coming back tonight.
+- **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, reading the card in the glass. The setting bible has the TV shop and its window on the street already. They are fine. They are not coming back tonight.
 - **A piece that fled went home.** That is a different thing and is shown differently: the piece simply leaves.
 
 On a table the Window is a marked spot at the board edge where the TV shop front meets it, outside the playable area. On screen a piece can stay where it stopped, faded and turned toward the shop, with no collision and no targeting.
@@ -196,7 +196,7 @@ One design point follows from putting the Crew among the six. Their Line is true
 
 A Crew that plays this way gives up tempo for it. That is the same trade the card game asks of them, at a different scale.
 
-**Circles the canon already points at.** The Lore Guide's design notes name the station's community agents as townspeople: the woman at the TV shop, the library volunteer, the church treasurer. Two of the six Circles are built from those. Sam runs a church kitchen in Morrow Flat, so the Wednesday supper may be closer to the friends than it looks. Whether to make that link is John's call.
+**Circles the canon already points at.** The setting bible names the station's community agents as townspeople: the woman at the TV shop, the library volunteer, the church treasurer. Two of the six Circles are built from those. Sam runs a church kitchen in Morrow Flat, so the Wednesday supper may be closer to the friends than it looks. Whether to make that link is John's call.
 
 ### Two starter Circles
 
@@ -353,6 +353,19 @@ Open presence on the street above. The Crew against the library volunteers, roun
 
 Every step is a rule the Skirmish book prints. The decisions are about who is standing next to whom.
 
+## Checked against the invariants
+
+**Parents.** Setting: Bellweather Basin setting bible, serial 0001 (`settings/bellweather-basin/SERIALS.md`). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
+
+The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026. Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
+
+| Invariant | Where Main Street comes near it | How it is kept |
+|---|---|---|
+| The town is never to blame for what the station does with its habits | The whole game is neighbors leaning on neighbors, and "the desks' fingerprints" says they have picked up the station's habits | Every Circle wants something decent and says so. The telling never treats a Circle as the cause. This is the line most at risk in card text and gets its own review pass. |
+| The harm is small, ordinary and lasting, and it is rare | The lasting table, critical results and the Archive holding come up as often as the dice say | Most results are read as light and passing. The heavy readings are kept for the few results the dice make rare, as listed under *Where it strains*. |
+| Only the friends say it out loud | Tonight cards and rated abilities are told as "it was on 47" | Other Circles mention the listings the way anyone mentions the weather. Only the Crew's text names what the station is doing. |
+| It accepts the word no; it never punishes | Nobody Around removes a piece who is alone | Told as where a person with no company ends up, never as something done to them. |
+
 ## Where it strains
 
 - **The sneaking half of The Sign-Up Table** still plays like creeping past sentries. The social reading of cover helps; it is the weakest of the three evenings.
@@ -368,7 +381,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 - **The station is in the rules, not on the board.** Each desk's way of overstepping turned out to match one rule family. That is the new *desks' fingerprints* table.
 - **The arc became a season dial**, so the stage of the station's hold shapes the telling without adding a rule.
 - **The Crew's way** is mapped to three moves.
-- **The Window** is tied to the Lore Guide's own image of people stopping at the shop window to check.
+- **The Window** is tied to the TV shop window the setting already has.
 - **The Archive reading of the roster-deletion holding was dropped.** The Archive wants names written down, not removed.
 
 ## What changed in the second pass
