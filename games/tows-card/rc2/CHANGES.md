@@ -136,3 +136,17 @@ About a quarter of the guide (roughly 5,000 words) is card-game chapter. The res
 **Two bibles exist.** The skirmish work has a 3,400-word digest of the same setting; this one is the Lore Guide's full setting text. John chose (28 Nov): the full text is the bible, and the short one becomes its primer.
 
 **No fixed sides (John, 28 Nov).** The settings are reference settings for any kind of game, from match-3 to grand strategy, so the bible must not assume cards, a board or two opponents. The bible's opening now says so, "what each side wants" became what the station wants and what the friends want, "the win" became "what they have done", and the writer notes gained "No fixed sides": the town is not a prize either holds, and a game may put its player with the friends, one townsperson, the station, or above all of it. "If the friends hold" and "if the station has the town" stay, as two ways the world can go.
+
+**World facts or card-game residue (28 Nov).** An outside review John forwarded asked five questions of the bible. Each was judged on whether the detail is true of the world or only of the card game.
+
+| Question | Verdict | What changed |
+|---|---|---|
+| Exactly three saved productions (reunion, farewell, payday) | Residue. The reunion and the farewell are history; the count of three and payday's place among them are the finale rule | The bible says the station is saving a few bigger productions, the reunion and the farewell among them. The chapter keeps the three |
+| Three opening programs | Residue in the count. That the station's first asks were small jobs for Mara is a world fact | "Its first small jobs" in the bible; the chapter names the three openers |
+| Second arc as backdrop only | Residue. "Never played" is a card-game limit | The bible no longer calls it backdrop and says a story may be set there. "Do not write the far end as happiness" stays |
+| Sections 1 to 5 all fixed fact | Fair. Some passages are imagined evenings | The bible now says which kinds of passage are possibilities |
+| Mara as an agent who never agreed | Fair, and already canon | One sentence added: the station needs a yes to each thing it asks, never to being the one it asks |
+
+The review also asked for the setting's invariants in one place. The bible's reference section now opens with "What every game keeps": twelve short lines, each restating something the guide already says.
+
+Nothing was removed only because it came from the card game. The station saving productions for the right night, and stopping a promised program having a cost, both stay as facts of the world.

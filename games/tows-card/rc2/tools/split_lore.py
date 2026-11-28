@@ -134,6 +134,20 @@ BIBLE_EDITS = [
      "- **If the friends hold.** The friends volunteer their evenings so that the station doesn't do the work its own way. Holding means they do it well enough that the station leaves the work with them."),
     (" Section 3 and the Rulebook's Handover tell this one story. Write the station after a Crew win as warm and glad to see them.", " Write the station afterward as warm and glad to see them."),
     ("American English, as a deliberate exception for this game.", "American English."),
+    # --- world facts, not the card game's counts (review of 28 Nov) ---
+    ("Three bigger productions sit to one side of the schedule from the start: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night.",
+     "The station is also saving a few bigger productions for the right night, the reunion and the farewell Jo never filmed among them. The friends can see what it is saving well before anyone knows which it will run, or when."),
+    ("It clears a place in the schedule for one of the three it has been saving,", "It clears a place in the schedule for one of the productions it has been saving,"),
+    ("Then come the three opening programs: things that need doing,", "Then come its first small jobs: things that need doing,"),
+    ("Every later request it makes of her has the same catch in it.",
+     "Every later request it makes of her has the same catch in it. The station needs a person to say yes to each thing it asks. It has never needed anyone to agree to being the one it asks."),
+    ("The second is backdrop: what the first is the start of.",
+     "The second is what the first is the start of. Most stories sit in the first arc, and nothing here stops one from being set in the second."),
+    ("| **The second arc: it stops asking** (backdrop) |", "| **The second arc: it stops asking** |"),
+    ("| The far end (backdrop) |", "| The far end |"),
+    ("In the second arc, which is backdrop only, it no longer needs the agreement.", "In the second arc it no longer needs the agreement."),
+    ("**What is fixed and what is an example.** Sections 1 to 5 are the setting's facts: its history, what the station is, the stakes, the friends and the towns. Treat them as true in every game. Section 6 is one possible future in which the station has the town, not what happens.",
+     "**What is fixed and what is an example.** The history, what the station is, the friends and the towns are the setting's facts. Treat them as true in every game. A passage that begins with “imagine”, “one possible evening” or “if” is a possibility: something that can happen here, not something that did. Section 6 is one possible future in which the station has the town, not what happens. The short list of what every game keeps is in section 7."),
     ("The friends spent ten evenings holding a line. From the booth they were ten evenings on air, some fuller than others.",
      "The friends spent their evenings holding a line. From the booth they were evenings on air, some fuller than others."),
     ("At twenty the station no longer arranges lucky coincidences.", "At the far end the station no longer arranges lucky coincidences."),
@@ -148,6 +162,25 @@ BIBLE_EDITS = [
 ]
 
 # Tone, for the bible: the parts of the Lore Guide's tone calibration that do not depend on any game.
+BIBLE_KEEP = """### What every game keeps
+
+A game set in the Basin can change scale, cast and subject. These it does not contradict.
+
+- **The help is real.** The station does warn drivers, find rides and give the club a room. What it slowly takes is real too.
+- **No hands.** In the first arc a desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork.
+- **It needs a yes.** Anything bigger than the call needs a person to agree and do it, one thing at a time.
+- **Everyone has a good reason.** There are no villains and no monsters. The people who run its errands are neighbors.
+- **It accepts the word no.** It never shouts, threatens or punishes. What changes as it climbs is what it does next.
+- **It is not Jo.** Jo is alive, lives elsewhere and has never seen the letter. Mara does not know it went unread.
+- **Mara has said no to the reunion.**
+- **A person's answer belongs to that person,** however the evening comes out.
+- **The harm is small, ordinary and lasting,** and it is rare. Poverty is not the menace.
+- **The far end is not happiness.** The station counts by the town, never by the person.
+- **The open questions stay open.** See "Deliberately left open".
+- **The time and place.** A declined farming and mining basin in the mid-2000s: landlines, answering machines, patchy cell signal, no social media.
+
+"""
+
 BIBLE_TONE = """### Tone
 
 **Not every outcome should be dark.** Many should be benign or arguably good for someone, so the dark ones land. The top of the scale is one ordinary harm that lasts, and it is rare.
@@ -172,7 +205,7 @@ BIBLE_TONE = """### Tone
 | A habit | Part of the week | They sting. People check the station first; someone gets spoken for or seen when they didn't want to be |
 | The first call | Who anyone calls first | Lasting and personal. The station speaks for people, and the uncanny starts to show |
 | Indispensable | Unremarked | Nobody waits to be asked. “Where do you need me first?” |
-| The second arc (backdrop) | Something that no longer has to ask | Lucky coincidences no one arranged, ending in a town arranged around the common good, whatever it costs any one person |
+| The second arc | Something that no longer has to ask | Lucky coincidences no one arranged, ending in a town arranged around the common good, whatever it costs any one person |
 
 """
 
@@ -201,7 +234,7 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 **How each side wins.** The Crew wins by reaching 10 first. In the bible's words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
 
-**Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go.
+**Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. That there are exactly three finales and three openers, and that payday is one of the finales, are the card game's choices, not facts about the Basin.
 
 **The Familiar mark.** The programs the station has promised to somebody carry the **Familiar** mark. The first time the Crew stops one, the World books a finale.
 
@@ -247,7 +280,7 @@ def main():
     bible_text = apply("".join(bible), BIBLE_EDITS, "bible")
     marker = "### Deliberately left open\n"
     assert bible_text.count(marker) == 1
-    bible_text = bible_text.replace(marker, BIBLE_TONE + marker)
+    bible_text = bible_text.replace(marker, BIBLE_KEEP + BIBLE_TONE + marker)
     chapter_text = CHAPTER_HEAD + apply("".join(card), CHAPTER_EDITS, "chapter")
     chapter_text = re.sub(r"(?m)^### ", "## ", chapter_text)                      # the chapter is flat: one level of headings
     chapter_text = chapter_text.replace("## Where most games start", "### Where most games start")

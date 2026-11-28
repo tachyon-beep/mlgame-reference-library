@@ -29,7 +29,7 @@
 
 **How to use this book.** Sections 1 to 3 cover the history, what the station is now and what is at stake. Section 4 introduces the friends and section 5 the four towns. Section 6 follows one possible future. Section 7 is reference: who's who, tone, what is left open and notes for writers.
 
-**What is fixed and what is an example.** Sections 1 to 5 are the setting's facts: its history, what the station is, the stakes, the friends and the towns. Treat them as true in every game. Section 6 is one possible future in which the station has the town, not what happens. A face that turns up in two programs, or in two paintings, is not a secret identity: the Basin is small and people get around.
+**What is fixed and what is an example.** The history, what the station is, the friends and the towns are the setting's facts. Treat them as true in every game. A passage that begins with “imagine”, “one possible evening” or “if” is a possibility: something that can happen here, not something that did. Section 6 is one possible future in which the station has the town, not what happens. The short list of what every game keeps is in section 7. A face that turns up in two programs, or in two paintings, is not a secret identity: the Basin is small and people get around.
 
 ## 1. The story so far
 
@@ -104,7 +104,7 @@ The limit matters as much as the reach. A desk cannot open a door, move a parcel
 
 **What the station's growth is.** The woman at the TV shop is the pattern for the whole town. She does a small piece of the station's work when it asks, she watches what it puts on, and she doesn't wonder who was on the phone. Every step the station climbs is more of the community becoming like her, and more of Channel 47 becoming familiar. First it is a novelty people mention to each other. Then it is a habit, and people say “it's on 47” the way they would name a shop. Then it is the first call, and “call Booking” or “the Call-In Line will know” are things neighbors say without thinking. Once it is indispensable nobody remarks on it at all. So the climb isn't the station getting stronger hands. It is the station needing them less, because more people are already doing what a listing says before anyone asks, which is why even a kind program counts. At the top there is nobody left whose yes it has to wait for, and a thing the whole town acts on is, for every practical purpose, true.
 
-**The first agent.** The Host's first agent in town is Mara, and she never agreed to it. Her letter is the one thing it has ever had from anybody, so the one person it is attached to is also the only pair of hands it can ask for. Asking her gets the work done, and it also spends the person Jo's promise was made to. So it asks haltingly. It says good evening to her by name and is off the air a minute later. The call that follows never gets as far as a voice, only hold music and a promise that someone will be with her shortly. Every later request it makes of her has the same catch in it. Then come the three opening programs: things that need doing, and room for her to round up her friends to do them. That minute past midnight is where everything the station becomes starts from: one set, one viewer, one thing asked. The crew begins as the station's first set of hands, and everything the friends do afterward, they do from inside that arrangement.
+**The first agent.** The Host's first agent in town is Mara, and she never agreed to it. Her letter is the one thing it has ever had from anybody, so the one person it is attached to is also the only pair of hands it can ask for. Asking her gets the work done, and it also spends the person Jo's promise was made to. So it asks haltingly. It says good evening to her by name and is off the air a minute later. The call that follows never gets as far as a voice, only hold music and a promise that someone will be with her shortly. Every later request it makes of her has the same catch in it. The station needs a person to say yes to each thing it asks. It has never needed anyone to agree to being the one it asks. Then come its first small jobs: things that need doing, and room for her to round up her friends to do them. That minute past midnight is where everything the station becomes starts from: one set, one viewer, one thing asked. The crew begins as the station's first set of hands, and everything the friends do afterward, they do from inside that arrangement.
 
 ### The ordinary station
 
@@ -112,9 +112,9 @@ By the time the friends go back, a normal evening on Channel 47 runs from about 
 
 A **local program** takes much more arranging than the next episode from a crate. A repair club wants one demonstration. A librarian owes a former viewer an appointment. A driver needs a new bus stop announced before anyone sets out. Some jobs happen behind the broadcast: a wet shelf to clear, an invoice to settle, a second key to find.
 
-The station has a handful of these local jobs in hand at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. The listings show what is coming next. Three bigger productions sit to one side of the schedule from the start: the reunion, Jo's farewell and payday. The friends can see what the station is saving well before anyone knows which one it will run, or on which night.
+The station has a handful of these local jobs in hand at once, each being prepared over several evenings. If none of them is ready, viewers just see a rerun. The listings show what is coming next. The station is also saving a few bigger productions for the right night, the reunion and the farewell Jo never filmed among them. The friends can see what it is saving well before anyone knows which it will run, or when.
 
-**What the station promised.** Most nights the station isn't particular about what goes out. It wants to be part of the evening, and one program does that about as well as another. A few programs are different, because the station has told somebody they would happen. A man on nights at the elevator was told the ball game would be on when he got in. A widow in Alder Landing was told the Thursday hymn hour would run through the winter. When the friends stop one of those, however good their reasons, the station has gone back on its word to a person who was counting on it. It doesn't argue and it doesn't punish anybody. It clears a place in the schedule for one of the three it has been saving, and this time it minds how the evening turns out. Sooner or later it runs one of them anyway.
+**What the station promised.** Most nights the station isn't particular about what goes out. It wants to be part of the evening, and one program does that about as well as another. A few programs are different, because the station has told somebody they would happen. A man on nights at the elevator was told the ball game would be on when he got in. A widow in Alder Landing was told the Thursday hymn hour would run through the winter. When the friends stop one of those, however good their reasons, the station has gone back on its word to a person who was counting on it. It doesn't argue and it doesn't punish anybody. It clears a place in the schedule for one of the productions it has been saving, and this time it minds how the evening turns out. Sooner or later it runs one of them anyway.
 
 ### The voice after midnight
 
@@ -157,15 +157,15 @@ The station can also reach beyond Bellweather. If its Call-In Line calls Morrow 
 
 ### The station's arc
 
-The station's story runs in two arcs. The first is the one the friends live through. The second is backdrop: what the first is the start of.
+The station's story runs in two arcs. The first is the one the friends live through. The second is what the first is the start of. Most stories sit in the first arc, and nothing here stops one from being set in the second.
 
 | Stage | What the station is doing |
 | --- | --- |
 | The return | The station signs on at midnight with the Host's greeting to Mara. It answers questions Jo never heard and offers real help: ice warnings, rides, a room for the repair club. |
 | **The first arc: a station the town is glad to have** (a novelty, then a habit, then the first call) | The station grows from a novelty into a habit, then into the first call. It puts on what the Basin stopped having when the hall closed and the late bus was cut: an evening everyone saw, a warning everyone heard, a reason to phone a brother. Everything it does goes through a person, and each of them has a good reason to do their part. It can ask, remind and let the town know who was asked, and nothing more. |
 | Indispensable (the end of the first arc) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” The town trusts it so completely that the listings stop mattering: the station decides when a show is on and calls the town to say so. Asking has become a formality. |
-| **The second arc: it stops asking** (backdrop) | The station no longer needs a person to carry each step. It changes what is there: an extra parcel in a van, sent to a door where someone needs help. |
-| The far end (backdrop) | The station arranges reality around the town so the town as a whole is as well served as it can be. It counts the community, not the person. |
+| **The second arc: it stops asking** | The station no longer needs a person to carry each step. It changes what is there: an extra parcel in a van, sent to a door where someone needs help. |
+| The far end | The station arranges reality around the town so the town as a whole is as well served as it can be. It counts the community, not the person. |
 
 The friends' job is to keep the town from getting that far: to get the good done in ways that leave people relying on each other instead.
 
@@ -481,6 +481,23 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Jean | Not stated | Passenger in the “Where do you need me first?” scene |
 | Unnamed | Various | The woman at the TV shop; the woman in Morrow Flat and her brother in Alder Landing; the night driver; the mail carrier |
 
+### What every game keeps
+
+A game set in the Basin can change scale, cast and subject. These it does not contradict.
+
+- **The help is real.** The station does warn drivers, find rides and give the club a room. What it slowly takes is real too.
+- **No hands.** In the first arc a desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork.
+- **It needs a yes.** Anything bigger than the call needs a person to agree and do it, one thing at a time.
+- **Everyone has a good reason.** There are no villains and no monsters. The people who run its errands are neighbors.
+- **It accepts the word no.** It never shouts, threatens or punishes. What changes as it climbs is what it does next.
+- **It is not Jo.** Jo is alive, lives elsewhere and has never seen the letter. Mara does not know it went unread.
+- **Mara has said no to the reunion.**
+- **A person's answer belongs to that person,** however the evening comes out.
+- **The harm is small, ordinary and lasting,** and it is rare. Poverty is not the menace.
+- **The far end is not happiness.** The station counts by the town, never by the person.
+- **The open questions stay open.** See "Deliberately left open".
+- **The time and place.** A declined farming and mining basin in the mid-2000s: landlines, answering machines, patchy cell signal, no social media.
+
 ### Tone
 
 **Not every outcome should be dark.** Many should be benign or arguably good for someone, so the dark ones land. The top of the scale is one ordinary harm that lasts, and it is rare.
@@ -505,7 +522,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | A habit | Part of the week | They sting. People check the station first; someone gets spoken for or seen when they didn't want to be |
 | The first call | Who anyone calls first | Lasting and personal. The station speaks for people, and the uncanny starts to show |
 | Indispensable | Unremarked | Nobody waits to be asked. “Where do you need me first?” |
-| The second arc (backdrop) | Something that no longer has to ask | Lucky coincidences no one arranged, ending in a town arranged around the common good, whatever it costs any one person |
+| The second arc | Something that no longer has to ask | Lucky coincidences no one arranged, ending in a town arranged around the common good, whatever it costs any one person |
 
 ### Deliberately left open
 
@@ -520,7 +537,7 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 
 ### Design notes
 
-- **The station's arc.** Over the first arc the station grows from a novelty into the town's first call, and every step goes through a person who agreed to it. In the second arc, which is backdrop only, it no longer needs the agreement. It changes what is there, and at the far end it arranges the Basin for the town's total, never for any one person. Do not write the far end as happiness; one person's loss is acceptable to it if many others gain.
+- **The station's arc.** Over the first arc the station grows from a novelty into the town's first call, and every step goes through a person who agreed to it. In the second arc it no longer needs the agreement. It changes what is there, and at the far end it arranges the Basin for the town's total, never for any one person. Do not write the far end as happiness; one person's loss is acceptable to it if many others gain.
 - **The station's origin.** The station began with what Mara needed from Jo. Jo hosted the show but never worked for the station. Mara's letter, unread on a desk when the station closed early, is the unmet obligation the Host took up, which is why the station reached out to Mara first. Each desk is a real community need carried further than the town would carry it; the Host carries the promise Mara asked Jo for, and keeps it by giving the whole town in Channel 47 what Mara had in Jo.
 - **No fixed sides.** Nothing here assumes two opponents, a board or a turn. The friends and the station want different endings to the same evening, and the town is not a prize that either of them holds. A game may put its player with the friends, with one townsperson, with the station, or above all of it.
 - **One station, many desks.** The station is one thing. Even where the desks pull in different directions, each pushes the town toward the same view of it.
