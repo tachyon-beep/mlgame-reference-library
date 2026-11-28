@@ -13,7 +13,7 @@ A **serial** is a formal release of the [card engine rules](card-engine-rules.md
 | 0001 | The line in the sand: the rules are complete and settled enough to write a formal specification against |
 | 0002 | Refined enough, through playtesting and the formal model, to be useful and defensible; later serials build on it |
 
-The formal model is expected to keep finding bugs and inconsistencies for several releases, probably until 0004 or 0005. Each release cycle runs the model against the current serial, fixes what it finds (errata as versions, mechanic changes as engine changes), and cuts the next serial when John decides.
+The formal model is expected to keep finding bugs and inconsistencies for several releases, probably until 0004 or 0005. That is an expectation, not a target: each serial aims to be right, and the count is whatever it turns out to be. Each release cycle runs the model against the current serial, fixes what it finds (errata as versions, mechanic changes as engine changes), and cuts the next serial when John decides.
 
 ## Versions
 
