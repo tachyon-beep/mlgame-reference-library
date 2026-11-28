@@ -63,7 +63,7 @@ So *Shogun* was a one-avatar game in a self-running crowd. You gathered people o
 - The self-running world lasts only until the alarm, or exists only in two specific encounters. Everywhere else every piece has an owner.
 - Nobody on a roster changes sides during a game. Befriending is not a general verb. It exists in one encounter.
 - The game is won by staying, not by gathering.
-- *Shogun* was slow, opaque and without turns. This engine is bounded, legible and dice-driven. That difference is in Main Street's favor.
+- *Shogun* ran continuously, without turns, and showed the player little of its workings. This engine is turn-based, dice-driven and prints its procedures. The two differ in pacing and in how much the player can see.
 
 **What brings the resemblance out most, inside the rules.**
 
