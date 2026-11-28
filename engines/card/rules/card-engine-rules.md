@@ -14,7 +14,7 @@ The engine's permanent name has not been chosen. Until it is, this document call
 
 **AU-03 Where this text came from.** This draft formalises the closed card rules of The One Who Stayed RC2 (rc2 branch, 28 November 2026), its rulings and its card reference. An earlier game on the engine served as a secondary reference for structure the first game leaves implicit. Where the two disagreed, the current game's rule is used here, and the difference is recorded in [FLOW-BACK.md](FLOW-BACK.md) as a change the earlier game must adopt. No game's text was copied; every rule is stated afresh.
 
-**AU-04 Modules.** Sections 1 to 12 are the core and apply to every game. Section 13 (the finale) and section 14 (the prologue) are modules a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 lists everything a game must supply.
+**AU-04 Core and modules.** Sections 1 to 13 are the core and apply to every game, including the finale (section 13). Section 14 (the prologue) is a module a game either supplies data for or declares unused. Section 15 lists optional variants. Section 16 lists everything a game must supply.
 
 **AU-05 Rule identifiers.** Each rule has an identifier such as `CH-05`. Identifiers are stable across drafts so that formal models, tests and rulings can cite them. A withdrawn rule keeps its number, marked withdrawn.
 
@@ -99,7 +99,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-13 Category codes.** A problem may print category codes (a sector and a detail). They give no rule unless a card names them.
 
-**PR-14 Signature tag (`SIGNATURE_TAG`).** A game may name one word as the mark of the Setter's own presence. A problem may print "*tag* from *position*" in its header. The problem has the tag while it is at or past that position. "At a *tag* problem, …" applies only there. A piece or Plan printed with the tag gains no rule from it. No effect may count tagged problems or pieces, because the Setter controls what is on the board. The finale trigger (FN-02) reads the printed mark at any position.
+**PR-14 Signature tag (`SIGNATURE_TAG`).** A game names one word as the mark of the Setter's own presence. A problem may print "*tag* from *position*" in its header. The problem has the tag while it is at or past that position. "At a *tag* problem, …" applies only there. A piece or Plan printed with the tag gains no rule from it. No effect may count tagged problems or pieces, because the Setter controls what is on the board. The finale trigger (FN-02) reads the printed mark at any position.
 
 **PR-15 Due.** A live problem at its final position is **due**. A due problem concludes at settlement unless it was the operation's target and was Secured or Salvaged. A problem moved back below final before settlement capture is no longer due.
 
@@ -119,7 +119,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **SU-01 Seats.** Choose who is Solver and who is Setter.
 
-**SU-02 Deal the board.** Set any finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal five face up in a row, left to right, at positions **I, II, III, I, II**. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
+**SU-02 Deal the board.** Set the finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal five face up in a row, left to right, at positions **I, II, III, I, II**. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
 
 **SU-03 The seed power.** Put the game's seed power face up, at Strain 0 and unused, in the power slot of the second problem dealt.
 
@@ -146,7 +146,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 **RF-01 Advance and refill.** In the first cycle, leave the opening board as it is. In every later cycle:
 
 1. **Advance** every surviving problem one position, stopping at its final position.
-2. **Book a finale** if the finale module requires it this cycle (FN-04, FN-05).
+2. **The finale** enters or is booked if this cycle requires it (FN-04, FN-05).
 3. **Refill** toward five live problems while the queue lasts. For each empty place, the Setter takes either of the first two problems in the queue, or the only one left. It may keep choosing the second. Choose the whole refill before resolving anything. A new problem enters at I, at the right-hand end, and does not advance this cycle.
 4. **Arrivals.** Resolve the arrivals of every problem that advanced or entered, in creation order (PC-20).
 5. **Recovery**, if due (DR-03).
@@ -469,19 +469,19 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 A Plan moved by recovery counts as prepared at its new problem for invocation, but has not been prepared there for any card that rewards preparation there.
 
-## 13. Module: the finale (`FINALE`)
+## 13. The finale (`FINALE`)
 
-A game either supplies the data below or states that it has no finale. The current game supplies three finale problems, a trigger, a first refresh of 3 and a last refresh of 5.
+The finale is a core rule: every game on the engine has one. A game supplies only its finale problems (at least two, so that booking is a choice; the current game has three) and the signature marks on its other problems (PR-14). The trigger and the two cycles below are engine rules.
 
 **FN-01 Setup.** The game's finale problems sit face up in the finale row from setup. They are never in the queue, the shuffle or the set-aside problems. A finale is a problem like any other on the board, except as stated here.
 
-**FN-02 The trigger.** The game states one trigger. The current game's is: the first time the Solver Secures or Salvages a problem that prints the signature tag mark (PR-14), at any position.
+**FN-02 The trigger.** The first time the Solver Secures or Salvages a problem that prints the signature tag mark (PR-14), at any position. Only the Solver can trigger it.
 
 **FN-03 Booking.** When the trigger first happens, at settlement step 3, the Setter books one finale of its choice. The others leave the game. A finale never books another, and a problem that is bumped or concludes books nothing.
 
-**FN-04 Entry.** From the game's first refresh (the current game: cycle 3), a booked finale takes the first empty place at refill, before the Setter chooses anything from the queue.
+**FN-04 Entry.** From the refresh of cycle 3, a booked finale takes the first empty place at refill, before the Setter chooses anything from the queue.
 
-**FN-05 The backstop.** If no finale has entered by the refill of the game's last refresh (the current game: cycle 5), the Setter books one now if it has not, and it enters in that refresh, as a sixth problem if the board is full.
+**FN-05 The backstop.** If no finale has entered by the refill of cycle 5, the Setter books one now if it has not, and it enters in that refresh, as a sixth problem if the board is full.
 
 **FN-06 Protections.** A finale cannot be bumped. A finale prints one route per stage, so it cannot be sealed (PP-19). It cannot be introduced (PP-14).
 
@@ -521,11 +521,11 @@ A game built on these rules must supply, as data:
 | Specialist, helper, holding and token power profiles | 16 specialists, 28 holdings |
 | The seed power | One |
 | The Solver's starting holding | One |
-| The signature tag word, if any | One |
-| Finale data (section 13), or "none" | Three finales; trigger; refreshes 3 and 5 |
+| The signature tag word, and which problems carry its mark | One word; eight marked problems in the shuffle |
+| Finale problems (section 13), at least two | Three finales |
 | Prologue data (section 14), or "none" | Three openers |
 
-A game must not change the numbers in sections 1 to 12. A lesson that would change one is an engine change: it must hold for every game on the engine and is made here first.
+A game must not change the numbers in sections 1 to 13. A lesson that would change one is an engine change: it must hold for every game on the engine and is made here first.
 
 ## Appendix A. Engine references
 
