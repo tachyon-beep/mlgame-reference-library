@@ -49,7 +49,8 @@ A typeset edition is a PDF of the rules text at one version, built by [typeset/b
 |---|---|---|
 | 0001.20261128T1132Z | [card-engine-rules-0001.20261128T1132Z.pdf](card-engine-rules-0001.20261128T1132Z.pdf) | `card-engine-rules.md` at d03c1dd, SHA-256 `df5843d7d9aa04ebb481033dc52e36cea38de89bab18428f923d6fc0c2b93770`. The build's word check passed |
 | 0001.20261128T1158Z | [card-engine-rules-0001.20261128T1158Z.pdf](card-engine-rules-0001.20261128T1158Z.pdf) | `card-engine-rules.md` at bc4d3c9, SHA-256 `8859098af1a5f34f2c674312297647a8d28d43ae84284f7bf870a23f4c980346`. The build's word check passed. |
-| 0001.20261128T1201Z | [card-engine-rules-0001.20261128T1201Z.pdf](card-engine-rules-0001.20261128T1201Z.pdf) | `card-engine-rules.md` at 36df278, SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`. The build's word check passed. Current |
+| 0001.20261128T1201Z | [card-engine-rules-0001.20261128T1201Z.pdf](card-engine-rules-0001.20261128T1201Z.pdf) | `card-engine-rules.md` at 36df278, SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`. The build's word check passed. |
+| 0001.20261128T1211Z | [card-engine-rules-0001.20261128T1211Z.pdf](card-engine-rules-0001.20261128T1211Z.pdf) | `card-engine-rules.md` at 48ffe06, SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`. The build's word check passed. Current |
 
 ## Authority order
 
