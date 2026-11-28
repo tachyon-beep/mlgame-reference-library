@@ -154,3 +154,5 @@ The review also asked for the setting's invariants in one place. The bible's ref
 Nothing was removed only because it came from the card game. The station saving productions for the right night, and stopping a promised program having a cost, both stay as facts of the world.
 
 **A gap is not a rule (John, 28 Nov).** Something a game leaves unsaid, such as the librarian's name, is a gap and not an invariant. The setting can fill it, provided every game set in the Basin can take the addition unchanged. Added to the bible's writer notes.
+
+**What the bible is for (John, 28 Nov).** It no longer aims to describe just enough setting for its games. It aims to describe the Basin as fully as is practical, so there is material to draw on when a game needs something filled in or adjusted. The bible's opening and the gap note now say so.

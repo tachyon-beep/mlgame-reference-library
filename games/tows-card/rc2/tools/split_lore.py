@@ -29,7 +29,8 @@ BIBLE_EDITS = [
      "# Bellweather Basin — Setting Bible\n\n"
      "**This book is the setting and nothing else: the history, the station, the people, the towns and the tone.** "
      "It has no rules in it and belongs to no one game. It does not assume cards, a board, turns or two opponents. "
-     "What it describes are situations and outcomes that can happen in this world, and a game of any kind takes them as true and adds a chapter of its own.\n"),
+     "What it describes are situations and outcomes that can happen in this world, and a game of any kind takes them as true and adds a chapter of its own. "
+     "It sets out to describe the Basin as fully as is practical, well past what any one game uses, so that when a game needs a street, a name or an ordinary Tuesday, it is already here.\n"),
     ("**The One Who Stayed is a two-player game about a small-town TV station that has started helping people a little too well.** One player is six old friends, the Crew. The other runs the station, Channel 47, and is called the World.",
      "**The One Who Stayed is the story of a small-town TV station that has started helping people a little too well, and of six old friends who go back to it.**"),
     ("Over a game it goes from a novelty to the first call anyone makes, and in all that time it can do nothing unless a person agrees to do it. It asks, it reminds, and it lets the neighbors know who was asked. Beyond the game, once the whole town leans on it,",
@@ -154,7 +155,7 @@ BIBLE_EDITS = [
     ("The friends have won. Across the Basin,", "The friends have held. Across the Basin,"),
     ("So the win is real, and it has no end date.", "So what they have done is real, and it has no end date."),
     ("- **One station, many desks.**",
-     "- **No fixed sides.** Nothing here assumes two opponents, a board or a turn. The friends and the station want different endings to the same evening, and the town is not a prize that either of them holds. A game may put its player with the friends, with one townsperson, with the station, or above all of it.\n- **A gap is not a rule.** Something left unsaid here, such as the librarian's name, is unfinished, not forbidden. It can be filled in later, as long as every game already set in the Basin can take the addition as it stands.\n- **One station, many desks.**"),
+     "- **No fixed sides.** Nothing here assumes two opponents, a board or a turn. The friends and the station want different endings to the same evening, and the town is not a prize that either of them holds. A game may put its player with the friends, with one townsperson, with the station, or above all of it.\n- **A gap is not a rule.** Something left unsaid here, such as the librarian's name, is unfinished, not forbidden. It can be filled in later, as long as every game already set in the Basin can take the addition as it stands. Filling gaps before anyone needs them is what this book is for: a place that already has people in it is cheaper to change than an empty one.\n- **One station, many desks.**"),
     ("The station has won. The night driver calls the booth.", "The station has the town. The night driver calls the booth."),
     ("At the program's final stage the Host asks for another showing", "As the program winds up the Host asks for another showing"),
     (" The station can even pull an ordinary production forward in the schedule.", ""),
