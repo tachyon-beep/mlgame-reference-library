@@ -38,6 +38,8 @@ A detail that first appeared in a game can be a fact of the setting, and the gam
 
 A game's silence is not an invariant. If a game built on the setting never names a person, a place or a date, that is a gap the setting may fill, not a fact the setting must protect. Games are not fixed consumers of the setting. The setting may change under them, on the same condition the engine works to: the change has to be one every game built on it can take. "Can take" means the game is still true as printed, or can be made true with a small patch its owner agrees to. Naming the librarian passes: a card that says "the librarian" is still true, and a game that wanted the name could add it in a line. The cost rises with how much a game leans on the thing being filled. If a game had the librarian as its central character, naming her or giving her a history would be a change to that game, and its owner would have to be asked first. Only something the bible leaves open on purpose, and says so, is protected from being filled.
 
+Filling gaps ahead of need is worth doing for its own sake. Each gap filled makes a later, larger change cheaper, because the change has something already in the world to stand on. A game that needs the library to matter costs less to reconcile if the library already has staff, rooms and hours than if all of that has to be invented and agreed at the same moment. This is the case for growing a setting before a particular game asks.
+
 An addition does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
 ### The steps
