@@ -1,6 +1,6 @@
 # Card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1158Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1201Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -49,7 +49,7 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 | The **finale row** | Finale problems (section 13) | Both |
 | The **base** | The Solver's members at rest, deployed tools, up to four Solver holdings and up to three waiting Solver helpers | Both |
 | The **reserve** | Setter powers, specialists and permanent holdings that are in play but not assigned to a zone | Both |
-| **Hands** | Each seat's cards in hand | Owner only; hand sizes are public |
+| **Hands** | Each seat's cards in hand | Owner only, except a reclaimed Plan of known identity (PP-06); hand sizes are public |
 | **Decks** | Each seat's draw deck | Nobody; order is private |
 | **Discard piles** | Each seat's discarded cards | Both |
 | The **resolved pile** | Departed problems with their reason for leaving | Both |
@@ -64,8 +64,8 @@ Members who visit a problem during the operation (the **party**) and the items t
 
 | Figure | Solver | Setter |
 |---|---|---|
-| Member | Starts in play at the base. Has printed effort and capabilities. Can lead, assist and spend effort. No anchor | None |
-| Power (`POWER`) | Optional: a game may make one member its lead figure; it is still a member | A card or token in a zone's one power slot. Strain, one local intervention per operation, one compulsory Drive, an anchor |
+| Member | Starts in play at the base. Has printed effort and capabilities. Can lead, assist and spend effort. No anchor. A game may name one member its lead figure; it is still a member | None |
+| Power (`POWER`) | None | A card or token in a zone's one power slot. Strain, one local intervention per operation, one compulsory Drive, an anchor |
 | Specialist | None | A token assigned to a zone or the reserve. A printed intervention and usually an anchor. No effort, capabilities, Strain or Drive |
 | Helper | A token made at a Solver holding. Waits at the base, can be carried, contributes one capability | A token made at a Setter holding or by an arrival, bound to its problem. Raises one clause |
 
@@ -75,7 +75,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **OB-08 Owner and controller.** The owner of a permanent is the seat whose deck, setup or effect supplied it. Its controller is the seat that uses it. No rule in the core changes either. Targeting a piece changes neither, and gives no permission to use its abilities or resources. Each seat pays its own costs unless an effect says otherwise.
 
-**OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals, point tokens and hold token; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand; the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
+**OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals, point tokens and hold token; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand, except a reclaimed Plan of known identity, which is public (PP-06); the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
 
 ## 2. Problems
 
@@ -93,13 +93,13 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-07 Awards.** Each problem prints a **Secure award** (points to the Solver for a clean finish, 0–3) and a **conclusion award** (points to the Setter when it concludes, 0–3).
 
-**PR-08 Hold mark (`HOLD`).** A problem may print a **hold mark** at one position, or "hold: none". A problem with a hold mark must have a conclusion award of at least 1. When the problem enters play, put its conclusion award on it as point tokens and mark one of them as its **hold token**. Hold income (ST-05) moves the hold token to the Setter's score. Conclusion pays the Setter the tokens still on the problem. A problem that leaves any other way returns its tokens to the supply. (This is the same as paying the conclusion award less one if hold income was paid.)
+**PR-08 Hold mark (`HOLD`).** A problem may print a **hold mark** at one position, or "hold: none". A problem with a hold mark must have a conclusion award of at least 1. When the problem enters play, put its conclusion award on it as point tokens and mark one of them as its **hold token**. Hold income (ST-01 steps 4 and 5) moves the hold token to the Setter's score. Conclusion pays the Setter the tokens still on the problem. A problem that leaves any other way returns its tokens to the supply. (This is the same as paying the conclusion award less one if hold income was paid.)
 
-**PR-09 Panel effects.** A panel may print an effect. A **local** effect reads only that problem. A **global** effect applies to both seats wherever the affected action is taken. Some panel effects resolve at a named settlement step (for example, a once-per-problem Supply gain at ST-05).
+**PR-09 Panel effects.** A panel may print an effect. A **local** effect reads only that problem. A **global** effect applies to both seats wherever the affected action is taken. Some panel effects resolve at a named settlement step (for example, a once-per-problem Supply gain at ST-01 step 4).
 
 **PR-10 Arrivals.** Each problem prints an **arrival line**: what enters its zone, free, when it reaches each listed position. Arrivals are not panel effects. Section 11 gives the timing.
 
-**PR-11 Rewards.** A problem may print a holding reward for one outcome: a Solver holding if Secured, or a Setter holding if it concludes. Section 8 and ST-04 give how they are gained.
+**PR-11 Rewards.** A problem may print a holding reward for one outcome: a Solver holding if Secured, or a Setter holding if it concludes. Section 8 and ST-01 step 3 give how they are gained.
 
 **PR-12 Faction (`HOME`).** Every problem, Setter piece and holding belongs to one **faction** from the game's list. A faction has no rule of its own. A "Home: …" clause on a piece applies only at a problem of that piece's faction. A Solver card that uses Home names the faction.
 
@@ -240,7 +240,7 @@ The target, party and kit are fixed for the operation. Everyone else stays at th
 | Action | What it does | Setter intervention | Solver Reply |
 |---|---|---|---|
 | **Challenge** (`CHALLENGE`) | Attempt the current stage: name an open route and a committed leader with effort. Resolve under section 6 | At most one | At most one |
-| **Work an anchor** | Name a face-up unbroken power or a face-up specialist at the target, and a committed leader. Resolve under section 6 against the anchor's requirements. Only a clean match counts: it breaks the power in place at Strain 3, or removes the specialist. No stage clears; nothing can be conceded | At most one | At most one |
+| **Work an anchor** | Name a face-up unbroken power or a face-up specialist with an anchor at the target, and a committed leader. Resolve under section 6 against the anchor's requirements. Only a clean match counts: it breaks the power in place at Strain 3, or removes the specialist. No stage clears; nothing can be conceded | At most one | At most one |
 | **Scout** | Spend 1 effort from any member, including one at the base, to scout at the target (PP-10, HI-06) | None | At most one matching Reply, after declaring and before payment |
 | **Withdraw** | One party member takes Fatigue. The operation ends at once. Scores nothing; points already recorded stay | None | None |
 
@@ -313,7 +313,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 **CH-04 Replies.** A Reply is a Solver Plan invoked at step 3, prepared at the target or played from hand at its price under current modifiers. The Solver pays no hand-play surcharge and has no per-operation hand-play limit.
 
-- A **contribution** Reply needs at least one offered capability that matches the route, counting pending modifiers. Invoking it reserves the external slot (CH-06) for the whole attempt, even if it is cancelled or the Solver chooses not to allocate it.
+- A **contribution** Reply needs at least one offered capability that matches the route, counting pending modifiers. Invoking it reserves the external slot (CH-06) for the whole attempt, even if the Solver chooses not to allocate it.
 - A **satisfaction** Reply reserves the external slot and, at allocation, names one required clause that will count as met. If that capability is gone at the check, it meets nothing.
 - A **cancellation** Reply needs an intervention to cancel. It stops the pending effect; the Setter's costs, uses and recorded events stand. It leaves the external slot free.
 
@@ -503,7 +503,7 @@ An optional short opening that teaches the operation before the first cycle. A g
 
 **PL-03 A prologue round.** Play refresh, commitment, operation and settlement; skip preparation.
 
-- **Refresh.** In the second round, move each opener to II and clear helper uses. Raise effort and clear Fatigue as RF-02. Nobody gains Supplies or draws.
+- **Refresh.** Every round, raise effort and clear Fatigue as RF-02. In the second round, also move each opener to II and clear helper uses. Nobody gains Supplies or draws.
 - **Commitment.** The Solver commits exactly two members to one opener, or declines. The Setter gets three responses.
 - **Operation.** Six ticks; the Solver may only Challenge or Withdraw. Openers are never narrowed. The Setter may intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. No scouting, no anchors.
 - **No points.** A concession makes the job Salvaging and records nothing. An overrun fatigues the party and records nothing.
@@ -539,8 +539,8 @@ An optional short opening that teaches the operation before the first cycle. A g
 - its words for every engine reference it uses, in a conformance record (AU-03);
 - six capability names, and which one is keyed;
 - the faction list and one base holding and helper per faction;
-- the problem pool: tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels;
-- the members and their capabilities (each with printed effort 3);
+- the problem pool, with at least five minor problems and at least 18 problems that are not finales, so that the board and queue can always be dealt (SU-02): tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels;
+- the members: how many, their capabilities (each with printed effort 3), and which one, if any, is the lead figure;
 - two decks of 40 cards;
 - specialist, helper, holding and token power profiles, including each specialist's price, move price and anchor;
 - the seed power;
@@ -550,7 +550,7 @@ An optional short opening that teaches the operation before the first cycle. A g
 - prologue data (section 14), or "none";
 - card text, which may make exceptions for that card (AU-06).
 
-**GD-04 Changing the engine.** A game that needs something the engine does not allow proposes an engine change; it never changes the engine for itself. Anyone may propose a change upstream at any time. It goes into the engine if it holds for every game consuming these rules and each of them is better for it, or at least no worse. Exceptionally, John may accept a change that some game cannot follow because it is worth that cost; that game then stays on the last serial it conforms to while the others move on. A serial never changes after release, so a game pinned to it keeps working. Accepted changes are made in the text as new versions of the current serial (SERIALS.md). A new serial is a formal release, cut deliberately, never automatically; each conforming game is reconciled again before it moves to it.
+**GD-04 Changing the engine.** A game that needs something the engine does not allow proposes an engine change; it never changes the engine for itself. Anyone may propose a change upstream at any time. It goes into the engine if it holds for every game consuming these rules and each of them is better for it, or at least no worse. Exceptionally, the engine's owner may accept a change that some game cannot follow because it is worth that cost; that game then stays on the last serial it conforms to while the others move on. A serial's published versions never change, so a game pinned to it keeps working; errata add a new version (AU-03). Accepted changes are made in the text as new versions of the current serial (SERIALS.md). A new serial is a formal release, cut deliberately, never automatically; each conforming game is reconciled again before it moves to it.
 
 ## Appendix A. Engine references
 
