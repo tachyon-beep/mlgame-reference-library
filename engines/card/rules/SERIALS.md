@@ -1,10 +1,21 @@
 # Card engine rules: serial register
 
-Each tracked version of the [card engine rules](card-engine-rules.md) gets a serial. A serial is issued only when the text has been reconciled rule for rule with the game it was formalised from, and contains nothing of that game's setting. A ruleset that has not been reconciled with a tracked version has no serial.
+A **serial** is a formal release of the [card engine rules](card-engine-rules.md). Serials are cut deliberately, as releases, never automatically on an update. A serial is issued only when the text has been reconciled rule for rule with the game it was formalised from, and contains nothing of that game's setting. A ruleset that has not been reconciled with a tracked version has no serial.
 
 | Serial | Date | Formalised from | Reconciliation | Status |
 |---|---|---|---|---|
 | 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
+
+## Versions
+
+Each published change to the rules text between releases is a version of the current serial, named `<serial>.<UTC time stamp>`. The version the text carries is in its header line.
+
+| Version | Commit | Change |
+|---|---|---|
+| 0001.20261128T1103Z | 87c52ac | Serial 0001 issued after the reconciliation and confirmation passes |
+| 0001.20261128T1121Z | e546a3d | Authority order stated (formal specification, engine rules, game book through its two parents). Wording only |
+| 0001.20261128T1122Z | 4d3360b | Section 16 marks fixed engine versus game data, and how the engine changes. Wording only |
+| 0001.20261128T1123Z | the commit carrying this row | Serials become deliberate releases; versions get time stamps; a release may leave a game pinned to an older serial. Wording only |
 
 ## Authority order
 
@@ -26,4 +37,4 @@ Other rulesets on this engine have no serial until they conform to a tracked ver
 
 ## Issuing a new serial
 
-A change to the engine rules that changes a mechanic gets the next serial (0002, and so on). Wording that changes no mechanic keeps the serial. Each conforming ruleset is reconciled again before it moves to the new serial; until then it stays on the old one.
+A new serial is a formal release, cut deliberately (by John's decision), never automatically. Accepted engine changes, including mechanic changes, are made as new versions of the current serial until the next release is cut. Each release records its source and reconciliation here. A conforming ruleset is reconciled again before it moves to the new serial; until then it stays on the old one and names the version it was reconciled against. A release may deliberately leave a game behind: if a change is judged worth losing that game's support, the game stays pinned to its last serial (for example, one game on 0001 while the rest move to 0002). Released serials are never edited, so a pinned game stays playable.

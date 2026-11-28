@@ -10,8 +10,8 @@ The neutral rules of the shared card engine, with no setting. This is document 1
 
 **Authority.** Duplication is permitted, but authority is never in doubt. The formal specification of a serial comes first, then these rules, then a game book, which is authoritative only for its own pairing of an engine serial and a setting serial, and only through those two parents. Serial 0001 has no formal specification yet. See rule AU-01.
 
-**Changing a rule.** A change here must work for every game on the engine. Make it here first, then in each game's book. A game may not change these rules for itself; it supplies its own data (section 16 of the rules).
+**Changing a rule.** A change here must work for every game on the engine. Make it here first, as a new version of the current serial, then in each game's book. New serials are deliberate releases. A game may not change these rules for itself; it supplies its own data (section 16 of the rules).
 
 **Engine name.** The engine's permanent name is not chosen yet.
 
-Current serial: 0001 (see [SERIALS.md](SERIALS.md)). Licensed CC BY 4.0.
+Current serial: 0001; versions are time-stamped within it (see [SERIALS.md](SERIALS.md)). Licensed CC BY 4.0.

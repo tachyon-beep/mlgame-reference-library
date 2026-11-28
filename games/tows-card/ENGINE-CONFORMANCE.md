@@ -6,7 +6,7 @@
 
 **Authority.** Duplication is permitted, but authority is never in doubt. This game book is never authoritative on its own, only through its two parents: the engine rules at serial 0001 for mechanics (below the formal specification of 0001, which does not exist yet), and the [setting bible](../../settings/bellweather-basin/setting-bible.md) for setting, at a setting serial still to be issued. Within this pairing, the game's card data is authoritative for what each card says. Where the Rulebook's wording and serial 0001 differ on a mechanic, serial 0001 decides and the Rulebook is corrected at its next revision.
 
-**Parents.** Engine: card engine rules serial 0001. Setting: Bellweather Basin setting bible, no serial yet. Until the setting bible has a serial, this pairing is tied to the bible's text on the `rc2` branch.
+**Parents.** Engine: card engine rules serial 0001, reconciled against version 0001.20261128T1103Z (later 0001 versions are wording only). Setting: Bellweather Basin setting bible, no serial yet. Until the setting bible has a serial, this pairing is tied to the bible's text on the `rc2` branch.
 
 **Points the Rulebook should state at its next revision.** Serial 0001 spells out some things the Rulebook leaves implicit; they are listed in [FLOW-BACK.md](../../engines/card/rules/FLOW-BACK.md) sections B and C (for example C9 to C11). None changes a printed result.
 
