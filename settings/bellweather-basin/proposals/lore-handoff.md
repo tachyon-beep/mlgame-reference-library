@@ -4,6 +4,8 @@
 
 Everything here is intent. The wording in the bible is the owner's to write.
 
+The owner may reject any item. Where it does, the proposing lane makes its game work without the change (ADR-0003, "When the owner says no"), so a rejection needs only a line saying what the item would have broken.
+
 ## The test John set
 
 A reasonable change that breaks nothing else is permitted. Once made it is canon for every game, because the lore is as universal as the rules (ADR-0003). So each item below was reviewed with one question: **does it break anything else**, meaning the bible as printed, the card game's cards and endings, Main Street, or another addition here.
