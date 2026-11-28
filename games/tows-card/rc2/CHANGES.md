@@ -147,7 +147,7 @@ About a quarter of the guide (roughly 5,000 words) is card-game chapter. The res
 | Sections 1 to 5 all fixed fact | Fair. Some passages are imagined evenings | The bible now says which kinds of passage are possibilities |
 | Mara as an agent who never agreed | Fair, and already canon | One sentence added: the station needs a yes to each thing it asks, never to being the one it asks |
 
-The review also asked for the setting's invariants in one place. The bible's reference section now opens with "What every game keeps": twelve short lines, each restating something the guide already says.
+The review also asked for the setting's invariants in one place. The bible's reference section now opens with "What every game keeps": sixteen short lines (four added at the skirmish work's suggestion: it came back by itself, the fixed desks, no cure, only the friends say it aloud), each restating something the guide already says.
 
 **John's ruling on the threes (28 Nov).** A discrete event in the canon can have three named consequences without those being the only three. So the bible keeps the three saved productions and the three first jobs, and says the other desks had plans and beginnings of their own that nobody listed. This replaces the first two verdicts above.
 

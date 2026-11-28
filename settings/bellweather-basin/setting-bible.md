@@ -486,6 +486,8 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 A game set in the Basin can change scale, cast and subject. These it does not contradict.
 
 - **The help is real.** The station does warn drivers, find rides and give the club a room. What it slowly takes is real too.
+- **It came back by itself.** Nobody owns it, runs it or is employed by it. There is no lease, no payroll and no manager.
+- **The Host and four desks,** and one local desk in each town beyond Bellweather. Each desk has one thing left undone and one thing it wants.
 - **No hands.** In the first arc a desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork.
 - **It needs a yes.** Anything bigger than the call needs a person to agree and do it, one thing at a time.
 - **Everyone has a good reason.** There are no villains and no monsters. The people who run its errands are neighbors.
@@ -494,6 +496,8 @@ A game set in the Basin can change scale, cast and subject. These it does not co
 - **Mara has said no to the reunion.**
 - **A person's answer belongs to that person,** however the evening comes out.
 - **The harm is small, ordinary and lasting,** and it is rare. Poverty is not the menace.
+- **There is no cure.** Nothing switches the station off or drives it out. If the friends hold, it is still there and the work is still owed.
+- **Only the friends say it out loud.** The rest of the Basin treats Channel 47 as a strange neighbor it has stopped asking about.
 - **The far end is not happiness.** The station counts by the town, never by the person.
 - **The open questions stay open.** See "Deliberately left open".
 - **The time and place.** A declined farming and mining basin in the mid-2000s: landlines, answering machines, patchy cell signal, no social media.
