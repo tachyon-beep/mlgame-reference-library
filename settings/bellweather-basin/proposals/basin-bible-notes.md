@@ -1,4 +1,4 @@
-# Basin bible: provenance and handoff notes
+# Basin primer: provenance and handoff notes
 
 **28 November 2026.** Working notes that sit beside `basin-bible.md`. The bible itself is setting only. Everything about particular games is kept here.
 
@@ -62,3 +62,5 @@ Settled by John on 28 November: settings and engines are separate axes, so the b
 ## Source and status (28 November 2026)
 
 Drafts 0.1 to 0.3 were taken from the Lore Guide on the card game's `main` (e387841). Draft 0.4 is reconciled with the `rc2` branch (43bb0b7): the origin and Host passages, the three ways the town can go, why the friends go back, the friends' success as the station sees it, the far end ("counts by the town, never by the person") and the two writer notes on the station's limits. The bible has no score numbers, program numbers or card terms. Two things in rc2 were left for the card-game chapter: the three productions the station saves to one side (reunion, Jo's farewell, payday), which is schedule machinery, and the worked evenings. The RC2 lane's own map of the Lore Guide is in `rc2/CHANGES.md` under RC2-10 and agrees with the sorting table above.
+
+**Decision (John, 28 November 2026).** The full text on the card game's `rc2` branch, `constructed-games/settings/bellweather-basin/setting-bible.md`, is the Basin bible. `basin-bible.md` here is its short primer from draft 0.5, and uses the bible's naming of a first arc and a second arc. Where the one shared copy finally lives is still open.

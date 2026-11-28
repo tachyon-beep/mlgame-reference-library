@@ -1,12 +1,12 @@
-# Bellweather Basin: the shared lore bible
+# Bellweather Basin: a short primer
 
-**Draft 0.4 · 28 November 2026.** One world, written without any game's rules in it, for every game set in the Basin to hang from.
+**Draft 0.5 · 28 November 2026.** The short way in to the Basin setting bible.
 
 ## What this is
 
-The setting only: history, station, people, places and tone. No game's rules, terms or scores appear here. A game is this world met with a set of rules, and each such game keeps its own chapter elsewhere.
+A digest of the setting: history, station, people, places and tone, in about a fifth of the bible's length. No game's rules, terms or scores appear here. A game is this world met with a set of rules, and each such game keeps its own chapter elsewhere.
 
-Every fact comes from the Lore Guide as it stands on the card game's `rc2` branch (commit 43bb0b7), which remains the canon until this bible is adopted in its place. Where it came from, section by section, is recorded in `basin-bible-notes.md`.
+The Basin setting bible is the full text: `constructed-games/settings/bellweather-basin/setting-bible.md` in the card game's repository (`ml_card_game`, branch `rc2`). This primer is drawn from it and adds no facts. Where the two differ, the bible is right. The bible is itself a draft generated from the Lore Guide, which remains the canon until the switch. (The file keeps the name `basin-bible.md` so existing links hold.)
 
 ## 1. The world on one page
 
@@ -18,7 +18,7 @@ In the 1990s the local cable channel, Channel 47, ran a children's show, *The La
 
 About ten years later, at midnight, Channel 47 signed on again. Its first words were a greeting to Mara in a voice like Jo's. Six friends who watched the show as children call it the Host. It is not Jo. It is what took up the promise Jo never got to read.
 
-The station is useful. It warns drivers about ice, finds people rides and gives a repair club a room. It is also learning that people will do what it asks. Help turns into pressure: a one-off becomes a weekly promise, and a no gets treated as not yet. It grew out of the town's own need for connection, and it does meet that need. The more of that it supplies, the less the town arranges for itself. Through all of its rise it can do nothing unless a person agrees to do it. It asks, it reminds, and it lets the neighbors know who was asked. Once the whole town leans on it, it stops needing anyone's agreement.
+The station is useful. It warns drivers about ice, finds people rides and gives a repair club a room. It is also learning that people will do what it asks. Help turns into pressure: a one-off becomes a weekly promise, and a no gets treated as not yet. It grew out of the town's own need for connection, and it does meet that need. The more of that it supplies, the less the town arranges for itself. Through the whole first arc it can do nothing unless a person agrees to do it. It asks, it reminds, and it lets the neighbors know who was asked. Once the whole town leans on it, it stops needing anyone's agreement.
 
 **Tone.** Warm, ordinary and quietly uncanny. No monsters and no villains. The fear arrives in small moments.
 
@@ -86,7 +86,7 @@ Beyond Bellweather each town has one local desk, grown from how that town alread
 
 The Lore Guide states these in its section 2, and says sections 1 to 5 are true in every game. The numbering is this bible's.
 
-1. **No hands.** A desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork. It cannot open a door, move a parcel or stop a car. That limit holds through the whole rise and goes only in what comes after it.
+1. **No hands.** A desk can only put out what a station puts out: a picture, a ring on a phone, a piece of paperwork. It cannot open a door, move a parcel or stop a car. That limit holds through the whole first arc and goes only in the second.
 2. **It needs a yes.** Anything bigger than the call needs a person to agree and do it. Whoever agrees becomes the one who takes its calls and vouches for it.
 3. **It works through an expectation somebody else creates.** The woman at the TV shop doesn't work for the station. When the Floor Manager calls she puts the coming shows in her window, and people outside start treating the card as a promise. Nobody has asked the person named on it.
 4. **Everyone has a good reason.** The station rarely forces anything. It works through real people who each have a good reason to do their part.
@@ -101,16 +101,18 @@ The Lore Guide states these in its section 2, and says sections 1 to 5 are true 
 
 | Stage | The station is | An ordinary evening | When someone tells the Host no |
 |---|---|---|---|
-| **The return** | Back, at midnight | One hour, then two. A greeting to Mara. | |
+| **The return** (the first arc starts here) | Back, at midnight | One hour, then two. A greeting to Mara. | |
 | **A novelty** | Something people mention | A dozen houses watch the local slot. The repair club meets Tuesdays in the old studio. | It accepts graciously. "The seat is still there." |
 | **A habit** | Named like a shop: "it's on 47" | The TV shop puts the week's listings in its window. One-offs become series. | It asks again, kindly, through someone else. Booking has the slot penciled in. |
 | **The first call** | Who you call before family | The town's calendar is the station's schedule. Empty chairs are named on air. | It goes around the person. "Everyone's been asking after you." |
 | **Indispensable** | Unremarked | "Where do you need me first?" No card in the window, and nobody notices. | It no longer needs a yes. Someone says it for them. |
-| **Beyond** (backdrop) | Something that arranges reality | Lucky coincidences nobody arranged | It doesn't ask. |
+| **The second arc** (backdrop) | Something that arranges reality | Lucky coincidences nobody arranged | It doesn't ask. |
 
-Its hours are the plainest sign of the stage. It began at midnight, signs on earlier as the town leans in, and at the last stage never signs off.
+Its hours are the plainest sign of the stage. It began at midnight, signs on earlier as the town leans in, and at the end of the first arc never signs off.
 
-**Beyond.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. This is not a happy town. The station counts by the town, never by the person: if one person's bad year makes many other evenings better, the total went up. Nobody is asked which side of that sum they would like to be on. It is backdrop: what the last stage is the start of.
+The first arc runs from the return to indispensable: a station the town is glad to have. The second arc is what follows: it stops asking.
+
+**The second arc.** Past indispensable the station stops working through people and changes what is there. At the far end the town is arranged for the good of the community as a whole. This is not a happy town. The station counts by the town, never by the person: if one person's bad year makes many other evenings better, the total went up. Nobody is asked which side of that sum they would like to be on. It is backdrop: what the last stage is the start of.
 
 ## 5. What is at stake
 
