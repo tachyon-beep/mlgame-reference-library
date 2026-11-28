@@ -8,7 +8,7 @@ A game book names the lore version and the engine version it was built from, and
 
 | Serial | Released | What it is |
 |---|---|---|
-| 0001 | 28 November 2026 | The consolidated bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
+| 0001 | Not yet cut. Versions are being tracked below until John cuts it | The consolidated bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
 
 ## Versions of serial 0001
 
