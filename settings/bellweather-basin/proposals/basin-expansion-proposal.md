@@ -10,7 +10,7 @@ The Basin was written for one game, a card game about evenings at a station, so 
 
 Every addition is a fact about the world. None is a rule, and none assumes who the players are or that there are two sides. The base text is the setting bible on the library's `rc2` branch (`settings/bellweather-basin/setting-bible.md`).
 
-**How it was made.** Four drafters each read the full bible and the invariants below and proposed additions for one kind of game: tactical, strategy, puzzle, story. That gave 78 proposals, sorted into a first draft. An independent reviewer then read that draft against the bible, the card game's rulebook, chapter and program text, and the Main Street mock-up, and tried to break it. It found 3 blockers, 21 things to fix and 15 minor points. This draft is the result. The drafters' text and the review are kept in `/mnt/project-files/necro-themes/expansion-working/`. They are raw material only, and this document wins where they differ.
+**How it was made.** Four drafters each read the full bible and the invariants below and proposed additions for one kind of game: tactical, strategy, puzzle, story. That gave 78 proposals, sorted into a first draft. An independent reviewer then read that draft against the bible, the card game's rulebook, chapter and program text, and the Main Street mock-up, and tried to break it. It found 3 blockers, 21 things to fix and 15 minor points. This draft is the result. The drafters' text and both reviews are kept in `working/` beside this file. They are raw material only, and this document wins where they differ.
 
 ## What the review changed
 
