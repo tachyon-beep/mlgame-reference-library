@@ -16,7 +16,7 @@ Three findings reshaped the proposal, and they are worth knowing before reading 
 
 1. **The first draft built too lively a valley.** A weekly supper touring four towns, an annual picnic, seven Saturday events, four boards, five meetings and two dozen named groups add up to a place that is busy and well joined. The bible's premise is the opposite: "four thinning towns that barely talk". The station only makes sense where that is true. So this draft follows a rule: **for each thing that still runs, more are thin or gone, and nothing comes out even.** Counts are unequal between towns on purpose.
 2. **Two additions contradicted printed cards.** One school for the whole Basin, and the hall's chairs going home with people, each made an existing card or ending false. Both are reversed here. The lesson is in "What happens next": every accepted item has to be read against the card text, not only the bible.
-3. **Town customs kept turning out to be mirrors of the station.** A custom of saying yes for an absent neighbor, a rule against asking twice, things taken "for safekeeping": each explains one of the station's oversteps by a habit of the town. The first draft declined one of these and let six through. This draft keeps two on purpose and marks them.
+3. **Town customs kept turning out to be mirrors of the station.** A custom of saying yes for an absent neighbor, a rule against asking twice, things taken "for safekeeping": each explains one of the station's oversteps by a habit of the town. The first draft declined one of these and let six through, and draft 2 kept only two. **That was the wrong call and John reversed it on 28 November:** each desk formed around a need the town stopped meeting and carries a town habit further, so echoes are how the setting works. They are now marked, not removed.
 
 ## What the second review changed
 
@@ -26,7 +26,8 @@ A second reviewer, a different model asked for an outside view, read draft 2 wit
 - **Guard sentences moved out of the world.** Lines such as "nobody thinks less of a dark house" were the authors heading off a misreading, and in a bible they would read as the setting protesting. They are now in the notes.
 - **Stage tags now name a stage.**
 - **Praise and process notes removed from the entries.**
-- **Not fixed in this draft, and said so:** the proposal still breaks its own thinning rule and still leans on Bellweather (see "Still missing"), and the policy on customs that echo the station is disputed (open call 3).
+- **Echoes allowed.** The policy on customs that echo the station was disputed by this review and John settled it: they stay, marked.
+- **Not fixed in this draft, and said so:** the proposal still breaks its own thinning rule and still leans on Bellweather (see "Still missing").
 
 ## The lore invariants
 
@@ -60,7 +61,7 @@ Each entry ends with tags.
 
 **Stage** marks an entry that is only true at some point in the station's climb. The tag names the stage. Those entries belong with the bible's stage material and not as flat statements.
 
-**Risk** is low, medium or high, with the worry. **Mirror** marks a custom that echoes something the station does. Draft 2 marked two and missed several. The policy is open call 3.
+**Risk** is low, medium or high, with the worry. **Echo** marks a town habit that a desk carries further, and names the desk. Echoes are wanted (John, 28 November). Two limits: an echo is never written in the station's voice, and never so that the town is to blame for what the station does with it.
 
 ---
 
@@ -84,7 +85,7 @@ Each entry ends with tags.
 
 **1.8 Township Day.** A picnic the township held in late June. It is remembered, and some years somebody tries to hold it again. *Township. Risk: low.*
 
-**1.9 The Saturdays.** The old calendar had a Saturday event most weeks of the cold season, turning through the towns. Two or three survive, unevenly: a chili feed, a tool swap, a breakfast when the river ice goes out. The rest lapsed when the Saturday bus went. By custom whoever does the work one year has it the next, so a revived Saturday often has two groups who each did most of it. *Township. Risk: low.*
+**1.9 The Saturdays.** The old calendar had a Saturday event most weeks of the cold season, turning through the towns. Two or three survive, unevenly: a chili feed, a tool swap, a breakfast when the river ice goes out. The rest lapsed when the Saturday bus went. By custom whoever does the work one year has it the next, so a revived Saturday often has two groups who each did most of it. *Township. Echo: Booking, where a one-off becomes a promise. Risk: low.*
 
 ## Module 2. The lie of the land
 
@@ -106,7 +107,7 @@ Each entry ends with tags.
 
 **2.8 Who can open what.** Most arrangements in the Basin come down to a key. The med cart is the shift lead's. The school is the custodian's. The fire shed key is on a nail any volunteer can find. The co-op's name drawer has no key, and you lift the corner if you have been shown. The clinic has one volunteer with one set. The station holds none. *Town, with Friends as holders in their printed jobs. Risk: low. Cut from twelve doors to five. The clinic line matches the card that depends on it.*
 
-**2.9 Back steps.** In Alder Landing help that is not to be mentioned goes to the back steps after six, is set down without a word, and is never thanked in public. *Town. Mirror. Risk: low. The first draft made this a rule for all four towns, which took one town's printed question and made a printed Bellweather scene read as a second injury.*
+**2.9 Back steps.** In Alder Landing help that is not to be mentioned goes to the back steps after six, is set down without a word, and is never thanked in public. *Town. Echo: the Ledger, which keeps what this custom leaves unsaid. Risk: low. The first draft made this a rule for all four towns, which took one town's printed question and made a printed Bellweather scene read as a second injury.*
 
 **Held for the setting lane, not proposed here:** where the depot is and whose it is, and which town has which clinic. The cards use both words in more than one way, and each needs reading against the program text before anything is fixed.
 
@@ -122,7 +123,7 @@ Each entry ends with tags.
 
 **3.5 The day.** The mine, the warehouse and the nursing home keep three shift clocks that do not line up. At a change of shift a street is full for fifteen minutes. Between changes it is empty. The gaps are when a ride is hardest to find, and people know who usually covers each one. *Town. Risk: low. The station's own hours belong to the bible's stage table.*
 
-**3.6 The money year.** Mine pay every second Friday, county checks at the start of the month, cattle money once in the fall. Between those the store keeps tabs in a notebook, and what nobody is paid for runs on jars and breakfasts. *Town. Risk: medium. Kept short so money does not become the subject.*
+**3.6 The money year.** Mine pay every second Friday, county checks at the start of the month, cattle money once in the fall. Between those the store keeps tabs in a notebook, and what nobody is paid for runs on jars and breakfasts. *Town. Echo: the Ledger, for the notebook of tabs. Risk: medium. Kept short so money does not become the subject.*
 
 **3.7 The Wednesday supper.** There used to be one midweek supper that went round the four towns. The round lapsed with the late bus. It is still held in two of them, and people who remember the round still say "our Wednesday". *Town. Risk: low. This leaves Main Street's open call (is its Wednesday supper Sam's church kitchen) open for John.*
 
@@ -136,17 +137,17 @@ Each entry ends with tags.
 
 **4.3 How a circle fills and thins.** People arrive by marrying in, starting a shift, retiring or coming back for a parent, and leave the same ways. Nobody is thrown out. A circle that gets listed in the TV shop window fills with people who saw the card, and by spring two of the old hands are sitting together at the end. *Town, with Station for the listing. Stage: a habit onward. Risk: low.*
 
-**4.4 The usual names.** Put every roster in the Basin side by side and the same names come up. People say you should not ask the same house twice before the season turns. They say it, and in a hard month they ask anyway. *Town. Mirror. Risk: low.*
+**4.4 The usual names.** Put every roster in the Basin side by side and the same names come up. People say you should not ask the same house twice before the season turns. They say it, and in a hard month they ask anyway. *Town. Echo: Booking, which asks again. Risk: low.*
 
 **4.5 What still runs.** The bible shows services lapsing one at a time. This entry asks the setting lane to write the plain list, town by town and uneven: what each town still does for itself, what is down to one person, and what is gone. *Town. Risk: low as a request. The first draft asserted "sixteen, four per town" and a grid of twenty-eight names as a measure of a town's health. Both were score sheets and are declined.*
 
 **4.6 Who you ask.** A handful of questions come up in every household's month: is the road open, who is driving, did my parcel come, is school on, who needs a meal, what is on this week. In each town people know who to ask each one. *Town. Risk: low.*
 
-**4.7 Standing meetings.** Each has its own way of handling someone who is not in the room, and none of them is tidy. At Roster Night a name goes down in pencil for a man who is not there, because somebody has to be on for Thursday, and it mostly stands unless he objects. At the co-op a note left at the counter is read out. At the library they talk until nobody objects, which favors whoever stays latest. At the route breakfast a stop stays on if a rider is there to ask for it, and comes off if nobody is. *Town. Mirror (Booking's "penciled in"; saying yes for someone absent). Risk: medium. Draft 2 made every one of these careful so that the station would read as a departure from the town. That made the station a plainer villain and put the town on the friends' side. This version is an ordinary shortcut that a desk could carry further. It does not go as far as the first draft, where a neighbor's yes simply stood. Depends on open call 3.*
+**4.7 Standing meetings.** Each has its own way of handling someone who is not in the room, and none of them is tidy. At Roster Night a name goes down in pencil for a man who is not there, because somebody has to be on for Thursday, and it mostly stands unless he objects. At the co-op a note left at the counter is read out. At the library they talk until nobody objects, which favors whoever stays latest. At the route breakfast a stop stays on if a rider is there to ask for it, and comes off if nobody is. *Town. Echo: Booking ("penciled in") and the yes said for someone absent. Risk: medium. Draft 2 made every one of these careful so that the station would read as a departure from the town. That made the station a plainer villain and put the town on the friends' side. This version is an ordinary shortcut that a desk could carry further. It does not go as far as the first draft, where a neighbor's yes simply stood.*
 
 **4.8 Rounds.** A few people walk or drive the same round at the same hour, and a town tells time by them: the dam gauge in the morning, the mail, the book box to the nursing home, the day-old bread, the man who tries the doors of the empty shops at dusk. In Garnet Crossing someone walks a door round to the houses a phone cannot be trusted to reach, and has asked twice who does it when she cannot. *Town. Risk: low.*
 
-**4.9 Two trees.** The fire-station tree and the newer school tree cut the same houses different ways, so a household can get two correct answers that disagree within ten minutes. *Town. Risk: low.*
+**4.9 Two trees.** The fire-station tree and the newer school tree cut the same houses different ways, so a household can get two correct answers that disagree within ten minutes. *Town. Echo: Breaking News, which offers one answer everybody gets. Risk: low.*
 
 **4.10 Standing disagreements.** Long-running disputes in which both sides are right: heat or hours at the library; the warehouse lights on Canal Street; who has the missing chairs; front or back for the night van; whether to thank people aloud; the bus stop at the gravel end; one man's word about the bend or word everyone gets; choir practice and the hymn hour wanting the same night. None has come to a vote. People on opposite sides of one are usually on the same side of another. *Town. The last two lean on Station. Risk: low.*
 
@@ -194,9 +195,9 @@ Each entry ends with tags.
 
 **6.10 Local games.** A bingo night in a church basement, with a caller whose names for the numbers are the Basin's own and bus tokens for markers. In Morrow Flat, two card games: Shift, fast and played in partners at the bunkhouse, and Fence, slow and played in the farm kitchens, and which you were taught says who you are. *Town. Risk: low. The first draft's nightly pool on the detective show sat too close to what one card wins by airing, and is dropped.*
 
-**6.11 Taped over.** A blank tape cost money, so the Basin taped over. A cassette that began as a council meeting got a birthday on it, then a ball game, then twenty minutes of Jo. Each old title is struck through once on the spine. Once the station is a habit, people send tapes out to the studio, and one that comes back, by the same neighbor who took it out, has a clean label listing what is on it, and a line for a name. *Town, with Station for the last sentence. Stage: a habit onward. Risk: low to medium. The first draft had labeled tapes turning up in a box at the laundromat with nobody carrying them, which was the station acting off its own premises.*
+**6.11 Taped over.** A blank tape cost money, so the Basin taped over. A cassette that began as a council meeting got a birthday on it, then a ball game, then twenty minutes of Jo. Each old title is struck through once on the spine. Once the station is a habit, people send tapes out to the studio, and one that comes back, by the same neighbor who took it out, has a clean label listing what is on it, and a line for a name. *Town, with Station for the last sentence. Echo: the Archive, which wants a name on the sleeve. Stage: a habit onward. Risk: low to medium. The first draft had labeled tapes turning up in a box at the laundromat with nobody carrying them, which was the station acting off its own premises.*
 
-**6.12 The feed calendar.** The co-op gave out a wall calendar with twelve pen drawings of the Basin and twelve sayings. The last was printed the year the co-op was cut back. People kept it up because they liked the pictures, and then because taking it down seemed like saying something. *Town. Risk: low.*
+**6.12 The feed calendar.** The co-op gave out a wall calendar with twelve pen drawings of the Basin and twelve sayings. The last was printed the year the co-op was cut back. People kept it up because they liked the pictures, and then because taking it down seemed like saying something. *Town. Echo: Engineering, which would sooner repeat than leave a gap. Risk: low.*
 
 **6.13 Left blank on purpose.** The Basin already has a habit of leaving something out with care: the pink sheet with the names torn off, a pickup announced with no name, a time left blank until the man had called, the person who chose to walk. Every other set in this module can be completed, and a game built on completing sets risks making tidiness the point. This is the opposite motif, and it is what a game should reach for when it wants something left unfinished to mean something good. *Town and Friends. Risk: low. It adds no fact. It names a pattern the bible already prints. It replaces the first draft's "All in", a town phrase for a finished job that the station then printed on its Good Night card. That gave the station a visible way of keeping score.*
 
@@ -216,7 +217,7 @@ Kept so they are not proposed again. The later rows were declined after review, 
 |---|---|
 | No call to 47 has ever appeared on a phone bill; and long-distance billing between towns | A new uncanny fact about how the station works, and a billing detail that raises the same question from the other side. |
 | Labeled slots on the booth's cart rack that are empty and play anyway | New station behavior, and one label sat between two protected mysteries. |
-| A group keeps an absent person's place for a season | The town's custom explaining the Host's named chairs. |
+| A group keeps an absent person's place for a season | Declined in draft 1 as the town's custom explaining the Host's named chairs. Under the echo ruling this reason no longer holds, and it can come back. |
 | Paper stars in six season colors, a seventh never cut | Commits the show to a season count, raises "did Mara get one", and is a completable set that looks like the finished goodbye. |
 | Jo's goodbye notes as keepsakes | Invites "did Mara get one", which is open. |
 | Alder Landing's telling of 1997 as an unpaid cable bill | Sits on the station's saved "payday" production. |
@@ -227,7 +228,7 @@ Kept so they are not proposed again. The later rows were declined after review, 
 | The unlit ON AIR lamp at the diner and the studio clock that runs fast | Props waiting to do something. With the set and the pool they made the diner a station shrine. |
 | "Nobody claims to have taken anything from the desks" | With the cable-counter woman, her lost-property box and a painted-shut door, it pointed at where the letter was and said it was not carried off. |
 | A quiz ladder whose last reel is always missing | A pattern, not bad luck. |
-| Roster Night letting a neighbor say yes for an absent man | Cheapens the station's top rung. |
+| Roster Night letting a neighbor's yes simply stand for an absent man | Cheapens the station's top rung. 4.7 now has the milder version: a penciled name that mostly stands. |
 | A mapped cable trunk; a spare key to the mast hut; one place the bend can be seen from; an unclosed cable franchise file | Each hands someone a lever on the station: a wire to cut, a gate to open, a check on the bulletin, a paper trail to who owns the line. |
 | A count of sixteen services and a twenty-eight-name measure of a town's health | Score sheets. The setting's stakes are not a number. |
 | A paragraph cut from the co-op history to fit one page; a man paying the co-op's phone bill himself | Each quietly answers something the bible leaves alone: why the drivers were left out, and who the anonymous caller is. |
@@ -270,7 +271,7 @@ Main Street invented six town Circles and asked whether the setting really conta
 
 1. **Which building held the 1997 studio?** The bible says the old studio is out past the last houses, and also that a silver strip at the laundromat marks where the studio entrance used to be. It decides what can safely be said about the laundromat. Until it is answered, read Opal Rasmussen and Odell Varga, both placed at the laundromat in the cast, as provisional.
 2. **How thin the valley is.** ADR-0003 puts it as "its detail is mostly of what has shrunk, closed or stopped being asked for". This draft does not yet meet that. Say whether that is the standard, and the next draft adds the gone list and trims the running one.
-3. **Customs that echo the station.** Draft 2 treated them as a fault, kept two, and made the town's meetings careful so the station "reads as a departure". The second review argues this inverts the bible, which says each desk is "a real community need carried further than the town would carry it", and that it makes the station a plainer villain and puts the town on the friends' side. I think the review is right, and John's clarification of 28 November (each desk formed around a need the community stopped meeting, and only knows how to meet it better) points the same way: a town habit the station carries further is the setting working as designed. Recommended: echoes are allowed and wanted, one per desk at most, never in the station's voice, and never written so the town is to blame. Entries affected: 1.9, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11, 6.12.
+3. **Customs that echo the station.** Decided, 28 November: allowed. Entries 1.9, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11 and 6.12 are marked Echo with the desk each belongs to. The desk named on each is my reading and the setting lane should check it.
 4. **The kin ties between printed people** (5.3). Note that Bea and Etta as sisters joins two towns' local-desk stories in one family.
 5. **The cast as an appendix** (5.1), and which four or five people, if any, are promoted into the bible.
 6. **The second arc.** The bible now says "nothing here stops" a story being set there, while the card chapter treats it as backdrop. Two questions: may a game be set there, and must every addition stay true there? Today several are first-arc only and are tagged so.
