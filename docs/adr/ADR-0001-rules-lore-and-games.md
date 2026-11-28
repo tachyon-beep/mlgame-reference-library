@@ -39,9 +39,9 @@ The purpose is to keep the conditions that produce discoveries, not to freeze th
 8. **Games that share a setting do not share mechanics.** Work on one game never proposes changes to another game or its books.
 9. **The game must be a different experience from the engine's source game.** A rename that plays the same in the head is a failure, even if every rule is carried. The test: when a player explains why they made a move, does the explanation belong to this setting, or is it the source game's reasoning with the nouns swapped? Carrying every rule and delivering a different experience are two separate tests, and passing one says nothing about the other.
 10. **If nothing fits, the game is not made.** When a game cannot be built without changing an engine rule or a lore invariant, the answer is a different slice of the setting, a proposed addition to it, a change proposed upstream, or no game at that crossing. A crossing that fails is written up with the reason. A documented failure is a result.
-11. **Rules and game data are different things.** An engine holds fixed rules that every game on it keeps, and it declares what a game may author within them: which rosters, cards, items or scenarios a game may write, and in what shape. The freedom is whatever the engine declares, never whatever the game assumes. Where an engine has not yet said, the game treats its existing data as fixed and asks.
+11. **Rules and game data are different things.** An engine holds fixed rules that every game on it keeps, and it declares what a game may author within them: which rosters, cards, items or scenarios a game may write, and in what shape. The freedom is whatever the engine declares, never whatever the game assumes. Where an engine has not yet said, the game treats its existing data as fixed and asks. Story wrappers that change no state (an epilogue, a coda, a flavor prompt) belong freely to the game chapter. Anything that changes the starting state or the sequence of play, such as a prelude or a tutorial setup, is only allowed where the engine provides for it.
 12. **What happens in play is not canon.** The setting bible says what is true of the world and what can coherently happen in it. The outcome of a match or a campaign is one possible history. It has no authority over any other game unless it is separately accepted as a setting addition.
-13. **Every game names its parents.** A game records which version of its engine and which revision of its setting it was built and checked against. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
+13. **Every game names its parents.** A game records which version of its engine and which revision of its setting it was built and checked against. Games pin to a named parent version and move to a newer one deliberately. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
 
 ### What travels back up
 
@@ -73,7 +73,7 @@ The design wiki is a record of what has been learned, with the kind of evidence 
 | An addition to a setting | John accepts; the setting's owner lane lands it | Proposed with the invariants it comes near, then checked by an independent reviewer for tone and for fit with every existing game, before John sees it |
 | Term names, flavor, wording, presentation | The lane doing the work | Decided and reported, not asked |
 | Which slice of a setting a game uses | The game's lane | Stated in the game chapter |
-| Administrative fixes | The lane doing the work | Pre-approved |
+| Administrative fixes | The lane doing the work | Pre-approved. These are typos, broken links, and layout or build fixes that change no meaning, tone or number. Anything that changes wording a reader would notice is not administrative |
 
 John's explanations of what he means are intent, not text to print. The lane captures the intent and writes fresh wording.
 
@@ -83,7 +83,7 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 ### Checks before anything ships
 
-- **Engine side:** the game's starter set matches the engine's source data number for number; no rule was dropped; no rule's effect changed under a new name.
+- **Engine side:** the game's starter set matches the engine's source data number for number; no rule was dropped; no rule's effect changed under a new name. Where the engine has executable checks, the number-for-number match is run by them and not by eye.
 - **Setting side:** the game chapter is read against the bible's lore invariants, and against the bible's tone rules in both directions if the engine is symmetric.
 - **Independent review:** a reviewer who did not write the work. Reviewers get the text, not the author's conclusions. One reviewer may do several of the reviews below, but each gives its own result, and passing one does not imply passing another.
 
@@ -127,7 +127,7 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 ## Revision notes
 
-28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; "third-party" defined.
+28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; setting provenance and licence stated. From a second outside review the same day: version pinning made explicit; story wrappers separated from preludes that change starting state; the engine-side match automated where checks exist; "administrative fixes" defined. Both reviews recommended a central home for ADRs and bibles and keeping lore invariants inside the bible, which matches the recommendations under Open.
 
 ## Related
 
