@@ -2,7 +2,7 @@
 
 [Historical A4 proof](The-One-Who-Stayed-r10-reviewed-A4.pdf) · [Claude’s supplied copy](../../../design/Bellweather-design-reference.pdf)
 
-This editorial copy uses the project’s editable r10 print layout. The supplied PDF has its own illustrated layout and pagination. The comparison used its teaching prose and rulings alongside the [ordinary rulebook](../../../../../constructed-games/themes/the-one-who-stayed/playtest/rulebook.md), [rules desk](../../../../../constructed-games/themes/the-one-who-stayed/edition/rules-desk.md), [printed deck text](../../../../../constructed-games/themes/the-one-who-stayed/playtest/decks.md) and [worked rulings](../../../../../constructed-games/themes/the-one-who-stayed/playtest/rulings.md).
+This editorial copy uses the project’s editable r10 print layout. The supplied PDF has its own illustrated layout and pagination. The comparison used its teaching prose and rulings alongside the [ordinary rulebook](../../../../../games/tows-card/playtest/rulebook.md), [rules desk](../../../../../games/tows-card/edition/rules-desk.md), [printed deck text](../../../../../games/tows-card/playtest/decks.md) and [worked rulings](../../../../../games/tows-card/playtest/rulings.md).
 
 | Passage | Editorial decision |
 |---|---|
@@ -29,4 +29,4 @@ These proofs document the review. Physical print and unaided teaching observatio
 
 [Read the illustrated A4 lore review](The-One-Who-Stayed-r10-lore-review-A4.pdf). The Bellweather opening follows the shop-window listing home with Vee. In the programme reference each r10 panel shares its page with three possible endings. The optional post-game coda follows P30.
 
-The released manual incorporates this review. The build reads the [edited endings](../../../../../constructed-games/themes/the-one-who-stayed/narrative-review-2026-11-25/15-programme-outcomes.md) and the [Bellweather opening](../../../../../constructed-games/themes/the-one-who-stayed/edition/bellweather.md).
+The released manual incorporates this review. The build reads the [edited endings](../../../../../games/tows-card/narrative-review-2026-11-25/15-programme-outcomes.md) and the [Bellweather opening](../../../../../games/tows-card/edition/bellweather.md).

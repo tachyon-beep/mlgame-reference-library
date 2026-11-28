@@ -7,7 +7,7 @@ author: "John Morrissey"
 
 # Громада-1: The Inquiry — preliminary card-engine mapping
 
-This is the mechanics half of the [world bible](hromada-1-world-bible.pdf). The setting half is [hromada-1-setting-bible.md](hromada-1-setting-bible.md). It maps the setting onto the card engine as Night Over Wernford implemented it in November 2026. It is preliminary: it was written while Wernford was the engine's only playable implementation. The [concept-fit review](hromada-1-fit.md) tests it against Wernford r6 and The One Who Stayed r10.
+This is the mechanics half of the [world bible](../../settings/hromada-1/world-bible.pdf). The setting half is [hromada-1-setting-bible.md](../../settings/hromada-1/setting-bible.md). It maps the setting onto the card engine as Night Over Wernford implemented it in November 2026. It is preliminary: it was written while Wernford was the engine's only playable implementation. The [concept-fit review](../../docs/reviews/hromada-1-fit.md) tests it against Wernford r6 and The One Who Stayed r10.
 
 ## Engine mapping
 
@@ -52,7 +52,7 @@ These passages sat in the setting sections of the world bible but describe how a
 
 ## Edits made in the split
 
-The [PDF](hromada-1-world-bible.pdf) is the untouched original. The setting bible follows it word for word except for these changes:
+The [PDF](../../settings/hromada-1/world-bible.pdf) is the untouched original. The setting bible follows it word for word except for these changes:
 
 - Two passages that describe game structure were moved into this document (above). The setting bible keeps a neutral version of the second: "The locals' ambiguity is fiction, never fact. The team is reliable … never in an actual betrayal."
 - "The game's vibe is Soviet X-Files" became "The setting's vibe".

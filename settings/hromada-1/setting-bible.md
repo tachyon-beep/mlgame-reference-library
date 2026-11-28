@@ -7,7 +7,7 @@ author: "John Morrissey"
 
 # Громада-1: The Inquiry — setting bible
 
-This is the setting half of the [world bible](hromada-1-world-bible.pdf). It is written for any game, not one engine. The preliminary card-engine mapping is kept separately in [hromada-1-engine-mapping.md](hromada-1-engine-mapping.md), which also lists the few edits made in splitting the two.
+This is the setting half of the [world bible](world-bible.pdf). It is written for any game, not one engine. The preliminary card-engine mapping is kept separately in [hromada-1-engine-mapping.md](../../games/hromada-1-card/engine-mapping.md), which also lists the few edits made in splitting the two.
 
 ## Premise
 

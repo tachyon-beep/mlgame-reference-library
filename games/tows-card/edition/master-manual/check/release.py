@@ -16,7 +16,7 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
-PUBLIC = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed"
+PUBLIC = ROOT.parents[1] / "print-and-play"
 OLD = PUBLIC / "old-versions"
 NAME = publish.kit.RULEBOOK
 

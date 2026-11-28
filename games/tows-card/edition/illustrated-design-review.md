@@ -17,10 +17,10 @@ Edit the [manual builder](build_kit.py), [print typography](illustrated-rules.te
 From the repository root run:
 
 ```sh
-python3 -B constructed-games/themes/the-one-who-stayed/edition/build_kit.py
+python3 -B games/tows-card/edition/build_kit.py
 ```
 
-The build produces an A4 and a US Letter PDF and embeds each in the corresponding [two-seat kit](../../../print-and-play/The-One-Who-Stayed/README.md). The edition remains r2 for rules purposes. This is a visual revision of that playtest edition.
+The build produces an A4 and a US Letter PDF and embeds each in the corresponding [two-seat kit](../print-and-play/README.md). The edition remains r2 for rules purposes. This is a visual revision of that playtest edition.
 
 ## Friend-read proof
 
@@ -32,7 +32,7 @@ Astra reviewed nine rendered pages from the A4 edition against the project’s c
 - The name index flows down the left column and then the right on each page. Both Archive Key entries retain their separate IDs. Contents links take readers to the page printed beside each entry.
 - The Garnet Crossing caption describes the obscured bend. The Morrow Flat caption separates earning a holding from paying to hire its volunteer. The rules heading stays beside the painting and its opening rules text.
 
-The [three-page preview](../../../print-and-play/The-One-Who-Stayed/illustrated-rules-preview.jpg) shows the final A4 cover, the Garnet Crossing plate and the page containing *The Last Clean Copy*. The build used Pandoc 3.6.4, XeTeX from TeX Live 2022, Poppler 22.02.0 and the DejaVu family. See the asset register above for the source PDF, terms and image checksums.
+The [three-page preview](../print-and-play/illustrated-rules-preview.jpg) shows the final A4 cover, the Garnet Crossing plate and the page containing *The Last Clean Copy*. The build used Pandoc 3.6.4, XeTeX from TeX Live 2022, Poppler 22.02.0 and the DejaVu family. See the asset register above for the source PDF, terms and image checksums.
 
 The final PDFs have 62 pages on A4 and 64 on US Letter. On both sizes the complete board is on page 6. The proof check compared all 30 program entries with the prior manual by capability/value counts, checked each program’s closure count against its source, and found all 213 dagger labels. All 23 contents entries resolve to their displayed folios. Each kit passed its checksum checks and contains a byte-identical copy of its standalone manual.
 

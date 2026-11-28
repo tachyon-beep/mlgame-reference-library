@@ -10,7 +10,7 @@ from itertools import product
 from pathlib import Path
 import re
 
-PACK = Path(__file__).resolve().parents[2] / "themes/the-one-who-stayed/playtest"
+PACK = Path(__file__).resolve().parents[3] / "games/tows-card/playtest"
 
 
 def requirements(text):

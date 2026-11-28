@@ -2,7 +2,7 @@
 
 **Finding.** Two r9 profiles gave the reader the wrong actor. The Unanswered Extension suggested that anything becoming public would strain Standards. The Price of a Private Line suggested the library might pay the Crew’s expense. Astra screened all 109 profiles and checked the two suspected failures against the issued cards before the lead editor saw Terra’s independent creative review. [R9 audit](13-r9-profile-audit.md)
 
-**Baselines.** R9 is the unchanged procedure in the [r9 A4 manual](../../../../archive/the-one-who-stayed/print-editions/r9/The-One-Who-Stayed-2026-11-25-r9-Illustrated-Rules-A4.pdf). T10 is the new face text in [the r10 A4 kit](../../../../archive/the-one-who-stayed/print-editions/r10-before-master/The-One-Who-Stayed-2026-11-25-r10-A4.zip). Use files 03 and 06 and the named IDs. Fresh Terra read with Lyra’s manuscript critique workflow. A separate Astra reviewer reconstructed the counterexamples before consulting the original audit. A paired number below gives World Supplies first, then Crew Supplies.
+**Baselines.** R9 is the unchanged procedure in the [r9 A4 manual](../../../archive/the-one-who-stayed/print-editions/r9/The-One-Who-Stayed-2026-11-25-r9-Illustrated-Rules-A4.pdf). T10 is the new face text in [the r10 A4 kit](../../../archive/the-one-who-stayed/print-editions/r10-before-master/The-One-Who-Stayed-2026-11-25-r10-A4.zip). Use files 03 and 06 and the named IDs. Fresh Terra read with Lyra’s manuscript critique workflow. A separate Astra reviewer reconstructed the counterexamples before consulting the original audit. A paired number below gives World Supplies first, then Crew Supplies.
 
 | Claim | Rules and player text | Evidence and disposition |
 |---|---|---|

@@ -6,7 +6,7 @@ The card game is one entry in a proposed corpus of standard games that will also
 
 ## What an edition promises
 
-Null Signal Games’ *Netrunner Comprehensive Rules* v26.03, effective 2 March 2026, are the pinned source for a separate rules-as-written reference. A full TLA+ specification existed before the Nyx server loss. A verified selection from an older backup contains modules for sections 1–10 and timing oracles. The [recovery assessment](spec/coverage/RECOVERY-ASSESSMENT.md) records its scope and limits. Cite the publisher’s clauses and report which interpretations, properties and bounds have been checked in the reconstruction. Original editions choose their own mechanics and can enter playtesting while that review continues. [Null Signal Games’ v26.03 rules (PDF)](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
+Null Signal Games’ *Netrunner Comprehensive Rules* v26.03, effective 2 March 2026, are the pinned source for a separate rules-as-written reference. A full TLA+ specification existed before the Nyx server loss. A verified selection from an older backup contains modules for sections 1–10 and timing oracles. The [recovery assessment](engines/card/spec/coverage/RECOVERY-ASSESSMENT.md) records its scope and limits. Cite the publisher’s clauses and report which interpretations, properties and bounds have been checked in the reconstruction. Original editions choose their own mechanics and can enter playtesting while that review continues. [Null Signal Games’ v26.03 rules (PDF)](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
 
 **Exhaustive means that the edition answers every rules question reachable under its declared mechanics, card pool, and setup.** This includes uncommon interactions, interrupted actions, conflicting effects, hidden information, and end conditions. Where tabletop play would rely on judgement, the edition supplies a ruling or explicitly assigns a choice to a participant. An unresolved reachable case is a specification gap.
 
@@ -14,7 +14,7 @@ Each edition stands on its own. Later changes to the source game have no automat
 
 ## What we publish
 
-1. **Rules and evidence.** Publish each original edition’s neutral rules, reference semantics and conformance cases. Explain which source mechanics it adopts, adapts or omits. The [NSG clause map](spec/coverage/README.md) documents the reference rules and the available verification evidence.
+1. **Rules and evidence.** Publish each original edition’s neutral rules, reference semantics and conformance cases. Explain which source mechanics it adopts, adapts or omits. The [NSG clause map](engines/card/spec/coverage/README.md) documents the reference rules and the available verification evidence.
 2. **Mechanics wiki for designers.** Build towards a catalogue on the order of a hundred mechanics. For each, explain what changes in a named game and what a designer should watch for. Link rulings on difficult interactions, measured effects on agent play and observations from the table when available. Identify predictions that still need testing and cite existing design vocabulary.
 3. **Worked ML example.** Publish the model design, code, experiment configuration and a replayable sample game on a named edition or variant.
 4. **Theme packs.** Publish a nominal card set and sample games for each supported setting. Include teaching and print materials, mechanical IDs, asset provenance and credits.
@@ -27,7 +27,7 @@ The six candidates are **Ars Magica**, **Eclipse Phase**, **Mausritter**, **Alic
 
 **Alice in Wonderland.** Use Lewis Carroll’s original story and a documented historical edition of John Tenniel’s illustrations as the source palette. The Queen’s court could prepare a verdict while Alice works her way through witnesses and contradictory evidence. Use the selected edition as the visual reference for new illustrations. The Library of Congress identifies its digitised 1885 edition as public domain. [Carroll and Tenniel, 1885 edition](https://www.loc.gov/item/16005942/)
 
-**1990s public-access television horror.** Explore an original setting built around a community cable station, its volunteers and the programmes they make. The [theme research note](PUBLIC-ACCESS-HORROR.md) records historical sources, community-fiction precedents and a possible treatment. Both themes are candidates for presentation over the same neutral rules.
+**1990s public-access television horror.** Explore an original setting built around a community cable station, its volunteers and the programmes they make. The [theme research note](docs/wiki/PUBLIC-ACCESS-HORROR.md) records historical sources, community-fiction precedents and a possible treatment. Both themes are candidates for presentation over the same neutral rules.
 
 ## Access and rights
 
@@ -48,4 +48,4 @@ Theme packs carry their own credits and terms. For the Eclipse Phase pack, recor
 
 Mausritter has a dedicated third-party licence. Verify permissions for each proposed pack and generated print file before assigning its licence. [Mausritter third-party licence](https://mausritter.com/third-party-licence/)
 
-The [architecture and repository proposal](ARCHITECTURE.md) sets out how the card-game repository could meet these commitments.
+The [architecture and repository proposal](engines/card/ARCHITECTURE.md) sets out how the card-game repository could meet these commitments.

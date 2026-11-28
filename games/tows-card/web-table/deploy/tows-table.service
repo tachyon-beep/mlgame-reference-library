@@ -8,7 +8,7 @@ Wants=network-online.target
 
 [Service]
 User=tows
-WorkingDirectory=/opt/ml_card_game/constructed-games/themes/the-one-who-stayed/web-table
+WorkingDirectory=/opt/mlgame-reference-library/games/tows-card/web-table
 Environment=PORT=8047
 Environment=HOST=127.0.0.1
 Environment=DATA_DIR=/var/lib/tows-table

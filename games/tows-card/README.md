@@ -1,10 +1,10 @@
 # The One Who Stayed — development plan
 
-Use the [current publication and source index](../../print-and-play/The-One-Who-Stayed/README.md) for the two lead documents, the Comprehensive Rulebook and the Lore Guide, and the books derived from them.
+Use the [current publication and source index](print-and-play/README.md) for the two lead documents, the Comprehensive Rulebook and the Lore Guide, and the books derived from them.
 
-The [Lore Guide](../../print-and-play/The-One-Who-Stayed/TOWS-Lore-Guide.pdf) is the lead document for the setting: the origin of the station, the desks, the six friends, the four towns, what is at stake, and the parts of the game that are not implemented. The rulebook is the lead document for how to play and for how the narrative and the rules engage. The Lore Guide replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/lore-guide/lore-guide.md) sits alongside the setting notes.
+The [Lore Guide](print-and-play/TOWS-Lore-Guide.pdf) is the lead document for the setting: the origin of the station, the desks, the six friends, the four towns, what is at stake, and the parts of the game that are not implemented. The rulebook is the lead document for how to play and for how the narrative and the rules engage. The Lore Guide replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/lore-guide/lore-guide.md) sits alongside the setting notes.
 
-**Edition r13.** The [A4 and US Letter print kits](../../print-and-play/The-One-Who-Stayed/README.md) include the Comprehensive Rulebook, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
+**Edition r13.** The [A4 and US Letter print kits](print-and-play/README.md) include the Comprehensive Rulebook, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
 
 The [r10 profile decisions](narrative-review-2026-11-25/14-r10-profile-decisions.md) record the current revisions. The [ordinary r10 opening](narrative-review-2026-11-25/14a-r10-ordinary-opening.md) follows two seats through a scored first Night at the edit suite. The [r9 panel review and reader results](narrative-review-2026-11-25/12-r9-panel-audit-and-remediation.md) cover the r9 changes. The [r8 remediation results and reader checks](narrative-review-2026-11-25/10-r8-remediation-results.md) record the issued changes. The r7 [editorial record and card ledger](narrative-review-2026-11-25/07-editorial-record.md) accompanies the [narrative work plan](narrative-review-2026-11-25/06-narrative-work-plan.md) and [Basin town census](narrative-review-2026-11-25/town-census.md). See the [independent r8 narrative contract audit](narrative-review-2026-11-25/11-independent-r8-narrative-contract-audit.md) for findings against that edition and the [r7 audit](narrative-review-2026-11-25/08-r7-narrative-contract-audit.md) for the earlier baseline.
 
@@ -12,7 +12,7 @@ Opened 25 November 2026. **Status — iteration three reference set built and de
 
 ## Iteration three • rules for the table
 
-Use the [comprehensive rules](../../print-and-play/The-One-Who-Stayed/TOWS-Comprehensive-Rulebook-r13.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
+Use the [comprehensive rules](print-and-play/TOWS-Comprehensive-Rulebook-r13.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
 
 Seven [worked rulings](playtest/worked-examples.md) follow decisions in the recorded six-cycle match. The [arranged rulings](playtest/rulings.md) cover sealing before or after tightening, breaking by a Drive during an anchor, changed requirements after allocation, and last-cue concessions. The comprehensive book combines the [ordinary rule text](playtest/rulebook.md), [lookup guide](playtest/lookup.md) and these examples. The card book builds from the deck, program and directory tables also used by the printable set. Its name index includes hire tokens and page references.
 
@@ -20,7 +20,7 @@ Terra reviewed the program stakes from both seats and the worked scenes for clar
 
 ## Play an ordinary match
 
-Print the [Comprehensive Rulebook](../../print-and-play/The-One-Who-Stayed/TOWS-Comprehensive-Rulebook-r13.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
+Print the [Comprehensive Rulebook](print-and-play/TOWS-Comprehensive-Rulebook-r13.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
 
 Editable [rules](playtest/rulebook.md), [deck lists](playtest/decks.md), [station directory](playtest/directory.md) and [program panels](playtest/programmes.md) are the playtest sources. The [builder](playtest/build.py) renders the card and reference handouts. Original theme assets are project-authored text produced with AI assistance, CC BY 4.0. The builder uses MIT and the annotated deal follows the project’s CC BY 4.0 terms.
 
@@ -38,7 +38,7 @@ Terra read the player sheets. Its question about who runs the last cue exposed a
 
 From the crew seat, build the town's capacity to help people and choose where a small group can make a difference tonight. From the World seat, program a channel worth watching and commit people, airtime and preparations before learning where the crew will go. Both seats should be able to describe a good play in their own terms. A resident can want the show and decline the next booking. A score measures which player achieved their game objectives. A person's answer belongs to them.
 
-The mechanical baseline is the [dated Wernford manuscript](../../variants/night-over-wernford-playtest-2026-11-24.md), including its card reference and worked examples. The [quick reference](../../variants/wernford-quick-reference-2026-11-24.md) and [print edition inventory](../../print-and-play/README.md) establish the teaching and production benchmark. The creative reference is the supplied *Consolidated Concept Bible*, especially pages 3–4 and 10–13. The repository also holds the [v2.1 bible](../../externalities/the-one-who-stayed-concept-bible-v2.1.pdf). Lore, sample nights and illustrations are candidate material. New rules cuts of Wernford can be reviewed explicitly against this dated baseline.
+The mechanical baseline is the [dated Wernford manuscript](../../variants/night-over-wernford-playtest-2026-11-24.md), including its card reference and worked examples. The [quick reference](../../variants/wernford-quick-reference-2026-11-24.md) and [print edition inventory](../../print-and-play/README.md) establish the teaching and production benchmark. The creative reference is the supplied *Consolidated Concept Bible*, especially pages 3–4 and 10–13. The repository also holds the [v2.1 bible](externalities/the-one-who-stayed-concept-bible-v2.1.pdf). Lore, sample nights and illustrations are candidate material. New rules cuts of Wernford can be reviewed explicitly against this dated baseline.
 
 ## Authority and decisions
 
@@ -96,7 +96,7 @@ One timing detail needs the designer's attention when writing the panels. The li
 
 ## Publication and evidence
 
-Write Bellweather prose from scratch. Keep Wernford names and comparison material in internal design references. Use neutral IDs for any shared cases. Record source and license before putting an asset in a theme or print file. The project's original Stayed theme text and art use CC BY 4.0, and the release notes disclose AI assistance. Design analysis, neutral data and tooling follow their respective component terms. [Project licensing](../../../LICENSING.md)
+Write Bellweather prose from scratch. Keep Wernford names and comparison material in internal design references. Use neutral IDs for any shared cases. Record source and license before putting an asset in a theme or print file. The project's original Stayed theme text and art use CC BY 4.0, and the release notes disclose AI assistance. Design analysis, neutral data and tooling follow their respective component terms. [Project licensing](../../LICENSING.md)
 
 The milestone is rules, component, teaching and print parity with an identifiable playtest edition. Track balance findings and unknowns in the edition notes. A scripted walkthrough establishes that a line resolves. Evidence about how often either seat wins or what new players understand comes from recorded play. Wernford has no TLA+ model. Formal verification is a separate future decision.
 
