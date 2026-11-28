@@ -332,7 +332,7 @@ Only partly, and not mainly for the reason the first pass gave. *Shogun* is some
 | Win by follower count | **No.** You win by staying. |
 | A world that never stops running itself | **No.** Outside those encounters every piece has an owner. |
 
-So the honest answer: the opening of a patrol evening, the crowd encounter and the recruitment contest would feel like *Shogun*, and several Circles working one street at once adds to it. The rest would not. Main Street is bounded, legible and dice-driven where *Shogun* was slow and opaque, and that difference is in its favor.
+So the honest answer: the opening of a patrol evening, the crowd encounter and the recruitment contest would feel like *Shogun*, and several Circles working one street at once adds to it. The rest would not. Main Street is turn-based, dice-driven and prints its procedures, where *Shogun* ran continuously and showed the player little of its workings. The two differ in pacing and in how much the player can see.
 
 Readings those two encounters need before they are used:
 
