@@ -187,3 +187,23 @@ Line 48:
 ````text
 The [coverage record](../edition/coverage.md) maps the rules to the dated Wernford benchmark. The [asset register](../edition/assets.md) identifies the four Bellweather illustrations. The recorded ordinary match ends in a 10–10 draw. Independent two-player teaching and physical print testing are pending.
 ````
+
+## Addendum (S2 verifier fixes D1 and capability names)
+
+Line numbers as of library commit `9901713`.
+
+### docs/reviews/hromada-1-fit.md
+
+Line 28:
+
+````text
+**At Summons**, leave the Investigator at his desk if the crew needs three other capabilities. He can commission the interview and sign its return even when the Driver leads the attempt. This preserves one of the baseline game’s best decisions. In its recorded Custodian comparison, posting a power changed who led and made it economical to fail once on purpose, with the same final score. Write the mandate in his name. Leave space on the return for whoever actually took the testimony. His signature can make him answerable for a hearing he never attended.
+````
+
+### games/tows-card/README.md
+
+Line 33:
+
+````text
+**Design record.** The World places the same two-Supply Plan in both runs. Its Day preparation adds a Hands 2 demand at either program. I chose a baseline Plan with a legal stage window at both because a Wiring-only intervention could never affect a stage at the studio. Its internal mechanical references to the dated baseline are kept in impaired/. The six capabilities preserve Lockwork/Wiring, Stealth/Privacy, Influence/Voice, Force/Hands, Lore/Memory and Magic/Signal. The fixed late-Day deal is a guided exercise.
+````

@@ -57,6 +57,9 @@ Merchant of Unlikely Certainties
 Commissioner No One Has Met
 Thing Beneath the Weir
 
+# Capability names (the distinctive one; the others are common words)
+Lockwork
+
 # Card and situation titles
 Covenant Workbench
 Bounded Working Diagram
