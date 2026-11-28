@@ -1,0 +1,19 @@
+# Paid abilities, §9.5
+
+[paid.csv](paid.csv) indexes 23 previously family-only clauses. General abilities and paid abilities each had 23 such clauses, followed by subroutines with 18. Paid activation connects eligibility, payment, interruption, successive instructions, cleanup and return to one caller. The ledger supplements the existing entries for payment and first-instruction targeting (§§9.5.7b–c). Its line numbers refer to Section9MC.tla in the [pinned recovery](../recovery-audit/source.sha256).
+
+Reconstruction Contract exercises the pass branch of §9.5.7e. The [Ronin and Net Shield comparison](../paid-interrupt/README.md) follows an actual change through the same paid activation. With four cards in hand, the attacker can pass and keep one card and one credit, or spend the credit to keep two cards. Both branches close the original action window. The [independent predictions](RONIN-EXPECTATIONS.md) identify where the choices first become distinguishable. Djinn separately exercises a second instruction after an intervening reaction. The [second-instruction comparison](../later-targets/README.md) now checks both branches of a synthetic first interrupt and the changed target menu after the checkpoint. The [entry proof](../instructions/NextInstructionProof.tla) establishes the ordering requirement for arbitrary eligible plans.
+
+## Reading the exceptions
+
+* Fermenter's four physical counters are tracked separately from its effective count. Its post-resolution return to the bank uses step g. The forfeit fixture uses a real Project Wotan agenda with a synthetic cost. It implements the specific reservation taking precedence until the later step f. The specific reservation supplies the project baseline. F-005 requests editorial alignment with the score-area checkpoint. [Upstream feedback](../../coverage/UPSTREAM-FEEDBACK.md)
+* Required trash during access still observes a prohibition on optional abilities. An available basic trash option prevents declining. If both options are illegal, passing is accepted. Mid-access priority closes on return.
+* In the ordinary paid window an unlimited option can repeat after the caller resumes. The second payment needs a new use ID and a satisfactory payment receipt. The fixture supplies that receipt. Arruaceiras Crew separately rejects repeating the same once-per-turn source while admitting a new source or a new turn.
+
+The [general ability ledger](general.csv) covers the 23 formerly family-only §9.1 clauses and records the premises of each assertion. The [play-ability audit](play.md) traces §9.7 through a checkpoint that has a mandatory reaction.
+
+For a printed example of choosing later, Epiphany Analytica lets the defender inspect cards before deciding which eligible one to install. The [printed-card check](../epiphany/README.md) exercises its optional installation from two hidden deck orders and checks the return to the defender’s original action window. The executable later-targets comparison uses synthetic abilities so it can deliberately change the first instruction and discriminate both subsequent menus. [Printed source](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/epiphany_analytica_nations_undivided.json) · [Clean procedure](../../rules/ABILITIES.md)
+
+The [subroutine ledger](subroutines.csv) records the remaining §9.8 assertions. It distinguishes ordering printed and gained subroutines, checking their status in a particular encounter, and resolving an individual subroutine. The synthetic prevention case checks the modified instruction’s return.
+
+The [interrupt and effect ledger](interrupts-and-effects.csv) covers the final family-only entries for §§9.9 and 9.12. The [subroutine admission check](../subroutine-owner/README.md) tests the current owner of a printed or granted subroutine.

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Book" height=140 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>IndexList — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch' } },
+      h(T.IndexList, { columns: 2, entries: [
+        { label: 'Rules of play', page: 9, level: 0 }, { label: 'RP-1 · Dawn', page: 9, level: 2 }, { label: 'RP-4 · Night', page: 12, level: 2 },
+        { label: 'A Note in the Switchboard Book', code: 'C15', page: 41 }, { label: 'The Last Clean Copy', code: 'P02', page: 58 }, { label: 'The Red Tally Light', code: 'W01', page: 43 }, { label: 'Devon', page: 47 }
+      ] }))
+  );
+</script>
+</body>
+</html>

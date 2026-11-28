@@ -1,0 +1,81 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 455MB heap and 64MB offheap memory [pid: 303] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/TimingRunsMC.tla
+Parsing file /tmp/tlc-10994136125678009954/_TLCTrace.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-ax7s1ayh/Section1Setup.tla
+Parsing file /tmp/tlc-10994136125678009954/Integers.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-10994136125678009954/FiniteSets.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-10994136125678009954/Sequences.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-10994136125678009954/Naturals.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-10994136125678009954/TLC.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-10994136125678009954/TLCExt.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module Section1Setup
+Semantic processing of module Section2
+Semantic processing of module Section3
+Semantic processing of module Section4
+Semantic processing of module Section5
+Semantic processing of module Section6
+Semantic processing of module Section7
+Semantic processing of module Section8
+Semantic processing of module Section9
+Semantic processing of module TimingHandoutOracle
+Semantic processing of module TimingHandoutsMC
+Semantic processing of module TimingRunsMC
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module TimingBreachesMC
+Linting of module Section1Static
+Linting of module Section1Setup
+Linting of module Section2
+Linting of module Section3
+Linting of module Section4
+Linting of module Section5
+Linting of module Section6
+Linting of module Section7
+Linting of module Section8
+Linting of module Section9
+Linting of module TimingHandoutOracle
+Linting of module TimingHandoutsMC
+Linting of module TimingRunsMC
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module TimingBreachesMC
+Starting... (2026-11-24 09:43:13)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 120 distinct states generated at 2026-11-24 09:43:13.
+Progress(63) at 2026-11-24 09:43:15: 10,687 states generated, 10,305 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 10305 total distinct states at (2026-11-24 09:43:15)
+Finished checking temporal properties in 00s at 2026-11-24 09:43:15
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.1E-13
+10687 states generated, 10305 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 63.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 1).
+Finished in 03s at (2026-11-24 09:43:15)

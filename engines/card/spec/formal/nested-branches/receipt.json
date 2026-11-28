@@ -1,0 +1,307 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "pan_weave": {
+      "sha256": "8d1c5901e6356a66161ebb85dc4c76767fbdc79c4afcc7aed78fb29e1fa57e70",
+      "stripped_text": "When you install this hardware, suffer 1 meat damage. The first time each turn you make a successful run on HQ, the Corp loses 1 credit. If they do, gain 1 credit."
+    },
+    "chrysopoeian_skimming": {
+      "sha256": "f8768e7816932cae290d128cbe8d99b7b76c4cded58d6b17c852f1a19dd2f0fa",
+      "stripped_text": "The Corp may reveal an agenda from HQ. If they do, gain click and draw 1 card. Otherwise, look at the top 3 cards of R&D."
+    },
+    "standoff": {
+      "sha256": "7ca2f6e740b402852c6329849ab7d76d437aaacf56438c19a6224c265848f8ed",
+      "stripped_text": "When you score this agenda, the Runner may trash 1 of their installed cards. If they do not, draw 1 card and gain 5 credits. Otherwise, you may trash 1 of your installed cards to repeat this process."
+    },
+    "grifter": {
+      "sha256": "6e814780fa12ab8f40888cad9606cfe8fabce199c6c2122b52ab7712fe176078",
+      "stripped_text": "When your turn ends, gain 1 credit if you made a successful run this turn; otherwise, trash Grifter."
+    },
+    "tollbooth": {
+      "sha256": "7336f325761fa1cc58bbaa0655c8edb9bbedfdda51bcb5aa1a3c45d6efd5f75e",
+      "stripped_text": "When the Runner encounters this ice, they must pay 3 credits, if able. If they do not, end the run. Subroutine End the run."
+    }
+  },
+  "tollbooth_rulings": {
+    "sha256": "6a66f1cf5af3024ee0b6e6338d914056d4fa8b6bd729b61b6ab9e7540b1f6d09",
+    "date": "2022-04-24"
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "<configuration>-states",
+    "-config",
+    "<configuration>.cfg",
+    "NestedBranchesMC"
+  ],
+  "bounds": "Eight prepared states over five normalized abilities. One nested choice on Skimming, one Runner choice and at most one Corp repeat offer on Standoff, with only the Corp decline successor explored. Tollbooth begins at an encounter with exactly two or three available credits.",
+  "normalization": {
+    "patch": "recovered-section1-sany.patch",
+    "patch_sha256": "e002c623947ac90a69e6c876486d56800187498e6c4fb1bcfbf9ff32ad6c9a5c",
+    "recovered_section1_sha256": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12"
+  },
+  "runs": [
+    {
+      "configuration": "NestedBranchesMC.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        41,
+        41,
+        0
+      ],
+      "depth": 6,
+      "cfg_sha256": "8cebacaee34dcd7bd4610b68fd88af43356bf1a7161d57ea5d638a73680f0cd4",
+      "log": "NestedBranchesMC.log.gz",
+      "log_sha256": "60ac0e8860b940aa8ddf8cc1dfbe80d2b3251967a577a2c69473bb773b15c678",
+      "compressed_log_sha256": "03fdc8e383e6d3b45b3335b294ea2dc3ed040e7ba37bcc4468e41e447193c0ab",
+      "state_dump_sha256": "f2256b2617a3a8df6e63a4c45aa9c5bc0d91d02aad7b813bc2f00ad4bfe24138",
+      "witnesses": {
+        "tollbooth_unaffordable": {
+          "state": 43,
+          "card": "tollbooth"
+        },
+        "pan_weave_loss_impossible": {
+          "state": 47,
+          "card": "pan_weave"
+        },
+        "pan_weave_loss_succeeds": {
+          "state": 49,
+          "card": "pan_weave"
+        },
+        "standoff_corp_declines_repeat": {
+          "state": 57,
+          "card": "standoff"
+        },
+        "grifter_no_success": {
+          "state": 59,
+          "card": "grifter"
+        },
+        "grifter_success": {
+          "state": 61,
+          "card": "grifter"
+        },
+        "tollbooth_affordable": {
+          "state": 64,
+          "card": "tollbooth"
+        },
+        "chrysopoeian_skimming_reveal": {
+          "state": 70,
+          "card": "chrysopoeian_skimming"
+        },
+        "standoff_runner_declines": {
+          "state": 72,
+          "card": "standoff"
+        },
+        "chrysopoeian_skimming_decline": {
+          "state": 78,
+          "card": "chrysopoeian_skimming"
+        }
+      }
+    },
+    {
+      "configuration": "LossAsPayment.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        10,
+        10,
+        7
+      ],
+      "depth": 2,
+      "cfg_sha256": "b306321d43b60698fbab53115abb7866afeca2d22a17760f1af6b0a713a1050f",
+      "log": "LossAsPayment.log.gz",
+      "log_sha256": "d9f4c42f588d61ebcf19fe95ad88e547f7642c3a2cd868761f51b26f1fd16acb",
+      "compressed_log_sha256": "3bf522d54174d550793960e718ea1d324af8f9cfbbfa79787c25015d773ee861",
+      "state_dump_sha256": "9af7af9640dd608d4e839a489c6ff6e5e84e66864baf4615680ccca1f67b36e4",
+      "violation": {
+        "invariant": "ReceiptBoundary",
+        "state": 2,
+        "stage": "Branch",
+        "card": "pan_weave"
+      }
+    },
+    {
+      "configuration": "DropPaidBoundary.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        12,
+        12,
+        8
+      ],
+      "depth": 2,
+      "cfg_sha256": "31fd48cf218b7f09bb8ee21ca1c8efe78264cad06e09e219c543027b8e1d5cdb",
+      "log": "DropPaidBoundary.log.gz",
+      "log_sha256": "23ab04de2f474db70c2570f0335a81177aab05d7c24c42fe4b1b696b52788ae9",
+      "compressed_log_sha256": "c6c560675df80d27d198dfc07890c552e4d4464d803b55c7aa19ad73bd24cf39",
+      "state_dump_sha256": "76a4040adc68775612247da7eb2e777cf947c0f3892d91c8d7b35b76d7a0e0e2",
+      "violation": {
+        "invariant": "ReceiptBoundary",
+        "state": 2,
+        "stage": "Branch",
+        "card": "chrysopoeian_skimming"
+      }
+    },
+    {
+      "configuration": "PublicLook.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        21,
+        21,
+        9
+      ],
+      "depth": 3,
+      "cfg_sha256": "19e11d11e5ce1ef6bb632989674134c9dca4c3ce327472b796ace5479840ee54",
+      "log": "PublicLook.log.gz",
+      "log_sha256": "31bf8eb3429379fb037ed14105061fb316f02a2f393b1b55dc9068c85d927728",
+      "compressed_log_sha256": "8f454a0e481b5551235d949712e83224ec2e0e2c3c4735f423e740e51927a82a",
+      "state_dump_sha256": "6aefd342b871e94cf42a32cad5efbfe2d64a7d2c41427f1dde7744d7f4fb8f8c",
+      "violation": {
+        "invariant": "Disclosure",
+        "state": 3,
+        "stage": "Look",
+        "card": "chrysopoeian_skimming"
+      }
+    },
+    {
+      "configuration": "DeclineRequiredPayment.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        28,
+        28,
+        9
+      ],
+      "depth": 3,
+      "cfg_sha256": "1ec6efb80a81bf5430b6ffb087044ea2b3c6887e0f01795fee1637f37112987d",
+      "log": "DeclineRequiredPayment.log.gz",
+      "log_sha256": "aafd1d0d91c62ea44f28251bb3d7452ad42c05fe9fe7ecd95f14ed71ed00ecde",
+      "compressed_log_sha256": "0b15371f03e263e8739a10e417f08a68bc2e06a46b4a4d4124e369c129197fc3",
+      "state_dump_sha256": "86d30ee49d53bc7c15ad0b8cd53e50b6370ff16c6d77c07701f1f3cf11f45211",
+      "violation": {
+        "invariant": "Outcome",
+        "state": 3,
+        "stage": "Done",
+        "card": "tollbooth"
+      }
+    },
+    {
+      "configuration": "RepeatDeclineFallsThrough.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        43,
+        43,
+        1
+      ],
+      "depth": 6,
+      "cfg_sha256": "2e3ff4b7551885123167a64ce8c8ab3982c7f55ec650fb08d870b2275cc10f8d",
+      "log": "RepeatDeclineFallsThrough.log.gz",
+      "log_sha256": "ff7c99c99045e22baa11ca162f8e3b3dc711eb441759e8cb8d4aa53be5c5a251",
+      "compressed_log_sha256": "1eca9b51d62dc36c9016ac11f1be30df7fdaa40c993f10bf675dd364a1eded0c",
+      "state_dump_sha256": "0e543c1fdc12f10716d81a1224a6fe2bb57dde3fbd035ab289f8288deb0d5aa2",
+      "violation": {
+        "invariant": "Outcome",
+        "state": 6,
+        "stage": "Done",
+        "card": "standoff"
+      }
+    },
+    {
+      "configuration": "ReverseNegativeOtherwise.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        33,
+        33,
+        9
+      ],
+      "depth": 4,
+      "cfg_sha256": "c56035404278216b102709174171f35f9096524fcb9fe5ba4b7afd20b93a2828",
+      "log": "ReverseNegativeOtherwise.log.gz",
+      "log_sha256": "a8b2f3a7434a13418be5751772cbc40fb2e2c96f3963c68c1c37b97ca595796e",
+      "compressed_log_sha256": "97c1fcc45f3ca23a544672dec3dfeed66ac8da0692fb4c581d5af77ecd1b9072",
+      "state_dump_sha256": "56f8c6a3d92f0307850ab63f647dd5f2724049e5f9a27b305d4b48d90d60c110",
+      "violation": {
+        "invariant": "Outcome",
+        "state": 4,
+        "stage": "Done",
+        "card": "standoff"
+      }
+    },
+    {
+      "configuration": "ReversePlainOtherwise.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        35,
+        35,
+        9
+      ],
+      "depth": 4,
+      "cfg_sha256": "8143f64b695e36f64d44d89161b7366b022fffa38e0a5af34991833c3f662684",
+      "log": "ReversePlainOtherwise.log.gz",
+      "log_sha256": "c5ebb817856fe5e386feff2f6961a24509a493f29a7fbb4cbd48a340b0d5ef82",
+      "compressed_log_sha256": "383f80756570db5cf03b562e49d5d008a152c779d5fff5a843ccbedd7708e7ca",
+      "state_dump_sha256": "3650156b6d9ffeff10c4d5b8d651782db1f3f685b271faa97eb61b52b3e50665",
+      "violation": {
+        "invariant": "Outcome",
+        "state": 4,
+        "stage": "Done",
+        "card": "grifter"
+      }
+    },
+    {
+      "configuration": "ReversePositiveOtherwise.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        38,
+        38,
+        6
+      ],
+      "depth": 5,
+      "cfg_sha256": "3b24641adb9c3c13cf54be8af15854bf4637bc7686074eea9536f0ecb5c8bd30",
+      "log": "ReversePositiveOtherwise.log.gz",
+      "log_sha256": "c3e9157e2e5cae1c1208352f0c53ae8f43eb7a4f3ede33f5f08d150c387fe61d",
+      "compressed_log_sha256": "9b2ce2207a9a96e64152b9e479b76ab962c9b488007124aaa03cf7ec84d008c3",
+      "state_dump_sha256": "a23441769dc4fa435e80d83c0f612cfb8750013aabff2441fc481fdf03feebcf",
+      "violation": {
+        "invariant": "Outcome",
+        "state": 5,
+        "stage": "Done",
+        "card": "chrysopoeian_skimming"
+      }
+    }
+  ],
+  "input_sha256": {
+    "NestedBranchesMC.tla": "bed4bc94de3f258d7c56f388c7d09a2cb3a65fbd2018110ca26b731b19b85927",
+    "Section1.tla": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463"
+  }
+}

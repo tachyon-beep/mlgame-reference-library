@@ -1,0 +1,151 @@
+% SPDX-License-Identifier: MIT
+% Manual typography and page furniture. The other kit PDFs use their own header.
+\usepackage{fancyhdr,titlesec,graphicx,colortbl,tabularx,needspace,multicol}
+\usepackage[normalem]{ulem}
+% LaTeX kernels from late 2021 cancel \parskip at each paragraph while \if@minipage
+% is still true. A heading at the top of a minipage leaves it true, which closes up
+% every paragraph in the program entries and card faces. Where the kernel does
+% that, add the skip back so the entries are set as they were designed.
+\makeatletter\ExplSyntaxOn
+\tl_if_exist:NT \g__para_standard_everypar_tl
+  { \exp_args:Nxx \tl_if_in:nnT { \tl_to_str:N \g__para_standard_everypar_tl } { \tl_to_str:n { if@minipage } }
+      { \AddToHook{para/before}{\if@minipage\vskip\parskip\fi} } }
+\ExplSyntaxOff\makeatother
+\providecommand{\st}{\sout}
+\usepackage{newunicodechar}
+\newunicodechar{★}{{\sffamily\char"2605}}
+\definecolor{ink}{HTML}{202724}
+\definecolor{station}{HTML}{164745}
+\definecolor{signal}{HTML}{923C26}
+\definecolor{paper}{HTML}{F4EFE5}
+\definecolor{mist}{HTML}{E8F1EE}
+\definecolor{divider}{HTML}{BBCAC4}
+
+% Serif prose, sans-serif titles and tabular labels, monospace station furniture.
+\AtBeginDocument{%
+  \color{ink}\raggedbottom
+  \setlength{\parskip}{.53em plus .08em minus .08em}%
+  \setlength{\emergencystretch}{1.2em}%
+  \hypersetup{colorlinks=true,linkcolor=station,urlcolor=station,%
+    pdftitle={The One Who Stayed: Comprehensive Rulebook},%
+    pdfauthor={The One Who Stayed project},bookmarksopenlevel=1}%
+}
+\newcommand{\DeskLabel}[1]{{\ttfamily\footnotesize\bfseries #1}}
+\newcommand{\DeskSection}[1]{\markboth{#1}{#1}}
+\newcommand{\DeskStars}[1]{\textsf{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\color{station}\DeskLabel{CHANNEL 47 / BELLWEATHER BASIN}}
+\fancyhead[R]{\color{station}\DeskLabel{\leftmark}}
+\fancyfoot[L]{\DeskLabel{27 NOVEMBER 2026 / r13}}
+\fancyfoot[C]{}
+\fancyfoot[R]{\color{station}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\footrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{station}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height\footrulewidth\hfill}}
+
+\titleformat{\section}{\color{station}\sffamily\bfseries\fontsize{25}{29}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\color{station}\sffamily\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}{\color{signal}\sffamily\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2ex}{1.05ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex}{.75ex}
+\titlespacing*{\subsubsection}{0pt}{1.3ex plus .35ex}{.55ex}
+
+\newcommand{\DeskBar}{%
+  {\color{signal}\rule{9mm}{1.5mm}}\hspace{.7mm}%
+  {\color{divider}\rule{3mm}{1.5mm}}\hspace{.7mm}%
+  {\color{station}\rule{48mm}{1.5mm}}%
+}
+\newcommand{\DeskCover}[2]{%
+  \thispagestyle{empty}
+  \noindent\DeskBar\par
+  \vspace{4mm}%
+  \noindent{\color{station}\DeskLabel{CHANNEL 47 / AFTER MIDNIGHT}}\par
+  \vspace{9mm}%
+  \noindent\begin{minipage}[c]{.405\linewidth}
+    \raggedright
+    {\color{ink}\sffamily\bfseries\fontsize{38}{39}\selectfont
+     The One\\Who\\Stayed\par}
+    \vspace{7mm}%
+    {\color{signal}\sffamily\bfseries\fontsize{15}{19}\selectfont #2\par}
+    \vspace{10mm}%
+    {\color{station}\DeskLabel{BELLWEATHER BASIN}}\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.565\linewidth}
+    \includegraphics[width=\linewidth]{#1}%
+  \end{minipage}\par
+  \vfill
+  \noindent\begin{minipage}{.84\linewidth}
+  {\large\itshape “Hello, Mara. We left the kitchen light on for you.\\
+  You don’t have to tell us where you’ve been.”\par}
+  \smallskip\DeskLabel{THE INVITATION}
+  \end{minipage}\par\bigskip
+  \noindent{\color{station}\rule{\linewidth}{.55pt}}\par
+  \noindent\DeskLabel{27 NOVEMBER 2026 / r13}\hfill
+  \par
+  \clearpage
+}
+
+\newcommand{\DeskContentsHead}{%
+  \phantomsection\hypertarget{contents}{}%
+  \pdfbookmark[0]{Contents}{manual-contents}%
+  \section*{Contents}%
+  \vspace{2mm}\noindent\DeskBar\par\vspace{2mm}%
+}
+\newcommand{\DeskContentsLine}[3]{%
+  \noindent\hspace{#1}\hyperlink{page.\getpagerefnumber{#2}}{#3\enspace\dotfill\enspace\pageref*{#2}}\par
+}
+\newcommand{\DeskContentsGroup}[2]{%
+  \smallskip\DeskContentsLine{0pt}{#1}{\sffamily\bfseries #2}%
+}
+\newcommand{\DeskContentsItem}[2]{\DeskContentsLine{1.5em}{#1}{#2}}
+
+% Captions remain searchable prose in the body. A narrow inset panel keeps
+% each uncropped concept view with its caption.
+\newenvironment{DeskPlate}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \setlength{\fboxsep}{3mm}%
+  \begin{minipage}[c]{.59\linewidth}
+    \colorbox{paper}{\includegraphics[width=\dimexpr\linewidth-2\fboxsep\relax]{#1}}%
+  \end{minipage}%
+  \hfill\begin{minipage}[c]{.38\linewidth}%
+  \setlength{\parskip}{.45em}\small\itshape\raggedright
+}{\end{minipage}\end{minipage}\par\medskip}
+
+% The generated reference uses this breakable sequence of indivisible entries.
+\newenvironment{DeskProgramme}{%
+  \par\addvspace{1.1em}\noindent
+  \begin{minipage}{\linewidth}
+  \setlength{\parskip}{.36em}\setlength{\parindent}{0pt}%
+  \normalsize
+}{%
+  \par\smallskip{\color{divider}\hrule height .5pt}%
+  \end{minipage}\par
+}
+
+% Reference faces share a header band and a footer within each three-card row.
+\usepackage[skins]{tcolorbox}
+\newcounter{deskrow}
+\newenvironment{DeskRow}{%
+  \par\smallskip\noindent\stepcounter{deskrow}%
+  \begin{tabular}{@{}p{.322\linewidth}@{\hspace{.017\linewidth}}p{.322\linewidth}@{\hspace{.017\linewidth}}p{.322\linewidth}@{}}%
+}{\end{tabular}\par}
+\newenvironment{DeskFace}[7]{%
+  \begin{tcolorbox}[enhanced,equal height group=deskrow\arabic{deskrow},arc=1.8mm,boxrule=.5pt,colframe=divider,colback=white,
+    colbacktitle=#4,coltitle=#5,titlerule=1.5pt,coltitle=#5,title={#2\hfill\MakeUppercase{#3}},fonttitle=\ttfamily\bfseries\scriptsize,
+    boxsep=0pt,left=2mm,right=2mm,top=1.6mm,bottom=5.1mm,overlay={\node[anchor=south west,inner sep=0pt,font=\ttfamily\bfseries\tiny] at ([xshift=2mm,yshift=1.6mm]frame.south west) {#7};\node[anchor=south east,inner sep=0pt,font=\ttfamily\bfseries\tiny] at ([xshift=-2mm,yshift=1.6mm]frame.south east) {r13};},toptitle=1mm,bottomtitle=1mm,
+    fontupper=\fontsize{8.6}{10.7}\selectfont,halign=flush left,before upper={\raggedright\setlength{\parskip}{.35em}}]
+  \phantomsection\hypertarget{#1}{}\label{#1}%
+}{\end{tcolorbox}}
+\newenvironment{DeskStudy}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \begin{minipage}[c]{.42\linewidth}\centering\setlength{\fboxsep}{2mm}%
+  \colorbox{paper}{\includegraphics[width=.92\linewidth,height=39mm,keepaspectratio]{#1}}%
+  \end{minipage}\hfill\begin{minipage}[c]{.54\linewidth}\small\itshape\raggedright
+}{\end{minipage}\end{minipage}\par\medskip}
+
+\newcommand{\DeskFaceType}[2]{%
+  \par{\ttfamily\bfseries\scriptsize #1}\par
+  {\color{#2}\hrule height .6pt}\smallskip}

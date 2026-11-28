@@ -1,0 +1,26 @@
+<!-- @dsCard group="Marks" height=150 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Capability — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col' },
+      h('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        ['Wi3', 'Pr1', 'Vo2', 'Ha3', 'Me1', 'Si2'].map(function (c) { var p = T.util.parseClause(c); return h(T.Capability, { key: c, kind: p.kind, level: p.level }); })),
+      h('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        h(T.Capability, { kind: 'wiring', level: 2, size: 'lg', name: true }),
+        h(T.Capability, { kind: 'signal', level: 1, size: 'lg', name: true }),
+        h(T.Capability, { kind: 'privacy', level: 1, size: 'lg' }),
+        h(T.Capability, { kind: 'memory', level: 1, size: 'lg' })),
+      h('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        h(T.Capability, { kind: 'wiring', level: 3, state: 'met' }),
+        h(T.Capability, { kind: 'privacy', level: 1, state: 'gap' }),
+        h(T.Capability, { kind: 'hands', level: 2, state: 'suppressed' }),
+        h('span', { className: 'slug', style: { color: 'var(--ink-soft)', textTransform: 'uppercase' } }, 'met · gap · suppressed')))
+  );
+</script>
+</body>
+</html>

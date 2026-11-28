@@ -1,0 +1,26 @@
+<!-- @dsCard group="Marks" height=250 width=840 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Glyph — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col' },
+      [['Capabilities', ['wiring', 'privacy', 'voice', 'hands', 'memory', 'signal']],
+       ['Seats', ['crew', 'world']],
+       ['Table', ['hard', 'tight', 'seal', 'supply', 'intel', 'effort', 'fatigue', 'stun', 'used']],
+       ['Phases', ['dawn', 'day', 'dusk', 'night', 'aftermath']]].map(function (g) {
+        return h('div', { key: g[0], style: { display: 'flex', alignItems: 'center', gap: 'var(--space-4)' } },
+          h('span', { className: 'slug', style: { width: 96, textTransform: 'uppercase', color: 'var(--ink-soft)' } }, g[0]),
+          g[1].map(function (n) {
+            return h('span', { key: n, style: { display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-1)', width: 56 } },
+              h(T.Glyph, { name: n, size: 24, title: n }),
+              h('span', { className: 'slug', style: { color: 'var(--ink-soft)' } }, n));
+          }));
+      }))
+  );
+</script>
+</body>
+</html>

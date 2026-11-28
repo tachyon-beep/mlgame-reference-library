@@ -1,0 +1,5 @@
+# Viewing a card during access and during the rest of the breach
+
+The [theorems](AccessViewProof.tla) compose the recovered R&D reveal condition, access viewers and breach history. In a live deck access an ordinary card grants the attacker inspection. A card with the applicable static reveal instead grants both players inspection. When access ends, a recorded access to the same object during the still-active breach continues to grant the attacker inspection. Once both access and breach end, only independently authorized viewers remain. Removing the original object from the table or changing its location also ends its access-derived grant.
+
+These results quantify over object tables, access frames, histories and sets of otherwise authorized viewers. The caller must provide the current board, the correct source zone, the card's actual ability and a history of actual accesses. The model does not infer who remembers a title from the viewer set. An ML referee can retain an earlier observation in a seat's replay while denying that seat a fresh inspection. [Independent card examples](../DECK-DISCLOSURE-EXPECTATIONS.md) · [Object movement checks](../identity/README.md)

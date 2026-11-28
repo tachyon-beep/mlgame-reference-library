@@ -1,0 +1,15 @@
+# Redirecting the underlying run during a forced encounter
+
+When an authorized directive redirects a run during a paid window inside a forced encounter, the new position and attacked server take effect while the child encounter stays open. The old phase and step persist until the window and checkpoint have finished. A normal return from the child preserves the *current* run, including any movement that took place during the child. [Rules §§6.1.3d, 6.5.9a–d](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf) · [Printed witness expectations](../protected/REDIRECTION-EXPECTATIONS.md)
+
+| Theorem | What the operator relation establishes |
+|---|---|
+| ForcedHelperIgnoresRunArguments | Replacing both run arguments of MoveRunDuringForcedEncounter6 by arbitrary values leaves its truth value identical when its other arguments, including the alleged movement fact, remain fixed. A TRUE flag alone could accompany an impossible destination. |
+| PaidRedirectDuringForced | Supply RequestRunRedirect6 over the same two control states as the movement fact. The entire forced stack is preserved. The destination changes immediately, the run ID and current phase, phase instance and step stay fixed, no phase-end event is emitted yet, and commit is impossible. |
+| DrainingWindowStillNeedsCheckpoint | After the paid window has actually drained, the resulting pending checkpoint still excludes every possible immediate commit. |
+| CommitAfterCheckpoint | Completing the checkpoint and then committing the pending redirect selects its recorded phase, step and phase instance, preserves the run ID, attacked server and position, and clears the pending redirect. |
+| ReturningChildUsesCurrentRun | On a successful forced return the top caller matches, the resulting stack is the original prefix, the supplied current run is unchanged, and a waiting instruction is marked finished exactly when it was already finished or waited for the returned encounter ID. |
+
+[RedirectProof.tla](RedirectProof.tla) contains byte-identical excerpts of recovered [Section6.tla](</home/john/netrunner-recovery-2026-11-22/spec/Section6.tla:33>) lines 7–8, 15, 27–29, 33–43, 52–67 and 426–434. Source SHA-256 is `8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9`. TLAPS 1.5.0 discharged all 28 obligations with `tlapm --nofp --threads 4 RedirectProof.tla`. Proof SHA-256 is `873857c5fd08e030711fa88c04e64ebfd9beb3be65b912ee1cb5817e0b842457`.
+
+The theorems impose the relevant record-field shape and require accepted transitions. They do not manufacture a reachable run, validate a paid redirect card or cost, prove that a window drained, or guarantee progress. The checkpoint and commit result concerns the target still pending at that checkpoint. A second redirect before then can supersede the original destination. An end-run instruction during the child follows the separate abort path. These results cover the ordinary redirect and normal return path at any supported stack depth and do not establish arbitrary execution of the full referee.

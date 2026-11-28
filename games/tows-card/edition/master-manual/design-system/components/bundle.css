@@ -1,0 +1,279 @@
+/* The One Who Stayed — component styles.
+   Every colour, space, radius, stroke and physical size is a token from tokens.json.
+   Type sizes are not set here: components carry the type style classes (.title-card, .rules, .slug …). */
+
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-rules); -webkit-font-smoothing: antialiased; }
+
+/* Layout helpers for previews and simple pages */
+.tows-stage { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; padding: var(--space-4); }
+.tows-stage--col { flex-direction: column; gap: var(--space-3); }
+.tows-stage--tight { gap: var(--space-3); }
+
+/* ── Glyph ─────────────────────────────────────────────────────────────── */
+.tows-glyph { display: inline-block; flex: none; vertical-align: -0.125em; }
+
+/* ── Capability ────────────────────────────────────────────────────────── */
+.tows-cap { display: inline-flex; align-items: center; gap: 0; box-sizing: border-box; height: 15px; margin: -1px 0; padding: 0 2px 0 1px; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-label); background: var(--paper-card); color: var(--ink); white-space: nowrap; vertical-align: middle; text-decoration: none; }
+.tows-cap > .tows-glyph { margin-right: var(--space-hair); }
+.tows-cap__code { color: var(--ink-soft); }
+.tows-cap__level { font-weight: 700; }
+.tows-cap--lg { height: 34px; margin: 0; gap: var(--space-1); padding: 0 var(--space-2) 0 6px; border: var(--stroke-rule) solid var(--ink); }
+.tows-cap--lg .tows-cap__level { margin-left: var(--space-hair); }
+.tows-cap--met { background: var(--ink); border-color: var(--ink); color: var(--paper-card); }
+.tows-cap--gap { border-style: dashed; border-color: var(--ink); background: transparent; }
+.tows-cap--suppressed { border-color: var(--rule-strong); background: transparent; color: var(--ink-faint); text-decoration: line-through; }
+.tows-cap--off { background: transparent; color: var(--ink-faint); }
+.tows-cap--risen { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+.tows-cap--met .tows-cap__code, .tows-cap--suppressed .tows-cap__code, .tows-cap--off .tows-cap__code { color: inherit; }
+
+/* ── Route ─────────────────────────────────────────────────────────────── */
+.tows-route { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; color: var(--ink); }
+.tows-route__mark { display: inline-flex; width: 9px; }
+.tows-route__label { display: inline-flex; align-items: center; min-width: 16px; }
+.tows-route__clauses { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.tows-route__kept { color: var(--ink-soft); text-transform: uppercase; }
+.tows-route.is-closed { color: var(--ink-faint); }
+.tows-route.is-closed .tows-route__letter { text-decoration: line-through; }
+.tows-route__seal { color: var(--ink); }
+
+/* ── Dial ──────────────────────────────────────────────────────────────── */
+/* The cell is the key plate (an ink keyline). ::before is the colour plate, slipped by that position's drift. */
+.tows-dial { display: inline-flex; align-items: flex-start; gap: 10px; isolation: isolate; }
+.tows-dial__step { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.tows-dial__cell { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 30px; height: 26px; border: var(--stroke-hair) solid var(--ink); border-radius: var(--radius-label); }
+.tows-dial__cell::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; }
+.tows-dial__cell--1 { color: var(--on-dial-1); }
+.tows-dial__cell--2 { color: var(--on-dial-2); }
+.tows-dial__cell--3 { color: var(--on-dial-3); }
+.tows-dial__cell--4 { color: var(--on-dial-4); }
+.tows-dial__cell--5 { color: var(--on-dial-5); }
+.tows-dial__cell--1::before { background: var(--dial-1); transform: translate(var(--drift-1), var(--drift-1)); }
+.tows-dial__cell--2::before { background: var(--dial-2); transform: translate(var(--drift-2), var(--drift-2)); }
+.tows-dial__cell--3::before { background: var(--dial-3); transform: translate(var(--drift-3), var(--drift-3)); }
+.tows-dial__cell--4::before { background: var(--dial-4); transform: translate(var(--drift-4), var(--drift-4)); }
+.tows-dial__cell--5::before { background: var(--dial-5); transform: translate(var(--drift-5), var(--drift-5)); }
+.tows-dial__num { font-weight: 700; }
+.tows-dial__step.is-tight > .tows-dial__cell { border-top-width: 3px; }
+.tows-dial__step.is-current > .tows-dial__cell { outline: var(--stroke-rule) solid var(--ink); outline-offset: 3px; }
+.tows-dial__tag { min-height: 2.4em; color: var(--ink-soft); text-align: center; text-transform: uppercase; white-space: pre-line; }
+.tows-dial--sm { gap: var(--space-2); padding-bottom: var(--space-2); }
+.tows-dial--sm .tows-dial__cell { width: 20px; height: 18px; }
+.tows-dial--sm .is-hold > .tows-dial__cell::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: -6px; height: var(--stroke-rule); background: var(--ink); }
+
+/* ── Stamp ─────────────────────────────────────────────────────────────── */
+.tows-stamp { display: inline-flex; align-items: center; gap: var(--space-1); box-sizing: border-box; border-radius: var(--radius-label); color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+.tows-stamp--tag { padding: 1px var(--space-1); border: var(--stroke-hair) solid var(--rule-strong); }
+.tows-stamp--stamp { padding: 5px var(--space-2) 4px; border: var(--stroke-rule) solid var(--ink); }
+.tows-stamp--crew { background: var(--crew); border-color: var(--crew); color: var(--on-crew); }
+.tows-stamp--world { background: var(--world); border-color: var(--world); color: var(--on-world); }
+.tows-stamp--live { background: var(--tally); border-color: var(--tally); color: var(--on-tally); }
+.tows-stamp.is-dashed { border-style: dashed; }
+
+/* ── Token ─────────────────────────────────────────────────────────────── */
+.tows-token { box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-hair); width: var(--token-size); height: var(--token-size); border: var(--stroke-rule) solid var(--ink); border-radius: var(--radius-pill); background: var(--paper-card); color: var(--ink); }
+.tows-token--sm { width: 40px; height: 40px; }
+.tows-token__face { display: inline-flex; align-items: center; gap: var(--space-1); }
+.tows-token__label { text-transform: uppercase; }
+.tows-token--crew { border-color: var(--crew); color: var(--crew); }
+.tows-token--world { background: var(--world); border-color: var(--world); color: var(--on-world); }
+.tows-token--live { border-color: var(--tally); color: var(--tally); }
+
+/* ── Track ─────────────────────────────────────────────────────────────── */
+.tows-track { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tows-track__label { min-width: 56px; color: var(--ink-soft); text-transform: uppercase; }
+.tows-track__cells { display: inline-flex; gap: var(--space-hair); }
+.tows-track__cell { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-label); background: var(--paper-card); color: var(--ink-soft); }
+.tows-track__cell.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper-card); }
+.tows-track--crew .tows-track__cell.is-on { background: var(--crew); border-color: var(--crew); color: var(--on-crew); }
+.tows-track--world .tows-track__cell.is-on { background: var(--world); border-color: var(--world); color: var(--on-world); }
+.tows-track__cell.is-alert { border: var(--stroke-rule) solid var(--tally); color: var(--tally); }
+.tows-track__cell.is-alert.is-on { background: var(--tally); border-color: var(--tally); color: var(--on-tally); }
+
+/* ── Card (draw-deck card, friend card, slip) ──────────────────────────── */
+.tows-card { --pad: var(--space-4); position: relative; box-sizing: border-box; display: flex; flex-direction: column; flex: none; width: var(--card-width); height: var(--card-height); overflow: hidden; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-card); background: var(--paper-card); color: var(--ink); text-align: left; }
+.tows-card--slip { --pad: var(--space-3); width: var(--slip-width); height: var(--slip-height); }
+.tows-card.is-on-table, .tows-panel.is-on-table { box-shadow: var(--shadow-table); }
+.tows-card.can-grow { height: auto; min-height: var(--card-height); }
+.tows-card--slip.can-grow { min-height: var(--slip-height); }
+
+.tows-card__band { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--pad); }
+.tows-card--crew .tows-card__band { border-bottom: var(--stroke-rule) solid var(--crew); }
+.tows-card--world .tows-card__band { background: var(--world); color: var(--on-world); border-bottom: var(--stroke-bar) solid var(--lantern); }
+.tows-card--programme .tows-card__band { border-bottom: var(--stroke-rule) solid var(--ink); }
+.tows-card__ids { display: flex; align-items: center; gap: var(--space-1); min-height: 30px; }
+.tows-card--slip .tows-card__ids { min-height: 0; }
+.tows-card--slip .tows-card__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px var(--space-1); }
+.tows-card--crew .tows-card__ids { color: var(--crew); }
+.tows-card__id { text-transform: uppercase; }
+.tows-card__cost { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-left: auto; border-radius: var(--radius-pill); }
+.tows-card--crew .tows-card__cost { border: var(--stroke-rule) solid var(--crew); color: var(--crew); }
+.tows-card--world .tows-card__cost { background: var(--on-world); color: var(--world); }
+.tows-card__title { margin: 0; text-wrap: balance; }
+
+.tows-card__type { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-1); padding: var(--space-2) var(--pad) 0; color: var(--ink-soft); text-transform: uppercase; }
+.tows-card__when { display: flex; align-items: flex-start; gap: var(--space-1); flex: 1 1 auto; min-width: 60%; }
+.tows-card__when > .tows-glyph { margin-top: 0.5px; }
+.tows-card__what { min-width: 0; }
+.tows-card__tags { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-hair); margin-left: auto; }
+.tows-card__art { aspect-ratio: 3 / 2; margin: var(--space-2) var(--pad) 0; overflow: hidden; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-label); background: var(--paper-shade); }
+.tows-card--world .tows-card__art { aspect-ratio: 4 / 3; border-radius: var(--radius-tube); background: var(--night); }
+.tows-card__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tows-card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--pad) 0; }
+.tows-card__gives { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.tows-card__or { color: var(--ink-soft); text-transform: uppercase; }
+.tows-card__rows { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; }
+.tows-card__row dt { margin-bottom: 1px; color: var(--ink-faint); text-transform: uppercase; }
+.tows-card__row dd { margin: 0; }
+.tows-card__text { margin: 0; }
+.tows-card__lore { margin: auto var(--pad) 0; padding-top: var(--space-2); border-top: var(--stroke-hair) solid var(--rule); color: var(--ink-soft); }
+.tows-card--slip .tows-card__lore { padding-bottom: var(--pad); }
+.tows-card__foot { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding: var(--space-2) var(--pad) var(--space-3); color: var(--ink-faint); text-transform: uppercase; white-space: nowrap; }
+.tows-card__lore + .tows-card__foot { margin-top: 0; }
+
+/* Backs: the seat colour, edge to edge. */
+.tows-card.is-facedown { align-items: center; justify-content: center; gap: var(--space-3); }
+.tows-card--crew.is-facedown { background: var(--crew); border-color: var(--crew); color: var(--on-crew); }
+.tows-card--world.is-facedown { background: var(--world); border-color: var(--world); color: var(--on-world); }
+.tows-card__frame { position: absolute; inset: var(--space-2); border: var(--stroke-hair) solid currentColor; border-radius: calc(var(--radius-card) - var(--space-1)); }
+.tows-card__deck { text-transform: uppercase; }
+.tows-card__marker { position: absolute; top: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 var(--space-1); box-sizing: border-box; border-radius: var(--radius-pill); background: var(--paper-card); color: var(--ink); }
+
+/* Friend */
+.tows-friend__caps { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.tows-friend__effort { display: flex; align-items: center; gap: var(--space-1); color: var(--ink-soft); text-transform: uppercase; }
+.tows-friend__effort .slug { margin-right: var(--space-1); }
+.tows-pip { box-sizing: border-box; width: 14px; height: 14px; border: var(--stroke-rule) solid var(--crew); border-radius: var(--radius-pill); }
+.tows-pip.is-on { background: var(--crew); }
+
+/* Piece */
+.tows-piece__figs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.tows-piece__fig { display: inline-flex; align-items: baseline; gap: var(--space-1); color: var(--ink-soft); text-transform: uppercase; }
+.tows-piece__fig .code { color: var(--ink); font-weight: 700; }
+.tows-card--slip .tows-track__label { min-width: 0; }
+.tows-card--slip .tows-track__cell { width: 18px; height: 18px; }
+
+/* ── Programme panel ───────────────────────────────────────────────────── */
+.tows-panel { box-sizing: border-box; display: flex; flex-direction: column; flex: none; gap: var(--space-2); width: var(--panel-width); height: var(--panel-height); padding: var(--space-3) var(--space-4); overflow: hidden; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-card); background: var(--paper-card); color: var(--ink); text-align: left; }
+.tows-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.tows-panel__slug { display: flex; gap: var(--space-2); color: var(--ink-soft); text-transform: uppercase; }
+.tows-panel__slug .code { color: var(--ink); font-weight: 700; }
+.tows-panel__title { margin: var(--space-1) 0 0; text-wrap: balance; }
+.tows-panel__title[data-position="2"] { text-shadow: var(--drift-2) var(--drift-2) 0 var(--dial-2); }
+.tows-panel__title[data-position="3"] { text-shadow: var(--drift-3) var(--drift-3) 0 var(--dial-3); }
+.tows-panel__title[data-position="4"] { text-shadow: var(--drift-4) var(--drift-4) 0 var(--dial-4); }
+.tows-panel__title[data-position="5"] { text-shadow: var(--drift-5) var(--drift-5) 0 var(--tally); }
+.tows-panel__side { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+.tows-panel__awards { display: inline-flex; gap: var(--space-1); }
+.tows-panel__key { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--ink-faint); text-transform: uppercase; white-space: nowrap; }
+.tows-panel__grid { display: flex; flex: 1; flex-direction: column; min-height: 0; border-top: var(--stroke-rule) solid var(--ink); isolation: isolate; }
+.tows-panel__row { display: grid; grid-template-columns: 42px repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr; flex: 1 1 auto; border-bottom: var(--stroke-hair) solid var(--rule); }
+.tows-panel__row.has-effect { grid-template-rows: 1fr auto; }
+.tows-panel__row--head { flex: none; }
+.tows-panel__colhead { padding: var(--space-1) 0 var(--space-1) var(--space-1); color: var(--ink-soft); text-transform: uppercase; }
+.tows-panel__colhead:first-child { padding-left: 0; }
+.tows-panel__num { display: flex; padding: 3px var(--space-1) var(--space-1) 1px; }
+.tows-panel__row.has-effect .tows-panel__num { grid-row: span 2; }
+.tows-dial__cell--row { flex: 1; flex-direction: column; gap: 1px; width: auto; height: auto; min-height: 28px; }
+.tows-dial__rowtag { text-transform: uppercase; }
+.tows-panel__row.is-tight .tows-dial__cell--row { border-top-width: 3px; }
+.tows-panel__cell { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: var(--space-1) 0 var(--space-1) var(--space-1); }
+.tows-panel__row.has-effect .tows-panel__cell { padding-bottom: 1px; }
+.tows-panel__effect { grid-column: 2 / -1; padding: 1px 0 var(--space-1) var(--space-1); color: var(--ink); }
+.tows-panel__row.is-current .tows-panel__cell, .tows-panel__row.is-current .tows-panel__effect { background: var(--paper-shade); }
+.tows-panel__row.is-current .tows-dial__cell { outline: var(--stroke-rule) solid var(--ink); outline-offset: 1px; }
+.tows-panel__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); color: var(--ink-soft); }
+.tows-panel__foot b { margin-right: var(--space-1); color: var(--ink-faint); text-transform: uppercase; }
+.tows-slip__awards { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+
+/* ── Phase strip ───────────────────────────────────────────────────────── */
+.tows-phases { display: inline-flex; align-items: stretch; overflow: hidden; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-label); background: var(--paper-card); }
+.tows-phases__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.tows-phases__item { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-right: var(--stroke-hair) solid var(--rule); color: var(--ink-faint); text-transform: uppercase; }
+.tows-phases__item.is-past { color: var(--ink-soft); }
+.tows-phases__item.is-current { background: var(--ink); color: var(--paper-card); }
+.tows-phases__meta { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-3); color: var(--ink-soft); text-transform: uppercase; white-space: nowrap; }
+.tows-phases__meta b { color: var(--ink); font-weight: 700; }
+
+/* ── Book furniture ────────────────────────────────────────────────────── */
+.tows-wordmark { display: inline-block; margin: 0; color: var(--ink); }
+.tows-wordmark--glow { color: var(--glow); }
+.tows-wordmark__line { display: block; white-space: pre; }
+
+.tows-slug { display: flex; justify-content: space-between; gap: var(--space-4); color: var(--ink-soft); text-transform: uppercase; }
+.tows-slug--head { padding-bottom: var(--space-1); border-bottom: var(--stroke-hair) solid var(--ink); }
+.tows-slug--foot { padding-top: var(--space-1); border-top: var(--stroke-hair) solid var(--ink); }
+
+.tows-callout { box-sizing: border-box; max-width: 640px; margin: 0; padding: var(--space-2) 0 var(--space-3); border-top: var(--stroke-rule) solid var(--ink); border-bottom: var(--stroke-hair) solid var(--rule); color: var(--ink); }
+.tows-callout--variant, .tows-callout--note { padding-right: var(--space-3); padding-left: var(--space-3); border-bottom: 0; border-radius: 0 0 var(--radius-label) var(--radius-label); background: var(--paper-shade); }
+.tows-callout__head { display: flex; justify-content: space-between; gap: var(--space-4); color: var(--ink-soft); text-transform: uppercase; }
+.tows-callout__title { margin: var(--space-1) 0; }
+.tows-callout__body > :first-child { margin-top: 0; }
+.tows-callout__body > :last-child { margin-bottom: 0; }
+.tows-callout__body p { margin: 0 0 var(--space-2); }
+
+.tows-host { box-sizing: border-box; max-width: 560px; margin: 0; color: var(--ink); }
+.tows-host__words { margin: 0; text-wrap: balance; }
+.tows-host__by { margin-top: var(--space-2); color: var(--ink-soft); text-transform: uppercase; }
+.tows-host--air { padding: var(--space-6) var(--space-8); border-bottom: var(--stroke-bar) solid var(--lantern); border-radius: var(--radius-tube); background: var(--world); color: var(--on-world); }
+.tows-host--air .tows-host__by { color: inherit; }
+
+/* ── Plate ─────────────────────────────────────────────────────────────── */
+/* A painting is a paper thing: square corners, a hairline, its own proportions. */
+.tows-plate { display: flex; flex-direction: column; gap: var(--space-1); box-sizing: border-box; margin: 0; break-inside: avoid; }
+.tows-plate__img { display: block; width: 100%; height: auto; border: var(--stroke-hair) solid var(--rule-strong); border-radius: var(--radius-label); box-sizing: border-box; }
+.tows-plate__cap { display: flex; flex-direction: column; gap: var(--space-hair); }
+.tows-plate__slug { color: var(--ink-faint); text-transform: uppercase; }
+.tows-plate__text { color: var(--ink-soft); }
+.tows-plate--side { width: 46%; }
+.tows-plate--half { width: 50%; }
+.tows-plate--tall { width: 38%; }
+
+/* ── Chapter ───────────────────────────────────────────────────────────── */
+.tows-chapter { margin: 0 0 var(--space-6); padding-bottom: var(--space-3); border-bottom: var(--stroke-rule) solid var(--ink); color: var(--ink); }
+.tows-chapter__kicker { margin-bottom: var(--space-2); color: var(--ink-soft); text-transform: uppercase; }
+.tows-chapter__title { margin: 0; text-wrap: balance; }
+
+/* ── Prose ─────────────────────────────────────────────────────────────── */
+.tows-prose { color: var(--ink); }
+.tows-prose--columns { column-count: 2; column-gap: var(--space-6); }
+.tows-prose__h2 { margin: var(--space-6) 0 var(--space-2); padding-top: var(--space-2); border-top: var(--stroke-hair) solid var(--ink); break-after: avoid; break-inside: avoid; text-wrap: balance; }
+.tows-prose > .tows-prose__h2:first-child { margin-top: 0; }
+.tows-prose__code { display: inline-block; margin-right: var(--space-2); color: var(--ink-soft); vertical-align: 0.12em; }
+.tows-prose__h3 { margin: var(--space-4) 0 var(--space-1); break-after: avoid; break-inside: avoid; text-wrap: balance; }
+.tows-prose__p { margin: 0 0 var(--space-2); orphans: 2; widows: 2; }
+.tows-prose--lore .tows-prose__p { margin-bottom: var(--space-3); }
+.tows-prose__quote { margin: var(--space-3) 0 var(--space-3) var(--space-4); padding-left: var(--space-3); border-left: var(--stroke-hair) solid var(--ink); color: var(--ink-soft); }
+.tows-prose__list { margin: 0 0 var(--space-2); padding-left: var(--space-6); }
+.tows-prose__list > li { margin-bottom: var(--space-1); padding-left: var(--space-hair); }
+.tows-prose__list > li::marker { font-family: var(--font-codes); font-weight: 600; color: var(--ink-soft); }
+.tows-prose strong { font-weight: 700; }
+.tows-prose a { color: inherit; text-decoration: none; }
+.tows-prose__table { width: 100%; margin: var(--space-2) 0 var(--space-4); border-collapse: collapse; border-top: var(--stroke-rule) solid var(--ink); border-bottom: var(--stroke-hair) solid var(--ink); }
+.tows-prose__table.is-wide { column-span: all; }
+.tows-prose__table th { padding: var(--space-1) var(--space-2) var(--space-1) 0; border-bottom: var(--stroke-hair) solid var(--ink); color: var(--ink-soft); text-align: left; text-transform: uppercase; vertical-align: bottom; }
+.tows-prose__table td { padding: var(--space-1) var(--space-2) var(--space-1) 0; border-bottom: var(--stroke-hair) solid var(--rule); vertical-align: top; }
+.tows-prose__table tr:last-child td { border-bottom: 0; }
+.tows-prose__table td:first-child { font-weight: 700; }
+.tows-prose__table tr { break-inside: avoid; }
+.tows-prose__table.is-figures td:not(:first-child), .tows-prose__table.is-figures th:not(:first-child) { font-family: var(--font-codes); text-align: right; white-space: nowrap; }
+.tows-prose__table.is-figures td:first-child { font-weight: 400; }
+.tows-prose > .tows-plate { margin: var(--space-3) 0 var(--space-4); }
+
+/* ── Endings ───────────────────────────────────────────────────────────── */
+.tows-endings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); color: var(--ink); break-inside: avoid; }
+.tows-endings--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tows-endings__one { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-top: var(--space-2); border-top: var(--stroke-hair) solid var(--ink); }
+.tows-endings__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.tows-endings__which { color: var(--ink-soft); text-transform: uppercase; }
+.tows-endings__text { margin: 0; }
+
+/* ── Index list ────────────────────────────────────────────────────────── */
+.tows-index { margin: 0; padding: 0; column-gap: var(--space-6); list-style: none; color: var(--ink); }
+.tows-index__row { break-inside: avoid; }
+.tows-index__link { display: flex; align-items: baseline; gap: var(--space-1); padding: 1px 0; color: inherit; text-decoration: none; }
+.tows-index__row.is-chapter { margin-top: var(--space-2); }
+.tows-index__row.is-chapter .tows-index__label { font-weight: 700; }
+.tows-index__row.is-sub .tows-index__label { padding-left: var(--space-4); color: var(--ink-soft); }
+.tows-index__code { color: var(--ink-soft); }
+.tows-index__dots { flex: 1; min-width: var(--space-3); border-bottom: var(--stroke-hair) dotted var(--rule-strong); transform: translateY(-3px); }
+.tows-index__page { font-weight: 700; }

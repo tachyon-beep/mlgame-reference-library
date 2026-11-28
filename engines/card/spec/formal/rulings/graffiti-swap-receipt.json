@@ -1,0 +1,106 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "status": "Both outcomes conditional on interpreting conversion lifetime during score-area swap.",
+  "card_record_sha256": {
+    "political_graffiti": "ee9953157bd5affd39ed05cd736266df64b6b37a78693b0f6ebb993b927ac9ae",
+    "exchange_of_information": "e547d735455cf32f5d22f648bcbff9df681b357150572d5f9b98460699a6c3bd"
+  },
+  "recovered_input_sha256": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d"
+  },
+  "fixture_input_sha256": {
+    "GraffitiSwapMC.tla": "c01297c2ff49eb8e95fa3d2770836b6dcae2a89de9936beba90b342dbfb0109f",
+    "GraffitiSwap-KeepConversion.cfg": "61a8c19ab7c5dc9bee0ef506ece204518ff186d5800f4384ef2749792f07b53d",
+    "GraffitiSwap-ExpireConversion.cfg": "ef6943a5603805bb8d655bfe74c095d08835c892c781205a45a35b6df4b6232a"
+  },
+  "parser_compatibility": {
+    "module": "Section1.tla",
+    "replace": [
+      "UNION {Children(t, i) : i \\in frontier} \\ visited",
+      "(UNION {Children(t, i) : i \\in frontier}) \\ visited"
+    ],
+    "executed_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d"
+  },
+  "properties": [
+    "TypeOK",
+    "PhysicalUniqueness",
+    "HostIntegrity",
+    "SourceFacts",
+    "FamilyMovement",
+    "PhysicalOutcome",
+    "ScoreOutcome",
+    "SwapComplete"
+  ],
+  "runs": [
+    {
+      "interpretation": "KeepConversion",
+      "exit": 0,
+      "generated_distinct_queued": [
+        3,
+        2,
+        0
+      ],
+      "depth": 2,
+      "expected_outcome": {
+        "graffiti_id": 7,
+        "form": "Counter",
+        "kind": "Condition",
+        "zone": "RunnerScore",
+        "host": 6,
+        "corp_score": 1,
+        "runner_score": 1
+      },
+      "log": "graffiti-swap-KeepConversion.log.gz",
+      "log_sha256": "aa38f7a6a3b4ef6bcf85dbac2ae66f509a0ca7a23bdda9b31890f8742c4f3025",
+      "compressed_log_sha256": "0f72d4a23609cca6c7837c14fe0b93e0f89d73ecc04de82603503ec7d2c0940e",
+      "state_dump_sha256": "9999abcf8a617daebcae9302f0ca7a10059ecf8a5f32a05ea8e51d78b1bf13be"
+    },
+    {
+      "interpretation": "ExpireConversion",
+      "exit": 0,
+      "generated_distinct_queued": [
+        3,
+        2,
+        0
+      ],
+      "depth": 2,
+      "expected_outcome": {
+        "graffiti_id": 10,
+        "form": "Card",
+        "kind": "Event",
+        "zone": "RunnerDiscard",
+        "host": 0,
+        "corp_score": 1,
+        "runner_score": 2
+      },
+      "log": "graffiti-swap-ExpireConversion.log.gz",
+      "log_sha256": "4ae80a4fd47f0517f3078cf980555ca84a634be4ce19e3ed477432d6ea1c5e5c",
+      "compressed_log_sha256": "38be94a04e66e24089533e1fcb69d1d889910672161c7817f26c1842b654d807",
+      "state_dump_sha256": "95e0aa04613da5110126767692c1c137f3744ab8106b40c1d7f5761c7785fc84"
+    }
+  ]
+}

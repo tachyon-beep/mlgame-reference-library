@@ -1,0 +1,53 @@
+configuration,main_module,specification,configured_properties,relevant_sections,execution_evidence
+ActionCheckpointIntegrationMC,ActionCheckpointIntegrationMC,ASpec,ASourceSafety;AActionPaymentSafety;ACheckpointSafety;AStepSafety;ACompletionSafety;APrioritySafety;AAvailabilitySafety;AHistorySafety;ACombinedSafety;AOuterSafety;AEventuallyReturns,5.2;9.2;10.3,source inventory
+MovementCheckpointIntegrationMC,MovementCheckpointIntegrationMC,MSpec,MSourceSafety;MActionPaymentSafety;MCheckpointSafety;MStepSafety;MCompletionSafety;MPrioritySafety;MAvailabilitySafety;MHistorySafety;MCombinedSafety;MOuterSafety;MRunSafety;MMovementSafety;MEventuallyReturns,6.9.4;9.2;10.3,source inventory
+MovementLiveBindingMC,MovementLiveBindingMC,LiveBindingSpec,MEventuallyReturns,6.9.4;9.2;10.3,source inventory
+RegistryActivityProceduresMC,RegistryActivityProceduresMC,ASpec,APublicationSafety;AHistoricalSafety;AEpochSafety;ANativeActivitySafety;ANativeCatalogSafety;ARejectionSafety;AEventuallyPublished,9.1;9.6;10.3,local bounded run
+RegistryDetachedProceduresMC,RegistryDetachedProceduresMC,DSpec,DSafety;DEventuallyDone,9.1;9.5;9.6,source inventory
+RegistryPendingProceduresMC,RegistryPendingProceduresMC,U4Spec,U4Safety;U4PendingSafety;U4CaptureSafety;U4DoneSafety;U4EventuallyDone,9.6;10.3,source inventory
+RunCheckpointIntegrationMC,RunCheckpointIntegrationMC,NSpec,NSourceSafety;NActionPaymentSafety;NCheckpointSafety;NStepSafety;NCompletionSafety;NPrioritySafety;NAvailabilitySafety;NHistorySafety;NCombinedSafety;NOuterSafety;NRunSafety;NEventuallyReturns,6.9.1;9.2;10.3,source inventory
+Section10MC,Section10MC,Spec10,Block10Assertions,10.1;10.2;10.3;10.4;10.5;10.6;10.7;10.8;10.9;10.10;10.11;10.12;10.13;10.14,local bounded run
+Section10PersistentMC,Section10PersistentMC,SpecPersistent103,PersistentFrontierAssertions103;DeliveredPersistent103,9.6;10.3,local bounded run
+Section10ProceduresMC,Section10ProceduresMC,Spec10p,Safety10p;EventuallyReturned10p,10,local bounded run
+Section1AgendaMC,Section1AgendaMC,AgendaSpec,TypeOK;PhysicalUniqueness;HostIntegrity;AgendaAssertions;AgendaCompleted,1.17,local bounded run
+Section1CheckpointMC,Section1CheckpointMC,CheckpointSpec,TypeOK;PhysicalUniqueness;HostIntegrity;CheckpointAssertions;CheckpointCompleted,1.16,local bounded run
+Section1ControlMC,Section1ControlMC,ControlSpec,TypeOK;PhysicalUniqueness;HostIntegrity;ControlAssertions;ControlCompleted,1.14,local bounded run
+Section1CountersMC,Section1CountersMC,CounterSpec,TypeOK;PhysicalUniqueness;HostIntegrity;CounterAssertions;CounterCompleted,1.9,local bounded run
+Section1DefinitionsMC,Section1DefinitionsMC,Spec,AllAssertions,1.1;1.3;1.4;1.5;1.8;1.20,local bounded run
+Section1HostingMC,Section1HostingMC,HostingSpec,TypeOK;PhysicalUniqueness;HostIntegrity;HostingAssertions;HostingCompleted,1.13,local bounded run
+Section1RuntimeMC,Section1RuntimeMC,SpecMC,TypeOK;PhysicalUniqueness;HostIntegrity;RuntimeAssertions;PureRuntimeContracts;Completed,1.2;1.7;1.10;1.11;1.12;1.18,local bounded run
+Section1SetupMC,Section1SetupMC,SetupMCSpec,SetupMCType;SetupMCConservation;SetupMCDecisionOrder;SetupMCBothHandsBeforeMulligan;SetupMCGameStartsLast;SetupMCFinished;SetupMCEventuallyDone,1.6,local bounded run
+Section1TargetsMC,Section1TargetsMC,TargetSpec,TypeOK;PhysicalUniqueness;HostIntegrity;TargetAssertions;TargetCompleted,1.15,local bounded run
+Section1TrashingMC,Section1TrashingMC,TrashSpec,TypeOK;PhysicalUniqueness;HostIntegrity;TrashAssertions;TrashCompleted,1.19,local bounded run
+Section1VisibilityMC,Section1VisibilityMC,ExposureSpec,TypeOK;PhysicalUniqueness;HostIntegrity;ExposureAssertions;ExposureCompleted,1.21,local bounded run
+Section2MC,Section2MC,Spec2,Block2Assertions,2.1;2.2;2.3;2.4;2.5;2.6;2.7;2.8;2.9;2.10;2.11;2.12;2.13;2.14;2.15;2.16;2.17;2.18,local bounded run
+Section3MC,Section3MC,Spec3,Block3Assertions,3.1;3.2;3.3;3.4;3.5;3.6;3.7;3.8;3.9;3.10,local bounded run
+Section4MC,Section4MC,Spec4,Block4Assertions,4.1;4.2;4.3;4.4;4.5;4.6;4.7;4.8;4.9,local bounded run
+Section5MC,Section5MC,Spec5,Block5Assertions,5.1;5.2;5.3;5.4;5.5;5.6;5.7,local bounded run
+Section5TurnsMC,Section5TurnsMC,SpecTurns5,TurnsInvariant5;EventuallyHandoff5,5.6;5.7,local bounded run
+Section6MC,Section6MC,Spec6,Block6Assertions,6.1;6.2;6.3;6.4;6.5;6.6;6.7;6.8;6.9,local bounded run
+Section6RunsMC,Section6RunsMC,SpecRuns6,RunsInvariant6;EventuallyReturns6,6.9,local bounded run
+Section7BreachesMC,Section7BreachesMC,SpecBreaches7,BreachesInvariant7;EventuallyReturns7,7.2;7.5,local bounded run
+Section7MC,Section7MC,Spec7,Block7Assertions,7.1;7.2;7.3;7.4;7.5,local bounded run
+Section8MC,Section8MC,Spec8,Block8Assertions,8.1;8.2;8.3;8.4;8.5;8.6;8.7;8.8,local bounded run
+Section8ProceduresMC,Section8ProceduresMC,SpecProcedures8,ProceduresInvariant8;EventuallyReturns8,8,local bounded run
+Section9MC,Section9MC,Spec9,Block9Assertions,9.1;9.2;9.3;9.4;9.5;9.6;9.7;9.8;9.9;9.10;9.11;9.12,local bounded run
+Section9ProceduresMC,Section9ProceduresMC,SpecProcedures9,ProceduresInvariant9;EventuallyReturns9,9,local bounded run
+SharedAbilityRegistryMC,SharedAbilityRegistryMC,SSpecSA,SAssertionsSA,9.5;9.6;10.3,local bounded run
+SuccessBindingMC,SuccessBindingMC,BindingSpec,SEventuallyReturns,6.9.5;7.5;10.3,source inventory
+SuccessCheckpointIntegrationMC,SuccessCheckpointIntegrationMC,SSpec,SSourceSafety;SActionPaymentSafety;SCheckpointSafety;SStepSafety;SCompletionSafety;SPrioritySafety;SAvailabilitySafety;SHistorySafety;SCombinedSafety;SOuterSafety;SRunSafety;SMovementSafety;SSuccessSafety;SEventuallyReturns,6.9.5;7.5;10.3,source inventory
+TimingAccessChecksMC,TimingAccessesMC,AccessPointwiseSpecT11,AccessPointwiseChecksT11,7.2;11.6,local bounded run
+TimingAccessesMC,TimingAccessesMC,AccessTemporalSpecT11,AccessTemporalSafetyT11;AccessPaidLifecycleSafetyT11;AccessNativeLedgerSafetyT11;AccessTemporalTerminatesT11,7.2;11.6,local bounded run
+TimingBreachChecksMC,TimingBreachesMC,BreachPointwiseSpecT11,BreachPointwiseChecksT11,7.5;11.5,local bounded run
+TimingBreachesMC,TimingBreachesMC,BreachAuditSpecT11,BreachAuditInvariantT11;BreachAuditEventuallyReturnsT11,7.5;11.5,local bounded run
+TimingCorpTurnsMC,TimingHandoutsMC,CorpAuditSpecT11,CorpAuditInvariantT11;CorpAuditEventuallyHandoffT11,5.6;11.2,local bounded run
+TimingHandoutsMC,TimingHandoutsMC,PointwiseSpecT11,PointwiseChecksT11,5.6;5.7;11.1;11.2;11.3,local bounded run
+TimingIntegrationMC,TimingIntegrationMC,IntegrationSpecT11,IntegrationSafetyT11;IntegrationTerminatesT11,9.2;11,local bounded run
+TimingPaidAccessProbesMC,TimingPaidAccessProbesMC,PaidProbeSpecT11,PaidProbeChecksT11,7.2;9.2,local bounded run
+TimingPaidIntegrationMC,TimingPaidIntegrationMC,PSpec,PConnectedSafety;PPaidSafety;PEventuallyReturns,7.2;9.2;10.3,local bounded run
+TimingPaidPublicationMC,TimingPaidPublicationMC,PublicationSpecT11,PublicationSafetyT11;AccessTemporalTerminatesT11,7.2;9.2;10.3,local bounded run
+TimingRegistryAvailabilityMC,TimingRegistryAvailabilityMC,VSpec,VConnectedSafety;VPaidSafety;VPaidCompletion;VDeclineCompletion;VNoChildCompletion,9.2;9.5;9.6,source inventory
+TimingRegistryIntegrationMC,TimingRegistryIntegrationMC,RSpec,RConnectedSafety;RPaidSafety;REventuallyReturns,9.2;9.5;9.6,local bounded run
+TimingRunChecksMC,TimingRunsMC,RunPointwiseSpecT11,RunPointwiseChecksT11,6.9;11.4,local bounded run
+TimingRunnerTurnsMC,TimingHandoutsMC,RunnerAuditSpecT11,RunnerAuditInvariantT11;RunnerAuditEventuallyHandoffT11,5.7;11.3,local bounded run
+TimingRunsMC,TimingRunsMC,RunAuditSpecT11,RunAuditInvariantT11;RunAuditEventuallyReturnsT11,6.9;11.4,local bounded run

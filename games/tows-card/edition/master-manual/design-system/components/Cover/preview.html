@@ -1,0 +1,63 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The One Who Stayed</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--paper); color: var(--ink); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .wall { fill: var(--crew); }
+  .lamp { fill: var(--lantern); }
+  .calm { fill: var(--dial-1); }
+  .dark { fill: var(--night); }
+  .live { fill: var(--tally); }
+  .blk { rx: var(--radius-card); }
+  .tube { rx: var(--radius-tube); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; color: var(--ink); }
+  .name span { display: block; white-space: nowrap; }
+  .name b { font-weight: inherit; text-shadow: var(--space-1) var(--space-1) 0 var(--lantern); }
+  .tag { margin: var(--space-3) 0 0 2px; font-family: var(--font-rules); font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      crew 368 wide, full height, bleeding off the top, bottom and right edge (the blue hour: the largest) · lantern 64×112 (lamplight) · dial-1 64×48 (the one calm tint) · night in the windows · tally once, space-2 across (it only ever means "live") — about 40% of 960×288
+  arrangement one tall slab with two satellites to its left; satellites and windows share the same three rows, tops at 56, bottoms at 232
+  pattern     the literal motif, from "Signal is anything the station puts out: its windows are 4:3 with radius-tube corners": twelve 4:3 tubes, 64×48, cut into the wall in night; one is lit in lantern, one carries the tally lamp
+  scales      tubes 64×48 (space-8 × 2 by space-12) at a space-4 gutter; wall inset space-8; corners radius-tube on tubes, radius-card on satellites; lamp diameter space-2
+-->
+<rect class="wall" x="112" y="-16" width="384" height="320"/>
+<rect class="lamp blk" x="32" y="56" width="64" height="112" rx="12"/>
+<rect class="calm blk" x="32" y="184" width="64" height="48" rx="12"/>
+<rect class="dark tube" x="144" y="56" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="224" y="56" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="304" y="56" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="384" y="56" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="144" y="120" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="224" y="120" width="64" height="48" rx="16"/>
+<rect class="lamp tube" x="304" y="120" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="384" y="120" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="144" y="184" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="224" y="184" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="304" y="184" width="64" height="48" rx="16"/>
+<rect class="dark tube" x="384" y="184" width="64" height="48" rx="16"/>
+<circle class="live" cx="430" cy="72" r="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name wordmark"><span>The One</span><span>Who <b>Stayed</b></span></h1>
+<p class="tag">Six friends, one job a night, and a station that came back on.</p>
+</div>
+</div>
+</body>
+</html>

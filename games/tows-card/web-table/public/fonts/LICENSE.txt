@@ -1,0 +1,15 @@
+The font files in this folder are redistributed unmodified (Latin subsets, WOFF2) under the SIL Open Font License, Version 1.1.
+
+Newsreader
+  Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+  Files: Newsreader-opsz-wght.woff2, Newsreader-Italic-opsz-wght.woff2
+
+Atkinson Hyperlegible Next
+  Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+  Files: AtkinsonHyperlegibleNext-wght.woff2, AtkinsonHyperlegibleNext-Italic-wght.woff2
+
+Atkinson Hyperlegible Mono
+  Copyright 2020-2024 The Atkinson Hyperlegible Mono Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next-mono)
+  Files: AtkinsonHyperlegibleMono-wght.woff2
+
+The full licence text: https://openfontlicense.org/open-font-license-official-text/

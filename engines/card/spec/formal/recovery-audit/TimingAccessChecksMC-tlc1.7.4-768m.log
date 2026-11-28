@@ -1,0 +1,55 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 683MB heap and 64MB offheap memory [pid: 820004] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/TimingAccessesMC.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/TimingRunsMC.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section1Setup.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/ml-game-card-tlc-ps1wl6c1/Section1.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module Section1Setup
+Semantic processing of module Section2
+Semantic processing of module Section3
+Semantic processing of module Section4
+Semantic processing of module Section5
+Semantic processing of module Section6
+Semantic processing of module Section7
+Semantic processing of module Section8
+Semantic processing of module Section9
+Semantic processing of module TimingHandoutOracle
+Semantic processing of module TimingHandoutsMC
+Semantic processing of module TimingRunsMC
+Semantic processing of module TimingBreachesMC
+Semantic processing of module Section1
+Semantic processing of module TimingAccessesMC
+Starting... (2026-11-24 09:46:29)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 7 distinct states generated at 2026-11-24 09:46:31.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.7E-18
+14 states generated, 7 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 02s at (2026-11-24 09:46:31)

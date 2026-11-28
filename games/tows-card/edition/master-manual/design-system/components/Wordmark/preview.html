@@ -1,0 +1,16 @@
+<!-- @dsCard group="Book" height=200 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Wordmark — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage', style: { alignItems: 'flex-end', gap: 'var(--space-12)' } },
+      h(T.Wordmark, { size: 72 }),
+      h(T.Wordmark, { size: 28, layout: 'line' }))
+  );
+</script>
+</body>
+</html>

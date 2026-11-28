@@ -1,0 +1,5 @@
+# Defender advance and score expectations
+
+On the worked deal, install agenda 1 in a new unprotected remote using the first defender click. Its fixture requirement is two advancements and its printed value is two points. The initial score offer is empty. Each of the next two basic actions spends one click and one pool credit and places one distinct bank advancement marker on the same installed object. One marker remains insufficient.
+
+The last action returns to the scoring-permitted window even at zero clicks. Scoring is optional. The score path moves the physical card to a new faceup Corp score object, returns both markers to the bank, and records the pre-score count of two. It uses no action or credit. The score checkpoint checks two points, retires the empty remote, and returns to the same paid window, giving the defender priority again. The unscored path keeps the eligible agenda installed and receives no score offer in either the last defender discard window or the next attacker window. Both paths reach the attacker window. This fixture reaches no victory.

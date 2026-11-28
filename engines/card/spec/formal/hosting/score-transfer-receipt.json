@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "ScoreHostMC.tla": "4f717a38b7be50c90dc79d31677fe61f87468afa6a9f27185313e7fb201268ba",
+    "ScoreHostMC.cfg": "947d1ebfd9421b007538b3ebd4589c26a78d2008bf18bdb1b8a53466cd74c435",
+    "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9",
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "tlc-1.7.4.jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "baseline": {
+    "starts": 480,
+    "generated": 1440,
+    "distinct": 960,
+    "queued": 0,
+    "depth": 2,
+    "exit": 0,
+    "output_sha256": "b735858cdea111f74200e1cc0f53e14c4ef9c8b35496b4af317d9d07d8db8cdf"
+  },
+  "flattened_parent": {
+    "invariant": "TransferIntegrity",
+    "depth": 2,
+    "exit": 12,
+    "source_sha256": "21a92fadce5c8dfad31791d530cea0814514c8ce74ed72aa7778cead52a4b27c",
+    "output_sha256": "46c3fabbf314a7742443e322c12660f15af9214b1efe9e7f24ac4d3ade00773e"
+  }
+}

@@ -1,0 +1,58 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 910MB heap and 64MB offheap memory [pid: 202] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingPaidIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section10.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section10Cards.tla
+Parsing file /tmp/tlc-1558675439234953961/_TLCTrace.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingAccessesMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingIntegrationOracle.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingRunsMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section1Setup.tla
+Parsing file /tmp/tlc-1558675439234953961/Integers.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-1558675439234953961/FiniteSets.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1558675439234953961/Sequences.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1558675439234953961/Naturals.tla (jar:file:/tmp/velma-draw-tlc.42khqf/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section9ProceduresMC.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section9Cards.tla
+Parsing file /tmp/ml-game-card-tlc-8kkltf59/Section1.tla
+***Parse Error***
+
+  Precedence conflict between ops UNION in block line 52, col 22 to line 52, col 26 of module Section1 and \.
+
+Residual stack trace follows:
+ExtendableExpr starting at line 52, column 28.
+Expression starting at line 52, column 22.
+Definition starting at line 52, column 14.
+Let Definitions starting at line 52, column 14.
+Case Other Arm starting at line 52, column 10.
+
+
+Fatal errors while parsing TLA+ spec in file TimingPaidIntegrationMC
+
+In module Section1
+
+Could not parse module Section1 from file Section1.tla
+*** Errors: 1
+
+In module Section1
+
+Could not parse module Section1 from file Section1.tla
+
+
+
+Starting... (2026-11-24 09:44:42)
+Error: Parsing or semantic analysis failed.
+Finished in 01s at (2026-11-24 09:44:42)

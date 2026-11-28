@@ -1,0 +1,8 @@
+node_modules/
+build/
+manual/out/
+manual/manual.html
+__pycache__/
+
+.venv/
+manual/plates/

@@ -1,0 +1,40 @@
+clause,evidence_level,recovered_anchor,asserted_consequence,residual
+8.1.1,bounded assertion,Section8MC.tla:43,"Installed face and kind distinguish rezzed, unrezzed and neither.",Status sampled on supplied objects.
+8.1.2,bounded assertion,Section8MC.tla:73,Finishes the admitted rez with faceup map and rez event.,Payment and checkpoint completion are supplied.
+8.1.2b,bounded assertion,Section8MC.tla:55,Admits a card-effect permission; lines 62–63 reject wrong target or missing authorization.,No printed effect executed here.
+8.1.3,bounded assertion,Section8MC.tla:81,Derez accepts the up-to-down map only with authority and a rezzed target.,Local relation.
+8.1.3a,bounded assertion,Section8MC.tla:82,Rejects derez without effect permission.,Permission is a Boolean.
+8.1.3b,interface shape,Section8MC.tla:81,Derez takes no fee or payment receipt.,Interface evidence only; no rival fee branch.
+8.1.3c,interface shape,Section8MC.tla:81,Single relation emits derez on the same update.,No scheduling test for an interrupt between nonexistent substeps.
+8.1.4,bounded assertion,Section8MC.tla:85,Turns installed attacker card down; line 100 records an installed-facedown origin.,Supplied ability/event; no printed install in this fixture.
+8.1.4c,bounded assertion,Section8MC.tla:120,Rejects facedown heap endpoint and accepts faceup at line 121.,No move history in endpoint check.
+8.1.4d,bounded assertion,Section8MC.tla:86,The card stays installed in Play on its original host.,A single object.
+8.1.4e,bounded assertion,Section8MC.tla:87,Turning up restores characteristics/activity at lines 92–93; turn event supplied.,No competing printed when-installed trigger in this check.
+8.1.4f,bounded assertion,Section8MC.tla:50,Both faces of an installed attacker program are neither rez status.,Single attacker type.
+8.2.1,bounded assertion,Section8MC.tla:134,Ten named movements map to rule blocks; direct relocation verbs are excluded.,Classification alone cannot authorize moves.
+8.2.3,procedure family,Section8MC.tla:180,ArrangementChecks8 examines board-position and deck arrangements.,Referral to the procedure; inspect the concrete subtype.
+8.2.4,procedure family,Section8MC.tla:248,DrawChecks8 supplies staged draw examples.,Referral does not establish an arbitrary batch.
+8.2.6,procedure family,Section8MC.tla:341,"InstallChecks8 supplies destination, payment and installation cases.",No single generic initial-to-final authorizer.
+8.2.7,bounded assertion,Section8MC.tla:540,Play begins on the supplied objects; lines 572–591 check resolution and cleanup.,"Local steps, including exceptions."
+8.2.8,bounded assertion,Section8MC.tla:625,Search starts with a look grant and may end with a facedown find at 646–647.,Other player’s full observer projection untested here.
+8.2.9,classification,Section8MC.tla:136,Score maps to section 1.17.,Routing only in MovementChecks8; scoring authority is separate.
+8.2.10,classification,Section8MC.tla:135,Generic named movement has a rule block.,No destination or steal authority asserted by this classifier.
+8.2.11,procedure family,Section8MC.tla:673,SwapChecks8 supplies selected simultaneous exchange cases.,See concrete swap checks; classifier does not enforce atomicity.
+8.2.12,bounded assertion,Section8MC.tla:144,"RecordMovement8 accepts a supplied trash event, rejects prevention plus event at 148.",Does not show the card reached owner’s discard.
+8.5.10,bounded assertion,Section8MC.tla:769,Change of encountered/approached ice determines need for redirect through 774.,Open paid window must still close and position be processed by caller.
+8.6.1,bounded assertion,Section8MC.tla:540,Checks beginning play; excludes an asset and wrong seat at 542–544; default trash at 582–584.,Synthetic operation and receipts.
+8.6.2,bounded assertion,Section8MC.tla:551,Accepts ordinary and ignored pay transactions; ignores cost only when authorized at 554–555.,Authority and transaction supplied.
+8.6.2a,bounded assertion,Section8MC.tla:558,"X=3 accepted with valid stipulation, rejected without; retained on cost frame at 561.",No arbitrary valuations or later effect reading X in this assertion.
+8.6.2b,bounded assertion,Section8MC.tla:556,Zero payment still requires checkpoint; 562–566 forbid early activation.,"Tests payment step, not a waived-payment checkpoint."
+8.6.3,bounded assertion,Section8MC.tla:594,Second batch play is gated on prior return and next selection authority.,No live Hedge Fund balance funds second selected operation.
+8.6.4,adjacent assertion only,Section8MC.tla:585,A self-retention effect must be created on the correct source.,Adjacent exception only; no independent delayed effect after source trash here.
+8.6.5,bounded assertion,Section8MC.tla:572,Requires all child timing IDs returned and own end triggers resolved.,Receipts supplied; StimhackMC!ReturnsAndCutoffs adds a concrete return and fatal alternative.
+8.6.6,bounded assertion,Section8MC.tla:577,"Distinguishes left play, conversion, hosting, nested removal and default trash.",Inputs encode the prior event.
+8.6.6a,bounded assertion,Section8MC.tla:577,Absent or departed played card gives LeftPlay.,No Ashen Epilogue execution.
+8.6.6b,bounded assertion,Section8MC.tla:579,Converted and hosted cases each suppress default trash.,No live conversion/host assignment or post-cleanup properties.
+8.6.6c,bounded assertion,Section8MC.tla:585,Retention requires new effect and correct source.,No observation of eventual expiry/trash.
+8.6.6d,bounded assertion,Section8MC.tla:581,NestedRemoval suppresses trash; cleanup accepts retention of card at 588.,No subsequent execution of removal on original physical copy.
+8.6.7,bounded assertion,Section8MC.tla:540,"Through line 593 separate begin, pay, activate, played conditions, abilities, cleanup, resolved conditions and return.","Local pairs with supplied checkpoints, no arbitrary composition."
+8.7.1,bounded assertion,Section8MC.tla:625,Authorized searching seat may inspect card in open zone.,Single target and supplied search.
+8.7.1a,bounded assertion,Section8MC.tla:626,Other seat denied; searcher denied after closure at 627.,No full hidden-zone history projection.
+8.7.2a,bounded assertion,Section8MC.tla:629,Rejects a nonmatching candidate even when its installation bundle is supplied.,"Matching set is input, not computed from printed filter."

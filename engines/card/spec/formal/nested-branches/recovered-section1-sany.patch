@@ -1,0 +1,11 @@
+--- Section1.tla
++++ Section1.tla
+@@ -49,7 +49,7 @@
+ RECURSIVE Descendants(_, _, _)
+ Descendants(t, frontier, visited) ==
+     IF frontier = {} THEN visited
+-    ELSE LET next == UNION {Children(t, i) : i \in frontier} \ visited
++    ELSE LET next == (UNION {Children(t, i) : i \in frontier}) \ visited
+          IN Descendants(t, next, visited \cup frontier)
+ Desc(t, id) == Descendants(t, Children(t, id), {})
+ 

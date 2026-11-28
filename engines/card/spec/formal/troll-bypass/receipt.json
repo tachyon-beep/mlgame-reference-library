@@ -1,0 +1,182 @@
+{
+  "rules": "Null Signal Games Comprehensive Rules v26.03",
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_archive_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "card_record_sha256": {
+    "troll": "16224c7ada515c54e9b7006241efc25c3a4ef017f6bb94dafef7cea4ce32ae29",
+    "femme_fatale": "4c1e1e1679901033087c06afe079bffb572ba4be18012d0a6ad97d30fa5c8576",
+    "lustig": "9cfba9330ebcc3a0595fb548a72def4543a16c59f80a1f0d05a67355e6f47cc6",
+    "cyberdelia": "e72150ef3f403dfe84da259dc5c8767c8a8bbbcaeb0016a22ab98673227a3313",
+    "sunny_lebeau_security_specialist": "06d0a5a2af1f4cefd5036c6951886f0bdcf070102c99de08f4c00d9236a2fa7e"
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss8m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "TrollBypassMC.cfg",
+    "TrollBypassMC"
+  ],
+  "input_sha256": {
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "TrollBypassMC.tla": "b679e97318e46ec50d44cb9252fad47990909be4d8cc4839c685b3d8608f5850",
+    "TrollBypassMC.cfg": "19fb391f073f7b8cc12a53114ec5bbbdac357bcad7aea7ca733e0c3a4ec045a2",
+    "replay.py": "5929ea63a683fddcb9264a2bfef1bd3189b9fdac9eac65aecd74270616d70581"
+  },
+  "bounds": "One standard HQ run, two physical Troll records and Femme bindings, zero-boost trace choices, no preceding full break, quiet checkpoints, stops after passing Troll.",
+  "runs": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "result": "No error has been found",
+      "generated_distinct_queued": [
+        64,
+        57,
+        0
+      ],
+      "depth": 20,
+      "log": "baseline.log.gz",
+      "log_sha256": "db4cb54b30a71202314970c5f1cef76b0ef0c31142fe6b07fea43a28e37098c2",
+      "compressed_log_sha256": "5190b1b82c72f8e3d6a0e6d4ad54e4e76b4636c75861943aa4180b72d3958020"
+    },
+    {
+      "name": "witness-early",
+      "exit_code": 12,
+      "result": "Invariant NoEarlyWitness is violated",
+      "generated_distinct_queued": [
+        19,
+        19,
+        2
+      ],
+      "depth": 8,
+      "log": "witness-early.log.gz",
+      "log_sha256": "0ae0f216af6955db24e533f804a7f136596383578e23564e98fdfe94b8902e9a",
+      "compressed_log_sha256": "db46a82b708164212a3b9d7221cf49c506f2d93889f5ce06bf48bc2e82ed2d66"
+    },
+    {
+      "name": "witness-late",
+      "exit_code": 12,
+      "result": "Invariant NoLateWitness is violated",
+      "generated_distinct_queued": [
+        61,
+        56,
+        1
+      ],
+      "depth": 20,
+      "log": "witness-late.log.gz",
+      "log_sha256": "aba959763f074728670f384934129004b99b47dee0060c64fc8f8572c86927aa",
+      "compressed_log_sha256": "6a5eb85e6e1ef4d2dfa5dd6b9899119fefa153f53d412b36f401287c8f3bcb07"
+    },
+    {
+      "name": "witness-keep",
+      "exit_code": 12,
+      "result": "Invariant NoKeepWitness is violated",
+      "generated_distinct_queued": [
+        50,
+        47,
+        3
+      ],
+      "depth": 16,
+      "log": "witness-keep.log.gz",
+      "log_sha256": "e0815e98d4459deb9346443f7c71ce6f249171fe17fa23acc467b69c2bfe8840",
+      "compressed_log_sha256": "81e6593e3851f69c1661845acc379713cf505b7e38bce6304e069aa69f3da99e"
+    },
+    {
+      "name": "early-full-break",
+      "exit_code": 12,
+      "result": "Invariant PrintedBranch is violated",
+      "generated_distinct_queued": [
+        13,
+        13,
+        2
+      ],
+      "depth": 6,
+      "log": "early-full-break.log.gz",
+      "log_sha256": "7c81daadbea0fdc019d76abaddc8d11ee459792f64b63a873f609f0a3e6bf9a6",
+      "compressed_log_sha256": "0b91d24685435f79a14f429f7471f4c686c4c893d1a3f60f25484e8ff8bc1ff4"
+    },
+    {
+      "name": "break-attributed-to-lustig",
+      "exit_code": 12,
+      "result": "Invariant TimingAndAccounting is violated",
+      "generated_distinct_queued": [
+        20,
+        20,
+        2
+      ],
+      "depth": 8,
+      "log": "break-attributed-to-lustig.log.gz",
+      "log_sha256": "6461c9429b89baa3f17e5ed12825674d527a3bf3f85b03a46ce8d4dd78bf2a22",
+      "compressed_log_sha256": "339bb05438f92379eb50ec172590c71bcb4c22e9cc5d7dba8e6d5f93bae7091f"
+    },
+    {
+      "name": "trace-after-bypass",
+      "exit_code": 12,
+      "result": "Invariant PrintedBranch is violated",
+      "generated_distinct_queued": [
+        13,
+        13,
+        2
+      ],
+      "depth": 6,
+      "log": "trace-after-bypass.log.gz",
+      "log_sha256": "3def6115675e6d1bb2eb008ea8e6630f23c13db1ae9c4665e17291eb96b09fc9",
+      "compressed_log_sha256": "8ba6820a6d19aeb037d4eb715fff48df519a1602b4e055f98bd4aff905ba0fd4"
+    },
+    {
+      "name": "waived-trash",
+      "exit_code": 12,
+      "result": "Invariant PrintedBranch is violated",
+      "generated_distinct_queued": [
+        27,
+        26,
+        1
+      ],
+      "depth": 11,
+      "log": "waived-trash.log.gz",
+      "log_sha256": "dee376619f3dea7a739d92d100ce8ed6fc9fcefb5ad397df69b8bcac297c66f5",
+      "compressed_log_sha256": "03ff209a6b8f8a0c974c89d61de70d371a2ebd0fc59d947c045c9519c8b8be69"
+    },
+    {
+      "name": "same-print-target",
+      "exit_code": 12,
+      "result": "Invariant EncounterIdentity is violated",
+      "generated_distinct_queued": [
+        6,
+        6,
+        1
+      ],
+      "depth": 3,
+      "log": "same-print-target.log.gz",
+      "log_sha256": "f36146cbda218c193e3b0547f2d2d4b05d5d14fbbd66c398e634cb61f20e43e9",
+      "compressed_log_sha256": "8e0e20362e55bc11c9afd5defc7dac97895071066ad2b3eea1d58cd7996cb0ba"
+    }
+  ]
+}

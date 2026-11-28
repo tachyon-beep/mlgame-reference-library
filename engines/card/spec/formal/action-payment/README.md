@@ -1,0 +1,14 @@
+# Blue Level Clearance and Jeeves Model Bioroids
+
+The Corp spends one click to play Blue Level Clearance using the basic Play action. The play procedure then pays two credits and one additional click together. Both payments belong to the first occurrence of basic Play. Blue Level Clearance gains five credits and draws two cards, including Hedge Fund. Playing that Hedge Fund uses the same basic action again. Its basic click raises the turn’s spending on Play to three clicks, so the already rezzed Jeeves Model Bioroids gives the Corp one click at that action’s cost checkpoint. The later five-credit payment belongs to this second occurrence of Play. [Comprehensive Rules v26.03, §§1.16.4d and 5.2.5](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf) · [Blue Level Clearance](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/blue_level_clearance.json) · [Jeeves Model Bioroids](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/jeeves_model_bioroids.json) · [Hedge Fund](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/hedge_fund.json)
+
+`ActionPaymentAttribution` verifies four transactions and their checkpoint IDs, the two parent action occurrences with a shared action key, and the resulting click and credit balances. The fixture uses the recovered action and play relations for start, nested play, cost barriers, activation, cleanup, and return. Section 1’s native transitions handle click spending, atomic play payment, credit gain, object movement and the local checkpoint projection. The attribution journal and Jeeves observer are fixture adapters. The prepared Corp action phase supplies three clicks, two credits, Blue Level Clearance in HQ and two Hedge Funds atop R&D. The fixture follows the two indicated plays with empty unrelated reaction work and uses a supplied play window.
+
+| Configuration | Exit | Generated | Distinct | Queued | Depth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BlueLevelActionMC | 0 | 21 | 20 | 0 | 20 |
+| DetachedPlayCost | 12 | 20 | 20 | 0 | 20 |
+
+The baseline terminates with one click left and nine credits. `DetachedPlayCost` attributes the two card payments to their play procedures. The Corp still pays the underlying costs and both plays resolve, but Jeeves sees only two clicks attributed to the basic Play action and awards zero clicks. TLC rejects the resulting journal and balances.
+
+To reproduce, copy the recovered modules named in the [receipt](receipt.json) and the local model and configurations to a scratch directory. Apply the parser grouping to the scratch copy of `Section1.tla` as described in the [Cayambe fixture](../cost-choice/README.md). Run the receipt’s command with each configuration.

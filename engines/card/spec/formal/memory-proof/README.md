@@ -1,0 +1,5 @@
+# Which changes preserve a memory assignment?
+
+Section 1.20.4b asks whether all demanded program units can occupy distinct slots from eligible sources. The [four theorems](MemoryAssignmentProof.tla) use the recovered unit, slot and assignment definitions. Given a valid assignment, removing demand units preserves a valid assignment to the same slots for the remaining units. For any subset of programs, restricting the original demand map to the survivors satisfies that premise. Widening permission for those same slots also preserves validity. Conversely, one unit assigned to a forbidden source invalidates that proposed assignment. A different assignment could still be legal.
+
+The proofs quantify over arbitrary assignments and unit sets. They assume the surviving units keep their eligibility and slot capacities in the removal case. A program's departure can remove a memory source or change another program's demand. That case needs a fresh calculation. These theorems neither construct an initial assignment nor choose which program to trash. The [worked position](../MEMORY-EXPECTATIONS.md) derives the choice after an actual demand change.

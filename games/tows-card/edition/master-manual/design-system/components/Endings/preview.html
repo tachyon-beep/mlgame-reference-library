@@ -1,0 +1,18 @@
+<!-- @dsCard group="Book" height=180 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Endings — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch' } },
+      h(T.Endings, {
+        secure: 'The guests get to say hello on air. As the applause dies the chair reads the name she has kept under her thumb.',
+        salvage: 'The chair gets the microphone back and the speaker gets her turn. Half the room is pulling on coats.',
+        conclusion: 'The viewers finally see the old guests together. When the chair looks for her next speaker, the woman’s seat is empty.' }))
+  );
+</script>
+</body>
+</html>

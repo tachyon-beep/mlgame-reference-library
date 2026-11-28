@@ -1,0 +1,89 @@
+{
+  "rules": "Null Signal Games Comprehensive Rules v26.03",
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "tool": {
+    "tlc": "1.8.0",
+    "build": "bc1b506",
+    "jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713"
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss8m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "<config>",
+    "IceSlotInstallMC"
+  ],
+  "input_sha256": {
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "tla2tools.jar": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+    "IceSlotInstallMC.tla": "038b43659420fe8a554c14feff0f807097be1faed4509eecaab14fdb26ba6115",
+    "IceSlotInstallMC.cfg": "792952d72b8396ae3e54820d011917449f2022f5ed2fe26b6267a2835f4d4ecf",
+    "Shortcut.cfg": "32dc0da8808798af85cd72b13b2bc34c1ca0aba007e832748747f421b10c3756",
+    "inputs.sha256": "39fa624cd85caba29aeef136509c19c2d39f61239297dd01e06a3acb0e47fee2",
+    "replay.sh": "ed41ab55daf9e1f7874d426ba037b41edaed0bf3ed6c4170570bc02a3316a3b0"
+  },
+  "configured_checks": [
+    "SlotsConserved",
+    "InstallIntegrity",
+    "AllTrashChoices",
+    "InwardContinuation",
+    "Complete"
+  ],
+  "bounds": "Three no-run trash choices and one Drafter encounter branch trashing both prior ice. One outermost HQ-to-R&D install, three position checkpoints in all branches, one additional position checkpoint before the Drafter redirect, no full checkpoint scheduler or reaction execution.",
+  "runs": [
+    {
+      "name": "baseline",
+      "config": "IceSlotInstallMC.cfg",
+      "exit_code": 0,
+      "generated_distinct_queued": [
+        47,
+        43,
+        0
+      ],
+      "depth": 16,
+      "violation": null,
+      "log": "baseline.log.gz",
+      "log_sha256": "cd5cefa9652c10311a2123487934465d5a6e306a7bfb76f677ddfc98a5325adb",
+      "compressed_log_sha256": "f40441b1a743e3e52f4d0f44fc319572e564fa2a61bbaa44ee80c63a9ca777da"
+    },
+    {
+      "name": "shortcut",
+      "config": "Shortcut.cfg",
+      "exit_code": 12,
+      "generated_distinct_queued": [
+        11,
+        11,
+        3
+      ],
+      "depth": 5,
+      "violation": "SlotsConserved after the first position checkpoint",
+      "log": "shortcut.log.gz",
+      "log_sha256": "bad31d96c2f109996fc5eeac5af78e04f8d6804c3a9154abbb8ca5ad959f3918",
+      "compressed_log_sha256": "3cb4647d0b7a66a8152e7ae42712889e94aa4cf7805506f9d975cb13e499f251"
+    }
+  ]
+}

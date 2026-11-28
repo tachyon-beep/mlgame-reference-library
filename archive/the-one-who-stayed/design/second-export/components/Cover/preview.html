@@ -1,0 +1,31 @@
+<!-- @dsCard height=300 -->
+<style>
+  html,body{margin:0;background:var(--paper)}
+  .cv{position:relative;width:960px;height:300px;overflow:hidden;background:var(--paper)}
+  .cv svg{position:absolute;left:0;top:0}
+  .rust{fill:var(--rust)} .static{fill:var(--static)} .teal{fill:var(--channel-teal)}
+  .warm{fill:var(--paper-warm)} .tint{fill:var(--tint)}
+  .b{rx:var(--radius-none)}
+  .hair{stroke:var(--static);stroke-width:var(--rule-header);fill:none}
+  .hair-dark{stroke:var(--channel-teal);stroke-width:var(--rule-header);fill:none}
+  .txt{position:absolute;left:40px;top:150px;right:40px}
+  .name{margin:0;font-family:var(--font-sans);font-weight:700;font-size:64px;line-height:.95;color:var(--ink);white-space:nowrap}
+  .tag{margin:14px 0 0;max-width:440px;font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:1.35;color:var(--ink)}
+</style>
+<div class="cv">
+<svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+  <!-- blocks: rust 144w, static 48w, channel-teal 756w across a 112px top band; paper-warm 96x56 and tint 200x56 cut into the teal run -->
+  <!-- arrangement: top-band skeleton (name too wide for the 440px zone in DejaVu Sans Bold); the band is the tri-bar itself, enlarged in its own order and rough proportion (tribar-lead : tribar-spacer : tribar-run), bleeding off top and right -->
+  <!-- pattern: editorial row ("borders not shadows", serif reading face, booktabs tables) -> three hairlines at rule-header weight, like the running head and table rules -->
+  <!-- scales: gaps 6px (~2x tribar-gap), corners radius-none, rules rule-header -->
+  <rect class="rust b" x="0" y="0" width="144" height="112"/>
+  <rect class="static b" x="150" y="0" width="48" height="112"/>
+  <rect class="teal b" x="204" y="0" width="756" height="112"/>
+  <rect class="warm b" x="560" y="28" width="96" height="56"/>
+  <rect class="tint b" x="760" y="56" width="200" height="56"/>
+  <line class="hair" x1="0" y1="28" x2="560" y2="28"/>
+  <line class="hair" x1="656" y1="28" x2="960" y2="28"/>
+  <line class="hair-dark" x1="760" y1="84" x2="960" y2="84"/>
+</svg>
+<div class="txt"><p class="name">The One Who Stayed</p><p class="tag">Channel 47 comes on again after midnight.</p></div>
+</div>

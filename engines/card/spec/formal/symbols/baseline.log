@@ -1,0 +1,40 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 5340MB heap and 64MB offheap memory [pid: 8] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/card-symbols.038S6jJg/SymbolVocabularyMC.tla
+Parsing file /tmp/card-symbols.038S6jJg/Section1Static.tla
+Parsing file /tmp/tlc-13434752926967867729/_TLCTrace.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-13434752926967867729/Integers.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-13434752926967867729/FiniteSets.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-13434752926967867729/Sequences.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-13434752926967867729/Naturals.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-13434752926967867729/TLC.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-13434752926967867729/TLCExt.tla (jar:file:/tmp/paid-interrupt-rerun.grh_ao7m/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module SymbolVocabularyMC
+Linting of module Section1Static
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module SymbolVocabularyMC
+Starting... (2026-11-25 08:37:27)
+Warning: The invariant ClickFormsAgree is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+(Use the -nowarning option to disable this warning.)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Finished computing initial states: 9 distinct states generated at 2026-11-25 08:37:27.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.4E-18
+18 states generated, 9 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 00s at (2026-11-25 08:37:27)

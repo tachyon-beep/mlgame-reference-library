@@ -1,0 +1,24 @@
+<!-- @dsCard group="Marks" height=130 width=1040 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Token — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--tight', style: { alignItems: 'center' } },
+      h(T.Token, { kind: 'supply', count: 5 }),
+      h(T.Token, { kind: 'intel', seat: 'crew', count: 2 }),
+      h(T.Token, { kind: 'signal', seat: 'crew', count: 2 }),
+      h(T.Token, { kind: 'fatigue', seat: 'crew' }),
+      h(T.Token, { kind: 'stun' }),
+      h(T.Token, { kind: 'seal', seat: 'world' }),
+      h(T.Token, { kind: 'strain', count: 3, tone: 'live', label: 'Broken' }),
+      h(T.Token, { kind: 'number', count: 1, seat: 'world' }),
+      h(T.Token, { kind: 'effort', seat: 'crew', size: 'sm' }),
+      h(T.Token, { kind: 'used', size: 'sm' }))
+  );
+</script>
+</body>
+</html>

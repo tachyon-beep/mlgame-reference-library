@@ -1,0 +1,230 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "reanimation_protocol": {
+      "sha256": "0ba82116d7e26747570df8770fd9a8ef4691a88216af1a4f1bed56dd04529658",
+      "stripped_text": "Install and rez 1 piece of ice from Archives, paying a total of 10 credits less. If you rezzed a piece of non-liability ice this way, take 1 bad publicity.",
+      "cost": 2,
+      "subtypes": [
+        "liability"
+      ]
+    },
+    "eli_1_0": {
+      "sha256": "ffba454320781678199fed7bd9a9d7d219130e60c069d5a698f3edb731e480f2",
+      "stripped_text": "Lose click: Break 1 subroutine on this ice. Only the Runner can use this ability. Subroutine End the run. Subroutine End the run.",
+      "cost": 3,
+      "subtypes": [
+        "barrier",
+        "bioroid"
+      ]
+    },
+    "hadrians_wall": {
+      "sha256": "65637087d1fa7e89c54bb27e9cbf08503bc24c59180feeb9b2d0dfbc9b9b2adc",
+      "stripped_text": "Hadrian's Wall can be advanced and has +1 strength for each advancement token on it. Subroutine End the run. Subroutine End the run.",
+      "cost": 10,
+      "subtypes": [
+        "barrier"
+      ]
+    },
+    "piranhas": {
+      "sha256": "4d6d6a28c644b595a889c4e262972ad146199e1b7b56d95f42737714dd11f3eb",
+      "stripped_text": "As an additional cost to rez this ice, take 1 bad publicity or remove 1 tag. Subroutine You may draw 1 card. Subroutine Do 1 net damage. Subroutine End the run if there are more cards in HQ than in the grip.",
+      "cost": 5,
+      "subtypes": [
+        "code_gate",
+        "ap",
+        "liability"
+      ]
+    },
+    "ice_wall": {
+      "sha256": "b04d412cb69399a030ca5c4b6295552c34f4bf9aecdc7694dfb180370d6249d3",
+      "stripped_text": "You can advance this ice. It gets +1 strength for each hosted advancement counter. Subroutine End the run.",
+      "cost": 1,
+      "subtypes": [
+        "barrier"
+      ]
+    },
+    "hedge_fund": {
+      "sha256": "34dbd6013ba498eaa4917792e48ab4400981d2846426f687764935d92ec9b8ce",
+      "stripped_text": "Gain 9 credits.",
+      "cost": 5,
+      "subtypes": [
+        "transaction"
+      ]
+    }
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "discount-states",
+    "-config",
+    "<configuration>.cfg",
+    "ReanimationDiscountMC"
+  ],
+  "bounds": "Four prepared Corp action snapshots with four or five credits and zero or one Runner tag. One play, one choice of Archives ice from three, one outermost install over three existing positions, one split declaration, and one child rez decision. No other cost modifiers or unrelated checkpoint reactions.",
+  "runs": [
+    {
+      "configuration": "ReanimationDiscountMC.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        1396,
+        1222,
+        0
+      ],
+      "depth": 15,
+      "cfg_sha256": "20085fa67dadc7130713d673a31e4e51ca222f15fc3dbab990906e689513402e",
+      "log": "ReanimationDiscountMC.log.gz",
+      "log_sha256": "577d061a52d0c330c9623ca173488849aca547a1b9df9a81e89a66387f3ed058",
+      "compressed_log_sha256": "94337d77edf4583d05796967046291a478f75334e8cb52dd0d2a252be4d2b1c9",
+      "state_dump_sha256": "aa376dbbd517b8aa3e1ce468db2e6b9a1e6d28a1479936f77e3ef13026f6f741",
+      "witnesses": {
+        "one_credit_below_breakpoint_fails_rez_and_reveals": {
+          "state": 964,
+          "target": "Hadrian's Wall",
+          "initial_credits": 4,
+          "install_reduction": 2,
+          "rez_reduction": 8,
+          "install_and_rez_debits": [
+            1,
+            0
+          ],
+          "rez_decision": "CannotPay"
+        },
+        "piranhas_DeclineAdditional": {
+          "state": 977,
+          "target": "Piranhas",
+          "initial_credits": 4,
+          "install_reduction": 3,
+          "rez_reduction": 7,
+          "install_and_rez_debits": [
+            0,
+            0
+          ],
+          "rez_decision": "DeclineAdditional"
+        },
+        "excess_install_reduction_does_not_roll_to_rez": {
+          "state": 1049,
+          "target": "Hadrian's Wall",
+          "initial_credits": 5,
+          "install_reduction": 4,
+          "rez_reduction": 6,
+          "install_and_rez_debits": [
+            0,
+            0
+          ],
+          "rez_decision": "CannotPay"
+        },
+        "unequal_split_both_costs_clamp_to_zero": {
+          "state": 1130,
+          "target": "Eli 1.0",
+          "initial_credits": 4,
+          "install_reduction": 4,
+          "rez_reduction": 6,
+          "install_and_rez_debits": [
+            0,
+            0
+          ],
+          "rez_decision": "Pay"
+        },
+        "piranhas_TakeBadPublicity": {
+          "state": 1138,
+          "target": "Piranhas",
+          "initial_credits": 4,
+          "install_reduction": 3,
+          "rez_reduction": 7,
+          "install_and_rez_debits": [
+            0,
+            0
+          ],
+          "rez_decision": "TakeBadPublicity"
+        },
+        "piranhas_RemoveTag": {
+          "state": 1156,
+          "target": "Piranhas",
+          "initial_credits": 4,
+          "install_reduction": 3,
+          "rez_reduction": 7,
+          "install_and_rez_debits": [
+            0,
+            0
+          ],
+          "rez_decision": "RemoveTag"
+        },
+        "three_credits_funds_both_costs": {
+          "state": 1179,
+          "target": "Hadrian's Wall",
+          "initial_credits": 5,
+          "install_reduction": 2,
+          "rez_reduction": 8,
+          "install_and_rez_debits": [
+            1,
+            2
+          ],
+          "rez_decision": "Pay"
+        }
+      }
+    },
+    {
+      "configuration": "FreshDiscountAtRez.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        314,
+        314,
+        125
+      ],
+      "depth": 10,
+      "cfg_sha256": "6fad23d64917fb0bbd6a8d65fe16381dec4abf1569f421c66b02bc564885ed39",
+      "log": "FreshDiscountAtRez.log.gz",
+      "log_sha256": "e1d73f1eab84446061020b68f239ee2948798caee346f928d1e480a390028e1d",
+      "compressed_log_sha256": "61ab8ad45491761383f21c0ca34795e33468e9479edc7d7664b98bbc4e3c17ed",
+      "state_dump_sha256": "8cdee0877247aa60bb5bc17b04077d9231ed5dafc3e754aeb5cf1df2b0e9e86a",
+      "violation": {
+        "invariant": "DiscountIntegrity",
+        "state": 10,
+        "stage": "RezChoice",
+        "target": "Eli 1.0",
+        "rez_reduction": 0,
+        "available_credits": 2
+      }
+    }
+  ],
+  "input_sha256": {
+    "ReanimationDiscountMC.tla": "9d77305a92c8d4a15433cbab63e4d483a64cdfddf66edbc2c5e3d63a0703e0d2",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463"
+  }
+}

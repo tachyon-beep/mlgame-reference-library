@@ -1,0 +1,17 @@
+# Snare!, Decoy, and Geist
+
+`AccessRevealGeistMC` follows the printed §9.1.2a example through a basic run action, an unprotected R&D run, a breach and access of Snare!, and the Corp's choice to pay 4 credits. The prepared board has two cards in the Runner's grip, one in the stack, a faceup installed Decoy, an active Geist identity, and Imp with two virus counters. Card metadata is bound to the same pinned archive as the base access model. [Snare!](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/snare.json), [Decoy](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/decoy.json), [Geist](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/armand_geist_walker_tech_lord.json)
+
+Paying Decoy's trash cost retires its installed object and creates a fresh faceup heap object. That paid trash-ability use qualifies Geist's mandatory reaction. A new reaction frame holds priority while Decoy's interrupt option remains busy in its outer frame. Geist stages the owned stack card under its own draw frame, completes the draw checkpoint, transfers the card to the grip with a fresh object ID, and returns to the same pending ability instance. After the child reaction window closes, Decoy reduces the pending tag to zero. The separate 3 net damage instruction moves all three grip cards to the heap and the Runner survives. The Runner may leave Snare! in R&D, pay its 0-credit trash cost, or use Imp. The access, breach and run return through their callers.
+
+If both players pass the tag interrupt window, the Runner takes one tag and the ensuing damage immediately flatlines them with two cards in grip. No damage selection, Snare! trash choice, or instruction return follows. The Corp can also decline to pay for Snare! and leave the Runner with two grip cards and Decoy still installed. Both players can read the same Snare! during all nested windows. Only the Runner can inspect the staged draw card. At flatline, both observations give an empty decision surface and the model retains the interrupted access in referee state.
+
+The prepared board is the sole initial state. The packet covers the listed card effects and both meaningful cases for Decoy at this tag. It supplies the quiet checkpoint and card-activity premises and preserves the base model's scope for the run and access menus. It does not generate deck legality or all available cards and prevention abilities. The child draw uses the existing draw store with the printed success case of drawing one card from a one-card stack.
+
+Run with the recovered source directory and pinned TLC jar used by the base replay.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 spec/formal/access-reveal/check_access_reveal_geist.py /path/to/recovered/spec /path/to/tla2tools.jar
+```
+
+The replay checks the frozen base manifest and the extension's manifest. TLC checks termination, physical conservation, chronological ordering, terminal state, and per-seat observations over 96 generated states and 83 distinct states to depth 44. Four probes witness paid survival with ordinary Snare! trash, flatline before trash, private draw inspection, and the Corp declining its ability cost. The three mutations test early tag prevention, suspending Snare!'s disclosure during the draw, and leaking the staged card to the Corp.

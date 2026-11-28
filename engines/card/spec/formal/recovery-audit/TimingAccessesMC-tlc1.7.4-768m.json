@@ -1,0 +1,85 @@
+{
+  "configuration": "TimingAccessesMC",
+  "main_module": "TimingAccessesMC",
+  "specification": "AccessTemporalSpecT11",
+  "configured_properties": [
+    "AccessTemporalSafetyT11",
+    "AccessPaidLifecycleSafetyT11",
+    "AccessNativeLedgerSafetyT11",
+    "AccessTemporalTerminatesT11"
+  ],
+  "relevant_sections": [
+    "7.2",
+    "11.6"
+  ],
+  "configuration_text": [
+    "SPECIFICATION AccessTemporalSpecT11",
+    "INVARIANT AccessTemporalSafetyT11",
+    "INVARIANT AccessPaidLifecycleSafetyT11",
+    "INVARIANT AccessNativeLedgerSafetyT11",
+    "PROPERTY AccessTemporalTerminatesT11"
+  ],
+  "command": [
+    "/usr/bin/java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss16m",
+    "-cp",
+    "/tmp/ch1-tlc.nFGK9l/tlc-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-metadir",
+    "states",
+    "-config",
+    "TimingAccessesMC.cfg",
+    "TimingAccessesMC"
+  ],
+  "wall_limit": "150s",
+  "java_version": "openjdk version \"11.0.32\" 2026-07-21\nOpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)",
+  "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "snapshot_sha256": "3585e08f873bb3434d5fcc4c2d1b10696246d85adb4550ece8e2f1d0fc6be850",
+  "parsed_recovered_input_sha256": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "TimingAccessesMC.tla": "f6d16dae16b8ba95cfad4152292a624e7e6c8d087def4e96661bd62d92203379",
+    "TimingBreachesMC.tla": "849470293e5a4dad0681a415de592bd4960ed463acdb6a52494f0ce63a6e7c2e",
+    "TimingHandoutOracle.tla": "13fb1adba42f196e9d8c80fdc8e391dcdf639ee8e836ebbe4b981e8acd45ad74",
+    "TimingHandoutsMC.tla": "3f5df55da19bc5af7d709bf3e756ce912420cabb88c69343436cf1b90ecca284",
+    "TimingRunsMC.tla": "2acb264b1371b759a4322836483c21e5d734437dc2cd177f93be50f2980e1d56",
+    "TimingAccessesMC.cfg": "7583c2d2e2ea27f6247a835c2f77225c6b1d1185f2c0b29159130a46b9d76fa1"
+  },
+  "other_parsed_module_names": [
+    "FiniteSets.tla",
+    "Integers.tla",
+    "Naturals.tla",
+    "Sequences.tla"
+  ],
+  "started_utc": "2026-11-23T22:46:32.144413+00:00",
+  "wall_seconds": 4.008,
+  "peak_rss_kib": 618444,
+  "command_exit": 0,
+  "warnings": [],
+  "generated_distinct_queued": [
+    1444,
+    1278,
+    0
+  ],
+  "depth": 27,
+  "completed": true,
+  "log": "TimingAccessesMC-tlc1.7.4-768m.log",
+  "log_sha256": "184751e2067e5f75446fbba397d34c6a915aedc298fc8a192116258f93543cd1"
+}

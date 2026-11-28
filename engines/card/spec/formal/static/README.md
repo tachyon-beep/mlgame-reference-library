@@ -1,0 +1,9 @@
+# Continuous declarations
+
+Consider a source that supplies two declarations while active. A condition qualifies only the first. If the condition ceases to hold, the first declaration stops applying immediately. The other declaration still applies. If the ability is lost, neither applies. In the recovered Bellona example, the additional stealing cost can apply in the defender’s hand under its own inactive-zone exception. Removing the ability itself disables that cost even in the qualifying zone.
+
+The [proof](StaticProjectionProof.tla) checks four properties of the recovered Section9 operators. Two complete condition snapshots that agree on the conditions attached to one part give the same applicability decision for that part. An inactive ability contributes no declaration entries. A projected value has neither a resolution window nor a separate duration. Changing only a record’s amount preserves every other field in its original domain, including preventability and the responsible player.
+
+This proof assumes the caller identifies the declaration’s conditions, supplies truthful evaluations for the current board, and determines ability activity. It validates the projection given those inputs. The recovered Section9MC fixtures separately exercise one- and two-declaration results, loss of an inactive-zone exception and mismatched source identity. The example at §9.4.5 misidentifies its printed source; [F-024](../../coverage/UPSTREAM-FEEDBACK.md#f-024--the-cleaners-in-the-static-value-example) records the editorial distinction.
+
+The [shared proof runner](../LOCAL-PROOFS.md) compares Section9 lines 722–723, 728–746 and 770–772 against the pinned source and runs four theorems with TLAPS. The unit lookup and condition-receipt predicate are parameters shared by both snapshots. The proof holds for any interpretation of those helpers satisfying its stated premises.

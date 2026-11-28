@@ -1,0 +1,173 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "cards": {
+    "cayambe_grid": {
+      "sha256": "02a2578041ec6f240315f18f9c669128df7590f3ce023e35360cc76a71ca2f6b",
+      "stripped_text": "When your turn begins, place 1 advancement counter on a piece of ice protecting this server. Whenever the Runner approaches this server, end the run unless they pay 2 credits for each advanced piece of ice protecting this server. Limit 1 region per server."
+    },
+    "gamenet_where_dreams_are_real": {
+      "sha256": "c2f20f5dbfef0a87243a5d050981ab95f31199e2c22a9a367419cf8a2ee0a379",
+      "stripped_text": "Whenever a Corp card ability causes the Runner to spend or lose at least 1 credit during a run, gain 1 credit."
+    }
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "recovered_modules": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d"
+  },
+  "scratch_section1_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+  "model_sha256": "e910fef049a74c4871f084a70442479ebb2cf881095a1aa4615e27f300e879e0",
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "<tla2tools.jar>",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "cayambe-states",
+    "-config",
+    "<configuration>.cfg",
+    "CayambePaymentMC"
+  ],
+  "runs": [
+    {
+      "configuration": "CayambePaymentMC.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        54,
+        45,
+        0
+      ],
+      "depth": 8,
+      "cfg_sha256": "93b18d321321d64c5fe13d2fd303399fcb1f95443cccee959aa8c14a6aeb2cc3",
+      "log": "CayambePaymentMC.log.gz",
+      "log_sha256": "588dba05c488ac07ca2ae2fff9c8fc332ae612c31afe3ac21f6886a6bbba64b0",
+      "compressed_log_sha256": "1aba54c6680eaac22fb2eaa9e9c34e532a105ae217505d73baeaa1b61a8e38f6",
+      "terminal_witnesses": [
+        {
+          "third_ice_advanced": false,
+          "runner_initial_credits": 3,
+          "cost": 4,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": false,
+          "runner_initial_credits": 4,
+          "cost": 4,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": false,
+          "runner_initial_credits": 4,
+          "cost": 4,
+          "choice": "Pay",
+          "corp_gain": 1
+        },
+        {
+          "third_ice_advanced": false,
+          "runner_initial_credits": 6,
+          "cost": 4,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": false,
+          "runner_initial_credits": 6,
+          "cost": 4,
+          "choice": "Pay",
+          "corp_gain": 1
+        },
+        {
+          "third_ice_advanced": true,
+          "runner_initial_credits": 3,
+          "cost": 6,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": true,
+          "runner_initial_credits": 4,
+          "cost": 6,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": true,
+          "runner_initial_credits": 6,
+          "cost": 6,
+          "choice": "Decline",
+          "corp_gain": 0
+        },
+        {
+          "third_ice_advanced": true,
+          "runner_initial_credits": 6,
+          "cost": 6,
+          "choice": "Pay",
+          "corp_gain": 1
+        }
+      ]
+    },
+    {
+      "configuration": "StaleCount.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        14,
+        14,
+        5
+      ],
+      "depth": 3,
+      "cfg_sha256": "2ed692dec09146824df654a897cae335e378b90b6fdfd84eef802a489eed5d84",
+      "log": "StaleCount.log.gz",
+      "log_sha256": "0c3e4df6033ad71282f6b607229a14a767a8fa01d6e2df6ffa0a929165d98181",
+      "compressed_log_sha256": "332051db63e289097365b2b717547af3e6643369df738d49028ba5bb59dfe166",
+      "violation": "LiveCost"
+    },
+    {
+      "configuration": "SplitDebit.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        58,
+        52,
+        2
+      ],
+      "depth": 11,
+      "cfg_sha256": "15343a65e21c6f3dd33b3ee8a20af376336826a0691a8fedca20c51f9b69e73d",
+      "log": "SplitDebit.log.gz",
+      "log_sha256": "88d1c0f1b424fd553084df6b718695f073157edc40ff8fcadeb6838e3548f87a",
+      "compressed_log_sha256": "704a54779c09617e0d6f4300b13ccb80a80e9eb292669bef22e73fb63640772e",
+      "violation": "AggregatePayment"
+    }
+  ]
+}

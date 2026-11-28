@@ -1,0 +1,25 @@
+# systemd unit for running the table without Docker.
+# Copy to /etc/systemd/system/, edit the paths and user, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now tows-table
+[Unit]
+Description=TOWS playtest table
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tows
+WorkingDirectory=/opt/ml_card_game/constructed-games/themes/the-one-who-stayed/web-table
+Environment=PORT=8047
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/var/lib/tows-table
+EnvironmentFile=-/etc/tows-table.env
+ExecStart=/usr/bin/node server/server.mjs
+Restart=on-failure
+StateDirectory=tows-table
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tows-table
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Book" height=330 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Prose — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch' } },
+      h(T.Prose, { columns: 2, blocks: [
+        { t: 'h2', code: 'RP-3', text: 'Dusk' },
+        { t: 'p', html: 'Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Notes, then either decline the Night or commit to a job.' },
+        { t: 'p', html: 'To commit, name one live programme and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers.' },
+        { t: 'h3', text: 'Resets and income' },
+        { t: 'ul', items: [{ html: 'Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Called Away.' }, { html: 'Raise each friend’s effort to 2. A fatigued friend gains no effort.' }] },
+        { t: 'table', head: ['Crew', 'Spend one Day action to…'], rows: [['Tune', 'Pay 2 Supplies and 1 effort from a friend with Signal. Gain 1 signal reserve.'], ['Rest', 'Pay 1 Supply and restore 1 effort to a friend, up to 2.']] },
+        { t: 'p', html: '<strong>Hidden and shown.</strong> A World figure whose identity is unknown may enter hidden. A named public arrival enters face up.' }
+      ] }))
+  );
+</script>
+</body>
+</html>

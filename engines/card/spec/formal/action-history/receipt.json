@@ -1,0 +1,42 @@
+{
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "cards": {
+    "marked_accounts": "8a252a07329d5424ed8961c763d260fd1e840ee4c71fa90712f66bbe2461544a",
+    "mirrormorph_endless_iteration": "fc844688a3001da8ff2937b0c55c8195d1c77c9b286a8cfe60d40d6bfe7390b4"
+  },
+  "inputs": {
+    "MirrorMorphMC.cfg": "bfc6cefcd4ce9cd4036f65fd55684da19158a4f0382cbc778655f18c72457184",
+    "MirrorMorphMC.tla": "2850a38d711b18a493bc1821099e00392b8c861fccfdba5d8d209fe8f1d6f801",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section5MC.tla": "3a8fe8851271d43865497bd51aebc48cbe14bdf52afe71bc41297205ad263430",
+    "tla2tools.jar": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713"
+  },
+  "runs": {
+    "ByTarget": {
+      "distinct": 24,
+      "generated": 24,
+      "invariant_failure": "IdentityCheck",
+      "output_sha256": "7849071f4f37e070b39f948ff8c65e3029afd23be11f22ee9f83fd200d4c9098",
+      "queued": 10
+    },
+    "ByTitle": {
+      "distinct": 36,
+      "generated": 36,
+      "invariant_failure": "IdentityCheck",
+      "output_sha256": "b7ca9659b33a0f8b8deb1daae1469cb5a521eb9b7b38227ebc7046bc910aeb7d",
+      "queued": 20
+    },
+    "None": {
+      "distinct": 712,
+      "generated": 718,
+      "invariant_failure": null,
+      "output_sha256": "86529ec013e1584386f64435a7d6cbdf5ddee2c1673cacd97bdf9312889cc32d",
+      "queued": 0
+    }
+  }
+}

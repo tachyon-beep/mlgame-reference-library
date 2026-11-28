@@ -1,0 +1,150 @@
+{
+  "manifestVersion": 3,
+  "name": "The One Who Stayed",
+  "namespace": "TheOneWhoStayed",
+  "files": [
+    "assets/Illustrations/README.md",
+    "components/CardBack/README.md",
+    "components/Epigraph/README.md",
+    "components/FigureMat/README.md",
+    "components/LeaderIndex/README.md",
+    "components/PlayingCard/README.md",
+    "components/ProgrammeCard/README.md",
+    "components/ProgrammeEntry/README.md",
+    "components/RouteTable/README.md",
+    "components/RuledTable/README.md",
+    "components/RunningHead/README.md",
+    "components/TitleBlock/README.md",
+    "components/TriBar/README.md",
+    "components/bundle.css",
+    "fonts/DejaVuSans-Bold.ttf",
+    "fonts/DejaVuSans.ttf",
+    "fonts/DejaVuSansMono-Bold.ttf",
+    "fonts/DejaVuSerif-Bold.ttf",
+    "fonts/DejaVuSerif-Italic.ttf",
+    "fonts/DejaVuSerif.ttf",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "CardBack",
+      "group": "Game cards",
+      "summary": "The backs of the two draw decks: one light, one dark, each with the name and the deck's own subtitle."
+    },
+    {
+      "name": "Epigraph",
+      "group": "Cover",
+      "summary": "A line spoken in the fiction, set as a quotation with a mono attribution."
+    },
+    {
+      "name": "FigureMat",
+      "group": "Illustration",
+      "summary": "An inset illustration on a warm mat with its caption set beside it."
+    },
+    {
+      "name": "LeaderIndex",
+      "group": "Navigation",
+      "summary": "Dot-leader lists for the contents page and the two-column name index."
+    },
+    {
+      "name": "PlayingCard",
+      "group": "Game cards",
+      "summary": "The standard card face (63 × 88mm, poker size) for the Crew deck, the Channel deck, the six friends, specialists, holdings and powers."
+    },
+    {
+      "name": "ProgrammeCard",
+      "group": "Game cards",
+      "summary": "The large programme card (70 × 120mm, tarot size) that sits on the board with its dial, routes and points in view of both seats."
+    },
+    {
+      "name": "ProgrammeEntry",
+      "group": "Card reference",
+      "summary": "A programme's entry in the card reference: heading, situation, then bold run-in stat lines, followed by its RouteTable."
+    },
+    {
+      "name": "RouteTable",
+      "group": "Tables",
+      "summary": "The programme route table: one row per dial position (I–IV), one column per stage."
+    },
+    {
+      "name": "RuledTable",
+      "group": "Tables",
+      "summary": "The plain booktabs-style table used for the glossary, cue sheets, transformations and score ledgers."
+    },
+    {
+      "name": "RunningHead",
+      "group": "Page furniture",
+      "summary": "The mono header and footer that frame every interior page of the manual."
+    },
+    {
+      "name": "TitleBlock",
+      "group": "Cover",
+      "summary": "The cover's left column: tri-bar, kicker, title, document kind and place."
+    },
+    {
+      "name": "TriBar",
+      "group": "Page furniture",
+      "summary": "The three-segment bar (rust, grey-green, teal) that is the manual's only graphic mark."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Illustrations",
+      "tile": "l",
+      "order": [
+        "cover-the-lantern-room-tv.jpg",
+        "a-room-worth-opening.jpg",
+        "rill-crossing-the-all-clear.jpg",
+        "morrow-flat-the-last-pickup.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Illustrations/cover-the-lantern-room-tv.jpg",
+          "id": "733d290c68206b4b02d53684be3931b3"
+        },
+        {
+          "path": "assets/Illustrations/a-room-worth-opening.jpg",
+          "id": "0a9b80efdc504f2ce4a942f74e911fa0"
+        },
+        {
+          "path": "assets/Illustrations/rill-crossing-the-all-clear.jpg",
+          "id": "fd7c30d0a7975dc1cac8121d5c10bad1"
+        },
+        {
+          "path": "assets/Illustrations/morrow-flat-the-last-pickup.jpg",
+          "id": "783c9986706c52bb8e3e37039df150c9"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Illustrations/a-room-worth-opening.jpg": {
+        "store": "blob",
+        "id": "0a9b80efdc504f2ce4a942f74e911fa0",
+        "bytes": 611749,
+        "type": "image/jpeg"
+      },
+      "assets/Illustrations/cover-the-lantern-room-tv.jpg": {
+        "store": "blob",
+        "id": "733d290c68206b4b02d53684be3931b3",
+        "bytes": 514255,
+        "type": "image/jpeg"
+      },
+      "assets/Illustrations/morrow-flat-the-last-pickup.jpg": {
+        "store": "blob",
+        "id": "783c9986706c52bb8e3e37039df150c9",
+        "bytes": 794920,
+        "type": "image/jpeg"
+      },
+      "assets/Illustrations/rill-crossing-the-all-clear.jpg": {
+        "store": "blob",
+        "id": "fd7c30d0a7975dc1cac8121d5c10bad1",
+        "bytes": 577321,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 2498245
+  }
+}

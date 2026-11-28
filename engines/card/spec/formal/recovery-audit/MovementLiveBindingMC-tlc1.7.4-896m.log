@@ -1,0 +1,82 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 796MB heap and 64MB offheap memory [pid: 834548] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/MovementLiveBindingMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/MovementCheckpointIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/MovementCheckpointAdapters.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/RunCheckpointAdapters.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/ActionCheckpointAdapters.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingRegistryIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/RegistryActivityPublication.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingPaidIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/SharedAbilityRegistry.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section10.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section10Cards.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingAccessesMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingIntegrationOracle.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingRunsMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section1Setup.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section9ProceduresMC.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section9Cards.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section1.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section10LinkFacts.tla
+Parsing file /tmp/ml-game-card-tlc-_73xzf0i/Section10DividendFacts.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module Section1Setup
+Semantic processing of module Section2
+Semantic processing of module Section3
+Semantic processing of module Section4
+Semantic processing of module Section5
+Semantic processing of module Section6
+Semantic processing of module Section7
+Semantic processing of module Section8
+Semantic processing of module Section9
+Semantic processing of module TimingHandoutOracle
+Semantic processing of module TimingHandoutsMC
+Semantic processing of module TimingRunsMC
+Semantic processing of module TimingBreachesMC
+Semantic processing of module Section1
+Semantic processing of module TimingAccessesMC
+Semantic processing of module TimingIntegrationOracle
+Semantic processing of module TimingIntegrationMC
+Semantic processing of module Section10LinkFacts
+Semantic processing of module Section10DividendFacts
+Semantic processing of module Section10
+Semantic processing of module Section10Cards
+Semantic processing of module Section9Cards
+Semantic processing of module Section9ProceduresMC
+Semantic processing of module TimingPaidIntegrationMC
+Semantic processing of module TLC
+Semantic processing of module SharedAbilityRegistry
+Semantic processing of module TimingRegistryIntegrationMC
+Semantic processing of module RegistryActivityPublication
+Semantic processing of module ActionCheckpointAdapters
+Semantic processing of module RunCheckpointAdapters
+Semantic processing of module MovementCheckpointAdapters
+Semantic processing of module MovementCheckpointIntegrationMC
+Semantic processing of module MovementLiveBindingMC
+Starting... (2026-11-24 10:00:43)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-24 10:00:45.

@@ -1,0 +1,464 @@
+{
+  "assetGroups": {
+    "Capabilities": {
+      "files": {
+        "hands.svg": {
+          "blob": "aae80e70465747cd9eddcc38f846d74a",
+          "name": "hands.svg",
+          "size": 499,
+          "type": "image/svg+xml"
+        },
+        "memory.svg": {
+          "blob": "0824bf12313872833433ef262dd03509",
+          "name": "memory.svg",
+          "size": 387,
+          "type": "image/svg+xml"
+        },
+        "privacy.svg": {
+          "blob": "31fd1b98da9d4b12582b9e061d2e78fe",
+          "name": "privacy.svg",
+          "size": 305,
+          "type": "image/svg+xml"
+        },
+        "signal.svg": {
+          "blob": "8a912a282084e5d82615fc228fc20fbd",
+          "name": "signal.svg",
+          "size": 441,
+          "type": "image/svg+xml"
+        },
+        "voice.svg": {
+          "blob": "3f90b8cea13511da88c40c008fcd7465",
+          "name": "voice.svg",
+          "size": 254,
+          "type": "image/svg+xml"
+        },
+        "wiring.svg": {
+          "blob": "43d7b3a978eab4ea289222d1b65183ab",
+          "name": "wiring.svg",
+          "size": 322,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Capabilities",
+      "order": [
+        "wiring.svg",
+        "privacy.svg",
+        "voice.svg",
+        "hands.svg",
+        "memory.svg",
+        "signal.svg"
+      ],
+      "tile": "s"
+    },
+    "Ident": {
+      "files": {
+        "channel-47-glow.svg": {
+          "blob": "e90d1e9aa41d010603154ce1668e40ee",
+          "name": "channel-47-glow.svg",
+          "size": 513,
+          "type": "image/svg+xml"
+        },
+        "channel-47.svg": {
+          "blob": "45080f2fd3dc674fc2aa79e6060bed99",
+          "name": "channel-47.svg",
+          "size": 513,
+          "type": "image/svg+xml"
+        },
+        "wordmark-glow.svg": {
+          "blob": "2ab96453c2e4f434350ca5575a62e6e0",
+          "name": "wordmark-glow.svg",
+          "size": 15716,
+          "type": "image/svg+xml"
+        },
+        "wordmark-line-glow.svg": {
+          "blob": "1d1730538618e3f040b8418ba187bd54",
+          "name": "wordmark-line-glow.svg",
+          "size": 14940,
+          "type": "image/svg+xml"
+        },
+        "wordmark-line.svg": {
+          "blob": "7e05e59d6845e4d4a8d12db937ac8d5b",
+          "name": "wordmark-line.svg",
+          "size": 14940,
+          "type": "image/svg+xml"
+        },
+        "wordmark.svg": {
+          "blob": "15ad0378c49c81e73c4798e141edd995",
+          "name": "wordmark.svg",
+          "size": 15716,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Ident",
+      "order": [
+        "wordmark.svg",
+        "wordmark-glow.svg",
+        "wordmark-line.svg",
+        "wordmark-line-glow.svg",
+        "channel-47.svg",
+        "channel-47-glow.svg"
+      ],
+      "tile": "l"
+    },
+    "Marks": {
+      "files": {
+        "effort.svg": {
+          "blob": "c15e631230fa90dcda889b8feba07eed",
+          "name": "effort.svg",
+          "size": 200,
+          "type": "image/svg+xml"
+        },
+        "fatigue.svg": {
+          "blob": "b754555a3083cd2f8b5ec3a604880399",
+          "name": "fatigue.svg",
+          "size": 310,
+          "type": "image/svg+xml"
+        },
+        "hard.svg": {
+          "blob": "07a1167c3f66b1364a68364cc121a98b",
+          "name": "hard.svg",
+          "size": 279,
+          "type": "image/svg+xml"
+        },
+        "intel.svg": {
+          "blob": "aeaed94eb3255bce022556c5db67a12d",
+          "name": "intel.svg",
+          "size": 345,
+          "type": "image/svg+xml"
+        },
+        "seal.svg": {
+          "blob": "db4dd9fcebdbcca95bbc0ae1458f9f15",
+          "name": "seal.svg",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "stun.svg": {
+          "blob": "92f5a823ea0c86bc2b8d5cd7d09f07b1",
+          "name": "stun.svg",
+          "size": 200,
+          "type": "image/svg+xml"
+        },
+        "supply.svg": {
+          "blob": "72ec9297d0e24f8acc588ed0c5eafa18",
+          "name": "supply.svg",
+          "size": 271,
+          "type": "image/svg+xml"
+        },
+        "tight.svg": {
+          "blob": "dbd2080b03e6f50ffd6ddf8fa862f5d9",
+          "name": "tight.svg",
+          "size": 234,
+          "type": "image/svg+xml"
+        },
+        "used.svg": {
+          "blob": "520c80ed656da0fdb2f4dc239e065800",
+          "name": "used.svg",
+          "size": 282,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Marks",
+      "order": [
+        "hard.svg",
+        "tight.svg",
+        "seal.svg",
+        "supply.svg",
+        "intel.svg",
+        "effort.svg",
+        "fatigue.svg",
+        "stun.svg",
+        "used.svg"
+      ],
+      "tile": "s"
+    },
+    "Phases": {
+      "files": {
+        "aftermath.svg": {
+          "blob": "c2bb5d5b6599e186d22fb93cd11f7275",
+          "name": "aftermath.svg",
+          "size": 311,
+          "type": "image/svg+xml"
+        },
+        "dawn.svg": {
+          "blob": "0c6e3289c6cc62e23aec24272843218d",
+          "name": "dawn.svg",
+          "size": 355,
+          "type": "image/svg+xml"
+        },
+        "day.svg": {
+          "blob": "6c05bb53e061522dadfbbeec2741f2cb",
+          "name": "day.svg",
+          "size": 436,
+          "type": "image/svg+xml"
+        },
+        "dusk.svg": {
+          "blob": "1d973d0d81332f893d34ebd5e79669d1",
+          "name": "dusk.svg",
+          "size": 382,
+          "type": "image/svg+xml"
+        },
+        "night.svg": {
+          "blob": "523c34297f72127e2e34c1ea08fa33e4",
+          "name": "night.svg",
+          "size": 219,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Phases",
+      "order": [
+        "dawn.svg",
+        "day.svg",
+        "dusk.svg",
+        "night.svg",
+        "aftermath.svg"
+      ],
+      "tile": "s"
+    },
+    "Plates": {
+      "files": {
+        "plate-01-set-lit-after-closedown.jpg": {
+          "blob": "e171b845e9077fc46e6c6d27f3d25a2d",
+          "name": "plate-01-set-lit-after-closedown.jpg",
+          "size": 514255,
+          "type": "image/jpeg"
+        },
+        "plate-02-the-lantern-room-set.jpg": {
+          "blob": "4c56be2cf1208158024e055dede77c3c",
+          "name": "plate-02-the-lantern-room-set.jpg",
+          "size": 611749,
+          "type": "image/jpeg"
+        },
+        "plate-03-rill-crossing-fire-shed.jpg": {
+          "blob": "90df28da08864684b8ac60cdff53a404",
+          "name": "plate-03-rill-crossing-fire-shed.jpg",
+          "size": 577321,
+          "type": "image/jpeg"
+        },
+        "plate-04-morrow-flat-street.jpg": {
+          "blob": "0d2c93b769086838cba1266d2b40846d",
+          "name": "plate-04-morrow-flat-street.jpg",
+          "size": 899069,
+          "type": "image/jpeg"
+        },
+        "plate-05-the-last-clean-copy.jpg": {
+          "blob": "f5873768b2edb5f4e75ac844a634e171",
+          "name": "plate-05-the-last-clean-copy.jpg",
+          "size": 680326,
+          "type": "image/jpeg"
+        },
+        "plate-06-after-vees-goodbye.jpg": {
+          "blob": "30bc2beeb60767770ff6e2eea8f94562",
+          "name": "plate-06-after-vees-goodbye.jpg",
+          "size": 520459,
+          "type": "image/jpeg"
+        },
+        "plate-07-water-in-the-edit-suite.jpg": {
+          "blob": "e1bc57c2c0aa6be8dad4d71a81cc52ee",
+          "name": "plate-07-water-in-the-edit-suite.jpg",
+          "size": 601780,
+          "type": "image/jpeg"
+        },
+        "plate-08-the-back-loading-step.jpg": {
+          "blob": "0a0fc7b69f8a59c1b8741878ac12cd34",
+          "name": "plate-08-the-back-loading-step.jpg",
+          "size": 692870,
+          "type": "image/jpeg"
+        },
+        "plate-09-before-the-bus.jpg": {
+          "blob": "b09435fe9bfac5157e25dab57a683979",
+          "name": "plate-09-before-the-bus.jpg",
+          "size": 674689,
+          "type": "image/jpeg"
+        },
+        "plate-10-the-weather-repeat.jpg": {
+          "blob": "6c7283500c17d6287b9958c023e9fbd8",
+          "name": "plate-10-the-weather-repeat.jpg",
+          "size": 687949,
+          "type": "image/jpeg"
+        },
+        "plate-11-one-song-tonight.jpg": {
+          "blob": "c015ec2e264c7ed05c56dad673d85615",
+          "name": "plate-11-one-song-tonight.jpg",
+          "size": 692632,
+          "type": "image/jpeg"
+        },
+        "plate-12-behind-the-dryers.jpg": {
+          "blob": "6103d484f373463d7688a940df5fceb6",
+          "name": "plate-12-behind-the-dryers.jpg",
+          "size": 694828,
+          "type": "image/jpeg"
+        },
+        "plate-13-the-request-count.jpg": {
+          "blob": "331798d18334a4e007831067ccdbd3c0",
+          "name": "plate-13-the-request-count.jpg",
+          "size": 566933,
+          "type": "image/jpeg"
+        },
+        "plate-14-spares-on-the-counter.jpg": {
+          "blob": "e6220b0b3af301693995854b683a5bbb",
+          "name": "plate-14-spares-on-the-counter.jpg",
+          "size": 738390,
+          "type": "image/jpeg"
+        },
+        "plate-15-only-waiting-for-the-detective.jpg": {
+          "blob": "8c9022e3c772ca6642e53f8eb4736c35",
+          "name": "plate-15-only-waiting-for-the-detective.jpg",
+          "size": 691905,
+          "type": "image/jpeg"
+        },
+        "plate-16-the-usual-seats.jpg": {
+          "blob": "fd173d07df03f746d72ac0e0f56b0f3c",
+          "name": "plate-16-the-usual-seats.jpg",
+          "size": 768147,
+          "type": "image/jpeg"
+        },
+        "plate-17-crates-for-the-evening.jpg": {
+          "blob": "d8305503af8aa485396779c7f63996b7",
+          "name": "plate-17-crates-for-the-evening.jpg",
+          "size": 805691,
+          "type": "image/jpeg"
+        },
+        "plate-18-the-coat-over-his-arm.jpg": {
+          "blob": "1795252bea5a45b5fde490cb41c6aeeb",
+          "name": "plate-18-the-coat-over-his-arm.jpg",
+          "size": 778039,
+          "type": "image/jpeg"
+        },
+        "plate-19-did-you-see-our-lad.jpg": {
+          "blob": "eeab1423abc08f64289a1544f979e6cf",
+          "name": "plate-19-did-you-see-our-lad.jpg",
+          "size": 709620,
+          "type": "image/jpeg"
+        },
+        "plate-20-the-last-address.jpg": {
+          "blob": "2e7ca98309c5efc165daafe2683ae9a4",
+          "name": "plate-20-the-last-address.jpg",
+          "size": 736548,
+          "type": "image/jpeg"
+        },
+        "plate-21-up-for-the-goodnight.jpg": {
+          "blob": "efb7ff5c1dc7755642dc3dd0db6d93a4",
+          "name": "plate-21-up-for-the-goodnight.jpg",
+          "size": 845521,
+          "type": "image/jpeg"
+        },
+        "plate-22-before-she-rings-back.jpg": {
+          "blob": "7779a00bc113c8aa6ae62e9a3befcd3c",
+          "name": "plate-22-before-she-rings-back.jpg",
+          "size": 574953,
+          "type": "image/jpeg"
+        },
+        "plate-23-same-closing-credits.jpg": {
+          "blob": "f1786d02a9f9a060066755ae13d61bd6",
+          "name": "plate-23-same-closing-credits.jpg",
+          "size": 678062,
+          "type": "image/jpeg"
+        },
+        "plate-24-room-if-you-shift-the-shopping.jpg": {
+          "blob": "c49c8bae362d7f7e0ea0c07feff0be1c",
+          "name": "plate-24-room-if-you-shift-the-shopping.jpg",
+          "size": 911442,
+          "type": "image/jpeg"
+        },
+        "plate-25-episode-two.jpg": {
+          "blob": "22fcd134f84d8731b76534ad9fbca173",
+          "name": "plate-25-episode-two.jpg",
+          "size": 670456,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Plates",
+      "order": [
+        "plate-01-set-lit-after-closedown.jpg",
+        "plate-02-the-lantern-room-set.jpg",
+        "plate-03-rill-crossing-fire-shed.jpg",
+        "plate-04-morrow-flat-street.jpg",
+        "plate-05-the-last-clean-copy.jpg",
+        "plate-06-after-vees-goodbye.jpg",
+        "plate-07-water-in-the-edit-suite.jpg",
+        "plate-08-the-back-loading-step.jpg",
+        "plate-09-before-the-bus.jpg",
+        "plate-10-the-weather-repeat.jpg",
+        "plate-11-one-song-tonight.jpg",
+        "plate-12-behind-the-dryers.jpg",
+        "plate-13-the-request-count.jpg",
+        "plate-14-spares-on-the-counter.jpg",
+        "plate-15-only-waiting-for-the-detective.jpg",
+        "plate-16-the-usual-seats.jpg",
+        "plate-17-crates-for-the-evening.jpg",
+        "plate-18-the-coat-over-his-arm.jpg",
+        "plate-19-did-you-see-our-lad.jpg",
+        "plate-20-the-last-address.jpg",
+        "plate-21-up-for-the-goodnight.jpg",
+        "plate-22-before-she-rings-back.jpg",
+        "plate-23-same-closing-credits.jpg",
+        "plate-24-room-if-you-shift-the-shopping.jpg",
+        "plate-25-episode-two.jpg"
+      ],
+      "tile": "l"
+    },
+    "Seats": {
+      "files": {
+        "crew.svg": {
+          "blob": "9c24c5a22b9ce07be0d0fbeb78c60262",
+          "name": "crew.svg",
+          "size": 379,
+          "type": "image/svg+xml"
+        },
+        "world.svg": {
+          "blob": "da05dcf1532138f988b45d4d82ba0c2a",
+          "name": "world.svg",
+          "size": 457,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Seats",
+      "order": [
+        "crew.svg",
+        "world.svg"
+      ],
+      "tile": "s"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-25T18:56:43Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [
+    "Ident",
+    "Capabilities",
+    "Seats",
+    "Marks",
+    "Phases",
+    "Plates"
+  ],
+  "lastChange": {
+    "at": "2026-11-25T20:58:24Z",
+    "by": "John",
+    "note": "Bellweather revision: 25 plates added as an asset group; Plate, Chapter, Prose, Endings and IndexList components for the manual; page geometry tokens; card art window by seat; grow on cards and slips.",
+    "via": "Claude (Cowork)"
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "file": "components/lib/react.production.min.js",
+      "global": "React",
+      "name": "react",
+      "version": "18.3.1"
+    },
+    {
+      "file": "components/lib/react-dom.production.min.js",
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18.3.1"
+    }
+  ],
+  "namespace": "TOWS",
+  "sections": {},
+  "title": "The One Who Stayed",
+  "v": 3
+}
