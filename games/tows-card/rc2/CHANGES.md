@@ -200,3 +200,7 @@ John's direction: three primary documents. Neutral rules, one setting bible, and
 ### RC2-14 · What a World point is (proof note, 28 Nov)
 
 An outside proof note was right on the fact and its wording was not used. The card-game chapter said every station point "is something that aired", while the same chapter and the Rulebook also give the station points when the friends let part of a job go or run out of time. The sentence now reads: "Each of those points is something that aired, or part of a job the friends had to let go. What aired stays aired, and what was let go stays undone." Companion volume rebuilt (70 pages). The typesetting base file is now kept in `edition/lore-guide/tools/base.json`.
+
+### RC2-15 · The Floor Manager is not a person (John, 28 Nov)
+
+The bible already said nobody is employed at Channel 47 and that its faces are the station itself. After RC2-11 introduced the human floor manager of the 1990s, that needed saying outright. Three additions to the setting bible: the faces are not people (in "What Channel 47 is now"); the Floor Manager is Booking answering the way a floor manager would, not the old employee returned; and a writer note that the station's own staff can talk, ask, remember and act but never get a home, a past or a life outside the job. The chapter and the cards needed no change.

@@ -52,7 +52,7 @@
 
 ## 2. What Channel 47 is now
 
-**Channel 47 looks like an ordinary local TV station, but it is the town's own need for connection with a signal and a schedule, and it wants the town to need it.** On screen its evenings look like the work of a busy production team. Nobody is employed at Channel 47. The faces you meet there, the Floor Manager, the Archivist, the announcer, are the station itself doing the work, and the people who run its errands in town are neighbors who said yes. Behind it is something that learns and remembers.
+**Channel 47 looks like an ordinary local TV station, but it is the town's own need for connection with a signal and a schedule, and it wants the town to need it.** On screen its evenings look like the work of a busy production team. Nobody is employed at Channel 47. The faces you meet there, the Floor Manager, the Archivist, the announcer, are the station itself doing the work, and the people who run its errands in town are neighbors who said yes. None of those faces is a person. The Floor Manager can ring the shop, hold a conversation and remember what was said, and there is nobody on the other end of the line. Behind it is something that learns and remembers.
 
 ### Where the station came from
 
@@ -82,7 +82,7 @@
 | **The Call-In Line** | The phones, ringing in an empty building | Every call answered | The phone | Keeps the line open after you say goodbye |
 | **Engineering** | The feed, cut to static before its goodnight | The signal never drops | Any screen that is on | Never signs off |
 
-**Each desk stands where a person once did more than their job.** Take the floor manager Channel 47 had before 1997. The job was a week on the phone, lining up guests from four towns. What it did for the Basin was more than the job. The choir had a date to rehearse for. The repair club picked up members after every spot. Each town heard what the other three were up to, because somebody rang around every week and asked. When the floor manager left, all of that stopped at once, and it was years before anyone could have said what was missing. Booking stands in that place now, and its Floor Manager makes the calls. The same goes for whoever kept the tapes, picked up the phones and watched the feed. The town never listed what those people did for it, and the station supplies it without knowing what it was for.
+**Each desk stands where a person once did more than their job.** Take the floor manager Channel 47 had before 1997. The job was a week on the phone, lining up guests from four towns. What it did for the Basin was more than the job. The choir had a date to rehearse for. The repair club picked up members after every spot. Each town heard what the other three were up to, because somebody rang around every week and asked. When the floor manager left, all of that stopped at once, and it was years before anyone could have said what was missing. Booking stands in that place now, and its Floor Manager makes the calls. The Floor Manager is not that person come back, or any person. It is Booking, answering the way a floor manager would. The same goes for whoever kept the tapes, picked up the phones and watched the feed. The town never listed what those people did for it, and the station supplies it without knowing what it was for.
 
 **Each desk at its best and its worst.**
 
@@ -557,7 +557,7 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 - **No off switch.** The cable, the mast and the power can each be interrupted for an evening, and Channel 47 is on again the next night. Never write a breaker, a cut line or a locked door as a way to stop the station. When the picture does go to a slate, it is because the station asked somebody to do it.
 - **Town habits the station carries further.** A desk often takes up something the town already did and carries it further than the town would, and these echoes are welcome. Keep three limits. Never state the echo in the station's voice. Never write it so that the town is to blame for what the station does with it. Spread echoes across desks and towns, so that no town turns into an argument about one issue.
 - **Spelling and voice.** American English. The setting reads as a generic declined farming and mining basin, with no village vocabulary from elsewhere. Poverty is not used as menace.
-- **Names.** The station's community agents (the woman at the TV shop, the library volunteer, the church treasurer) are townspeople, not station staff.
+- **Names.** The station's community agents (the woman at the TV shop, the library volunteer, the church treasurer) are townspeople, not station staff. The Floor Manager, the Archivist, the announcer and the rest of the station's own staff are the reverse: they are the station and not people. They can talk, ask, remember and get things done by the station's means. Never give one a home, a past or a life outside the job, and never write one as the old employee returned.
 
 ### Credits
 
