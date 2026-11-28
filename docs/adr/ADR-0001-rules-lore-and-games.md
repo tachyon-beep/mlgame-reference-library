@@ -95,5 +95,6 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 ## Related
 
-- The method for fitting a setting to an engine: the `setting-onto-engine` skill, and "The method" in `../theme-library-concept.md`.
+- ADR-0002: how a setting is turned into a game on a fixed engine (the method, also kept as the `setting-onto-engine` skill).
+- ADR-0003: how a setting is grown to fit more games.
 - The worked example: `../tows-skirmish-mockup.md`.
