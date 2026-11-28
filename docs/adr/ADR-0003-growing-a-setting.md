@@ -42,6 +42,10 @@ Prefer additions that generate situations over additions that only list things. 
 
 A detail that first appeared in a game can be a fact of the setting, and the game is then simply using the setting the way any other game could. The test is how it is written, not where it came from. A canon event may have named consequences: "here are three things that happened as a result" is a fact about the world, on the understanding that other things happened too and went unrecorded. What does not belong in the setting is a count or limit stated as if the world could hold no more because one engine has room for no more. So the bible says three things happened. It does not say only three could. The same event can be picked up from any direction. The card game uses the first calls to Mara as its opening jobs. Another game could spend its whole length on the six getting out to a closed station to find out why one of them is being called from it. Both are the same canon event, and neither owns it.
 
+### Questions from a game
+
+When a game's lane meets a gap or a conflict in the bible, it does not settle it. It asks the setting's owner. The owner rules, and the ruling goes to every lane building on that setting, not only the one that asked. A game's gap-fills are registered with the owner for the same reason. What a lane learns about growing or using a setting, beyond the fact itself, goes to the design wiki.
+
 ### What an addition may never do
 
 - Change or contradict a lore invariant.

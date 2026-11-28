@@ -66,7 +66,19 @@ This also changes what counts as effort well spent. The project is not only prod
 10. **If nothing fits, the game is not made.** When a game cannot be built without changing an engine rule or a lore invariant, the answer is a different slice of the setting, a proposed addition to it, a change proposed upstream, or no game at that crossing. A crossing that fails is written up with the reason. A documented failure is a result.
 11. **Rules and game data are different things.** An engine holds fixed rules that every game on it keeps, and it declares what a game may author within them: which rosters, cards, items or scenarios a game may write, and in what shape. The freedom is whatever the engine declares, never whatever the game assumes. Where an engine has not yet said, the game treats its existing data as fixed and asks. Story wrappers that change no state (an epilogue, a coda, a flavor prompt) belong freely to the game chapter. Anything that changes the starting state or the sequence of play, such as a prelude or a tutorial setup, is only allowed where the engine provides for it.
 12. **What happens in play is not canon.** The setting bible says what is true of the world and what can coherently happen in it. The outcome of a match or a campaign is one possible history. It has no authority over any other game unless it is separately accepted as a setting addition.
-13. **Every game names its parents.** A game records the serial of the engine reference and the serial of the setting bible it was built and checked against. Both kinds of parent are therefore issued under serials. Games pin to a named parent version and move to a newer one deliberately. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
+13. **Every game names its parents, its slice and its gap-fills.** A game's write-up lists the part of the setting it uses and every fact it supplied where the bible was silent. Each gap-fill, and every name among them, is registered with the setting's owner so that two games do not fill the same gap differently. A game records the serial of the engine reference and the serial of the setting bible it was built and checked against. Both kinds of parent are therefore issued under serials. Games pin to a named parent version and move to a newer one deliberately. A change to a parent does not silently change a released game. It triggers a compatibility check of each game on that parent, and each is rebuilt, rechecked and released against the new version.
+
+### Admitting an engine
+
+The rigidity above only works if the engine was fixed before the game met it. An engine written by the lane that is about to fit a game to it gives way exactly where it is pushed, and the later proof of zero changes passes because the engine was written to pass it. So an engine enters the library only when all of these hold:
+
+- **It is written apart from the setting that prompted it:** by a different author, or before its author has read that setting.
+- **It names its sources:** the game or tradition its rules derive from, and the licence position.
+- **Any rule that mirrors a lore invariant of the prompting setting is flagged.** A rule that happens to say what one setting needs is the first place to look for a setting hidden in an engine.
+- **It is shown against a second setting** before the first game's fit on it is counted as a test of anything.
+- **It says what a game may set (rule 11) and is issued under a serial (rule 13).**
+
+Until then it is a draft engine, and a game built on it is a sketch.
 
 ### What travels back up
 
@@ -75,14 +87,14 @@ A game is also where weaknesses in its parents become visible. Discoveries trave
 | Discovery | Where it goes |
 |---|---|
 | **Engine discovery:** a weakness or gap in the shared rules | Proposed to the engine's owner, judged across every game on that engine |
-| **Setting discovery:** a missing or unclear fact about the world | Proposed as a setting addition (ADR-0003) |
+| **Setting discovery:** a missing or unclear fact about the world | Asked of the setting's owner lane, never settled inside the game's lane. The ruling is passed to every lane building on that setting. Additions go through ADR-0003 |
 | **Design discovery:** a lesson that holds beyond this game | Written into the design wiki |
 
 A game's lane starts from the assumption that its engine will not change, and works as though that were certain. The room a game has is in the reading, and that room is wide. A number the engine tracks does the same thing in every game, but what it stands for is the game's to decide: a count that ends a piece's part in one game as injury can be, in another, how well someone is holding up in front of the neighbors. Proposing a change upstream is nonetheless always open, in the way a kernel contributor sends a patch expecting to have to argue for it. The test is whether the proposal is better for every other game that uses those rules. If each of them can be shown that it is, the change goes into the core rules under a new serial. If not, it does not, and the game adapts.
 
 What an engine lets a game set, as against what is a rule, is stated in the engine's reference book where it needs stating. It is part of the rules and carries their authority. It is not a separate document.
 
-The design wiki is a record of what has been learned, with the kind of evidence behind each entry. Its principles are to be weighed where they apply and stay open to counterexamples. A wiki entry does not override an engine or a setting unless it is adopted into that parent through the parent's own change process.
+The design wiki takes lessons from both sides: what was learned about fitting rules, and what was learned about growing and using a setting. It is a record of what has been learned, with the kind of evidence behind each entry. Its principles are to be weighed where they apply and stay open to counterexamples. A wiki entry does not override an engine or a setting unless it is adopted into that parent through the parent's own change process.
 
 ### Which gives way
 
@@ -119,11 +131,11 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 - **Engine side:** the game's starter set matches the engine's source data number for number; no rule was dropped; no rule's effect changed under a new name. Where the engine has executable checks, the number-for-number match is run by them and not by eye.
 - **Setting side:** the game chapter is read against the bible's lore invariants, and against the bible's tone rules in both directions if the engine is symmetric.
-- **Independent review:** a reviewer who did not write the work. Reviewers get the text, not the author's conclusions. One reviewer may do several of the reviews below, but each gives its own result, and passing one does not imply passing another.
+- **Independent review:** a reviewer who did not write the work. It is said before the work starts whether a reviewer observes or takes part. An observer reports at the end and does not touch the work. A participant's findings are logged as inputs as they arrive, with the later decisions each one caused. Either way the reviewer writes a separate report and never edits the builder's log. Reviewers get the text, not the author's conclusions. One reviewer may do several of the reviews below, but each gives its own result, and passing one does not imply passing another.
 
 | Review | Question |
 |---|---|
-| Mechanical | Is it faithful to the engine, including what players know and when? |
+| Mechanical | Is it faithful to the engine, including what players know and when? A balance check includes a search for the best line of play, not only a run of named play styles |
 | Canon | Is it consistent with the setting and its lore invariants? |
 | Experience | Is it a different experience from the source game, and a good one? |
 | Integration | Are the parent versions named, and which other games are affected? |
@@ -169,6 +181,8 @@ The record is accepted with these questions still open. They are tracked, with a
 28 November 2026, on acceptance: added 6a (a game may fix what the setting leaves open, without claiming it is the whole) and 6b (a later stage of the setting may explain an existing effect, never vary a rule), both John's rulings on the open calls.
 
 28 November 2026, after an outside review John passed on: rule 1 reworded so the engine is protected at the meeting point and not frozen; added the upstream path for discoveries and the design wiki's standing; rules 11 to 13 (rules versus game data, play is not canon, games name their parents); information added to the presentation rule; a test for "a different experience"; failed crossings recorded; reviews separated; setting provenance and licence stated. From a second outside review the same day: version pinning made explicit; story wrappers separated from preludes that change starting state; the engine-side match automated where checks exist; "administrative fixes" defined. Both reviews recommended a central home for ADRs and bibles and keeping lore invariants inside the bible, which matches the recommendations under Open. From John the same day: the engine is not frozen but its lessons must be universal, with the finale as the worked case; and the section on why the boundaries are rigid.
+
+28 November 2026, accepted by John from the post-mortem of the journey-game runs: the engine admission rule; setting questions routed to the setting's owner with rulings passed to sibling lanes; write-ups listing parent serials, slice and registered gap-fills; reviewers declared as observer or participant, with a best-line search in balance checks; the design wiki open to setting-side lessons. Also recorded that day from John: B2 (invariants listed formally in the bible), B3 (the order of authority and the two serials), B4 (what a game may set is in the engine reference; upstream proposals always open).
 
 ## Related
 
