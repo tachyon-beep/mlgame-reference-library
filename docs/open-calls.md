@@ -1,6 +1,6 @@
 # Open calls
 
-Decisions waiting on John, each with what it is, why it matters and a recommendation. The recommendations are Claude's and are not decisions. When a call is decided, its row is moved to "Decided" with the date and the ruling in a line, and the document it belongs to is updated.
+**Nothing is open as of 28 November 2026.** Decisions waiting on John, each with what it is, why it matters and a recommendation. The recommendations are Claude's and are not decisions. When a call is decided, its row is moved to "Decided" with the date and the ruling in a line, and the document it belongs to is updated.
 
 Recorded 28 November 2026.
 
@@ -20,7 +20,6 @@ Source: [`adr/ADR-0001-rules-lore-and-games.md`](adr/ADR-0001-rules-lore-and-gam
 
 | # | The call | Why it matters | Recommendation |
 |---|---|---|---|
-| B5 | What the kinds of book are called. | The names appear on every cover. | "Engine reference", "setting bible" and "game", with companions and primers named as such. |
 
 Decided already: B1 where the ADRs and bibles live (this library). B2 invariants are listed in the bible, and B3 the order of authority (see Decided).
 
@@ -30,12 +29,7 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 
 | # | The call | Why it matters | Recommendation |
 |---|---|---|---|
-| C1 | Six town circles with the station as the Window: keep as the main framing? | It is the idea the whole mock-up stands on: the station is where pieces end up, not a team. | Keep. |
-| C2 | The six circle identities, and the friends on list A. List C (fast, talkative, easily rattled) is the other honest fit. | It decides how the friends play against their neighbors. | List A. |
-| C3 | Should a campaign sheet keep a running count of who has been at the Window? | It has no effect on play, so it is presentation, but it is the one place a player sees the town leaning in. | Yes. |
-| C4 | The season dial: naming the stage for a season, with no mechanical effect. | It is how the game says where on the arc it is set, which every game on this setting now has to say. | Yes. |
 | C5 | ~~Should the Wednesday supper be Sam's church kitchen?~~ | A lore question, so it went to the setting's owner. | **Settled 28 November 2026:** the supper is weekly in Bellweather and is not Sam's kitchen. |
-| C6 | Next step: a paper game of The Meeting About Saturday with three starter circles, and a recruitment contest. | It is the first test of whether the mock-up plays. | Yes, once the expansion items it leans on have landed in the bible. |
 
 ## Decided
 
@@ -53,3 +47,11 @@ Source: [`games/tows-skirmish/main-street-mockup.md`](../games/tows-skirmish/mai
 | 28 Nov 2026 | B2 invariants in the bible | Every setting bible formally lists its invariants, either as a closing chapter or as a section closing each chapter: everything that will always hold for that setting. Anything not on the list has room for maneuver (someone can be out of town for a few days). An invariant has no exceptions (ADR-0001, rule 5). Which of the two forms the Basin bible takes is for the setting's owner. |
 | 28 Nov 2026 | B3 order of authority | The formal spec is authoritative, then the engine's reference book. A game's book carries an engine serial and a lore serial tying it to the exact parent books, is authoritative for that pairing, and is never authoritative on its own (ADR-0001, "Which gives way" and rule 13). Follows from it: setting bibles need serials as engine references have. Read in by this lane, not ruled by John: executable checks rank after the book, and the book stands first where an engine has no formal spec yet. |
 | 28 Nov 2026 | B4 what a game may set | Part of the engine's reference book, where necessary. A game assumes zero change to its engine, but pushing a change upstream is always possible: if every other game consuming the rules can be convinced the proposal is better, it goes into the core (ADR-0001, "What travels back up"). |
+| 28 Nov 2026 | B5, C1 to C4, C6 | John passed these to the setting's owner to rule, to come back to him only if the owner could not answer and it mattered. None came back. |
+| 28 Nov 2026 | B5 book names | "Engine reference", "setting bible" and "game" (its book is the game's Rulebook). Derived books are named "companion" or "primer" and are never authoritative. |
+| 28 Nov 2026 | C1 the Window | Kept. People at the Window are fine and were never taken; nothing there belongs to the station. |
+| 28 Nov 2026 | C2 the circles | Accepted, with the friends on list A. List B is the library volunteers and who they brought, never more than three actual volunteers. |
+| 28 Nov 2026 | C3 the record at the Window | Yes, as names written down: never a total, no threshold, nothing fires from it. It is Booking's sheet and must not read as a score against the town. |
+| 28 Nov 2026 | C4 the season dial | Yes. The bible's stage names, first arc only, no mechanical effect; play never moves it. |
+| 28 Nov 2026 | C6 the paper game | Go ahead. No engine rule changes; setting gaps go to the setting's owner as proposals. |
+| 28 Nov 2026 | Post-mortem improvements | All accepted by John and written into ADR-0001, ADR-0002 and ADR-0003. |

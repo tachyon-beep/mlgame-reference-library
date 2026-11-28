@@ -172,7 +172,7 @@ The record is accepted with these questions still open. They are tracked, with a
 3. ~~When an engine's reference book, executable checks and formal spec disagree, which one is taken as right.~~ **Settled by John, 28 November 2026:** the formal spec, then the reference book. A game's book is authoritative only for the pairing of serials it names. See "Which gives way".
 
 4. ~~Who writes down what each engine lets a game configure.~~ **Settled by John, 28 November 2026:** it is part of the engine's reference book, where necessary. See "What travels back up".
-5. What the two kinds of book are called. "Engine reference" and "setting reference" have been suggested, alongside the game and the design wiki. This record says "engine", "setting" and "setting bible" until John names them.
+5. ~~What the kinds of book are called.~~ **Settled 28 November 2026** by the setting's owner, to whom John passed it: "engine reference", "setting bible" and "game", whose book is its Rulebook. Derived books are called "companion" or "primer" and are never authoritative.
 
 **Settled in review (28 November 2026):** an addition to a setting does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 

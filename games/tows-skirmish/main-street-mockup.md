@@ -84,6 +84,8 @@ A removed piece only has to stop counting. So nobody vanishes.
 - **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, reading the card in the glass. The setting bible has the TV shop and its window on the street already. They are fine. They are not coming back tonight.
 - **A piece that fled went home.** That is a different thing and is shown differently: the piece simply leaves.
 
+**The sheet.** A campaign may keep a sheet of who has been at the Window, as names written down. It is never added up, it has no threshold and nothing in play looks at it. In the world it is Booking's sheet of who took part and who turned up. People at the Window are fine, were never taken, and nothing there belongs to the station.
+
 On a table the Window is a marked spot at the board edge where the TV shop front meets it, outside the playable area. On screen a piece can stay where it stopped, faded and turned toward the shop, with no collision and no targeting.
 
 | Engine state | Counts as present | Looks like |
@@ -178,7 +180,7 @@ The six ordinary lists differ in trait edges, open skill groups, the free Reason
 | List | Circle | Wants | What the numbers say | A signature item |
 |---|---|---|---|---|
 | A | **The Crew.** The friends and whoever they Called In. | A table of their own. | Cheapest list. Best Clout at the top. No Concealment or Ranged skills: they walk up and say it. Their own cards bring late arrivals and let them pass a Calling It a Night test. The list built to stay. | "You Don't Have To" · Reference Automatic Firearm 1 · 8″/24″, +1/0, Pull 3, supply 5+ |
-| B | **The library volunteers.** They keep the one heated room open. | A seat filled. | Concealment for every role and the weakest Clout of the six. Nobody is in charge and nobody raises their voice. Steady Nerve. | "I Ran Into Your Sister" · Reference Rifle 3 · Said Quietly, Through a Friend |
+| B | **The library volunteers and who they brought.** They keep the one heated room open. The library has three volunteers, so no more than three pieces are volunteers and the rest are people they brought. | A seat filled. | Concealment for every role and the weakest Clout of the six. Nobody is in charge and nobody raises their voice. Steady Nerve. | "I Ran Into Your Sister" · Reference Rifle 3 · Said Quietly, Through a Friend |
 | C | **A Canal Street family.** Related to half the street. | A thing kept in the family. | Mobility for every role, Footing 2+, Say 3 at the head of the table. Always In Conversation. Worst Nerve: when one gives in, the rest scatter. | What People Are Saying · Reference Thrown Item 9 · a Rumor that leaves you Rattled |
 | D | **The early shift.** From the warehouse across the water. | A shift covered. | Pace 4″, Pull 4, Backbone 4, the best Nerve in the game. Hard to refuse and hard to move. Weak Will: they have been up since four and don't have it in them to check what they heard. | "Make Room" · contact item, Pull +1, Steered Aside |
 | E | **The co-op counter.** Over from Alder Landing for the evening. | A debt acknowledged. | Logistics, good Clout all the way down, a Lead with Room 3, a 5+ Reason for everyone but the Tagalong. They stay put and you come to them. | "While You're Here" · 6″/18″, +2/0, Pull 5, pulls you closer |
@@ -211,13 +213,13 @@ The repository's two issued starter teams, renamed. Traits, items, skills and th
 | Regular ×3 | A coworker, an uncle, a neighbor | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 7+ 7+ 7+ | "You Don't Have To", a Reason (one also has "Got a Second?") |
 | Tagalong | A brother-in-law | 6″ 5+ 5+ 3 3 1 3+ 1 8+ 8+ 8+ 9+ | "Got a Second?" |
 
-**The library volunteers** (Sample Faction 2, list B)
+**The library volunteers and who they brought** (Sample Faction 2, list B). The Lead and the Second are volunteers. At most one Regular is the third.
 
 | Role | Who | Traits | Has |
 |---|---|---|---|
 | Lead | Has the key to the heated room | 5″ 3+ 3+ 3 3 2 3+ 2 6+ 6+ 5+ 6+ | "We Saved You a Seat", a Reason · *Up the steps without slowing* |
 | Second | On the returns desk | 5″ 3+ 3+ 3 3 2 4+ 2 7+ 6+ 6+ 6+ | "We Saved You a Seat", a Reason · *Finds you behind the counter* |
-| Regular ×3 | Neighbors doing a shift | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "We Saved You a Seat", a Reason |
+| Regular ×3 | Neighbors they brought along | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "We Saved You a Seat", a Reason |
 | Tagalong | New in town, came to help | 6″ 5+ 5+ 3 3 1 3+ 1 9+ 7+ 8+ 8+ | "Got a Second?" |
 
 "We Saved You a Seat" is Reference Automatic Firearm 2 (8″/24″, +1/0, Pull 3, supply 4+). "Got a Second?" is Reference Sidearm 1 (6″/12″, +2/0, Pull 3, supply 4+, one use face to face). A Reason is light protective armour (6+, or 5+ against something said to the group).
@@ -355,7 +357,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 
 ## Checked against the invariants
 
-**Parents.** Setting: Bellweather Basin setting bible, lore version 0001.20261128T1145Z (`settings/bellweather-basin/SERIALS.md` on `rc2`; serial 0001 itself is not yet cut). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
+**Parents.** Setting: Bellweather Basin setting bible, lore serial 0001 (`settings/bellweather-basin/SERIALS.md` on `rc2`). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
 
 The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026, and again the same day after the setting's owner corrected several placements (the TV shop at the bend of Main Street, the bench behind the laundromat, the old hall opening by arrangement, and "no hands outside its own building"). Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
 
@@ -404,9 +406,11 @@ The bible's list, "Invariants: what every game keeps", was read line by line aga
 
 ## Open calls
 
-1. Six town Circles with the station as the Window: keep as the main framing?
-2. The six Circle identities, and the Crew on list A. List C (fast, talkative, easily Rattled) is the other honest fit.
-3. Should a campaign sheet keep a running count of who has been at the Window? It would be a record with no effect, so it is presentation, but it is a strong one.
-4. The season dial: is naming the stage for a season, with no mechanical effect, the right way to carry the arc?
-5. ~~Should the Wednesday supper be Sam's church kitchen?~~ Settled by the setting's owner, 28 November 2026: no. The supper is weekly in Bellweather and is not Sam's kitchen, which is in Morrow Flat.
-6. Next step: a paper game of The Meeting About Saturday with three starter Circles, and a recruitment contest to test the *Shogun* feel.
+All settled on 28 November 2026. John passed calls 1 to 4 and 6 to the setting's owner, who ruled as follows.
+
+1. ~~Six town Circles with the station as the Window.~~ **Kept.** The limit: people at the Window are fine and were never taken, and nothing there belongs to the station.
+2. ~~The six Circle identities, and the Crew on list A.~~ **Accepted.** One fix: the library has three volunteers, so list B is the library volunteers and who they brought, with never more than three actual volunteers on the table.
+3. ~~A running record of who has been at the Window.~~ **Yes, as names written down.** Never a total, no threshold, and nothing fires from it. In the world it is Booking's sheet of who took part and who turned up. It must not read as a score against the town.
+4. ~~The season dial.~~ **Yes.** It uses the bible's own stage names, stays in the first arc and has no mechanical effect. A season states its stage, and play never moves the dial.
+5. ~~Should the Wednesday supper be Sam's church kitchen?~~ No. The supper is weekly in Bellweather and is not Sam's kitchen, which is in Morrow Flat.
+6. ~~Next step: a paper game.~~ **Go ahead:** The Meeting About Saturday with three starter Circles, and a recruitment contest. No engine rule changes. Any setting gap the paper game shows goes to the setting's owner as a proposal.
