@@ -2,7 +2,7 @@
 
 > **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0001-rules-lore-and-games.md`). Paths in the text point at the library layout.
 
-**Status:** Proposed
+**Status:** Accepted (John, 28 November 2026)
 **Date:** 28 November 2026
 **Deciders:** John
 **Applies to:** every engine in the ML Reference Library, every setting, and every game made from the two.
@@ -146,7 +146,9 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 
 ## Open
 
-1. Where ADRs, the list of engines and settings, and the one copy of each setting bible live. Recommended: one small governance home that is authoritative only about how the engines, settings and games relate, so that no single engine owns project-wide policy. This record sits beside the Skirmish engine until that is decided.
+The record is accepted with these questions still open. They are tracked, with a recommendation each, in [`../open-calls.md`](../open-calls.md).
+
+1. ~~Where ADRs, the list of engines and settings, and the one copy of each setting bible live.~~ Settled 28 November 2026: this library. ADRs are in `docs/adr/`, each setting bible in `settings/<setting>/`, and no engine owns project-wide policy.
 2. Whether a setting's lore invariants are printed in its bible. Recommended: keep them all in the bible's source, each marked as public, writers only, deliberately open, or tone, and print only the public ones.
 3. When an engine's reference book, executable checks and formal spec disagree, which one is taken as right once the defect is raised.
 

@@ -2,7 +2,7 @@
 
 > **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0003-growing-a-setting.md`). Paths in the text point at the library layout.
 
-**Status:** Proposed
+**Status:** Accepted (John, 28 November 2026)
 **Date:** 28 November 2026
 **Deciders:** John
 **Depends on:** ADR-0001, ADR-0002
