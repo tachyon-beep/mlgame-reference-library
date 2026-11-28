@@ -262,3 +262,36 @@ Follow-up the same evening (John): serials are formal releases and are never cut
 ### RC2-18 · Every printed setting fact captured in the bible (28 Nov)
 
 John asked for every setting fact the card game prints to be in the setting bible as well, after a skirmish change was rightly refused on the strength of one card line. Four readers went through the Rulebook (all 103 pages), the Card Reference, How to Play, the Companion's chapter, the endings and the prelude, and checked each fact against the bible: 1,039 rows, 564 of them missing and 44 conflicting. The standing facts, about 200 once duplicates are merged, are written fresh into chapter 8 in five new sections: "The first night, close up", "Inside the main building", "How the desks sound", "Jobs the station has in hand" and "The six and their neighbors, close up". Three small additions sit elsewhere: the invitation's third sentence, the test card, and Ellen Brandt in the roster. Endings and "Years later" lines stay possibilities. Only the standing facts they take for granted were captured. Station money, the station acting with hands, and the other conflicts are not resolved: they are listed with both sources in [lore-audit-2026-11-28.md](lore-audit-2026-11-28.md) for a ruling. No card, rule or chapter text changed. Bible 76 pages, Setting Companion 91. The Rulebook was rebuilt as a check: it is still 103 pages, its text is identical, and its files are unchanged.
+
+### RC2-21 · Rulings on the lore audit (28 Nov)
+
+The RC2-18 capture left its conflicts for a ruling in [lore-audit-2026-11-28.md](lore-audit-2026-11-28.md). Each is ruled here and written into the bible. Where the printed cards and the bible disagreed about a plain fact of place, the print wins, because the bible's version was a placement made the same day and nothing rested on it. No card, rule or chapter text changed.
+
+| Item | Ruling |
+|---|---|
+| A. Hands and keys | The invariant is refined, not dropped: **no hands outside its own building.** Inside the main building the desks work their own equipment (lights, the loading door, a chalk mark, a sealed room). Anything that leaves the building leaves with a person, and every van, camera and cable outside it is driven or carried by someone who said yes. The station holds no keys to anything in town; the keys to its own desks and rooms are its own. |
+| B. Station money | New canon, in "Inside the main building". The station handles money: sponsors, fees, rates, an Advertising Office, Billing, Accounts, an Underwriters' Desk and a payroll computer. All of it comes from Basin people and goes back to Basin people. None of it is wages or rent, so "nobody signed a lease and nobody is on a payroll" stands. Sponsors are another face of Booking. Whether the station needs the money, and who pays its power, is an open hook. |
+| C. Pledge drive | Both stand. The board belongs to the Ledger and the slot belongs to Booking. |
+| D. Saturday bus | There is no public bus on Saturday. Noel's company bus makes a Saturday run down the valley and stops at the laundromat, and that is what people now mean by the Saturday bus. |
+| E. TV shop | Print wins. The shop stands at the far end of Main Street, where the street bends, so its window faces back down the block. |
+| F. Does she wonder | Both, in order. In the first weeks she wondered and said so to the friends. She has stopped. |
+| G. Dispatcher | Print wins. The county road depot is in Garnet Crossing and shares a yard with the fire shed, and one dispatcher takes the calls for both. The swing gate stays at the foot of the upper road. |
+| H. The bench | Print wins. Heather's bench is behind the laundromat. |
+| I. Reunion Hall and the hall | The reunion is still laid out in a studio at the main building; the listings call that studio the Reunion Hall. The old hall has bookings again from the habit stage, which is what the card shows. |
+| J. The custodian and Ines | Two people. The library's custodian offered to take the blame, and Ines is trying to talk the county out of letting him. |
+| K. Travis on the late run | An ending, so a possibility. New writer note "Endings are possibilities": an ending or a "Years later" line never becomes a standing fact, and the bible's Crew win already allows one of the six to take on work. |
+
+**Softer tensions.** O1 stands: pulling one phone's jack quiets one phone for one night and stops nothing. The upper-road ending is a possibility under the new note. P14's loop is not asserted: what runs behind the out-of-order door, and since when, is an open hook. Sam is "they", now a writer note.
+
+**Open hooks added:** the box under Studio Three, Engineering hearing its own goodnight, what runs behind the out-of-order door, and whether the station needs its money.
+
+**Queued for the Rulebook's next revision** (wording only, no mechanics; not edited now):
+
+- Rulebook p. 41 calls specialists "the station's own hands", but they are townspeople.
+- How to Play: "a viewer who missed the goodbye the first time" (the show never said goodbye) and "waiting online" (no social media in the setting).
+- P10: the knee on the stuck frame reads as Jo, and it was the woman who worked the window. P10 also gives the "Which Saturday?" note to two different authors.
+- P09 has two titles ("Before the Transmitter Switches" and "Transmitter Changeover").
+- W23 is filed under Engineering, but its flavor names Booking.
+- P14's chapter text says the loop has run "ever since" 1997; soften to match the open hook.
+
+The bible and Setting Companion PDFs need one rebuild from this version.
