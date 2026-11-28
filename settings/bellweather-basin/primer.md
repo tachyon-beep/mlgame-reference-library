@@ -1,6 +1,6 @@
 # Bellweather Basin: retired primer
 
-**Retired 28 November 2026.** This file was a short digest of the Basin setting. It is no longer kept, because a second copy of the setting drifts from the first, and it had already fallen behind several rulings.
+**Retired 28 November 2026.** This file was a short digest of the Basin setting. It is retired because it had fallen behind several rulings. A new primer or a game companion can be drawn from the bible whenever one is wanted, as ADR-0001 allows.
 
 The one setting bible is `constructed-games/settings/bellweather-basin/setting-bible.md` in the card game's repository (`ml_card_game`, branch `rc2`). It is the only setting manuscript and is edited directly by its owner lane. Read that.
 

@@ -24,7 +24,7 @@ Two things keep that from becoming a burden:
 - **Detail is not invariant.** The lore invariants stay a short list, and they are what a game may never contradict without the setting's owner. Everything else in the bible is true of the world but ordinary: it can be filled in, corrected or adjusted by the steps below at a cost that matches how many games lean on it. A long bible must not mean a long list of things nobody may touch.
 - **Detail obeys the setting's tone.** More detail does not mean more going on. The Basin is four thinning towns, so its detail is mostly of what has shrunk, closed or stopped being asked for.
 
-The bible is one document with one copy. A shorter way in, if one is wanted, is a section of that document or is generated from it. A separately written digest is a second copy and will drift.
+The bible is one document with one copy. Shorter or narrower documents may be drawn from it where they help, such as a primer or a companion for one game. Each names the bible as its parent and is corrected to match it. None of them is a place where a fact is decided.
 
 This does not stop a game carrying setting text. A game takes a part of the setting by definition, and its own book should print the part it uses, in its own words where that serves the game. That duplication is expected. The rule, from ADR-0001, is that duplication is permitted but authority is never in doubt: where a game's book and the bible differ on a fact of the world, the bible is right and the game is corrected.
 
