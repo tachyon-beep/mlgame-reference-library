@@ -144,6 +144,9 @@ Each book has one owning lane, and other lanes send changes to it. They do not e
 2. Whether a setting's lore invariants are printed in its bible. Recommended: keep them all in the bible's source, each marked as public, writers only, deliberately open, or tone, and print only the public ones.
 3. When an engine's reference book, executable checks and formal spec disagree, which one is taken as right once the defect is raised.
 
+4. Who writes down what each engine lets a game configure. Neither the Skirmish book nor the card engine states it in one place.
+5. What the two kinds of book are called. "Engine reference" and "setting reference" have been suggested, alongside the game and the design wiki. This record says "engine", "setting" and "setting bible" until John names them.
+
 **Settled in review (28 November 2026):** an addition to a setting does not need a second game to want it. The test is whether it belongs to the world apart from the difficulty that prompted it.
 
 ## Revision notes

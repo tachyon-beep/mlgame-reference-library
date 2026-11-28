@@ -23,6 +23,10 @@ A setting grows by proposed additions, made against a written list of its lore i
 - **Modular.** Each addition says which parts of the lore it leans on, so a game can take it without dragging in parts it does not use.
 - **Sideless.** It does not assume who the players are or that there are two teams.
 
+Prefer additions that generate situations over additions that only list things. A standing disagreement, a custom, a scarce thing or a deadline keeps producing new evenings without more lore. A catalogue of places and objects is still needed, mostly by games with little story, but it runs out.
+
+A detail that first appeared in a game can stay in the setting only if it is justified as a fact about the world apart from that game. "There are three because the engine needed three" is a game fact. It belongs in that game's chapter unless the world has its own reason.
+
 ### What an addition may never do
 
 - Change or contradict a lore invariant.
@@ -45,6 +49,19 @@ An addition does not need a second game to want it. The test is whether it belon
 7. **The owner decides.** John accepts, declines or redirects each addition. Accepted additions are intent: the setting's lane writes the final wording.
 8. **One lane lands it.** Accepted additions go to the lane that owns the bible. Nobody else edits the bible, and a generated bible is changed through its source.
 9. **Existing games are not reopened.** An accepted addition does not oblige any existing game to use it.
+
+### When a setting is ready to be shared
+
+A setting written for one game is ready to feed others when it passes these tests. They are also the tests an addition should move it toward.
+
+1. **It stands without its central premise in view.** Take the setting's main strangeness out of the immediate scene. Is there still a working world underneath, and would a game set there still plainly belong to this setting?
+2. **It generates situations.** Its people and pressures keep producing new trouble with no further lore.
+3. **It does not need its original protagonists.** Something worth playing happens without them.
+4. **It reads without any game's rules.** Nothing in it needs a rulebook to make sense.
+5. **Its invariants can be listed.** A reviewer who did not write it can say what a game must never contradict.
+6. **It works at more than one scale.** One person's week, a street, a town, the whole valley.
+
+A setting that fails one of these is not rejected. It is grown, by the steps above, toward passing.
 
 ### How big a change is
 
@@ -73,4 +90,5 @@ An addition does not need a second game to want it. The test is whether it belon
 ## Related
 
 - ADR-0001, ADR-0002.
+- The readiness tests were added on 28 November 2026 from an outside review John passed on. Six of its eight criteria were kept, merged, and two dropped as restating the others.
 - First use: the Basin setting-expansion proposal, `../basin-expansion-proposal.md`.
