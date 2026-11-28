@@ -12,7 +12,7 @@ The Lore Guide manuscript is retired. The world now has one source:
 
 This is the game's companion volume (John, 28 November 2026): the game keeps its full setting,
 and there is still only one setting manuscript. To rebuild the PDF, run `tools/bind.py`, then
-`tools/prep.py` and `tools/md2book.py` on its output, then the manual's `build_pdf.mjs`.
+`tools/prep.py` and `tools/md2book.py` on its output, then the manual's `build_pdf.mjs`. `tools/base.json` is the base book file that `md2book.py` takes as its second argument.
 
 Where the bible and the Rulebook differ on a shared fact, the bible is canon and the Rulebook is
 corrected at its next revision. The last Lore Guide manuscript is on `main` and in this branch's history.

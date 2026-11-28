@@ -196,3 +196,7 @@ John's direction: three primary documents. Neutral rules, one setting bible, and
 - **Outside this repository.** The skirmish game's short primer (`basin-bible.md` on the necro branch) is the remaining duplicate and is with its owner to redirect.
 - **Where the chapter prints** (John chose, 28 Nov). The game ships a companion volume assembled at release from the bible plus the card-game chapter (`edition/lore-guide/tools/bind.py`). The Rulebook is untouched, the game keeps its full setting, and there is one setting manuscript. The bible itself stays game-agnostic.
 - **Open with John.** The companion volume's name, now that "Lore Guide" is retired.
+
+### RC2-14 · What a World point is (proof note, 28 Nov)
+
+An outside proof note was right on the fact and its wording was not used. The card-game chapter said every station point "is something that aired", while the same chapter and the Rulebook also give the station points when the friends let part of a job go or run out of time. The sentence now reads: "Each of those points is something that aired, or part of a job the friends had to let go. What aired stays aired, and what was let go stays undone." Companion volume rebuilt (70 pages). The typesetting base file is now kept in `edition/lore-guide/tools/base.json`.
