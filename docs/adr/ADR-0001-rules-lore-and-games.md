@@ -78,7 +78,7 @@ A game is also where weaknesses in its parents become visible. Discoveries trave
 | **Setting discovery:** a missing or unclear fact about the world | Proposed as a setting addition (ADR-0003) |
 | **Design discovery:** a lesson that holds beyond this game | Written into the design wiki |
 
-A game's lane starts from the assumption that its engine will not change, and works as though that were certain. Proposing a change upstream is nonetheless always open, in the way a kernel contributor sends a patch expecting to have to argue for it. The test is whether the proposal is better for every other game that uses those rules. If each of them can be shown that it is, the change goes into the core rules under a new serial. If not, it does not, and the game adapts.
+A game's lane starts from the assumption that its engine will not change, and works as though that were certain. The room a game has is in the reading, and that room is wide. A number the engine tracks does the same thing in every game, but what it stands for is the game's to decide: a count that ends a piece's part in one game as injury can be, in another, how well someone is holding up in front of the neighbors. Proposing a change upstream is nonetheless always open, in the way a kernel contributor sends a patch expecting to have to argue for it. The test is whether the proposal is better for every other game that uses those rules. If each of them can be shown that it is, the change goes into the core rules under a new serial. If not, it does not, and the game adapts.
 
 What an engine lets a game set, as against what is a rule, is stated in the engine's reference book where it needs stating. It is part of the rules and carries their authority. It is not a separate document.
 
