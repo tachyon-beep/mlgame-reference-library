@@ -100,7 +100,7 @@ John's explanations of what he means are intent, not text to print. The lane cap
 
 ### One owner each
 
-Each book has one owning lane, and other lanes send changes to it. They do not edit it. A setting bible has exactly one copy. A generated book is never edited by hand; its source is edited and it is rebuilt.
+Each book has one owning lane, and other lanes send changes to it. They do not edit it. A setting bible has exactly one copy. A game's own book still prints the part of the setting it uses, since a game is a subset of the lore by definition; that is expected and is not a second copy of the bible. A generated book is never edited by hand; its source is edited and it is rebuilt.
 
 ### Checks before anything ships
 

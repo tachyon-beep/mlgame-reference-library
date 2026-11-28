@@ -26,6 +26,8 @@ Two things keep that from becoming a burden:
 
 The bible is one document with one copy. A shorter way in, if one is wanted, is a section of that document or is generated from it. A separately written digest is a second copy and will drift.
 
+This does not stop a game carrying setting text. A game takes a part of the setting by definition, and its own book should print the part it uses, in its own words where that serves the game. That duplication is expected. What a game's book may not be is a second authority: where it and the bible differ on a fact, the bible is right and the game is corrected.
+
 ### What an addition is
 
 - **A new fact about the world**, true for every game, including games that never mention it.
