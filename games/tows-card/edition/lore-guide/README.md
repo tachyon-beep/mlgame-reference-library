@@ -1,7 +1,7 @@
 # The setting book for the card game
 
 The Lore Guide manuscript is retired. The world now has one source:
-`constructed-games/settings/bellweather-basin/setting-bible.md`. Change the world there.
+`settings/bellweather-basin/setting-bible.md`. Change the world there.
 
 - `card-game-chapter.md` joins that setting to the card game: who the two players are, what a
   point means, what the cards stand for. It belongs to the game, and it never creates a rule;

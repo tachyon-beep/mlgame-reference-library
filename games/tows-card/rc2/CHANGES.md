@@ -188,7 +188,7 @@ Lore Guide and setting bible only. No card or rule text changes, and no printed 
 
 John's direction: three primary documents. Neutral rules, one setting bible, and the game that combines them. The setting had several documents doing one job, and this entry reduces them to one. It completes RC2-10, which had drafted the split without adopting it.
 
-- **The source.** `constructed-games/settings/bellweather-basin/setting-bible.md` is now the only setting manuscript and is edited directly.
+- **The source.** `settings/bellweather-basin/setting-bible.md` is now the only setting manuscript and is edited directly.
 - **Retired.** `edition/lore-guide/lore-guide.md` and `rc2/tools/split_lore.py` are removed from rc2. The last Lore Guide manuscript is on `main` and in history. RC1's published Lore Guide is untouched.
 - **Kept, as part of the game.** `edition/lore-guide/card-game-chapter.md`, which joins the setting to the card game and states no fact about the world.
 - **Print.** `Bellweather-Basin-Setting-Bible.pdf` (55 pages) is the setting book. `TOWS-Lore-Guide.pdf` keeps its file name for the pipeline and is now the bible with the card-game chapter bound in (70 pages).
