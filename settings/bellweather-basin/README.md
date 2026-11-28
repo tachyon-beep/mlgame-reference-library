@@ -22,3 +22,5 @@ states a fact about the world that is not in the bible.
 | `proposals/` (on `main`) | Not canon. `basin-expansion-proposal.md` is a live proposal: nothing in it is true of the Basin until John accepts it and it is written into the bible. `basin-bible-notes.md` is historical (the primer's provenance and handoff notes). | No |
 
 `primer.md` and `proposals/` came from necro on `main` (S4); this branch has them once it merges `main`.
+
+`SERIALS.md` is the register of tracked versions. The current lore serial is 0001, and each update is tracked there as a timestamped version of it.

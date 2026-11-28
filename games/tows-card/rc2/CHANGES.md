@@ -212,3 +212,49 @@ Built in the library layout with the master-manual pipeline. The Rulebook is 103
 ### RC2-16 · The Setting Companion (John, 28 Nov)
 
 The game's companion volume is named **TOWS Setting Companion**, replacing the retired "Lore Guide" name. File `TOWS-Setting-Companion.pdf`, folder `edition/setting-companion/`, cover subtitle and PDF title all changed, and the publication index and build scripts follow. "Setting Bible" stays the name of the game-agnostic book. The full set was rebuilt after the rename: Rulebook 103 pages, Setting Companion 70, Setting Bible 55.
+
+### RC2-17 · The Basin in detail: the lore handoff adjudicated (28 Nov)
+
+John made the setting bible's owner the adjudicator of lore changes from other games, with one test: a reasonable change that breaks nothing else is allowed, and once accepted it is canon for every game. The skirmish lane's expansion proposal (about 75 entries) was read against the bible, the card game's programs, endings and card fiction. Accepted entries are written fresh into a new chapter 8 of the setting bible, "The Basin in detail", with a roster of 37 people. The companion's card-game chapter becomes chapter 9. No card or rule text changes.
+
+**Accepted as proposed (own wording):** 1.1, 1.2, 1.4 to 1.8, 2.1 to 2.9, 2.11, 3.1 to 3.7, 4.1 to 4.4, 4.6, 4.8 to 4.10, 5.2 (without its tie-break, which is a rule), 5.3 to 5.6, 5.9, 6.2 to 6.4, 6.6 to 6.8, 6.10 to 6.12, 6.14, 6.16, 7.1 to 7.3, 7.5 to 7.8, 7.10 to 7.12, and the cast. 5.7 and 6.13 are writer notes, not world text.
+
+**Rulings on the entries that touched print:**
+
+| Entry | Ruling |
+|---|---|
+| 1.1 | Bellweather was the township seat (the council met above its hall). Which town is largest now stays open. |
+| 1.3 | Water Board and Winter Line agreement accepted; the Winter Line matches the printed phone line Nadia shares with Bea. Cemetery Board declined. |
+| 1.7, 2.7 | The hall has no staff or regular bookings but opens for an evening by key. The cards already have people waiting and setting out chairs at the old hall. |
+| Counts | Kept as "about": forty poles, eighty chairs, seven marks. Letters are "hundreds". |
+| 2.2 | Accepted. Three key holders don't undo the ending where nobody can say the road was closed: in that ending nobody shuts the gate. |
+| 2.4, 4.1 | The block layout and "circle" (lower case) are setting vocabulary. Heather's bench is behind the TV shop. |
+| 2.8 | Accepted without the clinic line, which now sits under the clinics ruling. |
+| 3.7 | The Wednesday supper is weekly in Bellweather and is not Sam's church kitchen. |
+| 4.7 | Accepted, softened: the man is told that night and can rub his name out. |
+| 5.8 | "Mara's card is the only one anybody knows of." |
+| 6.1 | Settled in one place: the bulletin board crawl fills the time between programs, a card comes up at each join, and the weather loop covers any blank. |
+| 6.5 | The co-op's own board carried no names. Names are on it once Channel 47 reads it, from the habit stage. |
+| 6.9 | Kept the knock and the spare set. Dropped streets turning blue together and anyone counting. |
+| 6.15 | Window and rug kept. Where the small chairs went is left open, because the reunion has a chair for each child. |
+| 7.1 | Order accepted, dates left open. |
+| 7.4 | The capped pumps belong to Garnet Crossing's shop, which a card ending later moves. The claim that its forecourt is the one place a cell phone works is declined: the bible prints the reception at the mast above the fire station. |
+| 7.9 | Changed. The weekly paper still comes out, because a card has a man selling its ads. The street box outside the diner is kept. |
+| Depots | Placed: the county road depot at the foot of the upper road, and Noel's bus depot at Morrow Flat. |
+| Clinics | Placed: the mine's day clinic with the doctor at Morrow Flat, and the night clinic of P22 in Bellweather. |
+
+**Open hooks.** The bible's "Deliberately left open" list is now the open hooks annex John suggested. It gains the four unnamed figures, the colleague in Ines's scene, the room behind the laundromat's fire door, the small chairs, the dates of the decline, what first took up the obligation, and a note that a game may fix an open number for itself but not for the whole Basin.
+
+**Writer notes added:** the laundromat stays small and its people are never witnesses or clues; small private facts never add up to a mystery; left out with care.
+
+Bible 68 pages, Setting Companion 83, Rulebook 103.
+
+### RC2-19 · Invariants formalised (John, 28 Nov)
+
+John's ruling: every setting bible lists its invariants formally, and invariants have no exceptions; anything not listed has room for maneuver. The Basin bible takes the single-list form, in the Reference chapter, so there is one place to check. "What every game keeps" becomes "Invariants: what every game keeps", grouped as the station, the people, and the place and time, and it now states the rule. Added to the list: the station's staff are not people; the Host came first; no desk works against another; its feelings are never told; no off switch; the six by name; Jo never worked for the station; the town is never to blame; four towns and three sites; 1997. Chapter 8 is deliberately not on the list: it is detail, true but with room in it.
+
+### RC2-20 · Lore serial 0001 (John, 28 Nov)
+
+John's ruling on authority: each game book carries an engine serial and a lore serial tying it to the exact parent books, and is authoritative only for that pairing. The Basin setting bible now has a register, `settings/bellweather-basin/SERIALS.md`, and serial 0001 is issued for the bible as it stood after RC2-19. TOWS RC2 is paired with lore 0001 and card engine rules 0001. Not yet done: printing both serials in the front matter of the Rulebook and the Setting Companion, which waits for the engine rules branch to merge so the two can be stated together.
+
+Follow-up the same evening (John): serials are formal releases and are never cut automatically. Updates are tracked as timestamped versions, `0001.<UTC time>`. The register now lists versions of serial 0001, starting with 0001.20261128T1120Z.

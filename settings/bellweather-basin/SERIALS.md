@@ -1,0 +1,29 @@
+# Bellweather Basin setting bible: serial register
+
+A serial is a formal release of the [setting bible](setting-bible.md). Serials are cut on purpose, never automatically. Between releases, each update to the bible is tracked as a timestamped version of the current serial, written `0001.<UTC time>`.
+
+A game book names the lore version and the engine version it was built from, and it is authoritative only for that pairing. A game book is never authoritative by itself.
+
+## Serials
+
+| Serial | Released | What it is |
+|---|---|---|
+| 0001 | 28 November 2026 | The consolidated bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
+
+## Versions of serial 0001
+
+| Version | Commit on `rc2` | SHA-256 of `setting-bible.md` | What changed |
+|---|---|---|---|
+| 0001.20261128T1120Z | bb5aca3 | `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef` | First tracked version |
+
+Add a row for each pushed update to the bible: the UTC time of the commit, its short hash, the file's hash and one line on what changed.
+
+## Games built on this setting
+
+| Game | Lore version | Engine serial |
+|---|---|---|
+| The One Who Stayed card game (RC2) | 0001.20261128T1120Z | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
+
+## Cutting a new serial
+
+A new serial (0002, and so on) is a decision, taken when the setting is formally released again. A game stays on the version it was built from until it has been read against a later one.

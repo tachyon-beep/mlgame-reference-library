@@ -1,7 +1,7 @@
 # TOWS Setting Companion
 
 The Setting Companion is the volume read beside the Comprehensive Rulebook. It is the Bellweather
-Basin setting bible in full, with the card-game chapter bound in as chapter 8. It replaced the
+Basin setting bible in full, with the card-game chapter bound in as chapter 9. It replaced the
 Lore Guide on 28 November 2026.
 
 The world has one source: `settings/bellweather-basin/setting-bible.md`. Change the world there.
