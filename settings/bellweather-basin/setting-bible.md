@@ -779,7 +779,7 @@ These are open hooks: things left unnamed or unanswered on purpose. They are not
 
 The station's own bills are a different matter, and they are always paid. The transmitter needs power, so the power account is never behind. This is work the desks can do from inside the building, through their own equipment: a figure is entered, a balance is there that was not there yesterday, and a payment goes out from the old payroll computer in the back office on the nights its modem connects. Nobody in the Basin has ever been sent a bill for the mast. Sponsors are another face of Booking.
 
-**The pledge drive.** The pledge board belongs to the Ledger at Alder Landing. The slot it goes out in belongs to Booking, which wants a total by the drive's sign-off.
+**The pledge drive.** The pledge board belongs to the Ledger at Alder Landing, because a pledge is something owed and the Ledger is where what is owed gets written down. Booking keeps a different sheet: who is taking part and who turned up. On a drive night both are at work. The Ledger has the board, and Booking has the slot, the people in it and a head count by sign-off.
 
 **Recordings.** Every recording starts with somebody on the leader reading out the take number. On some of the older tapes you can hear a person say which socket they plugged into before they give the date. Heather labels every lead at both ends, so years later somebody under the desk can still tell which machine made a copy.
 
