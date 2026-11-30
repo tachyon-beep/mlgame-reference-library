@@ -128,9 +128,9 @@
       h('div', { className: 'cover__art', id: 'plate-01' }, h('img', { src: p.file, alt: p.title })),
       h('div', { className: 'cover__text' },
         h('div', { className: 'cover__slug slug' }, 'Channel 47 / After midnight'),
-        h(T.Wordmark, { size: 76, layout: 'stack', tone: 'glow', as: 'h1' }),
+        m.world_cover ? h('h1', { className: 'cover__world' }, m.title) : h(T.Wordmark, { size: 76, layout: 'stack', tone: 'glow', as: 'h1' }),
         h('div', { className: 'cover__sub heading' }, m.subtitle),
-        h('div', { className: 'cover__basin slug' }, 'Bellweather Basin'),
+        m.world_cover ? null : h('div', { className: 'cover__basin slug' }, 'Bellweather Basin'),
         h('div', { className: 'cover__quote' }, h(T.HostLine, { attribution: 'The invitation' }, '“Hello, Mara. We left the kitchen light on for you. You don’t have to tell us where you’ve been.”')),
         h('div', { className: 'cover__foot slug' }, m.date + ' / ' + m.rev)));
   }

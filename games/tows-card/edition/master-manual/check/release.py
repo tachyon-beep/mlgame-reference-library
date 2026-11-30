@@ -77,7 +77,8 @@ def main():
     for p in PUBLIC.iterdir():
         # An earlier revision of a book in the set moves aside when a new one is published.
         revision = re.search(r"-(r\d+)[.-]", p.name)
-        if p.is_file() and p.name.startswith("TOWS-") and revision and revision[1] != publish.kit.REVISION:
+        retired_rulebook = p.name.startswith("TOWS-") and revision and revision[1] != publish.kit.REVISION
+        if p.is_file() and (retired_rulebook or p.name == "TOWS-Setting-Companion.pdf"):
             OLD.mkdir(exist_ok=True)
             p.replace(OLD / p.name)
     with TemporaryDirectory(dir=PUBLIC) as temp:

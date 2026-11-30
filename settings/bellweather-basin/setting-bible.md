@@ -1,12 +1,14 @@
-# Bellweather Basin — Setting Bible
+# Bellweather Basin: World Guide
 
-**This book is the setting and nothing else: the history, the station, the people, the towns and the tone.** It has no rules in it and belongs to no one game. It does not assume cards, a board, turns or two opponents. What it describes are situations and outcomes that can happen in this world, and a game of any kind takes them as true and adds a chapter of its own. It sets out to describe the Basin as fully as is practical, well past what any one game uses, so that when a game needs a street, a name or an ordinary Tuesday, it is already here.
+The World Guide is the shared setting reference for every story and game set in Bellweather Basin.
 
 ## Start here: the world on one page
 
 **The One Who Stayed is the story of a small-town TV station that has started helping people a little too well, and of six old friends who go back to it.**
 
 > “Hello, Mara. We left the kitchen light on for you. You don't have to tell us where you've been.”
+
+**About this guide.** This is the shared history of Bellweather Basin, its people, its four towns and the station below the dam. For the Crew, the World and the programs on the cards, read *The One Who Stayed: Card Game Setting Guide*.
 
 **The setting.** Bellweather Basin is a river valley with four small towns: Bellweather, Garnet Crossing, Alder Landing and Morrow Flat. It runs on night shifts, school runs, shared rides, a fire-station phone tree and favors between neighbors. No town is big enough to do everything for itself, so people lean on each other.
 

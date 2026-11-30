@@ -10,10 +10,10 @@ The project designs original asymmetric games that people can download, print an
 |---|---|
 | [engines/card/](engines/card/README.md) | Card engine: the neutral base-Netrunner v26.03 reference in English and TLA+, and the shared engine terms |
 | [engines/skirmish/](engines/README.md) | Skirmish engine: the underhive policy arena, its rules, books and ML experiments |
-| `settings/bellweather-basin/` | Bellweather Basin, the setting of *The One Who Stayed* (its bible arrives with the rc2 branch) |
+| [Bellweather Basin: World Guide](settings/bellweather-basin/Bellweather-Basin-World-Guide.pdf) | The shared world for every game and story in the Basin |
 | [settings/hromada-1/](settings/hromada-1/setting-bible.md) | Громада-1: The Inquiry |
 | `settings/sentence-first/` | Sentence First (Alice), paused; no setting text yet |
-| [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: editions, playtest, cards, web table and print kits |
+| [games/tows-card/](games/tows-card/README.md) | [Card Game Setting Guide](games/tows-card/print-and-play/TOWS-Card-Game-Setting-Guide.pdf), rules, playtest materials and print kits for *The One Who Stayed* |
 | [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
 | `games/sentence-first-card/` | Sentence First on the card engine, paused (drafts on the `card/alice-sentence-first` branch) |
 | [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, reviews, templates |

@@ -1,6 +1,10 @@
-# The One Who Stayed — the card game chapter
+# The One Who Stayed: Card Game Setting Guide
 
-**This chapter joins the Bellweather Basin setting to the card game.** The setting bible is true in every game and has no rules in it. Everything here is about how the card game shows it: who the two players are, what a point means, what the cards stand for, and how an evening at the table reads as a story. The Comprehensive Rulebook is the authority on how to play.
+## Start here
+
+In *The One Who Stayed*, one player takes the evening shift with six old friends. The other runs Channel 47. Both want the broadcast to go well. They can disagree about whether to leave the camera on for the last five seconds.
+
+This guide follows one night at the table from the people who take the desks to the programs that go out over the air. Read *Bellweather Basin: World Guide* for the shared history of the station and its towns, including what the station could become beyond the span of a game. For setup, legal moves and scoring decisions, use the *Comprehensive Rulebook*.
 
 ## What the setting becomes at the table
 
@@ -8,9 +12,9 @@
 
 **What a point is.** Each World point is the town saying, “Put 47 on. Let's have more of this.” Each Crew point is the town saying, “That's more like how it used to be.” Each World point is also more of the community becoming like the woman at the TV shop, which is why even a kind airing counts.
 
-**The station's stages, counted.** The bible names the stages of the station's climb. The card game counts them with the World's score, and the game covers the first arc only.
+**The station's stages, counted.** The World Guide names the stages of the station's climb. The card game counts them with the World's score, and the game covers the first arc only.
 
-| Stage in the bible | World points | When someone tells the Host no |
+| Stage in the World Guide | World points | When someone tells the Host no |
 | --- | --- | --- |
 | The return | Before play | |
 | A novelty | 0 to 3 | It accepts graciously |
@@ -19,9 +23,9 @@
 | Indispensable | 10 (a World win, the end of the game) | It no longer needs a yes |
 | The second arc | 11 to 20 (backdrop, never played) | It doesn't ask |
 
-The game stops at 10 because what comes after would be a different game. The codas read after a World win in the Comprehensive Rulebook are the first night of it. In the bible's local-desk notes, "early on", "in the middle" and "near the top" are low, middle and high World scores.
+The game stops at 10 because what comes after would be a different game. The codas read after a World win in the Comprehensive Rulebook are the first night of it. In the World Guide’s local-desk notes, "early on", "in the middle" and "near the top" are low, middle and high World scores.
 
-**How each side wins.** The Crew wins by reaching 10 first. In the bible's words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
+**How each side wins.** The Crew wins by reaching 10 first. In the World Guide’s words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
 
 **Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
 
@@ -42,22 +46,22 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 **Which towns have cards.** The cards in this edition stay centered on Bellweather. Each of the other three towns is held for a later set of its own, with its local desk as that set's World fixture and its people as the cast.
 
-## Reading the final score
+### Reading the final score
 
 **A Crew win is rarely a clean sweep, and the station's points don't vanish when the game ends.** Each of those points is something that aired, or part of a job the friends had to let go. What aired stays aired, and what was let go stays undone. The shop window still gets copied out, the people who learned to call the booth still call it, and none of that lapses because the friends finished ahead. The station has also had the six of them in its building most nights, and it remembers what it hears.
 
-## Points are not verdicts
+### Points are not verdicts
 
 Scores measure which player reached their game goals. They are not judgments on who was right. A resident's answer always belongs to the resident, whoever wins.
 
-## How the score works, in plain terms
+### How the score works, in plain terms
 
 - Both players keep score after every Night.
 - The **station** scores when a program stays on the schedule long enough to finish, and when the friends have to let part of a job go.
 - The **friends** score when they finish a job. Finishing without giving anything up is a **Secure**. Finishing after giving up part of the job is a **Salvage**. Two Salvages can score the same and leave very different mornings.
 - The match ends when either player has at least 10 points after a Night, or after the tenth Night. The higher score wins. Equal scores draw.
 
-The setting bible follows one future in which the station has the town, and imagines how far it could go.
+The World Guide follows one future in which the station has the town, and imagines how far it could go.
 
 ## How a program plays out
 
@@ -122,7 +126,7 @@ But the recording queued for the close has the Host thanking Mara for watching �
 
 ### Where the seams show
 
-Most programs look like ordinary local TV. A few are where the station's origin shows through, and each one touches a 1997 loss from "The Host and its desks" in the setting bible. They give a table something to say when one of these cards comes up.
+Most programs look like ordinary local TV. A few are where the station's origin shows through, and each one touches a 1997 loss from "The Host and its desks" in the World Guide. They give a table something to say when one of these cards comes up.
 
 **P11 The Box Under Studio Three (the Call-In Line, card faction Night Shift, minor).** The box under Studio Three was left in the building when it closed early. The barrier the night shift put up is the handover the old shift never gave. Nobody knows what is in the box. Whether it holds the desk tray Mara's letter sat in is deliberately left open.
 
@@ -166,7 +170,7 @@ Most programs look like ordinary local TV. A few are where the station's origin 
 | Katie Pascoe and the farewell | P10 The Farewell Jo Never Filmed |
 | Arthur's repeats | P19 The Repeat |
 
-## Tone calibration
+### Tone calibration
 
 **Use these ladders to check whether a piece of fiction weighs what its power or score says it should.** A mechanical scan catches endings that are logically impossible; it cannot catch a minor program that is emotionally crushing, or a major one that barely stings. These scales are for writers, not for play.
 
@@ -202,7 +206,7 @@ Not every airing should be dark. Many should be benign or arguably good for some
 | 10 | Indispensable | Nobody waits to be asked. “Where do you need me first?” |
 | 11 to 20 (backdrop) | Something that no longer has to ask | Lucky coincidences no one arranged, ending at 20 in a town arranged around the common good, whatever it costs any one person |
 
-## How program endings carry weight
+### How program endings carry weight
 
 The printed airings are deliberately small: each describes that evening or the next morning. The weight arrives after the final score, in *Years later*: one line for each program that aired, read in the order they aired, each jumping a year or more ahead. Most of them are mundane and institutional, and a few are dark. As a rule of thumb for writers, a line's reach grows with the program's weight, from one household to an institution to the whole town, but that is guidance, not a formula: P05 is worth nothing on the score and still carries one of the hardest codas. Three programs (P03, P05 and P15) also have an opt-in coda. A World win adds one short glimpse of what comes after 10; a Crew win ends on the Handover.
 
@@ -218,7 +222,7 @@ The printed airings are deliberately small: each describes that evening or the n
 | P15 The Night Bus, P18 The Witness Tape | Minors that landed like majors | Both now carry 2 World points, so their weight fits |
 | P12 The Frequency Window, P28 The Reunion Arrives | Majors that end warm | P12 stays light. P28 stays warm on the surface |
 
-## The opening: Before the Schedule
+### The opening: Before the Schedule
 
 **The idea.** The opening programs are "we don't know what is happening" programs. As they resolve, the ordinary deck replaces them, and the ordinary deck is where things start to go wrong. The station's midnight sign-on becomes the game's first scene, and players live through the premise before anyone explains it.
 
@@ -234,7 +238,7 @@ The printed airings are deliberately small: each describes that evening or the n
 | O2 · Opener · F2 · Booking | **The Listings in the Window.** The woman who owns the TV shop in Bellweather keeps getting calls from the floor manager at Channel 47, which closed in 1997. The caller is polite and brief: here are this week's listings, and could she put them in her window. She has, twice. She would like to know who she is doing a favor for. | The crew bring her a week of listings they wrote themselves, with a name and a number at the bottom. She puts those up. She still picks up when the station calls. She just checks with the crew first. | She puts up the crew's listings for the weeknights and the caller's for Friday. A neighbor asks which one is right, and she isn't sure. | She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check. |
 | O3 · Opener · F1 · the Archive | **The Room with the Light On.** The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Heather wants to know who opened it and who is paying for the power. The club just wants a table. | Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper. | The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names. | The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is. |
 
-## Desks, card factions and World fixtures
+### Desks, card factions and World fixtures
 
 The cards print eight factions, F1 to F8, because faction matters in play: Home and other card effects check it. Each belongs to one desk: F1 Archive and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7 to the Host. A program card prints its desk with its faction number. The World player's Fixtures are further faces of the same desks. The Host has one card of its own, X01, and appears in W34; otherwise it is the story's voice.
 

@@ -1,4 +1,4 @@
-# Bellweather Basin setting bible: serial register
+# Bellweather Basin World Guide · serial register
 
 A serial is a formal release of the [setting bible](setting-bible.md). Serials are cut on purpose, never automatically. Between releases, each update to the bible is tracked as a timestamped version of the current serial, written `0001.<UTC time>`.
 
@@ -9,19 +9,22 @@ A game book names the lore version and the engine version it was built from, and
 | Serial | Released | What it is |
 |---|---|---|
 | 0001 | 28 November 2026, cut by John. It is version 0001.20261128T1154Z: commit d040230 on `rc2`, SHA-256 `e3bd741f4221b4c26c6a44df3c7c20e1a50008ce3d897acf05a287e0936f9225` | The first official Bellweather Basin setting bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
-| 0002 | 1 December 2026 | Revised illustrated Setting Bible and Setting Companion, both built from the same setting manuscript |
+| 0002 | 1 December 2026 | Revised shared lore, now published as the World Guide and the subordinate Card Game Setting Guide |
 
 ## Changes in serial 0002
 
-Page references below apply to both serial 0002 PDFs.
+Page references in the four editorial entries below refer to the first serial 0002 printings, saved in commit `f4fca80`.
 
 - **Mara and Jo’s letter (pp. 3–4, 8–10, 14–15).** The opening now tells the reader that Mara grew up believing Jo read her letter and chose silence. The station took up a promise Mara asked for. Jo never received the request.
 - **Mara’s shift (p. 27).** Mara still lives in Bellweather and opens the bakery in Alder Landing at five. Bellweather’s bakery and its bread round have closed.
 - **Sam and Travis (pp. 27–29).** Sam wants to get a hot supper to someone who once fed them. Travis wants to honor her request for privacy. Their kitchen scene leaves the telephone between them.
 - **The night driver (pp. 45–46).** The scene ends with the announcer writing another call from the van onto tomorrow’s sheet. The next scene opens on the empty shop window. The stages of the station’s growth remain in the reference tables.
 
-Manuscript SHA-256 for this release is `b44909ba2f674ddaa21f43f8dd6f80ac8de70ef67b84ace75850d9656b3179d4`. The [Setting Bible](Bellweather-Basin-Setting-Bible.pdf) and [Setting Companion](../../games/tows-card/edition/setting-companion/TOWS-Setting-Companion.pdf) carry serial 0002 on their covers and running folios.
+Manuscript SHA-256 for the first printing was `b44909ba2f674ddaa21f43f8dd6f80ac8de70ef67b84ace75850d9656b3179d4`.
 
+### Documentation hierarchy · 1 December 2026
+
+The former Setting Bible is now [Bellweather Basin: World Guide](Bellweather-Basin-World-Guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/edition/setting-companion/TOWS-Card-Game-Setting-Guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
 
 ## Versions of serial 0001
 

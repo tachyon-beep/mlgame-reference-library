@@ -1,20 +1,9 @@
-# TOWS Setting Companion
+# The One Who Stayed: Card Game Setting Guide
 
-The Setting Companion is the volume read beside the Comprehensive Rulebook. It is the Bellweather
-Basin setting bible in full, with the card-game chapter bound in as chapter 9. It replaced the
-Lore Guide on 28 November 2026. The current illustrated edition is serial 0002, dated 1 December 2026. Its [change log](../../../../settings/bellweather-basin/SERIALS.md#changes-in-serial-0002) is shared with the Setting Bible.
+The [Card Game Setting Guide](TOWS-Card-Game-Setting-Guide.pdf) is for players and writers working on *The One Who Stayed*. It introduces the Basin and the six friends, then follows the Crew and World through broadcasts, scores and endings. Its parent is the [Bellweather Basin: World Guide](../../../../settings/bellweather-basin/Bellweather-Basin-World-Guide.pdf), the authority for setting facts across games. The [Comprehensive Rulebook](../../print-and-play/TOWS-Comprehensive-Rulebook-RC2.pdf) governs how to play.
 
-The world has one source: `settings/bellweather-basin/setting-bible.md`. Change the world there.
+## Keeping the books in step
 
-- `card-game-chapter.md` joins that setting to the card game: who the two players are, what a
-  point means, what the cards stand for. It belongs to the game, and it never creates a rule;
-  the Comprehensive Rulebook is authoritative for how to play.
-- `TOWS-Setting-Companion.pdf` is the illustrated edition, typeset with the manual's design
-  system. `edition/publish.py` copies it into the kit folder as is.
+Change shared lore in the [World Guide manuscript](../../../../settings/bellweather-basin/setting-bible.md). Change the interpretation of cards and outcomes in the [card game manuscript](card-game-chapter.md). The binder takes the premise, crew and credits directly from the world manuscript each time it builds the game guide.
 
-To rebuild the PDF, run `tools/bind.py`, then `tools/prep.py` and `tools/md2book.py` on its
-output, then the manual's `build_pdf.mjs`. `tools/base.json` is the base book file that
-`md2book.py` takes as its second argument. To build the standalone bible, run the same pipeline on the setting manuscript, skip the binding step, and pass `"Setting Bible"` as the fourth argument to `md2book.py`.
-
-Where the bible and the Rulebook differ on a shared fact, the bible is canon and the Rulebook is
-corrected at its next revision.
+For the game guide, run `tools/bind.py OUT.md`, then `tools/prep.py OUT.md PREPARED.md`. Run `tools/md2book.py PREPARED.md tools/base.json BOOK.json` and render the resulting book with the master manual’s `build_pdf.mjs`. For the World Guide, give the world manuscript directly to the preparation step and pass `"World Guide"` as the fourth argument to `md2book.py`. Both editions carry lore serial 0002. [Shared change log](../../../../settings/bellweather-basin/SERIALS.md#changes-in-serial-0002)
