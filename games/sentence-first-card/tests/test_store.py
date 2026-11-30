@@ -4,6 +4,7 @@ import concurrent.futures
 import contextlib
 import io
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,6 +43,18 @@ class StoreTest(unittest.TestCase):
             export.archive(self.db, 3, self.mid, "public")
         with self.assertRaises(store.Failure):
             export.archive(self.db, 1, self.mid, "analysis")
+
+    def test_failed_session_write_rolls_back_registration(self):
+        self.db.execute("""CREATE TEMP TRIGGER unavailable BEFORE INSERT ON sessions
+                           BEGIN SELECT RAISE(ABORT, 'storage unavailable'); END""")
+        with self.assertRaises(sqlite3.IntegrityError):
+            store.authenticate(self.db, "returning-player", "study-password", True)
+        self.assertIsNone(self.db.execute(
+            "SELECT id FROM accounts WHERE username='returning-player'"
+        ).fetchone())
+        self.db.execute("DROP TRIGGER unavailable")
+        token = store.authenticate(self.db, "returning-player", "study-password", True)
+        self.assertEqual(store.user(self.db, token)["username"], "returning-player")
 
     def test_duplicate_stale_and_restart(self):
         c = store.view(self.db, 2, self.mid)["choices"][0]["id"]
@@ -157,6 +170,59 @@ class StoreTest(unittest.TestCase):
         for scope in ("public", "seat", "analysis"):
             with self.assertRaises(store.Failure):
                 export.archive(self.db, 1, self.mid, scope)
+
+    def test_interrupted_note_acknowledgement_and_seat_privacy(self):
+        with self.assertRaises(store.Failure) as wrong_seat:
+            store.submit(self.db, 2, self.mid, "old-window", 1, "wake_up", "alice")
+        self.assertEqual(wrong_seat.exception.status, 403)
+        with self.assertRaises(store.Failure):
+            store.record_note(self.db, 2, self.mid, "From another seat", 1, "tablet-note", "alice")
+        store.record_note(self.db, 1, self.mid, "Before the reveal", 1, "tablet-note")
+        store.submit(self.db, 2, self.mid, "placed-0001", 1, "place/O1")
+        with contextlib.closing(store.connect(self.path)) as resumed:
+            store.record_note(resumed, 1, self.mid, "Before the reveal", 1, "tablet-note")
+            for text, rev in (("Other reading", 1), ("Before the reveal", 2)):
+                with self.assertRaises(store.Failure):
+                    store.record_note(resumed, 1, self.mid, text, rev, "tablet-note")
+            notes = store.view(resumed, 1, self.mid)["my_notes"]
+            self.assertEqual([(n["message"], n["revision"]) for n in notes], [("Before the reveal", 1)])
+            self.assertEqual(store.view(resumed, 2, self.mid)["my_notes"], [])
+
+    def test_replay_checks_study_files_and_old_export(self):
+        store.submit(self.db, 1, self.mid, "early-0001", 1, "wake_up")
+        with ZipFile(io.BytesIO(export.archive(self.db, 1, self.mid, "analysis"))) as archive:
+            original = {name: archive.read(name) for name in archive.namelist()}
+
+        def packed(files):
+            stream = io.BytesIO()
+            with ZipFile(stream, "w") as archive:
+                for name, data in files.items():
+                    archive.writestr(name, data)
+            stream.seek(0)
+            return stream
+
+        trace = json.loads(original["replay.json"])
+        trace["commands"][0]["phase"] = "ended"
+        events = [json.loads(line) for line in original["events.jsonl"].splitlines()]
+        events[-1]["seq"] += 1
+        for name, changed in (
+            ("position.json", "{}"),
+            ("events.jsonl", export.lines(events)),
+            ("replay.json", json.dumps(trace)),
+            ("cooperation.csv", ""),
+            ("visit-baselines.csv", ""),
+            ("decisions.csv", ""),
+            ("chapters.csv", ""),
+        ):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                replay.verify(packed(original | {name: changed}))
+        manifest = json.loads(original["manifest.json"])
+        manifest["schema"] = "sentence-first.study.1"
+        del original["visit-baselines.csv"]
+        self.assertEqual(
+            replay.verify(packed(original | {"manifest.json": json.dumps(manifest)}))["winner"],
+            "wonderland",
+        )
 
 
 if __name__ == "__main__":

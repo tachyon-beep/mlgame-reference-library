@@ -62,10 +62,11 @@ class Browser:
                     raise RuntimeError(f"{method}: {reply['error']}")
                 return reply["result"]
 
-    def page(self, origin, downloads):
-        context = self.call("Target.createBrowserContext", {"disposeOnDetach": True})[
-            "browserContextId"
-        ]
+    def page(self, origin, downloads, context=None, interrupt_startup=False):
+        if context is None:
+            context = self.call(
+                "Target.createBrowserContext", {"disposeOnDetach": True}
+            )["browserContextId"]
         self.call(
             "Browser.setDownloadBehavior",
             {
@@ -81,11 +82,36 @@ class Browser:
             "Target.attachToTarget", {"targetId": target["targetId"], "flatten": True}
         )["sessionId"]
         tab = Tab(self, session, downloads)
+        tab.context = context
+        tab.target = target["targetId"]
         tab.call("Runtime.enable")
         tab.call("Page.enable")
+        if interrupt_startup:
+            init = tab.call(
+                "Page.addScriptToEvaluateOnNewDocument",
+                {
+                    "source": """
+                const originalFetch=window.fetch;
+                window.fetch=async (url,...options)=>{
+                  if (url==='/api/catalog') {
+                    window.fetch=originalFetch;
+                    throw new TypeError('Test interrupted the first catalog request');
+                  }
+                  return originalFetch(url,...options);
+                };
+            """
+                },
+            )
         tab.call("Page.navigate", {"url": origin})
+        if interrupt_startup:
+            tab.wait("document.querySelector('#message button')")
+            tab.call(
+                "Page.removeScriptToEvaluateOnNewDocument",
+                {"identifier": init["identifier"]},
+            )
+            tab.js("byId('message').querySelector('button').click()")
         tab.wait(
-            "document.readyState==='complete' && typeof table!=='undefined' && byId('cover-art').naturalWidth>0"
+            "document.readyState==='complete' && typeof table!=='undefined' && table.ready && byId('cover-art').naturalWidth>0"
         )
         return tab
 
@@ -194,7 +220,7 @@ class Tab:
         self.call("Page.reload")
         self.wait(f"typeof table!=='undefined' && table.game?.revision==={revision}")
 
-    def choose(self, option, revision):
+    def click_choice(self, option):
         find = (
             "Array.from(byId('decision').querySelectorAll('button[data-focus]')).find("
             + "b=>b.dataset.focus==="
@@ -216,11 +242,57 @@ class Tab:
             """)
         else:
             raise AssertionError(f"Legal decision {option} has no visible control")
+
+    def choose(self, option, revision):
+        self.click_choice(option)
         self.wait(
             f"table.game.revision>{revision} || (!table.busy && byId('message').textContent)"
         )
         if self.js("table.game.revision") <= revision:
             raise AssertionError(self.js("byId('message').textContent"))
+
+    def lose_next_receipt(self, endpoint):
+        self.js(
+            """(() => {
+              const original=window.fetch;
+              window.fetch=async (url,options) => {
+                const response=await original(url,options);
+                if (url.endsWith(%s) && options.method==='POST' && response.ok) {
+                  window.fetch=original;
+                  throw new TypeError('Test dropped the response after server acceptance');
+                }
+                return response;
+              };
+            })()"""
+            % json.dumps("/" + endpoint)
+        )
+
+    def concurrent_move(self, option, revision):
+        """A second signed-in tab wins the race while this tab's POST is still in flight."""
+        other = self.browser.page(
+            self.js("location.href"), self.downloads, self.context
+        )
+        try:
+            other.wait(f"table.game?.revision==={revision}")
+            self.js("""(() => {
+                const original=window.fetch;
+                window.fetch=async (url,options) => {
+                  if (url.endsWith('/commands')) {
+                    window.fetch=original;
+                    await new Promise(resolve=>{window.releaseMove=resolve;});
+                  }
+                  return original(url,options);
+                };
+            })()""")
+            self.click_choice(option)
+            self.wait("typeof window.releaseMove==='function'")
+            other.choose(option, revision)
+            self.js("window.releaseMove()")
+            self.wait(
+                f"!table.busy && !table.pending && table.game.revision==={revision + 1} && byId('message').textContent.includes('moved on')"
+            )
+        finally:
+            self.browser.call("Target.closeTarget", {"targetId": other.target})
 
     def download(self, scope):
         self.js(
@@ -279,6 +351,8 @@ def play(tabs, match_id):
     rejoined = False
     trim_reloaded = False
     retort_reloaded = False
+    lost_choice = False
+    raced_choice = False
     for decisions in range(451):
         for tab in tabs.values():
             tab.js("refresh()")
@@ -311,13 +385,34 @@ def play(tabs, match_id):
                 tab.saved_table(match_id)
                 tab.wait(f"table.game?.revision==={revision}")
                 rejoined = True
-            tab.choose(action_for(game, options), revision)
+            option = action_for(game, options)
+            if not lost_choice:
+                tab.lose_next_receipt("commands")
+                tab.click_choice(option)
+                tab.wait(
+                    "!table.busy && table.pending && byId('decision').textContent.includes('Retry same choice')"
+                )
+                first = tab.js("table.pending")
+                tab.reload_at(revision + 1)
+                assert tab.js("table.pending") == first
+                tab.js("byId('decision').querySelector('button').click()")
+                tab.wait("!table.busy && !table.pending")
+                assert tab.js("table.game.revision") == revision + 1
+                lost_choice = True
+                check_note_recovery(tabs, revision, revision + 1)
+            elif not raced_choice:
+                tab.concurrent_move(option, revision)
+                raced_choice = True
+            else:
+                tab.choose(option, revision)
             break
         else:
             raise AssertionError("An active table has no actor with a decision")
     else:
         raise AssertionError("Match exceeded the smoke test decision bound")
-    assert rejoined and trim_reloaded and retort_reloaded, (
+    assert (
+        rejoined and trim_reloaded and retort_reloaded and lost_choice and raced_choice
+    ), (
         rejoined,
         trim_reloaded,
         retort_reloaded,
@@ -325,7 +420,40 @@ def play(tabs, match_id):
     return decisions, phases
 
 
-def verify_archives(archives):
+def check_note_recovery(tabs, before, after):
+    alice = tabs["alice"]
+    alice.js("refresh(true)")
+    alice.js("document.querySelector('[data-tab=record]').click()")
+    assert alice.js("byId('study-response').value") == "Smoke test prediction"
+    assert alice.js("table.notes.study.revision") == before
+    assert alice.js(
+        "byId('study-response').form.querySelector('[type=submit]').disabled"
+    )
+    alice.js(
+        "Array.from(byId('study-response').form.querySelectorAll('button')).find(b=>b.textContent==='Use the current position').click()"
+    )
+    assert alice.js("table.notes.study.revision") == after
+    alice.lose_next_receipt("notes")
+    alice.js("byId('study-response').form.requestSubmit()")
+    alice.wait(
+        "!table.savingNotes.size && byId('study-response').form.textContent.includes('Retry same note')"
+    )
+    saved = alice.js("table.notes.study")
+    alice.reload_at(after)
+    alice.js("document.querySelector('[data-tab=record]').click()")
+    assert alice.js("table.notes.study") == saved
+    alice.js("byId('study-response').form.requestSubmit()")
+    alice.wait("!table.notes.study && table.game.my_notes?.length===1")
+    recorded = alice.js("table.game.my_notes[0]")
+    assert (recorded["message"], recorded["revision"]) == (
+        "Smoke test prediction",
+        after,
+    )
+    tabs["wonderland"].js("refresh(true)")
+    assert tabs["wonderland"].js("table.game.my_notes") == []
+
+
+def verify_archives(archives, prediction_revision, closing_answer):
     expected = {audience: [] for audience in ("public", "alice", "wonderland")}
 
     def observe(revision, state):
@@ -340,6 +468,14 @@ def verify_archives(archives):
     result = replay.verify(archives["alice"]["analysis"], observation=observe)
     assert replay.verify(archives["wonderland"]["analysis"]) == result
     for seat, exports in archives.items():
+        with ZipFile(exports["analysis"]) as archive:
+            notes = [
+                json.loads(line) for line in archive.read("notes.jsonl").splitlines()
+            ]
+            assert [(n["role"], n["revision"], n["message"]) for n in notes] == [
+                ("alice", prediction_revision, "Smoke test prediction"),
+                ("wonderland", result["revisions"], closing_answer),
+            ]
         for scope in ("public", "seat"):
             with ZipFile(exports[scope]) as archive:
                 assert "replay.json" not in archive.namelist()
@@ -362,11 +498,17 @@ def verify_archives(archives):
                     archive.namelist()
                 )
                 if scope == "seat":
+                    own_notes = [
+                        json.loads(line)
+                        for line in archive.read("notes.jsonl").splitlines()
+                    ]
+                    assert own_notes == [n for n in notes if n["role"] == seat]
                     mine = csv.DictReader(
                         io.StringIO(archive.read("my-decisions.csv").decode())
                     )
                     assert all(row["role"] == seat for row in mine)
                 else:
+                    assert "notes.jsonl" not in archive.namelist()
                     assert "my-decisions.csv" not in archive.namelist()
                     assert all(
                         "hand" not in row["state"]
@@ -383,7 +525,7 @@ def smoke(browser, origin, directory):
     for role in ("alice", "wonderland"):
         downloads = directory / role
         downloads.mkdir()
-        tabs[role] = browser.page(origin, downloads)
+        tabs[role] = browser.page(origin, downloads, interrupt_startup=role == "alice")
         tabs[role].credentials(f"{tag}_{role}", password, True)
     alice, wonderland = tabs["alice"], tabs["wonderland"]
     alice.js(
@@ -416,7 +558,37 @@ def smoke(browser, origin, directory):
     )
     assert alice.js("document.activeElement.id==='notebook-page'")
     alice.call("Emulation.clearDeviceMetricsOverride")
+    prediction_revision = alice.js("table.game.revision") + 1
+    alice.js("document.querySelector('.skip').click()")
+    assert alice.js(
+        "document.activeElement.id==='main' && location.hash.startsWith('#game=')"
+    )
+    alice.js("""document.querySelector('[data-tab=record]').click();
+        byId('study-response').value='Smoke test prediction';
+        byId('study-response').dispatchEvent(new Event('input'));
+        document.querySelector('[data-tab=hand]').click()""")
     decisions, phases = play(tabs, match_id)
+    wonderland.js("refresh(true)")
+    wonderland.wait("table.game.status==='finished'")
+    closing_answer = wonderland.js("""(() => {
+      const input=byId('closing-aspect');
+      if (table.game.state.result==='draw') {
+        if (input) throw Error('A draw offered a scored closing answer');
+        document.querySelector('[data-tab=record]').click();
+        const note=byId('study-response');
+        note.value='Smoke test drawn ending';
+        note.dispatchEvent(new Event('input'));
+        note.form.requestSubmit();
+        return note.value;
+      }
+      input.closest('details').open=true;
+      input.value=input.options[1].value;
+      input.dispatchEvent(new Event('input'));
+      const answer=input.labels[0].textContent+' '+input.value;
+      input.form.requestSubmit();
+      return answer;
+    })()""")
+    wonderland.wait("!table.notes.closing && table.game.my_notes?.length===1")
     archives = {}
     for seat, tab in tabs.items():
         tab.js("refresh(true)")
@@ -425,9 +597,21 @@ def smoke(browser, origin, directory):
         archives[seat] = {
             scope: tab.download(scope) for scope in ("public", "seat", "analysis")
         }
-    result = verify_archives(archives)
+    result = verify_archives(archives, prediction_revision, closing_answer)
+    shared = browser.page(alice.js("location.href"), alice.downloads, alice.context)
+    shared.wait("table.game?.seat==='alice'")
+    shared.js("byId('sign-out').click()")
+    alice.wait("!byId('auth').hidden && !table.user && !table.game")
+    assert alice.js(
+        "!byId('board').childElementCount && !byId('decision').childElementCount && !byId('notebook-page').childElementCount && !byId('invite-url').value && !byId('room-input').value && !document.querySelector('.consent input:checked')"
+    )
+    shared.wait("!byId('auth').hidden && !table.user")
+    shared.credentials(tag + "_wonderland", password, False)
+    alice.wait("table.game?.seat==='wonderland' && table.game.my_notes?.length===1")
+    assert alice.js("table.game.my_notes[0].message") == closing_answer
     alice.js("byId('sign-out').click()")
-    alice.wait("!byId('auth').hidden && !table.user")
+    alice.wait("!byId('auth').hidden && !table.user && !location.hash")
+    shared.wait("!byId('auth').hidden && !table.user")
     alice.credentials(tag + "_alice", password, False)
     alice.saved_table(match_id)
     alice.wait("table.game?.status==='finished' && table.game.seat==='alice'")

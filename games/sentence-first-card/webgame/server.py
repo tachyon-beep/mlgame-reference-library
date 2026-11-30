@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import functools
+import io
 import json
 import logging
 import mimetypes
@@ -10,10 +11,10 @@ import re
 import sqlite3
 import time
 from collections import defaultdict, deque
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
@@ -31,6 +32,38 @@ FILES = {
     / "cover-alice-and-the-cards.png",
     "/reference.html": ROOT / "alice" / "aids" / "Large-Type-Table-Reference.html",
 }
+GAME_PATH = re.compile(r"/api/games/([A-Za-z0-9_-]{12})(?:/(commands|export|notes))?")
+WRITE_PATHS = {"/api/register", "/api/login", "/api/logout", "/api/games", "/api/join"}
+PAGE_POLICY = "default-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'"
+BUSY_RESPONSE = (
+    b"HTTP/1.0 503 Service Unavailable\r\nRetry-After: 1\r\n"
+    b"Connection: close\r\nContent-Length: 0\r\nCache-Control: no-store\r\n\r\n"
+)
+SOCKET_TIMEOUT = 15
+REQUEST_READ_LIMIT = 30
+
+
+def same_origin(origin, host, secure):
+    scheme = "https" if secure else "http"
+    default_port = 443 if secure else 80
+    try:
+        supplied = urlsplit(origin)
+        expected = urlsplit(f"{scheme}://{host}")
+        for site in (supplied, expected):
+            if (
+                site.scheme != scheme
+                or not site.hostname
+                or site.username is not None
+                or site.path
+                or site.query
+                or site.fragment
+            ):
+                return False
+        supplied_port = default_port if supplied.port is None else supplied.port
+        expected_port = default_port if expected.port is None else expected.port
+        return (supplied.hostname, supplied_port) == (expected.hostname, expected_port)
+    except ValueError:
+        return False
 
 
 @functools.cache
@@ -50,7 +83,33 @@ class TableServer(ThreadingHTTPServer):
         self.secure_cookie = secure_cookie
         self.auth_lock = Lock()
         self.attempts = defaultdict(deque)
+        self.password_slots = BoundedSemaphore(4)
+        self.request_slots = BoundedSemaphore(128)
+        self.export_slots = BoundedSemaphore(2)
         super().__init__(address, Handler)
+
+    def process_request(self, request, client_address):
+        if not self.request_slots.acquire(blocking=False):
+            # Admission runs on the listener. A client that stopped reading cannot stall it.
+            try:
+                request.setblocking(False)
+                request.sendall(BUSY_RESPONSE)
+            except OSError:
+                pass
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.request_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.request_slots.release()
 
     def limit_auth(self, source):
         with self.auth_lock:
@@ -68,13 +127,43 @@ class TableServer(ThreadingHTTPServer):
             attempts.append(now)
 
 
+class DeadlineReader(io.RawIOBase):
+    """Apply an idle and a total budget to every underlying socket read."""
+
+    def __init__(self, raw, connection):
+        self.raw = raw
+        self.connection = connection
+        self.deadline = time.monotonic() + REQUEST_READ_LIMIT
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Request read deadline reached.")
+        self.connection.settimeout(min(SOCKET_TIMEOUT, remaining))
+        try:
+            return self.raw.readinto(buffer)
+        finally:
+            self.connection.settimeout(SOCKET_TIMEOUT)
+
+    def close(self):
+        try:
+            self.raw.close()
+        finally:
+            super().close()
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "SentenceFirst/1"
     sys_version = ""
+    rbufsize = 0
 
     def setup(self):
         super().setup()
-        self.connection.settimeout(15)
+        self.connection.settimeout(SOCKET_TIMEOUT)
+        self.rfile = io.BufferedReader(DeadlineReader(self.rfile, self.connection))
 
     def log_message(self, fmt, *args):
         # Avoid logging invites, cookies, usernames or study content.
@@ -92,7 +181,8 @@ class Handler(BaseHTTPRequestHandler):
         for key, value in (headers or {}).items():
             self.send_header(key, value)
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
     def json(self, data, status=200, headers=None):
         self.send_bytes(
@@ -103,47 +193,94 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def request_data(self):
-        origin = self.headers.get("Origin")
-        if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+        origins = self.headers.get_all("Origin", [])
+        hosts = self.headers.get_all("Host", [])
+        if self.headers.get("Sec-Fetch-Site") == "cross-site" or (
+            origins
+            and (
+                len(origins) != 1
+                or len(hosts) != 1
+                or not same_origin(origins[0], hosts[0], self.server.secure_cookie)
+            )
+        ):
             raise store.Failure(403, "Use the same site to submit this request.")
         if self.headers.get_content_type() != "application/json":
             raise store.Failure(415, "Send a JSON object.")
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-        except ValueError:
-            raise store.Failure(400, "Invalid request length.") from None
+        lengths = self.headers.get_all("Content-Length", [])
+        if self.headers.get_all("Transfer-Encoding") or len(lengths) > 1:
+            raise store.Failure(400, "Send one fixed-length request body.")
+        if not lengths:
+            raise store.Failure(411, "Supply the request body length.")
+        if not re.fullmatch(r"[0-9]{1,18}", lengths[0]):
+            raise store.Failure(400, "Invalid request length.")
+        length = int(lengths[0])
         if not 0 < length <= 16384:
             raise store.Failure(413, "Invalid request size.")
         try:
-            data = json.loads(self.rfile.read(length))
-        except (UnicodeError, ValueError):
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ValueError
+            data = json.loads(raw.decode("utf-8"))
+            # SQLite stores Unicode text and the study archives contain standard JSON.
+            json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        except (UnicodeError, ValueError, RecursionError):
             raise store.Failure(400, "Invalid JSON.") from None
         if not isinstance(data, dict):
             raise store.Failure(400, "Send a JSON object.")
         return data
 
-    def route(self, is_post):
-        url = urlsplit(self.path)
+    def route(self):
+        try:
+            url = urlsplit(self.path)
+            query = parse_qs(url.query, max_num_fields=16)
+        except ValueError:
+            raise store.Failure(400, "Invalid request URL.") from None
         path = url.path
-        query = parse_qs(url.query)
+        match = GAME_PATH.fullmatch(path)
+        if path in WRITE_PATHS or (match and match[2] in ("commands", "notes")):
+            allowed = ("POST",)
+        elif (
+            path in FILES or path in ("/rules.pdf", "/api/catalog", "/api/me") or match
+        ):
+            allowed = ("GET", "HEAD")
+        else:
+            raise store.Failure(404, "Endpoint unavailable.")
+        if self.command not in allowed:
+            return self.json(
+                {"error": "Method unavailable for this endpoint."},
+                405,
+                {"Allow": ", ".join(allowed)},
+            )
+        is_post = self.command == "POST"
         if not is_post:
             if path in FILES:
                 typ = (
                     mimetypes.guess_type(FILES[path].name)[0]
                     or "application/octet-stream"
                 )
-                return self.send_bytes(FILES[path].read_bytes(), typ, cache="no-cache")
+                headers = {}
+                if typ == "text/html":
+                    style = (
+                        "style-src 'self' 'unsafe-inline'"
+                        if path == "/reference.html"
+                        else "style-src 'self'"
+                    )
+                    headers["Content-Security-Policy"] = f"{PAGE_POLICY}; {style}"
+                return self.send_bytes(
+                    FILES[path].read_bytes(), typ, headers=headers, cache="no-cache"
+                )
             if path == "/rules.pdf":
                 return self.send_bytes(
                     book(), "application/pdf", cache="private, max-age=3600"
                 )
             if path == "/api/catalog":
                 return self.json(STOCK | {"figures": FIGURES})
-        if not path.startswith("/api/"):
-            raise store.Failure(404, "Page unavailable.")
         data = self.request_data() if is_post else {}
         cookies = SimpleCookie()
-        cookies.load(self.headers.get("Cookie", ""))
+        try:
+            cookies.load(self.headers.get("Cookie", ""))
+        except CookieError:
+            cookies.clear()
         token = cookies["sf_session"].value if "sf_session" in cookies else ""
         cookie_flags = "; HttpOnly; SameSite=Strict; Path=/" + (
             "; Secure" if self.server.secure_cookie else ""
@@ -151,12 +288,17 @@ class Handler(BaseHTTPRequestHandler):
         with contextlib.closing(store.connect(self.server.database)) as db:
             if is_post and path in ("/api/register", "/api/login"):
                 self.server.limit_auth(self.client_address[0])
-                token = store.authenticate(
-                    db,
-                    data.get("username"),
-                    data.get("password"),
-                    path == "/api/register",
-                )
+                if not self.server.password_slots.acquire(blocking=False):
+                    raise store.Failure(503, "Sign-in is busy. Try again shortly.")
+                try:
+                    token = store.authenticate(
+                        db,
+                        data.get("username"),
+                        data.get("password"),
+                        path == "/api/register",
+                    )
+                finally:
+                    self.server.password_slots.release()
                 return self.json(
                     {"ok": True},
                     headers={
@@ -193,14 +335,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(
                     store.join(db, uid, data.get("invite"), data.get("consent"))
                 )
-            match = re.fullmatch(
-                r"/api/games/([A-Za-z0-9_-]{12})(?:/(commands|export|notes))?", path
-            )
             if match:
                 mid, resource = match.groups()
                 if not is_post and resource is None:
                     if "after" in query:
                         row = store.member(db, uid, mid)
+                        if row["snapshot"]:
+                            store.check_version(row)
                         if query["after"] == [str(row["revision"])]:
                             return self.json(
                                 {"unchanged": True, "revision": row["revision"]}
@@ -214,30 +355,49 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("id"),
                         data.get("revision"),
                         data.get("action"),
+                        data.get("seat"),
                     )
                     return self.json(store.view(db, uid, mid) | {"receipt": accepted})
                 if not is_post and resource == "export":
                     scope = query.get("scope", ["public"])[0]
-                    payload = archive(db, uid, mid, scope)
-                    return self.send_bytes(
-                        payload,
-                        "application/zip",
-                        headers={
-                            "Content-Disposition": f'attachment; filename="Sentence-First-{mid}-{scope}.zip"'
-                        },
-                    )
+                    if not self.server.export_slots.acquire(blocking=False):
+                        raise store.Failure(
+                            503, "Both export slots are busy. Try again shortly."
+                        )
+                    try:
+                        payload = archive(db, uid, mid, scope)
+                        return self.send_bytes(
+                            payload,
+                            "application/zip",
+                            headers={
+                                "Content-Disposition": f'attachment; filename="Sentence-First-{mid}-{scope}.zip"'
+                            },
+                        )
+                    finally:
+                        self.server.export_slots.release()
                 if is_post and resource == "notes":
                     store.record_note(
-                        db, uid, mid, data.get("text"), data.get("revision")
+                        db,
+                        uid,
+                        mid,
+                        data.get("text"),
+                        data.get("revision"),
+                        data.get("id"),
+                        data.get("seat"),
                     )
                     return self.json({"ok": True}, 201)
         raise store.Failure(404, "Endpoint unavailable.")
 
-    def handle_request(self, is_post):
+    def handle_request(self):
         try:
-            self.route(is_post)
+            self.route()
         except store.Failure as err:
-            self.json({"error": str(err)}, err.status)
+            retry = {429: "60", 503: "1"}.get(err.status)
+            self.json(
+                {"error": str(err)},
+                err.status,
+                {"Retry-After": retry} if retry else None,
+            )
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
             pass
         except sqlite3.OperationalError:
@@ -252,11 +412,9 @@ class Handler(BaseHTTPRequestHandler):
             logging.exception("Uncaught request failure")
             self.json({"error": "The server could not complete this request."}, 500)
 
-    def do_GET(self):
-        self.handle_request(False)
-
-    def do_POST(self):
-        self.handle_request(True)
+    do_GET = do_HEAD = do_POST = do_OPTIONS = do_PUT = do_PATCH = do_DELETE = (
+        handle_request
+    )
 
 
 def main():

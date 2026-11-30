@@ -5,15 +5,19 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from . import engine, lifecycle
+from . import cooperation, engine, history, visit_baselines
 from .catalog import CONTENT_HASH, EDITIONS
-from .export import SCHEMA
+from .export import DECISION_FIELDS, SCHEMA, csv_file, event_tables
 
 
 def verify(path, observation=None):
     with ZipFile(path) as archive:
         manifest = json.loads(archive.read("manifest.json"))
-        if manifest["scope"] != "analysis" or manifest["schema"] != SCHEMA:
+        if (
+            manifest["scope"] != "analysis"
+            or manifest["status"] != "finished"
+            or manifest["schema"] not in ("sentence-first.study.1", SCHEMA)
+        ):
             raise ValueError("A complete analysis export is required.")
         if (
             any(manifest[k] != v for k, v in EDITIONS.items())
@@ -25,40 +29,70 @@ def verify(path, observation=None):
         recorded = [
             json.loads(line) for line in archive.read("events.jsonl").splitlines()
         ]
-    s = lifecycle.new_game(trace["seed"])
-    pos = 0
+        position = json.loads(archive.read("position.json"))
+        last, pos = 0, 0
+        s = None
 
-    def compare(rev, effects):
-        nonlocal pos
-        for e in effects:
-            if (
-                pos >= len(recorded)
-                or recorded[pos]["revision"] != rev
-                or any(recorded[pos][k] != v for k, v in e.items())
-            ):
-                raise ValueError(f"Effect mismatch at revision {rev}, event {pos + 1}")
-            pos += 1
-        if observation:
-            observation(rev, s)
+        def checked_positions():
+            nonlocal last, pos, s
+            for last, s, effects in history.positions(trace["seed"], trace["commands"]):
+                for effect in effects:
+                    # Receipt times come from the server clock. Compare the deterministic fields.
+                    if pos >= len(recorded):
+                        raise ValueError(
+                            f"Missing effect at revision {last}, event {pos + 1}"
+                        )
+                    logged = recorded[pos]
+                    if (
+                        last > 1
+                        and logged["recorded"]
+                        != trace["commands"][last - 2]["received"]
+                    ):
+                        raise ValueError(
+                            f"Receipt time mismatch at revision {last}, event {pos + 1}"
+                        )
+                    expected = dict(effect, revision=last, seq=pos + 1)
+                    if engine.digest(
+                        {k: logged.get(k) for k in expected}
+                    ) != engine.digest(expected):
+                        raise ValueError(
+                            f"Effect mismatch at revision {last}, event {pos + 1}"
+                        )
+                    pos += 1
+                if observation:
+                    observation(last, s)
+                yield last, s, effects
 
-    compare(1, s.pop("_events", []))
-    last = 1
-    for c in trace["commands"]:
-        if c["expected_revision"] != last or c["revision"] != last + 1:
-            raise ValueError(f"Missing decision after revision {last}")
-        effects = engine.advance(s, c["role"], c["action"])
-        last = c["revision"]
-        if engine.digest(s) != c["state_hash"]:
-            raise ValueError(f"State mismatch at revision {last}")
-        compare(last, effects)
-    if (
-        pos != len(recorded)
-        or trace["final_hash"] != engine.digest(s)
-        or last != manifest["revision"]
-        or manifest["scores"] != s["scores"]
-        or manifest["winner"] != s["result"]
-    ):
-        raise ValueError("Final position or event history differs")
+        if manifest["schema"] == SCHEMA:
+            expected = csv_file(
+                visit_baselines.FIELDS, visit_baselines.rows(checked_positions())
+            )
+            if archive.read("visit-baselines.csv").decode() != expected:
+                raise ValueError("Visit baselines differ from the replay")
+            measured = event_tables(recorded)
+            measured["decisions.csv"] = csv_file(DECISION_FIELDS, trace["commands"])
+            for name, content in measured.items():
+                if archive.read(name).decode() != content:
+                    raise ValueError(f"{name} differs from the replay")
+        else:
+            for _ in checked_positions():
+                pass
+
+        if (
+            pos != len(recorded)
+            or trace["final_hash"] != engine.digest(s)
+            or type(manifest["revision"]) is not int
+            or last != manifest["revision"]
+            or engine.digest(manifest["scores"]) != engine.digest(s["scores"])
+            or not s["result"]
+            or manifest["winner"] != s["result"]
+            or engine.digest(position) != engine.digest(engine.project(s))
+        ):
+            raise ValueError("Final position or event history differs")
+        if manifest["schema"] == SCHEMA or "cooperation.csv" in archive.namelist():
+            expected = csv_file(cooperation.FIELDS, cooperation.rows(recorded))
+            if archive.read("cooperation.csv").decode() != expected:
+                raise ValueError("Cooperation measurements differ from the replay")
     return {
         "revisions": last,
         "events": pos,

@@ -5,9 +5,10 @@ import io
 import json
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from . import cooperation, engine, lifecycle, store
+from . import cooperation, engine, history, store, visit_baselines
 
-SCHEMA = "sentence-first.study.1"
+SCHEMA = "sentence-first.study.2"
+DECISION_FIELDS = ("revision", "role", "action", "chapter", "phase", "received")
 
 
 def csv_file(fields, rows):
@@ -28,65 +29,8 @@ def lines(rows):
     return "".join(store.dumps(r) + "\n" for r in rows)
 
 
-def archive(db, uid, mid, scope):
-    if scope not in ("public", "seat", "analysis"):
-        raise store.Failure(400, "Select a valid export scope.")
-    with store.transaction(db, write=False):
-        game = store.member(db, uid, mid)
-        if not game["snapshot"] or (
-            scope == "analysis" and game["status"] != "finished"
-        ):
-            raise store.Failure(
-                409, "Full play data becomes available after the match."
-            )
-        store.check_version(game)
-        seat = game["seat"]
-        events = store.events(
-            db, mid, scope if scope == "analysis" else seat if scope == "seat" else None
-        )
-        commands = [
-            dict(r)
-            for r in db.execute(
-                """SELECT revision,role,action,expected_revision,chapter,phase,received,state_hash
-                       FROM commands WHERE match_id=? ORDER BY revision""",
-                (mid,),
-            )
-        ]
-        participant_codes = {
-            r["role"]: r["study_code"]
-            for r in db.execute(
-                "SELECT role,study_code FROM seats JOIN participants USING(account) WHERE match_id=?",
-                (mid,),
-            )
-        }
-        notes = [
-            dict(r)
-            for r in db.execute(
-                "SELECT role,message,recorded,revision FROM notes WHERE match_id=? AND (?='analysis' OR (?='seat' AND role=?)) ORDER BY id",
-                (mid, scope, scope, seat),
-            )
-        ]
-    state = json.loads(game["snapshot"])
-    meta = dict(
-        schema=SCHEMA,
-        match=mid,
-        scope=scope,
-        seat=seat if scope == "seat" else None,
-        status=game["status"],
-        revision=game["revision"],
-        alice=game["alice_version"],
-        docket=game["docket_version"],
-        engine=game["engine_build"],
-        stock_sha256=game["content_hash"],
-        variant="base",
-        created=game["created"],
-        updated=game["updated"],
-        scores=state["scores"],
-        winner=state["result"],
-    )
-    if scope == "analysis":
-        meta["participants"] = participant_codes
-    files = {"events.jsonl": lines(events), "manifest.json": json.dumps(meta, indent=2)}
+def event_tables(events):
+    files = {}
     chapters, income, visits = {}, [], []
     attempted_stages = set()
     for event in events:
@@ -174,6 +118,69 @@ def archive(db, uid, mid, scope):
     files["attempts.csv"] = csv_file(
         ["chapter", "revision", "seq", "kind", "detail"], visits
     )
+    return files
+
+
+def archive(db, uid, mid, scope):
+    if scope not in ("public", "seat", "analysis"):
+        raise store.Failure(400, "Select a valid export scope.")
+    with store.transaction(db, write=False):
+        game = store.member(db, uid, mid)
+        if not game["snapshot"] or (
+            scope == "analysis" and game["status"] != "finished"
+        ):
+            raise store.Failure(
+                409, "Full play data becomes available after the match."
+            )
+        store.check_version(game)
+        seat = game["seat"]
+        events = store.events(
+            db, mid, scope if scope == "analysis" else seat if scope == "seat" else None
+        )
+        commands = [
+            dict(r)
+            for r in db.execute(
+                """SELECT revision,role,action,expected_revision,chapter,phase,received,state_hash
+                       FROM commands WHERE match_id=? ORDER BY revision""",
+                (mid,),
+            )
+        ]
+        participant_codes = {
+            r["role"]: r["study_code"]
+            for r in db.execute(
+                "SELECT role,study_code FROM seats JOIN participants USING(account) WHERE match_id=?",
+                (mid,),
+            )
+        }
+        notes = [
+            dict(r)
+            for r in db.execute(
+                "SELECT role,message,recorded,revision FROM notes WHERE match_id=? AND (?='analysis' OR (?='seat' AND role=?)) ORDER BY id",
+                (mid, scope, scope, seat),
+            )
+        ]
+    state = json.loads(game["snapshot"])
+    meta = dict(
+        schema=SCHEMA,
+        match=mid,
+        scope=scope,
+        seat=seat if scope == "seat" else None,
+        status=game["status"],
+        revision=game["revision"],
+        alice=game["alice_version"],
+        docket=game["docket_version"],
+        engine=game["engine_build"],
+        stock_sha256=game["content_hash"],
+        variant="base",
+        created=game["created"],
+        updated=game["updated"],
+        scores=state["scores"],
+        winner=state["result"],
+    )
+    if scope == "analysis":
+        meta["participants"] = participant_codes
+    files = {"events.jsonl": lines(events), "manifest.json": json.dumps(meta, indent=2)}
+    files.update(event_tables(events))
     files["position.json"] = json.dumps(
         engine.project(state, seat if scope == "seat" else None),
         ensure_ascii=False,
@@ -181,35 +188,48 @@ def archive(db, uid, mid, scope):
     )
     if scope in ("analysis", "seat"):
         files["notes.jsonl"] = lines(notes)
+
+    def verified_positions():
+        try:
+            for revision, state_at_revision, effects in history.positions(
+                game["seed"], commands
+            ):
+                yield revision, state_at_revision, effects
+        except ValueError as exc:
+            raise store.Failure(
+                409, "The stored history differs from its pinned referee."
+            ) from exc
+        if revision != game["revision"] or engine.digest(
+            state_at_revision
+        ) != engine.digest(state):
+            raise store.Failure(
+                409, "The saved position differs from the committed history."
+            )
+
     if scope in ("public", "seat"):
         # Rebuild the views using the same projection as the actual browser. Private draft
         # edits do not produce observation rows for a seat whose information did not change.
-        historical = lifecycle.new_game(game["seed"])
-        historical.pop("_events", None)
         audience = seat if scope == "seat" else None
-        last = engine.project(historical, audience)
-        observations = [store.dumps({"revision": 1, "state": last})]
-        last_hash = engine.digest(last)
-        for command in commands:
-            engine.advance(historical, command["role"], command["action"])
-            if engine.digest(historical) != command["state_hash"]:
-                raise store.Failure(
-                    409, "The stored history requires its original referee."
-                )
+        observations = []
+        last_hash = None
+        for revision, historical, _ in verified_positions():
             position = engine.project(historical, audience)
             current_hash = engine.digest(position)
             if current_hash != last_hash:
                 observations.append(
-                    store.dumps({"revision": command["revision"], "state": position})
+                    store.dumps({"revision": revision, "state": position})
                 )
                 last_hash = current_hash
         files["observations.jsonl"] = "\n".join(observations) + "\n"
     if scope == "seat":
         files["my-decisions.csv"] = csv_file(
-            ["revision", "role", "action", "chapter", "phase", "received"],
+            DECISION_FIELDS,
             [c for c in commands if c["role"] == seat],
         )
     if scope == "analysis":
+        files["visit-baselines.csv"] = csv_file(
+            visit_baselines.FIELDS, visit_baselines.rows(verified_positions())
+        )
         files["replay.json"] = json.dumps(
             {
                 "seed": game["seed"],
@@ -218,10 +238,10 @@ def archive(db, uid, mid, scope):
             },
             ensure_ascii=False,
         )
-        files["cooperation.csv"] = csv_file(cooperation.FIELDS, cooperation.rows(events))
-        files["decisions.csv"] = csv_file(
-            ["revision", "role", "action", "chapter", "phase", "received"], commands
+        files["cooperation.csv"] = csv_file(
+            cooperation.FIELDS, cooperation.rows(events)
         )
+        files["decisions.csv"] = csv_file(DECISION_FIELDS, commands)
     files["README.txt"] = (
         "Sentence First study record. Times are UTC server receipt times, including pauses and disconnects.\n"
         "Chapter 0 is the opening. Events are in committed order. A revision can contain several effects.\n"
@@ -233,7 +253,7 @@ def archive(db, uid, mid, scope):
         "The final manifest uses opaque participant codes for seat-swap and repeat-play analysis. Notes are optional participant text. Handles, account IDs, invites and credentials are excluded.\n"
     )
     if scope == "analysis":
-        files["README.txt"] += cooperation.GUIDE
+        files["README.txt"] += cooperation.GUIDE + visit_baselines.GUIDE
     buf = io.BytesIO()
     with ZipFile(buf, "w", ZIP_DEFLATED) as z:
         for name, data in files.items():

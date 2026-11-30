@@ -6,7 +6,8 @@ const romans = ["I", "II", "III", "IV"];
 const table = {
   user: null, games: [], game: null, catalog: {doors: {}, cards: {}, aspects: {}},
   tab: "hand", query: "", group: "", count: 32, register: false, busy: false,
-  pending: null, pollBusy: false, consentMode: "create", epoch: 0
+  pending: null, poll: null, consentMode: "create", epoch: 0,
+  ready: false, loading: false, retry: null, payment: [], notes: {}, savingNotes: new Set()
 };
 
 function element(tag, value, css) {
@@ -64,20 +65,30 @@ function list(items) {
 }
 function notice(message) {
   byId("message").textContent = message || "";
+  delete byId("message").dataset.offline;
 }
 async function request(path, data) {
-  const opts = {credentials: "same-origin", cache: "no-store"};
+  const controller = new AbortController();
+  const opts = {credentials: "same-origin", cache: "no-store", signal: controller.signal};
   if (data !== undefined) Object.assign(opts, {
     method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)
   });
-  const response = await fetch(path, opts);
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(typeof payload.error === "string" ? payload.error : "Request failed (" + response.status + ").");
-    error.status = response.status;
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(path, opts);
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({}));
+      const error = new Error(typeof payload.error === "string" ? payload.error : "Request failed (" + response.status + ").");
+      error.status = response.status;
+      throw error;
+    }
+    return await response.json();
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error("The server took too long to reply.");
     throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-  return payload;
 }
 const gamePath = id => "/api/games/" + encodeURIComponent(id);
 const seatName = seat => seat === "alice" ? "Alice" : seat === "wonderland" ? "Wonderland" : labelFor(seat);
@@ -116,8 +127,9 @@ function renderLobby() {
   byId("room-forms").hidden = !table.user;
   byId("sign-out").hidden = !table.user;
 }
-async function loadMe() {
+async function loadMe(epoch = table.epoch) {
   const me = await request("/api/me");
+  if (epoch !== table.epoch) return;
   table.user = me.user;
   table.games = me.games || [];
   renderLobby();
@@ -133,6 +145,7 @@ function inviteValue(raw) {
   return text.replace(/^join=/, "");
 }
 async function route() {
+  if (!table.ready) return;
   const epoch = ++table.epoch;
   const p = fragment();
   const id = p.get("game");
@@ -140,12 +153,19 @@ async function route() {
   table.game = null;
   table.tab = "hand";
   table.pending = null;
+  table.notes = {};
+  table.savingNotes = new Set();
+  table.poll = null;
+  table.retry = null;
   table.busy = false;
   table.query = ""; table.group = ""; table.count = 32;
   byId("table").hidden = true;
   byId("lobby").hidden = false;
   byId("leave").hidden = true;
   byId("phase-title").textContent = "Your table";
+  for (const id of ["board","decision","notebook-page","ticker","room-line","seat-identity"]) byId(id).replaceChildren();
+  byId("invitation").hidden = true;
+  byId("invite-url").value = "";
   byId("table-announcement").textContent = "";
   document.title = "Sentence First · A game for two";
   notice("");
@@ -157,18 +177,55 @@ async function route() {
     if (invite || id) notice("Sign in to take your seat at this table.");
     return;
   }
-  if (!id) { await loadMe().catch(e => notice(e.message)); return; }
+  if (!id) {
+    try { await loadMe(epoch); } catch (e) { if (epoch === table.epoch) retryLoad(e, route); }
+    return;
+  }
   try {
     const game = await request(gamePath(id));
     if (epoch !== table.epoch) return;
     table.pending = readPending(id);
+    for (const kind of ["study","closing"]) table.notes[kind] = storedDraft(id,kind);
     byId("table").hidden = false;
     byId("lobby").hidden = true;
     byId("leave").hidden = false;
     applyView(game);
   } catch (e) {
-    if (epoch === table.epoch) notice(e.message);
+    if (epoch !== table.epoch) return;
+    if (e.status === 401) return signInAgain();
+    retryLoad(e,route);
   }
+}
+function retryLoad(error, retry) {
+  table.retry = retry;
+  notice(error.message + " ");
+  byId("message").append(button("Try again", retry));
+}
+function signInAgain() {
+  for (const id of ["auth-form","create-form","join-form"]) byId(id).reset();
+  authMode(false); showMode("create");
+  table.user=null; table.games=[]; renderLobby(); return route();
+}
+const sessionSignal="sentence-first.account-change";
+function announceAccountChange() {
+  try { localStorage.setItem(sessionSignal,commandId()); } catch { /* Returning tabs also verify their account. */ }
+}
+function reloadAccount() {
+  signInAgain();
+  return checkAccount();
+}
+async function checkAccount() {
+  if (!table.ready) return;
+  const epoch=table.epoch;
+  try {
+    const me=await request("/api/me");
+    if (epoch!==table.epoch) return;
+    if (table.user!==me.user) {
+      table.user=me.user; table.games=me.games || []; renderLobby();
+      await route();
+    } else if (table.game) await refresh();
+    else {table.games=me.games || []; renderLobby();}
+  } catch { if (table.game && epoch===table.epoch) await refresh(); }
 }
 function pendingKey(id) { return "sentence-first.pending." + table.user + "." + id; }
 function readPending(id) {
@@ -191,56 +248,63 @@ function commandId() {
 async function sendChoice(action) {
   const g = table.game;
   if (!g || table.busy || (table.pending && table.pending.action !== action)) return;
-  const pending = table.pending || {id: commandId(), revision: g.revision, action};
+  const pending = table.pending || {id: commandId(), revision: g.revision, action,
+    label:g.choices?.find(choice=>choice.id===action)?.label || (action==="wake_up" ? "Wake Up Early" : null)};
   savePending(g.id,pending);
   table.busy = true;
   const epoch = table.epoch;
   renderDecision();
   notice("");
+  let accepted = false;
   try {
-    const receipt = await request(gamePath(g.id) + "/commands", pending);
+    const receipt = await request(gamePath(g.id) + "/commands",
+      {id:pending.id,revision:pending.revision,action:pending.action,seat:g.seat});
+    accepted = Number.isInteger(receipt.receipt) || Boolean(receipt.id);
     const next = receipt.id ? receipt : await request(gamePath(g.id));
     if (epoch !== table.epoch) return;
+    if (next.seat !== g.seat) return reloadAccount();
     savePending(g.id,null);
     table.busy = false;
     if (next.revision >= table.game.revision) applyView(next, true);
     else renderDecision();
-    if (!byId("decision").contains(document.activeElement)) byId("decision").focus({preventScroll:true});
+    if (document.activeElement === document.body) byId("decision").focus({preventScroll:true});
   } catch (e) {
     if (epoch !== table.epoch) return;
-    if (e.status && e.status < 500) {
+    table.busy = false;
+    if (e.status === 401) return signInAgain();
+    if (e.status === 403) return reloadAccount();
+    if (!accepted && [400,404,409,422].includes(e.status)) {
       savePending(g.id,null);
       await refresh(true);
-      notice(e.message);
+      if (epoch === table.epoch) notice(e.message);
     } else {
       notice("The table has not confirmed that choice. Use Retry same choice to recover its receipt.");
     }
-  } finally {
-    if (epoch === table.epoch) { table.busy = false; renderDecision(); }
+    if (epoch === table.epoch) renderDecision();
   }
 }
 async function refresh(force = false) {
   const g = table.game;
-  if (!g || table.pollBusy || (!force && (table.busy || document.hidden))) return;
-  table.pollBusy = true;
-  const epoch = table.epoch;
+  if (!g || (!force && (table.poll || table.busy || document.hidden))) return;
+  const path = gamePath(g.id) + (force ? "" : "?after=" + encodeURIComponent(g.revision));
+  const poll = request(path);
+  table.poll = poll;
   try {
-    const path = gamePath(g.id) + (force ? "" : "?after=" + encodeURIComponent(g.revision));
-    const next = await request(path);
-    if (epoch !== table.epoch || next.revision < table.game.revision) return;
-    if (byId("message").dataset.offline) { delete byId("message").dataset.offline; notice(""); }
+    const next = await poll;
+    if (table.poll !== poll || next.revision < table.game.revision) return;
+    if (byId("message").dataset.offline) notice("");
     if (next.unchanged) return;
+    if (next.seat !== g.seat) return reloadAccount();
     if (force || next.revision !== table.game.revision || next.status !== table.game.status ||
         next.opponent !== table.game.opponent) applyView(next);
   } catch (e) {
-    if (epoch !== table.epoch) return;
-    if (e.status === 401) {
-      table.user = null; table.games = []; renderLobby(); await route();
-    } else {
-      byId("message").dataset.offline = "1";
+    if (table.poll !== poll) return;
+    if (e.status === 401) return signInAgain();
+    if (!byId("message").textContent || byId("message").dataset.offline) {
       notice("Connection interrupted. The table will reconnect and restore your seat.");
+      byId("message").dataset.offline = "1";
     }
-  } finally { table.pollBusy = false; }
+  } finally { if (table.poll === poll) table.poll = null; }
 }
 async function submitForm(event, run) {
   event.preventDefault();
@@ -259,25 +323,41 @@ byId("auth-form").onsubmit = event => submitForm(event, async () => {
     username: byId("username").value.trim(), password: byId("password").value
   });
   byId("password").value = "";
+  announceAccountChange();
   await loadMe();
   await route();
 });
+async function takeSeat(path,data) {
+  const epoch=table.epoch;
+  try {
+    const room=await request(path,data);
+    if (epoch===table.epoch) goGame(room.id);
+  } catch (e) {
+    if (epoch!==table.epoch) return;
+    if (e.status===401) return signInAgain();
+    if (e.status && e.status<500 && !(path==="/api/join" && e.status===404)) throw e;
+    try { await loadMe(epoch); } catch { /* The user can refresh their saved tables on return. */ }
+    if (epoch===table.epoch) notice("Check Your tables for the seat before trying again. " + e.message);
+  }
+}
 byId("create-form").onsubmit = event => submitForm(event, async () => {
-  const created = await request("/api/games", {
+  await takeSeat("/api/games", {
     seat: new FormData(byId("create-form")).get("seat"), consent: true
   });
-  goGame(created.id);
 });
 byId("join-form").onsubmit = event => submitForm(event, async () => {
   const invite = inviteValue(byId("room-input").value);
   if (!invite) throw new Error("Enter the invitation link supplied by the other player.");
-  const joined = await request("/api/join", {invite, consent:true});
-  goGame(joined.id);
+  await takeSeat("/api/join", {invite, consent:true});
 });
 byId("leave").onclick = () => { location.hash = ""; };
 byId("sign-out").onclick = async () => {
-  try { await request("/api/logout",{}); table.user=null; table.games=[]; location.hash=""; renderLobby(); await route(); }
-  catch(e) { notice(e.message); }
+  try { await request("/api/logout",{}); announceAccountChange(); location.hash=""; await signInAgain(); }
+  catch(e) {
+    await checkAccount();
+    if (!table.user) {announceAccountChange();location.hash="";}
+    else notice("Sign-out has not been confirmed. " + e.message);
+  }
 };
 byId("copy-invite").onclick = async () => {
   const input = byId("invite-url");
@@ -307,15 +387,28 @@ function phaseName(phase) {
     wandering:"Wandering",morning:"Morning",prize_giving:"Prize-Giving"};
   return names[phase] || labelFor(phase || "Your table");
 }
+function minuteLabel(state) {
+  const minute = state.visit?.minute;
+  if (!Number.isInteger(minute)) return null;
+  return state.phase === "visit_action" ? "Next Minute " + (minute + 1) + " of 6" : "Minute " + minute + " of 6";
+}
 function applyView(g, ownMove = false) {
   if (!g || !g.id) return;
   const previous = table.game;
+  // Notes append independently of the game revision. A slower position read can predate a note receipt.
+  if (previous?.id===g.id && previous.seat===g.seat && previous.my_notes?.length > (g.my_notes?.length || 0)) {
+    g.my_notes=previous.my_notes;
+  }
   const openKeys = new Set(Array.from(byId("table").querySelectorAll("details[open][data-key]"), n => n.dataset.key));
   const active = document.activeElement;
   const focusKey = active?.dataset?.focus;
-  const note = byId("study-response")?.value;
-  if (!previous || previous.revision !== g.revision || previous.id !== g.id) {
-    table.query = ""; table.group = ""; table.count = 32;
+  const wasChoosing = byId("decision").contains(active);
+  const selection = active?.tagName === "TEXTAREA" || active?.type === "search"
+    ? [active.selectionStart, active.selectionEnd, active.selectionDirection] : null;
+  const oldOptions = previous?.choices || [], newOptions = g.choices || [];
+  if (previous?.state?.phase !== g.state?.phase || oldOptions.length !== newOptions.length ||
+      oldOptions.some((choice,index) => choice.id !== newOptions[index].id)) {
+    table.query = ""; table.group = ""; table.count = 32; table.payment = [];
   }
   table.game = g;
   const s = g.state || {};
@@ -345,11 +438,13 @@ function applyView(g, ownMove = false) {
     const last = (g.events || []).at(-1)?.text || "";
     byId("table-announcement").textContent = [last, byId("decision-title").textContent].filter(Boolean).join(" ");
   }
-  if (note !== undefined && byId("study-response")) byId("study-response").value = note;
   for (const n of byId("table").querySelectorAll("details[data-key]")) if (openKeys.has(n.dataset.key)) n.open = true;
-  if (!ownMove && focusKey) {
+  if (focusKey && (!ownMove || !wasChoosing)) {
     const target = Array.from(byId("table").querySelectorAll("[data-focus]")).find(x => x.dataset.focus === focusKey);
-    if (target) target.focus({preventScroll:true});
+    if (target) {
+      target.focus({preventScroll:true});
+      if (selection) target.setSelectionRange(...selection);
+    }
   }
 }
 function renderDecision() {
@@ -361,6 +456,14 @@ function renderDecision() {
   const title = element("h2");
   title.id = "decision-title";
   box.replaceChildren(title);
+  if (table.pending) {
+    title.textContent = table.busy ? "Sending your choice…" : "Confirm your last choice";
+    if (table.pending.label) box.append(element("p",table.pending.label));
+    box.append(element("p", table.busy ? "Waiting for the table’s receipt." :
+      "The connection ended before you received a receipt. You can safely retry this choice, even if play has moved on."));
+    if (!table.busy) box.append(button("Retry same choice",() => sendChoice(table.pending.action),"primary"));
+    return;
+  }
   if (g.status === "waiting") {
     title.textContent = "Your seat is ready";
     box.append(element("p","The game begins when the other player joins your invitation."));
@@ -372,7 +475,7 @@ function renderDecision() {
     for (const ev of last) box.append(element("p", ev.text,"outcome"));
     const ending=(g.events || []).findLast(ev=>ev.kind==="ending");
     if (["alice","wonderland"].includes(s.result) && ending && ending.data?.reason!=="wake_up") {
-      box.append(details("Record your optional closing answer",[endingAspect(g,s)],"ending-aspect"));
+      box.append(details("Record your optional closing answer",[noteForm("closing",g)],"ending-aspect"));
     }
     box.append(button("View match record",() => switchTab("record")));
     return;
@@ -395,14 +498,9 @@ function renderDecision() {
   }
   if (v && v.door) {
     box.append(element("p", [doorName(v.door),Number.isInteger(v.stage) ? stages[v.stage] : null,
-      v.minute !== undefined ? "Minute " + v.minute : null].filter(Boolean).join(" · "),"card-meta"));
+      minuteLabel(s)].filter(Boolean).join(" · "),"card-meta"));
   }
   if (s.prompt) box.append(element("p",textValue(s.prompt)));
-  if (table.pending) {
-    box.append(element("p",table.busy ? "Sending your choice…" : "Your last choice still needs a receipt."));
-    if (!table.busy) box.append(button("Retry same choice",() => sendChoice(table.pending.action),"primary"));
-    return;
-  }
   if (!options.length) return;
   const filter = element("div",null,"option-fields");
   const optionArea = element("div");
@@ -460,7 +558,7 @@ function paymentPicker(options, state) {
     {label:"Who puts her foot down?",fields:[5]}
   ];
   const choices=options.map(option=>({option, parts:option.id.split(":").slice(1).map(decodeURIComponent)}));
-  const picks=[];
+  const picks=table.payment;
   let finalChoice=null;
   const update=() => {
     container.replaceChildren();
@@ -468,7 +566,7 @@ function paymentPicker(options, state) {
     for (const [index,dimension] of dimensions.entries()) {
       const field=element("div",null,"option-fields");
       const id="pay-part-"+index, label=element("label",dimension.label); label.htmlFor=id;
-      const select=element("select"); select.id=id;
+      const select=element("select"); select.id=id; select.dataset.focus=id;
       const groupKey=choice=>JSON.stringify(dimension.fields.map(i=>choice.parts[i]));
       const unique=[...new Set(pool.map(groupKey))];
       select.add(new Option("Choose…",""));
@@ -497,19 +595,91 @@ function paymentPicker(options, state) {
   update();
   return container;
 }
-function endingAspect(game,state) {
-  const form=element("form");
-  const label=element("label",state.result==="alice" ? "Which Alice had the last word?" : "Which Alice sits down?");
-  label.htmlFor="closing-aspect";
-  const select=element("select");select.id="closing-aspect";select.required=true;
-  select.add(new Option("Choose an Alice…",""));
-  for(const name of Object.keys(state.aspects||{}))select.add(new Option(name,name));
-  const submit=element("button","Save my answer");submit.type="submit";
-  form.append(label,select,element("p","Saved by seat in the completed analysis export. You can also write your own reading in the Record.","status-note"),submit);
-  form.onsubmit=e=>submitForm(e,async()=>{
-    await request(gamePath(game.id)+"/notes",{text:label.textContent+" "+select.value});
-    notice("Closing answer saved."); select.value="";
+function draftKey(id,kind) { return "sentence-first.note." + table.user + "." + id + "." + kind; }
+function storedDraft(id,kind) {
+  try { return JSON.parse(sessionStorage.getItem(draftKey(id,kind))); } catch { return null; }
+}
+function saveDraft(game,kind,draft) {
+  table.notes[kind] = draft;
+  try {
+    if (draft) sessionStorage.setItem(draftKey(game.id,kind),JSON.stringify(draft));
+    else sessionStorage.removeItem(draftKey(game.id,kind));
+  } catch { /* The draft remains in the open tab if storage is unavailable. */ }
+}
+function noteForm(kind,game) {
+  const closing = kind === "closing", state = game.state;
+  const form = element("form");
+  const question = closing ? (state.result === "alice" ? "Which Alice had the last word?" : "Which Alice sits down?") : "Your optional playtest note";
+  const label = element("label",question), input = element(closing ? "select" : "textarea");
+  input.id = closing ? "closing-aspect" : "study-response";
+  label.htmlFor = input.id; input.required = true; input.dataset.focus = input.id;
+  if (closing) {
+    input.add(new Option("Choose an Alice…",""));
+    for (const name of Object.keys(state.aspects || {})) input.add(new Option(name,name));
+  } else { input.rows=4; input.maxLength=4000; }
+  const draft = table.notes[kind];
+  input.value = draft?.value || "";
+  input.disabled = Boolean(draft?.id);
+  const save = element("button"); save.type = "submit";
+  const hint = element("p",closing ? "Your answer is included by seat in the completed analysis export." :
+    "Private during play. Both players can read it by seat in the completed analysis export.","status-note");
+  const status = element("p",null,"status-note");
+  const redate = button("Use the current position",() => {
+    saveDraft(game,kind,{value:input.value,revision:table.game.revision});
+    update(); input.focus();
   });
+  function update() {
+    const current = table.notes[kind];
+    const stale = Boolean(current && !current.id && current.revision !== table.game.revision);
+    const busy = table.savingNotes.has(kind);
+    status.textContent = stale ? "This draft began at revision " + current.revision + ". Play has advanced to " +
+      table.game.revision + ". Review that position before recording the note there." : current?.id ?
+      (busy ? "Saving…" : "Your last submission needs a receipt.") : "";
+    status.hidden = !status.textContent;
+    redate.hidden = !stale;
+    input.disabled = Boolean(current?.id);
+    save.disabled = busy || stale;
+    save.textContent = current?.id && !busy ? "Retry same note" : closing ? "Save my answer" : "Save note";
+  }
+  input.oninput = () => {
+    const current = table.notes[kind];
+    saveDraft(game,kind,input.value ? {value:input.value,revision:current?.revision ?? table.game.revision} : null);
+    update();
+  };
+  form.append(label,input,hint,status,redate,save);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (save.disabled || !input.value.trim()) return;
+    const draft = table.notes[kind] || {value:input.value,revision:game.revision};
+    const pending = {...draft,id:draft.id || commandId()};
+    const epoch = table.epoch;
+    table.savingNotes.add(kind); saveDraft(game,kind,pending); update();
+    try {
+      await request(gamePath(game.id)+"/notes",{seat:game.seat,id:pending.id,revision:pending.revision,
+        text:closing ? question + " " + pending.value : pending.value});
+      if (epoch !== table.epoch) return;
+      saveDraft(game,kind,null);
+      input.value = "";
+      notice(closing ? "Closing answer saved." : "Playtest note saved.");
+    } catch (e) {
+      if (epoch !== table.epoch) return;
+      if (e.status === 401) return signInAgain();
+      if (e.status === 403) return reloadAccount();
+      if ([400,404,409,422].includes(e.status)) {
+        saveDraft(game,kind,{value:pending.value,revision:pending.revision});
+        notice(e.message);
+      } else {
+        notice("Your note still needs a receipt. Use Retry same note to confirm it.");
+      }
+    } finally {
+      if (epoch === table.epoch) {
+        table.savingNotes.delete(kind);
+        update();
+        await refresh(true);
+      }
+    }
+  };
+  update();
   return form;
 }
 function finishText(result) {
@@ -617,7 +787,7 @@ function renderBoard() {
     const v=s.visit;
     const ordered = [
       ["Door",doorName(v.door)],["Visitors",v.visitors],["Carried items",(v.kit || []).map(x=>s.pieces?.[x]?.name || x)],
-      ["Minute",v.minute],["Stage",stages[v.stage]],["Objections left",v.objections],["Conceded this visit",v.muddled]
+      ["Timing",minuteLabel(s)],["Stage",stages[v.stage]],["Objections left",v.objections],["Conceded this visit",v.muddled]
     ];
     const extra=Object.entries(v).filter(([k])=>!["door","visitors","kit","minute","stage","objections","muddled"].includes(k));
     box.append(details("Current visit",[fields([...ordered,...extra])],"visit"));
@@ -648,6 +818,7 @@ function renderBoard() {
 function switchTab(tab) {
   table.tab=tab;
   renderNotebook();
+  if (tab==="record") refresh(true);
 }
 function renderNotebook() {
   const g=table.game, s=g.state || {}, page=byId("notebook-page");
@@ -675,6 +846,12 @@ function renderNotebook() {
     if (piles.length) page.append(details("Public discards",piles,"discards"));
   } else if (table.tab==="record") {
     page.append(element("h2","Table record"));
+    if(g.status==="active" || g.status==="finished") {
+      page.append(noteForm("study",g));
+      if(g.my_notes?.length) page.append(details("Your saved notes ("+g.my_notes.length+")",[
+        list(g.my_notes.map(n=>"Revision "+n.revision+" · "+n.message))
+      ],"my-notes"));
+    }
     const events=g.events || [];
     if (!events.length) page.append(element("p","The first entry appears when play begins."));
     const ol=element("ol",null,"history compact-list");
@@ -685,13 +862,6 @@ function renderNotebook() {
     }
     ol.reversed=true;
     page.append(ol);
-    if(g.status==="active" || g.status==="finished") {
-      const form=element("form"), title=element("label","Your optional playtest note"), note=element("textarea"), save=element("button","Save note");
-      title.htmlFor="study-response"; note.id="study-response"; note.rows=4; note.maxLength=2000; note.required=true; save.type="submit";
-      form.append(title,note,element("p","This note is private during play. Both players can read it by seat in the completed analysis export.","status-note"),save);
-      form.onsubmit=e=>submitForm(e,async()=>{await request(gamePath(g.id)+"/notes",{text:note.value,revision:g.revision}); note.value=""; notice("Playtest note saved.");});
-      page.append(form);
-    }
   } else {
     page.append(element("h2","Private table"));
     page.append(fields([["Room",g.id],["Your seat",seatName(g.seat)],["Other player",g.opponent || "Waiting"],["Revision",g.revision],
@@ -722,15 +892,27 @@ for(const jump of document.querySelectorAll("[data-jump]")) {
     target.tabIndex=-1; target.focus();
   };
 }
+document.querySelector(".skip").onclick=event=>{event.preventDefault();byId("main").focus();};
 window.addEventListener("hashchange",route);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
-window.addEventListener("online",()=>refresh());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAccount();});
+window.addEventListener("pageshow",event=>{if(event.persisted)checkAccount();});
+window.addEventListener("storage",event=>{
+  if(event.key!==sessionSignal || !table.ready) return;
+  reloadAccount();
+});
+window.addEventListener("online",()=>{if(table.retry)table.retry();else refresh(true);});
 async function start() {
+  if (table.loading || table.ready) return;
+  table.loading = true;
+  table.retry = null;
   try {
-    const [catalog] = await Promise.all([request("/api/catalog"),loadMe()]);
+    const [catalog,me] = await Promise.all([request("/api/catalog"),request("/api/me")]);
     table.catalog=catalog;
+    table.user=me.user; table.games=me.games || [];
+    table.ready=true; renderLobby();
     await route();
-  } catch (e) { notice("The table could not load. " + e.message); }
-  window.setInterval(refresh,1800);
+  } catch (e) { retryLoad(e,start); }
+  finally { table.loading=false; }
 }
+window.setInterval(refresh,1800);
 start();

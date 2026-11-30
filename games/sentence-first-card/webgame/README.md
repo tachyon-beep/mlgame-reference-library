@@ -15,7 +15,7 @@ Open [the local table](http://127.0.0.1:8765). On a trusted LAN, pass `--host` w
 1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
 2. Use **Your choice** to play. Inspect a Door’s routes, occupants and marks before committing. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
 3. Either player can leave the page or sign out. Sign back in and select the table to resume the pending decision. **Wake Up Early** concedes the entire match to the opponent.
-4. Use **Room → Match exports** for public or personal records during play. After the ending, **Complete analysis** includes both seats’ hidden information. Use the Record tab to record a private prediction before committing or add a closing observation. Each note carries the revision at which it was submitted.
+4. Use **Room → Match exports** for public or personal records during play. After the ending, **Complete analysis** includes both seats’ hidden information. Write a prediction in the Record tab before committing or add a closing observation. Your saved notes appear in your own Record. If a reply is lost, use **Retry same choice** or **Retry same note**. Reloading the same browser tab preserves the pending receipt when tab storage is available. A prediction drafted at an earlier revision requires explicit review before it can be submitted against the new position.
 
 ## Storage and hosting
 
@@ -23,7 +23,7 @@ The default database is `var/sentence-first.sqlite3`. Select another persistent 
 
 The database uses WAL mode. Use a local disk and back up with SQLite’s online backup facility, or stop the service cleanly before copying the database. Retain the exact app checkout with each study cohort. Source hashes and rules pins travel with each match. Later rule changes require a new build pin and a compatible referee for ongoing tables. The database contains hidden play history and account credentials. Only seated participants can download the exports.
 
-Idle tabs poll for a revision and fetch a new seat view when play changes. A single host is the intended starting point for fewer than ten simultaneous users. In a loopback burst test, 100 signed-in clients polled 50 games, 50 rooms each committed a legal move concurrently, and all 100 clients read the updated revision. Repeat measurements on the intended host and network before expanding a cohort.
+Idle tabs poll for a revision and fetch a new seat view when play changes. The process admits 128 concurrent requests, with separate limits of four password checks and two export downloads. A busy request gets a retry interval. A single host is the intended starting point for fewer than ten simultaneous users. In a loopback burst test, 100 signed-in clients polled 50 games, 50 rooms each committed a legal move concurrently, and all 100 clients read the updated revision. Repeat measurements on the intended host and network before expanding a cohort.
 
 ## Read or verify an export
 
@@ -35,6 +35,7 @@ Idle tabs poll for a revision and fetch a new seat view when play changes. A sin
 | `position.json`, `observations.jsonl` | The final or current view. Public and personal archives also include ordered changes to that view. |
 | `my-decisions.csv`, `notes.jsonl` | A seat’s choices and optional notes. Full analysis includes both seats’ notes, with seat labels. |
 | `cooperation.csv` | Full analysis only. For each main-game stage Try, compare the lead and second’s paid, credited or ignored contributions. The fixed-allocation check holds the actual route and other sources constant. |
+| `visit-baselines.csv` | Full analysis only. One row per main-game commitment or decline. For the chosen party and printed row, compare bare and funded-*Begin* minimum Composure, stages requiring a second and the obstacle *Begin* can overcome. Actual starting resources, prepared copies, stage payments, card use and visit result accompany the modeled values. |
 | `decisions.csv`, `replay.json` | Full analysis only. Ordered actions, setup seed and per-revision state hashes allow an independent replay. |
 
 ```sh
@@ -43,7 +44,7 @@ python3 -m webgame.replay /path/to/Sentence-First-MATCH-analysis.zip --view alic
 python3 -m unittest discover -s tests
 ```
 
-The verifier reruns the referee, checks every ordered effect and state hash, and compares the winner and scores. For a disposable browser test, use `python3 tests/browser_smoke.py --origin http://127.0.0.1:8765 --chromium /path/to/chromium` against a separate test database. It makes two accounts and downloads both seats’ exports.
+The verifier reruns the referee, checks command context, event sequence and state hashes, and compares the final public position, winner and scores. It regenerates the decision, Chapter, attempt, income, cooperation and visit-baseline CSVs for the current study export. It also accepts earlier `sentence-first.study.1` analysis archives. Server receipt times and player-authored notes are observational data. For a disposable browser test, use `python3 tests/browser_smoke.py --origin http://127.0.0.1:8765 --chromium /path/to/chromium` against a separate test database. It makes two accounts and downloads both seats’ exports.
 
 The second replay command prints Alice’s observation after every revision. Use `wonderland` or `public` to examine another perspective. Notes are optional self-report. A choice log by itself does not explain why a player avoided a Door.
 

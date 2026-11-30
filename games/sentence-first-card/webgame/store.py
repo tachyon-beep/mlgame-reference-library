@@ -50,22 +50,39 @@ def initialize(path):
         if version == 0:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA.read_text() + "\nCOMMIT;")
             version = 1
-        for target in (2, 3):
+        for target in (2, 3, 4):
             if version == target - 1:
                 migration = SCHEMA.with_name(f"schema-v{target}.sql").read_text()
                 db.executescript("BEGIN IMMEDIATE;\n" + migration + "\nCOMMIT;")
                 version = target
-        if version != 3:
+        if version != 4:
             raise RuntimeError(f"Unsupported database schema {version}")
 
 
-def record_note(db, uid, mid, text, revision):
+def record_note(db, uid, mid, text, revision, request_id=None, expected_seat=None):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise Failure(400, "A note must contain 1–4000 characters.")
+    if revision is not None and type(revision) is not int:
+        raise Failure(400, "Supply the revision at which the note was written.")
+    if request_id is not None and not valid_request_id(request_id):
+        raise Failure(400, "Invalid note ID.")
+    message = text.strip()
     with transaction(db):
-        row = member(db, uid, mid)
+        row = member(db, uid, mid, expected_seat)
+        if request_id is not None:
+            previous = db.execute(
+                "SELECT message, revision FROM notes WHERE match_id=? AND role=? AND request_id=?",
+                (mid, row["seat"], request_id),
+            ).fetchone()
+            if previous:
+                if previous["message"] != message or previous["revision"] != (
+                    row["revision"] if revision is None else revision
+                ):
+                    raise Failure(409, "This note ID belongs to a different observation.")
+                return
         if row["status"] == "waiting":
             raise Failure(409, "Notes open when both seats join.")
+        check_version(row)
         if (row["status"] == "active" or revision is not None) and revision != row[
             "revision"
         ]:
@@ -74,8 +91,8 @@ def record_note(db, uid, mid, text, revision):
                 "The table changed. Review the current position before saving this note.",
             )
         db.execute(
-            "INSERT INTO notes(match_id,role,message,recorded,revision) VALUES(?,?,?,?,?)",
-            (mid, row["seat"], text.strip(), now(), row["revision"]),
+            "INSERT INTO notes(match_id,role,message,recorded,revision,request_id) VALUES(?,?,?,?,?,?)",
+            (mid, row["seat"], message, now(), row["revision"], request_id),
         )
 
 
@@ -111,16 +128,6 @@ def authenticate(db, username, password, register=False):
     if register:
         salt = secrets.token_bytes(16)
         digest = password_hash(password, salt)
-        try:
-            with transaction(db):
-                row = db.execute(
-                    "INSERT INTO accounts(username,salt,password_hash) VALUES(?,?,?) RETURNING id",
-                    (username, salt, digest),
-                ).fetchone()
-                db.execute("INSERT INTO participants(account) VALUES(?)", (row["id"],))
-        except sqlite3.IntegrityError:
-            raise Failure(409, "Choose a different username.") from None
-        user_id = row["id"]
     else:
         row = db.execute(
             "SELECT * FROM accounts WHERE username=?", (username,)
@@ -131,6 +138,16 @@ def authenticate(db, username, password, register=False):
         user_id = row["id"]
     token = secrets.token_urlsafe(32)
     with transaction(db):
+        if register:
+            row = db.execute(
+                "INSERT INTO accounts(username,salt,password_hash) VALUES(?,?,?) "
+                "ON CONFLICT(username) DO NOTHING RETURNING id",
+                (username, salt, digest),
+            ).fetchone()
+            if row is None:
+                raise Failure(409, "Choose a different username.")
+            user_id = row["id"]
+            db.execute("INSERT INTO participants(account) VALUES(?)", (user_id,))
         db.execute("DELETE FROM sessions WHERE expires<=?", (int(time.time()),))
         db.execute(
             "INSERT INTO sessions VALUES(?,?,?)",
@@ -256,7 +273,7 @@ def append_events(db, mid, rev, effects, stamp):
     )
 
 
-def member(db, uid, mid):
+def member(db, uid, mid, expected_seat=None):
     row = db.execute(
         """SELECT m.*,s.role AS seat FROM matches m JOIN seats s ON s.match_id=m.id
                       WHERE m.id=? AND s.account=?""",
@@ -264,6 +281,8 @@ def member(db, uid, mid):
     ).fetchone()
     if not row:
         raise Failure(404, "Table unavailable.")
+    if expected_seat is not None and row["seat"] != expected_seat:
+        raise Failure(403, "The signed-in seat has changed. Reopen your table.")
     return row
 
 
@@ -294,6 +313,12 @@ def view(db, uid, mid):
             "opponent": opp[0] if opp else None,
             "status": row["status"],
             "revision": row["revision"],
+            "my_notes": [
+                dict(note) for note in db.execute(
+                    "SELECT revision,message,recorded FROM notes WHERE match_id=? AND role=? ORDER BY id",
+                    (mid, seat),
+                )
+            ],
             "editions": {
                 "alice": row["alice_version"],
                 "docket": row["docket_version"],
@@ -315,17 +340,20 @@ def view(db, uid, mid):
         }
 
 
-def submit(db, uid, mid, cmd, revision, action):
+def valid_request_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[\w.-]{8,100}", value) is not None
+
+
+def submit(db, uid, mid, cmd, revision, action, expected_seat=None):
     if (
-        not isinstance(cmd, str)
-        or not re.fullmatch(r"[\w.-]{8,100}", cmd)
+        not valid_request_id(cmd)
         or type(revision) is not int
         or not isinstance(action, str)
         or len(action) > 1600
     ):
         raise Failure(400, "Supply a command ID, revision and choice.")
     with transaction(db):
-        row = member(db, uid, mid)
+        row = member(db, uid, mid, expected_seat)
         past = db.execute(
             "SELECT * FROM commands WHERE match_id=? AND role=? AND command_id=?",
             (mid, row["seat"], cmd),
