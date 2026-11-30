@@ -12,8 +12,8 @@
     },
     {
       "block": 3,
-      "completed": 0,
-      "same_deal_confirmed": false
+      "completed": 4,
+      "same_deal_confirmed": true
     },
     {
       "block": 4,
@@ -25,7 +25,7 @@
     {
       "edition": "0001.20261130T0444Z",
       "sol_as": "alice",
-      "completed": 2,
+      "completed": 3,
       "eligible": 1,
       "selected": 0,
       "bypassed": 1,
@@ -34,13 +34,13 @@
       "per_offer": 0.0,
       "per_visit": null,
       "winners": {
-        "alice": 2
+        "alice": 3
       }
     },
     {
       "edition": "0001.20261130T0444Z",
       "sol_as": "wonderland",
-      "completed": 2,
+      "completed": 3,
       "eligible": 0,
       "selected": 0,
       "bypassed": 0,
@@ -49,14 +49,14 @@
       "per_offer": null,
       "per_visit": null,
       "winners": {
-        "alice": 1,
+        "alice": 2,
         "wonderland": 1
       }
     },
     {
       "edition": "0001.20261130T1258Z",
       "sol_as": "alice",
-      "completed": 2,
+      "completed": 3,
       "eligible": 1,
       "selected": 0,
       "bypassed": 1,
@@ -65,13 +65,13 @@
       "per_offer": 0.0,
       "per_visit": null,
       "winners": {
-        "alice": 2
+        "alice": 3
       }
     },
     {
       "edition": "0001.20261130T1258Z",
       "sol_as": "wonderland",
-      "completed": 2,
+      "completed": 3,
       "eligible": 2,
       "selected": 0,
       "bypassed": 2,
@@ -80,7 +80,7 @@
       "per_offer": 0.0,
       "per_visit": null,
       "winners": {
-        "alice": 1,
+        "alice": 2,
         "wonderland": 1
       }
     }
@@ -686,10 +686,41 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 258,
+        "events": 454,
+        "scores": {
+          "alice": 10,
+          "wonderland": 8
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "457cdda755cf3a32651bfbf2f0c19db08c01ce5bdabd6ba169c2faca1e389c35",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 257,
+        "malformed": 0,
+        "model_latency_seconds": 956.95,
+        "tokens": {
+          "totalTokens": 63654038,
+          "inputTokens": 63644452,
+          "outputTokens": 9586,
+          "reasoningOutputTokens": 3924,
+          "cachedInputTokens": 61439232
+        }
+      },
+      "verified_seat_packets": 257,
+      "archive_sha256": "7c20c08cfb04dfab72089f6a5405c9d2a76e1106c23bb2e63eb48f2e6b02dc56"
     },
     {
       "game": 10,
@@ -698,10 +729,41 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 222,
+        "events": 405,
+        "scores": {
+          "alice": 11,
+          "wonderland": 8
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "457cdda755cf3a32651bfbf2f0c19db08c01ce5bdabd6ba169c2faca1e389c35",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 222,
+        "malformed": 1,
+        "model_latency_seconds": 753.11,
+        "tokens": {
+          "totalTokens": 51343935,
+          "inputTokens": 51335649,
+          "outputTokens": 8286,
+          "reasoningOutputTokens": 3406,
+          "cachedInputTokens": 49379968
+        }
+      },
+      "verified_seat_packets": 222,
+      "archive_sha256": "c348ab800f2899704b3685f041cea3097e873fe573e0a848c47fc0a8b71e033a"
     },
     {
       "game": 11,
@@ -710,10 +772,41 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 217,
+        "events": 400,
+        "scores": {
+          "alice": 11,
+          "wonderland": 5
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "457cdda755cf3a32651bfbf2f0c19db08c01ce5bdabd6ba169c2faca1e389c35",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 216,
+        "malformed": 0,
+        "model_latency_seconds": 853.66,
+        "tokens": {
+          "totalTokens": 49801761,
+          "inputTokens": 49794054,
+          "cachedInputTokens": 47929728,
+          "outputTokens": 7707,
+          "reasoningOutputTokens": 2893
+        }
+      },
+      "verified_seat_packets": 216,
+      "archive_sha256": "1bb97f1e452a8fa3093732d2756ac5d541964c470293a8eabc18e7528123c3bf"
     },
     {
       "game": 12,
@@ -722,10 +815,41 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 247,
+        "events": 446,
+        "scores": {
+          "alice": 12,
+          "wonderland": 11
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "457cdda755cf3a32651bfbf2f0c19db08c01ce5bdabd6ba169c2faca1e389c35",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 246,
+        "malformed": 0,
+        "model_latency_seconds": 863.38,
+        "tokens": {
+          "totalTokens": 60097501,
+          "inputTokens": 60087491,
+          "outputTokens": 10010,
+          "reasoningOutputTokens": 4633,
+          "cachedInputTokens": 57882624
+        }
+      },
+      "verified_seat_packets": 246,
+      "archive_sha256": "56b9615b0ccfce6a84919fb02634e06ff88a1c4dd9ed7804d58c83574b1d2756"
     },
     {
       "game": 13,
@@ -734,7 +858,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 14,
@@ -743,7 +870,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 15,
@@ -752,7 +882,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 16,
@@ -761,7 +894,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     }
   ],
   "paired_diagnostics": {
@@ -811,6 +947,28 @@
         "candidate_selected": 0,
         "control_winner": "wonderland",
         "candidate_winner": "wonderland"
+      },
+      {
+        "block": 3,
+        "sol_as": "alice",
+        "control_game": 11,
+        "candidate_game": 10,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
+      },
+      {
+        "block": 3,
+        "sol_as": "wonderland",
+        "control_game": 9,
+        "candidate_game": 12,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
       }
     ],
     "shared_opportunities": 1,
@@ -821,8 +979,7 @@
     "collapse_flags": []
   },
   "counts": {
-    "complete": 8,
-    "started": 4,
-    "unstarted": 4
+    "complete": 12,
+    "started": 4
   }
 }
