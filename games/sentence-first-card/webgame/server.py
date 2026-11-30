@@ -81,9 +81,39 @@ def same_origin(origin, host, secure):
         return False
 
 
+# The paper proof has its own issue date; saved games retain their stock pins.
+MANUAL_EDITION = "0001-20261130T1249Z" if EDITION == EDITORIAL else EDITION
+
+
+@functools.cache
+def published_catalog():
+    cards = dict(STOCK["cards"])
+    # These issued stock files omit the separately typeset paragraphs on sheet 7.
+    # The copy served to readers can be completed without changing the replay input.
+    continuation = (
+        "Raise Manners by 1.\n"
+        "Lower Manners by 1 and advance another live Door one row, resolving its arrivals. "
+        "Alice names a Door below Sentence now.\n"
+        "Apply the chosen offer if the Objection survives and still qualifies. "
+        "On later row changes, recheck only Manners 2 for the modifier. Never repeat the advance."
+    )
+    for copy in ("c07-1", "c07-2"):
+        card = cards[copy]
+        if card["name"] == "“Take Some More Tea”" and card["text"].endswith(
+            "Alice chooses one offer."
+        ):
+            cards[copy] = card | {"text": card["text"] + "\n" + continuation}
+    return STOCK | {
+        "cards": cards,
+        "figures": FIGURES,
+        "manual": MANUAL_EDITION,
+        "guide_pages": 7 if EDITION == EDITORIAL else 0,
+    }
+
+
 @functools.cache
 def pack_file(name):
-    pack = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{EDITION}.zip"
+    pack = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{MANUAL_EDITION}.zip"
     with ZipFile(pack) as z:
         return z.read(name)
 
@@ -298,13 +328,7 @@ class Handler(BaseHTTPRequestHandler):
                     cache="private, max-age=3600",
                 )
             if path == "/api/catalog":
-                return self.json(
-                    STOCK
-                    | {
-                        "figures": FIGURES,
-                        "guide_pages": 7 if EDITION == EDITORIAL else 0,
-                    }
-                )
+                return self.json(published_catalog())
         data = self.request_data() if is_post else {}
         cookies = SimpleCookie()
         try:

@@ -918,13 +918,8 @@ function handCard(id) {
   const card = element("article",null,"piece");
   const price = c.price === undefined ? "" : c.price + (c.price === 1 ? " Comfit" : " Comfits");
   const meta = [labelFor(c.kind),price].filter(Boolean).join(" · ");
-  card.append(element("p",meta,"card-meta"),element("h3",c.name),element("p",c.text || ""));
-  // Both editions print the two offers in a separate block on sheet 7.
-  if (id === "c07-1" || id === "c07-2") {
-    card.append(list(["Raise Manners by 1.",
-      "Lower Manners by 1 and advance another live Door one row, resolving its arrivals."]));
-    card.append(element("p","Alice names a Door below Sentence now. Apply the chosen offer if the Objection survives and still qualifies. On later row changes, recheck only Manners 2 for the modifier. Never repeat the advance."));
-  }
+  card.append(element("p",meta,"card-meta"),element("h3",c.name));
+  for (const paragraph of (c.text || "").split("\n")) card.append(element("p",paragraph));
   if (id === "c07-3") {
     const note = table.game && table.game.legacy !== false
       ? "On this table, a surviving Objection automatically removes as much Temper as possible, up to 2."

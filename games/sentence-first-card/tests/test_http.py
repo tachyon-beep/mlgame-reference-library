@@ -9,6 +9,7 @@ from http.client import HTTPResponse
 from pathlib import Path
 from threading import BoundedSemaphore
 from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 from webgame import server, store
 
@@ -125,6 +126,38 @@ class HTTPTable(unittest.TestCase):
         self.assertEqual(
             self.request("GET", path + "?after=1", cookie=alice).status, 409
         )
+
+    def test_published_manual_and_both_tea_offers(self):
+        public = json.loads(self.request("GET", "/api/catalog").read())
+        expected = (
+            "0001-20261130T1249Z"
+            if server.EDITION == server.EDITORIAL
+            else server.EDITION
+        )
+        self.assertEqual(
+            (public["alice"], public["manual"]), (server.EDITION, expected)
+        )
+        for copy in ("c07-1", "c07-2"):
+            text = public["cards"][copy]["text"]
+            self.assertEqual(text.count("Raise Manners by 1."), 1)
+            self.assertIn(
+                "Lower Manners by 1 and advance another live Door one row", text
+            )
+            self.assertIn("Never repeat the advance.", text)
+            self.assertEqual(
+                public["cards"][copy]["page"] + public["guide_pages"],
+                81 if server.EDITION == server.EDITORIAL else 74,
+            )
+            self.assertTrue(
+                server.STOCK["cards"][copy]["text"].endswith("Alice chooses one offer.")
+            )
+        with ZipFile(
+            server.ROOT / "releases" / f"Sentence-First-Playtest-Pack-{expected}.zip"
+        ) as z:
+            self.assertEqual(
+                self.request("GET", "/rules.pdf").read(),
+                z.read("Sentence-First-Illustrated.pdf"),
+            )
 
     def test_http_contract_and_html_reference(self):
         page = self.request("HEAD", "/")

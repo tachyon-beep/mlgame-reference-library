@@ -21,7 +21,7 @@ SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.server
 SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.replay match-analysis.zip
 ```
 
-For the revised printed cards and manual, select `SENTENCE_FIRST_EDITION=0001.20261130T1200Z` for both the server and replay tool. This edition has its own default port (8767), cookie and database. The printed-card links account for the seven First Game leaves. [Playtest notes](../alice/experiments/playtest-notes.md)
+For the revised printed cards and manual, select `SENTENCE_FIRST_EDITION=0001.20261130T1200Z` for both the server and replay tool. This edition has its own default port (8767), cookie and database. The web table serves the proofed 1249Z manual. Printed-card links account for its seven First Game leaves. The catalogue exposes the manual and stock identifiers separately. [Playtest notes](../alice/experiments/playtest-notes.md)
 
 1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
 2. Use **Your choice** to play. Select **Inspect** beside a Door to read its current row, occupants and marks without spending a Turn or committing to the Door. Escape or **Return to choice** takes you back. On a tight row the bold route binds unless a live seal changes which route is open. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.

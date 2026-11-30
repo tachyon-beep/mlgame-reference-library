@@ -723,7 +723,10 @@ def smoke(browser, origin, directory, *, open_placement=False):
     assert "choose how much Temper" in consider_notes[0]
     assert "automatically removes" in consider_notes[1]
     assert consider_notes[2] == consider_notes[1]
-    assert alice.js("handCard('c07-3').querySelector('a').hash==='#page=74'")
+    assert alice.js(
+        "Object.entries(table.catalog.cards).every(([id, card]) => "
+        "handCard(id).querySelector('a').hash === '#page=' + (card.page + table.catalog.guide_pages))"
+    )
     if open_placement:
         alice.js("document.querySelector('#create-form [name=open_placement]').click()")
     alice.js(
