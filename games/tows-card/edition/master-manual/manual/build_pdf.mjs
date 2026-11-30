@@ -62,7 +62,7 @@ const html = (pages, probe) => `<!doctype html>
 <html lang="en-GB" data-theme="paper">
 <head>
 <meta charset="utf-8">
-<title>The One Who Stayed: Comprehensive Rulebook</title>
+<title>${book.meta.pdf_title || 'The One Who Stayed: Comprehensive Rulebook'}</title>
 <link rel="stylesheet" href="../build/tokens.css">
 <link rel="stylesheet" href="../design-system/components/bundle.css">
 <link rel="stylesheet" href="manual.css">

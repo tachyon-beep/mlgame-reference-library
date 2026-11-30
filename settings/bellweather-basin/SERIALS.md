@@ -9,6 +9,19 @@ A game book names the lore version and the engine version it was built from, and
 | Serial | Released | What it is |
 |---|---|---|
 | 0001 | 28 November 2026, cut by John. It is version 0001.20261128T1154Z: commit d040230 on `rc2`, SHA-256 `e3bd741f4221b4c26c6a44df3c7c20e1a50008ce3d897acf05a287e0936f9225` | The first official Bellweather Basin setting bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
+| 0002 | 1 December 2026 | Revised illustrated Setting Bible and Setting Companion, both built from the same setting manuscript |
+
+## Changes in serial 0002
+
+Page references below apply to both serial 0002 PDFs.
+
+- **Mara and Jo’s letter (pp. 3–4, 8–10, 14–15).** The opening now tells the reader that Mara grew up believing Jo read her letter and chose silence. The station took up a promise Mara asked for. Jo never received the request.
+- **Mara’s shift (p. 27).** Mara still lives in Bellweather and opens the bakery in Alder Landing at five. Bellweather’s bakery and its bread round have closed.
+- **Sam and Travis (pp. 27–29).** Sam wants to get a hot supper to someone who once fed them. Travis wants to honor her request for privacy. Their kitchen scene leaves the telephone between them.
+- **The night driver (pp. 45–46).** The scene ends with the announcer writing another call from the van onto tomorrow’s sheet. The next scene opens on the empty shop window. The stages of the station’s growth remain in the reference tables.
+
+Manuscript SHA-256 for this release is `b44909ba2f674ddaa21f43f8dd6f80ac8de70ef67b84ace75850d9656b3179d4`. The [Setting Bible](Bellweather-Basin-Setting-Bible.pdf) and [Setting Companion](../../games/tows-card/edition/setting-companion/TOWS-Setting-Companion.pdf) carry serial 0002 on their covers and running folios.
+
 
 ## Versions of serial 0001
 

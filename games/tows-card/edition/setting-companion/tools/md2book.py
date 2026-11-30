@@ -1,7 +1,10 @@
 """World Guide markdown -> book.json for the TOWS manual renderer (lore layout)."""
 import json, re, sys, html
 
-src, base_book, out = sys.argv[1], sys.argv[2], sys.argv[3]
+src, base_book, out = sys.argv[1:4]
+edition = sys.argv[4] if len(sys.argv) > 4 else "Setting Companion"
+if edition not in ("Setting Bible", "Setting Companion"):
+    raise SystemExit("Expected Setting Bible or Setting Companion")
 md = open(src, encoding='utf8').read().splitlines()
 base = json.load(open(base_book, encoding='utf8'))
 base['plates'].setdefault('27', {'n': 27, 'title': 'The Basin, a sketch', 'source': 'Sketch map', 'by': 'The One Who Stayed project', 'licence': 'CC BY 4.0', 'file': 'plates/plate-27.jpg'})
@@ -117,7 +120,7 @@ while i < len(md):
 flush_para()
 
 book = {
-    'meta': {'date': '28 November 2026', 'rev': 'Setting Companion', 'title': 'The One Who Stayed', 'subtitle': 'Setting Companion'},
+    'meta': {'date': '1 December 2026', 'rev': edition + ' / Serial 0002', 'title': 'The One Who Stayed', 'subtitle': edition, 'pdf_title': 'Bellweather Basin: ' + edition + ' (Serial 0002)'},
     'chapters': chapters,
     'plates': base['plates'],
     'used_plates': sorted(used),
