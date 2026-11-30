@@ -1,7 +1,10 @@
 """World Guide markdown -> book.json for the TOWS manual renderer (lore layout)."""
 import json, re, sys, html
 
-src, base_book, out = sys.argv[1], sys.argv[2], sys.argv[3]
+src, base_book, out = sys.argv[1:4]
+edition = sys.argv[4] if len(sys.argv) > 4 else "Card Game Setting Guide"
+if edition not in ("World Guide", "Card Game Setting Guide"):
+    raise SystemExit("Expected World Guide or Card Game Setting Guide")
 md = open(src, encoding='utf8').read().splitlines()
 base = json.load(open(base_book, encoding='utf8'))
 base['plates'].setdefault('27', {'n': 27, 'title': 'The Basin, a sketch', 'source': 'Sketch map', 'by': 'The One Who Stayed project', 'licence': 'CC BY 4.0', 'file': 'plates/plate-27.jpg'})
@@ -116,8 +119,10 @@ while i < len(md):
     para.append(l.strip()); i += 1
 flush_para()
 
+world_edition = edition == "World Guide"
+cover_name = "Bellweather Basin" if world_edition else "The One Who Stayed"
 book = {
-    'meta': {'date': '28 November 2026', 'rev': 'Setting Companion', 'title': 'The One Who Stayed', 'subtitle': 'Setting Companion'},
+    'meta': {'date': '1 December 2026', 'rev': edition + ' / Serial 0002', 'title': cover_name, 'world_cover': world_edition, 'subtitle': edition, 'pdf_title': cover_name + ': ' + edition + ' (Serial 0002)'},
     'chapters': chapters,
     'plates': base['plates'],
     'used_plates': sorted(used),

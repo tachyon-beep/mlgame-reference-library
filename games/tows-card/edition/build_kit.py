@@ -23,7 +23,7 @@ import references as refs
 CUT = refs.BREAK
 REVISION = "RC2"
 ISSUED = "28 November 2026"
-# Public names of the document set. The Rulebook and the Setting Companion lead; the rest derive from them.
+# Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
 RULEBOOK = f"TOWS-Comprehensive-Rulebook-{REVISION}"
 PRINT_KIT = f"TOWS-Print-Kit-{REVISION}"
 HOW_TO_PLAY = "TOWS-How-to-Play.pdf"

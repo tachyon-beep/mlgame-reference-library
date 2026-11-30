@@ -4,12 +4,17 @@ Bellweather Basin, Channel 47, after midnight. Two players run the crew and the 
 
 This folder holds the current edition of every book in the set and nothing else. Earlier editions are in [old-versions](old-versions/).
 
-## Lead documents
+## World and game guides
+
+1. [Bellweather Basin: World Guide](../../../settings/bellweather-basin/Bellweather-Basin-World-Guide.pdf) establishes the shared world, from Channel 47’s first broadcast to the futures open to the four towns.
+2. [The One Who Stayed: Card Game Setting Guide](TOWS-Card-Game-Setting-Guide.pdf) brings that world to the card table. It covers the six friends, both seats, the programs and their endings.
+
+## At the table
 
 | Document | Read it | Authoritative for | Sources |
 |---|---|---|---|
 | **TOWS Comprehensive Rulebook** RC2, 28 November 2026 | [A4, paper ground](TOWS-Comprehensive-Rulebook-RC2.pdf) · [A4, white ground for printing](TOWS-Comprehensive-Rulebook-RC2-print.pdf) · [US Letter](TOWS-Comprehensive-Rulebook-RC2-Letter.pdf) | How to play. How the narrative and the rules engage. Card and program names and text. | [Rules and card sources](../playtest/), [opening](../edition/bellweather.md), [program endings](../edition/programme-endings.md), [teaching and layout sources](../edition/), assembled by [build_kit.py](../edition/build_kit.py) |
-| **TOWS Setting Companion** | [Read the Setting Companion](TOWS-Setting-Companion.pdf) · [Setting bible alone](../../../settings/bellweather-basin/Bellweather-Basin-Setting-Bible.pdf) | The Bellweather Basin setting bible in full, with the chapter that joins it to the card game. | [Setting bible](../../../settings/bellweather-basin/setting-bible.md), [card-game chapter](../edition/setting-companion/card-game-chapter.md), [how it is kept current](../edition/setting-companion/README.md) |
+| **Card Game Setting Guide** | [Read the guide](TOWS-Card-Game-Setting-Guide.pdf) | What the game’s choices and outcomes mean in the Basin. | [World manuscript](../../../settings/bellweather-basin/setting-bible.md), [game manuscript](../edition/setting-companion/card-game-chapter.md), [edition notes](../edition/setting-companion/README.md) |
 
 ## Derived books
 
@@ -25,11 +30,11 @@ Each of these restates a lead for a purpose and adds nothing of its own.
 
 ## Which document wins
 
-1. **How to play: the Rulebook wins.** If any other document, including the Setting Companion and the web table, describes a procedure differently, it is wrong and gets corrected.
+1. **How to play: the Rulebook wins.** If any other document, including the Card Game Setting Guide and the web table, describes a procedure differently, it is wrong and gets corrected.
 2. **Fiction attached to a rule: the Rulebook wins.** Program endings, card names, what a consequence looks like in play.
-3. **The world and its meaning: the setting bible wins.** Origin, history, characters, towns, tone, the two arcs.
-4. **A shared fact that differs** (a name, a date, who did what): the setting bible is canon for the fact, and the Rulebook is corrected at its next revision.
-5. **The setting bible never creates a rule.** It labels material that is not in the game.
+3. **The world and its meaning: the World Guide wins.** Origin, history, characters, towns, tone, the two arcs.
+4. **A shared fact that differs** (a name, a date, who did what): the World Guide is canon for the fact, and the Rulebook is corrected at its next revision.
+5. **The World Guide never creates a rule.** It labels material that is not in the game.
 6. **Derived books add nothing.** They state on their first page which Rulebook revision they were built from, and they are rebuilt when it changes.
 7. **One current edition of each lead.** Each carries a revision and a date. Anything older moves to old-versions.
 

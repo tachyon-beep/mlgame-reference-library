@@ -1,8 +1,6 @@
 # The One Who Stayed — development plan
 
-Use the [current publication and source index](print-and-play/README.md) for the two lead documents, the Comprehensive Rulebook and the Setting Companion, and the books derived from them.
-
-The [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) is the one source for the setting: the origin of the station, the desks, the six friends, the four towns and what is at stake. The [Setting Companion](print-and-play/TOWS-Setting-Companion.pdf) is that bible with the card game's own [chapter](edition/setting-companion/card-game-chapter.md) bound in, and it replaced the Lore Guide. The rulebook is the lead document for how to play and for how the narrative and the rules engage.
+For the whole setting, start with the [Bellweather Basin: World Guide](../../settings/bellweather-basin/Bellweather-Basin-World-Guide.pdf). For the way a broadcast becomes a choice between two players, read [The One Who Stayed: Card Game Setting Guide](print-and-play/TOWS-Card-Game-Setting-Guide.pdf). For legal moves, card text and scoring procedures, use the Comprehensive Rulebook. The [publication index](print-and-play/README.md) links the play and print editions.
 
 **Edition r13.** The [A4 and US Letter print kits](print-and-play/README.md) include the Comprehensive Rulebook, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
 

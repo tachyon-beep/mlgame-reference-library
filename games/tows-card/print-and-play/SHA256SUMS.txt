@@ -1,4 +1,5 @@
 748a69d86647aa47f45fbf10de963d8610beffcfcd62cebf75f42aaf2cc9d3b7  TOWS-Art-Library.pdf
+bee1d96a1870d8faa393e14f4ade924ce49f88986a5ba2d4a5114bc110b76c17  TOWS-Card-Game-Setting-Guide.pdf
 3544700c6a5bab979602e9466c5141f0b20f52d75ab20d8f46369ee90209323c  TOWS-Card-Reference.pdf
 7a1885123094f4dff4558c7219dc2228a0ad167f6b617110b162d88f55cfd715  TOWS-Comprehensive-Rulebook-RC2-Letter.pdf
 760a19ba1d10e75aa9e68bc7b24c12d92feb4d228b9871f790b1792e0b2f36c4  TOWS-Comprehensive-Rulebook-RC2-print.pdf
@@ -6,4 +7,3 @@ b96a9c39bed845574fe9f6aaf4407bf9ce86cf32db9325ae0d3202d699d5c15d  TOWS-Comprehen
 f1d9ccea78ff916674c23b6e70c922889da025eaf93d44b60912612ad7fb049b  TOWS-How-to-Play.pdf
 6d8c34a88278ed1cb5c01d89fe825746070fc45b77c8656b6d1e97f055a75a6f  TOWS-Print-Kit-RC2-A4.zip
 5af3852e3a244c34564f940ee4bd23b6548b6dc635c68a7bfdcf8a3b258998c9  TOWS-Print-Kit-RC2-Letter.zip
-710c4369f296332e79fc388637223cf1e3eeefa41688a284f9c0843ae7f94a3b  TOWS-Setting-Companion.pdf

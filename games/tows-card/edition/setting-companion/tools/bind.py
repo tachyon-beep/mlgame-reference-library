@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Assemble the card game's companion volume: the Bellweather Basin setting bible
-with the card-game chapter bound in as chapter 9. There is one setting manuscript;
-this file only joins it to the chapter. Usage: bind.py OUT.md, then prep.py and md2book.py."""
+"""Bind the card guide with selected passages from its parent World Guide."""
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[1]
-BIBLE = HERE.parents[3] / "settings/bellweather-basin/setting-bible.md"
-CHAPTER = HERE / "card-game-chapter.md"
+here = Path(__file__).resolve().parents[1]
+world = (here.parents[3] / "settings/bellweather-basin/setting-bible.md").read_text()
+game = (here / "card-game-chapter.md").read_text()
 
-bible = BIBLE.read_text()
-lines = []
-for line in CHAPTER.read_text().split("\n"):
-    if line.startswith("# "):
-        line = "## 9. The card game"
-    elif line.startswith("#"):
-        line = "#" + line
-    lines.append(line)
-at = bible.index("### Credits")
-Path(sys.argv[1]).write_text(bible[:at] + "\n".join(lines) + "\n\n" + bible[at:])
+# Use the shared account of the four towns, the letter and the returning station,
+# then introduce the crew a player will actually take into the studio.
+premise = world[world.index("**The setting.**"):world.index("**Why that is a problem.**")]
+crew = world[world.index("## 4. The six friends"):world.index("## 5. The Basin")].replace(
+    "## 4. The six friends", "## The six friends", 1
+)
+credits = world[world.index("### Credits"):]
+intro, chapters = game.split("## What the setting becomes at the table", 1)
+Path(sys.argv[1]).write_text(
+    intro + premise + crew + "## What the setting becomes at the table" + chapters + "\n" + credits
+)
