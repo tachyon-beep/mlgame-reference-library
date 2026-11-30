@@ -8,10 +8,10 @@
 | 1 | 02 | 0444Z | Terra | 11–7 | Chapter 7, Alice | 0 | 0 | 0 | 276 |
 | 1 | 03 | 1258Z | Terra | 11–8 | Chapter 8, Alice | 1 | 0 | 0 | 296 |
 | 1 | 04 | 0444Z | Sol | 11–5 | Chapter 5, Alice | 0 | 0 | 0 | 198 |
-| 2 | 05 | 1258Z | Terra | — | unstarted | — | — | — | — |
-| 2 | 06 | 1258Z | Sol | — | unstarted | — | — | — | — |
-| 2 | 07 | 0444Z | Terra | — | unstarted | — | — | — | — |
-| 2 | 08 | 0444Z | Sol | — | unstarted | — | — | — | — |
+| 2 | 05 | 1258Z | Terra | — | started | — | — | — | — |
+| 2 | 06 | 1258Z | Sol | — | started | — | — | — | — |
+| 2 | 07 | 0444Z | Terra | — | started | — | — | — | — |
+| 2 | 08 | 0444Z | Sol | — | started | — | — | — | — |
 | 3 | 09 | 0444Z | Terra | — | unstarted | — | — | — | — |
 | 3 | 10 | 1258Z | Sol | — | unstarted | — | — | — | — |
 | 3 | 11 | 0444Z | Sol | — | unstarted | — | — | — | — |

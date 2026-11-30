@@ -27,12 +27,13 @@ def transcripts(raw, output):
     return entries
 
 
-def verify_archive(path, edition):
+def verify_archive(path, edition, transcript):
     other = D23_RUNG1 if edition == CONTROL else CONTROL
     result = None
     for pin in (edition, other):
         checked = subprocess.run(
-            [sys.executable, "-m", "webgame.study.d23_pilot", "--measure", str(path)],
+            [sys.executable, "-m", "webgame.study.d23_pilot", "--measure", str(path),
+             "--transcript", str(transcript)],
             cwd=ROOT,
             env={**os.environ, "SENTENCE_FIRST_EDITION": pin},
             capture_output=True,
@@ -134,7 +135,7 @@ def audit(input_dir, output):
         if row["status"] != "complete":
             continue
         db_archive = folder / "analysis.zip"
-        row.update(verify_archive(db_archive, row["edition"]))
+        row.update(verify_archive(db_archive, row["edition"], dest / "decisions.jsonl.gz"))
         shutil.copyfile(db_archive, dest / "analysis.zip")
         row["archive_sha256"] = hashlib.sha256(db_archive.read_bytes()).hexdigest()
         with ZipFile(db_archive) as archive:

@@ -124,6 +124,7 @@
           "reasoningOutputTokens": 3514
         }
       },
+      "verified_seat_packets": 224,
       "archive_sha256": "6e8e56da5e42fdab01160cb8c25f97fe48122336131c140139f654f9a22e70b9"
     },
     {
@@ -166,6 +167,7 @@
           "cachedInputTokens": 64931200
         }
       },
+      "verified_seat_packets": 276,
       "archive_sha256": "4c5ad6db2ae46040cb2edf456d5929e2ea198d431d6435a2bc7b3fc835c516be"
     },
     {
@@ -243,6 +245,7 @@
           "cachedInputTokens": 72255488
         }
       },
+      "verified_seat_packets": 296,
       "archive_sha256": "516efb8af614b4d5563d209c276da2248d79446150bbaf14b8ca2bf906dd5ae0"
     },
     {
@@ -285,6 +288,7 @@
           "reasoningOutputTokens": 2682
         }
       },
+      "verified_seat_packets": 198,
       "archive_sha256": "7e6e73701c4534cd55201672dc223d889ab71d2ac04767c88f891e778e1faea3"
     },
     {
@@ -294,7 +298,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 6,
@@ -303,7 +310,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 7,
@@ -312,7 +322,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 8,
@@ -321,7 +334,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 9,
@@ -430,6 +446,7 @@
   },
   "counts": {
     "complete": 4,
-    "unstarted": 12
+    "started": 4,
+    "unstarted": 8
   }
 }

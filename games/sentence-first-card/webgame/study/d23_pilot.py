@@ -3,6 +3,7 @@
 import argparse
 from contextlib import closing
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -254,6 +255,42 @@ def measure(archive):
     )
 
 
+def verify_packets(archive, transcript):
+    """Check the exact content actually delivered against a replay of both seats."""
+    with ZipFile(archive) as z:
+        trace = json.loads(z.read("replay.json"))
+        events = [json.loads(line) for line in z.read("events.jsonl").splitlines()]
+    with gzip.open(transcript, "rt") as f:
+        records = [json.loads(line) for line in f]
+    by_revision = {}
+    for record in records:
+        by_revision.setdefault(record["revision"], []).append(record)
+    seen = set()
+    sequence = dict.fromkeys(engine.SEATS, 0)
+    for revision, state, _ in history.positions(trace["seed"], trace["commands"], engine):
+        entries = by_revision.pop(revision, [])
+        if not entries:
+            if revision <= len(trace["commands"]):
+                raise ValueError(f"Missing model packet at revision {revision}")
+            continue
+        seat = trace["commands"][revision - 1]["role"]
+        choices = engine.options(state, seat)
+        visible = [e for e in events if e["revision"] <= revision and e["visibility"] in ("public", seat)]
+        view = dict(seat=seat, revision=revision, choices=choices, state=engine.project(state, seat), events=visible)
+        first = packet(view, sequence[seat], seat not in seen)
+        retry = {"retry": "Return one of the offered legal action IDs.", "choices": choices}
+        if len(entries) > 2:
+            raise ValueError("More than one model re-prompt")
+        for i, (entry, expected) in enumerate(zip(entries, [first, retry])):
+            if entry["seat"] != seat or entry["retry"] != i or entry["position"] != expected:
+                raise ValueError(f"Seat packet does not reproduce at revision {revision}, attempt {i}")
+        seen.add(seat)
+        sequence[seat] = max((e["seq"] for e in visible), default=0)
+    if by_revision:
+        raise ValueError("Transcript contains decisions past the replay")
+    return len(records)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
@@ -262,6 +299,7 @@ def main():
         "--measure", type=Path, help="Verify and measure a completed analysis archive"
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--transcript", type=Path, help="Audit the exact delivered seat packets")
     args = parser.parse_args()
     if args.game:
         if not args.output:
@@ -273,6 +311,8 @@ def main():
                 {
                     "verified": replay.verify(args.measure),
                     "metrics": measure(args.measure),
+                    **({"verified_seat_packets": verify_packets(args.measure, args.transcript)}
+                       if args.transcript else {}),
                 }
             )
         )
