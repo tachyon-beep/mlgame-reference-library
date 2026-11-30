@@ -1,6 +1,6 @@
 # Docket 0001 proposed errata
 
-**For the Docket maintainer.** Review the setup order, optional hold tokens, and attempt timing as three independently selectable wording corrections. A fourth, optional cross-reference concerns simultaneous private choices. Each proposal preserves the result already specified by the more detailed rule. If an existing consumer produces a different result, hold that change for the engine owner and consumer maintainer. These are proposals against the issued version.
+**For the Docket maintainer.** Review the setup order, optional hold tokens, and attempt timing as three independently selectable wording corrections. A fourth, optional cross-reference concerns simultaneous private choices. Each proposal preserves the result already specified by the more detailed rule. If an existing consumer produces a different result, hold that change for the engine owner and consumer maintainer. A fifth, separately selectable PK-07 amendment records John’s 1 December full-slot Rerun decision. The issued source remains pinned. [Consumer evidence and outstanding upstream work](consumer-review.md)
 
 ## Source and status
 
@@ -21,7 +21,7 @@ git apply --check --whitespace=error --directory=baseline/docket/source /tmp/doc
 
 Supplying one group name repeats the corresponding independent check.
 
-The recovered register records TOWS RC2’s reconciliation against `0001.20261128T1103Z`. The supplied TOWS typeset edition pins the later `1215Z` engine on page 3. Before adopting any proposal, the owner still needs the current consumer list and before/after runtime checks for affected games. The source checks establish patch applicability. [Serial register](../../baseline/docket/source/engines/card/rules/SERIALS.md)
+The recovered register records TOWS RC2’s reconciliation against `0001.20261128T1103Z`. The supplied TOWS typeset edition pins the later `1215Z` engine on page 3. The subsequent review checked the upstream product register, matching TOWS runtime and issued paper, local Alice referee and two complete Alice traces. Each publication decision depends on the outstanding consumer cases and maintainer actions in the [consumer review](consumer-review.md). [Serial register](../../baseline/docket/source/engines/card/rules/SERIALS.md)
 
 ## Proposed changes
 
@@ -29,6 +29,7 @@ The recovered register records TOWS RC2’s reconciliation against `0001.2026112
 - [Mark a hold token only for a printed hold](hold/proposal.md) · [exact replacements](hold/edits.json) · generator option `hold`
 - [Describe early endings and optional responses consistently](attempt/proposal.md) · [exact replacements](attempt/edits.json) · generator option `attempt`
 - [Cross-reference the timing of private choices](visibility/proposal.md) · [exact replacements](visibility/edits.json) · generator option `visibility`
+- [Resolve a hand-played Rerun at full capacity and discard it](rerun/proposal.md) · [exact replacement](rerun/edits.json) · generator option `rerun`
 
 ## Review and adoption
 
@@ -42,7 +43,7 @@ The recovered register records TOWS RC2’s reconciliation against `0001.2026112
    git apply --check /tmp/docket-0001-proposal.patch
    ```
 
-   Add `visibility` to the generator arguments to include proposal 4. Each option may also be reviewed alone.
+   Add `visibility` for proposal 4 or `rerun` for the separate PK-07 amendment. Each option can be reviewed alone.
 3. From the owner’s consumer register, list each setting and its current engine and content pins. Against the proposed text, run the cases above for each affected rule. Compare pre/post legal action order, state, public and seat-private observations, payments, and score. Check one unaffected complete play trace per consumer, including its own setting-specific exceptions. A neutral fixture can probe hard-coded Alice labels and counts. Actual consumer evidence is required for the no-disruption decision.
 4. If there is a behavior change, unresolved consumer difference or absent verification, record the open rule and affected consumers. Hold that proposal. A mechanical change goes through GD-04 with an affirmative benefit to all consumers. Verified wording errata follow AU-03, including updating affected books and pins in the same change. The owner assigns a new UTC `0001.<timestamp>` only on acceptance. Reserve serial 0002 for the tested gold candidate. Existing issued bytes stay addressable.
 
