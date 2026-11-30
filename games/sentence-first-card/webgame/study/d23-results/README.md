@@ -1,12 +1,12 @@
 # D23 row I · Sol and Terra pilot
 
-2 of 16 scheduled games finished and passed the replay audit. Each deal was assigned to the control and Lessons 1 candidate with both seat assignments. The unit of independent replication is the deal.
+4 of 16 scheduled games finished and passed the replay audit. Each deal was assigned to the control and Lessons 1 candidate with both seat assignments. The unit of independent replication is the deal.
 
 | Deal | Game | Stock | Alice | Score (Alice–Wonderland) | Ending | Row I offers | Chosen | Indispensable pair | Calls |
 |---:|---:|---|---|---|---|---:|---:|---:|---:|
-| 1 | 01 | 1258Z | Sol | — | started | — | — | — | — |
+| 1 | 01 | 1258Z | Sol | 12–5 | Chapter 6, Alice | 0 | 0 | 0 | 224 |
 | 1 | 02 | 0444Z | Terra | 11–7 | Chapter 7, Alice | 0 | 0 | 0 | 276 |
-| 1 | 03 | 1258Z | Terra | — | started | — | — | — | — |
+| 1 | 03 | 1258Z | Terra | 11–8 | Chapter 8, Alice | 1 | 0 | 0 | 296 |
 | 1 | 04 | 0444Z | Sol | 11–5 | Chapter 5, Alice | 0 | 0 | 0 | 198 |
 | 2 | 05 | 1258Z | Terra | — | unstarted | — | — | — | — |
 | 2 | 06 | 1258Z | Sol | — | unstarted | — | — | — | — |
@@ -27,14 +27,16 @@ An offer counts once in a Chapter when Alice can choose D23 on row I. The numera
 |---|---|---:|---:|---:|---:|---:|---:|
 | 0444Z | Alice | 1 | 0 | 0 | 0 | 0/0 | 0/0 |
 | 0444Z | Wonderland | 1 | 0 | 0 | 0 | 0/0 | 0/0 |
-| 1258Z | Alice | 0 | 0 | 0 | 0 | 0/0 | 0/0 |
-| 1258Z | Wonderland | 0 | 0 | 0 | 0 | 0/0 | 0/0 |
+| 1258Z | Alice | 1 | 0 | 0 | 0 | 0/0 | 0/0 |
+| 1258Z | Wonderland | 1 | 1 | 1 | 0 | 0/1 | 0/0 |
+
+No Chapter in a completed matched pair has yet offered this row in both versions. The 20-percentage-point avoidance comparison therefore has no denominator. Two games match on deal, Chapter and model assignment. Subsequent play can produce different board states in the same Chapter. The four-deal whole-game collapse screen awaits all eight paired comparisons.
 
 The control is 0001.20261130T0444Z. The candidate is 0001.20261130T1258Z. Each uses Docket 0001.20261128T1215Z and referee 1007Z. For the prepared mechanism and printed change, see [the study protocol](../d23-pilot.md).
 
 | Deal | Audited games | Matching main deal in all four | Calls | Model seconds | Input tokens | Cached input | Output tokens |
 |---:|---:|---|---:|---:|---:|---:|---:|
-| 1 | 2 | pending | 474 | 1,661.9 | 114,767,416 | 110,654,336 | 17,377 |
+| 1 | 4 | yes | 994 | 4,528.9 | 242,953,924 | 234,150,144 | 37,841 |
 | 2 | 0 | pending | 0 | 0.0 | 0 | 0 | 0 |
 | 3 | 0 | pending | 0 | 0.0 | 0 | 0 | 0 |
 | 4 | 0 | pending | 0 | 0.0 | 0 | 0 | 0 |

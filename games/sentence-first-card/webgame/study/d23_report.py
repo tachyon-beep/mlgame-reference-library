@@ -48,6 +48,48 @@ def verify_archive(path, edition):
     return result
 
 
+def paired_diagnostics(rows):
+    pairs = []
+    for block in range(1, 5):
+        for sol_as in ("alice", "wonderland"):
+            assigned = [
+                r for r in rows
+                if r["block"] == block and r[sol_as] == "gpt-6.2-sol"
+            ]
+            if any(r["status"] != "complete" for r in assigned):
+                continue
+            by_stock = {r["edition"]: r for r in assigned}
+            old, new = by_stock[CONTROL], by_stock[D23_RUNG1]
+            old_offers, new_offers = old["metrics"]["offers"], new["metrics"]["offers"]
+            common = sorted(old_offers.keys() & new_offers.keys(), key=int)
+            pairs.append(dict(
+                block=block, sol_as=sol_as, control_game=old["game"], candidate_game=new["game"],
+                shared_offer_chapters=common,
+                control_selected=sum(old_offers[c]["chosen"] for c in common),
+                candidate_selected=sum(new_offers[c]["chosen"] for c in common),
+                control_winner=old["verified"]["winner"],
+                candidate_winner=new["verified"]["winner"],
+            ))
+    count = sum(len(p["shared_offer_chapters"]) for p in pairs)
+    control_select = sum(p["control_selected"] for p in pairs)
+    candidate_select = sum(p["candidate_selected"] for p in pairs)
+    collapse = []
+    if len(pairs) == 8:
+        for seat in ("alice", "wonderland"):
+            other = "alice" if seat == "wonderland" else "wonderland"
+            if all(p["candidate_winner"] == other for p in pairs):
+                predecessor_deals = [
+                    block for block in range(1, 5)
+                    if all(p["control_winner"] != other for p in pairs if p["block"] == block)
+                ]
+                if len(predecessor_deals) >= 2:
+                    collapse.append(dict(seat=seat, predecessor_deals=predecessor_deals))
+    return dict(pairs=pairs, shared_opportunities=count,
+                control_selected=control_select, candidate_selected=candidate_select,
+                avoidance_flag=(control_select - candidate_select) * 5 >= count if count else None,
+                whole_game_screen_complete=len(pairs) == 8, collapse_flags=collapse)
+
+
 def audit(input_dir, output):
     output.mkdir(parents=True, exist_ok=True)
     report = []
@@ -162,6 +204,7 @@ def audit(input_dir, output):
         blocks=blocks,
         groups=groups,
         games=report,
+        paired_diagnostics=paired_diagnostics(report),
         counts=dict(Counter(r["status"] for r in report)),
     )
     dump(output / "study.json", result)

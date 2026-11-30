@@ -2,8 +2,8 @@
   "blocks": [
     {
       "block": 1,
-      "completed": 2,
-      "same_deal_confirmed": false
+      "completed": 4,
+      "same_deal_confirmed": true
     },
     {
       "block": 2,
@@ -55,7 +55,7 @@
     {
       "edition": "0001.20261130T1258Z",
       "sol_as": "alice",
-      "completed": 0,
+      "completed": 1,
       "eligible": 0,
       "selected": 0,
       "bypassed": 0,
@@ -63,20 +63,24 @@
       "indispensable": 0,
       "per_offer": null,
       "per_visit": null,
-      "winners": {}
+      "winners": {
+        "alice": 1
+      }
     },
     {
       "edition": "0001.20261130T1258Z",
       "sol_as": "wonderland",
-      "completed": 0,
-      "eligible": 0,
+      "completed": 1,
+      "eligible": 1,
       "selected": 0,
-      "bypassed": 0,
+      "bypassed": 1,
       "unresolved": 0,
       "indispensable": 0,
-      "per_offer": null,
+      "per_offer": 0.0,
       "per_visit": null,
-      "winners": {}
+      "winners": {
+        "alice": 1
+      }
     }
   ],
   "games": [
@@ -87,10 +91,40 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 224,
+        "events": 417,
+        "scores": {
+          "alice": 12,
+          "wonderland": 5
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "1bae213f3557e5078d35f6caa88a93688ebfeaaa3ff0b87dff66ad582a9221d2",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 224,
+        "malformed": 1,
+        "model_latency_seconds": 1303.61,
+        "tokens": {
+          "totalTokens": 53426414,
+          "inputTokens": 53417966,
+          "outputTokens": 8448,
+          "cachedInputTokens": 51240320,
+          "reasoningOutputTokens": 3514
+        }
+      },
+      "archive_sha256": "6e8e56da5e42fdab01160cb8c25f97fe48122336131c140139f654f9a22e70b9"
     },
     {
       "game": 2,
@@ -141,10 +175,75 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 297,
+        "events": 526,
+        "scores": {
+          "alice": 11,
+          "wonderland": 8
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "1bae213f3557e5078d35f6caa88a93688ebfeaaa3ff0b87dff66ad582a9221d2",
+        "offers": {
+          "8": {
+            "revision": 278,
+            "alternatives": [
+              "D21",
+              "D10",
+              "D11",
+              "D07",
+              "D23"
+            ],
+            "chosen": false,
+            "resolved": true,
+            "commit": {
+              "chapter": "8",
+              "revision": "285",
+              "door": "D10",
+              "chosen_row": "I",
+              "party": "[\"Alice Out of Patience\",\"Alice, Nine Feet High\",\"Alice, Ten Inches High\"]",
+              "starting_composure": "{\"Alice Out of Patience\":3,\"Alice, Nine Feet High\":3,\"Alice, Ten Inches High\":3}",
+              "starting_flustered": "[]",
+              "kit": "[\"p36\",\"p26\"]",
+              "begin_in_hand": "0",
+              "begin_sleeved_here": "0",
+              "alice_comfits": "3",
+              "fresh_bare_minimum": "3",
+              "fresh_funded_begin_minimum": "3",
+              "fresh_assistant_required_stages": "[]",
+              "fresh_begin_rescue_constraint": "",
+              "stage_tries": "3",
+              "stage_tries_with_second_paid": "0",
+              "begin_voiced": "0",
+              "outcome": "clean"
+            },
+            "indispensable": false
+          }
+        },
+        "selected": 0,
+        "bypassed": 1,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 296,
+        "malformed": 0,
+        "model_latency_seconds": 1563.39,
+        "tokens": {
+          "totalTokens": 74780558,
+          "inputTokens": 74768542,
+          "outputTokens": 12016,
+          "reasoningOutputTokens": 5558,
+          "cachedInputTokens": 72255488
+        }
+      },
+      "archive_sha256": "516efb8af614b4d5563d209c276da2248d79446150bbaf14b8ca2bf906dd5ae0"
     },
     {
       "game": 4,
@@ -297,9 +396,40 @@
       "status": "unstarted"
     }
   ],
+  "paired_diagnostics": {
+    "pairs": [
+      {
+        "block": 1,
+        "sol_as": "alice",
+        "control_game": 4,
+        "candidate_game": 1,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
+      },
+      {
+        "block": 1,
+        "sol_as": "wonderland",
+        "control_game": 2,
+        "candidate_game": 3,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
+      }
+    ],
+    "shared_opportunities": 0,
+    "control_selected": 0,
+    "candidate_selected": 0,
+    "avoidance_flag": null,
+    "whole_game_screen_complete": false,
+    "collapse_flags": []
+  },
   "counts": {
-    "started": 2,
-    "complete": 2,
+    "complete": 4,
     "unstarted": 12
   }
 }

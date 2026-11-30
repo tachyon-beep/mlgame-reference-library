@@ -65,6 +65,26 @@ def write_summary(report, directory):
             f"{needed}/{g['eligible']} | {needed}/{g['selected']} |"
         )
 
+    matched = report["paired_diagnostics"]
+    n = matched["shared_opportunities"]
+    paired_text = (
+        f"Among {n} matched eligible Chapters Alice selected the control "
+        f"{matched['control_selected']} times and the candidate {matched['candidate_selected']} times. "
+        f"The 20-percentage-point avoidance screen {'tripped' if matched['avoidance_flag'] else 'did not trip'}."
+        if n else
+        "No Chapter in a completed matched pair has yet offered this row in both versions. "
+        "The 20-percentage-point avoidance comparison therefore has no denominator."
+    )
+    if matched["whole_game_screen_complete"]:
+        collapse = matched["collapse_flags"]
+        whole_game = (
+            f"The whole-game collapse screen flagged {', '.join(p['seat'] for p in collapse)}."
+            if collapse else "Neither seat met the preregistered whole-game collapse criterion."
+        )
+    else:
+        whole_game = "The four-deal whole-game collapse screen awaits all eight paired comparisons."
+    lines.extend(["", paired_text + " Two games match on deal, Chapter and model assignment. "
+                  "Subsequent play can produce different board states in the same Chapter. " + whole_game])
     lines.extend([
         "",
         "The control is 0001.20261130T0444Z. The candidate is 0001.20261130T1258Z. "
