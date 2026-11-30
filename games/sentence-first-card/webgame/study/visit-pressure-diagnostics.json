@@ -14,6 +14,7 @@
     "Mara": "Curious Alice"
   },
   "TOWS": {
+    "minimum_conceded_clauses_4": 500,
     "cases": 4756,
     "bare_feasible": 873,
     "bare_six": 507,
@@ -26,7 +27,12 @@
     "both_relaxations_feasible": 3847,
     "both_relaxations_six": 0,
     "baseline_six_still_six_both_relaxations": 0,
+    "minimum_conceded_clauses_3": 1054,
+    "minimum_conceded_clauses_5": 222,
+    "minimum_conceded_clauses_2": 1121,
+    "minimum_conceded_clauses_1": 910,
     "funded_conversions_clause_coverage": 654,
+    "minimum_conceded_clauses_0": 873,
     "six_forced_by_printed_multi_at_all_three": 467,
     "bare_fails_when_stage_1_unassisted": 648,
     "bare_fails_when_stage_2_unassisted": 591,
@@ -35,11 +41,16 @@
     "baseline_survives_all_three_separate_restrictions_with_reply": 873,
     "funded_conversions_shared_boosts": 98,
     "funded_conversions_single_stage_levels": 158,
+    "minimum_conceded_clauses_6": 68,
     "baseline_fails_1_of_three_unassisted_stages": 188,
     "baseline_fails_2_of_three_unassisted_stages": 98,
-    "baseline_fails_0_of_three_unassisted_stages": 80
+    "baseline_fails_0_of_three_unassisted_stages": 80,
+    "minimum_one_on_finale_or_trial": 84,
+    "minimum_conceded_clauses_7": 6,
+    "minimum_conceded_clauses_8": 2
   },
   "Alice": {
+    "minimum_conceded_clauses_1": 1324,
     "cases": 4797,
     "bare_feasible": 1170,
     "bare_six": 27,
@@ -53,6 +64,9 @@
     "both_relaxations_feasible": 3030,
     "both_relaxations_six": 0,
     "baseline_six_still_six_both_relaxations": 0,
+    "minimum_conceded_clauses_2": 1318,
+    "minimum_conceded_clauses_3": 676,
+    "minimum_conceded_clauses_0": 1170,
     "six_forced_by_printed_multi_at_all_three": 22,
     "bare_fails_when_stage_1_unassisted": 133,
     "bare_fails_when_stage_2_unassisted": 241,
@@ -62,7 +76,11 @@
     "baseline_fails_0_of_three_unassisted_stages": 717,
     "funded_conversions_shared_boosts": 84,
     "baseline_fails_2_of_three_unassisted_stages": 81,
+    "minimum_conceded_clauses_4": 224,
+    "minimum_conceded_clauses_5": 79,
     "funded_conversions_single_stage_levels": 292,
-    "baseline_fails_3_of_three_unassisted_stages": 27
+    "baseline_fails_3_of_three_unassisted_stages": 27,
+    "minimum_one_on_finale_or_trial": 60,
+    "minimum_conceded_clauses_6": 6
   }
 }

@@ -2,8 +2,9 @@
 
 import argparse
 from collections import Counter
+from functools import cache
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, product
 import json
 from pathlib import Path
 
@@ -65,9 +66,48 @@ def conversion_reason(stages, party, cost_at_level_one):
     return "shared_boosts" if individually_possible else "single_stage_levels"
 
 
+@cache
+def bare_route_gaps(required, party):
+    """Minimum number of unmet clauses on one route for each choice of who boosts."""
+    result = {0: len(required)}  # A leader may pay without contributing.
+    needed = dict(required)
+    for count in (1, 2):
+        for members in combinations(range(len(party)), count):
+            choices = [
+                [(cap, n) for cap, n in party[i] if cap in needed] for i in members
+            ]
+            for values in product(*choices):
+                # Any positive contributor may lead. A second one may only assist.
+                for booster in (None, *members):
+                    supplied = Counter()
+                    for member, (cap, value) in zip(members, values):
+                        supplied[cap] += value + (member == booster)
+                    gaps = sum(supplied[cap] < threshold for cap, threshold in required)
+                    mask = 0 if booster is None else 1 << booster
+                    result[mask] = min(result.get(mask, len(required)), gaps)
+    return tuple(result.items())
+
+
+def minimum_bare_concessions(stages, party):
+    """Count missed stage clauses directly without modelling a Reply."""
+    totals = {0: 0}
+    for stage in stages:
+        following = {}
+        for line in stage:
+            for boost, gaps in bare_route_gaps(line, party):
+                for spent, total in totals.items():
+                    if spent & boost:
+                        continue
+                    mask = spent | boost
+                    if mask not in following or total + gaps < following[mask]:
+                        following[mask] = total + gaps
+        totals = following
+    return min(totals.values())
+
+
 def examine(profiles, rows):
     result = Counter()
-    for stages in rows.values():
+    for (target, _), stages in rows.items():
         modified = {
             "level_one": level_one(stages),
             "either_clause": either_clause(stages),
@@ -77,6 +117,16 @@ def examine(profiles, rows):
         for size in (1, 2, 3):
             for party in combinations(profiles.values(), size):
                 bare, funded = base.minimum_spend(stages, party)
+                gaps = minimum_bare_concessions(stages, party)
+                if (gaps == 0) != (bare is not None) or (gaps <= 1) != (
+                    funded is not None
+                ):
+                    raise ValueError(
+                        "Direct concession minimum disagrees with bare/funded feasibility"
+                    )
+                result[f"minimum_conceded_clauses_{gaps}"] += 1
+                if gaps == 1 and target in {"P10", "P28", "P30", "T1", "T2", "T3"}:
+                    result["minimum_one_on_finale_or_trial"] += 1
                 result["cases"] += 1
                 result["bare_feasible"] += bare is not None
                 result["bare_six"] += bare == 6

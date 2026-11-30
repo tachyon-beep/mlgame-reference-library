@@ -7,6 +7,20 @@ from webgame.study import visit_pressure_diagnostics as diagnostics
 
 
 class VisitPressureTests(unittest.TestCase):
+    def test_one_clause_counts_once_per_occurrence_regardless_of_level(self):
+        party = ((("X", 2),),)
+        missing_three = ((("Y", 3),),)
+        existing = ((("X", 2),),)
+        self.assertEqual(
+            diagnostics.minimum_bare_concessions(
+                (missing_three, existing, existing), party
+            ),
+            1,
+        )
+        self.assertEqual(
+            diagnostics.minimum_bare_concessions((missing_three,) * 3, party), 3
+        )
+
     def test_two_distinct_clauses_need_two_people_even_at_level_one(self):
         stage = ((("X", 2), ("Y", 1)),)
         rows = (stage,) * 3
@@ -34,6 +48,7 @@ class VisitPressureTests(unittest.TestCase):
         ]:
             with self.subTest(reason=reason):
                 self.assertEqual(visits.minimum_spend(stages, team), (None, 3))
+                self.assertEqual(diagnostics.minimum_bare_concessions(stages, team), 1)
                 relaxed, _ = visits.minimum_spend(diagnostics.level_one(stages), team)
                 self.assertEqual(
                     diagnostics.conversion_reason(stages, team, relaxed), reason
