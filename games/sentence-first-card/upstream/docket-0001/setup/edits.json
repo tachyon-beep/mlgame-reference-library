@@ -1,0 +1,17 @@
+[
+  {
+    "rule": "SU-01, p. 10",
+    "before": "Choose who is Solver and who is Setter.",
+    "after": "Choose who is Solver and who is Setter. Play the prologue (section 14) before dealing the main board or either hand."
+  },
+  {
+    "rule": "SU-09, p. 10",
+    "before": "Play the prologue (section 14). Then begin cycle 1",
+    "after": "Apply the prologue result as directed in PL-04. Then begin cycle 1"
+  },
+  {
+    "rule": "PL-04, p. 23",
+    "before": "and carry out setup (section 4). Then apply the result:",
+    "after": "and continue at SU-02. Complete SU-02 through SU-08. At SU-09 apply the result:"
+  }
+]
