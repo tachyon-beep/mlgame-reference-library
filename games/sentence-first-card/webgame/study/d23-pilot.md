@@ -16,6 +16,8 @@ SENTENCE_FIRST_EDITION=0001.20261130T1258Z python3 -m webgame.study.d23_pilot --
 python3 -m webgame.study.d23_report var/d23-pilot webgame/study/d23-results
 ```
 
+After auditing and measuring the first four games, run the remaining registered deals with `python3 -m webgame.study.d23_blocks 2 4`. The runner keeps four games active per deal, audits all four before opening the next deal, and preserves every attempted game directory.
+
 The schedule lists the required edition per game. Start each numbered game once with a new output directory. Use the registered edition in a separate process for each run. The local Codex installation must authenticate both models. The per-run database and receipts are in the private working directory. The report archives completed analyses and compressed model decision transcripts. For each completed game, it checks the replay against its stock, rejects it under the other stock, and matches every accepted model decision to the SQL command. Interrupted games retain their status and reason.
 
 An exposure is an actual offer to visit D23 at row I. Reconsidering a Door counts once in that Chapter. The main outcome counts exposed offers followed by a D23 visit with a successful stage where both Alices were indispensable in the recorded allocation. Keep bypasses in that denominator. Inspect the individual choices and reports when the edited Door is rare. Decisions, tokens and elapsed model seconds measure the cost of running later blocks. The ordinary pilot is separate from the targeted D01 breakpoint already described in the alignment programme.
