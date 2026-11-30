@@ -8,7 +8,7 @@ from unittest.mock import patch
 from tests.test_attempts import NERVE, POLITE, TALL, act, card, events, find, fixture
 from tests.test_lifecycle import position
 from webgame import attempts, engine, lifecycle, preparation
-from webgame.catalog import ASPECTS, CANDIDATE, CARDS, DATA
+from webgame.catalog import ASPECTS, CANDIDATE, CARDS, DATA, DOORS
 from webgame.common import RIBBON, spawn_piece
 
 
@@ -39,6 +39,51 @@ class RibbonTests(unittest.TestCase):
             (RIBBON, "trimming", "alice", 1),
         )
         self.enterContext(patch.dict(CARDS, {COPY: record}))
+
+    def test_ribbon_receipt_counts_only_the_saving_after_other_modifiers_and_the_floor(
+        self,
+    ):
+        from webgame.study.combined_replay import observations
+
+        for base, other_cheap, costly, expected in (
+            (3, 1, 0, 2),
+            (3, 4, 0, 0),
+            (0, 0, 0, 0),
+            (3, 0, 2, 4),
+        ):
+            with self.subTest(base=base, other_cheap=other_cheap, costly=costly):
+                s = fixture("D04", row=2, stage=2, party=(NERVE, TALL))
+                wearer = attach(s, NERVE)
+                s["hands"]["alice"] = [BEGIN]
+                panel = dict(
+                    effect="price",
+                    scope="local",
+                    rows=[2],
+                    payment="hand_retort",
+                    cheap=other_cheap,
+                    costly=costly,
+                )
+                with (
+                    patch.dict(DOORS["D04"], panel_effects=[panel]),
+                    patch.dict(CARDS[BEGIN], price=base),
+                ):
+                    visit_retort(s, NERVE)
+                    without = deepcopy(s)
+                    del without["pieces"][wearer]
+                    prices = []
+                    for branch in (without, s):
+                        offer = retort_for(branch, BEGIN)
+                        events = engine.advance(branch, "alice", offer["id"])
+                        receipt = next(e for e in events if e["kind"] == "retort")
+                        prices.append(receipt["data"]["price"])
+                saving = prices[0] - prices[1]
+                self.assertEqual(prices[1], expected)
+                self.assertEqual(receipt["data"].get("favour", 0), saving)
+                self.assertEqual(RIBBON in offer["detail"], saving > 0)
+                records = observations([dict(receipt, revision=1)])
+                self.assertEqual(
+                    [r["paid"] for r in records], [expected] if saving else []
+                )
 
     def test_set_out_names_host_before_ordinary_price_and_turn(self):
         s = position([("D04", 1)])

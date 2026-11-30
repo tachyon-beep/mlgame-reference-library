@@ -5,7 +5,7 @@ import io
 import json
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from . import cooperation, engine, history, store, visit_baselines
+from . import cooperation, engine, history, referees, store, visit_baselines
 
 from .catalog import VARIANT
 
@@ -134,7 +134,7 @@ def archive(db, uid, mid, scope):
             raise store.Failure(
                 409, "Full play data becomes available after the match."
             )
-        store.check_version(game)
+        referee = store.check_version(game)
         seat = game["seat"]
         events = store.events(
             db, mid, scope if scope == "analysis" else seat if scope == "seat" else None
@@ -181,10 +181,14 @@ def archive(db, uid, mid, scope):
     )
     if scope == "analysis":
         meta["participants"] = participant_codes
+    if game["open_placement"]:
+        meta["open_placement"] = True
+    if referee is not referees.legacy:
+        meta["event_vocabulary"] = {"docket": meta["docket"], "field": "data.docket_refs"}
     files = {"events.jsonl": lines(events), "manifest.json": json.dumps(meta, indent=2)}
     files.update(event_tables(events))
     files["position.json"] = json.dumps(
-        engine.project(state, seat if scope == "seat" else None),
+        referee.project(state, seat if scope == "seat" else None),
         ensure_ascii=False,
         indent=2,
     )
@@ -194,7 +198,7 @@ def archive(db, uid, mid, scope):
     def verified_positions():
         try:
             for revision, state_at_revision, effects in history.positions(
-                game["seed"], commands
+                game["seed"], commands, referee, bool(game["open_placement"])
             ):
                 yield revision, state_at_revision, effects
         except ValueError as exc:
@@ -215,7 +219,7 @@ def archive(db, uid, mid, scope):
         observations = []
         last_hash = None
         for revision, historical, _ in verified_positions():
-            position = engine.project(historical, audience)
+            position = referee.project(historical, audience)
             current_hash = engine.digest(position)
             if current_hash != last_hash:
                 observations.append(
@@ -256,6 +260,12 @@ def archive(db, uid, mid, scope):
     )
     if scope == "analysis":
         files["README.txt"] += cooperation.GUIDE + visit_baselines.GUIDE
+    if referee is not referees.legacy:
+        files["README.txt"] += (
+            "In events.jsonl, data.docket_refs lists applicable Docket Appendix A codes or shared plain terms. "
+            "The manifest pins the Docket edition. Read kind and data to distinguish a declaration, payment, pass "
+            "or result. Multiple events can refer to one action. Events without a mapped term omit the field.\n"
+        )
     buf = io.BytesIO()
     with ZipFile(buf, "w", ZIP_DEFLATED) as z:
         for name, data in files.items():

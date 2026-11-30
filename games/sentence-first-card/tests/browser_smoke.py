@@ -22,7 +22,7 @@ import time
 from zipfile import ZipFile, is_zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from webgame import engine, replay  # noqa: E402
+from webgame import referees, replay  # noqa: E402
 
 
 class Browser:
@@ -449,6 +449,67 @@ def check_route_cues(tab):
         assert all(not row["seals"] for row in rows if not row["active"])
 
 
+def check_declared_targets(tab):
+    from unittest.mock import patch
+    from tests.test_attempts import SMALL, fixture
+    from tests.test_rule_corrections import consider_position, voice_consider
+    from webgame import attempts, engine
+    from webgame.catalog import CARDS, DOORS
+    from webgame.common import spawn_piece
+
+    def decision(state, seat):
+        game = {"state": engine.project(state, seat), "seat": seat, "status": "active"}
+        return tab.js(
+            """(g => {
+                const saved=table.game, box=byId("decision"), original=[...box.childNodes];
+                try { table.game=g; renderDecision(); return box.textContent; }
+                finally { table.game=saved; box.replaceChildren(...original); }
+            })("""
+            + json.dumps(game)
+            + ")"
+        )
+
+    s, target = consider_position(2)
+    voice_consider(s)
+    for seat, name in (
+        ("alice", "Face-down Personage"),
+        ("wonderland", "The White Rabbit"),
+    ):
+        text = decision(s, seat)
+        assert (
+            f"Named target · {name} ({target}) · Temper 2 at {DOORS['D05']['name']}"
+            in text
+        )
+        if seat == "alice":
+            assert "The White Rabbit" not in text
+    for mode in ("hint", "reveal"):
+        s = fixture("D13", row=1)
+        target = spawn_piece(
+            s, "The White Rabbit", "personage", "wonderland", "D13", known=False
+        )
+        scout = dict(
+            name="Scout test",
+            kind="retort",
+            price=1,
+            text="",
+            scout_reply={"op": "gain_supplies", "amount": 2},
+        )
+        with patch.dict(CARDS, {"fixture-scout": scout}):
+            engine.advance(
+                s,
+                "alice",
+                attempts._id("peek", SMALL, "hint" if mode == "hint" else target),
+            )
+        text = decision(s, "alice")
+        announced = (
+            "gain a Hint"
+            if mode == "hint"
+            else f"reveal Face-down Personage ({target}) · Temper 0"
+        )
+        assert f"{SMALL} will Peek to {announced} at {DOORS['D13']['name']}" in text
+        assert "The White Rabbit" not in text
+
+
 def play(tabs, match_id):
     phases = set()
     rejoined = False
@@ -571,10 +632,12 @@ def check_note_recovery(tabs, before, after):
 
 def verify_archives(archives, prediction_revision, closing_answer):
     expected = {audience: [] for audience in ("public", "alice", "wonderland")}
+    with ZipFile(archives["alice"]["analysis"]) as z:
+        referee = referees.for_build(json.loads(z.read("manifest.json"))["engine"])
 
     def observe(revision, state):
         for audience, history in expected.items():
-            position = engine.project(state, None if audience == "public" else audience)
+            position = referee.project(state, None if audience == "public" else audience)
             if not history or history[-1]["state"] != position:
                 # The engine mutates a reused state across commands.
                 history.append(
@@ -634,7 +697,7 @@ def verify_archives(archives, prediction_revision, closing_answer):
     return result
 
 
-def smoke(browser, origin, directory):
+def smoke(browser, origin, directory, *, open_placement=False):
     tag = "smoke_" + secrets.token_hex(6)
     password = secrets.token_urlsafe(24)
     tabs = {}
@@ -646,15 +709,23 @@ def smoke(browser, origin, directory):
     alice, wonderland = tabs["alice"], tabs["wonderland"]
     check_recording_consent(alice, "create-form")
     check_route_cues(alice)
+    check_declared_targets(alice)
     for card in ("c07-1", "c07-2"):
         rendered = alice.js("handCard(" + json.dumps(card) + ").textContent")
         assert (
             "Raise Manners by 1" in rendered and "Never repeat the advance" in rendered
         )
-    assert alice.js(
-        "handCard('c07-3').querySelector('.status-note').textContent.includes('automatically')"
+    consider_notes = alice.js(
+        "(() => {const saved=table.game; try {return [false,true,undefined].map(legacy => {"
+        "table.game={...saved,legacy}; return handCard('c07-3').querySelector('.status-note').textContent;});}"
+        "finally {table.game=saved;}})()"
     )
+    assert "choose how much Temper" in consider_notes[0]
+    assert "automatically removes" in consider_notes[1]
+    assert consider_notes[2] == consider_notes[1]
     assert alice.js("handCard('c07-3').querySelector('a').hash==='#page=74'")
+    if open_placement:
+        alice.js("document.querySelector('#create-form [name=open_placement]').click()")
     alice.js(
         "document.querySelector('#create-form .consent input').click();"
         "document.querySelector('#create-form button[type=submit]').click()"
@@ -665,6 +736,10 @@ def smoke(browser, origin, directory):
         "document.readyState==='complete' && !byId('join-form').hidden && byId('room-input').value"
     )
     check_recording_consent(wonderland, "join-form")
+    if open_placement:
+        assert "placement=open" in alice.js("byId('invite-url').value")
+        assert not wonderland.js("document.querySelector('#join-form [name=open_placement]').checked")
+        wonderland.js("document.querySelector('#join-form [name=open_placement]').click()")
     wonderland.js(
         "document.querySelector('#join-form .consent input').click();"
         "document.querySelector('#join-form button[type=submit]').click()"
@@ -672,6 +747,7 @@ def smoke(browser, origin, directory):
     for seat, tab in tabs.items():
         tab.wait("table.game?.status==='active'")
         assert tab.js("table.game.seat") == seat
+        assert tab.js("table.game.open_placement") == open_placement
     match_id = alice.js("table.game.id")
     alice.call(
         "Emulation.setDeviceMetricsOverride",
@@ -747,11 +823,12 @@ def smoke(browser, origin, directory):
     alice.saved_table(match_id)
     alice.wait("table.game?.status==='finished' && table.game.seat==='alice'")
     assert not browser.errors, browser.errors
-    print(json.dumps({"decisions": decisions, "phases": sorted(phases), **result}))
+    print(json.dumps({"decisions": decisions, "open_placement": open_placement, "phases": sorted(phases), **result}))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--open-placement", action="store_true", help="Agree to VA-01 with both seats.")
     parser.add_argument(
         "--origin", required=True, help="URL of a disposable Sentence First instance"
     )
@@ -772,7 +849,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="sentence-first-browser-") as temp:
         directory = Path(temp)
         with launch(executable, directory / "profile", args.no_sandbox) as browser:
-            smoke(browser, args.origin.rstrip("/"), directory)
+            smoke(browser, args.origin.rstrip("/"), directory, open_placement=args.open_placement)
 
 
 if __name__ == "__main__":

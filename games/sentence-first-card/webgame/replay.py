@@ -5,12 +5,15 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from . import cooperation, engine, history, visit_baselines
+from . import cooperation, engine, history, referees, visit_baselines
 from .catalog import CONTENT_HASH, EDITIONS, VARIANT
 from .export import DECISION_FIELDS, SCHEMA, csv_file, event_tables
 
 
-def verify(path, observation=None):
+def verify(path, observation=None, *, view=None):
+    """Observers receive referee state, or the build's own projection for a named view."""
+    if view not in (None, "public", "alice", "wonderland"):
+        raise ValueError("Unknown observation view")
     with ZipFile(path) as archive:
         manifest = json.loads(archive.read("manifest.json"))
         if (
@@ -22,10 +25,15 @@ def verify(path, observation=None):
         if (
             any(manifest[k] != v for k, v in EDITIONS.items())
             or manifest.get("variant") != VARIANT
-            or manifest["engine"] != engine.BUILD
             or manifest["stock_sha256"] != CONTENT_HASH
         ):
             raise ValueError("Use the checkout pinned by this match.")
+        referee = referees.for_build(manifest["engine"])
+        open_placement = manifest.get("open_placement", False)
+        if type(open_placement) is not bool or (
+            open_placement and referee is referees.legacy
+        ):
+            raise ValueError("Invalid placement option for this referee")
         trace = json.loads(archive.read("replay.json"))
         recorded = [
             json.loads(line) for line in archive.read("events.jsonl").splitlines()
@@ -36,7 +44,9 @@ def verify(path, observation=None):
 
         def checked_positions():
             nonlocal last, pos, s
-            for last, s, effects in history.positions(trace["seed"], trace["commands"]):
+            for last, s, effects in history.positions(
+                trace["seed"], trace["commands"], referee, open_placement
+            ):
                 for effect in effects:
                     # Receipt times come from the server clock. Compare the deterministic fields.
                     if pos >= len(recorded):
@@ -61,7 +71,12 @@ def verify(path, observation=None):
                         )
                     pos += 1
                 if observation:
-                    observation(last, s)
+                    observation(
+                        last,
+                        s
+                        if view is None
+                        else referee.project(s, None if view == "public" else view),
+                    )
                 yield last, s, effects
 
         if manifest["schema"] == SCHEMA:
@@ -87,7 +102,7 @@ def verify(path, observation=None):
             or engine.digest(manifest["scores"]) != engine.digest(s["scores"])
             or not s["result"]
             or manifest["winner"] != s["result"]
-            or engine.digest(position) != engine.digest(engine.project(s))
+            or engine.digest(position) != engine.digest(referee.project(s))
         ):
             raise ValueError("Final position or event history differs")
         if manifest["schema"] == SCHEMA or "cooperation.csv" in archive.namelist():
@@ -117,14 +132,12 @@ if __name__ == "__main__":
             json.dumps(
                 {
                     "revision": rev,
-                    "state": engine.project(
-                        s, None if args.view == "public" else args.view
-                    ),
+                    "state": s,
                 },
                 ensure_ascii=False,
             )
         )
 
-    result = verify(args.archive, show if args.view else None)
+    result = verify(args.archive, show if args.view else None, view=args.view)
     if not args.view:
         print(json.dumps(result))

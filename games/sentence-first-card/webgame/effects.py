@@ -139,14 +139,14 @@ VERSES = set(
 )
 STATIC_RAISES = keyed(
     {
-        "The Queen of Hearts": ("insist", "Nerve", 2),
+        "The Queen of Hearts": ("insist", "Nerve", 1),
         "The Duchess": ("insist", "Lessons", 1),
         "The Hatter": ("insist", "Curiosity", 1),
         "The King of Hearts": ("raise", "Nerve", 1),
         "The Mock Turtle": ("raise", "Lessons", 1),
         "The White Rabbit": ("insist", "Small", 1),
         "The Mouse": ("insist", "Lessons", 1),
-        "Time Himself": ("insist", "Curiosity", 2),
+        "Time Himself": ("insist", "Curiosity", 1),
         "The March Hare": ("insist", "Manners", 1),
         "Bill the Lizard": ("raise", "Small", 1),
         "The Frog-Footman": ("insist", "Nerve", 1),
@@ -238,7 +238,7 @@ def requirements_after(original, effect, *, heart=False):
         and can_raise(result, "Manners", True)
     ):
         result["Tall"] -= 1
-        result["Manners"] = min(3, result.get("Manners", 0) + 1)
+        result["Manners"] = min(3, result.get("Manners", 0) + effect.get("value", 1))
     elif op == "exchange":
         other = effect["other"]
         if cap in result and other in result and result[cap] != result[other]:
@@ -270,6 +270,7 @@ def objections(
     heated_persons,
     alice_coins,
     heart=False,
+    potent=1,
 ):
     """Yield only choices with a positive matching target in this response window.
 
@@ -289,7 +290,7 @@ def objections(
     if k in STATIC_RAISES:
         op, cap, value = STATIC_RAISES[k]
         if can_raise(req, cap, op == "insist"):
-            yield {"op": op, "cap": cap, "value": value}
+            yield {"op": op, "cap": cap, "value": potent if value == 1 else value}
     elif k == "offwithherhead" and can_raise(req, "Nerve", True):
         yield {"op": "heart_insist", "cap": "Nerve"}
     elif k in BOUND or k == "thelory":
@@ -301,14 +302,14 @@ def objections(
             ):
                 continue
             if can_raise(req, cap, False):
-                yield {"op": "raise", "cap": cap, "value": 1}
+                yield {"op": "raise", "cap": cap, "value": potent}
     elif k == "thedormouse":
         for left, right in combinations(req, 2):
             if req[left] != req[right]:
                 yield {"op": "exchange", "cap": left, "other": right}
     elif k == "thepigeon":
         if requirements_after(req, {"op": "pigeon"}) != req:
-            yield {"op": "pigeon"}
+            yield {"op": "pigeon", **({"value": potent} if potent > 1 else {})}
     elif k == "twofiveandseven":
         for cap, level in req.items():
             if level == 1:

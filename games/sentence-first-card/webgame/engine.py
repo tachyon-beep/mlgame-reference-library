@@ -4,14 +4,9 @@ import hashlib
 import json
 
 from . import attempts, lifecycle, preparation
-from .catalog import EDITION, EXPERIMENTAL
 from .common import choice, emit, other
 
-BUILD = (
-    f"sentence-first-table.{EDITION}"
-    if EXPERIMENTAL
-    else "sentence-first-table.0001.20261130T0541Z"
-)
+BUILD = "sentence-first-table.0001.20261130T1007Z"
 SEATS = ("alice", "wonderland")
 
 
@@ -98,15 +93,16 @@ def project(s, seat=None):
                 "loc",
                 "known",
                 "used",
-                "temper",
-                "peeve",
                 "paid",
                 "shushed",
                 "temporary",
                 "permanent",
+                "rerun",
             )
             if k in p
         }
+        if p["kind"] == "personage":
+            piece.update(temper=p["temper"], peeve=p["peeve"])
         piece["name"] = (
             p["name"]
             if p["known"] or p["owner"] == seat

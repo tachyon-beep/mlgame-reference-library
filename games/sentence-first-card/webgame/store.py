@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import engine, lifecycle
+from . import engine, referees
 from .catalog import CONTENT_HASH, EDITIONS
 
 SCHEMA = Path(__file__).with_name("schema.sql")
@@ -50,12 +50,12 @@ def initialize(path):
         if version == 0:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA.read_text() + "\nCOMMIT;")
             version = 1
-        for target in (2, 3, 4):
+        for target in (2, 3, 4, 5):
             if version == target - 1:
                 migration = SCHEMA.with_name(f"schema-v{target}.sql").read_text()
                 db.executescript("BEGIN IMMEDIATE;\n" + migration + "\nCOMMIT;")
                 version = target
-        if version != 4:
+        if version != 5:
             raise RuntimeError(f"Unsupported database schema {version}")
 
 
@@ -78,7 +78,9 @@ def record_note(db, uid, mid, text, revision, request_id=None, expected_seat=Non
                 if previous["message"] != message or previous["revision"] != (
                     row["revision"] if revision is None else revision
                 ):
-                    raise Failure(409, "This note ID belongs to a different observation.")
+                    raise Failure(
+                        409, "This note ID belongs to a different observation."
+                    )
                 return
         if row["status"] == "waiting":
             raise Failure(409, "Notes open when both seats join.")
@@ -181,25 +183,32 @@ def list_games(db, uid):
     ]
 
 
-def create(db, uid, seat, consent):
+def create(db, uid, seat, consent, open_placement=False):
     if seat not in engine.SEATS or consent is not True:
         raise Failure(400, "Choose a seat and accept recording to make a table.")
+    if type(open_placement) is not bool or (
+        open_placement and referees.DEFAULT is referees.legacy
+    ):
+        raise Failure(
+            400, "Open placement is available at the corrected candidate table."
+        )
     mid, invite = secrets.token_urlsafe(9), secrets.token_urlsafe(18)
     stamp = now()
     with transaction(db):
         db.execute(
-            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated)
-                      VALUES(?,?,'waiting',?,?,?,?,?,?,?)""",
+            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated,open_placement)
+                      VALUES(?,?,'waiting',?,?,?,?,?,?,?,?)""",
             (
                 mid,
                 invite,
                 EDITIONS["alice"],
                 EDITIONS["docket"],
                 CONTENT_HASH,
-                engine.BUILD,
+                referees.DEFAULT.BUILD,
                 secrets.randbits(62),
                 stamp,
                 stamp,
+                int(open_placement),
             ),
         )
         db.execute("INSERT INTO seats VALUES(?,?,?,?)", (mid, seat, uid, stamp))
@@ -211,12 +220,17 @@ def check_version(row):
         row["alice_version"],
         row["docket_version"],
         row["content_hash"],
-        row["engine_build"],
-    ) != (EDITIONS["alice"], EDITIONS["docket"], CONTENT_HASH, engine.BUILD):
+    ) != (EDITIONS["alice"], EDITIONS["docket"], CONTENT_HASH):
         raise Failure(409, "This table requires its original rules and server build.")
+    try:
+        return referees.for_build(row["engine_build"])
+    except ValueError:
+        raise Failure(
+            409, "This table requires its original rules and server build."
+        ) from None
 
 
-def join(db, uid, invite, consent):
+def join(db, uid, invite, consent, open_placement=False):
     if not isinstance(invite, str) or consent is not True:
         raise Failure(400, "Accept recording and supply the invitation.")
     with transaction(db):
@@ -228,7 +242,12 @@ def join(db, uid, invite, consent):
                 404,
                 "This invitation is unavailable. Check your saved tables if you already joined.",
             )
-        check_version(row)
+        referee = check_version(row)
+        if type(open_placement) is not bool or open_placement != bool(
+            row["open_placement"]
+        ):
+            mode = "Select" if row["open_placement"] else "Clear"
+            raise Failure(400, f"{mode} Open placement to agree to this table’s rules.")
         host = db.execute(
             "SELECT * FROM seats WHERE match_id=?", (row["id"],)
         ).fetchone()
@@ -239,7 +258,7 @@ def join(db, uid, invite, consent):
             "INSERT INTO seats VALUES(?,?,?,?)",
             (mid, engine.other(host["role"]), uid, stamp),
         )
-        state = lifecycle.new_game(row["seed"])
+        state = referee.lifecycle.new_game(row["seed"], bool(row["open_placement"]))
         effects = state.pop("_events", [])
         db.execute(
             "UPDATE matches SET status='active',invite=NULL,revision=1,snapshot=?,updated=? WHERE id=?",
@@ -302,6 +321,7 @@ def events(db, mid, seat):
 def view(db, uid, mid):
     with transaction(db, write=False):
         row = member(db, uid, mid)
+        referee = check_version(row)
         seat = row["seat"]
         opp = db.execute(
             "SELECT a.username FROM seats s JOIN accounts a ON a.id=s.account WHERE s.match_id=? AND s.role!=?",
@@ -313,8 +333,12 @@ def view(db, uid, mid):
             "opponent": opp[0] if opp else None,
             "status": row["status"],
             "revision": row["revision"],
+            "engine": referee.BUILD,
+            "legacy": referee is referees.legacy,
+            "open_placement": bool(row["open_placement"]),
             "my_notes": [
-                dict(note) for note in db.execute(
+                dict(note)
+                for note in db.execute(
                     "SELECT revision,message,recorded FROM notes WHERE match_id=? AND role=? ORDER BY id",
                     (mid, seat),
                 )
@@ -331,11 +355,10 @@ def view(db, uid, mid):
                 "choices": [],
                 "events": [],
             }
-        check_version(row)
         s = json.loads(row["snapshot"])
         return result | {
-            "state": engine.project(s, seat),
-            "choices": engine.options(s, seat),
+            "state": referee.project(s, seat),
+            "choices": referee.options(s, seat),
             "events": events(db, mid, seat),
         }
 
@@ -366,11 +389,11 @@ def submit(db, uid, mid, cmd, revision, action, expected_seat=None):
             return past["revision"]
         if row["revision"] != revision or row["status"] != "active":
             raise Failure(409, "The table has moved on. Refresh its current decision.")
-        check_version(row)
+        referee = check_version(row)
         state = json.loads(row["snapshot"])
         phase, chapter = state["phase"], state["chapter"]
         try:
-            effects = engine.advance(state, row["seat"], action)
+            effects = referee.advance(state, row["seat"], action)
         except ValueError as e:
             raise Failure(422, str(e)) from None
         rev, stamp = revision + 1, now()

@@ -4,8 +4,8 @@ from itertools import product
 from urllib.parse import quote
 
 from .catalog import ASPECTS, CARDS, DOORS
-from .common import RIBBON, choice, emit
-from . import effects
+from .common import RIBBON, choice, emit, spawn_piece
+from . import effects, modifiers
 
 ROMAN = ("I", "II", "III", "IV")
 STAGES = ("Find the Way In", "Make Sense of It", "Have the Last Word")
@@ -96,12 +96,12 @@ def _ready(s, member):
     return a["composure"] > 0 and not a.get("shushed", False)
 
 
-def paid_peek(s, door_id, aspect_name, target):
+def paid_peek(s, door_id, aspect_name, target, *, declared=False):
     """A paid daytime or night Peek. Its target was fixed before the Rabbit's Peeve."""
     d = s["doors"][door_id]
     if not _ready(s, aspect_name) or (target == "hint" and d["hints"] >= 2):
         raise ValueError("That Peek is unavailable.")
-    if target != "hint" and target not in hint_targets(s, door_id):
+    if not declared and target != "hint" and target not in hint_targets(s, door_id):
         raise ValueError("That target is already known or unavailable.")
     s["aspects"][aspect_name]["composure"] -= 1
     emit(
@@ -116,7 +116,7 @@ def paid_peek(s, door_id, aspect_name, target):
     if target == "hint":
         d["hints"] += 1
         emit(s, "hint_gained", "Alice takes a Hint.", door=door_id, hints=d["hints"])
-    elif not s["pieces"][target]["known"]:
+    elif target in hint_targets(s, door_id):
         reveal(s, target)
 
 
@@ -171,12 +171,8 @@ def _gear(s):
         p = s["pieces"].get(uid)
         if not p or p["used"] or p.get("shushed"):
             continue
-        if (
-            code == "D02"
-            and s["doors"][code]["row"] >= 2
-            and v["stage"] == 0
-            and not s["attempt"]["soft"]
-            and p["kind"] == "item"
+        if not s["attempt"]["soft"] and modifiers.barred_gear(
+            s, code, v["stage"] + 1, p["kind"]
         ):
             continue
         out[uid] = effects.gear_caps(p["name"], DOORS[code]["quarter"])
@@ -226,7 +222,7 @@ def _advance_targets(s):
     ]
 
 
-def _voice_sources(s, seat):
+def _voice_payments(s, seat):
     v = s["visit"]
     if s["chapter"] == 0:
         return
@@ -234,7 +230,12 @@ def _voice_sources(s, seat):
         for card in s["hands"][seat]:
             if CARDS[card]["kind"] != ("retort" if seat == "alice" else "objection"):
                 continue
-            yield ("hand", card, card, CARDS[card]["price"] + int(seat == "wonderland"))
+            kind = CARDS[card]["kind"]
+            cost, ribbon = modifiers.price(
+                s, seat, CARDS[card]["price"], {"plan", kind, "hand_" + kind},
+                (v["door"],), card=card, hand_toll=int(seat == "wonderland"),
+            )
+            yield "hand", card, card, cost, ribbon
     for uid, p in s["pieces"].items():
         if (
             p["owner"] == seat
@@ -243,7 +244,12 @@ def _voice_sources(s, seat):
             and CARDS[p["card"]]["kind"]
             == ("retort" if seat == "alice" else "objection")
         ):
-            yield ("sleeve", uid, p["card"], 0)
+            yield "sleeve", uid, p["card"], 0, 0
+
+
+def _voice_sources(s, seat):
+    for origin, uid, card, cost, _ in _voice_payments(s, seat):
+        yield origin, uid, card, cost
 
 
 def _id(*args):
@@ -295,14 +301,56 @@ def _visit_actions(s):
         yield _off("slip", (m,), f"Slip Away · fluster {m}")
 
 
-def _effect_label(effect):
+def _effect_label(s, effect):
     if effect["op"] == "overruled":
         return "End the Try after payment if the heart is still active"
+    if effect["op"] == "soothe":
+        piece = s["pieces"][effect["target"]]
+        return f"Name {piece['name']} at {DOORS[piece['loc']]['name']} ({piece['temper']} Temper)"
     return " · ".join(
         str(effect[key])
         for key in ("op", "cap", "other", "value", "target")
         if key in effect
     ).replace("_", " ")
+
+
+def _scout_reply_options(s):
+    yield _off("pass_scout_retort", (), "Continue the Peek without a Retort")
+    door, scout = s["visit"]["door"], s["visit"]["scout"]
+    for origin, uid, card, price in _voice_sources(s, "alice"):
+        effect = CARDS[card].get("scout_reply")
+        if not effect or price > s["comfits"]["alice"]:
+            continue
+        targets = [None]
+        if effect["op"] == "reveal_prepared" and scout["target"] == "hint":
+            targets = [
+                marker
+                for marker, p in s["pieces"].items()
+                if p["loc"] == door and p["kind"] == "sleeve" and not p.get("rerun")
+            ]
+        elif effect["op"] != "gain_supplies":
+            continue
+        for target in targets:
+            args = (origin, uid, target) if target else (origin, uid)
+            label = f"Voice {CARDS[card]['name']}"
+            if target:
+                label += f" · reveal Sleeve {target}"
+            yield (
+                choice(_id("scout_retort", *args), label, f"{price} Comfits"),
+                "scout_retort",
+                (origin, uid, card, price, effect, target),
+            )
+
+
+def _intervention_options(s, origin, uid, name, rating, context):
+    if origin != "piece":
+        card = s["pieces"][uid]["card"] if origin == "sleeve" else uid
+        printed = CARDS[card].get("intervention")
+        if printed and printed["op"] == "suppress_keyed":
+            if printed["cap"] in _base(s):
+                yield dict(printed)
+            return
+    yield from effects.objections(name, _base(s), potent=rating, **context)
 
 
 def _objection_actions(s):
@@ -321,18 +369,23 @@ def _objection_actions(s):
                 sources.append(("piece", uid, p["name"], 1, True))
         elif p["kind"] == "companion" or p["kind"] == "figure":
             price = effects.FIGURE_COST.get(key, 1)
-            if key == "themarchhare" and DOORS[v["door"]]["quarter"] == "Tea-Table":
-                price = 0
             sources.append(("piece", uid, p["name"], price, False))
     for origin, uid, card, price in _voice_sources(s, "wonderland"):
         sources.append((origin, uid, CARDS[card]["name"], price, False))
     context = _context(s)
     for origin, uid, name, price, cheap in sources:
+        rating = 1
+        if origin == "piece":
+            price, _ = modifiers.price(
+                s, "wonderland", price, {"intervention", "piece_objection"},
+                (v["door"],), piece=uid,
+            )
+            rating = modifiers.potent(s, uid)
         if s["comfits"]["wonderland"] < price:
             continue
-        for i, effect in enumerate(effects.objections(name, _base(s), **context)):
+        for i, effect in enumerate(_intervention_options(s, origin, uid, name, rating, context)):
             args = (origin, uid, price, int(cheap), i)
-            label = f"{name} · {_effect_label(effect)}"
+            label = f"{name} · {_effect_label(s, effect)}"
             detail = f"{price} Comfits" + (" and 1 Temper" if cheap else "")
             yield (
                 choice(_id("object", *args), label, detail),
@@ -344,21 +397,7 @@ def _objection_actions(s):
 def _retort_options(s):
     yield _off("pass_retort", (), "Pass on the Retort")
     v, a, obj = s["visit"], s["attempt"], _objection(s)
-    wearer_leads = (
-        v["stage"] == 2
-        and not a["soft"]
-        and len(v["visitors"]) > 1
-        and any(
-            p["kind"] == "trimming"
-            and p["name"] == RIBBON
-            and p["owner"] == "alice"
-            and p["loc"] == a["lead"]
-            for p in s["pieces"].values()
-        )
-    )
-    for origin, uid, card, price in _voice_sources(s, "alice"):
-        favour = wearer_leads and origin == "hand"
-        price = max(0, price - int(favour))
+    for origin, uid, card, price, favour in _voice_payments(s, "alice"):
         if s["comfits"]["alice"] < price:
             continue
         name = CARDS[card]["name"]
@@ -379,7 +418,7 @@ def _retort_options(s):
             continue
         detail = f"{price} Comfits"
         if favour:
-            detail = f"{price} {'Comfit' if price == 1 else 'Comfits'} · Favour 1 from {RIBBON}"
+            detail = f"{price} {'Comfit' if price == 1 else 'Comfits'} · Favour {favour} from {RIBBON}"
         yield (
             choice(_id("retort", origin, uid), f"Voice {name}", detail),
             "retort",
@@ -474,6 +513,17 @@ def _options(s, seat):
             yield _off("bargain", ("leave",), "Leave this Try · Turned Away")
     elif phase == "visit_retort":
         yield from _retort_options(s)
+    elif phase == "visit_scout_retort":
+        yield from _scout_reply_options(s)
+    elif phase == "visit_consider":
+        piece = s["pieces"][_objection(s)["target"]]
+        for amount in range(min(2, piece["temper"]) + 1):
+            yield _off(
+                "soothe_amount",
+                (amount,),
+                f"Remove {amount} Temper from {piece['name']}",
+                f"{DOORS[piece['loc']]['name']} · {piece['temper'] - amount} Temper will remain",
+            )
     elif phase == "visit_payment":
         yield from _allocations(s)
     elif phase == "visit_gaps":
@@ -534,10 +584,12 @@ def _begin(s, op, args):
         _phase(s, "objection", "wonderland")
 
 
-def _voice(s, seat, origin, uid):
-    a, v = s["attempt"], s["visit"]
+def _voice(s, seat, origin, uid, price):
+    v = s["visit"]
+    action = s.get("attempt") or v["scout"]
     if origin == "sleeve":
-        card = s["pieces"].pop(uid)["card"]
+        sleeve = s["pieces"].pop(uid)
+        card = sleeve["card"]
     else:
         card = uid
         s["hands"][seat].remove(card)
@@ -547,7 +599,15 @@ def _voice(s, seat, origin, uid):
             v["hand_notion"] = True
     name = CARDS[card]["name"]
     key = effects.name_key(name)
-    a["voiced"].append({"seat": seat, "card": card})
+    invoked = {"seat": seat, "card": card}
+    if "RERUN" in CARDS[card].get("keywords", ()):
+        invoked["rerun"] = {
+            "location": v["door"],
+            "paid": sleeve["paid"] if origin == "sleeve" else price,
+            "marker": uid if origin == "sleeve" else None,
+            "sleeve": sleeve if origin == "sleeve" else None,
+        }
+    action["voiced"].append(invoked)
     emit(
         s,
         "notion_voiced",
@@ -565,7 +625,7 @@ def _voice(s, seat, origin, uid):
     else:
         emit(s, "alice_reveal", f"Alice reveals {name}.", card=card, door=v["door"])
     # CH-11 reads the printed keyword, including its timing at invocation.
-    if CARDS[card]["text"].startswith("Speaking Up "):
+    if "KEYED" in CARDS[card].get("keywords", ()) or CARDS[card]["text"].startswith("Speaking Up "):
         emit(
             s,
             "speaking_up",
@@ -607,7 +667,7 @@ def _object(s, args):
         remaining=v["objections"],
     )
     if origin != "piece":
-        _voice(s, "wonderland", origin, uid)
+        _voice(s, "wonderland", origin, uid, price)
     if effect["op"] in ("rule42", "tea"):
         _phase(s, "bargain", "alice")
     else:
@@ -640,6 +700,7 @@ def _apply_effect(s):
             "Alice is Turned Away. Release the lead’s reserved point.",
             lead=a["lead"],
         )
+        _resolve_rerun(s, a, "wonderland")
         _close(s)
         _next(s)
         return
@@ -648,13 +709,23 @@ def _apply_effect(s):
         emit(s, "comfit_lost", "Alice loses one Comfit to the Cook.", amount=1)
     elif op == "soothe":
         p = s["pieces"].get(obj["target"])
-        if p and p["loc"] in s["board"] and p["loc"] != v["door"] and p["temper"] > 0:
-            p["temper"] = max(0, p["temper"] - 2)
+        if (
+            p
+            and p["kind"] == "personage"
+            and p["loc"] in s["board"]
+            and p["loc"] != v["door"]
+            and p["temper"] > 0
+        ):
+            if "amount" not in obj:
+                _phase(s, "consider", "wonderland")
+                return
+            p["temper"] -= obj["amount"]
             emit(
                 s,
                 "soothed",
-                "The named Personage loses up to two Temper.",
+                f"The named Personage loses {obj['amount']} Temper.",
                 target=obj["target"],
+                amount=obj["amount"],
                 temper=p["temper"],
             )
     elif op == "shush":
@@ -685,6 +756,8 @@ def _apply_effect(s):
         else:
             # The whole two-part offer must qualify when first applied.
             obj["cancelled"] = True
+    if op and op not in ("overruled", "suppress_keyed"):
+        _resolve_rerun(s, a, "wonderland")
     emit(
         s,
         "requirements",
@@ -696,19 +769,55 @@ def _apply_effect(s):
     _phase(s, "payment", "alice")
 
 
+def _discard_plan(s, plan):
+    seat, card = plan["seat"], plan["card"]
+    s["discards"][seat].append(card)
+    emit(s, "notion_discarded", f"Discard {CARDS[card]['name']}.", seat=seat, card=card)
+
+
+def _resolve_rerun(s, action, seat):
+    """A resolving Rerun leaves the invocation immediately, before the next window."""
+    plan = next(
+        (p for p in action["voiced"] if p["seat"] == seat and "rerun" in p), None
+    )
+    if plan is None:
+        return
+    action["voiced"].remove(plan)
+    card, rerun = plan["card"], plan["rerun"]
+    loc, original = rerun["location"], rerun["sleeve"]
+    sleeves = sum(
+        p["owner"] == seat and p["kind"] == "sleeve" for p in s["pieces"].values()
+    )
+    if (original and original.get("rerun")) or loc not in s["board"] or sleeves >= 3:
+        _discard_plan(s, plan)
+        return
+    name = CARDS[card]["name"]
+    uid = rerun["marker"]
+    if original:
+        original.update(known=True, rerun=True)
+        s["pieces"][uid] = original
+    else:
+        uid = spawn_piece(
+            s, name, "sleeve", seat, loc, card=card, paid=rerun["paid"], rerun=True
+        )
+    emit(
+        s,
+        "plan_rerun",
+        f"{name} returns face up and sideways at {loc}.",
+        seat=seat,
+        card=card,
+        door=loc,
+        piece=uid,
+        paid=rerun["paid"],
+    )
+
+
 def _close(s):
     from . import lifecycle
 
     a = s["attempt"]
-    for card in a["voiced"]:
-        s["discards"][card["seat"]].append(card["card"])
-        emit(
-            s,
-            "notion_discarded",
-            f"Discard {CARDS[card['card']]['name']}.",
-            seat=card["seat"],
-            card=card["card"],
-        )
+    for plan in a["voiced"]:
+        _discard_plan(s, plan)
     for uid in a["consumed"]:
         lifecycle.remove_piece(s, uid)
     s["attempt"] = None
@@ -799,6 +908,7 @@ def _lock_payment(s, args):
     if obj.get("op") == "overruled" and not obj.get("cancelled"):
         if obj.get("condition") != "active_heart" or _active_heart(s):
             emit(s, "overruled", "The paid attempt is Overruled.", lead=lead)
+            _resolve_rerun(s, a, "wonderland")
             _close(s)
             _next(s)
             return
@@ -810,6 +920,7 @@ def _lock_payment(s, args):
             door=v["door"],
             row=s["doors"][v["door"]]["row"],
         )
+        _resolve_rerun(s, a, "wonderland")
     if any(p["cap"] == "Nerve" and p["kind"] != "retort" for p in paid):
         emit(
             s,
@@ -821,13 +932,25 @@ def _lock_payment(s, args):
         )
         peeve(s, v["door"], "alice_speaking")
     obj, req = _objection(s), requirements(s)
+    interference = None
+    if obj.get("op") == "suppress_keyed" and not obj.get("cancelled"):
+        if obj["cap"] in req:
+            interference = obj["cap"]
+            emit(
+                s,
+                "keyed_suppression",
+                f"{obj['name']} suppresses every {interference} contribution.",
+                door=v["door"],
+                cap=interference,
+            )
+        _resolve_rerun(s, a, "wonderland")
     amounts = dict.fromkeys(req, 0)
     ignored = []
     for part in paid:
         cap = part["cap"]
         if cap not in req:
             continue
-        if (
+        if cap == interference or (
             not obj.get("cancelled")
             and obj.get("target") == part["source"]
             and (
@@ -885,6 +1008,46 @@ def _soft_success(s, uid):
         p["known"] = True
 
 
+def _finish_scout(s, op, args):
+    v = s["visit"]
+    scout = v["scout"]
+    reveal_target = None
+    if op == "scout_retort":
+        origin, uid, card, price, effect, reveal_target = args
+        s["comfits"]["alice"] -= price
+        _voice(s, "alice", origin, uid, price)
+        if effect["op"] == "gain_supplies":
+            before = s["comfits"]["alice"]
+            s["comfits"]["alice"] = min(12, before + effect["amount"])
+            details = {"amount": s["comfits"]["alice"] - before}
+        else:
+            details = {"target": reveal_target}
+        emit(
+            s,
+            "retort",
+            "Alice plays a Retort to her Peek.",
+            name=CARDS[card]["name"],
+            price=price,
+            effect=effect["op"],
+            pocket_reserved=False,
+            **details,
+        )
+        if reveal_target is None:
+            _resolve_rerun(s, scout, "alice")
+    else:
+        emit(s, "retort_pass", "Alice passes on her Peek Retort.")
+    paid_peek(s, v["door"], scout["payer"], scout["target"], declared=True)
+    if reveal_target is not None:
+        p = s["pieces"].get(reveal_target)
+        if p and p["kind"] == "sleeve" and p["loc"] == v["door"] and not p.get("rerun"):
+            reveal(s, reveal_target)
+        _resolve_rerun(s, scout, "alice")
+    for plan in scout["voiced"]:
+        _discard_plan(s, plan)
+    del v["scout"]
+    _next(s)
+
+
 def _run(s, op, args):
     from . import lifecycle
 
@@ -893,8 +1056,25 @@ def _run(s, op, args):
         _begin(s, op, args)
     elif op == "peek":
         v["minute"] += 1
-        paid_peek(s, v["door"], *args)
-        _next(s)
+        # The catalogue is public. Whether the window opens cannot depend on
+        # a matching card being in Alice's private hand or in a hidden sleeve.
+        if any(card.get("scout_reply") for card in CARDS.values()):
+            payer, target = args
+            v["scout"] = {"payer": payer, "target": target, "voiced": []}
+            emit(
+                s,
+                "peek_declared",
+                f"{payer} declares a Peek.",
+                door=v["door"],
+                payer=payer,
+                target=target,
+            )
+            _phase(s, "scout_retort", "alice")
+        else:
+            paid_peek(s, v["door"], *args)
+            _next(s)
+    elif op in ("pass_scout_retort", "scout_retort"):
+        _finish_scout(s, op, args)
     elif op == "slip":
         v["minute"] += 1
         s["aspects"][args[0]]["flustered"] = True
@@ -941,12 +1121,12 @@ def _run(s, op, args):
             origin, uid, name, price, effect, favour = args
             s["comfits"]["alice"] -= price
             discount = (
-                {"favour": 1, "favour_source": RIBBON, "wearer": s["attempt"]["lead"]}
+                {"favour": favour, "favour_source": RIBBON, "wearer": s["attempt"]["lead"]}
                 if favour
                 else {}
             )
             s["attempt"]["retort"] = dict(effect, name=name, price=price, **discount)
-            _voice(s, "alice", origin, uid)
+            _voice(s, "alice", origin, uid, price)
             if effect["op"] == "cancel":
                 _objection(s)["cancelled"] = True
             emit(
@@ -954,7 +1134,7 @@ def _run(s, op, args):
                 "retort",
                 f"Alice resolves {name}."
                 + (
-                    f" {RIBBON} gives Favour 1, for a price of {price}."
+                    f" {RIBBON} gives Favour {favour}, for a price of {price}."
                     if favour
                     else ""
                 ),
@@ -964,11 +1144,15 @@ def _run(s, op, args):
                 pocket_reserved=effect["op"] in ("contribute", "satisfy"),
                 **discount,
             )
+            _resolve_rerun(s, s["attempt"], "alice")
         else:
             emit(s, "retort_pass", "Alice passes on her Retort.")
         _apply_effect(s)
     elif op == "pay":
         _lock_payment(s, args)
+    elif op == "soothe_amount":
+        _objection(s)["amount"] = args[0]
+        _apply_effect(s)
     elif op in ("retry", "concede"):
         gaps = s["attempt"]["gaps"]
         if op == "concede":

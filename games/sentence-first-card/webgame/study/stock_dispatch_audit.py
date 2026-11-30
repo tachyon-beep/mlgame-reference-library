@@ -11,9 +11,13 @@ from urllib.parse import unquote
 
 from tests.test_attempts import CURIOUS, POLITE, TALL, fixture
 from tests.test_lifecycle import position
-from webgame import engine, lifecycle
+from webgame import referees
 from webgame.catalog import CARDS, CONTENT_HASH, DOORS, EDITION, PROFILES
-from webgame.common import spawn_piece
+
+# Use the same adjudicator and piece constructor as a newly created match on this table.
+engine = referees.DEFAULT
+lifecycle = engine.lifecycle
+spawn_piece = lifecycle.spawn_piece
 
 
 def advance(s, action):
@@ -186,6 +190,12 @@ def night_use(kind, name, cid=None):
                 ev = advance(s, action)
                 close_bargain(s)
                 advance(s, "pass_retort")
+                if s["phase"] == "visit_consider":
+                    resolved = advance(s, "soothe_amount:2")
+                    assert any(
+                        e["kind"] == "soothed" and e["data"]["amount"] == 2
+                        for e in resolved
+                    )
                 return any(
                     e["kind"] == "objection" and e["data"]["name"] == name for e in ev
                 )
@@ -230,7 +240,14 @@ def printed_choices():
             branch = deepcopy(s)
             advance(branch, c["id"])
             advance(branch, "pass_retort")
-            outcomes.append(branch["pieces"][target]["temper"])
+            if branch["phase"] == "visit_payment":
+                outcomes.append(branch["pieces"][target]["temper"])
+            for amount in engine.options(branch, "wonderland"):
+                if amount["id"].startswith("soothe_amount:"):
+                    resolved = deepcopy(branch)
+                    advance(resolved, amount["id"])
+                    outcomes.append(resolved["pieces"][target]["temper"])
+    assert outcomes == ([0] if engine is referees.legacy else [2, 1, 0]), outcomes
     advance(s, matching(s, lambda a: a.startswith("object:hand:c07-1:")))
     tea = []
     for c in engine.options(s, "alice"):
@@ -263,6 +280,7 @@ def audit():
     profiles = {name: public_profile(name, p) for name, p in PROFILES.items()}
     return {
         "alice": EDITION,
+        "referee": engine.BUILD,
         "stock_sha256": CONTENT_HASH,
         "deck_distinct_names": len({c["name"] for c in CARDS.values()}),
         "deck_copy_dispatch": dict(sorted(by_kind.items())),

@@ -175,6 +175,7 @@ async function route() {
   if (invite) {
     showMode("join");
     byId("room-input").value = invite;
+    if (p.get("placement") === "open") notice("This invitation uses open placement. Both players must agree before the game starts.");
   }
   if (!table.user) {
     if (invite || id) notice("Sign in to take your seat at this table.");
@@ -335,7 +336,7 @@ async function takeSeat(path,data) {
   try {
     const room=await request(path,data);
     if (epoch===table.epoch) {
-      for (const checkbox of document.querySelectorAll(".consent input")) checkbox.checked=false;
+      for (const checkbox of document.querySelectorAll("#room-forms input[type=checkbox]")) checkbox.checked=false;
       goGame(room.id);
     }
   } catch (e) {
@@ -349,13 +350,14 @@ async function takeSeat(path,data) {
 byId("create-form").onsubmit = event => submitForm(event, async () => {
   const form = new FormData(byId("create-form"));
   await takeSeat("/api/games", {
-    seat: form.get("seat"), consent: form.has("consent")
+    seat: form.get("seat"), consent: form.has("consent"), open_placement: form.has("open_placement")
   });
 });
 byId("join-form").onsubmit = event => submitForm(event, async () => {
   const invite = inviteValue(byId("room-input").value);
   if (!invite) throw new Error("Enter the invitation link supplied by the other player.");
-  await takeSeat("/api/join", {invite, consent:new FormData(byId("join-form")).has("consent")});
+  const form = new FormData(byId("join-form"));
+  await takeSeat("/api/join", {invite, consent:form.has("consent"), open_placement:form.has("open_placement")});
 });
 byId("leave").onclick = () => { location.hash = ""; };
 byId("sign-out").onclick = async () => {
@@ -390,7 +392,7 @@ function phaseName(phase) {
     recovery_pieces:"Recover pieces", recovery_notions:"Recover loose Notions", prize_place:"Receive a Place",
     prize_sentence_place:"Place the Sentence reward", prize_book:"Book the Trial", prize_muddle:"Name what Alice let pass", prize_shut:"Shut excess Doors", visit_action:"Through the Door",
     visit_hints:"Declare the attempt", visit_objection:"Objection", visit_bargain:"Consider the bargain",
-    visit_retort:"Retort", visit_payment:"Pay and contribute", visit_gaps:"An unmet requirement",
+    visit_retort:"Retort", visit_scout_retort:"Retort before the Peek", visit_consider:"Choose how much Temper to remove", visit_payment:"Pay and contribute", visit_gaps:"An unmet requirement",
     wandering:"Wandering",morning:"Morning",prize_giving:"Prize-Giving"};
   return names[phase] || labelFor(phase || "Your table");
 }
@@ -427,7 +429,7 @@ function applyView(g, ownMove = false) {
   byId("seat-identity").textContent = "You play " + seatName(g.seat);
   const invite = g.status === "waiting" && g.invite;
   byId("invitation").hidden = !invite;
-  if (invite) byId("invite-url").value = location.origin + location.pathname + "#join=" + encodeURIComponent(g.invite);
+  if (invite) byId("invite-url").value = location.origin + location.pathname + "#join=" + encodeURIComponent(g.invite) + (g.open_placement ? "&placement=open" : "");
   const ticker = byId("ticker");
   ticker.replaceChildren();
   for (const side of ["alice","wonderland"]) {
@@ -500,6 +502,7 @@ function renderDecision() {
     if (attempt.lead) box.append(element("p","Lead · "+attempt.lead+(attempt.route ? " · Route "+attempt.route : "")));
     if (attempt.requirements) box.append(element("p","Requirements · "+requirements(attempt.requirements)));
     if (attempt.objection?.name) box.append(element("p","Objection · "+attempt.objection.name+(attempt.objection.cancelled?" · cancelled":"")));
+    if (attempt.objection?.target) box.append(element("p","Named target · "+declaredTarget(s,attempt.objection.target)));
     if (attempt.retort?.name) box.append(element("p","Retort · "+attempt.retort.name));
     if (attempt.gaps && Object.keys(attempt.gaps).length) box.append(element("p","Unmet at the check · "+textValue(attempt.gaps)));
   }
@@ -512,6 +515,10 @@ function renderDecision() {
   if (v && v.door) {
     box.append(element("p", [doorName(v.door),Number.isInteger(v.stage) ? stages[v.stage] : null,
       minuteLabel(s)].filter(Boolean).join(" · "),"card-meta"));
+  }
+  if (v?.scout) {
+    const mode = v.scout.target === "hint" ? "gain a Hint at "+doorName(v.door) : "reveal "+declaredTarget(s,v.scout.target);
+    box.append(element("p",v.scout.payer+" will Peek to "+mode+". Resolve the Retort before spending Composure."));
   }
   if (s.prompt) box.append(element("p",textValue(s.prompt)));
   if (!options.length) return;
@@ -735,9 +742,15 @@ function finishText(result) {
 function pieceSummary(id, piece) {
   const who = piece.name || "Unrevealed " + labelFor(piece.kind || "piece").toLowerCase();
   return who + " (" + id + ")" + (piece.used ? " · used" : "") +
+    (piece.rerun ? " · Rerun, face up and sideways" : "") +
     (piece.host ? " · worn by " + piece.host : "") +
     (piece.kind === "personage" && piece.temper !== undefined ? " · Temper " + piece.temper : "") +
     (piece.paid !== undefined ? " · " + piece.paid + " Comfits paid" : "");
+}
+function declaredTarget(state, id) {
+  const piece = state.pieces?.[id];
+  if (!piece) return id;
+  return pieceSummary(id,piece) + (state.doors?.[piece.loc] ? " at " + doorName(piece.loc) : "");
 }
 function pieceDetails(id, p) {
   const printed = p.name ? table.catalog.profiles?.[p.name] : null;
@@ -910,7 +923,12 @@ function handCard(id) {
       "Lower Manners by 1 and advance another live Door one row, resolving its arrivals."]));
     card.append(element("p","Alice names a Door below Sentence now. Apply the chosen offer if the Objection survives and still qualifies. On later row changes, recheck only Manners 2 for the modifier. Never repeat the advance."));
   }
-  if (id === "c07-3") card.append(element("p","On this table, a surviving Objection automatically removes as much Temper as possible, up to 2.","status-note"));
+  if (id === "c07-3") {
+    const note = table.game && table.game.legacy !== false
+      ? "On this table, a surviving Objection automatically removes as much Temper as possible, up to 2."
+      : "Name the Personage when you object. If the Objection survives Alice’s Retort, choose how much Temper to remove (0, 1 or 2, up to its current Temper).";
+    card.append(element("p",note,"status-note"));
+  }
   if(c.flavour)card.append(element("p",c.flavour,"entry"));
   if (Number.isInteger(c.page)) {
     const printed = link("Printed card · p. " + c.page, "/rules.pdf#page=" + c.page);
@@ -958,6 +976,8 @@ function renderNotebook() {
   } else {
     page.append(element("h2","Private table"));
     page.append(fields([["Room",g.id],["Your seat",seatName(g.seat)],["Other player",g.opponent || "Waiting"],["Revision",g.revision],
+      ["Referee",g.engine],
+      ["Placement",g.open_placement ? "Open · Personages enter face up" : "Standard"],
       ...Object.entries(g.editions || {})]));
     if (g.status!=="waiting") page.append(element("h3","Match exports"));
     const links=element("div",null,"button-row");
@@ -1002,9 +1022,11 @@ async function start() {
   try {
     const [catalog,me] = await Promise.all([request("/api/catalog"),request("/api/me")]);
     table.catalog=catalog;
+    for (const label of document.querySelectorAll(".placement-option")) label.hidden = !me.open_placement_available;
     if (me.variant === "emmy-stock-experiments") {
       const edition = byId("candidate-edition");
-      edition.textContent = "Stock experiment · Alice " + me.editions.alice;
+      edition.textContent = "Stock experiment · Alice " + me.editions.alice +
+        (me.engine ? " · New tables use referee " + me.engine.split(".").at(-1) : "");
       edition.hidden = false;
     }
     table.user=me.user; table.games=me.games || [];

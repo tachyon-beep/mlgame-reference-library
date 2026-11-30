@@ -1,5 +1,9 @@
 # Which Docket rules does the Alice referee enforce?
 
+**Current candidate.** New matches on the candidate table use referee `0001.20261130T1007Z`. Of the 145 core IDs in the existing inventory, **140 now have referee implementations** (132 previously covered plus six limited branches, the Personage-field correction and Rerun). Five describe stock or interpretation. The corrected referee also supports two-player agreement on optional open placement, the printed Temper choice and neutral event references. The count measures the numbered rules of this Alice table. Cross-game cases are identified individually below and one Rerun boundary uses a provisional ruling. [Corrected referee and test cases](referee-1007Z.md)
+
+## Original 0820Z inventory
+
 The issued Docket contains **156 numbered rules**. Sections 1–14 contain **145 core rules**. One further rule is an optional variant. The remaining ten govern authority and game data. This audit covers the two-seat Alice candidate `0001.20261130T0820Z` at checkout `45caffa`, paired with Docket `0001.20261128T1215Z`. It asks which rules this table can adjudicate from a player's legal choices, and where its behaviour depends on the printed Alice stock. [Issued source](../baseline/docket/source/engines/card/rules/card-engine-rules.md) · [Candidate changes](../alice/experiments/stock-edits.json)
 
 | Disposition | All IDs | Core IDs | What was checked |

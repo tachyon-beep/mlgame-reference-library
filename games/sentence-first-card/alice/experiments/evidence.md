@@ -35,5 +35,5 @@ python3 -m unittest tests.test_sentence_reward
 python3 -m unittest tests.test_ribbon
 python3 -m unittest discover -s tests
 SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m unittest discover -s tests
-SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.study.combined_replay --archives /tmp/sf-stock-replays
+SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.study.combined_replay --legacy --archives /tmp/sf-stock-replays
 ```

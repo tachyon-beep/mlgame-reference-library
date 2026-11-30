@@ -14,6 +14,8 @@ Open [the local table](http://127.0.0.1:8765). On a trusted LAN, pass `--host` w
 
 For the three stock experiments, start a second process. Its default port is 8766. It keeps its own accounts, cookie and SQLite database at `var/sentence-first-0001.20261130T0820Z.sqlite3`. Players use the same candidate address to join each other. A stock experiment label identifies the edition throughout play. Select the same edition when replaying a candidate export.
 
+New candidate tables use [referee 0001.20261130T1007Z](referee-1007Z.md). A saved game or pending invitation keeps the referee selected at creation. The Room tab identifies it. To play with all Personages entering face up, select **Open placement** when creating the candidate table. The other seat must agree when joining. Standard hidden placement is the default.
+
 ```sh
 SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.server
 SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.replay match-analysis.zip
@@ -28,7 +30,7 @@ SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.replay match-analy
 
 The default database is `var/sentence-first.sqlite3`. Select another persistent local path with `--db`. One Python process serves the table. SQLite stores accounts, salted scrypt password hashes, hashed sessions, pseudonymous study codes, seat assignments, accepted commands, ordered effects and notes in relational tables. Each match has one JSON-encoded rules snapshot **inside SQLite** for fast resume. A command has a unique receipt and expected revision. One write transaction updates the receipt, effects, snapshot and match status together.
 
-The database uses WAL mode. Use a local disk and back up with SQLite’s online backup facility, or stop the service cleanly before copying the database. Retain the exact app checkout with each study cohort. Source hashes and rules pins travel with each match. Later rule changes require a new build pin and a compatible referee for ongoing tables. The database contains hidden play history and account credentials. Only seated participants can download the exports.
+The database uses WAL mode. Use a local disk and back up with SQLite’s online backup facility, or stop the service cleanly before copying the database. Retain the exact app checkout with each study cohort. Source hashes and rules pins travel with each match. The server selects the referee from each stored build. The replay tool uses the build in the export manifest. The database contains hidden play history and account credentials. Only seated participants can download the exports.
 
 Idle tabs poll for a revision and fetch a new seat view when play changes. The process admits 128 concurrent requests, with separate limits of four password checks and two export downloads. A busy request gets a retry interval. A single host is the intended starting point for fewer than ten simultaneous users. In a loopback burst test, 100 signed-in clients polled 50 games, 50 rooms each committed a legal move concurrently, and all 100 clients read the updated revision. Repeat measurements on the intended host and network before expanding a cohort.
 
@@ -57,7 +59,7 @@ The second replay command prints Alice’s observation after every revision. Use
 
 ## Source and study status
 
-The [Docket enforcement inventory](rule-enforcement.md) maps every numbered rule to the referee or its limits. The [Alice stock audit](stock-enforcement.md) follows individual deck copies and public profiles through legal play. In particular, *Consider, My Dear* always removes the maximum Temper the web referee allows. Factor this into analysis of games where Wonderland voices that Objection.
+The [Docket enforcement inventory](rule-enforcement.md) maps every numbered rule to the referee or its limits. The [Alice stock audit](stock-enforcement.md) follows individual deck copies and public profiles through legal play. Before comparing games involving *Consider, My Dear*, check the referee in the manifest. Historical games remove the maximum Temper automatically. Corrected games record Wonderland’s choice after the Retort.
 
 The checked-in catalogue carries 80 deck copies, the public profiles, 27 ordinary Doors, three Trials and three openers. `webgame/build_stock.py` regenerates it from the versioned paper pack using PyMuPDF in `alice/requirements.txt`. All 711 cut-sheet stage-route vectors were compared with the investigation’s independent table. Stock rules, prose and illustrations are credited in the [paper edition](../alice/CHANGES.md). The title illustration is John Tenniel’s public-domain *Alice and the Cards* engraving from the supplied Sentence First design system.
 

@@ -20,14 +20,13 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from webgame import engine, export, replay, store
-from webgame.catalog import CANDIDATE, CARDS, CONTROL, EDITION, EDITIONS, ROOT
+from webgame import engine, export, referees, replay, store
+from webgame.catalog import CANDIDATE, CONTROL, EDITION, EDITIONS, ROOT
 from webgame.common import RIBBON
 
 
 HERE = Path(__file__).parent
 FIXTURES = HERE / "combined-replay-fixtures.json"
-RECEIPT = HERE / "combined-replay-receipt.json"
 
 
 def control_rejects(archive):
@@ -73,10 +72,9 @@ def observations(events):
                     dict(record, kind="negate_cancelled", retort=data["name"])
                 )
             if data.get("favour_source") == RIBBON:
-                prices = {
-                    c["price"] for c in CARDS.values() if c["name"] == data["name"]
-                }
-                if len(prices) != 1 or prices.pop() - data["price"] != 1:
+                # The same payment can also carry Costly. The paid price and the
+                # saving compared with that payment without the Ribbon are distinct.
+                if data["favour"] != 1:
                     raise AssertionError(
                         "Ribbon did not reduce the actual Retort price by one."
                     )
@@ -160,6 +158,9 @@ def play(sample, database, archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--legacy", action="store_true", help="Recreate the original 0820Z receipt."
+    )
+    parser.add_argument(
         "--archives", type=Path, help="Retain the two analysis ZIPs in this directory."
     )
     parser.add_argument(
@@ -170,8 +171,17 @@ def main():
         parser.error(
             f"Set SENTENCE_FIRST_EDITION={CANDIDATE} to load the candidate catalogue."
         )
+    referee = referees.legacy if args.legacy else engine
+    receipt_file = HERE / (
+        "combined-replay-receipt.json"
+        if args.legacy
+        else "combined-replay-1007Z-receipt.json"
+    )
     fixtures = json.loads(FIXTURES.read_text())
-    with tempfile.TemporaryDirectory() as temp:
+    with (
+        tempfile.TemporaryDirectory() as temp,
+        patch.object(referees, "DEFAULT", referee),
+    ):
         scratch = Path(temp)
         exports = args.archives or scratch
         exports.mkdir(parents=True, exist_ok=True)
@@ -196,14 +206,16 @@ def main():
     receipt = dict(
         purpose=fixtures["purpose"],
         editions=EDITIONS,
-        engine=engine.BUILD,
+        engine=referee.BUILD,
         fixtures_sha256=hashlib.sha256(FIXTURES.read_bytes()).hexdigest(),
         counts={kind: kinds.count(kind) for kind in sorted(expected)},
         games=games,
     )
     if args.write_receipt:
-        RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
-    elif receipt != json.loads(RECEIPT.read_text()):
+        receipt_file.write_text(
+            json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
+        )
+    elif receipt != json.loads(receipt_file.read_text()):
         raise AssertionError(
             "The result differs from the checked combined replay receipt."
         )

@@ -3,6 +3,7 @@
 from itertools import combinations
 import random
 
+from . import modifiers
 from .catalog import ASPECTS, CARDS, DOORS, FIGURES
 from .common import choice, emit, other, spawn_piece
 
@@ -446,7 +447,9 @@ def _refresh(s):
     s["passes"] = 0
     _refresh_aspects(s)
     for p in s["pieces"].values():
-        p.update(used=False, peeve=False, shushed=False)
+        p.update(used=False, shushed=False)
+        if p["kind"] == "personage":
+            p["peeve"] = False
     for seat in SEATS:
         s["comfits"][seat] = min(12, s["comfits"][seat] + 3)
         draw(s, seat)
@@ -695,7 +698,10 @@ def _departure(s, door, why):
         ):
             remove_piece(s, uid)
         elif kind == "sleeve":
-            p["loc"] = "loose"
+            if p.get("rerun"):
+                remove_piece(s, uid)
+            else:
+                p["loc"] = "loose"
         elif kind in ("place", "personage", "figure"):
             if kind == "personage" and not p["known"]:
                 from .attempts import reveal
@@ -912,9 +918,6 @@ def _pay_income(s):
         if mark and local["notice"] and local["row"] >= ROWS.index(mark):
             paid = min(remaining, 1)
             remaining -= paid
-            if paid:
-                local["notice"] = False
-                local["tokens"] -= 1
             ledger.append(
                 {
                     "door": door,
@@ -925,6 +928,12 @@ def _pay_income(s):
                     "deferred": 1 - paid,
                 }
             )
+    modifiers.settlement_panels(s)
+    for entry in ledger:
+        if entry["type"] == "notice" and entry["paid"]:
+            local = s["doors"][entry["door"]]
+            local["notice"] = False
+            local["tokens"] -= 1
     total = 4 - remaining
     s["scores"]["wonderland"] += total
     emit(

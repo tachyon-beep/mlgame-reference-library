@@ -18,7 +18,7 @@ from threading import BoundedSemaphore, Lock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
-from . import store
+from . import referees, store
 from .catalog import EDITION, EXPERIMENTAL, EDITIONS, FIGURES, ROOT, STOCK, VARIANT
 from .export import archive
 
@@ -325,6 +325,9 @@ class Handler(BaseHTTPRequestHandler):
                         "games": store.list_games(db, user["id"]) if user else [],
                         "editions": EDITIONS,
                         "variant": VARIANT,
+                        "open_placement_available": referees.DEFAULT
+                        is not referees.legacy,
+                        "engine": referees.DEFAULT.BUILD,
                     }
                 )
             if user is None:
@@ -343,11 +346,24 @@ class Handler(BaseHTTPRequestHandler):
                 )
             if path == "/api/games" and is_post:
                 return self.json(
-                    store.create(db, uid, data.get("seat"), data.get("consent")), 201
+                    store.create(
+                        db,
+                        uid,
+                        data.get("seat"),
+                        data.get("consent"),
+                        data.get("open_placement", False),
+                    ),
+                    201,
                 )
             if path == "/api/join" and is_post:
                 return self.json(
-                    store.join(db, uid, data.get("invite"), data.get("consent"))
+                    store.join(
+                        db,
+                        uid,
+                        data.get("invite"),
+                        data.get("consent"),
+                        data.get("open_placement", False),
+                    )
                 )
             if match:
                 mid, resource = match.groups()

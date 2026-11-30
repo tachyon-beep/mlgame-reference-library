@@ -58,12 +58,14 @@
               <label class="seat-option"><input type="radio" name="seat" value="alice" checked> Alice</label>
               <label class="seat-option"><input type="radio" name="seat" value="wonderland"> Wonderland</label>
             </fieldset>
+            <label class="placement-option" hidden><input type="checkbox" name="open_placement"> Open placement · all Personages enter face up.</label>
             <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
             <button type="submit" class="primary">Create private table</button>
           </form>
           <form id="join-form" hidden>
             <label for="room-input">Invitation link or token</label>
             <input type="text" id="room-input" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <label class="placement-option" hidden><input type="checkbox" name="open_placement"> I agree to open placement · all Personages enter face up.</label>
             <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
             <button type="submit" class="primary">Join table</button>
           </form>

@@ -4,7 +4,7 @@ from itertools import combinations
 import json
 import re
 
-from . import attempts, lifecycle
+from . import attempts, lifecycle, modifiers
 from .catalog import CARDS, DOORS, FIGURES, PROFILES
 from .common import RIBBON, choice, emit, spawn_piece
 
@@ -23,9 +23,9 @@ ALICE_PLACES = {
     ],
 }
 COURT_PLACES = {
-    "The Gardeners at Work": ("Rose-Garden", "Croquet"),
-    "A Seat for the Jury": ("Jury-Box", "Court"),
-    "Fetch a Footman": ("Duchess’s Kitchen", "Wood"),
+    "The Gardeners at Work": "Rose-Garden",
+    "A Seat for the Jury": "Jury-Box",
+    "Fetch a Footman": "Duchess’s Kitchen",
 }
 
 
@@ -37,7 +37,7 @@ def call_terms(name):
     return int(match[1]), match[2]
 
 
-def offers(s, seat):
+def _printed_offers(s, seat):
     """One offer binds all public/private targets and the exact price before payment."""
     board, pieces = s["board"], s["pieces"]
     bank = [(k, p) for k, p in pieces.items() if p["loc"] == "riverbank"]
@@ -66,12 +66,15 @@ def offers(s, seat):
                     )
     if not s["turns"][seat]:
         return
-    yield ("gain",), "Take 2 Comfits", 0, "Wandering"
-    yield ("draw",), "Draw one card", 0, "Wandering"
+    gain = modifiers.ordinary_amount(s, "ordinary_gain", 2)
+    draws = modifiers.ordinary_amount(s, "ordinary_draw", 1)
+    yield ("gain",), f"Take {gain} Comfits", 0, "Wandering"
+    draw_label = "Draw one card" if draws == 1 else f"Draw {draws} cards"
+    yield ("draw",), draw_label, 0, "Wandering"
     for uid, p in pieces.items():
         if p["owner"] != seat:
             continue
-        if p["kind"] == "sleeve":
+        if p["kind"] == "sleeve" and not p.get("rerun"):
             yield (
                 ("reclaim", uid),
                 f"Take back {p['name']} · {p['loc']} ({uid})",
@@ -102,24 +105,12 @@ def offers(s, seat):
         card = CARDS[cid]
         name, kind, price = card["name"], card["kind"], card["price"]
         group = name
-        if kind in ("retort", "objection") and sleeves < 3:
+        if kind in ("retort", "objection") and sleeves < 3 and not card.get("cannot_prepare"):
             for d in board:
-                favour = (
-                    seat == "alice"
-                    and s["doors"][d]["hints"]
-                    and any(p["name"] == "A Slate and Pencil" for _, p in bank)
-                ) or (
-                    seat == "wonderland"
-                    and card["text"].startswith("Verse.")
-                    and any(
-                        p["name"] == "A Slate for the Jury" and p["loc"] == d
-                        for p in pieces.values()
-                    )
-                )
                 yield (
                     ("sleeve", cid, d),
                     f"Sleeve {name} at {d}",
-                    max(0, price - int(bool(favour))),
+                    price,
                     group,
                 )
         elif kind == "item":
@@ -178,13 +169,13 @@ def offers(s, seat):
                         group,
                     )
         elif name in COURT_PLACES:
-            place, home = COURT_PLACES[name]
+            place = COURT_PLACES[name]
             for d in board:
                 if lifecycle.has_room(s, d, "place"):
                     yield (
                         ("court_place", cid, d, place),
                         f"{name} · place {place} at {d}",
-                        price - int(DOORS[d]["quarter"] == home),
+                        price,
                         group,
                     )
         elif name == "What Is the Use of a Book?":
@@ -237,7 +228,11 @@ def offers(s, seat):
             yield ("open", d), f"Open {d} · {DOORS[d]['name']}", 1, "Open a Door"
         for d in board:
             door, spec = s["doors"][d], DOORS[d]
-            if door["row"] > 1 and d != "D16" and not s["clock_used"]:
+            if (
+                door["row"] > 1
+                and not s["clock_used"]
+                and not any(modifiers.active_panels(s, "bar_rewind", (d,)))
+            ):
                 yield (
                     ("rewind", d),
                     f"Put the Clock Back at {d}",
@@ -291,6 +286,33 @@ def offers(s, seat):
                 yield ("excuse", k), f"Excuse {p['name']} from {p['loc']}", 1, "Excuse"
 
 
+def offers(s, seat):
+    for args, label, printed, group in _printed_offers(s, seat):
+        op = args[0]
+        if op in ("pass", "hint"):
+            yield args, label, printed, group
+            continue
+        tags = {op, "wandering"}
+        if printed > 0:
+            tags.add("paid_wandering")
+        targets = {a for a in args[1:] if a in s["doors"]}
+        pieces = [a for a in args[1:] if a in s["pieces"]]
+        targets.update(s["pieces"][uid]["loc"] for uid in pieces)
+        cid = args[1] if len(args) > 1 and args[1] in CARDS else None
+        if cid:
+            card = CARDS[cid]
+            if op == "sleeve":
+                tags.update(("plan", "prepare", "prepare_" + card["kind"]))
+                if card["text"].startswith("Verse."):
+                    tags.add("prepare_verse")
+            elif card["kind"] == "daytime":
+                tags.update(("plan", "daytime"))
+        cost, _ = modifiers.price(
+            s, seat, printed, tags, targets, card=cid, piece=pieces[0] if pieces else None
+        )
+        yield args, label, cost, group
+
+
 def choices(s, seat):
     if seat != s["actor"]:
         return []
@@ -330,9 +352,10 @@ def apply(s, seat, action_id):
             s["discards"][seat].append(cid)
     public = label
     if op == "gain":
-        s["comfits"][seat] = min(12, s["comfits"][seat] + 2)
+        gain = modifiers.ordinary_amount(s, "ordinary_gain", 2)
+        s["comfits"][seat] = min(12, s["comfits"][seat] + gain)
     elif op == "draw":
-        lifecycle.draw(s, seat)
+        lifecycle.draw(s, seat, modifiers.ordinary_amount(s, "ordinary_draw", 1))
     elif op == "open":
         s["hall"].remove(a[0])
         lifecycle.enter_door(s, a[0])
