@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "groups": [
+        "setup"
+      ],
+      "source_sha256": "62142e1900463c92b5202e9193753c311f62538f32927c5807392da51b43f136"
+    },
+    {
+      "groups": [
+        "hold"
+      ],
+      "source_sha256": "c4b97baf425def9890ef4e0b87c934a71263b82cee6c894ac44a468dce97fd01"
+    },
+    {
+      "groups": [
+        "attempt"
+      ],
+      "source_sha256": "01155779cc66aeb4038c2ffae96a0d267c095bdd3c00fc807fcc2bf16a8cd412"
+    },
+    {
+      "groups": [
+        "visibility"
+      ],
+      "source_sha256": "8b45d3144f3a4fbb72c79990cf65b751b7f099165e1ef23a738dac1805f61412"
+    },
+    {
+      "groups": [
+        "rerun"
+      ],
+      "source_sha256": "62d0e918221aaafc09106d79dd4ce8bad07dca3648ffc17aec7f2a47b87f8d9d"
+    },
+    {
+      "groups": [
+        "setup",
+        "hold",
+        "attempt",
+        "visibility",
+        "rerun"
+      ],
+      "source_sha256": "30e4ec94b1ec6b96b4c6b0cb5045bb6cd8b9592caea3e6743408d32b75a38c77"
+    }
+  ],
+  "tows-match": {
+    "seed": 7107,
+    "commands": 68,
+    "actionCounts": {
+      "setup": 1,
+      "preludeHelper": 2,
+      "preludeDawn": 1,
+      "duskCommit": 3,
+      "toNight": 3,
+      "nightChallenge": 9,
+      "nightNoIntervene": 9,
+      "nightNoReply": 9,
+      "nightAllocate": 9,
+      "nightResolve": 9,
+      "aftermath": 3,
+      "preludeResidue": 1,
+      "dawnUpkeep": 2,
+      "dayPass": 4,
+      "dawnAdvance": 1,
+      "dawnRefill": 1,
+      "dawnArrivals": 1
+    },
+    "settlements": [
+      {
+        "cycle": 1,
+        "crew": 0,
+        "world": 7
+      },
+      {
+        "cycle": 2,
+        "crew": 0,
+        "world": 15
+      }
+    ],
+    "ending": "Reached 10 points",
+    "winner": "world",
+    "traceSha256": "7ebdb82188fdc345123ce596606d69d22bd1730449c8d04b8cbb623f1881beae"
+  },
+  "tows-boundaries": {
+    "W11": {
+      "effect": "prevent",
+      "attemptClosed": true,
+      "cueSpent": 1,
+      "responseSpent": 1,
+      "worldSuppliesSpent": 3,
+      "effortSpent": 0,
+      "separateCheckAvailable": false
+    },
+    "W12": {
+      "effect": "negate",
+      "attemptClosed": true,
+      "cueSpent": 1,
+      "responseSpent": 1,
+      "worldSuppliesSpent": 3,
+      "effortSpent": 1,
+      "separateCheckAvailable": false,
+      "signalTransmissions": {
+        "paidUnderCutOff": 0,
+        "sameAllocationUnopposed": 1
+      }
+    },
+    "hold": {
+      "zeroNoMark": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positiveSyntheticNoMark": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "printedMark": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "cappedThenPaid": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "discard": {
+      "guidedDuskDiscardHidesFirstChoice": true,
+      "serializedOpposingViewMatches": true,
+      "jointReveal": true,
+      "genericMoveExposesFirstChoice": true
+    },
+    "recovery": {
+      "firstDestinationAlreadyPublic": true,
+      "firstCardIdentityHidden": true,
+      "secondChoiceOutstanding": true
+    }
+  }
+}
