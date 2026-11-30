@@ -1,6 +1,18 @@
 # Return a Rerun Plan only when it has room
 
-John endorsed the full-capacity decision on 1 December 2026 (Sydney). When a hand-played Rerun resolves while its owner has three other prepared Plans, including unbound Plans, finish its effect and discard it. Invocation, payment and events stand. PP-05 counts prepared Plans and excludes the resolving Plan. PK-07 directs the first successful resolution to return the card. The proposed sentence states the destination when both rules apply. This is an owner decision with a proposed textual implementation. An upstream edition and downstream release approvals are still outstanding. [Exact edit](edits.json) · [Consumer evidence](../consumer-review.md)
+John endorsed the full-capacity decision on 1 December 2026 (Sydney). When a hand-played Rerun resolves while its owner has three other prepared Plans, including unbound Plans, finish its effect and discard it. Invocation, payment and events stand. PP-05 counts prepared Plans and excludes the resolving Plan. PK-07 directs the first successful resolution to return the card. The proposed sentence states the destination when both rules apply. This is an owner-endorsed mechanical boundary under GD-04. The frozen text gives no destination that satisfies both the return instruction and the capacity limit. Review this change independently of the four AU-03 wording corrections. [Exact edit](edits.json) · [Consumer evidence](../consumer-review.md)
+
+## TOWS companion change for W10, Dead Carrier
+
+Frozen AU-06 gives conflicting card text precedence for that card. Issued W10 (TOWS p. 49) explicitly returns to its program after resolving. Its new text must state the capacity condition when TOWS adopts the amended PK-07. Both copies use the same W10 stock row. Replace the Rerun sentences with the following text.
+
+> Rerun: After this Plan first resolves, discard it if you already have three other prepared Plans, including unbound ones. Otherwise return it face up and sideways at its program as a prepared Plan. It can't be Reclaimed. Discard it when it next resolves or its program departs.
+
+The printed price is 2. The Broadcast, Signal requirement and transmission effect precede this paragraph in the stock row. The checked patch targets the TOWS product source at `5dd1447`. From the root of the upstream reference library, run `git apply --check /path/to/tows-w10.patch` to check applicability. When adopting, apply the patch, regenerate and proof both physical copies and the digital card entry, verify the referee cases below, then update the product and Docket conformance pins together. The fixture on the existing table still discards at every tested capacity. [Companion stock patch](tows-w10.patch) · [Issued deck row](https://github.com/tachyon-beep/mlgame-reference-library/blob/5dd1447329654fdf21b4b431075672312ea6ad68/games/tows-card/playtest/decks.md#L52)
+
+In the review build, the patch applied to the pinned deck and reversed to the original bytes. Rebuilding with the TOWS stock generator changed only the W10 rules text. World still had two copies at printed cost 2. Physical layout proof and the referee repair remain open.
+
+## Resolution cases
 
 | Sequence | Observable result |
 | --- | --- |

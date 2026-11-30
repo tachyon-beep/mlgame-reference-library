@@ -1,0 +1,7 @@
+--- a/games/tows-card/playtest/decks.md
++++ b/games/tows-card/playtest/decks.md
+@@ -51,3 +51,3 @@
+ | W09 | Needed in the Booth | 1 | 2 | Stage. Name and Call Away a matching nonleader with effort or an unused matching carried item. |
+-| W10 | Dead Carrier | 2 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step talk over every Signal contribution. Rerun: after it resolves, turn it sideways face up at its program as a prepared Plan; it can't be Reclaimed and is discarded when it next resolves or its program departs. |
++| W10 | Dead Carrier | 2 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step talk over every Signal contribution. Rerun: After this Plan first resolves, discard it if you already have three other prepared Plans, including unbound ones. Otherwise return it face up and sideways at its program as a prepared Plan. It can't be Reclaimed. Discard it when it next resolves or its program departs. |
+ | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |

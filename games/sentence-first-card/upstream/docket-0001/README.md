@@ -1,6 +1,6 @@
 # Docket 0001 proposed errata
 
-**For the Docket maintainer.** Review the setup order, optional hold tokens, and attempt timing as three independently selectable wording corrections. A fourth, optional cross-reference concerns simultaneous private choices. Each proposal preserves the result already specified by the more detailed rule. If an existing consumer produces a different result, hold that change for the engine owner and consumer maintainer. A fifth, separately selectable PK-07 amendment records John’s 1 December full-slot Rerun decision. The issued source remains pinned. [Consumer evidence and outstanding upstream work](consumer-review.md)
+**For the Docket maintainer.** Review the setup order, optional hold tokens, and attempt timing as three independently selectable wording corrections. A fourth, optional cross-reference concerns simultaneous private choices. Each proposal preserves the result already specified by the more detailed rule. If an existing consumer produces a different result, hold that change for the engine owner and consumer maintainer. A separate GD-04 proposal pairs John’s 1 December full-slot Rerun decision with the corresponding W10 card wording for TOWS. The issued source remains pinned. [Consumer evidence and outstanding upstream work](consumer-review.md)
 
 ## Source and status
 
@@ -43,7 +43,7 @@ The recovered register records TOWS RC2’s reconciliation against `0001.2026112
    git apply --check /tmp/docket-0001-proposal.patch
    ```
 
-   Add `visibility` for proposal 4 or `rerun` for the separate PK-07 amendment. Each option can be reviewed alone.
+   Add `visibility` for proposal 4. Select `rerun` separately for the GD-04 amendment to PK-07. Its [TOWS W10 companion patch](rerun/tows-w10.patch) targets the product deck in the upstream library.
 3. From the owner’s consumer register, list each setting and its current engine and content pins. Against the proposed text, run the cases above for each affected rule. Compare pre/post legal action order, state, public and seat-private observations, payments, and score. Check one unaffected complete play trace per consumer, including its own setting-specific exceptions. A neutral fixture can probe hard-coded Alice labels and counts. Actual consumer evidence is required for the no-disruption decision.
 4. If there is a behavior change, unresolved consumer difference or absent verification, record the open rule and affected consumers. Hold that proposal. A mechanical change goes through GD-04 with an affirmative benefit to all consumers. Verified wording errata follow AU-03, including updating affected books and pins in the same change. The owner assigns a new UTC `0001.<timestamp>` only on acceptance. Reserve serial 0002 for the tested gold candidate. Existing issued bytes stay addressable.
 
