@@ -38,6 +38,7 @@ if EDITION == EDITORIAL:
     DEFAULT_PORT = 8767
 CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
+GALLERY = Path(__file__).parent / "study" / "screenshots"
 FILES = {
     "/": STATIC / "index.html",
     "/style.css": STATIC / "style.css",
@@ -46,7 +47,20 @@ FILES = {
     / "assets"
     / "cover-alice-and-the-cards.png",
     "/reference.html": ROOT / "alice" / "aids" / "Large-Type-Table-Reference.html",
+    "/screenshots/": GALLERY / "index.html",
 }
+# Only the curated synthetic-game images and their public frame records are served.
+for series in ("d23-", "ordinary-", "combined-"):
+    for receipt in GALLERY.glob(series + "*/screenshots.json"):
+        frames = json.loads(receipt.read_text())["frames"]
+        base = "/screenshots/" + receipt.parent.name + "/"
+        FILES[base + receipt.name] = receipt
+        for frame in frames:
+            name = frame["file"]
+            if re.fullmatch(
+                r"r[0-9]+-(alice|wonderland)-(decision|record|board|hand)\.png", name
+            ):
+                FILES[base + name] = receipt.with_name(name)
 GAME_PATH = re.compile(r"/api/games/([A-Za-z0-9_-]{12})(?:/(commands|export|notes))?")
 WRITE_PATHS = {"/api/register", "/api/login", "/api/logout", "/api/games", "/api/join"}
 PAGE_POLICY = "default-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'"
@@ -309,7 +323,7 @@ class Handler(BaseHTTPRequestHandler):
                 if typ == "text/html":
                     style = (
                         "style-src 'self' 'unsafe-inline'"
-                        if path == "/reference.html"
+                        if path in ("/reference.html", "/screenshots/")
                         else "style-src 'self'"
                     )
                     headers["Content-Security-Policy"] = f"{PAGE_POLICY}; {style}"

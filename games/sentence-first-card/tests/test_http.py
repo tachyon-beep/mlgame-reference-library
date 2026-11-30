@@ -127,6 +127,17 @@ class HTTPTable(unittest.TestCase):
             self.request("GET", path + "?after=1", cookie=alice).status, 409
         )
 
+    def test_screenshot_gallery_serves_documented_frames(self):
+        gallery = self.request("GET", "/screenshots/")
+        self.assertEqual(gallery.status, 200)
+        self.assertIn(b"combined-967/r039-alice-decision.png", gallery.read())
+        base = "/screenshots/combined-967/"
+        receipt = json.loads(self.request("GET", base + "screenshots.json").read())
+        image = self.request("GET", base + receipt["frames"][0]["file"])
+        self.assertEqual(image.getheader("Content-Type"), "image/png")
+        self.assertTrue(image.read().startswith(b"\x89PNG"))
+        self.assertEqual(self.request("GET", base + "analysis.zip").status, 404)
+
     def test_published_manual_and_both_tea_offers(self):
         public = json.loads(self.request("GET", "/api/catalog").read())
         expected = (
