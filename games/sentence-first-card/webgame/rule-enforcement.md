@@ -1,6 +1,6 @@
 # Which Docket rules does the Alice referee enforce?
 
-**Current candidate.** New matches on the candidate table use referee `0001.20261130T1007Z`. Of the 145 core IDs in the existing inventory, **140 now have referee implementations** (132 previously covered plus six limited branches, the Personage-field correction and Rerun). Five describe stock or interpretation. The corrected referee also supports two-player agreement on optional open placement, the printed Temper choice and neutral event references. The count measures the numbered rules of this Alice table. Cross-game cases are identified individually below and one Rerun boundary uses a provisional ruling. [Corrected referee and test cases](referee-1007Z.md)
+**Current candidate.** New matches on the candidate table use referee `0001.20261130T1007Z`. Of the 145 core IDs in the existing inventory, **140 now have referee implementations** (132 previously covered plus six limited branches, the Personage-field correction and Rerun). Five describe stock or interpretation. The corrected referee also supports two-player agreement on optional open placement, the printed Temper choice and neutral event references. The count measures the numbered rules of this Alice table. The cross-game cases appear below. John endorsed the referee’s full-slot Rerun outcome on 1 December 2026. [Corrected referee and test cases](referee-1007Z.md)
 
 ## Original 0820Z inventory
 
