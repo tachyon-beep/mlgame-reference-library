@@ -46,6 +46,7 @@ export function place(s, pid, to, index) {
   const arr = zone(s, to);
   if (index == null || index < 0 || index > arr.length) arr.push(pid); else arr.splice(index, 0, pid);
   s.pieces[pid].zone = to;
+  if (s.pieces[pid].rerun && !/:plans$/.test(to) && to !== "table:world") delete s.pieces[pid].rerun;
 }
 export function create(s, piece, to, index) {
   const pid = pidGen();

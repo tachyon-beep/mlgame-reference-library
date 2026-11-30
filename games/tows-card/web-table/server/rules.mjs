@@ -99,6 +99,7 @@ export function checkFree(s, data, seat, a) {
   if (ph === "Day" && s.day && s.day.turn !== seat && a.type !== "phase") v.push(`It is ${seatName(s.day.turn)}'s turn in the Day.`);
   if (p && p.owner && p.owner !== seat && (/^(hand|unbound|deck):/.test(p.zone) || (p.kind === "card" && !p.faceUp && /:plans$/.test(p.zone)))) v.push(`That is ${seatName(p.owner)}'s card.`);
   if (a.type === "move" && p) {
+    if (p.rerun && a.to === `hand:${p.owner}`) v.push("A sideways Dead Carrier cannot be Reclaimed.");
     const prob = roomProblem(s, data, p, a.to); if (prob) v.push(prob);
     if (/^hand:/.test(a.to) && a.to !== `hand:${p.owner}`) v.push("Cards only go to their owner's hand.");
   }
@@ -369,7 +370,7 @@ export function applyRule(s, data, seat, a) {
       hard(at && at.step === "intervene", "No attempt is waiting for a World intervention.");
       need(s.players.world.responses >= 1, "The World has no responses left.");
       const prog = s.pieces[n.target];
-      let price = 0, desc = "";
+      let price = 0, desc = "", handCarrier = false;
       if (inPrelude(s) && !(a.source && s.pieces[a.source]?.kind === "helper")) v.push("In the prelude the World intervenes only with an unused local helper.");
       if (a.source) {
         const src = P(a.source);
@@ -379,6 +380,7 @@ export function applyRule(s, data, seat, a) {
           if (src.zone === slotOf(prog.pid, "plans")) { price = 0; desc = `invoked prepared ${name(src)}`; }
           else if (src.zone === "hand:world") { need(!n.handPlanUsed, "Only one Plan from hand per Night."); price = data.deckCards[src.ref].cost + 1; desc = `played ${name(src)} from hand (Costly 1)`; n.handPlanUsed = true; }
           else v.push("Invoke a Plan prepared here, or play one from hand.");
+          handCarrier = src.ref === "W10" && src.zone === "hand:world";
           src.faceUp = true; src.revealed = false;
           place(s, src.pid, "table:world"); at.invoked.push(src.pid);
         } else {
@@ -400,13 +402,17 @@ export function applyRule(s, data, seat, a) {
       }
       if (a.price != null && +a.price !== price) { desc += ` (price ${+a.price}, printed ${price})`; price = +a.price; }
       pay(s, "world", price, v, "That intervention");
+      const carrier = s.pieces[a.source]?.ref === "W10";
+      const suppression = carrier ? [{ pid: "*", cap: "Signal" }] : (a.suppress || []);
       applyChanges(at, a.changes || [], v);
-      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${a.suppress?.length ? `; talked over ${a.suppress.map((x) => x.pid === "*" ? `every ${x.cap}` : `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
+      const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Cut Off after allocation" : ""}${suppression.length ? `; talked over ${suppression.map((x) => x.pid === "*" ? `every ${x.cap}` : `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
       spend(s, "world", price);
       s.players.world.responses--;
       if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
       at.intervention = { source: a.source || null, desc, prevent: !!a.prevent, negate: !!a.negate, changes: a.changes || [], cancelled: false };
-      at.suppress.push(...(a.suppress || []).filter((x) => (x.pid === "*" || s.pieces[x.pid]) && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
+      if (handCarrier) at.intervention.handPrice = price;
+      if (carrier) out.summary += "; World Broadcast";
+      at.suppress.push(...suppression.filter((x) => (x.pid === "*" || s.pieces[x.pid]) && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
       if (a.blockAssist && CAPS.includes(a.blockAssist)) at.blockAssist.push(a.blockAssist);
       at.step = "reply";
       return out;
@@ -470,6 +476,8 @@ export function applyRule(s, data, seat, a) {
       const at = n?.attempt;
       hard(at && at.step === "check", "Allocate first.");
       const prog = s.pieces[n.target];
+      // Older saved games can reach the check with W10 still on the table.
+      resolveDeadCarrier(s, data, n);
       const gaps = recheck(s, data, prog, at);
       let summary;
       if (!gaps.length) {
@@ -715,6 +723,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
   for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
   if (negated) { if (at.kind === "stage") n.failedEarlier = true; closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
+  resolveDeadCarrier(s, data, n);
   at.result = { totals: tot, gaps, fixed, alloc };
   at.step = "check";
   return res;
@@ -839,6 +848,25 @@ export function replyWindowProblem(text, at, n, prog) {
   if (/after an earlier stage attempt this Night ended without clearing/.test(t) && !n.failedEarlier) return "That Reply needs an earlier stage attempt tonight that ended without clearing.";
   return null;
 }
+// W10 resolves at transmission, after payment and before the separate check decision.
+function resolveDeadCarrier(s, data, n) {
+  const at = n.attempt, iv = at.intervention;
+  const card = s.pieces[iv?.source];
+  if (card?.ref !== "W10" || iv.cancelled || card.zone !== "table:world") return;
+  at.invoked = at.invoked.filter(pid => pid !== card.pid);
+  if (card.rerun || preparedCount(s, card.owner) >= PLAN_LIMIT || s.pieces[n.target]?.zone !== "board") {
+    place(s, card.pid, `discard:${card.owner}`);
+    return;
+  }
+  if (iv.handPrice != null || card.counters.marker == null) {
+    card.counters.marker = s.meta.nextMarker++;
+    card.counters.paid = iv.handPrice ?? (data.deckCards.W10.cost + 1);
+  }
+  card.rerun = true;
+  card.faceUp = true;
+  place(s, card.pid, slotOf(n.target, "plans"));
+}
+
 function closeAttempt(s, data, n) {
   for (const pid of n.attempt?.invoked || []) { const c = s.pieces[pid]; if (c) { c.faceUp = true; place(s, pid, `discard:${c.owner}`); } }
   // Once Only pieces are consumed by a paid intervention or committed contribution, even if cancelled or suppressed.
@@ -904,6 +932,7 @@ function dayAction(s, data, seat, a, v, P, name) {
     case "reclaim": {
       const c = P(a.card);
       need(c.owner === seat && (/:plans$/.test(c.zone) || c.zone === `unbound:${seat}`), "Reclaim one of your prepared Plans.");
+      need(!c.rerun, "A sideways Dead Carrier cannot be Reclaimed.");
       finish(`reclaimed a prepared Plan to hand`);
       out.full = `reclaimed ${name(c)} to hand`;
       out.apply = () => { const known = c.revealed; place(s, c.pid, `hand:${seat}`); c.faceUp = false; c.revealed = known; c.counters.paid = 0; };
@@ -1219,7 +1248,10 @@ export function departProgramme(s, data, p, outcome) {
     const q = s.pieces[pid];
     if (!q) continue;
     if (slot === "visitors") { place(s, pid, q.kind === "friend" ? "home:friends" : q.kind === "helper" ? "home:helpers" : "home:tools"); continue; }
-    if (slot === "plans") { place(s, pid, `unbound:${q.owner}`); continue; }
+    if (slot === "plans") {
+      place(s, pid, q.rerun ? `discard:${q.owner}` : `unbound:${q.owner}`);
+      continue;
+    }
     if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }
     if (q.kind === "holding") { if (outcome === "Secured") destroy(s, pid); else place(s, pid, "standby"); continue; }
     if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /program(me)? attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else place(s, pid, "standby"); continue; }

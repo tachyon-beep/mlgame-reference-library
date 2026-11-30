@@ -418,6 +418,7 @@
     if (p.kind === "friend") badges.push(`<span class="badge effort" title="${c.effort || 0} effort">${(c.effort || 0) <= 4 ? icon("effort").repeat(c.effort || 0) || "0" : c.effort} effort</span>`);
     if (c.fatigue) badges.push(`<span class="badge tally">${icon("fatigue")}Fatigue</span>`);
     if (c.stun) badges.push(`<span class="badge">${icon("stun")}Called Away</span>`);
+    if (p.rerun) badges.push('<span class="badge">Sideways · Rerun</span>');
     if (c.marker != null) badges.push(`<span class="badge">#${c.marker}</span>`);
     if (p.kind === "marker") badges.push(`<span class="badge">${c.value || 0}</span>`);
     if (p.temp) badges.push('<span class="badge">temp</span>');
@@ -1004,7 +1005,7 @@
     const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend");
     switch (act) {
       case "prepare": return D("Prepare a Night Plan", `${sel("g-card", "Plan", pieceOpts(hand((p) => /Night Plan/.test(typeOf(p)))))}${textBox("g-ct")}${progSel()}${priceField()}<p class="faint">It goes face down with a numbered marker. Its seat, place and price are public. Limit 3 prepared, unbound included.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog") }), { wire: (d) => showText(d, "g-card", "g-ct") });
-      case "reclaim": return D("Reclaim a prepared Plan", sel("g-card", "Plan", pieceOpts(Object.values(state.pieces).filter((p) => p && !p.hidden && p.owner === seat && p.kind === "card" && (/:plans$/.test(p.zone) || p.zone === `unbound:${seat}`)))), (d) => ({ card: val(d, "g-card") }));
+      case "reclaim": return D("Reclaim a prepared Plan", sel("g-card", "Plan", pieceOpts(Object.values(state.pieces).filter((p) => p && !p.hidden && !p.rerun && p.owner === seat && p.kind === "card" && (/:plans$/.test(p.zone) || p.zone === `unbound:${seat}`)))), (d) => ({ card: val(d, "g-card") }));
       case "dayPlan": return D("Play a Day Plan", `${sel("g-card", "Day Plan", pieceOpts(hand((p) => typeOf(p) === "Day Plan")))}${textBox("g-ct")}${priceField()}<p class="faint">The table pays and discards it. Carry out its text by hand.</p>`, (d) => withPrice(d, { card: val(d, "g-card") }), { wire: (d) => showText(d, "g-card", "g-ct") });
       case "deploy": {
         const figs = Object.values(state.pieces).filter((p) => p && !p.hidden && progOfZone(p.zone) && (p.faceUp || p.revealed) && (["power", "specialist"].includes(p.kind) || (p.kind === "card" && typeOf(p) === "Power")));
