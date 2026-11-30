@@ -740,12 +740,15 @@
       } else h += '<p class="soft">The crew acts on each cue.</p>';
       return h;
     }
-    const steps = ["Declare", "World intervention", "Crew Reply", "Allocate", "Check"];
-    const idx = { intervene: 1, reply: 2, allocate: 3, check: 4 }[at.step];
+    const steps = ["Declare", "World intervention", ...(at.bargain ? ["Crew choice"] : []), "Crew Reply", "Allocate", "Check"];
+    const idx = steps.indexOf({ intervene: "World intervention", bargain: "Crew choice", reply: "Crew Reply", allocate: "Allocate", check: "Check" }[at.step]);
     const what = at.kind === "stage" ? `${at.stage} route ${at.route}` : `the anchor on ${esc(nameOf(P(at.figure)))}`;
     h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· talked over: ${at.suppress.map((x) => x.pid === "*" ? `every ${x.cap}` : `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
       <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
     if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
+    if (at.step === "bargain") h += crew
+      ? `<div class="actbar">${n.bargainOptions.map(o => gbtn(esc(o.label), { type: "nightBargain", choice: o.id })).join(" ")}</div>`
+      : '<p class="soft">The crew is choosing the Plan’s effect before its Reply.</p>';
     if (at.step === "reply") h += crew ? `<div class="actbar">${isPrelude() ? "" : dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
     if (at.step === "allocate") h += crew ? `<div class="actbar">${dlgBtn("Allocate and pay…", "allocate", {}, "primary")}</div>` : '<p class="soft">The crew is allocating.</p>';
     if (at.step === "check") {
@@ -830,7 +833,7 @@
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
         ${sel("g-rf", "Friend it names (I'll Take the Phone, Tea Before the Bus)", pieceOpts((n?.party || []).map(P).filter(Boolean), "(none)"))}
-        <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
+        <label>What else it does (for the log) <input id="g-note" maxlength="200"></label></div>${priceField()}`,
         (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => { showText(d, "g-card", "g-ct"); $("#g-card", d).addEventListener("change", () => prefillReply(d)); prefillReply(d); } });
     }
     if (key === "allocate") return allocateDialog();
@@ -867,7 +870,7 @@
     if (/^Reply to a Take/.test(t) && at.kind !== "stage") return "stage only";
     if (/^Reply to an intervention/.test(t) && !at.intervention) return "no intervention";
     if (/During Securing only/.test(t) && !securing) return "Securing only";
-    if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t) && (!["Undertaking", "Securing"].includes(stageName) || !at.intervention?.changes?.length)) return "window";
+    if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t) && (!["Undertaking", "Securing"].includes(stageName) || !n.pendingIncrease)) return "window";
     if (/Reply on Approach or an anchor/.test(t) && !(at.kind === "anchor" || stageName === "Approach")) return "window";
     if (/Reply on a stage/.test(t) && at.kind !== "stage") return "stage only";
     if (/after an earlier stage attempt this Night ended without clearing/.test(t) && !n.failedEarlier) return "needs an earlier failure";
@@ -909,6 +912,10 @@
     d._extraSuppress = [];
     for (const i of [0, 1]) { setVal(d, `g-op${i}`, ""); setVal(d, `g-by${i}`, "1"); }
     ["g-prevent", "g-negate"].forEach((id) => setVal(d, id, false)); setVal(d, "g-sup", ""); setVal(d, "g-block", "");
+    const offer = ["W15", "W32"].includes(p?.ref);
+    $("#g-effects", d).hidden = offer;
+    $("#g-nominate", d).hidden = p?.ref !== "W15";
+    if (offer) return effectNote(d, ["After invocation and any local Drive, the crew chooses the effect before playing a Reply"], [], false);
     if (!p || p.hidden || !window.TOWSEffects) return effectNote(d, [], [], false);
     const e = TOWSEffects.intervention(effectCtx(p));
     e.changes.slice(0, 2).forEach((c, i) => { setVal(d, `g-op${i}`, c.op); setVal(d, `g-cap${i}`, c.cap); setVal(d, `g-by${i}`, String(Math.min(2, c.by))); });
@@ -933,19 +940,24 @@
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
     const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used && (n.attempt?.kind === "stage" || !["specialist", "helper"].includes(q.kind)));
-    const planFits = (q) => !worldPlanWindowProblem(DATA.deckCards[q.ref]?.text, n.attempt, P(t), state.players.crew.supplies, state.players.world.supplies);
+    const targets = boardProgs(p => p.pid !== t && p.counters.dial < DATA.programmes[p.ref].positions.length - 1);
+    const planFits = (q) => (q.ref !== "W15" || targets.length > 0) && !worldPlanWindowProblem(DATA.deckCards[q.ref]?.text, n.attempt, P(t), state.players.crew.supplies, state.players.world.supplies);
     const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world" && !q.hidden && planFits(q));
     const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)) && planFits(p));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);
     return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}<div id="g-auto"></div>
-      ${sel("g-mode", "Fixture payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
+      <div id="g-nominate" hidden>${sel("g-named", "Name another live program below final", pieceOpts(targets))}</div>
+      <div id="g-effects">${sel("g-mode", "Fixture payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
       ${changeRows()}
       <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Cut Off after allocation</label>
       <div class="g-row">${sel("g-sup", "Talk over", pieceOpts(party, "(nobody)"))}${sel("g-supcap", "capability", ALL_CAPS.map((c) => opt(c, c)).join(""))}</div>
       ${sel("g-block", "Block the assistant from supplying", opt("", "(no block)") + ALL_CAPS.map((c) => opt(c, c)).join(""))}
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
       (d) => {
-        const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
+        const source = val(d, "g-src") || null, ref = P(source)?.ref;
+        if (ref === "W15") return withPrice(d, { type: "nightIntervene", source, target: val(d, "g-named") });
+        if (ref === "W32") return withPrice(d, { type: "nightIntervene", source });
+        const a = { type: "nightIntervene", source, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
         // Prefilled extras follow the visible choice: "every X" always, a named item's other capabilities only while it stays chosen.
         const supPid = val(d, "g-sup");
         const sup = [...(supPid ? [{ pid: supPid, cap: val(d, "g-supcap") }] : []), ...(d._extraSuppress || []).filter((x) => x.pid === "*" || (x.pid === supPid && x.cap !== val(d, "g-supcap")))];

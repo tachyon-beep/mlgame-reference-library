@@ -2,7 +2,7 @@
 // Shared-table state for The One Who Stayed. Free actions move pieces and change counters;
 // rules.mjs checks them in guided mode and runs the structured steps. Every action becomes a log event.
 import { randomBytes, randomInt } from "node:crypto";
-import { RULE_ACTIONS, applyRule, checkFree, RuleError, enterPhase, guided, planAftermath, planPrelude, inPrelude } from "./rules.mjs";
+import { RULE_ACTIONS, applyRule, checkFree, RuleError, enterPhase, guided, planAftermath, planPrelude, inPrelude, bargainOptions, pendingIncrease } from "./rules.mjs";
 export { RuleError };
 
 export const SEATS = ["crew", "world"];
@@ -513,5 +513,7 @@ export function viewFor(s, viewer, data) {
     aftermath: s.meta.phase === "Aftermath" && data && !s.aftermathDone ? (inPrelude(s) ? planPrelude(s, data) : planAftermath(s, data)) : null,
     aftermathDone: !!s.aftermathDone,
   } : null;
+  if (rules?.night?.attempt?.step === "bargain" && data) rules.night.bargainOptions = bargainOptions(s, data, s.night);
+  if (rules?.night?.attempt?.step === "reply" && rules.night.attempt.intervention?.changes?.length) rules.night.pendingIncrease = pendingIncrease(s.night.attempt);
   return { roomId: s.roomId, gameId: s.gameId, version: s.version, meta: s.meta, players: s.players, seats, pieces, zones, rules, surveyDone: Object.keys(s.surveys || {}) };
 }

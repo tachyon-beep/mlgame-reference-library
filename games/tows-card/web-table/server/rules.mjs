@@ -154,7 +154,7 @@ export function enterPhase(s, data, phase) {
 
 // ---------- guided actions ----------
 export const RULE_ACTIONS = new Set(["preludeHelper", "preludeDawn", "preludeResidue", "dawnAdvance", "bookFinale", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
-  "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
+  "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightBargain", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
 
 export function applyRule(s, data, seat, a) {
   const v = []; // rule problems: block unless overridden
@@ -367,6 +367,12 @@ export function applyRule(s, data, seat, a) {
       const n = nightReady(s, v, need, seat, "world");
       const at = n?.attempt;
       hard(at && at.step === "intervene", "No attempt is waiting for a World intervention.");
+      const ref = s.pieces[a.source]?.ref;
+      const bargain = ref === "W15" || ref === "W32";
+      if (bargain) {
+        hard(!a.changes?.length && !a.prevent && !a.negate && !a.suppress?.length && !a.blockAssist, "The crew chooses the Plan effect after invocation.");
+        if (ref === "W15") hard(advanceTarget(s, data, n.target, a.target), "Name another live program below final.");
+      }
       need(s.players.world.responses >= 1, "The World has no responses left.");
       const prog = s.pieces[n.target];
       let price = 0, desc = "";
@@ -412,8 +418,22 @@ export function applyRule(s, data, seat, a) {
       if (plan?.owner === "world" && isNightPlan(data, plan)) {
         out.summary += floorManagerDrive(s, data, prog, at, plan);
       }
-      at.step = "reply";
+      if (bargain) {
+        at.bargain = { ref, named: ref === "W15" ? a.target : null };
+        if (at.bargain.named) out.summary += `; named ${name(s.pieces[a.target])}`;
+        at.step = "bargain";
+      } else at.step = "reply";
       return out;
+    }
+    case "nightBargain": {
+      const n = nightReady(s, v, need, seat, "crew");
+      hard(seat === "crew" && n.attempt?.step === "bargain", "Only the crew can choose the pending offer.");
+      const choice = bargainOptions(s, data, n).find(option => option.id === a.choice);
+      hard(choice, "Choose an available offer on the current panel.");
+      n.attempt.bargain.choice = choice;
+      refreshOffer(s, data, n);
+      n.attempt.step = "reply";
+      return done({ summary: `chose ${choice.label} before Reply` });
     }
     case "nightNoIntervene": {
       const n = nightReady(s, v, need, seat, "world");
@@ -425,6 +445,7 @@ export function applyRule(s, data, seat, a) {
       const n = nightReady(s, v, need, seat, "crew");
       const at = n?.attempt;
       hard(at && at.step === "reply", "No attempt is waiting for a Reply.");
+      if (at.bargain) refreshOffer(s, data, n);
       if (inPrelude(s)) v.push("Nobody has Replies in the prelude.");
       const card = P(a.card);
       hard(card.owner === "crew" && (card.zone === "hand:crew" || card.zone === slotOf(n.target, "plans")), "Play one of the crew's Replies from hand or prepared here.");
@@ -434,11 +455,12 @@ export function applyRule(s, data, seat, a) {
       if (card.zone === `hand:crew`) price = data.deckCards[card.ref].cost;
       else need(card.zone === slotOf(n.target, "plans"), "Play a Reply from hand or invoke one prepared here.");
       if (a.price != null) price = +a.price;
-      if (a.cancel) need(!!at.intervention, "A cancellation Reply needs an intervention.");
+      const cancel = a.cancel || card.ref === "C09";
+      if (cancel) need(!!at.intervention, "A cancellation Reply needs an intervention.");
       const caps = sourceCaps(data, card);
       if (a.contribution) need(Object.keys(caps).length > 0, "That Reply makes no contribution.");
       pay(s, "crew", price, v, "That Reply");
-      if (a.cancel && at.intervention) {
+      if (cancel && at.intervention) {
         at.intervention.cancelled = true;
         at.clauses = at.base.map((c) => ({ ...c })); at.suppress = []; at.blockAssist = [];
       }
@@ -449,7 +471,7 @@ export function applyRule(s, data, seat, a) {
       if (card.ref === "C24") need(helped && n.party.includes(helped.pid) && helped.counters.fatigue, "Name a committed friend with Fatigue.");
       // A contribution Reply must offer a capability on the route, counting pending changes, even if it isn't allocated.
       if (Object.keys(caps).length && !Object.keys(caps).some((c) => at.clauses.some((x) => x.cap === c))) v.push(`${name(card)} offers ${Object.keys(caps).join(" or ")}, which isn't on the route.`);
-      const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
+      const out = done({ summary: `played ${name(card)} as a Reply${cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
       spend(s, "crew", price);
       card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
       if (card.ref === "C16") { helped.counters.effort = Math.max(helped.counters.effort || 0, Math.min(EFFORT_CAP, (helped.counters.effort || 0) + 1)); out.summary += `; ${name(helped)} restores 1 effort`; }
@@ -459,14 +481,18 @@ export function applyRule(s, data, seat, a) {
       const broadcast = /^Broadcast\./.test(rtext);
       if (broadcast) { n.transmissions = (n.transmissions || 0) + 1; out.summary += "; Broadcast: the crew transmits"; }
       at.reply = { broadcast, card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || Object.keys(caps).length > 0 || /(Reserve|Uses) the external slot/i.test(rtext), fix: /(fix|name) one required capability/i.test(rtext) };
+      out.summary += settleOffer(s, data, n);
       at.step = "allocate";
       return out;
     }
     case "nightNoReply": {
       const n = nightReady(s, v, need, seat, "crew");
       hard(n?.attempt?.step === "reply", "No attempt is waiting for a Reply.");
+      if (n.attempt.bargain) refreshOffer(s, data, n);
+      const out = done({ summary: "played no Reply" });
+      out.summary += settleOffer(s, data, n);
       n.attempt.step = "allocate";
-      return done({ summary: "played no Reply" });
+      return out;
     }
     case "nightAllocate": return done(allocate(s, data, seat, a, v, need, hard, P, name));
     case "nightResolve": {
@@ -630,6 +656,66 @@ function applyChanges(at, changes, v) {
     }
   }
 }
+function advanceTarget(s, data, active, pid) {
+  const p = s.pieces[pid];
+  return pid !== active && p?.zone === "board" && p.counters.dial < data.programmes[p.ref].positions.length - 1;
+}
+
+export function bargainOptions(s, data, n) {
+  const at = n.attempt, { ref, named } = at.bargain;
+  const voiceOffer = ref === "W15";
+  const base = parseReq(routeState(data, s.pieces[n.target], at.stage, at.route).req);
+  const options = [];
+  if (!voiceOffer || (advanceTarget(s, data, n.target, named) && base.some(c => c.cap === "Voice"))) {
+    for (const { cap, need } of base) {
+      if (need < 3 && (!voiceOffer || cap === "Voice")) options.push({ id: "raise:" + cap, cap, label: `Raise ${cap} to ${need + 1}` });
+    }
+    for (const p of live(s)) {
+      if (!advanceTarget(s, data, n.target, p.pid) || (voiceOffer ? p.pid !== named : data.programmes[p.ref].faction !== "F2")) continue;
+      const suffix = voiceOffer ? " and lower Voice (minimum 1)" : "";
+      options.push({ id: "advance:" + p.pid, target: p.pid, label: `Advance ${pieceName(data, p)}${suffix}` });
+    }
+  }
+  return options.length ? options : [{ id: "none", label: "Continue without an effect" }];
+}
+
+// Both sides see the pending modification. At Reply, reread the printed row and
+// target before committing the move. Cancellation restores this same base.
+function refreshOffer(s, data, n) {
+  const at = n.attempt, { named } = at.bargain;
+  at.base = parseReq(routeState(data, s.pieces[n.target], at.stage, at.route).req);
+  at.clauses = at.base.map(c => ({ ...c }));
+  const eligible = !named || (advanceTarget(s, data, n.target, named) && at.base.some(c => c.cap === "Voice"));
+  at.bargain.eligible = !!eligible;
+  applyOfferChanges(at);
+}
+
+function applyOfferChanges(at) {
+  const { choice, named, eligible } = at.bargain;
+  const voice = at.base.find(c => c.cap === "Voice");
+  const changes = [];
+  if (eligible && choice.cap && at.base.some(c => c.cap === choice.cap && c.need < 3)) changes.push({ op: "raise", cap: choice.cap, by: 1 });
+  if (eligible && named && choice.target && voice?.need > 1) changes.push({ op: "lower", cap: "Voice", by: 1 });
+  at.intervention.changes = changes;
+  applyChanges(at, changes, []);
+}
+
+function settleOffer(s, data, n) {
+  const at = n.attempt, offer = at.bargain;
+  if (!offer || at.intervention.cancelled) return "";
+  const pid = offer.choice.target;
+  if (!offer.eligible || !advanceTarget(s, data, n.target, pid)) return "";
+  const dest = s.pieces[pid];
+  dest.counters.dial++;
+  const notes = arrive(s, data, pid, dest.counters.dial);
+  return `; advanced ${pieceName(data, dest)} to ${data.programmes[dest.ref].positions[dest.counters.dial].pos}${notes.length ? " (" + notes.join("; ") + ")" : ""}`;
+}
+
+export function pendingIncrease(at) {
+  return !!at.intervention && !at.intervention.cancelled && (at.intervention.changes || []).some(({ cap, op }) =>
+    op !== "lower" && (at.clauses.find(c => c.cap === cap)?.need || 0) > (at.base.find(c => c.cap === cap)?.need || 0));
+}
+
 // The paid invocation is the event. A later Reply can cancel the Plan's effect.
 function floorManagerDrive(s, data, prog, at, plan) {
   const fixtures = s.zones[slotOf(prog.pid, "power")] || [];
@@ -817,7 +903,12 @@ function recheck(s, data, prog, at) {
     if (rs.exists) {
       const now = parseReq(rs.req);
       panelChanged = !(now.length === at.base.length && now.every((c) => at.base.some((b) => b.cap === c.cap && b.need === c.need)));
-      if (panelChanged) {
+      if (panelChanged && at.bargain) {
+        at.base = now;
+        at.clauses = now.map(c => ({ ...c }));
+        if (!iv.cancelled) applyOfferChanges(at);
+        if (at.replyChanges?.length) applyChanges(at, at.replyChanges, []);
+      } else if (panelChanged) {
         const mod = (cap) => (at.clauses.find((x) => x.cap === cap)?.need || 0) - (at.base.find((x) => x.cap === cap)?.need || 0);
         const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + mod(c.cap)) })).filter((c) => c.need > 0);
         for (const c of at.clauses) if (!at.base.some((b) => b.cap === c.cap) && !clauses.some((x) => x.cap === c.cap)) clauses.push({ ...c });
@@ -869,7 +960,7 @@ export function replyWindowProblem(text, at, n, prog) {
   if (/During Securing only/.test(t) && !securing) return "That Reply is for Securing only.";
   if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t)) {
     if (!["Undertaking", "Securing"].includes(stageName)) return "That Reply is for Undertaking or Securing stages.";
-    if (!at.intervention?.changes?.length) return "That Reply needs a pending intervention that adds or raises a requirement.";
+    if (!pendingIncrease(at)) return "That Reply needs a pending intervention that adds or raises a requirement.";
   }
   if (/Reply on Approach or an anchor/.test(t) && !(at.kind === "anchor" || stageName === "Approach")) return "That Reply is for Approach or an anchor.";
   if (/Reply on a stage/.test(t) && at.kind !== "stage") return "That Reply is for a stage, not an anchor.";

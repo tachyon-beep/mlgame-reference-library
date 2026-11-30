@@ -183,3 +183,113 @@ test("a W02 anchor broken by its Drive still finishes the paid check without bre
   assert.equal(s.pieces[leader].counters.effort, 2);
   assert.equal(s.pieces[assistant].counters.effort, 2);
 });
+
+const options = s => viewFor(s, "crew", data).rules.night.bargainOptions.map(o => o.id);
+
+test("W32 pays and breaks W02 before crew chooses a raise on P12's new row", () => {
+  const { s, leader, prepared, manager, target, cancel } = position({ strain: 2, dial: 2, programRef: "P12", preparedRef: "W32" });
+  const other = s.zones.board.find(id => id !== target);
+  s.pieces[other].counters.dial = data.programmes.P04.positions.length - 1;
+  act(s, "crew", "nightChallenge", { leader, route: "A" });
+  act(s, "world", "nightIntervene", { source: prepared });
+  assert.equal(s.night.attempt.step, "bargain");
+  assert.equal(s.pieces[manager].counters.strain, 3);
+  assert.equal(s.players.world.responses, 2);
+  assert.deepEqual(options(s), ["raise:Wiring", "raise:Voice"]);
+  assert.throws(() => act(s, "crew", "nightNoReply"), /Reply/);
+  assert.throws(() => act(s, "world", "nightBargain", { choice: "raise:Voice" }));
+  assert.throws(() => act(s, "crew", "nightBargain", { choice: "raise:Memory" }));
+  const resume = JSON.parse(JSON.stringify(s));
+  for (const state of [s, resume]) {
+    act(state, "crew", "nightBargain", { choice: "raise:Voice" });
+    assert.equal(state.night.attempt.step, "reply");
+    assert.equal(state.night.attempt.clauses.find(c => c.cap === "Voice").need, 2);
+    act(state, "crew", "nightReply", { card: cancel, cancel: true });
+    assert.equal(state.night.attempt.clauses.find(c => c.cap === "Voice").need, 1);
+    act(state, "crew", "nightAllocate", { contrib: [] });
+    act(state, "crew", "nightResolve");
+  }
+  assert.deepEqual(s, resume);
+});
+
+for (const ref of ["W15", "W32"]) {
+  test(`${ref} advances exactly once after Reply; C09 cancels the advance`, () => {
+    const { s, leader, prepared, manager, target, cancel } = position({ strain: 2, dial: 1, preparedRef: ref });
+    const other = s.zones.board.find(id => id !== target);
+    act(s, "crew", "nightChallenge", { leader, route: "A" });
+    if (ref === "W15") assert.throws(() => act(s, "world", "nightIntervene", { source: prepared, target }));
+    act(s, "world", "nightIntervene", { source: prepared, target: other });
+    assert.equal(s.night.attempt.step, "bargain");
+    assert.ok(options(s).includes("advance:" + other));
+    act(s, "crew", "nightBargain", { choice: "advance:" + other });
+    assert.equal(s.night.attempt.clauses.find(c => c.cap === "Voice").need, 1);
+    assert.equal(s.pieces[other].counters.dial, 0);
+    const saved = JSON.stringify(s);
+    for (const cancelled of [true, false]) {
+      const state = JSON.parse(saved);
+      if (cancelled) act(state, "crew", "nightReply", { card: cancel, cancel: true });
+      else act(state, "crew", "nightNoReply");
+      assert.equal(state.pieces[other].counters.dial, cancelled ? 0 : 1);
+      act(state, "crew", "nightAllocate", { contrib: [] });
+      assert.equal(state.night.attempt.result.gaps.find(g => g.cap === "Voice").need, 1);
+      act(state, "crew", "nightResolve");
+      assert.equal(state.pieces[other].counters.dial, cancelled ? 0 : 1);
+      assert.equal(state.pieces[manager].counters.strain, 3);
+    }
+  });
+}
+
+for (const strain of [1, 2]) {
+  test(`C11 follows W34's pending addition after W02 reaches Strain ${strain + 1}`, () => {
+    const { s, leader, prepared, cancel } = position({ strain, dial: 2, programRef: "P02", preparedRef: "W34" });
+    const reply = create(s, { kind: "card", ref: "C11", owner: "crew" }, "hand:crew");
+    act(s, "crew", "nightChallenge", { leader, route: "A" });
+    act(s, "world", "nightNoIntervene"); act(s, "crew", "nightNoReply");
+    act(s, "crew", "nightAllocate", { contrib: [] }); act(s, "crew", "nightResolve", { concede: true });
+    act(s, "crew", "nightChallenge", { leader, route: "A" });
+    act(s, "world", "nightIntervene", { source: prepared, changes: [{ op: "add", cap: "Signal", by: 1 }] });
+    assert.equal(viewFor(s, "crew", data).rules.night.pendingIncrease, strain === 1);
+    if (strain === 2) {
+      assert.throws(() => act(s, "crew", "nightReply", { card: reply, contribution: true }), /pending/);
+      act(s, "crew", "nightReply", { card: cancel, cancel: true });
+    } else {
+      act(s, "crew", "nightReply", { card: reply, contribution: true });
+    }
+  });
+}
+
+test("W15 rereads Voice and its named destination at resolution, and respects the floor on a later reread", () => {
+  const { s, target, leader, prepared } = position({ dial: 1, preparedRef: "W15" });
+  const other = s.zones.board.find(id => id !== target);
+  act(s, "crew", "nightChallenge", { leader, route: "A" });
+  act(s, "world", "nightIntervene", { source: prepared, target: other });
+  act(s, "crew", "nightBargain", { choice: "advance:" + other });
+  assert.equal(s.night.attempt.base.find(c => c.cap === "Voice").need, 2);
+  assert.equal(s.night.attempt.clauses.find(c => c.cap === "Voice").need, 1);
+
+  const expired = structuredClone(s);
+  const final = data.programmes.P04.positions.length - 1;
+  expired.pieces[other].counters.dial = final;
+  act(expired, "crew", "nightNoReply");
+  assert.equal(expired.pieces[other].counters.dial, final);
+  assert.deepEqual(expired.night.attempt.clauses, expired.night.attempt.base);
+
+  act(s, "crew", "nightNoReply");
+  act(s, "crew", "nightAllocate", { contrib: [] });
+  s.pieces[target].counters.dial = 0; // Model a panel reread between payment and the check.
+  const event = act(s, "crew", "nightResolve", { concede: true });
+  assert.equal(s.pieces[other].counters.dial, 1);
+  assert.match(event.summary, /Voice 1.*World records 2/);
+});
+
+test("W15 loses both effects when the selected route loses Voice before resolution", () => {
+  const { s, target, leader, prepared } = position({ programRef: "P12", dial: 1, preparedRef: "W15" });
+  const other = s.zones.board.find(id => id !== target);
+  act(s, "crew", "nightChallenge", { leader, route: "A" });
+  act(s, "world", "nightIntervene", { source: prepared, target: other });
+  act(s, "crew", "nightBargain", { choice: "advance:" + other });
+  s.pieces[target].counters.dial = 2;
+  act(s, "crew", "nightNoReply");
+  assert.deepEqual(s.night.attempt.clauses, [{ cap: "Memory", need: 2 }, { cap: "Signal", need: 1 }]);
+  assert.equal(s.pieces[other].counters.dial, 0);
+});
