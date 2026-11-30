@@ -28,9 +28,10 @@ def transcripts(raw, output):
 
 def verify_archive(path, edition):
     other = D23_RUNG1 if edition == CONTROL else CONTROL
+    result = None
     for pin in (edition, other):
         checked = subprocess.run(
-            [sys.executable, "-m", "webgame.replay", str(path)],
+            [sys.executable, "-m", "webgame.study.d23_pilot", "--measure", str(path)],
             cwd=ROOT,
             env={**os.environ, "SENTENCE_FIRST_EDITION": pin},
             capture_output=True,
@@ -38,10 +39,12 @@ def verify_archive(path, edition):
         )
         if pin == edition:
             checked.check_returncode()
+            result = json.loads(checked.stdout)
         elif not checked.returncode or not checked.stderr.rstrip().endswith(
             "ValueError: Use the checkout pinned by this match."
         ):
             raise ValueError("Wrong-pin replay did not reject the game")
+    return result
 
 
 def audit(input_dir, output):
@@ -88,7 +91,7 @@ def audit(input_dir, output):
         if row["status"] != "complete":
             continue
         db_archive = folder / "analysis.zip"
-        verify_archive(db_archive, row["edition"])
+        row.update(verify_archive(db_archive, row["edition"]))
         shutil.copyfile(db_archive, dest / "analysis.zip")
         row["archive_sha256"] = hashlib.sha256(db_archive.read_bytes()).hexdigest()
         with ZipFile(db_archive) as archive:
@@ -126,8 +129,39 @@ def audit(input_dir, output):
                 and None not in deals,
             )
         )
+    groups = []
+    for edition in (CONTROL, D23_RUNG1):
+        for sol_as in ("alice", "wonderland"):
+            complete = [
+                r
+                for r in report
+                if r["status"] == "complete"
+                and r["edition"] == edition
+                and r[sol_as] == "gpt-6.2-sol"
+            ]
+            eligible = sum(len(r["metrics"]["offers"]) for r in complete)
+            selected = sum(r["metrics"]["selected"] for r in complete)
+            necessary = sum(r["metrics"]["indispensable"] for r in complete)
+            groups.append(
+                dict(
+                    edition=edition,
+                    sol_as=sol_as,
+                    completed=len(complete),
+                    eligible=eligible,
+                    selected=selected,
+                    bypassed=sum(r["metrics"]["bypassed"] for r in complete),
+                    unresolved=sum(r["metrics"]["unresolved"] for r in complete),
+                    indispensable=necessary,
+                    per_offer=necessary / eligible if eligible else None,
+                    per_visit=necessary / selected if selected else None,
+                    winners=dict(Counter(r["verified"]["winner"] for r in complete)),
+                )
+            )
     result = dict(
-        blocks=blocks, games=report, counts=dict(Counter(r["status"] for r in report))
+        blocks=blocks,
+        groups=groups,
+        games=report,
+        counts=dict(Counter(r["status"] for r in report)),
     )
     dump(output / "study.json", result)
     return result

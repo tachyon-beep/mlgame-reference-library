@@ -234,6 +234,7 @@ def measure(archive):
         selected = bool(visit and visit["door"] == "D23")
         observation.update(
             chosen=selected,
+            resolved=visit is not None,
             commit=visit,
             indispensable=selected
             and any(
@@ -247,20 +248,34 @@ def measure(archive):
         main_deal_sha256=deal_hash,
         offers=offers,
         selected=sum(e["chosen"] for e in offers.values()),
-        bypassed=sum(not e["chosen"] for e in offers.values()),
+        bypassed=sum(e["resolved"] and not e["chosen"] for e in offers.values()),
+        unresolved=sum(not e["resolved"] for e in offers.values()),
         indispensable=sum(e["indispensable"] for e in offers.values()),
     )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game", type=int, choices=range(1, 17))
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--game", type=int, choices=range(1, 17))
+    modes.add_argument(
+        "--measure", type=Path, help="Verify and measure a completed analysis archive"
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.game:
         if not args.output:
             parser.error("Supply a new output directory")
         pilot_game(args.game, args.output)
+    elif args.measure:
+        print(
+            json.dumps(
+                {
+                    "verified": replay.verify(args.measure),
+                    "metrics": measure(args.measure),
+                }
+            )
+        )
     else:
         print(json.dumps(schedule(), indent=2))
 
