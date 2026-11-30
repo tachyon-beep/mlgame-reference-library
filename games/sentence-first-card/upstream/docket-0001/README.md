@@ -4,11 +4,24 @@
 
 ## Source and status
 
-The issued PDF identifies version `0001.20261128T1215Z`, source commit `9cefae5`, source path `engines/card/rules/card-engine-rules.md`, register `engines/card/rules/SERIALS.md` and source SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. The PDF byte hash starts `f78ec954a575`. The pinned Markdown, current consumer register, and other games’ fixtures were unavailable in the reviewed materials. The owning project link in the Alice credits did not return a matching source through the connected GitHub repository. Cross-game compatibility and applicability to the original Markdown remain unverified. [Issued rules](../../baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf)
+The issued Docket PDF identifies version `0001.20261128T1215Z` and source commit `9cefae5`. *The One Who Stayed*, product 0001, typeset edition `0001.20261128T1434Z`, embeds the Docket manuscript and its serial register under the names `Docket-engine-0001.md` and `Docket-engine-register.md`. The baseline preserves the bytes of both attachments at their original relative paths. The rules match the SHA-256 printed on page 1 of Docket and page 3 of TOWS. The manifest also records the measured digest of the register. The supplied TOWS PDF has SHA-256 `b098e99f6c96c2fb4c05712178e24d0e5b81ce2845a01b78f1dfcf15fe9a1fb6`. Credit for the two original files belongs to the Machine Learning – Game Reference Library under CC BY 4.0. [Issued Docket](../../baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf) · [Rules source](../../baseline/docket/source/engines/card/rules/card-engine-rules.md) · [Serial register](../../baseline/docket/source/engines/card/rules/SERIALS.md) · [SHA-256 manifest](../../baseline/SHA256SUMS) · [Library](https://github.com/tachyon-beep/mlgame-reference-library) · [Licence](https://creativecommons.org/licenses/by/4.0/)
 
-Each proposal folder contains its reviewer note, acceptance cases and an independent set of exact replacements. The companion script can produce an ordinary Git patch once the maintainer supplies the matching Markdown. It checks the published source digest before generating output. It requires a unique text match for every selected passage and stops if original Markdown markup prevents a match. In that case, apply the numbered edits manually and preserve the original formatting and links. [Patch generator](build_proposal.py)
+Each proposal folder contains its reviewer note, acceptance cases and exact replacements. The generator checks the published source digest and requires exactly one match per selected edit. PR-08 retains the manuscript’s bold emphasis on “hold token”. [Patch generator](build_proposal.py)
 
-All seven original passages matched the independently extracted rule bodies. In a disposable PDF-text fixture, each proposal and the four together produced a diff that passed `git apply --check`. The command rejected the issued PDF as input because the source digest identifies the Markdown. Checks against the owner’s actual Markdown and the other games remain open.
+On 30 November 2026, the initial review at `a66aeed` checked a disposable PDF-text fixture. After the TOWS edition supplied the source files later that day, each proposal and the four together passed `git apply --check --whitespace=error` on a fresh copy of the authentic Markdown. Applying each patch produced exactly its listed replacements (three setup, one hold, two attempt, one visibility). Reversing each patch restored the original bytes. A one-byte change to each test input triggered the digest check and produced no patch.
+
+Run the combined applicability check from this repository root.
+
+```sh
+python3 upstream/docket-0001/build_proposal.py \
+  baseline/docket/source/engines/card/rules/card-engine-rules.md \
+  setup hold attempt visibility > /tmp/docket-0001-proposal.patch &&
+git apply --check --whitespace=error --directory=baseline/docket/source /tmp/docket-0001-proposal.patch
+```
+
+Supplying one group name repeats the corresponding independent check.
+
+The recovered register records TOWS RC2’s reconciliation against `0001.20261128T1103Z`. The supplied TOWS typeset edition pins the later `1215Z` engine on page 3. Before adopting any proposal, the owner still needs the current consumer list and before/after runtime checks for affected games. The source checks establish patch applicability. [Serial register](../../baseline/docket/source/engines/card/rules/SERIALS.md)
 
 ## Proposed changes
 

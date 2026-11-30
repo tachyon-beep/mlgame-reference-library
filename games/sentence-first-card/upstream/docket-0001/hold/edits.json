@@ -1,7 +1,7 @@
 [
   {
     "rule": "PR-08, p. 9",
-    "before": "put its conclusion award on it as point tokens and mark one of them as its hold token.",
-    "after": "put its conclusion award on it as point tokens. If the problem prints a hold mark, mark one of those tokens as its hold token."
+    "before": "put its conclusion award on it as point tokens and mark one of them as its **hold token**.",
+    "after": "put its conclusion award on it as point tokens. If the problem prints a hold mark, mark one of those tokens as its **hold token**."
   }
 ]
