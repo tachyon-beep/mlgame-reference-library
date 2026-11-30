@@ -27,6 +27,9 @@ def write_summary(report, directory):
         "| Deal | Game | Stock | Alice | Score (Alice–Wonderland) | Ending | Row I offers | Chosen | Indispensable pair | Calls |",
         "|---:|---:|---|---|---|---|---:|---:|---:|---:|",
     ]
+    if len(complete) == 16:
+        lines[4:4] = ["The 16-game decision and the seven actual target choices are "
+                      "documented in the [interpretation](interpretation.md).", ""]
     for game in games:
         edition = game["edition"][-5:]
         alice = game["alice"].split("-")[-1].title()

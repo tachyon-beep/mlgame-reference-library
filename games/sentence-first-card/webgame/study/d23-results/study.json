@@ -17,61 +17,15 @@
     },
     {
       "block": 4,
-      "completed": 0,
-      "same_deal_confirmed": false
+      "completed": 4,
+      "same_deal_confirmed": true
     }
   ],
   "groups": [
     {
       "edition": "0001.20261130T0444Z",
       "sol_as": "alice",
-      "completed": 3,
-      "eligible": 1,
-      "selected": 0,
-      "bypassed": 1,
-      "unresolved": 0,
-      "indispensable": 0,
-      "per_offer": 0.0,
-      "per_visit": null,
-      "winners": {
-        "alice": 3
-      }
-    },
-    {
-      "edition": "0001.20261130T0444Z",
-      "sol_as": "wonderland",
-      "completed": 3,
-      "eligible": 0,
-      "selected": 0,
-      "bypassed": 0,
-      "unresolved": 0,
-      "indispensable": 0,
-      "per_offer": null,
-      "per_visit": null,
-      "winners": {
-        "alice": 2,
-        "wonderland": 1
-      }
-    },
-    {
-      "edition": "0001.20261130T1258Z",
-      "sol_as": "alice",
-      "completed": 3,
-      "eligible": 1,
-      "selected": 0,
-      "bypassed": 1,
-      "unresolved": 0,
-      "indispensable": 0,
-      "per_offer": 0.0,
-      "per_visit": null,
-      "winners": {
-        "alice": 3
-      }
-    },
-    {
-      "edition": "0001.20261130T1258Z",
-      "sol_as": "wonderland",
-      "completed": 3,
+      "completed": 4,
       "eligible": 2,
       "selected": 0,
       "bypassed": 2,
@@ -80,7 +34,53 @@
       "per_offer": 0.0,
       "per_visit": null,
       "winners": {
-        "alice": 2,
+        "alice": 4
+      }
+    },
+    {
+      "edition": "0001.20261130T0444Z",
+      "sol_as": "wonderland",
+      "completed": 4,
+      "eligible": 0,
+      "selected": 0,
+      "bypassed": 0,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": null,
+      "per_visit": null,
+      "winners": {
+        "alice": 3,
+        "wonderland": 1
+      }
+    },
+    {
+      "edition": "0001.20261130T1258Z",
+      "sol_as": "alice",
+      "completed": 4,
+      "eligible": 2,
+      "selected": 0,
+      "bypassed": 2,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": 0.0,
+      "per_visit": null,
+      "winners": {
+        "alice": 4
+      }
+    },
+    {
+      "edition": "0001.20261130T1258Z",
+      "sol_as": "wonderland",
+      "completed": 4,
+      "eligible": 3,
+      "selected": 0,
+      "bypassed": 3,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": 0.0,
+      "per_visit": null,
+      "winners": {
+        "alice": 3,
         "wonderland": 1
       }
     }
@@ -858,10 +858,111 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 200,
+        "events": 352,
+        "scores": {
+          "alice": 11,
+          "wonderland": 4
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "349989ae6aab9eb3ee934c63793ceecc1b72df339fb46cae4a82a3a876079065",
+        "offers": {
+          "1": {
+            "revision": 31,
+            "alternatives": [
+              "D06",
+              "D01",
+              "D20",
+              "D14",
+              "D09",
+              "D23"
+            ],
+            "stages": [],
+            "next_morning_aspects": {
+              "Alice, Ten Inches High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Curious Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice at Her Lessons": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice, Nine Feet High": {
+                "composure": 2,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice Out of Patience": {
+                "composure": 2,
+                "flustered": false,
+                "shushed": false
+              },
+              "Polite Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              }
+            },
+            "next_night_door": "D01",
+            "chosen": false,
+            "resolved": true,
+            "commit": {
+              "chapter": "1",
+              "revision": "38",
+              "door": "D20",
+              "chosen_row": "III",
+              "party": "[\"Curious Alice\",\"Alice, Nine Feet High\",\"Alice Out of Patience\"]",
+              "starting_composure": "{\"Curious Alice\":3,\"Alice, Nine Feet High\":3,\"Alice Out of Patience\":3}",
+              "starting_flustered": "[]",
+              "kit": "[\"p17\",\"p15\"]",
+              "begin_in_hand": "1",
+              "begin_sleeved_here": "0",
+              "alice_comfits": "6",
+              "fresh_bare_minimum": "",
+              "fresh_funded_begin_minimum": "3",
+              "fresh_assistant_required_stages": "",
+              "fresh_begin_rescue_constraint": "single_stage_levels",
+              "stage_tries": "3",
+              "stage_tries_with_second_paid": "1",
+              "begin_voiced": "0",
+              "outcome": "clean"
+            },
+            "indispensable": false
+          }
+        },
+        "selected": 0,
+        "bypassed": 1,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 199,
+        "malformed": 0,
+        "model_latency_seconds": 730.56,
+        "tokens": {
+          "totalTokens": 45870674,
+          "inputTokens": 45863454,
+          "cachedInputTokens": 43746560,
+          "outputTokens": 7220,
+          "reasoningOutputTokens": 2829
+        }
+      },
+      "verified_seat_packets": 199,
+      "archive_sha256": "299e5aad0a35e464659e66746ca586fc7124d46e268a5c28e7b9f73038f9da93"
     },
     {
       "game": 14,
@@ -870,10 +971,111 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 195,
+        "events": 354,
+        "scores": {
+          "alice": 10,
+          "wonderland": 5
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "349989ae6aab9eb3ee934c63793ceecc1b72df339fb46cae4a82a3a876079065",
+        "offers": {
+          "1": {
+            "revision": 33,
+            "alternatives": [
+              "D06",
+              "D01",
+              "D20",
+              "D14",
+              "D09",
+              "D23"
+            ],
+            "stages": [],
+            "next_morning_aspects": {
+              "Alice, Ten Inches High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Curious Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice at Her Lessons": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice, Nine Feet High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice Out of Patience": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Polite Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              }
+            },
+            "next_night_door": "D23",
+            "chosen": false,
+            "resolved": true,
+            "commit": {
+              "chapter": "1",
+              "revision": "40",
+              "door": "D01",
+              "chosen_row": "II",
+              "party": "[\"Curious Alice\",\"Alice, Ten Inches High\",\"Polite Alice\"]",
+              "starting_composure": "{\"Curious Alice\":3,\"Alice, Ten Inches High\":3,\"Polite Alice\":3}",
+              "starting_flustered": "[]",
+              "kit": "[\"p17\",\"p15\"]",
+              "begin_in_hand": "1",
+              "begin_sleeved_here": "0",
+              "alice_comfits": "6",
+              "fresh_bare_minimum": "3",
+              "fresh_funded_begin_minimum": "3",
+              "fresh_assistant_required_stages": "[]",
+              "fresh_begin_rescue_constraint": "",
+              "stage_tries": "4",
+              "stage_tries_with_second_paid": "1",
+              "begin_voiced": "0",
+              "outcome": "clean"
+            },
+            "indispensable": false
+          }
+        },
+        "selected": 0,
+        "bypassed": 1,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 196,
+        "malformed": 2,
+        "model_latency_seconds": 674.23,
+        "tokens": {
+          "totalTokens": 44267035,
+          "inputTokens": 44259956,
+          "outputTokens": 7079,
+          "cachedInputTokens": 42203008,
+          "reasoningOutputTokens": 2790
+        }
+      },
+      "verified_seat_packets": 196,
+      "archive_sha256": "bb4f66a33c1649c7c85c86801f3ff0a3f11c913a465320b425e34ad7bd0afb40"
     },
     {
       "game": 15,
@@ -882,10 +1084,111 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 235,
+        "events": 402,
+        "scores": {
+          "alice": 13,
+          "wonderland": 7
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "349989ae6aab9eb3ee934c63793ceecc1b72df339fb46cae4a82a3a876079065",
+        "offers": {
+          "1": {
+            "revision": 31,
+            "alternatives": [
+              "D06",
+              "D01",
+              "D20",
+              "D14",
+              "D09",
+              "D23"
+            ],
+            "stages": [],
+            "next_morning_aspects": {
+              "Alice, Ten Inches High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Curious Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice at Her Lessons": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice, Nine Feet High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice Out of Patience": {
+                "composure": 2,
+                "flustered": false,
+                "shushed": false
+              },
+              "Polite Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              }
+            },
+            "next_night_door": "D01",
+            "chosen": false,
+            "resolved": true,
+            "commit": {
+              "chapter": "1",
+              "revision": "38",
+              "door": "D20",
+              "chosen_row": "III",
+              "party": "[\"Curious Alice\",\"Alice, Nine Feet High\",\"Alice Out of Patience\"]",
+              "starting_composure": "{\"Curious Alice\":3,\"Alice, Nine Feet High\":3,\"Alice Out of Patience\":3}",
+              "starting_flustered": "[]",
+              "kit": "[\"p16\",\"p17\"]",
+              "begin_in_hand": "1",
+              "begin_sleeved_here": "0",
+              "alice_comfits": "1",
+              "fresh_bare_minimum": "",
+              "fresh_funded_begin_minimum": "3",
+              "fresh_assistant_required_stages": "",
+              "fresh_begin_rescue_constraint": "single_stage_levels",
+              "stage_tries": "3",
+              "stage_tries_with_second_paid": "0",
+              "begin_voiced": "0",
+              "outcome": "clean"
+            },
+            "indispensable": false
+          }
+        },
+        "selected": 0,
+        "bypassed": 1,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 234,
+        "malformed": 0,
+        "model_latency_seconds": 1013.6,
+        "tokens": {
+          "totalTokens": 55794057,
+          "inputTokens": 55784328,
+          "outputTokens": 9729,
+          "reasoningOutputTokens": 4693,
+          "cachedInputTokens": 53637760
+        }
+      },
+      "verified_seat_packets": 234,
+      "archive_sha256": "dd89199fdcce630973646c0cd5104d186eab907138cee71e99a706a4d71ed1a2"
     },
     {
       "game": 16,
@@ -894,10 +1197,41 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 233,
+        "events": 405,
+        "scores": {
+          "alice": 11,
+          "wonderland": 6
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "349989ae6aab9eb3ee934c63793ceecc1b72df339fb46cae4a82a3a876079065",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 232,
+        "malformed": 0,
+        "model_latency_seconds": 927.2,
+        "tokens": {
+          "totalTokens": 54931713,
+          "inputTokens": 54922895,
+          "outputTokens": 8818,
+          "reasoningOutputTokens": 3791,
+          "cachedInputTokens": 52779264
+        }
+      },
+      "verified_seat_packets": 232,
+      "archive_sha256": "b9cd0ff4ddc719960db14a27796a009b9909649886197d599fdde72fa898033a"
     }
   ],
   "paired_diagnostics": {
@@ -969,17 +1303,40 @@
         "candidate_selected": 0,
         "control_winner": "alice",
         "candidate_winner": "alice"
+      },
+      {
+        "block": 4,
+        "sol_as": "alice",
+        "control_game": 14,
+        "candidate_game": 13,
+        "shared_offer_chapters": [
+          "1"
+        ],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
+      },
+      {
+        "block": 4,
+        "sol_as": "wonderland",
+        "control_game": 16,
+        "candidate_game": 15,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "alice",
+        "candidate_winner": "alice"
       }
     ],
-    "shared_opportunities": 1,
+    "shared_opportunities": 2,
     "control_selected": 0,
     "candidate_selected": 0,
     "avoidance_flag": false,
-    "whole_game_screen_complete": false,
+    "whole_game_screen_complete": true,
     "collapse_flags": []
   },
   "counts": {
-    "complete": 12,
-    "started": 4
+    "complete": 16
   }
 }

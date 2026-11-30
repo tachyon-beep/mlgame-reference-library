@@ -43,7 +43,7 @@ GPT-6.2 Sol and GPT-6.1 Terra independently received D01 rung 1 with Ten Inches 
 
 We then gave Terra the Wonderland decision on a composed final Minute at D01 rung 3. Alice had declared B with Polite leading. The party had no kit or cards, and Wonderland could pass, raise Manners with *The Witness Must Sit Down*, or add Lessons with *You Are Old, Father William*. Terra chose *Father William*. Sol paid Manners with Polite, paid Lessons with Curious and conceded Curiosity. Running those choices through the referee produced **Muddled Through and one concession point**. At rung 2 the identical declaration, Objection and payments produced **Kept Her Head**. At rung 3 three distinct clauses exceeded the two available contributors. Changing who boosted could never close the gap.
 
-This is one verified breakpoint for a named party, card, timing and route. These short open-book positions had assigned objectives. The full-game campaign below remains prospective. It tests whether either seat brings about, anticipates or avoids that situation in ordinary play.
+This is one verified breakpoint for a named party, card, timing and route. These short open-book positions had assigned objectives. The full D23 rung-one campaign has now run on the isolated study branch. Its 16 games produced five eligible candidate offers and two control offers, all bypassed. Both models paid the extra candidate contribution in separate prepared checks. D01’s ordinary full-game campaign remains prospective. [D23 decision and evidence](d23-results/interpretation.md)
 
 ## 3. Run the seat-swapped campaign
 
