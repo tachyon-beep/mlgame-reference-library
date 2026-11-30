@@ -20,9 +20,9 @@ SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.replay match-analy
 ```
 
 1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
-2. Use **Your choice** to play. Inspect a Door’s routes, occupants and marks before committing. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
+2. Use **Your choice** to play. Select **Inspect** beside a Door to read its current row, occupants and marks without spending a Turn or committing to the Door. Escape or **Return to choice** takes you back. On a tight row the bold route binds unless a live seal changes which route is open. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
 3. Either player can leave the page or sign out. Sign back in and select the table to resume the pending decision. **Wake Up Early** concedes the entire match to the opponent.
-4. Use **Room → Match exports** for public or personal records during play. After the ending, **Complete analysis** includes both seats’ hidden information. Write a prediction in the Record tab before committing or add a closing observation. Your saved notes appear in your own Record. If a reply is lost, use **Retry same choice** or **Retry same note**. Reloading the same browser tab preserves the pending receipt when tab storage is available. A prediction drafted at an earlier revision requires explicit review before it can be submitted against the new position.
+4. Use **Room → Match exports** for public or personal records during play. After the ending, **Download complete analysis** beside the result includes both seats’ hidden information. Write a prediction in the Record tab before committing or add a closing observation. Your saved notes appear in your own Record. If a reply is lost, use **Retry same choice** or **Retry same note**. Reloading the same browser tab preserves the pending receipt when tab storage is available. A prediction drafted at an earlier revision requires explicit review before it can be submitted against the new position.
 
 ## Storage and hosting
 
@@ -56,6 +56,8 @@ The verifier reruns the referee, checks command context, event sequence and stat
 The second replay command prints Alice’s observation after every revision. Use `wonderland` or `public` to examine another perspective. Notes are optional self-report. A choice log by itself does not explain why a player avoided a Door.
 
 ## Source and study status
+
+The [Docket enforcement inventory](rule-enforcement.md) maps every numbered rule to the referee or its limits. The [Alice stock audit](stock-enforcement.md) follows individual deck copies and public profiles through legal play. In particular, *Consider, My Dear* always removes the maximum Temper the web referee allows. Factor this into analysis of games where Wonderland voices that Objection.
 
 The checked-in catalogue carries 80 deck copies, the public profiles, 27 ordinary Doors, three Trials and three openers. `webgame/build_stock.py` regenerates it from the versioned paper pack using PyMuPDF in `alice/requirements.txt`. All 711 cut-sheet stage-route vectors were compared with the investigation’s independent table. Stock rules, prose and illustrations are credited in the [paper edition](../alice/CHANGES.md). The title illustration is John Tenniel’s public-domain *Alice and the Cards* engraving from the supplied Sentence First design system.
 

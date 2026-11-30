@@ -130,7 +130,7 @@ details > .detail-content { padding: .3rem 0 .25rem .65rem; border-left: 1px sol
 #auth-form input { width: min(100%,25rem); margin-bottom: .44rem; }
 #auth-form button { margin-top: .25rem; }
 .consent { display: flex; align-items: baseline; gap: .4rem; }
-.terms summary { font-size: .9rem; }
+#saved-seats:not(:empty) { margin-bottom: 1.25rem; }
 #saved-seats h3 { width: 100%; margin-top: .4rem; }
 .decision .option-fields { display: grid; gap: .35rem; }
 .option-fields label { font-weight: 650; }
@@ -156,4 +156,28 @@ textarea { width: 100%; }
 @media (max-width: 51rem) {
   .table-jumps { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .6rem; font-size: .92rem; }
   .table-jumps a { padding-block: .35rem; }
+}
+
+:root { --table-tight: #f3eded; }
+.route-table.tight-row td { background: var(--table-tight); }
+.route-table .printed-route { font-weight: 700; }
+.route-cue { display: block; margin-top: .35rem; font-family: var(--sans); font-size: .8rem; }
+.live-seal { color: var(--claret); font-weight: 650; }
+.action-list .door-choice { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem; }
+.action-list .inspect-door { color: var(--claret); padding-inline: .55rem; }
+.door-inspector { width: min(38rem,calc(100% - 1.25rem)); max-height: 88vh; max-height: 88dvh; padding: .75rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
+.door-inspector::backdrop { background: rgb(32 22 25 / 52%); }
+.door-inspector > button { position: sticky; top: 0; z-index: 1; margin-bottom: .6rem; background: white; }
+.narrow-route-label { display: none; }
+.action-list .inspect-door { align-self: start; height: auto; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; border-color: transparent; }
+@media (max-width: 36rem) {
+  .door-inspector { max-width: calc(100% - .75rem); padding: .5rem; }
+  .door-inspector > .door { border: 0; padding: .35rem; }
+  .door-inspector .route-table { display: block; }
+  .door-inspector .route-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .door-inspector .route-table tbody { display: block; }
+  .door-inspector .route-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .door-inspector .route-table tbody th { grid-column: 1 / -1; }
+  .door-inspector .route-table td:only-of-type { grid-column: 1 / -1; }
+  .door-inspector .narrow-route-label { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
 }

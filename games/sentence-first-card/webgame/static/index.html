@@ -39,7 +39,7 @@
           </div>
           <form id="auth-form">
             <label for="username">Playtest username</label>
-            <input required id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+            <input required id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="auth-hint">
             <label for="password">Password</label>
             <input required id="password" name="password" type="password" autocomplete="current-password">
             <button type="submit" id="auth-submit" class="primary">Sign in</button>
@@ -47,28 +47,26 @@
           <p id="auth-hint" class="form-note">Use your playtest account to create a private table or return to your seat.</p>
         </div>
         <div class="lobby-forms" id="room-forms" hidden>
+          <div id="saved-seats"></div>
           <div class="mode-switch" aria-label="Room options">
             <button id="show-create" type="button" aria-pressed="true">Create a table</button>
             <button id="show-join" type="button" aria-pressed="false">Join a table</button>
           </div>
+          <p id="study-note" class="form-note">This table records both seats’ choices, timing and results. During play, your opponent sees public information. After the game, both players can download the full record, including hidden cards, decisions and optional notes by seat.</p>
           <form id="create-form">
             <fieldset id="seat-picker"><legend>Your seat</legend>
               <label class="seat-option"><input type="radio" name="seat" value="alice" checked> Alice</label>
               <label class="seat-option"><input type="radio" name="seat" value="wonderland"> Wonderland</label>
             </fieldset>
-            <label class="consent"><input type="checkbox" required> I agree to the playtest record described below.</label>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
             <button type="submit" class="primary">Create private table</button>
           </form>
           <form id="join-form" hidden>
             <label for="room-input">Invitation link or token</label>
             <input type="text" id="room-input" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-            <label class="consent"><input type="checkbox" required> I agree to the playtest record described below.</label>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
             <button type="submit" class="primary">Join table</button>
           </form>
-          <div id="saved-seats"></div>
-          <details class="terms" open><summary>Playtest record</summary>
-            <p class="form-note" id="study-note">Use a study pseudonym. The table records both seats’ choices, timing and results. During play, each seat sees its own private information. After the match, both players can download the full play record, including hidden cards, decisions and any optional notes by seat. Account credentials are excluded. Sign back in to resume your seat.</p>
-          </details>
         </div>
       </div>
       <figure class="plate">

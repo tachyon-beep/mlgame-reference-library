@@ -119,7 +119,9 @@ function renderLobby() {
   if (table.games.length) {
     saved.append(element("h3", "Your tables"));
     for (const g of table.games) {
-      const item = button(seatName(g.seat) + " · " + g.id + " · " + labelFor(g.status), () => goGame(g.id));
+      const action = {waiting:"Open invitation", active:"Resume game", finished:"View result"}[g.status] || "Open table";
+      const otherPlayer = g.opponent ? " vs " + g.opponent : "";
+      const item = button(action + " · " + seatName(g.seat) + otherPlayer + " · " + g.id, () => goGame(g.id));
       saved.append(item);
     }
   }
@@ -146,6 +148,7 @@ function inviteValue(raw) {
 }
 async function route() {
   if (!table.ready) return;
+  byId("door-inspector")?.close();
   const epoch = ++table.epoch;
   const p = fragment();
   const id = p.get("game");
@@ -331,7 +334,10 @@ async function takeSeat(path,data) {
   const epoch=table.epoch;
   try {
     const room=await request(path,data);
-    if (epoch===table.epoch) goGame(room.id);
+    if (epoch===table.epoch) {
+      for (const checkbox of document.querySelectorAll(".consent input")) checkbox.checked=false;
+      goGame(room.id);
+    }
   } catch (e) {
     if (epoch!==table.epoch) return;
     if (e.status===401) return signInAgain();
@@ -341,14 +347,15 @@ async function takeSeat(path,data) {
   }
 }
 byId("create-form").onsubmit = event => submitForm(event, async () => {
+  const form = new FormData(byId("create-form"));
   await takeSeat("/api/games", {
-    seat: new FormData(byId("create-form")).get("seat"), consent: true
+    seat: form.get("seat"), consent: form.has("consent")
   });
 });
 byId("join-form").onsubmit = event => submitForm(event, async () => {
   const invite = inviteValue(byId("room-input").value);
   if (!invite) throw new Error("Enter the invitation link supplied by the other player.");
-  await takeSeat("/api/join", {invite, consent:true});
+  await takeSeat("/api/join", {invite, consent:new FormData(byId("join-form")).has("consent")});
 });
 byId("leave").onclick = () => { location.hash = ""; };
 byId("sign-out").onclick = async () => {
@@ -395,6 +402,7 @@ function minuteLabel(state) {
 function applyView(g, ownMove = false) {
   if (!g || !g.id) return;
   const previous = table.game;
+  if (previous?.revision !== g.revision) byId("door-inspector")?.close();
   // Notes append independently of the game revision. A slower position read can predate a note receipt.
   if (previous?.id===g.id && previous.seat===g.seat && previous.my_notes?.length > (g.my_notes?.length || 0)) {
     g.my_notes=previous.my_notes;
@@ -478,6 +486,11 @@ function renderDecision() {
       box.append(details("Record your optional closing answer",[noteForm("closing",g)],"ending-aspect"));
     }
     box.append(button("View match record",() => switchTab("record")));
+    const analysis = link("Download complete analysis", gamePath(g.id) + "/export?scope=analysis");
+    analysis.download = "";
+    const downloadLine = element("p");
+    downloadLine.append(analysis, document.createTextNode(" · Includes both hands, choices and notes."));
+    box.append(downloadLine);
     return;
   }
   title.textContent = options.length ? "Your choice" : "Waiting for " + seatName(g.seat === "alice" ? "wonderland" : "alice");
@@ -542,12 +555,43 @@ function renderDecision() {
       const caption = attemptRoute && table.catalog.doors?.[v?.door]?.captions?.[v.stage]?.[attemptRoute];
       if (caption || option.detail) btn.append(element("small",[caption,option.detail].filter(Boolean).map(textValue).join(" · ")));
       const item=element("li"); item.append(btn); ul.append(item);
+      const [action,source,destination] = option.id.split("/");
+      const door = action === "award" ? destination : action === "commit" ? s.your_selection?.door : source;
+      const isLiveChoice = ["door","place","figure","hint","assign","award","commit"].includes(action) && s.board?.includes(door);
+      if (isLiveChoice || (["book","admit"].includes(action) && table.catalog.doors?.[door])) {
+        const inspect = button("Inspect",() => inspectDoor(door,option.id),"inspect-door");
+        inspect.dataset.focus = "inspect-" + option.id;
+        inspect.setAttribute("aria-label","Inspect " + doorName(door));
+        inspect.setAttribute("aria-haspopup","dialog");
+        item.classList.add("door-choice");
+        item.append(inspect);
+      }
     }
     optionArea.append(ul);
     if (matches.length > table.count) optionArea.append(button("Show more choices",() => {table.count+=32;fillOptions();}));
     if (!matches.length) optionArea.append(element("p","No choices match this filter."));
   }
   fillOptions();
+}
+function inspectDoor(id, choice) {
+  const dialog = element("dialog",null,"door-inspector");
+  dialog.id = "door-inspector";
+  dialog.setAttribute("aria-labelledby","inspected-door-title");
+  const card = doorCard(id,table.game.state,true);
+  const title = card.querySelector("h3");
+  title.id = "inspected-door-title";
+  title.tabIndex = -1;
+  const back = button("Return to choice",() => dialog.close());
+  dialog.append(back,card);
+  document.body.append(dialog);
+  dialog.addEventListener("close",() => {
+    dialog.remove();
+    const origin = Array.from(byId("decision").querySelectorAll("[data-focus]"))
+      .find(node => node.dataset.focus === "inspect-" + choice);
+    if (!byId("table").hidden) (origin || byId("decision")).focus();
+  },{once:true});
+  dialog.showModal();
+  title.focus({preventScroll:true});
 }
 function paymentPicker(options, state) {
   const container=element("form");
@@ -697,17 +741,29 @@ function pieceSummary(id, piece) {
 }
 function pieceDetails(id, p) {
   const printed = p.name ? table.catalog.profiles?.[p.name] : null;
-  const rows = Object.entries(p).filter(([key]) => !["name","card"].includes(key));
+  const rows = Object.entries(p).filter(([key]) =>
+    !["name","card"].includes(key) && (p.kind === "personage" || !["temper","peeve"].includes(key)));
   const content=[fields(rows)];
   if (printed?.fields) content.push(fields(Object.entries(printed.fields)));
   if (p.host && table.catalog.cards?.[p.card]?.text) content.push(element("p",table.catalog.cards[p.card].text));
   return details(pieceSummary(id,p), content, "piece-" + id);
 }
-function routeGrid(d) {
+function tightRoute(d, row, stage) {
+  if (d.tight_from && romans.indexOf(row) >= romans.indexOf(d.tight_from)) {
+    return d.tight_pattern?.[stage];
+  }
+}
+
+function routeGrid(d, live = {}, onlyRow = null) {
   const shell=element("div");
   for (const [row,routes] of Object.entries(d.rows || {})) {
-    const heading=element("h4","Row " + row);
+    if (onlyRow && row !== onlyRow) continue;
+    const tight = Boolean(tightRoute(d,row,0));
+    const current = row === rowName(live.row);
+    const heading=element("h4",[current ? "Current row " + row : "Row " + row,tight ? "Tight" : null].filter(Boolean).join(" · "));
     const grid=element("table",null,"route-table");
+    if (tight) grid.classList.add("tight-row");
+    grid.setAttribute("aria-label",heading.textContent);
     const thead=element("thead"), header=element("tr"), body=element("tbody");
     for (const name of ["Stage",...Object.keys(routes).map(r => r === "single" ? "Requirement" : "Route " + r)]) {
       const th=element("th",name); th.scope="col"; header.append(th);
@@ -718,17 +774,33 @@ function routeGrid(d) {
       for (const [route,vectors] of Object.entries(routes)) {
         const caption=d.captions?.[i]?.[route];
         const cell=element("td");
+        if (route !== "single") {
+          const mobileLabel = element("span", "Route " + route, "narrow-route-label");
+          mobileLabel.setAttribute("aria-hidden","true");
+          cell.append(mobileLabel);
+        }
         if (caption) cell.append(element("span",caption,"stage-caption"),element("br"));
         cell.append(document.createTextNode(requirements(vectors[i])));
+        if (d.tight_pattern?.[i] === route) {
+          cell.classList.add("printed-route");
+          cell.append(element("small",tight ? "Printed route" : "Printed route from row " + d.tight_from,tight ? "route-cue" : "sr-only"));
+        }
+        const seal = current && live.seals?.[String(i)];
+        if (seal) cell.append(element("small",seal === route ? "Closed by live seal" : "Open under live seal","route-cue live-seal"));
         tr.append(cell);
       }
       body.append(tr);
     }
-    grid.append(thead,body); shell.append(heading,grid);
+    grid.append(thead,body);
+    shell.append(heading);
+    if (d.tight_from && !tight && (onlyRow || row === Object.keys(d.rows)[0])) {
+      shell.append(element("p","Both routes are available before row " + d.tight_from + " unless sealed. Bold marks the route that binds from that row.","status-note"));
+    }
+    shell.append(grid);
   }
   return shell;
 }
-function doorCard(id, s) {
+function doorCard(id, s, inspecting = false) {
   const d=table.catalog.doors?.[id] || {};
   const r=s.doors?.[id] || {};
   const here=s.visit?.door === id;
@@ -736,6 +808,7 @@ function doorCard(id, s) {
   const row=rowName(r.row);
   article.append(element("p", [id,d.quarter,d.size,row ? "Row " + row : null].filter(Boolean).join(" · "),"card-meta"),
     element("h3",d.name || id));
+  if (inspecting && d.rows) article.append(routeGrid(d,r,row || "I"));
   if (d.entry) article.append(element("p",d.entry,"entry"));
   const stage=here && Number.isInteger(s.visit.stage) ? s.visit.stage : null;
   if (stage !== null && stage < 3 && d.rows?.[row]) {
@@ -744,9 +817,9 @@ function doorCard(id, s) {
       const caption=d.captions?.[stage]?.[route];
       const routeName=route === "single" ? "" : "Route " + route + " · ";
       const seal=r.seals?.[String(stage)];
-      const tight=d.tight_from && romans.indexOf(row)>=romans.indexOf(d.tight_from);
-      const open=seal ? route!==seal : !tight || route===d.tight_pattern?.[stage];
-      ul.append(element("li",routeName + (caption ? caption + " · " : "") + requirements(vectors[stage])+(open?"":" · closed")));
+      const prescribed=tightRoute(d,row,stage);
+      const status=seal ? (route===seal ? "closed by live seal" : "open under live seal") : prescribed ? (route===prescribed ? "printed route" : "closed on tight row") : "";
+      ul.append(element("li",routeName + (caption ? caption + " · " : "") + requirements(vectors[stage])+(status ? " · "+status : "")));
     }
     article.append(element("p","Printed requirements · " + stages[stage],"card-meta"),ul);
   }
@@ -765,7 +838,7 @@ function doorCard(id, s) {
     for (const [uid,p] of inhabitants) inside.push(pieceDetails(uid,p));
   }
   article.append(details("Marks and pieces" + (inhabitants.length ? " (" + inhabitants.length + ")" : ""),inside,"door-"+id+"-marks"));
-  if (d.rows) article.append(details("All routes and rows",[routeGrid(d)],"door-"+id+"-routes"));
+  if (d.rows) article.append(details("All routes and rows",[routeGrid(d,r)],"door-"+id+"-routes"));
   if (d.outcomes) article.append(details("Printed endings",[fields(Object.entries(d.outcomes))],"door-"+id+"-outcomes"));
   return article;
 }
@@ -825,6 +898,27 @@ function switchTab(tab) {
   renderNotebook();
   if (tab==="record") refresh(true);
 }
+function handCard(id) {
+  const c = cardFor(id);
+  const card = element("article",null,"piece");
+  const price = c.price === undefined ? "" : c.price + (c.price === 1 ? " Comfit" : " Comfits");
+  const meta = [labelFor(c.kind),price].filter(Boolean).join(" · ");
+  card.append(element("p",meta,"card-meta"),element("h3",c.name),element("p",c.text || ""));
+  // Both editions print the two offers in a separate block on sheet 7.
+  if (id === "c07-1" || id === "c07-2") {
+    card.append(list(["Raise Manners by 1.",
+      "Lower Manners by 1 and advance another live Door one row, resolving its arrivals."]));
+    card.append(element("p","Alice names a Door below Sentence now. Apply the chosen offer if the Objection survives and still qualifies. On later row changes, recheck only Manners 2 for the modifier. Never repeat the advance."));
+  }
+  if (id === "c07-3") card.append(element("p","On this table, a surviving Objection automatically removes as much Temper as possible, up to 2.","status-note"));
+  if(c.flavour)card.append(element("p",c.flavour,"entry"));
+  if (Number.isInteger(c.page)) {
+    const printed = link("Printed card · p. " + c.page, "/rules.pdf#page=" + c.page);
+    printed.target = "_blank"; printed.rel = "noopener";
+    card.append(printed);
+  }
+  return card;
+}
 function renderNotebook() {
   const g=table.game, s=g.state || {}, page=byId("notebook-page");
   page.replaceChildren();
@@ -833,13 +927,7 @@ function renderNotebook() {
     page.append(element("h2","Your hand"));
     if (!(s.hand || []).length) page.append(element("p",s.chapter ? "Your hand is empty." : "The draw decks stay closed during the opening.","status-note"));
     const cards=element("div",null,"card-list");
-    for(const id of s.hand || []) {
-      const c=cardFor(id), card=element("article",null,"piece");
-      card.append(element("p",[c.kind ? labelFor(c.kind):null,c.price!==undefined?c.price+" Comfits":null].filter(Boolean).join(" · "),"card-meta"),
-        element("h3",c.name),element("p",c.text || ""));
-      if(c.flavour)card.append(element("p",c.flavour,"entry"));
-      cards.append(card);
-    }
+    for (const id of s.hand || []) cards.append(handCard(id));
     page.append(cards);
     for (const [side,known] of Object.entries(s.known_hands || {})) {
       if (known.length) page.append(details(seatName(side)+"’s publicly known hand cards",[list(known.map(id=>cardFor(id).name))],"known-"+side));
@@ -910,6 +998,7 @@ async function start() {
   if (table.loading || table.ready) return;
   table.loading = true;
   table.retry = null;
+  notice("Opening the playtest table…");
   try {
     const [catalog,me] = await Promise.all([request("/api/catalog"),request("/api/me")]);
     table.catalog=catalog;

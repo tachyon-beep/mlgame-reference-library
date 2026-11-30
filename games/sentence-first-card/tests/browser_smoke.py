@@ -346,6 +346,109 @@ def action_for(game, options):
     return ids[0]
 
 
+def check_recording_consent(tab, form):
+    selector = "#" + form + " .consent input"
+    root = tab.call("DOM.getDocument")["root"]["nodeId"]
+    node = tab.call("DOM.querySelector", {"nodeId": root, "selector": selector})
+    [checkbox] = tab.call(
+        "Accessibility.getPartialAXTree",
+        {"nodeId": node["nodeId"], "fetchRelatives": False},
+    )["nodes"]
+    assert checkbox["role"]["value"] == "checkbox"
+    assert checkbox["name"]["value"] == "I agree to record this game."
+    assert (
+        "hidden cards, decisions and optional notes" in checkbox["description"]["value"]
+    )
+    assert tab.js(
+        "(() => { const box=document.querySelector(" + json.dumps(selector) + ");"
+        "return box.validity.valueMissing && !!(byId('study-note').compareDocumentPosition(box)"
+        " & Node.DOCUMENT_POSITION_FOLLOWING); })()"
+    )
+
+
+def check_door_inspection(tab, revision):
+    # The fifth option was outside the narrow viewport in the original study.
+    tab.call("Page.bringToFront")
+    tab.call(
+        "Emulation.setDeviceMetricsOverride",
+        {
+            "width": 320,
+            "height": 730,
+            "deviceScaleFactor": 1,
+            "mobile": False,
+        },
+    )
+    inspect = "byId('decision').querySelectorAll('.inspect-door')[4]"
+    target = tab.js(inspect + ".dataset.focus")
+    tab.js(inspect + ".focus()")
+
+    def key(name, code):
+        for kind in ("keyDown", "keyUp"):
+            event = {
+                "type": kind,
+                "key": name,
+                "code": name,
+                "windowsVirtualKeyCode": code,
+            }
+            if name == "Enter" and kind == "keyDown":
+                event["text"] = "\r"
+            tab.call("Input.dispatchKeyEvent", event)
+
+    for escape in (True, False):
+        key("Enter", 13)
+        tab.wait("byId('door-inspector')?.open")
+        assert tab.js("document.activeElement.id==='inspected-door-title'")
+        assert tab.js(
+            "byId('door-inspector').querySelector('h4').textContent.startsWith('Current row ')"
+        )
+        assert tab.js(
+            inspect
+            + ".getAttribute('aria-label')==='Inspect '+byId('inspected-door-title').textContent"
+        )
+        assert tab.js(
+            "byId('door-inspector').scrollWidth <= byId('door-inspector').clientWidth"
+        )
+        ax = tab.call("Accessibility.getFullAXTree")["nodes"]
+        roles = {n.get("role", {}).get("value") for n in ax if not n["ignored"]}
+        assert {"dialog", "table", "columnheader", "rowheader", "cell"} <= roles
+        if escape:
+            key("Escape", 27)
+        else:
+            tab.js("byId('door-inspector').querySelector('button').focus()")
+            key("Enter", 13)
+        tab.wait("!byId('door-inspector')")
+        assert tab.js("document.activeElement.dataset.focus") == target
+    assert tab.js("table.game.revision") == revision
+    assert tab.js("request(gamePath(table.game.id)).then(g => g.revision)") == revision
+    tab.call("Emulation.clearDeviceMetricsOverride")
+
+
+def check_route_cues(tab):
+    for door, pattern in (("D06", "AAA"), ("D13", "ABB"), ("D23", "BAA")):
+        rows = tab.js(
+            """((id) => {
+            const d=table.catalog.doors[id], row=romans.indexOf(d.tight_from)+1;
+            const grid=routeGrid(d,{row, seals:{0:d.tight_pattern[0]}});
+            return [...grid.querySelectorAll('table')].map(t => ({
+              tight:t.classList.contains('tight-row'),
+              pattern:[...t.querySelectorAll('td.printed-route')].map(c=>t.rows[0].cells[c.cellIndex].textContent.at(-1)).join(''),
+              active:t.getAttribute('aria-label').includes('Current row'),
+              seals:[...t.querySelectorAll('.live-seal')].map(e=>[e.parentElement.classList.contains('printed-route'),e.textContent])
+            }));
+        })("""
+            + json.dumps(door)
+            + ")"
+        )
+        assert rows and all(row["pattern"] == pattern for row in rows)
+        [active] = [row for row in rows if row["active"]]
+        assert active["tight"] and sorted(active["seals"]) == [
+            [False, "Open under live seal"],
+            [True, "Closed by live seal"],
+        ]
+        assert any(not row["tight"] for row in rows)
+        assert all(not row["seals"] for row in rows if not row["active"])
+
+
 def play(tabs, match_id):
     phases = set()
     rejoined = False
@@ -353,6 +456,7 @@ def play(tabs, match_id):
     retort_reloaded = False
     lost_choice = False
     raced_choice = False
+    inspected = False
     for decisions in range(451):
         for tab in tabs.values():
             tab.js("refresh()")
@@ -369,6 +473,13 @@ def play(tabs, match_id):
                 continue
             phase, revision = game["phase"], game["revision"]
             phases.add(phase)
+            if (
+                not inspected
+                and phase == "commit"
+                and sum(o["id"].startswith("door/") for o in options) >= 5
+            ):
+                check_door_inspection(tab, revision)
+                inspected = True
             if phase == "visit_retort" and not retort_reloaded:
                 tab.reload_at(revision)
                 retort_reloaded = True
@@ -411,7 +522,12 @@ def play(tabs, match_id):
     else:
         raise AssertionError("Match exceeded the smoke test decision bound")
     assert (
-        rejoined and trim_reloaded and retort_reloaded and lost_choice and raced_choice
+        rejoined
+        and trim_reloaded
+        and retort_reloaded
+        and lost_choice
+        and raced_choice
+        and inspected
     ), (
         rejoined,
         trim_reloaded,
@@ -528,6 +644,17 @@ def smoke(browser, origin, directory):
         tabs[role] = browser.page(origin, downloads, interrupt_startup=role == "alice")
         tabs[role].credentials(f"{tag}_{role}", password, True)
     alice, wonderland = tabs["alice"], tabs["wonderland"]
+    check_recording_consent(alice, "create-form")
+    check_route_cues(alice)
+    for card in ("c07-1", "c07-2"):
+        rendered = alice.js("handCard(" + json.dumps(card) + ").textContent")
+        assert (
+            "Raise Manners by 1" in rendered and "Never repeat the advance" in rendered
+        )
+    assert alice.js(
+        "handCard('c07-3').querySelector('.status-note').textContent.includes('automatically')"
+    )
+    assert alice.js("handCard('c07-3').querySelector('a').hash==='#page=74'")
     alice.js(
         "document.querySelector('#create-form .consent input').click();"
         "document.querySelector('#create-form button[type=submit]').click()"
@@ -537,6 +664,7 @@ def smoke(browser, origin, directory):
     wonderland.wait(
         "document.readyState==='complete' && !byId('join-form').hidden && byId('room-input').value"
     )
+    check_recording_consent(wonderland, "join-form")
     wonderland.js(
         "document.querySelector('#join-form .consent input').click();"
         "document.querySelector('#join-form button[type=submit]').click()"
@@ -593,6 +721,9 @@ def smoke(browser, origin, directory):
     for seat, tab in tabs.items():
         tab.js("refresh(true)")
         tab.wait("table.game.status==='finished'")
+        assert tab.js(
+            "byId('decision').querySelector('a[download]')?.href.endsWith('/export?scope=analysis')"
+        )
         tab.js("document.querySelector('[data-tab=room]').click()")
         archives[seat] = {
             scope: tab.download(scope) for scope in ("public", "seat", "analysis")
