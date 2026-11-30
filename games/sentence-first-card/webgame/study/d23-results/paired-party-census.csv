@@ -1,0 +1,42 @@
+party,control_bare,candidate_bare,control_funded_begin,candidate_funded_begin
+"Alice, Ten Inches High",,,,
+Curious Alice,,,,
+Alice at Her Lessons,,,3,3
+"Alice, Nine Feet High",,,,
+Alice Out of Patience,,,,
+Polite Alice,,,3,3
+"Alice, Ten Inches High + Curious Alice",,,3,4
+"Alice, Ten Inches High + Alice at Her Lessons",3,4,3,3
+"Alice, Ten Inches High + Alice, Nine Feet High",4,,3,4
+"Alice, Ten Inches High + Alice Out of Patience",,,3,
+"Alice, Ten Inches High + Polite Alice",,,3,3
+Curious Alice + Alice at Her Lessons,,,3,3
+"Curious Alice + Alice, Nine Feet High",,,3,3
+Curious Alice + Alice Out of Patience,,,3,3
+Curious Alice + Polite Alice,3,3,3,3
+"Alice at Her Lessons + Alice, Nine Feet High",,,3,3
+Alice at Her Lessons + Alice Out of Patience,3,3,3,3
+Alice at Her Lessons + Polite Alice,3,3,3,3
+"Alice, Nine Feet High + Alice Out of Patience",,,3,3
+"Alice, Nine Feet High + Polite Alice",,,3,3
+Alice Out of Patience + Polite Alice,,,3,3
+"Alice, Ten Inches High + Curious Alice + Alice at Her Lessons",3,4,3,3
+"Alice, Ten Inches High + Curious Alice + Alice, Nine Feet High",3,4,3,3
+"Alice, Ten Inches High + Curious Alice + Alice Out of Patience",3,4,3,3
+"Alice, Ten Inches High + Curious Alice + Polite Alice",3,3,3,3
+"Alice, Ten Inches High + Alice at Her Lessons + Alice, Nine Feet High",3,4,3,3
+"Alice, Ten Inches High + Alice at Her Lessons + Alice Out of Patience",3,3,3,3
+"Alice, Ten Inches High + Alice at Her Lessons + Polite Alice",3,3,3,3
+"Alice, Ten Inches High + Alice, Nine Feet High + Alice Out of Patience",4,4,3,3
+"Alice, Ten Inches High + Alice, Nine Feet High + Polite Alice",4,4,3,3
+"Alice, Ten Inches High + Alice Out of Patience + Polite Alice",,,3,3
+"Curious Alice + Alice at Her Lessons + Alice, Nine Feet High",,,3,3
+Curious Alice + Alice at Her Lessons + Alice Out of Patience,3,3,3,3
+Curious Alice + Alice at Her Lessons + Polite Alice,3,3,3,3
+"Curious Alice + Alice, Nine Feet High + Alice Out of Patience",3,3,3,3
+"Curious Alice + Alice, Nine Feet High + Polite Alice",3,3,3,3
+Curious Alice + Alice Out of Patience + Polite Alice,3,3,3,3
+"Alice at Her Lessons + Alice, Nine Feet High + Alice Out of Patience",3,3,3,3
+"Alice at Her Lessons + Alice, Nine Feet High + Polite Alice",3,3,3,3
+Alice at Her Lessons + Alice Out of Patience + Polite Alice,3,3,3,3
+"Alice, Nine Feet High + Alice Out of Patience + Polite Alice",,,3,3
