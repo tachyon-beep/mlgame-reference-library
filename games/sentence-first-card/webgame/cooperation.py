@@ -1,5 +1,7 @@
 """Observed cooperation on main-game stage Tries, derived from the recorded effects."""
 
+from .catalog import VISIT_UNIT
+
 FIELDS = (
     "chapter", "door", "stage", "route", "minute", "declaration_revision",
     "visitors", "lead", "second", "retry_of_minute", "retried_in_minute",
@@ -13,7 +15,8 @@ FIELDS = (
 GUIDE = (
     "cooperation.csv contains one row per main-game stage Try, including unfinished Tries. "
     "Stages are numbered 1–3. Prologue Tries, Peeks and soft spots are excluded. "
-    "The two retry columns link actual repeat declarations at the same stage in this visit by Minute. "
+    "The two retry columns link actual repeat declarations at the same stage in this visit "
+    f"by {VISIT_UNIT}. "
     "lead_paid and second_paid count the one Composure each paid. A lead may pay without assigning a capability. "
     "allocated_sources records the locked values before a reread or ignored contribution. "
     "lead_credited and second_credited are values the final check counted toward a requirement, including surplus. "

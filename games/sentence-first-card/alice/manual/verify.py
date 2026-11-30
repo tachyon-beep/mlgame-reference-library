@@ -43,6 +43,15 @@ def page_streams(page):
 def verify(path, reference=None):
     with pymupdf.open(path) as issued:
         version = issued.metadata["title"].rsplit(" ", 1)[-1]
+    from .beats import VERSION as beat_version, PARENT, PARENT_SHA, verify_pages
+    if version == beat_version:
+        from alice.build import BOOK, digest, require
+        parent = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{PARENT}.zip"
+        require(digest(parent.read_bytes()) == PARENT_SHA, "Incorrect parent pack")
+        with ZipFile(parent) as pack:
+            verify_pages(pack.read(BOOK), Path(path).read_bytes(), guide=7)
+        print("Verified Beat manual against its 1249Z parent")
+        return
     if reference is None and version in {"0001.20261130T1036Z", "0001.20261130T1111Z"}:
         with ZipFile(
             ROOT / "releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip"

@@ -22,6 +22,8 @@ from . import referees, store
 from .catalog import (
     EDITION,
     EDITORIAL,
+    BEATS,
+    VISIT_UNIT,
     EXPERIMENTAL,
     EDITIONS,
     FIGURES,
@@ -36,6 +38,9 @@ DEFAULT_PORT = 8766 if EXPERIMENTAL else 8765
 if EDITION == EDITORIAL:
     SESSION_COOKIE = "sf_session_editorial"
     DEFAULT_PORT = 8767
+elif EDITION == BEATS:
+    SESSION_COOKIE = "sf_session_beats"
+    DEFAULT_PORT = 8768
 CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
 GALLERY = Path(__file__).parent / "study" / "screenshots"
@@ -121,7 +126,8 @@ def published_catalog():
         "cards": cards,
         "figures": FIGURES,
         "manual": MANUAL_EDITION,
-        "guide_pages": 7 if EDITION == EDITORIAL else 0,
+        "guide_pages": 7 if EDITION in (EDITORIAL, BEATS) else 0,
+        "visit_unit": VISIT_UNIT,
     }
 
 

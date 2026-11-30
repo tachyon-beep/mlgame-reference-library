@@ -133,7 +133,9 @@ def merge(front_pdf, original_pdf, destination, manual_version):
 
         from alice.manual.proof_candidate import VERSION as proof_version, STOCK, apply_proof
 
-        reference_version = STOCK if manual_version == proof_version else manual_version
+        from .beats import VERSION as beat_version, revise_pages
+        proofed = manual_version in (proof_version, beat_version)
+        reference_version = STOCK if proofed else manual_version
         apply_reading_edits(book, original_pdf, reference_version)
         apply_lookup_edits(book)
         if reference_version in {"0001.20261130T1111Z", STOCK}:
@@ -160,8 +162,10 @@ def merge(front_pdf, original_pdf, destination, manual_version):
                         None,
                         replace_ligatures=True,
                     )
-        if manual_version == proof_version:
+        if proofed:
             apply_proof(book)
+        if manual_version == beat_version:
+            revise_pages(book)
         front_tree = front.Root.StructTreeRoot
         original_tree = book.Root.StructTreeRoot
         _document_element(front_tree)

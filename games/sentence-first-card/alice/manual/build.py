@@ -43,6 +43,9 @@ def prepare(work, reference=None, *, manual_version=VERSION):
         (HERE / f"{name}.html").read_text()
         for name in ("welcome", "opening", "night", "closing")
     )
+    from .beats import VERSION as beat_version, guide_text
+    if manual_version == beat_version:
+        content = guide_text(content)
     content = content.replace("{{manual_version}}", manual_version)
     with ZipFile(DESIGN) as design:
         prefix = "Sentence First/"

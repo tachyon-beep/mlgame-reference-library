@@ -36,6 +36,7 @@ function details(label, children, key) {
   return wrap;
 }
 function labelFor(key) {
+  if (key === "minute") return table.catalog.visit_unit || "Minute";
   const value = String(key ?? "").replaceAll("_", " ");
   return value ? value[0].toUpperCase() + value.slice(1) : "";
 }
@@ -399,7 +400,8 @@ function phaseName(phase) {
 function minuteLabel(state) {
   const minute = state.visit?.minute;
   if (!Number.isInteger(minute)) return null;
-  return state.phase === "visit_action" ? "Next Minute " + (minute + 1) + " of 6" : "Minute " + minute + " of 6";
+  const unit = table.catalog.visit_unit || "Minute";
+  return state.phase === "visit_action" ? "Next " + unit + " " + (minute + 1) + " of 6" : unit + " " + minute + " of 6";
 }
 function applyView(g, ownMove = false) {
   if (!g || !g.id) return;
@@ -821,7 +823,7 @@ function doorCard(id, s, inspecting = false) {
   const row=rowName(r.row);
   article.append(element("p", [id,d.quarter,d.size,row ? "Row " + row : null].filter(Boolean).join(" · "),"card-meta"),
     element("h3",d.name || id));
-  const rewardInHeader = d.sentence_place_reward && table.catalog.alice === "0001.20261130T1200Z";
+  const rewardInHeader = d.sentence_place_reward && table.catalog.guide_pages > 0;
   if (rewardInHeader) article.append(element("p", "On Sentence, Wonderland gains " + d.sentence_place_reward + ".", "status-note"));
   if (inspecting && d.rows) article.append(routeGrid(d,r,row || "I"));
   if (d.entry) article.append(element("p",d.entry,"entry"));

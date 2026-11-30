@@ -3,7 +3,7 @@
 from itertools import product
 from urllib.parse import quote
 
-from .catalog import ASPECTS, CARDS, DOORS
+from .catalog import ASPECTS, CARDS, DOORS, VISIT_UNIT
 from .common import RIBBON, choice, emit, spawn_piece
 from . import effects, modifiers
 
@@ -531,7 +531,7 @@ def _options(s, seat):
             "retry",
             (),
             "Keep the stage open",
-            "The spent Minute and earlier payments stand.",
+            f"The spent {VISIT_UNIT} and earlier payments stand.",
         )
         yield _off("concede", (), "Let It Pass", "Concede every unmet requirement.")
 
@@ -1175,7 +1175,7 @@ def _run(s, op, args):
             emit(
                 s,
                 "retry",
-                "The stage remains open for a later Minute.",
+                f"The stage remains open for a later {VISIT_UNIT}.",
                 gaps=gaps.copy(),
             )
         _close(s)

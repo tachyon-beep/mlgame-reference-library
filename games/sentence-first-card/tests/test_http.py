@@ -148,6 +148,10 @@ class HTTPTable(unittest.TestCase):
         self.assertEqual(
             (public["alice"], public["manual"]), (server.EDITION, expected)
         )
+        self.assertEqual(public["visit_unit"], "Beat" if server.EDITION == server.BEATS else "Minute")
+        if server.EDITION == server.BEATS:
+            self.assertIn("The Beat and payments stand.", public["cards"]["c08-7"]["text"])
+            self.assertIn(b"Beat", self.request("GET", "/reference.html").read())
         for copy in ("c07-1", "c07-2"):
             text = public["cards"][copy]["text"]
             self.assertEqual(text.count("Raise Manners by 1."), 1)
@@ -157,7 +161,7 @@ class HTTPTable(unittest.TestCase):
             self.assertIn("Never repeat the advance.", text)
             self.assertEqual(
                 public["cards"][copy]["page"] + public["guide_pages"],
-                81 if server.EDITION == server.EDITORIAL else 74,
+                81 if server.EDITION in (server.EDITORIAL, server.BEATS) else 74,
             )
             self.assertTrue(
                 server.STOCK["cards"][copy]["text"].endswith("Alice chooses one offer.")
