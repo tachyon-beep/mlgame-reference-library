@@ -26,13 +26,37 @@ For an example, Heather and Mara visit TOWS P01, row I. They take route B at App
 
 **Playtest implication.** TOWS’s ordinary panels give the second contributor frequent work. The very similar satisfaction card buys a larger *relative* rescue rate in Alice. Before changing stock, record the offered row, actual party, projected bare minimum, extra contributor chosen, Reply availability and spend, and next-Morning recovery. Ask both seats which other target or card use they considered. If Alice’s easy solo stages already create consequential timing or recovery choices while its Trials sustain pressure, there is little reason to raise every Door. If ordinary visits routinely leave the assistant idle and both seats report little need to plan, compare one named Door’s requirement on the same deals with the current card.
 
+### What makes the TOWS visits need two contributors?
+
+The six visitor profiles are mechanically identical under one renaming of the six capabilities. For example, Heather's Wiring 2 and Signal 1 become Ten Inches High's Small 2 and Curiosity 1. Mara's Signal 2 and Memory 1 become Curious Alice's Curiosity 2 and Lessons 1, and the same mapping covers the other four pairs. A change of roster alone cannot explain any difference in this fresh, unopposed model.
+
+I compared each party with itself on the same row, holding its available routes fixed. In **467 of TOWS’s 507** six-effort cases and **22 of Alice’s 27**, every open route at all three stages has at least two distinct requirements. The second contributor is compulsory before the party’s particular capabilities even enter the calculation. The remaining six-effort cases have a single-clause route somewhere, but their party cannot make a cheaper clean line through the visit.
+
+| Matched change to the requirements | TOWS original 507 still require six | Alice original 27 still require six | All cases now feasible, TOWS / Alice |
+|---|---:|---:|---:|
+| Keep all clauses together but reduce each level to 1 | 477 | 24 | 1,219 / 1,643 |
+| Keep printed levels but allow any one clause on the chosen route to suffice | 0 | 0 | 3,562 / 2,447 |
+
+Reducing levels makes more visits feasible, including some that need two contributors at all three stages. This is why the table follows the original 507 and 27 when measuring relief. Under the second diagnostic, TOWS overtakes Alice in total feasible visits. Its alternative capabilities become an advantage once players can choose between clauses previously required together. Altering that conjunction would be a major rules experiment.
+
+**Which failures does one funded card repair?** The 910 TOWS and 1,324 Alice conversions split into three groups. First reduce every level to 1 while keeping all requirements and the party fixed. Where that suffices, restore printed levels and check each stage separately with fresh boosts. This identifies the earliest constraint that still defeats the bare party.
+
+| Bare party’s obstacle | TOWS conversions with C17 | Alice conversions with *Begin* |
+|---|---:|---:|
+| Cannot cover the required capabilities even at level 1 | 654 | 948 |
+| Can cover them at level 1, but at least one full-strength stage is impossible even when fresh | 158 | 292 |
+| Can pass each full-strength stage fresh, but cannot share its available boosts across all three | 98 | 84 |
+
+**Where does losing an assistant hurt?** In three separate runs, forbid the second contributor on one specified stage, keep every committed member eligible to lead, and let the player plan for that restriction. TOWS loses 648, 591 or 666 of its original 873 clean cases when the restriction falls on Approach, Undertaking or Securing respectively. Alice loses 133, 241 or 214 of its original 1,170 at the corresponding stages. The same case can appear in more than one count. A single funded clause-satisfying Reply preserves all originally feasible cases against any *one* of these isolated restrictions. Live Shush or Called Away can also remove a future leader and persist across stages. A playtest should record the stage, selected target, duration, other eligible leaders and card availability before comparing that effect with these results.
+
 ### Reproduce the counts
 
-Run the study from the repository root in the Alice build environment. The TOWS argument accepts its PDF directly or a folder containing its three verified embedded manuscripts. The optional evidence ZIP compares every Alice case with the investigation’s original feasibility, minimum-Composure and funded-*Begin* results. All 4,797 matched. An independent stage-product enumeration also agreed on both bare and funded minimum costs in all 9,553 cases. [Study code](study/visit_pressure.py) · [Complete case results and summary](study/visit-pressure-results.zip)
+Run the study from the repository root in the Alice build environment. The TOWS argument accepts its PDF directly or a folder containing its three verified embedded manuscripts. The optional evidence ZIP compares every Alice case with the investigation’s original feasibility, minimum-Composure and funded-*Begin* results. All 4,797 matched. An independent stage-product enumeration also agreed on both bare and funded minimum costs in all 9,553 cases. [Study code](study/visit_pressure.py) · [Complete case results and summary](study/visit-pressure-results.zip) · [Matched diagnostics](study/visit_pressure_diagnostics.py) · [Diagnostic results](study/visit-pressure-diagnostics.json)
 
 ```sh
 python3 webgame/study/visit_pressure.py '/path/to/TOWS-Comprehensive-Rulebook-0001(3).pdf' \
   --alice-evidence /path/to/Sentence-First-Evidence.zip --cases /tmp/visit-pressure.csv
+python3 -m webgame.study.visit_pressure_diagnostics '/path/to/TOWS-Comprehensive-Rulebook-0001(3).pdf'
 ```
 
 ## The opening is still a solvable choice

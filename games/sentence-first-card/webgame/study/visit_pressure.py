@@ -174,13 +174,15 @@ def route_options(required, party):
     return frozenset(options)
 
 
-def minimum_spend(stages, party):
+def minimum_spend(stages, party, *, unassisted_stage=None):
     """Three checks. Boosts persist across stages and one funded satisfaction Reply can be spent once."""
     # No friend can pay twice at a stage. Across three successful stages nobody
     # can exceed their three starting effort. A paid miss offers no benefit here.
     frontier = {(0, False): 0}
-    for stage in stages:
+    for stage_index, stage in enumerate(stages):
         actions = set().union(*(route_options(route, party) for route in stage))
+        if stage_index == unassisted_stage:
+            actions = {action for action in actions if action[0] == 1}
         following = {}
         for (fatigued, played), total in frontier.items():
             for cost, boost, use_card in actions:
