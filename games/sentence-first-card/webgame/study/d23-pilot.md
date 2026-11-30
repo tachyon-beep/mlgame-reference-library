@@ -1,0 +1,19 @@
+# D23 · The Lobster Quadrille · First paired pilot
+
+This study compares the printed 0444Z control with Alice 0001.20261130T1258Z. The latter adds Lessons 1 to Small 2 on D23, row I, stage 1, route B. All other rows, cards, prices and awards are identical. Both stocks use Docket 0001.20261128T1215Z and referee 1007Z. Run this checkout separately from the published web tables.
+
+Four seeds are derived directly from the study name and block number, before looking at the deal. Within each seed there are four games. One assignment gives Alice to Sol and Wonderland to Terra; the other reverses both seats. Each assignment plays both stocks. The schedule randomizes the order within these four games. The controller uses the identical deal seed; a match digest compares board order, Hall, set-aside and full deck orders immediately after the opening. Players choose the opening and all subsequent actions.
+
+Each game has two fresh ephemeral model contexts in an empty work directory. Sol is gpt-6.2-sol and Terra is gpt-6.1-terra, both at low reasoning effort. Model fallback is disabled. The controller checks the actual model at thread start, disables shell, web search, apps and memory, and rejects any tool activity or model rerouting. Each seat receives the published table rules, static card library for its stock, its projected position, its visible events, and its legal actions. The controller excludes run IDs, model assignments, seed, alternate stock and study hypothesis from the seat messages. Each decision receives one re-prompt on malformed output. Record a transport or model failure, or a game that exhausts 500 decisions, as incomplete. All sixteen assigned games remain in the report.
+
+From the branch checkout:
+
+```sh
+python3 -m webgame.study.d23_pilot
+SENTENCE_FIRST_EDITION=0001.20261130T1258Z python3 -m webgame.study.d23_pilot --game 1 --output var/d23-pilot/game-01
+python3 -m webgame.study.d23_report var/d23-pilot webgame/study/d23-results
+```
+
+The schedule lists the required edition per game. Start each numbered game once with a new output directory. Use the registered edition in a separate process for each run. The local Codex installation must authenticate both models. The per-run database and receipts are in the private working directory. The report archives completed analyses and compressed model decision transcripts. For each completed game, it checks the replay against its stock, rejects it under the other stock, and matches every accepted model decision to the SQL command. Interrupted games retain their status and reason.
+
+An exposure is an actual offer to visit D23 at row I. Reconsidering a Door counts once in that Chapter. The main outcome counts exposed offers followed by a D23 visit with a successful stage where both Alices were indispensable in the recorded allocation. Keep bypasses in that denominator. Inspect the individual choices and reports when the edited Door is rare. Decisions, tokens and elapsed model seconds measure the cost of running later blocks. The ordinary pilot is separate from the targeted D01 breakpoint already described in the alignment programme.
