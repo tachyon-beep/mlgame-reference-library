@@ -381,7 +381,7 @@ function phaseName(phase) {
     opener_placement:"Down the Rabbit-Hole", setup_figures:"Set the main table", setup_residue:"Opening bonus",
     commit:"Choosing a Door", hand_trim:"Discard to seven", morning_book:"Book the Trial", morning_refill:"Refill the Hall",
     recovery_pieces:"Recover pieces", recovery_notions:"Recover loose Notions", prize_place:"Receive a Place",
-    prize_book:"Book the Trial", prize_muddle:"Name what Alice let pass", prize_shut:"Shut excess Doors", visit_action:"Through the Door",
+    prize_sentence_place:"Place the Sentence reward", prize_book:"Book the Trial", prize_muddle:"Name what Alice let pass", prize_shut:"Shut excess Doors", visit_action:"Through the Door",
     visit_hints:"Declare the attempt", visit_objection:"Objection", visit_bargain:"Consider the bargain",
     visit_retort:"Retort", visit_payment:"Pay and contribute", visit_gaps:"An unmet requirement",
     wandering:"Wandering",morning:"Morning",prize_giving:"Prize-Giving"};
@@ -691,6 +691,7 @@ function finishText(result) {
 function pieceSummary(id, piece) {
   const who = piece.name || "Unrevealed " + labelFor(piece.kind || "piece").toLowerCase();
   return who + " (" + id + ")" + (piece.used ? " · used" : "") +
+    (piece.host ? " · worn by " + piece.host : "") +
     (piece.kind === "personage" && piece.temper !== undefined ? " · Temper " + piece.temper : "") +
     (piece.paid !== undefined ? " · " + piece.paid + " Comfits paid" : "");
 }
@@ -699,6 +700,7 @@ function pieceDetails(id, p) {
   const rows = Object.entries(p).filter(([key]) => !["name","card"].includes(key));
   const content=[fields(rows)];
   if (printed?.fields) content.push(fields(Object.entries(printed.fields)));
+  if (p.host && table.catalog.cards?.[p.card]?.text) content.push(element("p",table.catalog.cards[p.card].text));
   return details(pieceSummary(id,p), content, "piece-" + id);
 }
 function routeGrid(d) {
@@ -754,6 +756,7 @@ function doorCard(id, s) {
   if (d.panel) bits.push(textValue(d.panel));
   if (bits.length) article.append(element("p",bits.join(". "),"status-note"));
   const marks=[["Clean / Sentence",d.clean != null ? d.clean+" / "+d.sentence : null],["Clean reward",d.clean_place],["Notice row",d.notice_row],["Sentence row",d.sentence_row],["Sentence tokens",r.tokens],["Notice token",r.notice],["Hints",r.hints]];
+  if (d.sentence_place_reward) marks.push(["Sentence reward",d.sentence_place_reward]);
   if (r.seals && Object.keys(r.seals).length) marks.push(["Invented rules",Object.entries(r.seals).map(([i,route])=>stages[Number(i)]+" closes "+route)]);
   const inhabitants=Object.entries(s.pieces || {}).filter(([,p]) => p.loc===id);
   const inside=[fields(marks)];
@@ -800,6 +803,8 @@ function renderBoard() {
       const caps=table.catalog.aspects?.[name];
       if (caps) card.append(element("p",requirements(caps).replaceAll(" + "," or ")));
       card.append(element("p",aspect.composure + " Composure" + (aspect.flustered ? " · Flustered" : "") + (aspect.shushed ? " · Shushed" : "")));
+      const trimmings=Object.values(s.pieces || {}).filter(p=>p.host===name);
+      if (trimmings.length) card.append(element("p","Wearing "+trimmings.map(p=>p.name).join(", ")));
       cards.append(card);
     }
     box.append(details("The six Alices",[cards],"aspects"));
@@ -908,6 +913,11 @@ async function start() {
   try {
     const [catalog,me] = await Promise.all([request("/api/catalog"),request("/api/me")]);
     table.catalog=catalog;
+    if (me.variant === "emmy-stock-experiments") {
+      const edition = byId("candidate-edition");
+      edition.textContent = "Stock experiment · Alice " + me.editions.alice;
+      edition.hidden = false;
+    }
     table.user=me.user; table.games=me.games || [];
     table.ready=true; renderLobby();
     await route();

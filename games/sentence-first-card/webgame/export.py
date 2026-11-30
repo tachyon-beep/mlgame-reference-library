@@ -7,6 +7,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from . import cooperation, engine, history, store, visit_baselines
 
+from .catalog import VARIANT
+
 SCHEMA = "sentence-first.study.2"
 DECISION_FIELDS = ("revision", "role", "action", "chapter", "phase", "received")
 
@@ -171,7 +173,7 @@ def archive(db, uid, mid, scope):
         docket=game["docket_version"],
         engine=game["engine_build"],
         stock_sha256=game["content_hash"],
-        variant="base",
+        variant=VARIANT,
         created=game["created"],
         updated=game["updated"],
         scores=state["scores"],

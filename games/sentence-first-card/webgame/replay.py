@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from . import cooperation, engine, history, visit_baselines
-from .catalog import CONTENT_HASH, EDITIONS
+from .catalog import CONTENT_HASH, EDITIONS, VARIANT
 from .export import DECISION_FIELDS, SCHEMA, csv_file, event_tables
 
 
@@ -21,6 +21,7 @@ def verify(path, observation=None):
             raise ValueError("A complete analysis export is required.")
         if (
             any(manifest[k] != v for k, v in EDITIONS.items())
+            or manifest.get("variant") != VARIANT
             or manifest["engine"] != engine.BUILD
             or manifest["stock_sha256"] != CONTENT_HASH
         ):

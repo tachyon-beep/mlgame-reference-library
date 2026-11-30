@@ -12,6 +12,13 @@ python3 -m webgame.server
 
 Open [the local table](http://127.0.0.1:8765). On a trusted LAN, pass `--host` with the host’s private IPv4 address and open that same address on both devices. For an internet-facing study, put the service behind an HTTPS reverse proxy that preserves the original Host header and start it with `--secure-cookie`. The two PCs must be able to reach the same host.
 
+For the three stock experiments, start a second process. Its default port is 8766. It keeps its own accounts, cookie and SQLite database at `var/sentence-first-0001.20261130T0820Z.sqlite3`. Players use the same candidate address to join each other. A stock experiment label identifies the edition throughout play. Select the same edition when replaying a candidate export.
+
+```sh
+SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.server
+SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.replay match-analysis.zip
+```
+
 1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
 2. Use **Your choice** to play. Inspect a Door’s routes, occupants and marks before committing. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
 3. Either player can leave the page or sign out. Sign back in and select the table to resume the pending decision. **Wake Up Early** concedes the entire match to the opponent.

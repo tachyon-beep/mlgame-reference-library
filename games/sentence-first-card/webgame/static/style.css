@@ -36,6 +36,7 @@ p + p { margin-top: .65em; }
 .imprint { color: var(--claret); font: bold 1.35rem/1 var(--serif); text-decoration: none; }
 .edition, .eyebrow, .card-meta { text-transform: uppercase; font-weight: 700; letter-spacing: .11em; color: var(--eyebrow); font-size: .74rem; }
 .edition { border-left: 1px solid var(--rule); padding-left: .9rem; }
+#candidate-edition { overflow-wrap: anywhere; }
 nav { margin-left: auto; display: flex; gap: 1.3rem; align-items: center; font-size: .9rem; }
 .text-button { padding: .2rem 0; border: 0; text-decoration: underline; text-underline-offset: .2em; }
 .skip { position: absolute; top: -7rem; left: .75rem; z-index: 2; background: white; padding: .5rem; }

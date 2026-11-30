@@ -2,11 +2,26 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "webgame" / "data" / "stock.json"
+CONTROL = "0001.20261130T0444Z"
+CANDIDATE = "0001.20261130T0820Z"
+EDITION = os.environ.get("SENTENCE_FIRST_EDITION", CONTROL)
+if EDITION not in (CONTROL, CANDIDATE):
+    raise ValueError(f"Unknown Sentence First edition {EDITION!r}")
+EXPERIMENTAL = EDITION == CANDIDATE
+VARIANT = "emmy-stock-experiments" if EXPERIMENTAL else "base"
+DATA = (
+    ROOT
+    / "webgame"
+    / "data"
+    / (f"stock-{EDITION}.json" if EXPERIMENTAL else "stock.json")
+)
 STOCK = json.loads(DATA.read_text())
+if STOCK["alice"] != EDITION or STOCK["docket"] != "0001.20261128T1215Z":
+    raise ValueError("Selected catalogue does not match its edition pins")
 DOORS, CARDS = STOCK["doors"], STOCK["cards"]
 ASPECTS, PROFILES = STOCK["aspects"], STOCK["profiles"]
 FIGURES = [name for name, p in PROFILES.items() if p["kind"] == "figure"]

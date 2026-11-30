@@ -19,9 +19,11 @@ from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 from . import store
-from .catalog import EDITIONS, FIGURES, ROOT, STOCK
+from .catalog import EDITION, EXPERIMENTAL, EDITIONS, FIGURES, ROOT, STOCK, VARIANT
 from .export import archive
 
+SESSION_COOKIE = "sf_session_candidate" if EXPERIMENTAL else "sf_session"
+CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
 FILES = {
     "/": STATIC / "index.html",
@@ -67,10 +69,10 @@ def same_origin(origin, host, secure):
 
 
 @functools.cache
-def book():
-    pack = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{EDITIONS['alice']}.zip"
+def pack_file(name):
+    pack = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{EDITION}.zip"
     with ZipFile(pack) as z:
-        return z.read("Sentence-First-Illustrated.pdf")
+        return z.read(name)
 
 
 class TableServer(ThreadingHTTPServer):
@@ -78,6 +80,8 @@ class TableServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address, database, secure_cookie=False):
+        if EXPERIMENTAL and Path(database).resolve() == CONTROL_DB.resolve():
+            raise ValueError("Use a separate database for the stock experiment.")
         store.initialize(database)
         self.database = database
         self.secure_cookie = secure_cookie
@@ -267,11 +271,18 @@ class Handler(BaseHTTPRequestHandler):
                     )
                     headers["Content-Security-Policy"] = f"{PAGE_POLICY}; {style}"
                 return self.send_bytes(
-                    FILES[path].read_bytes(), typ, headers=headers, cache="no-cache"
+                    pack_file("Large-Type-Table-Reference.html")
+                    if EXPERIMENTAL and path == "/reference.html"
+                    else FILES[path].read_bytes(),
+                    typ,
+                    headers=headers,
+                    cache="no-cache",
                 )
             if path == "/rules.pdf":
                 return self.send_bytes(
-                    book(), "application/pdf", cache="private, max-age=3600"
+                    pack_file("Sentence-First-Illustrated.pdf"),
+                    "application/pdf",
+                    cache="private, max-age=3600",
                 )
             if path == "/api/catalog":
                 return self.json(STOCK | {"figures": FIGURES})
@@ -281,7 +292,7 @@ class Handler(BaseHTTPRequestHandler):
             cookies.load(self.headers.get("Cookie", ""))
         except CookieError:
             cookies.clear()
-        token = cookies["sf_session"].value if "sf_session" in cookies else ""
+        token = cookies[SESSION_COOKIE].value if SESSION_COOKIE in cookies else ""
         cookie_flags = "; HttpOnly; SameSite=Strict; Path=/" + (
             "; Secure" if self.server.secure_cookie else ""
         )
@@ -302,7 +313,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(
                     {"ok": True},
                     headers={
-                        "Set-Cookie": f"sf_session={token}; Max-Age={store.SESSION_TTL}"
+                        "Set-Cookie": f"{SESSION_COOKIE}={token}; Max-Age={store.SESSION_TTL}"
                         + cookie_flags
                     },
                 )
@@ -313,6 +324,7 @@ class Handler(BaseHTTPRequestHandler):
                         "user": user["username"] if user else None,
                         "games": store.list_games(db, user["id"]) if user else [],
                         "editions": EDITIONS,
+                        "variant": VARIANT,
                     }
                 )
             if user is None:
@@ -325,7 +337,9 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 return self.json(
                     {"ok": True},
-                    headers={"Set-Cookie": "sf_session=; Max-Age=0" + cookie_flags},
+                    headers={
+                        "Set-Cookie": f"{SESSION_COOKIE}=; Max-Age=0" + cookie_flags
+                    },
                 )
             if path == "/api/games" and is_post:
                 return self.json(
@@ -420,8 +434,14 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--host", default="127.0.0.1")
-    p.add_argument("--port", type=int, default=8765)
-    p.add_argument("--db", type=Path, default=ROOT / "var" / "sentence-first.sqlite3")
+    p.add_argument("--port", type=int, default=8766 if EXPERIMENTAL else 8765)
+    p.add_argument(
+        "--db",
+        type=Path,
+        default=ROOT / "var" / f"sentence-first-{EDITION}.sqlite3"
+        if EXPERIMENTAL
+        else CONTROL_DB,
+    )
     p.add_argument(
         "--secure-cookie",
         action="store_true",

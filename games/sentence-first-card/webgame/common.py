@@ -1,5 +1,7 @@
 """Shared rules vocabulary. State and events contain only replayable values."""
 
+RIBBON = "A Ribbon for the Visit"
+
 
 def other(seat):
     return "wonderland" if seat == "alice" else "alice"

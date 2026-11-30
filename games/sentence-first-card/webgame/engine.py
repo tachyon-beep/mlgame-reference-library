@@ -4,9 +4,14 @@ import hashlib
 import json
 
 from . import attempts, lifecycle, preparation
+from .catalog import EDITION, EXPERIMENTAL
 from .common import choice, emit, other
 
-BUILD = "sentence-first-table.0001.20261130T0541Z"
+BUILD = (
+    f"sentence-first-table.{EDITION}"
+    if EXPERIMENTAL
+    else "sentence-first-table.0001.20261130T0541Z"
+)
 SEATS = ("alice", "wonderland")
 
 
@@ -111,6 +116,15 @@ def project(s, seat=None):
         )
         if p["known"] or p["owner"] == seat:
             piece["card"] = p["card"]
+        if p["kind"] == "trimming" and p["loc"] in s["aspects"]:
+            # An attachment's authoritative location is its host, even when its
+            # host travels. Both seats see the wearer and her physical location.
+            host = p["loc"]
+            visit = s["visit"]
+            piece["host"] = host
+            piece["loc"] = (
+                visit["door"] if visit and host in visit["visitors"] else "riverbank"
+            )
         view["pieces"][uid] = piece
     if seat:
         view["hand"] = s["hands"][seat]

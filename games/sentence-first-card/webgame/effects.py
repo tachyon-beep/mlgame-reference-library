@@ -162,7 +162,9 @@ STATIC_RAISES = keyed(
 FIRST_STAGE = set(
     map(name_key, ("The Frog-Footman", "The Knave of Hearts", "No Room! No Room!"))
 )
-LAST_STAGE = set(map(name_key, ("The Executioner", "Twinkle, Twinkle, Little Bat")))
+LAST_STAGE = set(
+    map(name_key, ("The Executioner", "Twinkle, Twinkle, Little Bat", "Overruled!"))
+)
 TRY_ONLY = set(
     map(
         name_key,
@@ -267,6 +269,7 @@ def objections(
     other_doors,
     heated_persons,
     alice_coins,
+    heart=False,
 ):
     """Yield only choices with a positive matching target in this response window.
 
@@ -334,6 +337,8 @@ def objections(
                 yield {"op": "shush", "target": target}
     elif k == "noroomnoroom" and "Manners" in req:
         yield {"op": "turned_away", "condition": "manners"}
+    elif k == "overruled" and heart:
+        yield {"op": "overruled", "condition": "active_heart"}
     elif k == "passthepepper" and "Manners" in req and "Nerve" not in req:
         yield {"op": "pepper"}
     elif k == "takesomemoretea" and req.get("Manners") == 2 and other_doors:

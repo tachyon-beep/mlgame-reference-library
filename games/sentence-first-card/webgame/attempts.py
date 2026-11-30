@@ -4,7 +4,7 @@ from itertools import product
 from urllib.parse import quote
 
 from .catalog import ASPECTS, CARDS, DOORS
-from .common import choice, emit
+from .common import RIBBON, choice, emit
 from . import effects
 
 ROMAN = ("I", "II", "III", "IV")
@@ -195,6 +195,7 @@ def _context(s):
         stage=v["stage"] + 1,
         soft=bool(a["soft"]),
         quarter=DOORS[code]["quarter"],
+        heart=_active_heart(s),
         lead_caps=ASPECTS[lead],
         visitors=party,
         eligible_visitors=eligible,
@@ -295,6 +296,8 @@ def _visit_actions(s):
 
 
 def _effect_label(effect):
+    if effect["op"] == "overruled":
+        return "End the Try after payment if the heart is still active"
     return " · ".join(
         str(effect[key])
         for key in ("op", "cap", "other", "value", "target")
@@ -341,7 +344,21 @@ def _objection_actions(s):
 def _retort_options(s):
     yield _off("pass_retort", (), "Pass on the Retort")
     v, a, obj = s["visit"], s["attempt"], _objection(s)
+    wearer_leads = (
+        v["stage"] == 2
+        and not a["soft"]
+        and len(v["visitors"]) > 1
+        and any(
+            p["kind"] == "trimming"
+            and p["name"] == RIBBON
+            and p["owner"] == "alice"
+            and p["loc"] == a["lead"]
+            for p in s["pieces"].values()
+        )
+    )
     for origin, uid, card, price in _voice_sources(s, "alice"):
+        favour = wearer_leads and origin == "hand"
+        price = max(0, price - int(favour))
         if s["comfits"]["alice"] < price:
             continue
         name = CARDS[card]["name"]
@@ -360,10 +377,13 @@ def _retort_options(s):
             and not (requirements(s).keys() & effect["caps"].keys())
         ):
             continue
+        detail = f"{price} Comfits"
+        if favour:
+            detail = f"{price} {'Comfit' if price == 1 else 'Comfits'} · Favour 1 from {RIBBON}"
         yield (
-            choice(_id("retort", origin, uid), f"Voice {name}", f"{price} Comfits"),
+            choice(_id("retort", origin, uid), f"Voice {name}", detail),
             "retort",
-            (origin, uid, name, price, effect),
+            (origin, uid, name, price, effect, favour),
         )
 
 
@@ -544,11 +564,8 @@ def _voice(s, seat, origin, uid):
             peeve(s, v["door"], "wonderland_verse")
     else:
         emit(s, "alice_reveal", f"Alice reveals {name}.", card=card, door=v["door"])
-    if (
-        key == "alittlecourage"
-        or "Speaking Up" in CARDS[card]["text"]
-        and seat == "wonderland"
-    ):
+    # CH-11 reads the printed keyword, including its timing at invocation.
+    if CARDS[card]["text"].startswith("Speaking Up "):
         emit(
             s,
             "speaking_up",
@@ -780,10 +797,19 @@ def _lock_payment(s, args):
             peeve(s, v["door"], "commit_item")
     obj = _objection(s)
     if obj.get("op") == "overruled" and not obj.get("cancelled"):
-        emit(s, "overruled", "The paid attempt is Overruled.", lead=lead)
-        _close(s)
-        _next(s)
-        return
+        if obj.get("condition") != "active_heart" or _active_heart(s):
+            emit(s, "overruled", "The paid attempt is Overruled.", lead=lead)
+            _close(s)
+            _next(s)
+            return
+        emit(
+            s,
+            "objection_lapsed",
+            "The heart is no longer active. The paid Try continues.",
+            name=obj["name"],
+            door=v["door"],
+            row=s["doors"][v["door"]]["row"],
+        )
     if any(p["cap"] == "Nerve" and p["kind"] != "retort" for p in paid):
         emit(
             s,
@@ -912,20 +938,31 @@ def _run(s, op, args):
         _phase(s, "retort", "alice")
     elif op in ("retort", "pass_retort"):
         if op == "retort":
-            origin, uid, name, price, effect = args
+            origin, uid, name, price, effect, favour = args
             s["comfits"]["alice"] -= price
-            s["attempt"]["retort"] = dict(effect, name=name, price=price)
+            discount = (
+                {"favour": 1, "favour_source": RIBBON, "wearer": s["attempt"]["lead"]}
+                if favour
+                else {}
+            )
+            s["attempt"]["retort"] = dict(effect, name=name, price=price, **discount)
             _voice(s, "alice", origin, uid)
             if effect["op"] == "cancel":
                 _objection(s)["cancelled"] = True
             emit(
                 s,
                 "retort",
-                f"Alice resolves {name}.",
+                f"Alice resolves {name}."
+                + (
+                    f" {RIBBON} gives Favour 1, for a price of {price}."
+                    if favour
+                    else ""
+                ),
                 name=name,
                 price=price,
                 effect=effect["op"],
                 pocket_reserved=effect["op"] in ("contribute", "satisfy"),
+                **discount,
             )
         else:
             emit(s, "retort_pass", "Alice passes on her Retort.")

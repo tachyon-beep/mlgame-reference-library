@@ -6,7 +6,7 @@ import re
 
 from . import attempts, lifecycle
 from .catalog import CARDS, DOORS, FIGURES, PROFILES
-from .common import choice, emit, spawn_piece
+from .common import RIBBON, choice, emit, spawn_piece
 
 ALICE_PLACES = {
     "Which Way?": ["The Cat’s Bough"],
@@ -125,8 +125,19 @@ def offers(s, seat):
         elif kind == "item":
             yield ("item", cid), f"Set out {name} on the Riverbank", price, group
         elif kind == "trimming":
-            for d in board:
-                yield ("trimming", cid, d), f"Set out {name} at {d}", price, group
+            if name == RIBBON:
+                # During Wandering every Alice is at the Riverbank. The host is
+                # chosen before payment and remains the piece's location in state.
+                for host in s["aspects"]:
+                    yield (
+                        ("trimming", cid, host),
+                        f"Set out {name} on {host}",
+                        price,
+                        group,
+                    )
+            else:
+                for d in board:
+                    yield ("trimming", cid, d), f"Set out {name} at {d}", price, group
         elif kind == "personage":
             existing = [(k, p) for k, p in personages if p["name"] == name]
             if existing:
@@ -396,5 +407,10 @@ def apply(s, seat, action_id):
         lifecycle.remove_piece(s, a[0])
     else:
         raise ValueError("Unknown Wandering action")
-    emit(s, "wandering", public, seat=seat, action=op, price=price)
+    attachment = (
+        {"host": a[1], "piece": uid, "card": cid}
+        if op == "trimming" and CARDS[cid]["name"] == RIBBON
+        else {}
+    )
+    emit(s, "wandering", public, seat=seat, action=op, price=price, **attachment)
     lifecycle.after_turn(s, seat)

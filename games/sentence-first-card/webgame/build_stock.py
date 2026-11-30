@@ -37,6 +37,8 @@ def cards(doc):
             for line in runs:
                 spans = line["spans"]
                 text = clean("".join(s["text"] for s in spans))
+                if re.fullmatch(r"ALICE 0001\.\d{8}T\d{4}Z", text):
+                    continue
                 if line["bbox"][1] < y + 15:
                     heads.append(text)
                 elif any(s["font"] == "LibreCaslonText-Bold" for s in spans):
@@ -143,7 +145,7 @@ def read_door(doc, i):
             {CAPS[k]: int(v) for k, v in re.findall(r"([A-Za-z]+)(\d)", col)}
             for col in columns
         ]
-    labels = r"Way In A/B|Make Sense A/B|Last Word A/B|Enter|Clean|Muddled|Sentence|Still on the board at game end|Left behind|Opener rounds"
+    labels = r"Way In A/B|Make Sense A/B|Last Word A/B|Reward on Sentence|Enter|Clean|Muddled|Sentence|Still on the board at game end|Left behind|Opener rounds"
     sections = re.split(r"(?m)^\s*(" + labels + r")\s+", text[text.index("Pos.") :])
     body = {k: clean(v) for k, v in zip(sections[1::2], sections[2::2])}
     awards = re.search(
@@ -188,6 +190,15 @@ def read_door(doc, i):
         if ordinary
         else None,
         panel=clean(panel[1]) if panel else None,
+        **(
+            {
+                "sentence_place_reward": body["Reward on Sentence"].split(
+                    " (permanent Place)."
+                )[0]
+            }
+            if "Reward on Sentence" in body
+            else {}
+        ),
         outcomes={
             k: body[v]
             for k, v in [

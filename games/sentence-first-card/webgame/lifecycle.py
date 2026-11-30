@@ -796,6 +796,13 @@ def _settlement(s, target, reason, conceded):
         if d != target and s["doors"][d]["row"] == len(DOORS[d]["rows"])
     ]
     settlement["sentences"] = [[d, s["doors"][d]["tokens"]] for d in due]
+    rewards = {
+        d: DOORS[d]["sentence_place_reward"]
+        for d in due
+        if DOORS[d].get("sentence_place_reward")
+    }
+    if rewards:
+        settlement["sentence_rewards"] = rewards
     if reason == "muddled":
         if not conceded:
             raise ValueError(
@@ -842,6 +849,34 @@ def _after_reward(s):
         _departure(s, capture["finished"], capture["reason"])
     for door, _tokens in capture["sentences"]:
         _departure(s, door, "sentence")
+    _settle_sentence_rewards(s)
+
+
+def _award_sentence_place(s, source, destination):
+    name = s["settlement"]["sentence_rewards"].pop(source)
+    uid = spawn_piece(s, name, "place", "wonderland", destination, permanent=True)
+    where = "Offstage" if destination == "offstage" else f"at {_title(destination)}"
+    emit(
+        s,
+        "sentence_place_reward",
+        f"Wonderland places {name} {where}.",
+        seat="wonderland",
+        door=source,
+        destination=destination,
+        name=name,
+        piece=uid,
+    )
+
+
+def _settle_sentence_rewards(s):
+    # ST-01.3 places rewards after every departure, before any capped payments.
+    capture = s["settlement"]
+    rewards = capture.get("sentence_rewards")
+    if rewards:
+        if len(rewards) > 1 or any(has_room(s, d, "place") for d in s["board"]):
+            _step(s, "prize_sentence_place", "wonderland")
+            return
+        _award_sentence_place(s, next(iter(rewards)), "offstage")
     if capture["book"]:
         _step(s, "prize_book", "wonderland")
     else:
@@ -969,6 +1004,21 @@ def choices(s, seat):
             for uid in _local(s, "riverbank", "place")
         )
         return opts
+    if phase == "prize_sentence_place":
+        destinations = [d for d in s["board"] if has_room(s, d, "place")] or [
+            "offstage"
+        ]
+        return [
+            choice(
+                f"award/{source}/{dest}",
+                f"Place {name} at {_title(dest)}"
+                if dest != "offstage"
+                else f"Put {name} Offstage",
+                f"Sentence reward from {_title(source)}.",
+            )
+            for source, name in s["settlement"]["sentence_rewards"].items()
+            for dest in destinations
+        ]
     if phase == "prize_shut":
         excess = len(s["board"]) - 5
         groups = combinations([d for d in s["board"] if d not in TRIALS], excess)
@@ -1063,6 +1113,10 @@ def apply(s, seat, action_id):
         if action_id != "forgo":
             gain_place(s, s["settlement"]["reward"], action_id[8:])
         _after_reward(s)
+    elif phase == "prize_sentence_place":
+        _, source, dest = action_id.split("/")
+        _award_sentence_place(s, source, dest)
+        _settle_sentence_rewards(s)
     elif phase == "prize_shut":
         for d in action_id[5:].split(","):
             _departure(s, d, "shut")

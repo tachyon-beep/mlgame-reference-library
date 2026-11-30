@@ -1,6 +1,8 @@
 # Sentence First
 
-**Current paper candidate:** [Alice 0001.20261130T0444Z playtest pack](releases/Sentence-First-Playtest-Pack-0001.20261130T0444Z.zip), paired with the [issued Docket 0001.20261128T1215Z](baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf). Start with the [changes and table instructions](alice/CHANGES.md). The independent table walkthrough and playtest-readiness decision are outstanding.
+The **frozen control** is the [Alice 0001.20261130T0444Z playtest pack](releases/Sentence-First-Playtest-Pack-0001.20261130T0444Z.zip), paired with the [issued Docket 0001.20261128T1215Z](baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf). Start with the [changes and table instructions](alice/CHANGES.md). The independent table walkthrough and playtest-readiness decision are outstanding.
+
+The [0001.20261130T0820Z stock experiment](releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip) uses the same Docket. It substitutes one Objection and one trimming, and adds a Sentence reward to D09. The [experiment record](alice/experiments/evidence.md) identifies the rulings, isolated tests and combined replays. The [two-player instructions](webgame/README.md) cover running both editions side by side.
 
 The [original Alice pack](baseline/alice/Sentence-First-Playtest-Pack.zip) and issued Docket are preserved in commit `9b9bf1f`. Their [digests](baseline/SHA256SUMS) identify the exact inputs. The [conformance record](alice/conformance.md) gives rule references and positions that distinguish the competing readings. The [implementation plan](Sentence-First-Remediation-and-Implementation-Plan.md) covers the remaining paper acceptance, deterministic referee, multiplayer client, study and gold decision. The [two-player web table](webgame/README.md) supports complete games, saved seats and analysis exports on this rules pair. Run `python3 -m webgame.server` from the repository root.
 
