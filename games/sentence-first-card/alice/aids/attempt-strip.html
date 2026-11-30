@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public attempt strip · Sentence First</title>
+<style>
+:root { color-scheme: light; color: #241e23; font: 1rem/1.4 "Source Sans 3","Liberation Sans",Arial,sans-serif; }
+* { box-sizing: border-box; }
+body { max-width: 55rem; margin: 0 auto; padding: 1rem; }
+h1,h2 { font-family: "Libre Caslon Text","Liberation Serif",Georgia,serif; color: #572438; }
+h1 { font-size: 2rem; line-height: 1.1; margin: .3rem 0; }
+h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+p { margin: .35rem 0 .55rem; }
+.step { padding: .5rem 0; border-top: 1px solid #756a70; break-inside: avoid; }
+.fields,.controls { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: baseline; }
+.fields label { flex: 1 1 12rem; }
+input[type=text] { display: block; margin-top: .15rem; width: 100%; padding: .3rem; background: white; border: 1px solid #756a70; border-radius: 0; }
+button,input { color: inherit; font: inherit; }
+button { padding: .45rem .7rem; background: white; border: 1px solid #625c5f; }
+:focus-visible { outline: 3px solid #572438; outline-offset: 1px; }
+.controls { margin: .7rem 0 1rem; }
+.folio { font-size: .9rem; color: #625c5f; }
+a { color: #572438; }
+@page { size: A4 portrait; margin: 12mm 15mm; }
+@media print {
+  :focus, :focus-visible { outline: none; }
+  :root { font-size: 10pt; line-height: 1.22; }
+  body { max-width: none; padding: 0; }
+  .screen { display: none; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 12pt; }
+  .fields { flex-wrap: nowrap; gap: 4mm; }
+  .fields label { min-width: 0; flex: 1; }
+  input[type=text] { border: 0; border-bottom: .6pt solid #756a70; height: 5mm; }
+  .step { padding: 1.25mm 0; }
+  .step h2 { float: left; font-size: 11pt; margin: 0 2mm 0 0; }
+  .step .fields { clear: both; }
+  .step p { min-height: 3.8mm; }
+  .fields label { line-height: 1.15; }
+  p { margin: 1mm 0 2mm; }
+}
+</style>
+</head>
+<body>
+<header>
+<p class="folio">Sentence First · Alice 0001.20261130T0444Z · Docket 0001.20261128T1215Z · Optional playtest aid</p>
+<h1>Public attempt strip</h1>
+<p>Use this for one main-game <strong>Try or soft spot</strong> (pp. 10–11, 22–24). Track only the choices the table needs. Move a counter or mark the current step. Record identities only after the rules make them public.</p>
+<div class="screen controls">
+<button type="button" id="print">Print strip</button>
+<button type="button" id="clear">Start a fresh attempt</button>
+<span>Entries last for this open page. Print a filled strip to keep it.</span>
+</div>
+</header>
+<main>
+<form id="attempt">
+<div class="fields"><label>Chapter <input type="text"></label><label>Minute (1–6) <input type="text"></label><label>Door and current row <input type="text"></label></div>
+<section class="step"><h2><label><input type="radio" name="step"> 1. Declare</label></h2>
+<div class="fields"><label>Stage and open route, or named soft spot <input type="text"></label><label>Lead · reserve 1 Composure <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 2. Objection</label></h2>
+<p>Pass or object. Fix targets and costs. Alice answers any offered bargain now. Resolve each Peeve when it fires.</p>
+<div class="fields"><label>Pass or public source and cost <input type="text"></label><label>Named target, capability or bargain choice <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 3. Retort</label></h2>
+<p>One matching Retort, even after a pass. A capability or requirement-satisfying Retort reserves the pocket. Cancellation leaves it free.</p>
+<div class="fields"><label>Pass or Retort and cost <input type="text"></label><label>Pocket free or reserved <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 4. Apply effects</label></h2>
+<p>Apply the surviving Objection to its fixed targets. On Turned Away, release the reservation and go to closing.</p>
+<div class="fields"><label>Surviving effect or early exit <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 5. Pay and contribute</label></h2>
+<p>Pay together and fix the choices. Mark any committed item used. Resolve payment Peeves. If Overruled still applies, keep costs paid and go to closing.</p>
+<div class="fields"><label>Lead · capability, value or none <input type="text"></label><label>Second · name, capability and value <input type="text"></label></div>
+<div class="fields"><label>Pocket · source, capability or requirement <input type="text"></label><label>Foot down · who and which contribution <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 6. Speaking Up</label></h2>
+<p>Visitor or item Nerve gives one event, even when Ignored. Retort Nerve adds none here. A Speaking Up Notion speaks when voiced.</p>
+<div class="fields"><label>Peeve or retreat · row before and after <input type="text"></label></div>
+</section>
+<section class="step"><h2><label><input type="radio" name="step"> 7. Check</label></h2>
+<p>Reread the current row with locked choices. Clear the stage, retry or concede all gaps. A soft spot needs a clean match and clears no stage.</p>
+<div class="fields"><label>Final requirements and gaps <input type="text"></label><label>Outcome and any immediate points <input type="text"></label></div>
+</section>
+<section class="step"><h2>Whenever the attempt ends</h2>
+<p>Discard voiced Notions, then remove surviving consumed Once Only pieces. A retry starts with a new Minute and new declarations. Leave spent costs, use marks and longer effects on the table.</p>
+</section>
+</form>
+</main>
+<footer class="folio">Adapted from <cite>Sentence First</cite>, Machine Learning – Game Reference Library. Game writing and arrangement <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Game data <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</footer>
+<script>
+"use strict";
+const form = document.querySelector("#attempt");
+form.addEventListener("submit", event => event.preventDefault());
+document.querySelector("#print").addEventListener("click", () => window.print());
+document.querySelector("#clear").addEventListener("click", () => {
+  form.reset();
+  form.querySelector("input").focus();
+});
+</script>
+</body>
+</html>
