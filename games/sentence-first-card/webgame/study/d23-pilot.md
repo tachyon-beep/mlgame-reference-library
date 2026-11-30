@@ -6,6 +6,8 @@ Four seeds are derived directly from the study name and block number, before loo
 
 Each game has two fresh ephemeral model contexts in an empty work directory. Sol is gpt-6.2-sol and Terra is gpt-6.1-terra, both at low reasoning effort. Model fallback is disabled. The controller checks the actual model at thread start, disables shell, web search, apps and memory, and rejects any tool activity or model rerouting. Each seat receives the published table rules, static card library for its stock, its projected position, its visible events, and its legal actions. The controller excludes run IDs, model assignments, seed, alternate stock and study hypothesis from the seat messages. Each decision receives one re-prompt on malformed output. Record a transport or model failure, or a game that exhausts 500 decisions, as incomplete. All sixteen assigned games remain in the report.
 
+The study branch also carries [the rung-one kit](../../releases/Sentence-First-Playtest-Pack-0001.20261130T1258Z.zip) for an observer to inspect. The book’s D23 guide on p. 57, the D23 face on p. 91 and its separate cut sheet carry the same revised requirement. Rebuild the kit with the pinned PDF dependencies and `python -m webgame.study.d23_paper`. A locally launched rung-one server uses port 8768 and an edition-specific database.
+
 From the branch checkout:
 
 ```sh

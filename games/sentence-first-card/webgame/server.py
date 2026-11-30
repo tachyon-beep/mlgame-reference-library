@@ -20,6 +20,7 @@ from zipfile import ZipFile
 
 from . import referees, store
 from .catalog import (
+    D23_RUNG1,
     EDITION,
     EDITORIAL,
     EXPERIMENTAL,
@@ -36,6 +37,9 @@ DEFAULT_PORT = 8766 if EXPERIMENTAL else 8765
 if EDITION == EDITORIAL:
     SESSION_COOKIE = "sf_session_editorial"
     DEFAULT_PORT = 8767
+if EDITION == D23_RUNG1:
+    SESSION_COOKIE = "sf_session_d23_rung1"
+    DEFAULT_PORT = 8768
 CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
 FILES = {
