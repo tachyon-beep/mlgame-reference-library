@@ -12,3 +12,5 @@
 | 2 | None | Two tokens, no marked token, no hold payment. Both can be offered when the problem concludes. |
 | 2 | At II | Two tokens, one marked. With room under the income cap, the hold pays that token once at II. Later conclusion can offer the remaining token. If payment was deferred, both tokens still exist. |
 | 0 | At II | Reject the definition under the existing PR-08 precondition. |
+
+**Coverage on the reviewed TOWS table.** The first three rows have payout fixtures. The capped-payment retry is an additional payout case. The fourth row checks stock validation: in a disposable copy of the official builder input, P01 retained Ratings at III when its Airs award was changed from 2 to 0. The builder accepted the definition and the referee paid one Ratings point. This acceptance criterion remains open. All published Alice and TOWS cards meet the mark/award precondition. [Boundary observations](../consumer-checks/receipt.json) · [Consumer review](../consumer-review.md)

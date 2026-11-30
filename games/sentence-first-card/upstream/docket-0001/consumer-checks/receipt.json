@@ -16,7 +16,7 @@
       "groups": [
         "attempt"
       ],
-      "source_sha256": "01155779cc66aeb4038c2ffae96a0d267c095bdd3c00fc807fcc2bf16a8cd412"
+      "source_sha256": "567b3194de524774b67ed056a7b5a5e3bc373511abf073d249f8261efa0e48d6"
     },
     {
       "groups": [
@@ -38,7 +38,7 @@
         "visibility",
         "rerun"
       ],
-      "source_sha256": "30e4ec94b1ec6b96b4c6b0cb5045bb6cd8b9592caea3e6743408d32b75a38c77"
+      "source_sha256": "10f6eab60ffa7bf97b40d362b0416d4f9e7d1bdaf3ffd74ce3e5906812ea835e"
     }
   ],
   "tows-match": {
@@ -100,6 +100,12 @@
       "signalTransmissions": {
         "paidUnderCutOff": 0,
         "sameAllocationUnopposed": 1
+      },
+      "archivist": {
+        "handsEffortSpent": 1,
+        "expectedStrain": 1,
+        "observedStrain": 0,
+        "driveMarked": false
       }
     },
     "hold": {
@@ -128,16 +134,28 @@
         1
       ]
     },
+    "invalidStock": {
+      "zeroAwardWithRatings": {
+        "expected": "reject definition",
+        "observedHoldPaid": 1
+      }
+    },
     "discard": {
       "guidedDuskDiscardHidesFirstChoice": true,
       "serializedOpposingViewMatches": true,
       "jointReveal": true,
-      "genericMoveExposesFirstChoice": true
+      "genericMoveExposesFirstChoice": true,
+      "commitmentVisibleBeforeJointDiscard": true,
+      "pendingSelectionCanBeReplaced": true
     },
     "recovery": {
       "firstDestinationAlreadyPublic": true,
       "firstCardIdentityHidden": true,
       "secondChoiceOutstanding": true
+    },
+    "setup": {
+      "worldHandSizeBeforeLateResidue": 6,
+      "placementAcceptedIn": "Day"
     }
   }
 }

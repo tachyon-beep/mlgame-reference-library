@@ -8,5 +8,10 @@
     "rule": "PC-01, p. 17",
     "before": "Each attempt has one intervention, one Reply, one allocation and one check.",
     "after": "Each attempt allows at most one intervention and at most one Reply. Allocate once if the attempt reaches step 5 and check once if it reaches step 7 (CH-02)."
+  },
+  {
+    "rule": "GD-02, operation row, p. 23",
+    "before": "one intervention and one Reply per attempt",
+    "after": "at most one intervention and at most one Reply per attempt"
   }
 ]

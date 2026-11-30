@@ -2,7 +2,7 @@
 
 **Status.** Proposed against Docket 0001.20261128T1215Z. See the [upstream review instructions](../README.md).
 
-**Conflict.** CH-01 requires exactly one allocation per attempt. PC-01 says each attempt has one intervention, Reply, allocation and check. CH-02 makes both response choices optional. A surviving Prevent ends the attempt before allocation and a surviving Negate ends it before the check. An implementation copying either summary could charge effort, create an event or demand a player action that the detailed procedure excludes.
+**Conflict.** CH-01 requires exactly one allocation per attempt. PC-01 says each attempt has one intervention, Reply, allocation and check. CH-02 makes both response choices optional. A surviving Prevent ends the attempt before allocation and a surviving Negate ends it before the check. GD-02 repeats the unconditional count in the fixed-engine table. An implementation copying a summary could charge effort, create an event or demand a player action that the detailed procedure excludes.
 
 **Proposed wording**
 
@@ -10,6 +10,7 @@
 | --- | --- |
 | CH-01, p. 15 | Replace the allocation sentence with “Each attempt that reaches step 5 has one allocation of sources, frozen at that step.” |
 | PC-01, p. 17 | Replace the intervention-through-check sentence with “Each attempt allows at most one intervention and at most one Reply. Allocate once if the attempt reaches step 5 and check once if it reaches step 7 (CH-02).” Retain both existing no-stack sentences around it. |
+| GD-02, operation row, p. 23 | Replace “one intervention and one Reply per attempt” with “at most one intervention and at most one Reply per attempt”. The three responses per operation still limit the Setter. |
 
 | Fixture | Expected public sequence |
 | --- | --- |

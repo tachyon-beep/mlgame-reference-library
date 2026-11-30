@@ -70,10 +70,10 @@ for (const [card,cap,effect] of [["W11","Voice","prevent"],["W12","Wiring","nega
   if (card==="W12") report.W12.signalTransmissions={paidUnderCutOff:0,sameAllocationUnopposed:1};
 }
 
-function awardScenario(ref, synthetic, defer) {
+function awardScenario(ref, changes = {}, defer = false) {
   const s=fresh(), stock=structuredClone(data), live=board(s), subject=live[0];
   subject.ref=ref;
-  if (synthetic) stock.programmes[ref].hold=null;
+  Object.assign(stock.programmes[ref], changes);
   for (const p of live) p.counters.dial=0;
   if(defer) {
     for (const p of live.slice(1,3)) {p.ref="P01"; p.counters.dial=3;}
@@ -92,11 +92,16 @@ function awardScenario(ref, synthetic, defer) {
   return [first,afterFirst,retry,last];
 }
 report.hold = {
-  zeroNoMark: awardScenario("P05",false,false), positiveSyntheticNoMark: awardScenario("P01",true,false),
-  printedMark: awardScenario("P01",false,false), cappedThenPaid: awardScenario("P01",false,true)
+  zeroNoMark: awardScenario("P05"), positiveSyntheticNoMark: awardScenario("P01", {hold: null}),
+  printedMark: awardScenario("P01"), cappedThenPaid: awardScenario("P01", {}, true)
 };
 assert.deepEqual(report.hold,{zeroNoMark:[0,0,0,0],positiveSyntheticNoMark:[0,0,0,2],
   printedMark:[1,1,0,1],cappedThenPaid:[0,0,1,1]});
+
+// The builder separately accepted this invalid definition. Observe the first payment at Ratings III.
+const [paidOnInvalidMark] = awardScenario("P01", {worldPoints: 0});
+assert.equal(paidOnInvalidMark, 1);
+report.invalidStock = {zeroAwardWithRatings: {expected: "reject definition", observedHoldPaid: paidOnInvalidMark}};
 
 const atDusk=fresh(); dusk(atDusk);
 for(const seat of ["crew","world"]) while(atDusk.zones["hand:"+seat].length<8)
@@ -145,4 +150,74 @@ assert.equal(visible.ref,undefined);
 assert.equal(visible.zone,destination);
 assert.equal(recovery.zones["unbound:world"].length,1);
 report.recovery={firstDestinationAlreadyPublic:true,firstCardIdentityHidden:true,secondChoiceOutstanding:true};
+// Independent review sequences. These assertions document the pinned table's current behaviour.
+const opener = newState("late-residue");
+go(opener, "crew", "setup", {options: {prelude: true}});
+for (let i = 0; i < 2; i++) go(opener, "world", "preludeHelper", {pid: opener.zones.board[0]});
+for (let i = 0; i < 2; i++) {
+  go(opener, "crew", "preludeDawn");
+  go(opener, "crew", "duskDecline");
+  go(opener, "crew", "toNight");
+  go(opener, "world", "aftermath");
+}
+assert.ok(opener.meta.residue);
+assert.equal(opener.zones["hand:world"].length, 5);
+go(opener, "crew", "dawnUpkeep");
+assert.equal(opener.meta.phase, "Day");
+assert.equal(viewFor(opener, "world", data).zones["hand:world"].length, 6);
+go(opener, "world", "preludeResidue", {pid: opener.zones.board[0]});
+assert.equal(opener.meta.residue, false);
+report.setup = {worldHandSizeBeforeLateResidue: 6, placementAcceptedIn: "Day"};
+
+const pending = fresh();
+go(pending, "crew", "dawnUpkeep");
+for (let i = 0; i < 4; i++) go(pending, pending.day.turn, "dayAct", {act: "draw"});
+go(pending, "world", "dayPass");
+go(pending, "crew", "dayPass");
+const [initial, replacement] = pending.zones["hand:crew"];
+const target = pending.zones.board[0], friend = pending.zones["home:friends"][0];
+go(pending, "crew", "duskDiscard", {cards: [initial]});
+go(pending, "crew", "duskCommit", {pid: target, friends: [friend]});
+const worldView = viewFor(pending, "world", data);
+assert.equal(pending.zones["hand:crew"].length, 8);
+assert.equal(pending.zones["hand:world"].length, 8);
+assert.equal(worldView.rules.night.target, target);
+assert.equal(worldView.pieces[friend].zone, `p:${target}:visitors`);
+go(pending, "crew", "duskDiscard", {cards: [replacement]});
+go(pending, "world", "duskDiscard", {cards: [pending.zones["hand:world"][0]]});
+assert.equal(pending.pieces[initial].zone, "hand:crew");
+assert.equal(pending.pieces[replacement].zone, "discard:crew");
+report.discard.commitmentVisibleBeforeJointDiscard = true;
+report.discard.pendingSelectionCanBeReplaced = true;
+
+// Select a deal with X00 at a Hands/Wiring Approach and W12 naturally in hand.
+function archivistCase() {
+  for (let i = 0; i < 2000; i++) {
+    const s = fresh(), program = board(s)[1];
+    if (!["P06", "P11"].includes(program.ref)) continue;
+    const row = data.programmes[program.ref].positions[program.counters.dial];
+    const route = row.stages.Approach.find(r => r.req.includes("Hands") && r.req.includes("Wiring")
+      && !(row.tight && r.closedWhenTight));
+    if (!route) continue;
+    dusk(s);
+    const w12 = s.zones["hand:world"].map(id => s.pieces[id]).find(p => p.ref === "W12");
+    if (!w12) continue;
+    const archivist = s.zones[`p:${program.pid}:power`].map(id => s.pieces[id]).find(p => p.ref === "X00");
+    const devon = s.zones["home:friends"].map(id => s.pieces[id]).find(p => p.ref === "F-DEVON");
+    go(s, "crew", "duskCommit", {pid: program.pid, friends: [devon.pid]});
+    go(s, "crew", "toNight");
+    go(s, "crew", "nightChallenge", {route: route.route, leader: devon.pid});
+    go(s, "world", "nightIntervene", {source: w12.pid, negate: true});
+    go(s, "crew", "nightNoReply");
+    const before = devon.counters.effort;
+    go(s, "crew", "nightAllocate", {contrib: [{source: devon.pid, cap: "Hands"}]});
+    assert.equal(before - devon.counters.effort, 1);
+    assert.equal(s.night.attempt, null);
+    assert.equal(archivist.counters.strain, 0);
+    assert.equal(archivist.counters.drive, 0);
+    return {handsEffortSpent: 1, expectedStrain: 1, observedStrain: 0, driveMarked: false};
+  }
+  throw Error("No matching Archivist/W12 deal in the fixed sequence");
+}
+report.W12.archivist = archivistCase();
 console.log(JSON.stringify(report,null,2));
