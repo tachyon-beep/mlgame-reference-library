@@ -14,7 +14,7 @@ import pymupdf
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-VERSION = "0001.20261130T1036Z"
+VERSION = "0001.20261130T1111Z"
 PACK = ROOT / "releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip"
 DESIGN = HERE / "Sentence First design system.zip"
 OUTPUT = ROOT / "releases" / f"Sentence-First-Manual-{VERSION}.pdf"

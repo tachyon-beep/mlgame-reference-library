@@ -133,6 +133,25 @@ def merge(front_pdf, original_pdf, destination, manual_version):
 
         apply_reading_edits(book, original_pdf, manual_version)
         apply_lookup_edits(book)
+        if manual_version == "0001.20261130T1111Z":
+            from alice.build import edit_page
+            from alice.manual.terms_primary import CAPTION_X
+            from alice.manual.terms_primary import TERMS as primary
+            from alice.manual.terms_reference import TERMS as reference
+
+            for section in (primary, reference):
+                for page, pairs in section.items():
+                    changes = [{"was": old, "now": new} for old, new in pairs]
+                    for change in changes:
+                        if (page, change["was"]) in CAPTION_X:
+                            change["x"] = CAPTION_X[page, change["was"]]
+                    edit_page(
+                        book.pages[page - 1],
+                        changes,
+                        manual_version,
+                        None,
+                        replace_ligatures=True,
+                    )
         front_tree = front.Root.StructTreeRoot
         original_tree = book.Root.StructTreeRoot
         _document_element(front_tree)

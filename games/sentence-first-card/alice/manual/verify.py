@@ -8,7 +8,7 @@ from zipfile import ZipFile
 import pikepdf
 import pymupdf
 
-from .build import LABELS, OUTPUT, PACK
+from .build import LABELS, OUTPUT, PACK, VERSION
 from .reading_edits import READING_EDITS
 
 
@@ -69,8 +69,23 @@ def verify(path):
                     )
                 edited_pages.append(index + 1)
         expected_edits = set(READING_EDITS) | {34, 64}
+        if result.metadata["title"].endswith(VERSION):
+            from .terms_primary import TERMS as primary
+            from .terms_reference import TERMS as reference
+
+            for section in (primary, reference):
+                expected_edits.update(section)
+                for printed, pairs in section.items():
+                    extract = " ".join(result[n + printed - 1].get_text().split())
+                    for _, revised in pairs:
+                        if " ".join(revised.split()) not in extract:
+                            raise ValueError(
+                                f"Missing revised wording on p. {printed}: {revised!r}"
+                            )
         if set(edited_pages) != expected_edits:
-            raise ValueError(f"Unexpected set of revised reference pages: {edited_pages}")
+            raise ValueError(
+                f"Unexpected set of revised reference pages: {edited_pages}"
+            )
         old_outline = [
             [level, title, target + n if target > 0 else target]
             for level, title, target in source.get_toc()
