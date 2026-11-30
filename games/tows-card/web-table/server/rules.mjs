@@ -408,6 +408,10 @@ export function applyRule(s, data, seat, a) {
       at.intervention = { source: a.source || null, desc, prevent: !!a.prevent, negate: !!a.negate, changes: a.changes || [], cancelled: false };
       at.suppress.push(...(a.suppress || []).filter((x) => (x.pid === "*" || s.pieces[x.pid]) && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
       if (a.blockAssist && CAPS.includes(a.blockAssist)) at.blockAssist.push(a.blockAssist);
+      const plan = s.pieces[a.source];
+      if (plan?.owner === "world" && isNightPlan(data, plan)) {
+        out.summary += floorManagerDrive(s, data, prog, at, plan);
+      }
       at.step = "reply";
       return out;
     }
@@ -477,6 +481,7 @@ export function applyRule(s, data, seat, a) {
         else {
           const fig = s.pieces[at.figure];
           if (fig && fig.kind === "specialist") { summary = `worked the anchor: removed ${name(fig)}`; destroy(s, fig.pid); }
+          else if (fig?.counters.strain >= 3) summary = `worked the anchor: ${name(fig)} was already broken`;
           else if (fig) { fig.counters.strain = 3; summary = `worked the anchor: ${name(fig)} breaks in place at Strain 3`; }
         }
       } else if (a.concede) {
@@ -625,6 +630,38 @@ function applyChanges(at, changes, v) {
     }
   }
 }
+// The paid invocation is the event. A later Reply can cancel the Plan's effect.
+function floorManagerDrive(s, data, prog, at, plan) {
+  const fixtures = s.zones[slotOf(prog.pid, "power")] || [];
+  const manager = fixtures.map(pid => s.pieces[pid]).find(p => p.ref === "W02");
+  if (!manager || manager.counters.drive || manager.counters.strain >= 3) return "";
+
+  manager.faceUp = true;
+  manager.counters.drive = 1;
+  const strain = (manager.counters.strain || 0) + 1;
+  manager.counters.strain = strain;
+  const fired = `; The Floor Manager's Drive fires (Strain ${strain})`;
+  if (strain < 3) return fired;
+  if (!prog.counters.dial) return fired + "; breaks in place at panel I";
+
+  prog.counters.dial--;
+  const program = data.programmes[prog.ref];
+  const row = program.positions[prog.counters.dial];
+  const retreat = fired + `; breaks and the program retreats to ${row.pos}`;
+  if (at.kind !== "stage") return retreat;
+
+  // Keep the declared route. Crew chooses its Reply and allocation on the new panel.
+  at.base = parseReq(routeState(data, prog, at.stage, at.route).req);
+  at.clauses = at.base.map(c => ({ ...c }));
+  const changes = at.intervention.changes;
+  const text = data.deckCards[plan.ref].text;
+  const windowProblem = worldPlanWindowProblem(text, at, prog, s.players.crew.supplies, s.players.world.supplies);
+  const choseFamiliarSignal = plan.ref === "W34" && changes.some(c => c.cap === "Signal");
+  const familiar = program.familiar && program.positions.slice(0, prog.counters.dial + 1).some(p => p.pos === program.familiar);
+  if (!windowProblem && (!choseFamiliarSignal || familiar)) applyChanges(at, changes, []);
+  return retreat + ` — route now ${clauseText(at.clauses)}`;
+}
+
 function nightReady(s, v, need, seat, who) {
   need(s.meta.phase === "Night", "That happens at Night.");
   need(seat === who, `That is ${seatName(who)}'s step.`);
