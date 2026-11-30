@@ -1,0 +1,305 @@
+{
+  "blocks": [
+    {
+      "block": 1,
+      "completed": 2,
+      "same_deal_confirmed": false
+    },
+    {
+      "block": 2,
+      "completed": 0,
+      "same_deal_confirmed": false
+    },
+    {
+      "block": 3,
+      "completed": 0,
+      "same_deal_confirmed": false
+    },
+    {
+      "block": 4,
+      "completed": 0,
+      "same_deal_confirmed": false
+    }
+  ],
+  "groups": [
+    {
+      "edition": "0001.20261130T0444Z",
+      "sol_as": "alice",
+      "completed": 1,
+      "eligible": 0,
+      "selected": 0,
+      "bypassed": 0,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": null,
+      "per_visit": null,
+      "winners": {
+        "alice": 1
+      }
+    },
+    {
+      "edition": "0001.20261130T0444Z",
+      "sol_as": "wonderland",
+      "completed": 1,
+      "eligible": 0,
+      "selected": 0,
+      "bypassed": 0,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": null,
+      "per_visit": null,
+      "winners": {
+        "alice": 1
+      }
+    },
+    {
+      "edition": "0001.20261130T1258Z",
+      "sol_as": "alice",
+      "completed": 0,
+      "eligible": 0,
+      "selected": 0,
+      "bypassed": 0,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": null,
+      "per_visit": null,
+      "winners": {}
+    },
+    {
+      "edition": "0001.20261130T1258Z",
+      "sol_as": "wonderland",
+      "completed": 0,
+      "eligible": 0,
+      "selected": 0,
+      "bypassed": 0,
+      "unresolved": 0,
+      "indispensable": 0,
+      "per_offer": null,
+      "per_visit": null,
+      "winners": {}
+    }
+  ],
+  "games": [
+    {
+      "game": 1,
+      "block": 1,
+      "seed": 27653146034582072,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
+    },
+    {
+      "game": 2,
+      "block": 1,
+      "seed": 27653146034582072,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "complete",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 277,
+        "events": 490,
+        "scores": {
+          "alice": 11,
+          "wonderland": 7
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "1bae213f3557e5078d35f6caa88a93688ebfeaaa3ff0b87dff66ad582a9221d2",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 276,
+        "malformed": 0,
+        "model_latency_seconds": 880.51,
+        "tokens": {
+          "totalTokens": 67405357,
+          "inputTokens": 67394956,
+          "outputTokens": 10401,
+          "reasoningOutputTokens": 4373,
+          "cachedInputTokens": 64931200
+        }
+      },
+      "archive_sha256": "4c5ad6db2ae46040cb2edf456d5929e2ea198d431d6435a2bc7b3fc835c516be"
+    },
+    {
+      "game": 3,
+      "block": 1,
+      "seed": 27653146034582072,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
+    },
+    {
+      "game": 4,
+      "block": 1,
+      "seed": 27653146034582072,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "complete",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 198,
+        "events": 352,
+        "scores": {
+          "alice": 11,
+          "wonderland": 5
+        },
+        "winner": "alice"
+      },
+      "metrics": {
+        "main_deal_sha256": "1bae213f3557e5078d35f6caa88a93688ebfeaaa3ff0b87dff66ad582a9221d2",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 198,
+        "malformed": 1,
+        "model_latency_seconds": 781.43,
+        "tokens": {
+          "totalTokens": 47379436,
+          "inputTokens": 47372460,
+          "outputTokens": 6976,
+          "cachedInputTokens": 45723136,
+          "reasoningOutputTokens": 2682
+        }
+      },
+      "archive_sha256": "7e6e73701c4534cd55201672dc223d889ab71d2ac04767c88f891e778e1faea3"
+    },
+    {
+      "game": 5,
+      "block": 2,
+      "seed": 32391855046171734,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    },
+    {
+      "game": 6,
+      "block": 2,
+      "seed": 32391855046171734,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 7,
+      "block": 2,
+      "seed": 32391855046171734,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    },
+    {
+      "game": 8,
+      "block": 2,
+      "seed": 32391855046171734,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 9,
+      "block": 3,
+      "seed": 37759750102983570,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    },
+    {
+      "game": 10,
+      "block": 3,
+      "seed": 37759750102983570,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 11,
+      "block": 3,
+      "seed": 37759750102983570,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 12,
+      "block": 3,
+      "seed": 37759750102983570,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    },
+    {
+      "game": 13,
+      "block": 4,
+      "seed": 69035719966156569,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 14,
+      "block": 4,
+      "seed": 69035719966156569,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.2-sol",
+      "wonderland": "gpt-6.1-terra",
+      "status": "unstarted"
+    },
+    {
+      "game": 15,
+      "block": 4,
+      "seed": 69035719966156569,
+      "edition": "0001.20261130T1258Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    },
+    {
+      "game": 16,
+      "block": 4,
+      "seed": 69035719966156569,
+      "edition": "0001.20261130T0444Z",
+      "alice": "gpt-6.1-terra",
+      "wonderland": "gpt-6.2-sol",
+      "status": "unstarted"
+    }
+  ],
+  "counts": {
+    "started": 2,
+    "complete": 2,
+    "unstarted": 12
+  }
+}

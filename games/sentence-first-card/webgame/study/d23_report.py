@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from webgame.catalog import CONTROL, D23_RUNG1, ROOT
 from .d23_pilot import PROMPT_ID, schedule
+from .d23_summary import write_summary
 
 
 def dump(path, data):
@@ -164,6 +165,7 @@ def audit(input_dir, output):
         counts=dict(Counter(r["status"] for r in report)),
     )
     dump(output / "study.json", result)
+    write_summary(result, output)
     return result
 
 
