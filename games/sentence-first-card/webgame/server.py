@@ -19,10 +19,23 @@ from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 from . import referees, store
-from .catalog import EDITION, EXPERIMENTAL, EDITIONS, FIGURES, ROOT, STOCK, VARIANT
+from .catalog import (
+    EDITION,
+    EDITORIAL,
+    EXPERIMENTAL,
+    EDITIONS,
+    FIGURES,
+    ROOT,
+    STOCK,
+    VARIANT,
+)
 from .export import archive
 
 SESSION_COOKIE = "sf_session_candidate" if EXPERIMENTAL else "sf_session"
+DEFAULT_PORT = 8766 if EXPERIMENTAL else 8765
+if EDITION == EDITORIAL:
+    SESSION_COOKIE = "sf_session_editorial"
+    DEFAULT_PORT = 8767
 CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
 FILES = {
@@ -285,7 +298,13 @@ class Handler(BaseHTTPRequestHandler):
                     cache="private, max-age=3600",
                 )
             if path == "/api/catalog":
-                return self.json(STOCK | {"figures": FIGURES})
+                return self.json(
+                    STOCK
+                    | {
+                        "figures": FIGURES,
+                        "guide_pages": 7 if EDITION == EDITORIAL else 0,
+                    }
+                )
         data = self.request_data() if is_post else {}
         cookies = SimpleCookie()
         try:
@@ -450,7 +469,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--host", default="127.0.0.1")
-    p.add_argument("--port", type=int, default=8766 if EXPERIMENTAL else 8765)
+    p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument(
         "--db",
         type=Path,

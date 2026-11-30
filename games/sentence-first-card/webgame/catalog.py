@@ -8,10 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTROL = "0001.20261130T0444Z"
 CANDIDATE = "0001.20261130T0820Z"
+EDITORIAL = "0001.20261130T1200Z"
 EDITION = os.environ.get("SENTENCE_FIRST_EDITION", CONTROL)
-if EDITION not in (CONTROL, CANDIDATE):
+if EDITION not in (CONTROL, CANDIDATE, EDITORIAL):
     raise ValueError(f"Unknown Sentence First edition {EDITION!r}")
-EXPERIMENTAL = EDITION == CANDIDATE
+EXPERIMENTAL = EDITION in (CANDIDATE, EDITORIAL)
 VARIANT = "emmy-stock-experiments" if EXPERIMENTAL else "base"
 DATA = (
     ROOT

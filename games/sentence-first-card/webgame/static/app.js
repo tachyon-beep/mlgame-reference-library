@@ -821,6 +821,8 @@ function doorCard(id, s, inspecting = false) {
   const row=rowName(r.row);
   article.append(element("p", [id,d.quarter,d.size,row ? "Row " + row : null].filter(Boolean).join(" · "),"card-meta"),
     element("h3",d.name || id));
+  const rewardInHeader = d.sentence_place_reward && table.catalog.alice === "0001.20261130T1200Z";
+  if (rewardInHeader) article.append(element("p", "On Sentence, Wonderland gains " + d.sentence_place_reward + ".", "status-note"));
   if (inspecting && d.rows) article.append(routeGrid(d,r,row || "I"));
   if (d.entry) article.append(element("p",d.entry,"entry"));
   const stage=here && Number.isInteger(s.visit.stage) ? s.visit.stage : null;
@@ -842,7 +844,7 @@ function doorCard(id, s, inspecting = false) {
   if (d.panel) bits.push(textValue(d.panel));
   if (bits.length) article.append(element("p",bits.join(". "),"status-note"));
   const marks=[["Clean / Sentence",d.clean != null ? d.clean+" / "+d.sentence : null],["Clean reward",d.clean_place],["Notice row",d.notice_row],["Sentence row",d.sentence_row],["Sentence tokens",r.tokens],["Notice token",r.notice],["Hints",r.hints]];
-  if (d.sentence_place_reward) marks.push(["Sentence reward",d.sentence_place_reward]);
+  if (d.sentence_place_reward && !rewardInHeader) marks.push(["Sentence reward",d.sentence_place_reward]);
   if (r.seals && Object.keys(r.seals).length) marks.push(["Invented rules",Object.entries(r.seals).map(([i,route])=>stages[Number(i)]+" closes "+route)]);
   const inhabitants=Object.entries(s.pieces || {}).filter(([,p]) => p.loc===id);
   const inside=[fields(marks)];
@@ -931,7 +933,7 @@ function handCard(id) {
   }
   if(c.flavour)card.append(element("p",c.flavour,"entry"));
   if (Number.isInteger(c.page)) {
-    const printed = link("Printed card · p. " + c.page, "/rules.pdf#page=" + c.page);
+    const printed = link("Printed card · p. " + c.page, "/rules.pdf#page=" + (c.page + (table.catalog.guide_pages || 0)));
     printed.target = "_blank"; printed.rel = "noopener";
     card.append(printed);
   }

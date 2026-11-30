@@ -14,8 +14,7 @@ import pymupdf
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-VERSION = "0001.20261130T1111Z"
-PACK = ROOT / "releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip"
+VERSION = "0001.20261130T1200Z"
 DESIGN = HERE / "Sentence First design system.zip"
 OUTPUT = ROOT / "releases" / f"Sentence-First-Manual-{VERSION}.pdf"
 LABELS = ("i", "ii", "iii", "iv", "v", "vi", "vii")
@@ -26,14 +25,20 @@ def check_file(path, digest):
         raise ValueError(f"Unexpected input edition: {path.name}")
 
 
-def prepare(work):
-    check_file(PACK, "55eadbb01ab49c8ef98e436d12d4f1024f1d2b1b190b9bbc2b02b304e2efdb22")
+def load_reference(path=None):
+    if path is not None:
+        return Path(path).read_bytes()
+    from alice.experiments.editorial import reference_book
+
+    return reference_book()
+
+
+def prepare(work, reference=None):
     check_file(
         DESIGN, "fa016ca68f31cd9d37e4a899a8a783da43d6905ade561b6ba0283a14c776fcf0"
     )
-    with ZipFile(PACK) as pack:
-        original = work / "original.pdf"
-        original.write_bytes(pack.read("Sentence-First-Illustrated.pdf"))
+    original = work / "original.pdf"
+    original.write_bytes(load_reference(reference))
     content = "\n".join(
         (HERE / f"{name}.html").read_text()
         for name in ("welcome", "opening", "night", "closing")
@@ -121,6 +126,9 @@ def main():
     parser.add_argument(
         "--chromium", default=os.environ.get("CHROMIUM") or shutil.which("chromium")
     )
+    parser.add_argument(
+        "--reference", type=Path, help="Revised 94-page stock reference"
+    )
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument(
         "--no-sandbox",
@@ -139,7 +147,7 @@ def main():
         )
     with tempfile.TemporaryDirectory() as scratch:
         work = Path(scratch)
-        original = prepare(work)
+        original = prepare(work, args.reference)
         guide = render(args.chromium, work, args.no_sandbox)
         if args.guide_only:
             shutil.copyfile(guide, args.output)

@@ -11,7 +11,8 @@ from pathlib import Path
 from alice.build import edit_page, require
 
 
-REFERENCE_SHA256 = "60bd62caeabb22f50d2ef26a912207d9628df02d8fefe22848b631f6d3c67adb"
+LEGACY_REFERENCE_SHA256 = "60bd62caeabb22f50d2ef26a912207d9628df02d8fefe22848b631f6d3c67adb"
+REFERENCE_SHA256 = "ebcf74240abb8d9dcbe3396076d086e076d9047e38106f9be08196c95c8ff8ed"
 READING_EDITS = {
     5: (
         (
@@ -292,10 +293,11 @@ READING_EDITS = {
 
 def apply_reading_edits(book, source_path, manual_version):
     """Apply the reviewed reference copy to the in-memory manual assembly."""
+    expected = REFERENCE_SHA256 if manual_version == "0001.20261130T1200Z" else LEGACY_REFERENCE_SHA256
     with Path(source_path).open("rb") as src:
         require(
-            hashlib.file_digest(src, "sha256").hexdigest() == REFERENCE_SHA256,
-            "These editorial lines require the frozen 0820Z illustrated reference",
+            hashlib.file_digest(src, "sha256").hexdigest() == expected,
+            f"Numbered reference does not match the stock required by manual {manual_version}",
         )
     for number, pairs in READING_EDITS.items():
         changes = [{"was": old, "now": new} for old, new in pairs]

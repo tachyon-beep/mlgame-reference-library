@@ -3,12 +3,13 @@
 import argparse
 import io
 from collections import Counter
+from pathlib import Path
 from zipfile import ZipFile
 
 import pikepdf
 import pymupdf
 
-from .build import LABELS, OUTPUT, PACK, VERSION
+from .build import LABELS, OUTPUT, ROOT, VERSION, load_reference
 from .reading_edits import READING_EDITS
 
 
@@ -38,9 +39,16 @@ def page_streams(page):
     return [stream.read_bytes() for stream in streams]
 
 
-def verify(path):
-    with ZipFile(PACK) as stock:
-        raw = stock.read("Sentence-First-Illustrated.pdf")
+def verify(path, reference=None):
+    with pymupdf.open(path) as issued:
+        version = issued.metadata["title"].rsplit(" ", 1)[-1]
+    if reference is None and version in {"0001.20261130T1036Z", "0001.20261130T1111Z"}:
+        with ZipFile(
+            ROOT / "releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip"
+        ) as pack:
+            raw = pack.read("Sentence-First-Illustrated.pdf")
+    else:
+        raw = load_reference(reference)
     with pymupdf.open(stream=raw) as source, pymupdf.open(path) as result:
         n = len(LABELS)
         if [p.get_label() for p in result] != [
@@ -69,19 +77,41 @@ def verify(path):
                     )
                 edited_pages.append(index + 1)
         expected_edits = set(READING_EDITS) | {34, 64}
-        if result.metadata["title"].endswith(VERSION):
+        if version in {"0001.20261130T1111Z", VERSION}:
             from .terms_primary import TERMS as primary
-            from .terms_reference import TERMS as reference
+            from .terms_reference import TERMS as reference_terms
 
-            for section in (primary, reference):
+            from .court_edits import EDITS
+
+            sections = [primary, reference_terms]
+            if version == VERSION:
+                sections.append(EDITS)
+            expected_lines = {}
+            for section in sections:
                 expected_edits.update(section)
                 for printed, pairs in section.items():
-                    extract = " ".join(result[n + printed - 1].get_text().split())
-                    for _, revised in pairs:
-                        if " ".join(revised.split()) not in extract:
-                            raise ValueError(
-                                f"Missing revised wording on p. {printed}: {revised!r}"
-                            )
+                    lines = expected_lines.setdefault(printed, set())
+                    for original, revised in pairs:
+                        lines.discard(original)
+                        lines.add(revised)
+            for printed, lines in expected_lines.items():
+                extract = " ".join(result[n + printed - 1].get_text().split())
+                for revised in lines:
+                    if " ".join(revised.split()) not in extract:
+                        raise ValueError(
+                            f"Missing revised wording on p. {printed}: {revised!r}"
+                        )
+            if version == VERSION:
+                for index, phrase in (
+                    (0, VERSION),
+                    (4, "at its new row"),
+                    (6, "prize-giving-ledger.html"),
+                    (6, "PLAYTEST-NOTES.md"),
+                ):
+                    if phrase not in " ".join(result[index].get_text().split()):
+                        raise ValueError(
+                            f"Missing guide wording on {LABELS[index]}: {phrase}"
+                        )
         if set(edited_pages) != expected_edits:
             raise ValueError(
                 f"Unexpected set of revised reference pages: {edited_pages}"
@@ -131,4 +161,8 @@ def verify(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", nargs="?", default=OUTPUT)
-    verify(parser.parse_args().pdf)
+    parser.add_argument(
+        "--reference", type=Path, help="Revised 94-page stock reference"
+    )
+    args = parser.parse_args()
+    verify(args.pdf, args.reference)

@@ -133,13 +133,18 @@ def merge(front_pdf, original_pdf, destination, manual_version):
 
         apply_reading_edits(book, original_pdf, manual_version)
         apply_lookup_edits(book)
-        if manual_version == "0001.20261130T1111Z":
+        if manual_version in {"0001.20261130T1111Z", "0001.20261130T1200Z"}:
             from alice.build import edit_page
             from alice.manual.terms_primary import CAPTION_X
             from alice.manual.terms_primary import TERMS as primary
             from alice.manual.terms_reference import TERMS as reference
 
-            for section in (primary, reference):
+            sections = [primary, reference]
+            if manual_version == "0001.20261130T1200Z":
+                from alice.manual.court_edits import EDITS
+
+                sections.append(EDITS)
+            for section in sections:
                 for page, pairs in section.items():
                     changes = [{"was": old, "now": new} for old, new in pairs]
                     for change in changes:
