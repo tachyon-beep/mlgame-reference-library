@@ -1,0 +1,71 @@
+{
+  "edition": "0001.20261130T0444Z",
+  "cases": [
+    {
+      "scenario": "absent",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    },
+    {
+      "scenario": "funded-hand",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    },
+    {
+      "scenario": "funded-hand",
+      "response": "retort:hand:c03-1",
+      "paid_now": 3,
+      "legal_clean_payments": 3,
+      "minimum_composure": 1,
+      "representative_payment": "pay::::satisfy:Small:"
+    },
+    {
+      "scenario": "prepaid-sleeve",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    },
+    {
+      "scenario": "prepaid-sleeve",
+      "response": "retort:sleeve:p4",
+      "paid_now": 0,
+      "legal_clean_payments": 3,
+      "minimum_composure": 1,
+      "representative_payment": "pay::::satisfy:Small:"
+    },
+    {
+      "scenario": "unaffordable-hand",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    },
+    {
+      "scenario": "Shushed visitor",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    },
+    {
+      "scenario": "spent visitor",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 2,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::::"
+    }
+  ],
+  "paid_solo_gaps": [],
+  "following_minute": null
+}

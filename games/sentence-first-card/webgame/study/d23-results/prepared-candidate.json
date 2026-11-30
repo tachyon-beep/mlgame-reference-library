@@ -1,0 +1,77 @@
+{
+  "edition": "0001.20261130T1258Z",
+  "cases": [
+    {
+      "scenario": "absent",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 3,
+      "minimum_composure": 2,
+      "representative_payment": "pay:Small:Curious%20Alice:Lessons:::"
+    },
+    {
+      "scenario": "funded-hand",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 3,
+      "minimum_composure": 2,
+      "representative_payment": "pay:Small:Curious%20Alice:Lessons:::"
+    },
+    {
+      "scenario": "funded-hand",
+      "response": "retort:hand:c03-1",
+      "paid_now": 3,
+      "legal_clean_payments": 10,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::satisfy:Lessons:"
+    },
+    {
+      "scenario": "prepaid-sleeve",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 3,
+      "minimum_composure": 2,
+      "representative_payment": "pay:Small:Curious%20Alice:Lessons:::"
+    },
+    {
+      "scenario": "prepaid-sleeve",
+      "response": "retort:sleeve:p4",
+      "paid_now": 0,
+      "legal_clean_payments": 10,
+      "minimum_composure": 1,
+      "representative_payment": "pay:Small:::satisfy:Lessons:"
+    },
+    {
+      "scenario": "unaffordable-hand",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 3,
+      "minimum_composure": 2,
+      "representative_payment": "pay:Small:Curious%20Alice:Lessons:::"
+    },
+    {
+      "scenario": "Shushed visitor",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 0,
+      "minimum_composure": null,
+      "representative_payment": null
+    },
+    {
+      "scenario": "spent visitor",
+      "response": "pass_retort",
+      "paid_now": 0,
+      "legal_clean_payments": 0,
+      "minimum_composure": null,
+      "representative_payment": null
+    }
+  ],
+  "paid_solo_gaps": [
+    "Lessons"
+  ],
+  "following_minute": {
+    "legal_clean_payments": 3,
+    "minimum_composure": 2,
+    "representative_payment": "pay:Small:Curious%20Alice:Lessons:::"
+  }
+}
