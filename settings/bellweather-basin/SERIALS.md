@@ -26,6 +26,26 @@ Manuscript SHA-256 for the first printing was `b44909ba2f674ddaa21f43f8dd6f80ac8
 
 The former Setting Bible is now [Bellweather Basin: World Guide](Bellweather-Basin-World-Guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/edition/setting-companion/TOWS-Card-Game-Setting-Guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
 
+### Content retention check · 1 December 2026
+
+The [archived 93-page Setting Companion](../../games/tows-card/print-and-play/old-versions/TOWS-Setting-Companion.pdf) matches the first serial 0002 printing in Git (`f4fca80`) byte for byte. The comparison used that printing and the two guides published in `dfe0134`. Page numbers below are PDF pages. Some sections share a page.
+
+| Material in the archived Companion | Old pages | Where to find it now |
+|---|---|---|
+| Introduction, Channel 47, the stakes, the crew, four towns, one possible future, reference and detailed lore | 2–74 | World Guide, pp. 2–74. The Card Game Setting Guide also gives the premise and crew on pp. 2–7. |
+| The card game, scores, worked evenings and story-to-rules terminology | 75–84 | Card Game Setting Guide, pp. 8–20 |
+| Open setting questions and writer’s design notes | 85–88 | World Guide, pp. 75–78 |
+| Tone calibration, program endings, opening nights, desk factions and fixtures | 88–93 | Card Game Setting Guide, pp. 21–25 |
+| Credits | 93 | World Guide, p. 78, and Card Game Setting Guide, pp. 25–26 |
+
+The comparison matched the old build’s 24 tables in full, including their headers and all 212 data rows in order. All 12 lists, the standalone quotation and the 17 interior plate captions matched. A separate image comparison found all 18 original illustrations, including the cover, in the new pair. The card guide also includes four illustrations from the existing art library.
+
+Of the old build’s 303 prose paragraphs and 76 headings, 302 paragraphs and 75 headings matched after allowing for the parent book’s new name, quotation typography and heading markup. The remaining heading, “The card game,” and its introductory paragraph became the opening of the standalone card guide. The game chapter and game-specific appendix were also checked against the card guide alone.
+
+A separate check of all 3,663 extracted body-text lines in the old PDF found 18 differences. Six lines came from the rewritten opening paragraph, six from the renamed World Guide, and six from scenario headings printed with literal Markdown marks in the old edition. This count excludes the cover, contents listing and running folios.
+
+The source comparison also caught a shortened writer’s note before “Start here.” Its original wording about settings for any game and the value of knowing “a street, a name or an ordinary Tuesday” has been restored to the editable world manuscript. Both guides’ complete typesetting inputs matched their published versions after that restoration. The restored manuscript’s SHA-256 is `b7435cc5a193b4b843ccd34eff1fe0f506fcfc37a3c6142cd578d9332266c761`.
+
 ## Versions of serial 0001
 
 The versions up to 0001.20261128T1154Z led to the release. Any later row is an update made after it, still under serial 0001 until a new serial is cut.
