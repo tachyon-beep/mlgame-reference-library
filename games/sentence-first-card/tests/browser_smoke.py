@@ -1,0 +1,464 @@
+"""Play one match in isolated Chromium seats against a running test instance.
+
+Example: python tests/browser_smoke.py --origin http://127.0.0.1:8765 --chromium chromium
+Requires Python and a Chromium executable on a POSIX host. The test creates two
+random accounts on the specified server. Use a disposable test database.
+"""
+
+import argparse
+import contextlib
+import csv
+import io
+import json
+import os
+from pathlib import Path
+import secrets
+import select
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from zipfile import ZipFile, is_zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from webgame import engine, replay  # noqa: E402
+
+
+class Browser:
+    """Use Chromium's local debugging pipes. Cookies are isolated by context."""
+
+    def __init__(self, process, commands, replies):
+        self.process = process
+        self.commands = commands
+        self.replies = replies
+        self.buffer = bytearray()
+        self.sequence = 0
+        self.errors = []
+
+    def call(self, method, params=None, session=None):
+        self.sequence += 1
+        command = {"id": self.sequence, "method": method, "params": params or {}}
+        if session:
+            command["sessionId"] = session
+        self.commands.write(json.dumps(command).encode() + b"\0")
+        self.commands.flush()
+        deadline = time.monotonic() + 20
+        while True:
+            while b"\0" not in self.buffer:
+                timeout = max(0, deadline - time.monotonic())
+                if not timeout or not select.select([self.replies], [], [], timeout)[0]:
+                    raise TimeoutError(f"Chromium did not answer {method}")
+                data = os.read(self.replies, 65536)
+                if not data:
+                    raise RuntimeError(f"Chromium exited during {method}")
+                self.buffer.extend(data)
+            message, _, self.buffer = self.buffer.partition(b"\0")
+            reply = json.loads(message)
+            if reply.get("method") == "Runtime.exceptionThrown":
+                self.errors.append(reply["params"]["exceptionDetails"].get("text"))
+            if reply.get("id") == command["id"]:
+                if "error" in reply:
+                    raise RuntimeError(f"{method}: {reply['error']}")
+                return reply["result"]
+
+    def page(self, origin, downloads):
+        context = self.call("Target.createBrowserContext", {"disposeOnDetach": True})[
+            "browserContextId"
+        ]
+        self.call(
+            "Browser.setDownloadBehavior",
+            {
+                "behavior": "allow",
+                "browserContextId": context,
+                "downloadPath": str(downloads),
+            },
+        )
+        target = self.call(
+            "Target.createTarget", {"browserContextId": context, "url": "about:blank"}
+        )
+        session = self.call(
+            "Target.attachToTarget", {"targetId": target["targetId"], "flatten": True}
+        )["sessionId"]
+        tab = Tab(self, session, downloads)
+        tab.call("Runtime.enable")
+        tab.call("Page.enable")
+        tab.call("Page.navigate", {"url": origin})
+        tab.wait(
+            "document.readyState==='complete' && typeof table!=='undefined' && byId('cover-art').naturalWidth>0"
+        )
+        return tab
+
+
+@contextlib.contextmanager
+def launch(executable, profile, no_sandbox):
+    to_child, commands = os.pipe()
+    replies, from_child = os.pipe()
+
+    def prepare_pipes():
+        os.dup2(to_child, 3)
+        os.dup2(from_child, 4)
+        os.set_inheritable(3, True)
+        os.set_inheritable(4, True)
+
+    args = [
+        executable,
+        "--headless",
+        "--disable-gpu",
+        "--remote-debugging-pipe",
+        "--disable-background-timer-throttling",
+        "--disable-renderer-backgrounding",
+        "--user-data-dir=" + str(profile),
+    ]
+    if no_sandbox:
+        args.append("--no-sandbox")
+    with contextlib.ExitStack() as stack:
+        output = stack.enter_context(os.fdopen(commands, "wb"))
+        stack.callback(os.close, replies)
+        try:
+            process = subprocess.Popen(
+                args,
+                preexec_fn=prepare_pipes,
+                close_fds=False,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+            )
+        finally:
+            os.close(to_child)
+            os.close(from_child)
+        try:
+            yield Browser(process, output, replies)
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+
+class Tab:
+    def __init__(self, browser, session, downloads):
+        self.browser = browser
+        self.session = session
+        self.downloads = downloads
+
+    def call(self, method, params=None):
+        return self.browser.call(method, params, self.session)
+
+    def js(self, expression):
+        result = self.call(
+            "Runtime.evaluate",
+            {"expression": expression, "returnByValue": True, "awaitPromise": True},
+        )
+        if "exceptionDetails" in result:
+            raise AssertionError(result["exceptionDetails"]["text"])
+        return result["result"].get("value")
+
+    def wait(self, condition):
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            if self.js(f"Boolean({condition})"):
+                return
+            time.sleep(0.06)
+        raise TimeoutError(
+            f"UI did not reach {condition}. "
+            + str(self.js("byId('message')?.textContent"))
+        )
+
+    def credentials(self, username, password, register):
+        self.js(
+            "byId("
+            + json.dumps("show-register" if register else "show-login")
+            + ").click();"
+            + "byId('username').value="
+            + json.dumps(username)
+            + ";"
+            + "byId('password').value="
+            + json.dumps(password)
+            + ";byId('auth-submit').click()"
+        )
+        self.wait("!byId('room-forms').hidden")
+
+    def saved_table(self, match_id):
+        selector = (
+            "Array.from(byId('saved-seats').querySelectorAll('button')).find("
+            + "b=>b.textContent.includes("
+            + json.dumps(match_id)
+            + "))"
+        )
+        self.wait("!byId('lobby').hidden && " + selector)
+        self.js(selector + ".click()")
+
+    def reload_at(self, revision):
+        self.call("Page.reload")
+        self.wait(f"typeof table!=='undefined' && table.game?.revision==={revision}")
+
+    def choose(self, option, revision):
+        find = (
+            "Array.from(byId('decision').querySelectorAll('button[data-focus]')).find("
+            + "b=>b.dataset.focus==="
+            + json.dumps("choice-" + option)
+            + ")"
+        )
+        if self.js(f"Boolean({find})"):
+            self.js(find + ".click()")
+        elif self.js("Boolean(byId('pay-part-0'))") and option.startswith("pay:"):
+            self.js("""
+                for (let i=0; i<4; i++) {
+                  const field=byId('pay-part-'+i);
+                  if (field && !field.value) {
+                    field.value=field.options[1].value;
+                    field.dispatchEvent(new Event('change'));
+                  }
+                }
+                byId('decision').querySelector('button[type=submit]').click()
+            """)
+        else:
+            raise AssertionError(f"Legal decision {option} has no visible control")
+        self.wait(
+            f"table.game.revision>{revision} || (!table.busy && byId('message').textContent)"
+        )
+        if self.js("table.game.revision") <= revision:
+            raise AssertionError(self.js("byId('message').textContent"))
+
+    def download(self, scope):
+        self.js(
+            "byId('notebook-page').querySelector("
+            + json.dumps(f'a[download][href$="scope={scope}"]')
+            + ").click()"
+        )
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            for path in self.downloads.glob(f"*-{scope}.zip"):
+                if is_zipfile(path):
+                    return path
+            time.sleep(0.08)
+        raise TimeoutError(f"No completed {scope} archive")
+
+
+def action_for(game, options):
+    """Play both seats without Wake Up Early, and guarantee a joint hand trim in Chapter 1."""
+    phase, chapter = game["phase"], game["chapter"]
+    ids = [opt["id"] for opt in options]
+    if phase == "setup_figures":
+        return "done"
+    if phase == "commit":
+        if chapter > 1:
+            return "decline"
+        if "commit" in ids:
+            return "commit"
+        door = next((i for i in ids if i.startswith("door/")), None)
+        return door or next(
+            opt["id"] for opt in options if opt["label"].startswith("Bring")
+        )
+    if phase == "wandering":
+        by_label = {option["label"]: option["id"] for option in options}
+        if chapter == 1 and game["my_hand_size"] < 8 and "Draw one card" in by_label:
+            return by_label["Draw one card"]
+        return by_label["Pass"]
+    if phase == "visit_action":
+        return next((i for i in ids if i.startswith("try:")), ids[0])
+    if phase == "visit_gaps":
+        return "concede"
+    if phase == "hand_trim":
+        return (
+            "submit"
+            if "submit" in ids
+            else next(
+                opt["id"] for opt in options if opt["label"].startswith("Discard ")
+            )
+        )
+    if phase in ("visit_objection", "visit_retort"):
+        return next((i for i in ids if "pass" in i), ids[0])
+    return ids[0]
+
+
+def play(tabs, match_id):
+    phases = set()
+    rejoined = False
+    trim_reloaded = False
+    retort_reloaded = False
+    for decisions in range(451):
+        for tab in tabs.values():
+            tab.js("refresh()")
+        if tabs["alice"].js("table.game.status") == "finished":
+            break
+        for tab in tabs.values():
+            game = tab.js("""({
+              phase: table.game.state.phase, chapter: table.game.state.chapter,
+              my_hand_size: table.game.state.hand.length, options: table.game.choices,
+              revision: table.game.revision, selection: table.game.state.your_selection
+            })""")
+            options = [c for c in game["options"] if c["id"] != "wake_up"]
+            if not options:
+                continue
+            phase, revision = game["phase"], game["revision"]
+            phases.add(phase)
+            if phase == "visit_retort" and not retort_reloaded:
+                tab.reload_at(revision)
+                retort_reloaded = True
+            if (
+                phase == "hand_trim"
+                and not trim_reloaded
+                and (game.get("selection") or {}).get("discard")
+            ):
+                tab.reload_at(revision)
+                assert tab.js("table.game.state.your_selection") == game["selection"]
+                trim_reloaded = True
+            if phase == "wandering" and not rejoined:
+                tab.js("byId('leave').click()")
+                tab.saved_table(match_id)
+                tab.wait(f"table.game?.revision==={revision}")
+                rejoined = True
+            tab.choose(action_for(game, options), revision)
+            break
+        else:
+            raise AssertionError("An active table has no actor with a decision")
+    else:
+        raise AssertionError("Match exceeded the smoke test decision bound")
+    assert rejoined and trim_reloaded and retort_reloaded, (
+        rejoined,
+        trim_reloaded,
+        retort_reloaded,
+    )
+    return decisions, phases
+
+
+def verify_archives(archives):
+    expected = {audience: [] for audience in ("public", "alice", "wonderland")}
+
+    def observe(revision, state):
+        for audience, history in expected.items():
+            position = engine.project(state, None if audience == "public" else audience)
+            if not history or history[-1]["state"] != position:
+                # The engine mutates a reused state across commands.
+                history.append(
+                    json.loads(json.dumps({"revision": revision, "state": position}))
+                )
+
+    result = replay.verify(archives["alice"]["analysis"], observation=observe)
+    assert replay.verify(archives["wonderland"]["analysis"]) == result
+    for seat, exports in archives.items():
+        for scope in ("public", "seat"):
+            with ZipFile(exports[scope]) as archive:
+                assert "replay.json" not in archive.namelist()
+                audience = seat if scope == "seat" else "public"
+                history = [
+                    json.loads(line)
+                    for line in archive.read("observations.jsonl").splitlines()
+                ]
+                assert history == expected[audience], (
+                    f"{seat} / {scope} projection differs"
+                )
+                assert json.loads(archive.read("position.json")) == history[-1]["state"]
+                events = [
+                    json.loads(line)
+                    for line in archive.read("events.jsonl").splitlines()
+                ]
+                allowed = {"public", seat} if scope == "seat" else {"public"}
+                assert all(event["visibility"] in allowed for event in events)
+                assert {"chapters.csv", "income.csv", "attempts.csv"} <= set(
+                    archive.namelist()
+                )
+                if scope == "seat":
+                    mine = csv.DictReader(
+                        io.StringIO(archive.read("my-decisions.csv").decode())
+                    )
+                    assert all(row["role"] == seat for row in mine)
+                else:
+                    assert "my-decisions.csv" not in archive.namelist()
+                    assert all(
+                        "hand" not in row["state"]
+                        and "your_selection" not in row["state"]
+                        for row in history
+                    )
+    return result
+
+
+def smoke(browser, origin, directory):
+    tag = "smoke_" + secrets.token_hex(6)
+    password = secrets.token_urlsafe(24)
+    tabs = {}
+    for role in ("alice", "wonderland"):
+        downloads = directory / role
+        downloads.mkdir()
+        tabs[role] = browser.page(origin, downloads)
+        tabs[role].credentials(f"{tag}_{role}", password, True)
+    alice, wonderland = tabs["alice"], tabs["wonderland"]
+    alice.js(
+        "document.querySelector('#create-form .consent input').click();"
+        "document.querySelector('#create-form button[type=submit]').click()"
+    )
+    alice.wait("!byId('invitation').hidden")
+    wonderland.call("Page.navigate", {"url": alice.js("byId('invite-url').value")})
+    wonderland.wait(
+        "document.readyState==='complete' && !byId('join-form').hidden && byId('room-input').value"
+    )
+    wonderland.js(
+        "document.querySelector('#join-form .consent input').click();"
+        "document.querySelector('#join-form button[type=submit]').click()"
+    )
+    for seat, tab in tabs.items():
+        tab.wait("table.game?.status==='active'")
+        assert tab.js("table.game.seat") == seat
+    match_id = alice.js("table.game.id")
+    alice.call(
+        "Emulation.setDeviceMetricsOverride",
+        {"width": 320, "height": 730, "deviceScaleFactor": 1, "mobile": False},
+    )
+    assert alice.js("document.documentElement.scrollWidth<=innerWidth")
+    assert alice.js(
+        "document.documentElement.style.fontSize='200%';document.documentElement.scrollWidth<=innerWidth"
+    )
+    alice.js(
+        "document.documentElement.style.fontSize='100%';document.querySelector('[data-jump=hand]').click()"
+    )
+    assert alice.js("document.activeElement.id==='notebook-page'")
+    alice.call("Emulation.clearDeviceMetricsOverride")
+    decisions, phases = play(tabs, match_id)
+    archives = {}
+    for seat, tab in tabs.items():
+        tab.js("refresh(true)")
+        tab.wait("table.game.status==='finished'")
+        tab.js("document.querySelector('[data-tab=room]').click()")
+        archives[seat] = {
+            scope: tab.download(scope) for scope in ("public", "seat", "analysis")
+        }
+    result = verify_archives(archives)
+    alice.js("byId('sign-out').click()")
+    alice.wait("!byId('auth').hidden && !table.user")
+    alice.credentials(tag + "_alice", password, False)
+    alice.saved_table(match_id)
+    alice.wait("table.game?.status==='finished' && table.game.seat==='alice'")
+    assert not browser.errors, browser.errors
+    print(json.dumps({"decisions": decisions, "phases": sorted(phases), **result}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--origin", required=True, help="URL of a disposable Sentence First instance"
+    )
+    parser.add_argument(
+        "--chromium",
+        default=os.environ.get("CHROMIUM", "chromium"),
+        help="Chromium or headless-shell executable",
+    )
+    parser.add_argument(
+        "--no-sandbox",
+        action="store_true",
+        help="Pass Chromium's no-sandbox switch on a controlled test host",
+    )
+    args = parser.parse_args()
+    executable = shutil.which(args.chromium)
+    if not executable:
+        parser.error("Chromium was not found. Set --chromium or CHROMIUM.")
+    with tempfile.TemporaryDirectory(prefix="sentence-first-browser-") as temp:
+        directory = Path(temp)
+        with launch(executable, directory / "profile", args.no_sandbox) as browser:
+            smoke(browser, args.origin.rstrip("/"), directory)
+
+
+if __name__ == "__main__":
+    main()

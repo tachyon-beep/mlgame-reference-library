@@ -1,0 +1,54 @@
+# Sentence First playtest table
+
+Two people can play the base game from Down the Rabbit-Hole through the Trial and Prize-Giving. The referee uses Alice **0001.20261130T0444Z** and Docket **0001.20261128T1215Z**. It deals from the current pack, enforces seat-specific choices and handles the score. The paper rules and large-type reference are available from the table.
+
+## Start a table
+
+From the repository root, run the following with Python 3.11 or later. The server uses the standard library, including SQLite.
+
+```sh
+python3 -m webgame.server
+```
+
+Open [the local table](http://127.0.0.1:8765). On a trusted LAN, pass `--host` with the host’s private IPv4 address and open that same address on both devices. For an internet-facing study, put the service behind an HTTPS reverse proxy that preserves the original Host header and start it with `--secure-cookie`. The two PCs must be able to reach the same host.
+
+1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
+2. Use **Your choice** to play. Inspect a Door’s routes, occupants and marks before committing. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
+3. Either player can leave the page or sign out. Sign back in and select the table to resume the pending decision. **Wake Up Early** concedes the entire match to the opponent.
+4. Use **Room → Match exports** for public or personal records during play. After the ending, **Complete analysis** includes both seats’ hidden information. Use the Record tab to record a private prediction before committing or add a closing observation. Each note carries the revision at which it was submitted.
+
+## Storage and hosting
+
+The default database is `var/sentence-first.sqlite3`. Select another persistent local path with `--db`. One Python process serves the table. SQLite stores accounts, salted scrypt password hashes, hashed sessions, pseudonymous study codes, seat assignments, accepted commands, ordered effects and notes in relational tables. Each match has one JSON-encoded rules snapshot **inside SQLite** for fast resume. A command has a unique receipt and expected revision. One write transaction updates the receipt, effects, snapshot and match status together.
+
+The database uses WAL mode. Use a local disk and back up with SQLite’s online backup facility, or stop the service cleanly before copying the database. Retain the exact app checkout with each study cohort. Source hashes and rules pins travel with each match. Later rule changes require a new build pin and a compatible referee for ongoing tables. The database contains hidden play history and account credentials. Only seated participants can download the exports.
+
+Idle tabs poll for a revision and fetch a new seat view when play changes. A single host is the intended starting point for fewer than ten simultaneous users. In a loopback burst test, 100 signed-in clients polled 50 games, 50 rooms each committed a legal move concurrently, and all 100 clients read the updated revision. Repeat measurements on the intended host and network before expanding a cohort.
+
+## Read or verify an export
+
+| File | What it contains |
+|---|---|
+| `manifest.json` | Match ID, scope, exact game and referee versions, stock digest, result and revision. Full analysis includes opaque participant codes for repeat and seat-swapped play. |
+| `events.jsonl` | Ordered visible effects. Sequence, revision, Chapter, phase, kind, UTC receipt time and structured data link a choice to its effects. Chapter 0 is the prologue. |
+| `chapters.csv`, `attempts.csv`, `income.csv` | Chapter totals, the declaration/payment/check sequence, and each Door’s offered, paid, lost or deferred income in pre-departure age order. Timestamps include idle time. |
+| `position.json`, `observations.jsonl` | The final or current view. Public and personal archives also include ordered changes to that view. |
+| `my-decisions.csv`, `notes.jsonl` | A seat’s choices and optional notes. Full analysis includes both seats’ notes, with seat labels. |
+| `cooperation.csv` | Full analysis only. For each main-game stage Try, compare the lead and second’s paid, credited or ignored contributions. The fixed-allocation check holds the actual route and other sources constant. |
+| `decisions.csv`, `replay.json` | Full analysis only. Ordered actions, setup seed and per-revision state hashes allow an independent replay. |
+
+```sh
+python3 -m webgame.replay /path/to/Sentence-First-MATCH-analysis.zip
+python3 -m webgame.replay /path/to/Sentence-First-MATCH-analysis.zip --view alice
+python3 -m unittest discover -s tests
+```
+
+The verifier reruns the referee, checks every ordered effect and state hash, and compares the winner and scores. For a disposable browser test, use `python3 tests/browser_smoke.py --origin http://127.0.0.1:8765 --chromium /path/to/chromium` against a separate test database. It makes two accounts and downloads both seats’ exports.
+
+The second replay command prints Alice’s observation after every revision. Use `wonderland` or `public` to examine another perspective. Notes are optional self-report. A choice log by itself does not explain why a player avoided a Door.
+
+## Source and study status
+
+The checked-in catalogue carries 80 deck copies, the public profiles, 27 ordinary Doors, three Trials and three openers. `webgame/build_stock.py` regenerates it from the versioned paper pack using PyMuPDF in `alice/requirements.txt`. All 711 cut-sheet stage-route vectors were compared with the investigation’s independent table. Stock rules, prose and illustrations are credited in the [paper edition](../alice/CHANGES.md). The title illustration is John Tenniel’s public-domain *Alice and the Cards* engraving from the supplied Sentence First design system.
+
+The web referee is a playtest build. Scored automated games, browser sessions and replay checks establish implementation behaviour. Human teachability and balance remain open. The [TOWS comparison](TOWS-comparison.md) gives stock-level hypotheses and the observations that would justify testing one change.
