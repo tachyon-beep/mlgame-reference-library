@@ -11,6 +11,7 @@ import pymupdf
 
 from .build import LABELS, OUTPUT, ROOT, VERSION, load_reference
 from .reading_edits import READING_EDITS
+from .proof_candidate import VERSION as PROOF_VERSION, WANDERING
 
 
 def links(page, offset=0):
@@ -77,14 +78,18 @@ def verify(path, reference=None):
                     )
                 edited_pages.append(index + 1)
         expected_edits = set(READING_EDITS) | {34, 64}
-        if version in {"0001.20261130T1111Z", VERSION}:
+        if version == PROOF_VERSION:
+            expected_edits.update({7, 25})
+            if (WANDERING + "Both players lose unused Turns.") not in result[n + 6].get_text():
+                raise ValueError("Missing Wandering clarification on printed p. 7")
+        if version in {"0001.20261130T1111Z", VERSION, PROOF_VERSION}:
             from .terms_primary import TERMS as primary
             from .terms_reference import TERMS as reference_terms
 
             from .court_edits import EDITS
 
             sections = [primary, reference_terms]
-            if version == VERSION:
+            if version in {VERSION, PROOF_VERSION}:
                 sections.append(EDITS)
             expected_lines = {}
             for section in sections:
@@ -101,9 +106,9 @@ def verify(path, reference=None):
                         raise ValueError(
                             f"Missing revised wording on p. {printed}: {revised!r}"
                         )
-            if version == VERSION:
+            if version in {VERSION, PROOF_VERSION}:
                 for index, phrase in (
-                    (0, VERSION),
+                    (0, version),
                     (4, "at its new row"),
                     (6, "prize-giving-ledger.html"),
                     (6, "PLAYTEST-NOTES.md"),

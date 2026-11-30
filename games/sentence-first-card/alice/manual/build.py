@@ -33,7 +33,7 @@ def load_reference(path=None):
     return reference_book()
 
 
-def prepare(work, reference=None):
+def prepare(work, reference=None, *, manual_version=VERSION):
     check_file(
         DESIGN, "fa016ca68f31cd9d37e4a899a8a783da43d6905ade561b6ba0283a14c776fcf0"
     )
@@ -43,6 +43,7 @@ def prepare(work, reference=None):
         (HERE / f"{name}.html").read_text()
         for name in ("welcome", "opening", "night", "closing")
     )
+    content = content.replace("{{manual_version}}", manual_version)
     with ZipFile(DESIGN) as design:
         prefix = "Sentence First/"
         css = design.read(prefix + "tokens.css").decode()

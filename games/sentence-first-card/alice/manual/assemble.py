@@ -131,16 +131,19 @@ def merge(front_pdf, original_pdf, destination, manual_version):
         from alice.manual.lookup_edits import apply_lookup_edits
         from alice.manual.reading_edits import apply_reading_edits
 
-        apply_reading_edits(book, original_pdf, manual_version)
+        from alice.manual.proof_candidate import VERSION as proof_version, STOCK, apply_proof
+
+        reference_version = STOCK if manual_version == proof_version else manual_version
+        apply_reading_edits(book, original_pdf, reference_version)
         apply_lookup_edits(book)
-        if manual_version in {"0001.20261130T1111Z", "0001.20261130T1200Z"}:
+        if reference_version in {"0001.20261130T1111Z", STOCK}:
             from alice.build import edit_page
             from alice.manual.terms_primary import CAPTION_X
             from alice.manual.terms_primary import TERMS as primary
             from alice.manual.terms_reference import TERMS as reference
 
             sections = [primary, reference]
-            if manual_version == "0001.20261130T1200Z":
+            if reference_version == STOCK:
                 from alice.manual.court_edits import EDITS
 
                 sections.append(EDITS)
@@ -157,6 +160,8 @@ def merge(front_pdf, original_pdf, destination, manual_version):
                         None,
                         replace_ligatures=True,
                     )
+        if manual_version == proof_version:
+            apply_proof(book)
         front_tree = front.Root.StructTreeRoot
         original_tree = book.Root.StructTreeRoot
         _document_element(front_tree)
@@ -214,7 +219,7 @@ def merge(front_pdf, original_pdf, destination, manual_version):
             )
         )
         book.docinfo.Title = f"Sentence First | Player’s manual {manual_version}"
-        stamp = re.fullmatch(r"[0-9]+\.([0-9]{8})T([0-9]{4})Z", manual_version)
+        stamp = re.fullmatch(r"[0-9]+[.-]([0-9]{8})T([0-9]{4})Z", manual_version)
         if stamp:
             book.docinfo.ModDate = f"D:{stamp[1]}{stamp[2]}00Z"
         book.save(destination, min_version="1.7", deterministic_id=True)
