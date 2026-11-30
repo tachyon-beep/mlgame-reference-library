@@ -157,7 +157,7 @@ def archive(db, uid, mid, scope):
         notes = [
             dict(r)
             for r in db.execute(
-                "SELECT role,message,recorded,revision FROM notes WHERE match_id=? AND (?='analysis' OR (?='seat' AND role=?)) ORDER BY id",
+                "SELECT role,message,recorded,revision,question_id,context_revision FROM notes WHERE match_id=? AND (?='analysis' OR (?='seat' AND role=?)) ORDER BY id",
                 (mid, scope, scope, seat),
             )
         ]
@@ -181,6 +181,10 @@ def archive(db, uid, mid, scope):
     )
     if scope == "analysis":
         meta["participants"] = participant_codes
+        meta["playtest_answers"] = [
+            {key: note[key] for key in ("role", "question_id", "context_revision", "message")}
+            for note in notes if note["question_id"]
+        ]
     if game["open_placement"]:
         meta["open_placement"] = True
     if referee is not referees.legacy:

@@ -18,7 +18,7 @@ from threading import BoundedSemaphore, Lock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
-from . import referees, store
+from . import effects, referees, store
 from .catalog import (
     EDITION,
     EDITORIAL,
@@ -125,6 +125,10 @@ def published_catalog():
     return STOCK | {
         "cards": cards,
         "figures": FIGURES,
+        "peeve_triggers": {
+            name: effects.PEEVES[effects.name_key(name)] for name in STOCK["profiles"]
+            if effects.name_key(name) in effects.PEEVES
+        },
         "manual": MANUAL_EDITION,
         "guide_pages": 7 if EDITION in (EDITORIAL, BEATS) else 0,
         "visit_unit": VISIT_UNIT,
@@ -477,6 +481,8 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("revision"),
                         data.get("id"),
                         data.get("seat"),
+                        data.get("question_id"),
+                        data.get("context_revision"),
                     )
                     return self.json({"ok": True}, 201)
         raise store.Failure(404, "Endpoint unavailable.")

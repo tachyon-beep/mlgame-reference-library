@@ -181,3 +181,12 @@ textarea { width: 100%; }
   .door-inspector .route-table td:only-of-type { grid-column: 1 / -1; }
   .door-inspector .narrow-route-label { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
 }
+
+.peeve-warning, .action-list .peeve-warning { display: block; margin-block-start: .4rem; color: var(--claret); font-weight: 600; }
+.try-steps, .try-steps ul, .hall-order ol { padding-inline-start: 1.5rem; }
+.try-steps > li + li { margin-block-start: .5rem; }
+.reference-row td, .route-table .closed-route, .current-stage .closed-route { color: #595055; background: #f4f0ed; font-weight: 400; }
+.route-table .active-stage th, .current-stage .open-route { border-inline-start: .22rem solid var(--claret); padding-inline-start: .55rem; }
+.heart-active { color: var(--claret); font-weight: 700; margin-block: .4rem; }
+.hall-order { margin-block: 1rem; }
+.hall-order li { margin-block: .25rem; }

@@ -50,34 +50,54 @@ def initialize(path):
         if version == 0:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA.read_text() + "\nCOMMIT;")
             version = 1
-        for target in (2, 3, 4, 5):
+        for target in (2, 3, 4, 5, 6):
             if version == target - 1:
                 migration = SCHEMA.with_name(f"schema-v{target}.sql").read_text()
                 db.executescript("BEGIN IMMEDIATE;\n" + migration + "\nCOMMIT;")
                 version = target
-        if version != 5:
+        if version != 6:
             raise RuntimeError(f"Unsupported database schema {version}")
 
 
-def record_note(db, uid, mid, text, revision, request_id=None, expected_seat=None):
+def closing_prompt(visible_events, seat, revision):
+    # Each seat answers about a decision it could see. Prefer its own sleeved
+    # card, then a concession. A short or conceded match still has a question.
+    for event in reversed(visible_events):
+        data = event["data"]
+        if event["kind"] == "notion_voiced" and data.get("origin") == "sleeve" and data.get("seat") == seat:
+            return dict(id="sleeve-expectation", revision=event["revision"],
+                        question=f'When you voiced {data["name"]} from a sleeve, what did you expect it to do?')
+    for event in reversed(visible_events):
+        if event["kind"] == "let_it_pass":
+            return dict(id="unmet-requirement", revision=event["revision"],
+                        question="When Alice let a requirement pass, which requirement did you expect her to meet, and why?")
+    return dict(id="unclear-decision", revision=revision,
+                question="Which decision, if any, would you like the table to explain more clearly?")
+
+
+def record_note(db, uid, mid, text, revision, request_id=None, expected_seat=None,
+                question_id=None, context_revision=None):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise Failure(400, "A note must contain 1–4000 characters.")
     if revision is not None and type(revision) is not int:
         raise Failure(400, "Supply the revision at which the note was written.")
     if request_id is not None and not valid_request_id(request_id):
         raise Failure(400, "Invalid note ID.")
+    if (question_id is None) != (context_revision is None) or (
+        question_id is not None and (not isinstance(question_id, str) or type(context_revision) is not int)
+    ):
+        raise Failure(400, "Supply the closing question and its event revision together.")
     message = text.strip()
     with transaction(db):
         row = member(db, uid, mid, expected_seat)
         if request_id is not None:
             previous = db.execute(
-                "SELECT message, revision FROM notes WHERE match_id=? AND role=? AND request_id=?",
+                "SELECT message, revision, question_id, context_revision FROM notes WHERE match_id=? AND role=? AND request_id=?",
                 (mid, row["seat"], request_id),
             ).fetchone()
             if previous:
-                if previous["message"] != message or previous["revision"] != (
-                    row["revision"] if revision is None else revision
-                ):
+                expected = (message, row["revision"] if revision is None else revision, question_id, context_revision)
+                if tuple(previous) != expected:
                     raise Failure(
                         409, "This note ID belongs to a different observation."
                     )
@@ -92,9 +112,18 @@ def record_note(db, uid, mid, text, revision, request_id=None, expected_seat=Non
                 409,
                 "The table changed. Review the current position before saving this note.",
             )
+        if question_id is not None:
+            if row["status"] != "finished":
+                raise Failure(409, "This question opens when play finishes.")
+            prompt = closing_prompt(events(db, mid, row["seat"]), row["seat"], row["revision"])
+            if (question_id, context_revision) != (prompt["id"], prompt["revision"]):
+                raise Failure(409, "Reopen the ending to see your closing question.")
+            if db.execute("SELECT 1 FROM notes WHERE match_id=? AND role=? AND question_id=?",
+                          (mid, row["seat"], question_id)).fetchone():
+                raise Failure(409, "Your answer has already been saved.")
         db.execute(
-            "INSERT INTO notes(match_id,role,message,recorded,revision,request_id) VALUES(?,?,?,?,?,?)",
-            (mid, row["seat"], message, now(), row["revision"], request_id),
+            "INSERT INTO notes(match_id,role,message,recorded,revision,request_id,question_id,context_revision) VALUES(?,?,?,?,?,?,?,?)",
+            (mid, row["seat"], message, now(), row["revision"], request_id, question_id, context_revision),
         )
 
 
@@ -339,7 +368,7 @@ def view(db, uid, mid):
             "my_notes": [
                 dict(note)
                 for note in db.execute(
-                    "SELECT revision,message,recorded FROM notes WHERE match_id=? AND role=? ORDER BY id",
+                    "SELECT revision,message,recorded,question_id,context_revision FROM notes WHERE match_id=? AND role=? ORDER BY id",
                     (mid, seat),
                 )
             ],
@@ -356,10 +385,13 @@ def view(db, uid, mid):
                 "events": [],
             }
         s = json.loads(row["snapshot"])
+        visible = events(db, mid, seat)
+        if row["status"] == "finished":
+            result["closing_prompt"] = closing_prompt(visible, seat, row["revision"])
         return result | {
             "state": referee.project(s, seat),
             "choices": referee.options(s, seat),
-            "events": events(db, mid, seat),
+            "events": visible,
         }
 
 

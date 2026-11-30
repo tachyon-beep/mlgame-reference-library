@@ -449,6 +449,42 @@ def check_route_cues(tab):
         assert all(not row["seals"] for row in rows if not row["active"])
 
 
+def check_peeves_and_receipt(tab):
+    from tests.test_attempts import NERVE, fixture
+    from webgame import attempts, engine
+    from webgame.common import spawn_piece
+
+    state = fixture("D04", stage=2)
+    uid = spawn_piece(state, "The Mouse", "personage", "wonderland", "D04", known=False, temper=2)
+    route = attempts._id("try", "A", NERVE)
+    payment = attempts._id("pay", "Nerve", "", "", "", "", "")
+
+    def warnings(seat, option):
+        view = engine.project(state, seat)
+        return tab.js(f"peeveWarnings({json.dumps(view)}, {{id:{json.dumps(option)}}})")
+
+    for seat in ("wonderland", "alice"):
+        assert warnings(seat, route) == []
+        assert warnings(seat, payment) == []
+        state["pieces"][uid]["known"] = True
+        assert "if Alice speaks up" in warnings(seat, route)[0]
+        assert "tantrum" in warnings(seat, payment)[0]
+        assert warnings(seat, attempts._id("pay", "", "", "", "retort", "Nerve", "")) == []
+        state["pieces"][uid]["peeve"] = True
+        assert warnings(seat, payment) == []
+        state["pieces"][uid].update(known=False, peeve=False)
+    state["pieces"][uid]["known"] = True
+    events = []
+    for revision, action in enumerate((route, "pass_objection", "pass_retort", payment), 1):
+        for ev in engine.advance(state, state["actor"], action):
+            events.append(dict(ev, seq=len(events)+1, revision=revision))
+    game = dict(revision=revision, events=events, state=engine.project(state, "alice"))
+    receipt = tab.js(f"tryReceipt({json.dumps(game)},true).textContent")
+    assert tab.js(f"tryReceipt({json.dumps(game)},true).querySelector('li ul li ul li').textContent").startswith("The Mouse throws a tantrum")
+    assert "from row II to I" in receipt and "Nerve 2" in receipt
+    assert receipt.index("locks in her contributions") < receipt.index("takes offence") < receipt.index("throws a tantrum")
+
+
 def check_declared_targets(tab):
     from unittest.mock import patch
     from tests.test_attempts import SMALL, fixture
@@ -540,6 +576,11 @@ def play(tabs, match_id):
                 and sum(o["id"].startswith("door/") for o in options) >= 5
             ):
                 check_door_inspection(tab, revision)
+                count = tab.js("table.game.state.hall.length")
+                assert tab.js("document.querySelectorAll('.hall-order > ol > li').length") == min(2,count)
+                if count > 2:
+                    assert tab.js("document.querySelector('.hall-order details ol').start") == 3
+                    assert not tab.js("document.querySelector('.hall-order details').open")
                 inspected = True
             if phase == "visit_retort" and not retort_reloaded:
                 tab.reload_at(revision)
@@ -654,7 +695,10 @@ def verify_archives(archives, prediction_revision, closing_answer):
             assert [(n["role"], n["revision"], n["message"]) for n in notes] == [
                 ("alice", prediction_revision, "Smoke test prediction"),
                 ("wonderland", result["revisions"], closing_answer),
+                ("alice", result["revisions"], "I expected the first route to stay open."),
             ]
+            [answer] = json.loads(archive.read("manifest.json"))["playtest_answers"]
+            assert answer["question_id"] == notes[-1]["question_id"] and answer["context_revision"] == notes[-1]["context_revision"]
         for scope in ("public", "seat"):
             with ZipFile(exports[scope]) as archive:
                 assert "replay.json" not in archive.namelist()
@@ -709,6 +753,7 @@ def smoke(browser, origin, directory, *, open_placement=False):
     alice, wonderland = tabs["alice"], tabs["wonderland"]
     check_recording_consent(alice, "create-form")
     check_route_cues(alice)
+    check_peeves_and_receipt(alice)
     check_declared_targets(alice)
     for card in ("c07-1", "c07-2"):
         rendered = alice.js("handCard(" + json.dumps(card) + ").textContent")
@@ -796,6 +841,12 @@ def smoke(browser, origin, directory, *, open_placement=False):
       return answer;
     })()""")
     wonderland.wait("!table.notes.closing && table.game.my_notes?.length===1")
+    alice.js("refresh(true)")
+    alice.wait("!!byId('feedback-answer')")
+    alice.js("""const field=byId('feedback-answer');field.focus();
+      field.value='I expected the first route to stay open.';field.dispatchEvent(new Event('input'));
+      field.form.requestSubmit()""")
+    alice.wait("!byId('feedback-answer') && table.game.my_notes.some(n=>n.question_id)")
     archives = {}
     for seat, tab in tabs.items():
         tab.js("refresh(true)")

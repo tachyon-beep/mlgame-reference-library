@@ -171,6 +171,40 @@ class StoreTest(unittest.TestCase):
             with self.assertRaises(store.Failure):
                 export.archive(self.db, 1, self.mid, scope)
 
+    def test_context_question_and_export_survive_retry_and_reopen(self):
+        answer = ("The route changed.", 2, "answer-0001", "alice", "unclear-decision", 2)
+        with self.assertRaises(store.Failure):
+            store.record_note(self.db, 1, self.mid, "Too early", 1, "active-0001", "alice", "unclear-decision", 1)
+        store.submit(self.db, 1, self.mid, "ending-0001", 1, "wake_up")
+        prompt = store.view(self.db, 1, self.mid)["closing_prompt"]
+        self.assertEqual((prompt["id"], prompt["revision"]), ("unclear-decision", 2))
+        with self.assertRaises(store.Failure):
+            store.record_note(self.db, 1, self.mid, *answer[:-1], 1)
+        store.record_note(self.db, 1, self.mid, *answer)
+        with contextlib.closing(store.connect(self.path)) as resumed:
+            store.record_note(resumed, 1, self.mid, *answer)
+            with self.assertRaises(store.Failure):
+                store.record_note(resumed, 1, self.mid, *answer[:2], "second-id", *answer[3:])
+            self.assertEqual(store.view(resumed, 2, self.mid)["my_notes"], [])
+            with ZipFile(io.BytesIO(export.archive(resumed, 2, self.mid, "analysis"))) as archive:
+                [response] = json.loads(archive.read("manifest.json"))["playtest_answers"]
+                self.assertEqual(response, dict(role="alice", question_id="unclear-decision", context_revision=2, message=answer[0]))
+                self.assertEqual(json.loads(archive.read("notes.jsonl"))["question_id"], prompt["id"])
+            with ZipFile(io.BytesIO(export.archive(resumed, 2, self.mid, "public"))) as archive:
+                self.assertNotIn("playtest_answers", json.loads(archive.read("manifest.json")))
+
+    def test_end_prompt_refers_to_own_sleeve_or_latest_concession(self):
+        events = [
+            dict(kind="notion_voiced", revision=3, data=dict(seat="alice", name="A Little Courage", origin="sleeve")),
+            dict(kind="let_it_pass", revision=5, data={}),
+            dict(kind="notion_voiced", revision=6, data=dict(seat="wonderland", name="Overruled!", origin="hand")),
+        ]
+        alice = store.closing_prompt(events, "alice", 9)
+        self.assertEqual((alice["id"], alice["revision"]), ("sleeve-expectation", 3))
+        self.assertIn("A Little Courage", alice["question"])
+        world = store.closing_prompt(events, "wonderland", 9)
+        self.assertEqual((world["id"], world["revision"]), ("unmet-requirement", 5))
+
     def test_interrupted_note_acknowledgement_and_seat_privacy(self):
         with self.assertRaises(store.Failure) as wrong_seat:
             store.submit(self.db, 2, self.mid, "old-window", 1, "wake_up", "alice")
