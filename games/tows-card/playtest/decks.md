@@ -49,7 +49,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
 | W08 | Say It on the Air | 1 | 2 | Stage. Add Voice 1. |
 | W09 | Needed in the Booth | 1 | 2 | Stage. Name and Call Away a matching nonleader with effort or an unused matching carried item. |
-| W10 | Dead Carrier | 2 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step talk over every Signal contribution. Rerun: after it resolves, turn it sideways face up at its program as a prepared Plan; it can't be Reclaimed and is discarded when it next resolves or its program departs. |
+| W10 | Dead Carrier | 2 | 2 | Broadcast. Any attempt requiring Signal. At the transmission step talk over every Signal contribution. Rerun: After this Plan first resolves, discard it if you already have three other prepared Plans, including unbound ones. Otherwise return it face up and sideways at its program as a prepared Plan. It can't be Reclaimed. Discard it when it next resolves or its program departs. |
 | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |
 | W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Cut Off after allocation. |
 | W13 | The Outside-Broadcast Cart | 2 | 2 | Stage. Add Hands 1, or Hands 2 if invoked from preparation. |
