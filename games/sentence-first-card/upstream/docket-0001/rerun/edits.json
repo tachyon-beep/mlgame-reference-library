@@ -1,0 +1,7 @@
+[
+  {
+    "rule": "PK-07, p. 21",
+    "before": "After the Plan resolves, return it face up and turned sideways to its location as a prepared Plan with known identity.",
+    "after": "After the Plan first resolves, count its owner's other prepared Plans, including unbound ones (PP-05). If there are already three, discard the resolving Plan. Otherwise return it face up and turned sideways to its location as a prepared Plan with known identity."
+  }
+]
