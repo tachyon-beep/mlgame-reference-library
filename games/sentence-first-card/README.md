@@ -4,6 +4,8 @@ The **frozen control** is the [Alice 0001.20261130T0444Z playtest pack](releases
 
 The [0001.20261130T0820Z stock experiment](releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip) uses the same Docket. It substitutes one Objection and one trimming, and adds a Sentence reward to D09. The [experiment record](alice/experiments/evidence.md) identifies the rulings, isolated tests and combined replays. The [two-player instructions](webgame/README.md) cover running both editions side by side.
 
+The [illustrated player’s manual 0001.20261130T1036Z](releases/Sentence-First-Manual-0001.20261130T1036Z.pdf) opens with a seven-page first game for the 0820Z candidate. Its Roman-numbered guide leads into the full rulebook, table record and printable cards at their original page labels 1–94. The first leaf lists the components needed for the opener. [Editable sources and rebuild instructions](alice/manual/README.md)
+
 The [original Alice pack](baseline/alice/Sentence-First-Playtest-Pack.zip) and issued Docket are preserved in commit `9b9bf1f`. Their [digests](baseline/SHA256SUMS) identify the exact inputs. The [conformance record](alice/conformance.md) gives rule references and positions that distinguish the competing readings. The [implementation plan](Sentence-First-Remediation-and-Implementation-Plan.md) covers the remaining paper acceptance, deterministic referee, multiplayer client, study and gold decision. The [two-player web table](webgame/README.md) supports complete games, saved seats and analysis exports on this rules pair. Run `python3 -m webgame.server` from the repository root.
 
 ## Rebuild and verify Alice

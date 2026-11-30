@@ -59,7 +59,7 @@ def font_map(font):
     return mapping
 
 
-def edit_page(page, changes, version, edition_font):
+def edit_page(page, changes, version, edition_font, *, replace_ligatures=False):
     """Replace named complete text runs at their original baselines, inside their tags."""
     page_fonts = page.Resources.Font
     if any("font" in edit for edit in changes):
@@ -100,14 +100,37 @@ def edit_page(page, changes, version, edition_font):
                 new = edit["now"].format(alice=version)
                 encoded = b"".join(encode[char].to_bytes(2) for char in new)
                 prefix = []
-                for operands, command in ops[start:draws[0]]:
+                line_ops = ops[start:index]
+                if replace_ligatures:
+                    # Chromium wraps individual ligature glyphs in /ActualText.
+                    # New lines spell out those letters with individual glyphs.
+                    # Retain structural tags, and reject unfamiliar inline markup.
+                    filtered = []
+                    in_ligature = False
+                    for operands, command in line_ops:
+                        if str(command) == "BDC":
+                            require(not in_ligature and str(operands[0]) == "/Span"
+                                    and isinstance(operands[1], pdf.Dictionary)
+                                    and set(operands[1].keys()) == {"/ActualText"}
+                                    and str(operands[1].ActualText) in ("ff", "fi", "fl", "ffi", "ffl"),
+                                    f"Unexpected inline tag in {old}")
+                            in_ligature = True
+                        elif str(command) == "EMC":
+                            require(in_ligature, f"Unmatched inline tag in {old}")
+                            in_ligature = False
+                        else:
+                            filtered.append((operands, command))
+                    require(not in_ligature, f"Unclosed inline tag in {old}")
+                    line_ops = filtered
+                first_draw = next(i for i, (_, cmd) in enumerate(line_ops) if str(cmd) in ("Tj", "TJ"))
+                for operands, command in line_ops[:first_draw]:
                     if str(command) == "Tf":
                         operands = [pdf.Name(target), operands[1]]
                     elif str(command) == "Tm" and "x" in edit:
                         operands = [*operands[:4], edit["x"], operands[5]]
                     prefix.append((operands, command))
                 movable = {"Tj", "TJ", "Td"}
-                require(all(str(cmd) in movable for _, cmd in ops[draws[0]:index]),
+                require(all(str(cmd) in movable for _, cmd in line_ops[first_draw:]),
                         f"Complex text run requires manual review: {old}")
                 prefix.append(([pdf.String(encoded)], pdf.Operator("Tj")))
                 replacements.append((start, index, prefix))
