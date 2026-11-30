@@ -6,7 +6,7 @@
 //    that breaks a rule unless the player overrides it; overrides are marked in the log;
 //  - runs the structured steps of a cycle: Dawn, Day actions, Dusk, the Night attempt sequence and Aftermath.
 // Card effects written as free text stay manual: players enter what an intervention or Reply does.
-import { SEATS, STAGES, ROOM_LIMITS, zone, place, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo, setupGame } from "./game.mjs";
+import { SEATS, STAGES, ROOM_LIMITS, zone, place, releasePreparedPlan, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo, setupGame } from "./game.mjs";
 
 export class RuleError extends Error {
   constructor(violations) { super(violations.join(" ")); this.violations = violations; }
@@ -858,9 +858,15 @@ function resolveDeadCarrier(s, data, n) {
     place(s, card.pid, `discard:${card.owner}`);
     return;
   }
-  if (iv.handPrice != null || card.counters.marker == null) {
+  let handPrice = iv.handPrice;
+  // RC2 saved the origin and adjusted price in desc. A reclaimed Plan still has its old marker.
+  if (handPrice == null) {
+    const legacyHand = / from hand \(Costly 1\)(?: \(price ([^,]+), printed [^)]+\))?$/.exec(iv.desc);
+    if (legacyHand) handPrice = legacyHand[1] === undefined ? data.deckCards.W10.cost + 1 : Number(legacyHand[1]);
+  }
+  if (handPrice != null || card.counters.marker == null) {
     card.counters.marker = s.meta.nextMarker++;
-    card.counters.paid = iv.handPrice ?? (data.deckCards.W10.cost + 1);
+    card.counters.paid = handPrice ?? (data.deckCards.W10.cost + 1);
   }
   card.rerun = true;
   card.faceUp = true;
@@ -1249,7 +1255,7 @@ export function departProgramme(s, data, p, outcome) {
     if (!q) continue;
     if (slot === "visitors") { place(s, pid, q.kind === "friend" ? "home:friends" : q.kind === "helper" ? "home:helpers" : "home:tools"); continue; }
     if (slot === "plans") {
-      place(s, pid, q.rerun ? `discard:${q.owner}` : `unbound:${q.owner}`);
+      releasePreparedPlan(s, q);
       continue;
     }
     if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }

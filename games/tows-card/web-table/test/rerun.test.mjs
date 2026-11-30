@@ -8,7 +8,7 @@ import { departProgramme } from "../server/rules.mjs";
 const data = JSON.parse(readFileSync(new URL("../public/data/cards.json", import.meta.url)));
 const act = (s, seat, type, args = {}) => apply(s, data, seat, { type, ...args });
 
-function position(otherCount = 0, prepared = false) {
+function position(otherCount = 0, prepared = false, reclaim = false) {
   const s = newState("w10");
   setupGame(s, data);
   const pieces = Object.values(s.pieces);
@@ -29,6 +29,10 @@ function position(otherCount = 0, prepared = false) {
   }
   if (prepared) {
     act(s, "world", "dayAct", { act: "prepare", pid: target.pid, card });
+    if (reclaim) {
+      act(s, "crew", "dayAct", { act: "supplies" });
+      act(s, "world", "dayAct", { act: "reclaim", card });
+    }
     act(s, "crew", "dayPass");
     act(s, "world", "dayPass");
   } else {
@@ -144,3 +148,92 @@ test("resuming an older check with W10 still invoked resolves it exactly once", 
   tryCarrier({ ...f, s: saved });
   assert.equal(card.zone, "discard:world");
 });
+
+test("W29 moves a returned W10 face down, known and still ineligible for Reclaim", () => {
+  const f = position();
+  const { s, card } = f;
+  tryCarrier(f);
+  act(s, "crew", "nightResolve");
+  const { marker, paid } = s.pieces[card].counters;
+  act(s, "crew", "nightWithdraw", { friend: f.leader });
+  act(s, "world", "aftermath");
+  act(s, "world", "dawnAdvance");
+  while (s.zones.board.length < 5) act(s, "world", "dawnRefill", { pid: s.zones.queue[0] });
+  act(s, "world", "dawnArrivals");
+  act(s, "crew", "dawnUpkeep");
+  const van = Object.values(s.pieces).find(p => p.ref === "W29");
+  place(s, van.pid, "hand:world");
+  act(s, "crew", "dayPass");
+  act(s, "world", "dayAct", { act: "dayPlan", card: van.pid });
+  act(s, "crew", "dayPass");
+  act(s, "world", "reveal", { pid: card });
+  const destination = s.zones.board.find(pid => pid !== f.target);
+  for (const to of ["unbound:world", `p:${destination}:plans`]) {
+    act(s, "world", "move", { pid: card, to, faceUp: false });
+    for (const viewer of ["crew", "world", "spectator"]) {
+      const visible = viewFor(s, viewer, data).pieces[card];
+      assert.equal(visible.rerun, true);
+      assert.equal(visible.ref, "W10");
+      assert.equal(visible.faceUp, false);
+      assert.equal(visible.revealed, true);
+      assert.equal(visible.counters.marker, marker);
+      assert.equal(visible.counters.paid, paid);
+    }
+    assert.throws(() => act(s, "world", "dayAct", { act: "reclaim", card }), /cannot be Reclaimed/);
+    assert.throws(() => act(s, "world", "move", { pid: card, to: "hand:world" }), /cannot be Reclaimed/);
+  }
+  departProgramme(s, data, s.pieces[f.target], "Bumped");
+  assert.equal(s.pieces[card].zone, `p:${destination}:plans`);
+  departProgramme(s, data, s.pieces[destination], "Bumped");
+  assert.equal(s.pieces[card].zone, "discard:world");
+  assert.equal(s.pieces[card].faceUp, true);
+});
+
+test("free-table Depart discards a sideways W10 and unbinds an unused prepaid copy", () => {
+  const f = position();
+  const { s, card, plans } = f;
+  tryCarrier(f);
+  act(s, "crew", "nightResolve");
+  act(s, "world", "setRules", { mode: "free" });
+  const unused = Object.values(s.pieces).find(p => p.pid !== card && p.ref === "W10");
+  place(s, unused.pid, plans);
+  unused.faceUp = false;
+  unused.counters = { marker: s.meta.nextMarker++, paid: 2 };
+  const original = { ...unused.counters };
+  const { summary } = act(s, "world", "depart", { pid: f.target, outcome: "Bumped" });
+  assert.equal(s.pieces[card].zone, "discard:world");
+  assert.equal(s.pieces[card].faceUp, true);
+  assert.ok(!s.pieces[card].rerun);
+  assert.equal(unused.zone, "unbound:world");
+  assert.deepEqual(unused.counters, original);
+  assert.equal(viewFor(s, "crew", data).pieces[unused.pid].hidden, true);
+  assert.match(summary, /Dead Carrier \(W10\) discarded/);
+  assert.match(summary, /a world card unbound/);
+});
+
+for (const [origin, price, expected] of [
+  ["reclaimed", undefined, 3], ["reclaimed", 1, 1], ["reclaimed", 0, 0], ["prepared", undefined, 2],
+]) {
+  test(`RC2 resume preserves payment for ${origin} W10 at ${price ?? "printed price"}`, () => {
+    const f = position(0, true, origin === "reclaimed");
+    const { s, card, leader } = f;
+    const oldMarker = s.pieces[card].counters.marker;
+    const nextMarker = s.meta.nextMarker;
+    const supplies = s.players.world.supplies;
+    act(s, "crew", "nightChallenge", { route: "B", leader });
+    act(s, "world", "nightIntervene", { source: card, price });
+    act(s, "crew", "nightNoReply");
+    const saved = JSON.parse(JSON.stringify(s));
+    // RC2 stored the intervention description, including any adjusted price.
+    delete saved.night.attempt.intervention.handPrice;
+    act(saved, "crew", "nightAllocate", { contrib: [{ source: leader, cap: "Signal" }] });
+    act(saved, "crew", "nightResolve");
+    const returned = saved.pieces[card];
+    assert.equal(returned.zone, f.plans);
+    assert.equal(returned.rerun, true);
+    assert.equal(returned.counters.paid, expected);
+    assert.equal(returned.counters.marker, origin === "prepared" ? oldMarker : nextMarker);
+    assert.equal(saved.meta.nextMarker, origin === "prepared" ? nextMarker : nextMarker + 1);
+    assert.equal(saved.players.world.supplies, origin === "prepared" ? supplies : supplies - expected);
+  });
+}

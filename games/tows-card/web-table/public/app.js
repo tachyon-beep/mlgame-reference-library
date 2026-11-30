@@ -427,7 +427,7 @@
     const caps = p.kind === "friend" ? `<span class="caps">${capChips(info(p)?.caps)}</span>` : p.kind === "helper" && !p.hidden && info(p)?.owner === "crew" ? `<span class="caps">${capChips(p.cap || info(p)?.helperText) || esc(p.cap || info(p)?.helperText)}</span>` : "";
     const plain = p.hidden ? "" : pieceText(p);
     const costTag = !p.hidden && p.kind === "card" ? `<span class="k">${p.ref} · ${info(p)?.cost}S</span>` : `<span class="k">${p.hidden ? "?" : p.ref || ""}</span>`;
-    return `<div class="${cls}" data-pid="${pid}" draggable="true" title="${esc(nameOf(p))}${!p.hidden && !p.faceUp ? " (face down: only you see this)" : ""}${plain && !txt ? "\n" + esc(plain) : ""}">${costTag}${esc(nameOf(p))}${(p.hidden || !p.faceUp) && !/^(hand|unbound|deck):/.test(p.zone) ? ' <span class="state-word">face down</span>' : ""}${p.revealed ? ' <span class="state-word">known</span>' : ""}${caps}<span class="badges">${badges.join("")}</span>${txt}${freshTag(pid)}</div>`;
+    return `<div class="${cls}" data-pid="${pid}" draggable="true" title="${esc(nameOf(p))}${!p.hidden && !p.faceUp && !p.revealed ? " (face down: only you see this)" : ""}${plain && !txt ? "\n" + esc(plain) : ""}">${costTag}${esc(nameOf(p))}${(p.hidden || !p.faceUp) && !/^(hand|unbound|deck):/.test(p.zone) ? ' <span class="state-word">face down</span>' : ""}${p.revealed ? ' <span class="state-word">known</span>' : ""}${caps}<span class="badges">${badges.join("")}</span>${txt}${freshTag(pid)}</div>`;
   }
   function homeSection() {
     return `<section class="section"><h2>Crew home</h2><div class="row">
@@ -515,7 +515,7 @@
         const figs = ["power", "support"].flatMap((sl) => zoneArr(`p:${prog}:${sl}`)).map(P).filter((q) => q && q.kind !== "helper");
         h += `<div class="ctl"><span class="lab">Attached to</span><select data-act="host" data-pid="${p.pid}" aria-label="Attached to"><option value="">(not set)</option>${figs.map((q) => `<option value="${q.pid}" ${p.host === q.pid ? "selected" : ""}>${esc(nameOf(q))}</option>`).join("")}</select></div>`;
       }
-      h += `<div class="ctl">${p.hidden ? "" : `<button class="small" data-act="flip" data-pid="${p.pid}">Turn face ${p.faceUp ? "down" : "up"}</button>`}${!p.faceUp && !p.hidden ? `<button class="small" data-act="reveal" data-pid="${p.pid}">${p.revealed ? "Hide identity again" : "Reveal identity (stays face down)"}</button>` : ""}${p.kind !== "card" && p.kind !== "friend" ? `<button class="small" data-act="remove" data-pid="${p.pid}">Remove token</button>` : ""}</div>`;
+      h += `<div class="ctl">${p.hidden ? "" : `<button class="small" data-act="flip" data-pid="${p.pid}">Turn face ${p.faceUp ? "down" : "up"}</button>`}${!p.faceUp && !p.hidden && !p.rerun ? `<button class="small" data-act="reveal" data-pid="${p.pid}">${p.revealed ? "Hide identity again" : "Reveal identity (stays face down)"}</button>` : ""}${p.kind !== "card" && p.kind !== "friend" ? `<button class="small" data-act="remove" data-pid="${p.pid}">Remove token</button>` : ""}</div>`;
       if (p.kind === "card") h += `<div class="ctl"><button class="small" data-act="quick" data-pid="${p.pid}" data-to="discard:${p.owner}">Discard</button><button class="small" data-act="quick" data-pid="${p.pid}" data-to="table:${p.owner}">Play face up</button><button class="small" data-act="quick" data-pid="${p.pid}" data-to="hand:${p.owner}">To hand</button></div>`;
     }
     h += `<div class="ctl"><span class="lab">Move to</span><select id="moveto" style="flex:1">${moveOptions(p)}</select><button class="small" data-act="moveto" data-pid="${p.pid}">Go</button></div>`;
@@ -1198,7 +1198,7 @@
     else if (p.kind === "programme") { const row = i.positions[p.counters.dial]; body = `<div class="pk-type">${i.size} · ${esc(deskLine(i))} · at ${row.pos}</div>${STAGES.map((st) => `<div class="pk-stage"><b>${st}</b>${routeHtml(p, i, row, st)}</div>`).join("")}<div class="pk-lore">${esc(i.story)}</div>`; }
     else if (p.kind === "friend") body = `<div class="pk-text">${capChips(i.caps)}</div><div class="pk-lore">${esc(i.text)}</div>`;
     else body = `${i.faction ? `<div class="pk-type">${esc(deskLine(i))}</div>` : ""}<div class="pk-text">${richText(pieceText(p))}</div>`;
-    return `<div class="pk-band ${owner}"><span class="mono">${esc(p.ref || "")}</span> ${esc(nameOf(p))}</div><div class="pk-body">${body}${!p.faceUp && p.kind !== "programme" && p.kind !== "friend" ? '<div class="state-word">face down: only its owner sees this</div>' : ""}</div>`;
+    return `<div class="pk-band ${owner}"><span class="mono">${esc(p.ref || "")}</span> ${esc(nameOf(p))}</div><div class="pk-body">${body}${!p.faceUp && p.kind !== "programme" && p.kind !== "friend" ? `<div class="state-word">face down: ${p.revealed ? "identity known to both" : "only its owner sees this"}</div>` : ""}</div>`;
   }
   let peekFor = null;
   document.addEventListener("mouseover", (e) => {

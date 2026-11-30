@@ -42,11 +42,25 @@ function detach(s, pid) {
 }
 export function place(s, pid, to, index) {
   detach(s, pid);
-  if (s.pieces[pid].host && !(to === "standby" || programmeOf(to)?.slot === "attach")) s.pieces[pid].host = null;
+  const p = s.pieces[pid];
+  if (p.host && !(to === "standby" || programmeOf(to)?.slot === "attach")) p.host = null;
   const arr = zone(s, to);
   if (index == null || index < 0 || index > arr.length) arr.push(pid); else arr.splice(index, 0, pid);
-  s.pieces[pid].zone = to;
-  if (s.pieces[pid].rerun && !/:plans$/.test(to) && to !== "table:world") delete s.pieces[pid].rerun;
+  p.zone = to;
+  // A prepared Rerun can pass through unbound during W29 or the table during invocation.
+  if (p.rerun) {
+    if (/:plans$/.test(to) || to === `unbound:${p.owner}`) p.revealed = true;
+    else if (to !== `table:${p.owner}`) delete p.rerun;
+  }
+}
+export function releasePreparedPlan(s, plan) {
+  if (plan.rerun) {
+    plan.faceUp = true;
+    place(s, plan.pid, `discard:${plan.owner}`);
+    return "discarded";
+  }
+  place(s, plan.pid, `unbound:${plan.owner}`);
+  return "unbound";
 }
 export function create(s, piece, to, index) {
   const pid = pidGen();
@@ -290,11 +304,11 @@ function applyInner(s, data, seat, a) {
       return { summary: `moved ${name(p)} from ${fromL} to ${toL}${p.faceUp ? "" : " face down"}`, pub: `moved ${pubPiece} from ${fromL} to ${toL}${p.faceUp ? "" : " face down"}` };
     }
     case "flip": {
-      const p = P(a.pid); p.faceUp = !p.faceUp; if (p.faceUp) p.revealed = false;
+      const p = P(a.pid); p.faceUp = !p.faceUp; if (p.faceUp && !p.rerun) p.revealed = false;
       return { summary: `turned ${name(p)} face ${p.faceUp ? "up" : "down"}`, pub: `turned ${p.faceUp ? name(p) : pubName(p)} face ${p.faceUp ? "up" : "down"}` };
     }
     case "reveal": {
-      const p = P(a.pid); p.revealed = !p.revealed;
+      const p = P(a.pid); p.revealed = p.rerun || !p.revealed;
       return { summary: `${p.revealed ? "revealed" : "hid again"} ${name(p)} (stays face down)`, pub: `${p.revealed ? "revealed" : "hid again"} ${p.revealed ? name(p) : pubName(p)}` };
     }
     case "counter": {
@@ -439,7 +453,11 @@ function applyInner(s, data, seat, a) {
         const q = s.pieces[pid];
         if (!q) continue;
         if (slot === "visitors") { place(s, pid, q.kind === "friend" ? "home:friends" : q.kind === "helper" ? "home:helpers" : "home:tools"); continue; }
-        if (slot === "plans") { place(s, pid, `unbound:${q.owner}`); moved.push(`${pubName(q)} unbound`); continue; }
+        if (slot === "plans") {
+          const disposition = releasePreparedPlan(s, q);
+          moved.push(`${pubName(q)} ${disposition}`);
+          continue;
+        }
         if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }
         if (q.kind === "holding") { if (outcome === "Secured") destroy(s, pid); else { place(s, pid, "standby"); moved.push(`${name(q)} to standby`); } continue; }
         if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /program(me)? attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else { place(s, pid, "standby"); } continue; }
