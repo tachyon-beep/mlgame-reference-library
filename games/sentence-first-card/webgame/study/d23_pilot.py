@@ -211,7 +211,13 @@ def measure(archive):
     # Derive offers independently of the choice log; a player may reconsider a Door.
     offers = {}
     deal_hash = None
-    for rev, state, _ in history.positions(trace["seed"], trace["commands"], engine):
+    mornings = {}
+    for rev, state, events in history.positions(trace["seed"], trace["commands"], engine):
+        if any(e["kind"] == "morning" for e in events):
+            mornings[state["chapter"]] = {
+                name: {"composure": a["composure"], "flustered": a["flustered"], "shushed": a["shushed"]}
+                for name, a in state["aspects"].items()
+            }
         if state["phase"] == "setup_figures" and deal_hash is None:
             deal_hash = engine.digest(
                 {k: state[k] for k in ("board", "hall", "set_aside", "decks")}
@@ -233,16 +239,18 @@ def measure(archive):
     for chapter, observation in offers.items():
         visit = next((v for v in visits if int(v["chapter"]) == chapter), None)
         selected = bool(visit and visit["door"] == "D23")
+        stages = [r for r in cooper if int(r["chapter"]) == chapter and r["door"] == "D23"]
+        following = next((v for v in visits if int(v["chapter"]) == chapter + 1), None)
         observation.update(
+            stages=stages if selected else [],
+            next_morning_aspects=mornings.get(chapter + 1),
+            next_night_door=following["door"] if following else None,
             chosen=selected,
             resolved=visit is not None,
             commit=visit,
             indispensable=selected
             and any(
-                int(r["chapter"]) == chapter
-                and r["door"] == "D23"
-                and r["both_indispensable_fixed_allocation"] == "1"
-                for r in cooper
+                r["both_indispensable_fixed_allocation"] == "1" for r in stages
             ),
         )
     return dict(
