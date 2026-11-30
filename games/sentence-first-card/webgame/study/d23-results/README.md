@@ -1,6 +1,6 @@
 # D23 row I · Sol and Terra pilot
 
-6 of 16 scheduled games finished and passed the replay audit. Each deal was assigned to the control and Lessons 1 candidate with both seat assignments. The unit of independent replication is the deal.
+8 of 16 scheduled games finished and passed the replay audit. Each deal was assigned to the control and Lessons 1 candidate with both seat assignments. The unit of independent replication is the deal.
 
 | Deal | Game | Stock | Alice | Score (Alice–Wonderland) | Ending | Row I offers | Chosen | Indispensable pair | Calls |
 |---:|---:|---|---|---|---|---:|---:|---:|---:|
@@ -8,14 +8,14 @@
 | 1 | 02 | 0444Z | Terra | 11–7 | Chapter 7, Alice | 0 | 0 | 0 | 276 |
 | 1 | 03 | 1258Z | Terra | 11–8 | Chapter 8, Alice | 1 | 0 | 0 | 296 |
 | 1 | 04 | 0444Z | Sol | 11–5 | Chapter 5, Alice | 0 | 0 | 0 | 198 |
-| 2 | 05 | 1258Z | Terra | — | started | — | — | — | — |
+| 2 | 05 | 1258Z | Terra | 7–10 | Chapter 7, Wonderland | 1 | 0 | 0 | 282 |
 | 2 | 06 | 1258Z | Sol | 10–5 | Chapter 5, Alice | 1 | 0 | 0 | 187 |
-| 2 | 07 | 0444Z | Terra | — | started | — | — | — | — |
+| 2 | 07 | 0444Z | Terra | 9–11 | Chapter 8, Wonderland | 0 | 0 | 0 | 326 |
 | 2 | 08 | 0444Z | Sol | 10–5 | Chapter 5, Alice | 1 | 0 | 0 | 204 |
-| 3 | 09 | 0444Z | Terra | — | unstarted | — | — | — | — |
-| 3 | 10 | 1258Z | Sol | — | unstarted | — | — | — | — |
-| 3 | 11 | 0444Z | Sol | — | unstarted | — | — | — | — |
-| 3 | 12 | 1258Z | Terra | — | unstarted | — | — | — | — |
+| 3 | 09 | 0444Z | Terra | — | started | — | — | — | — |
+| 3 | 10 | 1258Z | Sol | — | started | — | — | — | — |
+| 3 | 11 | 0444Z | Sol | — | started | — | — | — | — |
+| 3 | 12 | 1258Z | Terra | — | started | — | — | — | — |
 | 4 | 13 | 1258Z | Sol | — | unstarted | — | — | — | — |
 | 4 | 14 | 0444Z | Sol | — | unstarted | — | — | — | — |
 | 4 | 15 | 1258Z | Terra | — | unstarted | — | — | — | — |
@@ -26,9 +26,9 @@ An offer counts once in a Chapter when Alice can choose D23 on row I. The numera
 | Stock | Sol plays | Finished | Offers | Bypassed | Unresolved | Indispensable / offers | Indispensable / visits |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 0444Z | Alice | 2 | 1 | 1 | 0 | 0/1 | 0/0 |
-| 0444Z | Wonderland | 1 | 0 | 0 | 0 | 0/0 | 0/0 |
+| 0444Z | Wonderland | 2 | 0 | 0 | 0 | 0/0 | 0/0 |
 | 1258Z | Alice | 2 | 1 | 1 | 0 | 0/1 | 0/0 |
-| 1258Z | Wonderland | 1 | 1 | 1 | 0 | 0/1 | 0/0 |
+| 1258Z | Wonderland | 2 | 2 | 2 | 0 | 0/2 | 0/0 |
 
 Among 1 matched eligible Chapters Alice selected the control 0 times and the candidate 0 times. The 20-percentage-point avoidance screen did not trip. Two games match on deal, Chapter and model assignment. Subsequent play can produce different board states in the same Chapter. The four-deal whole-game collapse screen awaits all eight paired comparisons.
 
@@ -37,7 +37,7 @@ The control is 0001.20261130T0444Z. The candidate is 0001.20261130T1258Z. Each u
 | Deal | Audited games | Matching main deal in all four | Calls | Model seconds | Input tokens | Cached input | Output tokens |
 |---:|---:|---|---:|---:|---:|---:|---:|
 | 1 | 4 | yes | 994 | 4,528.9 | 242,953,924 | 234,150,144 | 37,841 |
-| 2 | 2 | pending | 391 | 1,218.6 | 94,358,259 | 91,104,512 | 15,616 |
+| 2 | 4 | yes | 999 | 3,979.5 | 248,578,264 | 240,206,080 | 38,358 |
 | 3 | 0 | pending | 0 | 0.0 | 0 | 0 | 0 |
 | 4 | 0 | pending | 0 | 0.0 | 0 | 0 | 0 |
 

@@ -7,8 +7,8 @@
     },
     {
       "block": 2,
-      "completed": 2,
-      "same_deal_confirmed": false
+      "completed": 4,
+      "same_deal_confirmed": true
     },
     {
       "block": 3,
@@ -40,7 +40,7 @@
     {
       "edition": "0001.20261130T0444Z",
       "sol_as": "wonderland",
-      "completed": 1,
+      "completed": 2,
       "eligible": 0,
       "selected": 0,
       "bypassed": 0,
@@ -49,7 +49,8 @@
       "per_offer": null,
       "per_visit": null,
       "winners": {
-        "alice": 1
+        "alice": 1,
+        "wonderland": 1
       }
     },
     {
@@ -70,16 +71,17 @@
     {
       "edition": "0001.20261130T1258Z",
       "sol_as": "wonderland",
-      "completed": 1,
-      "eligible": 1,
+      "completed": 2,
+      "eligible": 2,
       "selected": 0,
-      "bypassed": 1,
+      "bypassed": 2,
       "unresolved": 0,
       "indispensable": 0,
       "per_offer": 0.0,
       "per_visit": null,
       "winners": {
-        "alice": 1
+        "alice": 1,
+        "wonderland": 1
       }
     }
   ],
@@ -301,10 +303,110 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 282,
+        "events": 492,
+        "scores": {
+          "alice": 7,
+          "wonderland": 10
+        },
+        "winner": "wonderland"
+      },
+      "metrics": {
+        "main_deal_sha256": "f20b3ee4e3cea79d0d5f722ca4bf3f641b8eb66df62f9f2e6ca8ba65f7c347e7",
+        "offers": {
+          "2": {
+            "revision": 61,
+            "alternatives": [
+              "D11",
+              "D26",
+              "D08",
+              "D04",
+              "D23"
+            ],
+            "stages": [],
+            "next_morning_aspects": {
+              "Alice, Ten Inches High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Curious Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice at Her Lessons": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice, Nine Feet High": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Alice Out of Patience": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              },
+              "Polite Alice": {
+                "composure": 3,
+                "flustered": false,
+                "shushed": false
+              }
+            },
+            "next_night_door": "D26",
+            "chosen": false,
+            "resolved": true,
+            "commit": {
+              "chapter": "2",
+              "revision": "68",
+              "door": "D04",
+              "chosen_row": "III",
+              "party": "[\"Alice, Ten Inches High\",\"Alice at Her Lessons\",\"Alice Out of Patience\"]",
+              "starting_composure": "{\"Alice, Ten Inches High\":3,\"Alice at Her Lessons\":2,\"Alice Out of Patience\":3}",
+              "starting_flustered": "[]",
+              "kit": "[\"p15\",\"p17\"]",
+              "begin_in_hand": "0",
+              "begin_sleeved_here": "0",
+              "alice_comfits": "5",
+              "fresh_bare_minimum": "3",
+              "fresh_funded_begin_minimum": "3",
+              "fresh_assistant_required_stages": "[]",
+              "fresh_begin_rescue_constraint": "",
+              "stage_tries": "3",
+              "stage_tries_with_second_paid": "1",
+              "begin_voiced": "0",
+              "outcome": "muddled"
+            },
+            "indispensable": false
+          }
+        },
+        "selected": 0,
+        "bypassed": 1,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 282,
+        "malformed": 1,
+        "model_latency_seconds": 1018.05,
+        "tokens": {
+          "totalTokens": 71237266,
+          "inputTokens": 71226753,
+          "outputTokens": 10513,
+          "reasoningOutputTokens": 4439,
+          "cachedInputTokens": 69006976
+        }
+      },
+      "verified_seat_packets": 282,
+      "archive_sha256": "96047f3b0c2a40f0600de531a412ce168057316af72bcf137a9a18be314fd01c"
     },
     {
       "game": 6,
@@ -427,10 +529,41 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "started",
+      "status": "complete",
       "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
       "effort": "low",
-      "referee": "sentence-first-table.0001.20261130T1007Z"
+      "referee": "sentence-first-table.0001.20261130T1007Z",
+      "verified": {
+        "revisions": 327,
+        "events": 553,
+        "scores": {
+          "alice": 9,
+          "wonderland": 11
+        },
+        "winner": "wonderland"
+      },
+      "metrics": {
+        "main_deal_sha256": "f20b3ee4e3cea79d0d5f722ca4bf3f641b8eb66df62f9f2e6ca8ba65f7c347e7",
+        "offers": {},
+        "selected": 0,
+        "bypassed": 0,
+        "unresolved": 0,
+        "indispensable": 0
+      },
+      "measured": {
+        "decisions": 326,
+        "malformed": 0,
+        "model_latency_seconds": 1742.86,
+        "tokens": {
+          "totalTokens": 83005481,
+          "inputTokens": 82993252,
+          "cachedInputTokens": 80094592,
+          "outputTokens": 12229,
+          "reasoningOutputTokens": 5072
+        }
+      },
+      "verified_seat_packets": 326,
+      "archive_sha256": "c45dbff5708065eaead47540aa637a8e70cd1ae8efbdd68af683e31e17e42915"
     },
     {
       "game": 8,
@@ -553,7 +686,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 10,
@@ -562,7 +698,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 11,
@@ -571,7 +710,10 @@
       "edition": "0001.20261130T0444Z",
       "alice": "gpt-6.2-sol",
       "wonderland": "gpt-6.1-terra",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 12,
@@ -580,7 +722,10 @@
       "edition": "0001.20261130T1258Z",
       "alice": "gpt-6.1-terra",
       "wonderland": "gpt-6.2-sol",
-      "status": "unstarted"
+      "status": "started",
+      "prompt_sha256": "45c74a1a7189c7ae39a574fce39130222572a994184f2a5436e428766e6b40a2",
+      "effort": "low",
+      "referee": "sentence-first-table.0001.20261130T1007Z"
     },
     {
       "game": 13,
@@ -655,6 +800,17 @@
         "candidate_selected": 0,
         "control_winner": "alice",
         "candidate_winner": "alice"
+      },
+      {
+        "block": 2,
+        "sol_as": "wonderland",
+        "control_game": 7,
+        "candidate_game": 5,
+        "shared_offer_chapters": [],
+        "control_selected": 0,
+        "candidate_selected": 0,
+        "control_winner": "wonderland",
+        "candidate_winner": "wonderland"
       }
     ],
     "shared_opportunities": 1,
@@ -665,8 +821,8 @@
     "collapse_flags": []
   },
   "counts": {
-    "complete": 6,
-    "started": 2,
-    "unstarted": 8
+    "complete": 8,
+    "started": 4,
+    "unstarted": 4
   }
 }
