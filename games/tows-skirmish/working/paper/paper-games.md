@@ -18,7 +18,7 @@ Left out, so every number below is indicative only:
 - A speaker always addresses the nearest person on another side. The composure test to pick someone farther was never used.
 - Only two starter teams are issued, so the third Circle at the meeting (the Wednesday supper) used the library's sheet. List F has no starter team yet.
 - Each Lead followed one of three plain habits. That is a search over a handful of lines, not over all play.
-- Three readings of mine where the text is silent: a person who has been alerted at the meeting is readied every round after; the paper game stops after twelve rounds; and in the recruitment contest the morale test is taken against the starting four, with neighbors who joined counted among those down.
+- Four readings of mine where the text is silent or could go either way: a person who has been alerted at the meeting is readied every round after; the paper game stops after twelve rounds; in the recruitment contest the morale test is taken against the starting four, with neighbors who joined counted among those down; and someone who goes home after a failed flight check does not make the people beside them test for being Rattled, because `m.flight_checks` counts them as casualties "for scenario purposes" and I read that as the scenario's count, not the battle procedure.
 
 ## The Meeting About Saturday
 
@@ -76,6 +76,7 @@ Four from each Circle at opposite ends of the street, and twelve neighbors in th
 | The meeting has no clock if every Lead waits | Engine reading | The engine's owner, as a question: is the moderator's intervention the intended answer? No change proposed. |
 | Is morale in the recruitment contest tested against the starting four or the current number? | Engine reading | The engine's owner. |
 | Does an alerted unit ready every round after? | Engine reading | The engine's owner. |
+| Does a unit removed by a failed flight check trigger the nearby-casualty panic test? | Engine reading | The engine's owner. |
 | List F and the other lists have no starter team | Game data | This lane, after the engine says what a game may author. |
 | Neighbors carry most of the cost in the recruitment contest | Tone | The setting's owner, with the card text when there is some. |
 | The first to raise a voice does worst, and somebody still has to | Design | The design wiki: a three-sided start where acting first is costly and nobody acting is worst for all. |
