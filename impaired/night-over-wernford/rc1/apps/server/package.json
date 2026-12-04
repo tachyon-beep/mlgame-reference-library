@@ -5,6 +5,6 @@
   "type": "module",
   "exports": { ".": "./src/index.ts" },
   "scripts": { "dev": "tsx src/index.ts", "start": "tsx src/index.ts" },
-  "dependencies": { "@rc1/data": "*", "@rc1/engine": "*", "ws": "^8.18.0" },
+  "dependencies": { "@rc1/data": "*", "@rc1/engine": "*", "ws": "^8.23.0" },
   "devDependencies": { "@types/ws": "^8.5.0" }
 }
