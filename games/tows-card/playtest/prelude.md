@@ -15,7 +15,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 
 **Each prelude Night** runs Dawn, Dusk, Night and Sign-Off. Skip the Day.
 
-- **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
+- **Dawn.** Each Night, raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. On the second Night, also move each opener to II and reset helper uses. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits exactly two friends to one opener, or declines. The World gets three responses.
 - **Night.** Six cues. The crew can Take or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
@@ -29,7 +29,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 
 **Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the five opening programs at that program, within its room. It follows the ordinary helper rules.
 
-Prelude Nights are not cycles. Cycle 1 begins at the first Dawn after setup. Players who know the game can skip the prelude: set up as printed, with no Head start and no residue.
+Prelude Nights are not cycles. Cycle 1 begins at the first Dawn after setup. Every match plays the prelude, including matches between players who know the game well.
 
 ## O0 — Sign-On
 

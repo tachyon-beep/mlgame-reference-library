@@ -3,7 +3,7 @@
 
 1. Manifests: every folder directly under engines/, settings/, games/ and
    impaired/ must hold a valid library.yaml (schema: tools/library_schema.md).
-   docs/library.yaml and archive/library.yaml are checked when present.
+   docs/library.yaml is checked when present.
 2. Wall: no file outside impaired/ may contain a term from tools/wall_terms.txt,
    in its path or its text, unless its path matches a glob in
    tools/wall_allow.txt. Binary files are skipped unless --scan-binaries is

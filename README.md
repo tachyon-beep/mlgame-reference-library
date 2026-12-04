@@ -4,22 +4,37 @@ The **Machine Learning - Game Reference Library** (short title MLGame Reference 
 
 The project designs original asymmetric games that people can download, print and enjoy, and that researchers can train agents to play. Each reference edition is meant to answer every rules question its declared mechanics, card pool and setup can reach, so that an independent team can implement a referee, reproduce a match and explain a disputed decision. Over time, the project aims to show game designers how individual mechanics affect play and what problems to watch for. The [charter](CHARTER.md) sets out what an edition promises, what the project publishes and how it will recognise success. [AGENTS.md](AGENTS.md) gives the working rules for agents.
 
+## Where everything is
+
+Each product has one copy in the library, on `main`: its current files, in its own folder. Earlier versions are in git history, not in the tree. There is no archive folder, no `old-versions/` and no release folder. Official releases, if there are any, are a separate line of work outside this repository.
+
+| Product | Current copy | Built files | Register |
+|---|---|---|---|
+| **Docket** card engine | [engines/card/rules/card-engine-rules.md](engines/card/rules/card-engine-rules.md) | [docket-0001-20261128T1215Z.pdf](engines/card/rules/docket-0001-20261128T1215Z.pdf) | [SERIALS.md](engines/card/rules/SERIALS.md) |
+| **Bellweather Basin** setting | [settings/bellweather-basin/setting-bible.md](settings/bellweather-basin/setting-bible.md) | [bellweather-basin-0002-20261130T1456Z-world-guide.pdf](settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | [SERIALS.md](settings/bellweather-basin/SERIALS.md) |
+| ***The One Who Stayed*** card game | [games/tows-card/](games/tows-card/README.md) (rules in `playtest/`, book in `edition/`) | [print-and-play/](games/tows-card/print-and-play/README.md): `tows-card-0001-20261204T1216Z-*` | [SERIALS.md](games/tows-card/SERIALS.md) |
+| ***Sentence First*** (Alice) card game | [games/sentence-first-card/](games/sentence-first-card/README.md) | [manual](games/sentence-first-card/releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) and [cards](games/sentence-first-card/releases/Sentence-First-Cards-0001.20261204T1545Z.pdf), 0001.20261204T1545Z | [library.yaml](games/sentence-first-card/library.yaml) |
+
+### Naming
+
+Every built file is named **name-serial-time**, with the UTC time standing in for a version (John, 4 December 2026), and a part name where a set has several files: `docket-0001-20261128T1215Z.pdf`, `tows-card-0001-20261204T1216Z-rulebook.pdf`. Editable sources keep plain, stable names (`card-engine-rules.md`, `setting-bible.md`) and carry their serial and time in their header line, so history follows one file. A serial is cut only by John; between cuts, the time alone moves.
+
+To see an earlier version, use git: `git log --follow -- <path>` lists it and `git show <commit>:<path>` prints it. The registers name the commit of every cut serial.
+
 ## What is here
 
 | Folder | What it is |
 |---|---|
-| [engines/card/](engines/card/README.md) | Card engine: the neutral base-Netrunner v26.03 reference in English and TLA+, and the shared engine terms |
+| [engines/card/](engines/card/README.md) | Card engine: the Docket rules, the neutral base-Netrunner v26.03 reference in English and TLA+, and the shared engine terms |
 | [engines/skirmish/](engines/README.md) | Skirmish engine: the underhive policy arena, its rules, books and ML experiments |
-| [settings/bellweather-basin/](settings/bellweather-basin/README.md) | Bellweather Basin, the setting of *The One Who Stayed* (its bible is on the rc2 branch; primer and proposals here) |
+| [settings/bellweather-basin/](settings/bellweather-basin/README.md) | Bellweather Basin, the setting of *The One Who Stayed* |
 | [settings/hromada-1/](settings/hromada-1/setting-bible.md) | Громада-1: The Inquiry |
 | `settings/sentence-first/` | Sentence First (Alice); no separate setting text yet (the game uses Carroll's 1865 text directly) |
-| [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: editions, playtest, cards, web table and print kits |
+| [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: rules, book sources, print kits, web table, studies |
 | [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
-| [games/sentence-first-card/](games/sentence-first-card/README.md) | *Sentence First* (Alice 0001) on the card engine: playtest manuals, cards, two-seat web table, studies. Imported from the sentence-first repository with its history |
+| [games/sentence-first-card/](games/sentence-first-card/README.md) | *Sentence First* (Alice 0001) on the card engine: playtest manuals, cards, two-seat web table, studies |
 | [games/tows-skirmish/](games/tows-skirmish/main-street-mockup.md) | *Main Street*: Bellweather Basin on the skirmish engine, a design mock-up |
-| [releases/](releases/README.md) | The authoritative edition of each released engine and game: Docket 0001, TOWS product 0001, Alice 0001 |
-| [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, reviews, templates |
-| [archive/](archive/README.md) | Superseded editions and proofs |
+| [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, outside reviews, templates |
 | `impaired/` | Walled-off, licence-encumbered material: read `impaired/README.md` and [LICENSING.md](LICENSING.md) first |
 
 [games/README.md](games/README.md#current-rules) lists the rules in force for each game.
@@ -43,17 +58,17 @@ README.md  LICENSING.md  CHARTER.md  AGENTS.md
 docs/
   adr/          architecture decision records
   wiki/         design wiki: the setting-onto-engine method, lessons learned
-  reviews/      outside reviews and concept reviews
+  reviews/      outside reviews, named after the edition they review
   templates/    document templates (illustrated rulebook)
 engines/<engine>/      rules and engine code only
 settings/<setting>/    setting bibles only
 games/<game>/          one setting on one engine
 impaired/<name>/       licence-encumbered material, walled off (read impaired/README.md first)
-releases/              the authoritative edition of each released engine and game
-archive/               superseded material kept for the record
 tools/                 library tooling: manifest schema, wall check, test runner
-.github/workflows/     CI
+tools/ci/workflows/    CI, parked until it can move to .github/workflows/
 ```
+
+Work happens on short-lived branches with pull requests onto `main`. There are no long-lived lane branches.
 
 Every folder directly under `engines/`, `settings/`, `games/` and `impaired/` holds a `library.yaml` manifest that says what it is, which engine and setting it uses, its licence and whether it is ML-clean. The schema is in [tools/library_schema.md](tools/library_schema.md).
 
@@ -85,4 +100,4 @@ The wall check on its own:
 python3 tools/wall_check.py
 ```
 
-It validates every manifest and fails if encumbered names appear outside `impaired/`. CI runs it on every push and pull request (`.github/workflows/wall-check.yml`; until CI is enabled these are parked in `tools/ci/workflows/`, see its README). Each engine and game adds its own path-filtered workflow as it is imported.
+It validates every manifest and fails if encumbered names appear outside `impaired/`. CI is set to run it on every push and pull request (`tools/ci/workflows/wall-check.yml`, parked until moved to `.github/workflows/`). Each engine and game adds its own path-filtered workflow as it is imported.

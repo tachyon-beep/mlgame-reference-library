@@ -18,4 +18,4 @@ echo "-- web table"
 git diff --exit-code -- web-table/public
 
 echo "-- town census"
-python3 -I narrative-review-2026-11-25/check_census.py
+python3 -I studies/narrative-review-2026-11-25/check_census.py

@@ -48,6 +48,17 @@ def public_programme_text(text):
                   lambda m: f"**Desk:** {m[2]} · {m[1]}.", text)
 
 
+def route_names(body):
+    """'**Routes:** Approach A: …; B: …. Undertaking A: …. Securing A: …; B: ….' -> {stage: {letter: text}}."""
+    line = re.search(r"^\*\*Routes:\*\* (.*)\.$", body, re.M)
+    names = {}
+    for part in line[1].split(". "):
+        stage, _, rest = part.partition(" ")
+        names[stage] = dict(one.split(": ", 1) for one in rest.split("; "))
+    assert list(names) == ["Approach", "Undertaking", "Securing"], names
+    return names
+
+
 def supply_cost(cost):
     return cost + (" Supply" if cost == "1" else " Supplies")
 
@@ -268,7 +279,7 @@ def card_reference(grid=False):
     assert mentioned <= expected, mentioned - expected
     names.extend(helpers.items())
     index = ["# The One Who Stayed • Card Reference",
-             "r13 · 27 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting fixture and reference tokens are outside those decks.",
+             "RC2 · 28 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting fixture and reference tokens are outside those decks.",
              "The directory lists each holding's Ask cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a program's temporary holding separate from the helpers that arrive or are hired there.",
              "Cost is" + decks.splitlines()[2].split("Cost is", 1)[1], directory.splitlines()[2],
              "## Name index",

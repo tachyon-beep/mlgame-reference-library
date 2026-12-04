@@ -17,7 +17,7 @@
     return h('div', { className: 'book-card', id: c.id, key: c.id }, h(T.Card, props, c.text || null));
   }
   function pieceEl(p) {
-    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, revision: 'r13', grow: true, scale: 0.9 }));
+    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, revision: 'RC2', grow: true, scale: 0.9 }));
     var props = { kind: p.kind, seat: p.seat, id: p.id, name: p.name, faction: p.faction, anchor: p.anchor, flavour: p.flavour || undefined, grow: true, scale: 0.95 };
     if (p.kind === 'power') props.text = 'Intervention: ' + p.intervention + ' Drive: ' + p.drive + (/[.!?]$/.test(p.drive) ? '' : '.');
     if (p.kind === 'specialist') { props.move = p.move; props.pay = p.pay; props.text = p.effect; }
@@ -32,7 +32,7 @@
       var p02 = BOOK.programmes.filter(function (p) { return p.id === 'P02'; })[0];
       return h('figure', { className: 'book-figure book-figure--pair' },
         h('div', { className: 'book-figure__item' },
-          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Power', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: 'r13', scale: 0.8 }),
+          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Fixture', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: 'RC2', scale: 0.8 }),
           h('figcaption', { className: 'lore' }, b.notes[0])),
         h('div', { className: 'book-figure__item' },
           h(T.ProgrammePanel, Object.assign(panelProps(p02), { position: 3, scale: 0.8 })),
@@ -61,8 +61,8 @@
   }
 
   function panelProps(p) {
-    return { id: p.id, title: p.title, tier: p.tier, faction: p.faction, hold: p.hold || undefined, final: p.final, tightFrom: p.tightFrom, secure: p.secure, conclusion: p.conclusion,
-      arrivals: p.arrivals, reward: p.reward, rows: p.rows.map(function (r, i) { var o = { approach: r.approach, undertaking: r.undertaking, securing: r.securing }; if (p.effects[i + 1]) o.effect = p.effects[i + 1]; return o; }) };
+    return { id: p.id, title: p.title, tier: p.tier + (p.familiarFrom ? ' · Familiar from ' + ['', 'I', 'II', 'III', 'IV'][p.familiarFrom] : ''), faction: p.faction, hold: p.hold || undefined, final: p.final, tightFrom: p.tightFrom, secure: p.secure, conclusion: p.conclusion,
+      arrivals: p.arrivals, reward: p.reward, routeNames: p.routeNames, rows: p.rows.map(function (r, i) { var o = { approach: r.approach, undertaking: r.undertaking, securing: r.securing }; if (p.effects[i + 1]) o.effect = p.effects[i + 1]; return o; }) };
   }
 
   function programme(p) {
@@ -79,7 +79,6 @@
           p.intro.map(function (x, i) { return h('p', { key: i, className: 'lore-book', dangerouslySetInnerHTML: { __html: x } }); }),
           plates.length ? meta : null),
         h('div', { className: 'prog__side' }, plates.length ? plates : meta)),
-      p.routes ? h('div', { className: 'prog__routes' }, h(T.Prose, { variant: 'rules', columns: 1, blocks: proseBlocks([p.routes]) })) : null,
       h('div', { className: 'prog__panel' }, h(T.ProgrammePanel, panelProps(p))),
       h('h3', { className: 'prog__endings-head slug' }, 'Possible endings'),
       h(T.Endings, { endings: p.endings, compact: true }),
@@ -114,7 +113,7 @@
       else if (b.t === 'friends') { flush(); out.push(h('div', { className: 'book-cards', key: 'f' + i }, b.items.map(pieceEl))); }
       else if (b.t === 'powers' || b.t === 'specialists' || b.t === 'holdings') { flush(); out.push(h('div', { className: 'book-pieces', key: 'p' + i }, b.items.map(pieceEl))); }
       else if (b.t === 'programme') { flush(); out.push(programme(b)); }
-      else if (b.t === 'proglist') { flush(); out.push(h(T.IndexList, { key: 'pl' + i, className: 'book-proglist', columns: 2, entries: BOOK.programmes.map(function (p) { return { label: p.title, code: p.id, page: pageOf(p.id), href: '#' + p.id, level: 2 }; }) })); }
+      else if (b.t === 'proglist') { flush(); out.push(h(T.IndexList, { key: 'pl' + i, className: 'book-proglist', columns: 2, entries: BOOK.programmes.map(function (p) { return { label: p.title, code: p.id + (p.finale ? ' · Finale' : p.familiarFrom ? ' · Familiar' : ''), page: pageOf(p.id), href: '#' + p.id, level: 2 }; }) })); }
       else if (b.t === 'index') { flush(); out.push(h(T.IndexList, { key: 'ix' + i, className: 'book-nameindex', columns: 3, entries: BOOK.index.map(function (e) { return { label: e.label, code: e.code || undefined, page: pageOf(e.a), href: '#' + e.a, level: 2 }; }) })); }
       else if (b.t === 'h2' && (ch.layout === 'reference' || ch.layout === 'programmes' || b.major || b.fresh)) { flush(); out.push(h('h2', { key: 'h' + i, id: b.id, className: 'book-section heading' + (b.major ? ' book-section--major title-book' : '') + (b.fresh ? ' book-section--fresh' : '') }, b.text)); }
       else run.push(b);
@@ -129,9 +128,9 @@
       h('div', { className: 'cover__art', id: 'plate-01' }, h('img', { src: p.file, alt: p.title })),
       h('div', { className: 'cover__text' },
         h('div', { className: 'cover__slug slug' }, 'Channel 47 / After midnight'),
-        h(T.Wordmark, { size: 76, layout: 'stack', tone: 'glow', as: 'h1' }),
+        m.world_cover ? h('h1', { className: 'cover__world' }, m.title) : h(T.Wordmark, { size: 76, layout: 'stack', tone: 'glow', as: 'h1' }),
         h('div', { className: 'cover__sub heading' }, m.subtitle),
-        h('div', { className: 'cover__basin slug' }, 'Bellweather Basin'),
+        m.world_cover ? null : h('div', { className: 'cover__basin slug' }, 'Bellweather Basin'),
         h('div', { className: 'cover__quote' }, h(T.HostLine, { attribution: 'The invitation' }, '“Hello, Mara. We left the kitchen light on for you. You don’t have to tell us where you’ve been.”')),
         h('div', { className: 'cover__foot slug' }, m.date + ' / ' + m.rev)));
   }
@@ -143,7 +142,7 @@
       entries.push({ label: ch.title, page: pageOf(ch.id), href: '#' + ch.id, level: 0 });
       ch.blocks.forEach(function (b) {
         if (b.t !== 'h2') return;
-        var want = ch.id === 'rules-of-play' || ch.id === 'card-reference' || ch.id === 'setup-and-table-reference' || ch.id === 'bellweather' || ch.id === 'reading-the-board-from-either-side' ||
+        var want = ch.layout === 'lore' || ch.id === 'rules-of-play' || ch.id === 'card-reference' || ch.id === 'setup-and-table-reference' || ch.id === 'bellweather' || ch.id === 'reading-the-board-from-either-side' ||
           /Timing appendix|Rulings from an ordinary deal|After a particularly hard game|Years later/.test(b.text);
         if (want) entries.push({ label: (b.code ? b.code + ' · ' : '') + b.text, page: pageOf(b.id), href: '#' + b.id, level: 2 });
       });

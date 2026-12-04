@@ -10,7 +10,7 @@ On cue two Heather led another Approach A. The World used W19 to keep Devon from
 
 ### Can a Reply and a helper cover different gaps? • Cycle 2, transmitter changeover
 
-At P09 on cue five, Devon was the only committed friend with effort. On Securing A he could supply Memory 2. His carried Porter could supply Hands 1. The World had prepared **Say It on the Air (W08)** here and spent its last response to add Voice 1. The crew held C25 and could afford its Voice contribution. Playing it would occupy the external slot already needed by the Porter.
+At P09 on cue five, Devon was the only committed friend with effort. On Securing A he could supply Memory 2. His carried Porter could supply Hands 1. The World had prepared **Say It on the Air (W08)** here and spent its last response to add Voice 1. The crew held Somebody on the Other Line (C11) and could afford its Voice contribution. Playing it would occupy the external slot already needed by the Porter.
 
 The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Without another Take it would have been an overrun.
 
