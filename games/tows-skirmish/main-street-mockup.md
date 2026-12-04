@@ -4,7 +4,7 @@
 
 **Design mock-up, third pass · 28 November 2026 · working title.** A playable sketch of the setting of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming, meaning and presentation layer over the Skirmish text edition.
 
-The world this sits in is described once, without any game's rules, in the Basin setting bible (`settings/bellweather-basin/setting-bible.md` on the library's `rc2` branch, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
+The world this sits in is described once, without any game's rules, in the Basin setting bible (`settings/bellweather-basin/setting-bible.md`, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
 
 ## The brief
 
