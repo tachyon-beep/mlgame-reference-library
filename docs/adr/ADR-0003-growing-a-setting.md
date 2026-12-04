@@ -44,7 +44,12 @@ A detail that first appeared in a game can be a fact of the setting, and the gam
 
 ### Questions from a game
 
-When a game's lane meets a gap or a conflict in the bible, it does not settle it. It asks the setting's owner. The owner rules, and the ruling goes to every lane building on that setting, not only the one that asked. A game's gap-fills are registered with the owner for the same reason. What a lane learns about growing or using a setting, beyond the fact itself, goes to the design wiki.
+There are two cases, and they are handled differently.
+
+- **Ask first.** A conflict in the bible, or a gap whose filling would touch printed text, another game, a lore invariant or a question the bible leaves open on purpose. The game's lane does not settle it. It asks the setting's owner and waits for the ruling.
+- **Fill, then report.** A plain gap that touches none of those. The game's lane may fill it without asking, as set out under "The lore is as universal as the rules" below, and registers the fill with the owner straight away. The fact is canon from the moment it is registered, unless the owner rejects it.
+
+If a lane is not sure which case it has, it is the first. Either way the owner's ruling, or the registered fill, goes to every lane building on that setting, not only the one that asked. What a lane learns about growing or using a setting, beyond the fact itself, goes to the design wiki.
 
 ### What an addition may never do
 
