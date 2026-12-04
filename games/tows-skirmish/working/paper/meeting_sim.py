@@ -134,13 +134,17 @@ class Game:
         u.state, u.gone_how, u.ready = "gone", how, False
         for o in g.units:
             if o.engaged is u:
-                o.engaged = None
+                o.engaged = g.still(o, u)
         u.engaged = None
+
+    def still(g, o, gone):
+        """Someone else still in contact with o once `gone` has left it (several may be, m.contact_dice)."""
+        return next((x for x in g.units if x is not gone and x.on() and x.state == "up" and x.engaged is o), None)
 
     # m.panic_nearby
     def nearby(g, u):
         for f in g.side(u.side):
-            if f is u or f.state == "incap" or f.panic or dist(f, u) > 3:
+            if f is u or f.panic or dist(f, u) > 3:  # every posture is eligible
                 continue
             bonus = sum(1 for o in g.side(u.side) if o is not f and o is not u and dist(o, f) <= 3 and o.state != "incap" and not o.panic)
             roll = g.d2()
@@ -173,7 +177,7 @@ class Game:
             u.state, u.engaged = "incap", None
             for o in g.units:
                 if o.engaged is u:
-                    o.engaged = None
+                    o.engaged = g.still(o, u)
             g.say(f"    Injury die {x}: {u.name} is Talked Around.")
             if was != "incap":  # m.panic_nearby fires on becoming incapacitated, not on staying so
                 g.nearby(u)
@@ -286,11 +290,13 @@ class Game:
                     g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {need}+, nothing.")
         g.wake(t)
         if a.on() and t.on() and a.state == "up" and t.state == "up":
-            a.engaged, t.engaged = t, a
+            a.engaged = t
+            if not (t.engaged and t.engaged.on() and t.engaged.state == "up" and t.engaged.engaged is t):
+                t.engaged = a  # otherwise keep the first opponent; a still points at t
         else:
             a.engaged = None
-            if t.on():
-                t.engaged = None
+            if t.on() and (t.engaged is a or t.engaged is None):
+                t.engaged = g.still(t, a) if t.state == "up" else None
 
     def helper(g, u, used):
         """One upright free friend within 1 inch, each helping once per end phase."""

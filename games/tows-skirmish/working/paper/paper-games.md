@@ -4,7 +4,7 @@
 
 **Parents.** Setting: Bellweather Basin setting bible, lore serial 0001. Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial yet.
 
-**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after three rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
+**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after four rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
 
 ## What was played, and what was left out
 
@@ -31,8 +31,8 @@ Three Leads sit within 6 inches of the center. Everyone else is at least 12 inch
 | Finding | The numbers |
 |---|---|
 | If every Lead waits, nothing ever happens | 300 of 300 games still going at round twelve, with nobody spoken to. The encounter prints no clock. |
-| The one who speaks first does worst | A Lead who alone speaks up wins 10 to 19 games in 300. Each Lead who waited wins 41 to 61. |
-| Walking over is worse than speaking up | A Lead who alone walks over wins 2 to 5 in 300. They are In Conversation with one Lead while the third speaks to them freely. |
+| The one who speaks first does worst | A Lead who alone speaks up wins 8 to 18 games in 300. Each Lead who waited wins 36 to 65. |
+| Walking over is worse than speaking up | A Lead who alone walks over wins 2 to 7 in 300. They are In Conversation with one Lead while the third speaks to them freely. |
 | Waiting is the best reply once somebody else is loud | Against at least one loud Lead, waiting beats speaking up in all 15 rows. When nobody else is loud it depends on the Circle, and if both others wait, waiting wins nothing at all. No single line is best against everything. |
 | Most often nobody gets Saturday | Between four and five games in ten end with the street empty or the last Lead gone. One or two in ten were still going at round twelve. |
 | People leave by going home more than by the Window | Per Circle of six: about two at the Window and two or three gone home. Every Circle has people at the Window in the average game. |
@@ -50,24 +50,24 @@ Three Leads sit within 6 inches of the center. Everyone else is at least 12 inch
 
 Four from each Circle at opposite ends of the street, and twelve neighbors in the middle who belong to nobody. Anyone within 3 inches may Ask: a Clout test, and the neighbor comes along. Asking someone who is already with the other Circle needs the Clout test and then the neighbor fails a Will test, which friends within 3 inches make easier to pass. A neighbor who holds gets to say so on the spot.
 
-**What the played game looked like (seed 2006).** Three rounds of walking up to people and asking, with hardly a cross word. All twelve neighbors come along with one Circle or the other. In round 4 the library starts asking the Crew's neighbors to come across instead. One holds and says so, and the library volunteer who asked is at the Window. The same neighbor is asked again by someone else and crosses the street. A second neighbor crosses in round 5. Neither stays long: one goes home the next round and the other ends at the Window. The library's people start going home in round 5 and the Crew's in round 8. The Crew are the ones still out after round 8, with two neighbors beside them. Six people are at the Window, four of them neighbors, and ten went home, six of them neighbors.
+**What the played game looked like (seed 2006).** Three rounds of walking up to people and asking, with hardly a cross word. By round 4 all twelve neighbors have come along with one Circle or the other. In the same round the library starts asking the Crew's neighbors to come across instead. One holds and says so, and the library volunteer who asked is at the Window. The same neighbor is asked again by a second volunteer and crosses the street, and that volunteer is at the Window too before the round is out. The library fails its Calling It a Night test and its people go home over rounds 5 and 6, the neighbor who crossed among them. The Crew are the ones still out after round 6, with all four of their own and three neighbors beside them. Five people are at the Window, three of them neighbors, and eight went home, six of them neighbors.
 
 **What 300 games of each line showed.**
 
 | Finding | The numbers |
 |---|---|
-| Asking while the other Circle just talks loses | If neither asks, the Crew win 125 and the library 170. A Circle that asks while the other only speaks up drops to 95 (Crew) or 121 (library) wins in 300. If both ask it is 123 against 141. |
+| Asking while the other Circle just talks loses | If neither asks, the Crew win 127 and the library 168. A Circle that asks while the other only speaks up drops to 97 (Crew) or 125 (library) wins in 300. If both ask it is 127 against 153. |
 | Trying to turn people costs the one who tries | A Circle that goes after the other's neighbors wins fewer games than the same Circle just asking, wherever the other Circle has neighbors to go after. |
 | Both Circles asking fills the street | Every neighbor is asked. Each Circle ends with about two still beside it. |
 | Changing sides is rare | Between zero and one neighbor per game, even when both Circles try for it. |
-| The more people are brought out, the more end at the Window | With nobody asking, about two people end at the Window and three go home. With both Circles asking, about six and eight. |
+| The more people are brought out, the more end at the Window | With nobody asking, about two people end at the Window and three go home. With both Circles asking, five or six and nearly nine. |
 
 **What that says about the design.**
 
 - The opening does feel like the recruitment game the mock-up compared it to: two or three rounds of walking a street and asking people. After that it is the same evening as any other.
 - Turning someone back is too hard to be a habit. The Clout test, then a Will test with friends helping, then a free reply if it fails, is three chances for it not to work. It will be a moment in a game, not a way to play.
 - Bringing people out does not help a Circle stay, and the walking and asking costs rounds in which the other Circle is already talking. Under my reading of the morale test it hurts further, because every neighbor who is Talked Around counts against a starting four. If the test should be taken against the larger number, that changes this result, and it is a question for the engine's owner.
-- **The mechanic lands on the neighbors.** They have the weakest numbers and no Reason, and they are asked by both Circles. With both Circles asking, about a third of the neighbors end at the Window (3.9 of 12) against about a fifth of the people who came with a Circle (1.7 of 8). The Circles' own people are likelier to go home instead. That is the setting's own point about the cost of being asked. It is also exactly where the bible's limits bite: harm spread and not concentrated, and the town never to blame. Any card text for this evening needs the tone review before it is shown.
+- **The mechanic lands on the neighbors.** They have the weakest numbers and no Reason, and they are asked by both Circles. With both Circles asking, about a third of the neighbors end at the Window (3.8 of 12) against about a fifth of the people who came with a Circle (1.8 of 8). The Circles' own people are likelier to go home instead. That is the setting's own point about the cost of being asked. It is also exactly where the bible's limits bite: harm spread and not concentrated, and the town never to blame. Any card text for this evening needs the tone review before it is shown.
 
 ## What goes where
 
