@@ -433,12 +433,14 @@ Doors show their Quarter and may have a heart printed on them. Read ♥ as Heart
 
 ## Page 7
 
-**The opening row, left to right**
+**The opening row, left to right** (ordinary game)
 
-| Door 1 | Door 2 | Door 3 | Door 4 | Door 5 |
-| --- | --- | --- | --- | --- |
-| I | II | III | I | II |
-| oldest | Queen | may pay Notice | | newest |
+| Door 1 | Door 2 | Door 3 | Door 4 |
+| --- | --- | --- | --- |
+| I | II | III | I |
+| oldest | Queen | may pay Notice | newest |
+
+For an easier game, deal only Doors 1–3. For a harder game, add a fifth Door at II.
 
 **Hall.** Lay 13 Doors face up in order. Overlap them so that every title shows.
 
@@ -446,7 +448,7 @@ Lift any Door to inspect it.
 
 **Trials.** Lay all three face up beside the board.
 
-**Set aside.** Leave nine Doors unseen.
+**Set aside.** Leave the rest unseen: ten Doors in the ordinary game, eleven in the easier one, nine in the harder one.
 
 **Riverbank.** Put all six Alices and Thoughts of Dinah here.
 
