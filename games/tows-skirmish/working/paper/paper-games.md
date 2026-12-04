@@ -4,7 +4,7 @@
 
 **Parents.** Setting: Bellweather Basin setting bible, lore serial 0001. Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial yet.
 
-**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after four rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
+**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after five rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
 
 ## What was played, and what was left out
 

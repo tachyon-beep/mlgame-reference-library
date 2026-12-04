@@ -137,6 +137,10 @@ class Game:
                 o.engaged = g.still(o, u)
         u.engaged = None
 
+    def contacts(g, x):
+        """Everyone upright and in contact with x, whichever of the two holds the pointer."""
+        return [y for y in g.units if y is not x and y.on() and y.state == "up" and (y.engaged is x or x.engaged is y)]
+
     def still(g, o, gone):
         """Someone else still in contact with o once `gone` has left it (several may be, m.contact_dice)."""
         return next((x for x in g.units if x is not gone and x.on() and x.state == "up" and x.engaged is o), None)
@@ -279,6 +283,12 @@ class Game:
             if who.state != "up" or not tgt.on():
                 continue
             need = who.WS + (2 if who is t and who.panic else 0)  # m.panic_move: -2 to a panicked unit's reactions
+            # m.contact_hit: -1 per other enemy on the attacker alone, +1 per friend on the target alone
+            crowd = sum(1 for e in g.contacts(who) if e is not tgt and e.side != who.side
+                        and not any(o.side == who.side for o in g.contacts(e) if o is not who))
+            help_ = sum(1 for h in g.contacts(tgt) if h is not who and h.side == who.side
+                        and not any(o.side == tgt.side for o in g.contacts(h) if o is not tgt))
+            need += crowd - help_
             for _ in range(n):
                 h = g.d6()
                 if h >= need:
