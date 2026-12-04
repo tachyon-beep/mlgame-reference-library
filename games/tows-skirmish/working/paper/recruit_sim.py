@@ -145,11 +145,13 @@ class Contest(M.Game):
                         else:
                             g.say(f"  {u.name} Calls It a Night (Nerve {roll} against {u.Cl}+) and goes home.")
                             g.remove(u, "home")
-            while any(u.ready for u in g.units):
+            while any(u.ready for u in g.units) and g.side(0) and g.side(1):
                 for i in order:
                     cand = [u for u in g.side(i) if u.ready]
-                    if cand:
+                    if cand and g.side(0) and g.side(1):
                         g.activate(sorted(cand, key=lambda x: x.role != "Lead")[0])
+            if not g.side(0) or not g.side(1):  # m.recruit_result: play stops once one side is alone
+                break
             for i in (0, 1):
                 n = sum(1 for u in g.side(i, alive=False) if u.state == "incap" or u.gone_how == "window")
                 if n and not g.failed[i] and g.side(i):

@@ -169,12 +169,14 @@ class Game:
             else:
                 g.say(f"    Injury die {x}: a Small Yes. {u.name} Backbone now {u.T}.")
         elif x <= 5:
+            was = u.state
             u.state, u.engaged = "incap", None
             for o in g.units:
                 if o.engaged is u:
                     o.engaged = None
             g.say(f"    Injury die {x}: {u.name} is Talked Around.")
-            g.nearby(u)
+            if was != "incap":  # m.panic_nearby fires on becoming incapacitated, not on staying so
+                g.nearby(u)
         else:
             g.say(f"    Injury die {x}: {u.name} goes to the Window.")
             g.remove(u, "window")
@@ -272,15 +274,16 @@ class Game:
         for who, tgt, n in ((a, t, dice), (t, a, t.A)):
             if who.state != "up" or not tgt.on():
                 continue
+            need = who.WS + (2 if who is t and who.panic else 0)  # m.panic_move: -2 to a panicked unit's reactions
             for _ in range(n):
                 h = g.d6()
-                if h >= who.WS:
-                    g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {who.WS}+, it lands.")
+                if h >= need:
+                    g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {need}+, it lands.")
                     g.resolve_hit(who, tgt, who.S)
                     if not tgt.on():
                         break
                 else:
-                    g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {who.WS}+, nothing.")
+                    g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {need}+, nothing.")
         g.wake(t)
         if a.on() and t.on() and a.state == "up" and t.state == "up":
             a.engaged, t.engaged = t, a

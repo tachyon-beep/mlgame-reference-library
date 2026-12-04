@@ -4,7 +4,7 @@
 
 **Parents.** Setting: Bellweather Basin setting bible, lore serial 0001. Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial yet.
 
-**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after two rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
+**How it was played.** One game of each evening is written out roll by roll (`meeting-log-seed286.txt`, `recruit-log-seed2006.txt`). So that the result would not rest on one lucky game, each evening was then played 300 times for every combination of a few simple ways to play (`meeting-sweep.txt`, `recruit-sweep.txt`). The dice are seeded, so every game can be replayed. The figures are from the scripts as corrected after three rounds of review on 4 December. The second round mattered most: the starter firearms' extra hits (And Another Thing) had been left out, and putting them in made evenings shorter and harsher. The two scripts are bookkeeping for a paper game. They are not the engine and prove nothing about it.
 
 ## What was played, and what was left out
 
@@ -31,9 +31,9 @@ Three Leads sit within 6 inches of the center. Everyone else is at least 12 inch
 | Finding | The numbers |
 |---|---|
 | If every Lead waits, nothing ever happens | 300 of 300 games still going at round twelve, with nobody spoken to. The encounter prints no clock. |
-| The one who speaks first does worst | A Lead who alone speaks up wins 10 to 20 games in 300. Each Lead who waited wins 41 to 61. |
+| The one who speaks first does worst | A Lead who alone speaks up wins 10 to 19 games in 300. Each Lead who waited wins 41 to 61. |
 | Walking over is worse than speaking up | A Lead who alone walks over wins 2 to 5 in 300. They are In Conversation with one Lead while the third speaks to them freely. |
-| Waiting is the best reply once somebody else is loud | Against at least one loud Lead, waiting beats speaking up in 14 of 15 rows, and the other is level. When nobody else is loud it depends on the Circle, and if both others wait, waiting wins nothing at all. No single line is best against everything. |
+| Waiting is the best reply once somebody else is loud | Against at least one loud Lead, waiting beats speaking up in all 15 rows. When nobody else is loud it depends on the Circle, and if both others wait, waiting wins nothing at all. No single line is best against everything. |
 | Most often nobody gets Saturday | Between four and five games in ten end with the street empty or the last Lead gone. One or two in ten were still going at round twelve. |
 | People leave by going home more than by the Window | Per Circle of six: about two at the Window and two or three gone home. Every Circle has people at the Window in the average game. |
 | Once a voice is raised, nearly everyone ends up in it | About thirteen of the fifteen who start unaware are drawn in. If all three Leads only walk over, about five are. |
@@ -56,11 +56,11 @@ Four from each Circle at opposite ends of the street, and twelve neighbors in th
 
 | Finding | The numbers |
 |---|---|
-| Asking while the other Circle just talks loses | If neither asks, the Crew win 124 and the library 170. A Circle that asks while the other only speaks up drops to 95 (Crew) or 123 (library) wins in 300. If both ask it is back to 125 against 147. |
-| Trying to turn people costs the one who tries | A Circle that goes after the other's neighbors wins fewer games than the same Circle just asking, in each pairing. |
+| Asking while the other Circle just talks loses | If neither asks, the Crew win 125 and the library 170. A Circle that asks while the other only speaks up drops to 95 (Crew) or 121 (library) wins in 300. If both ask it is 123 against 141. |
+| Trying to turn people costs the one who tries | A Circle that goes after the other's neighbors wins fewer games than the same Circle just asking, wherever the other Circle has neighbors to go after. |
 | Both Circles asking fills the street | Every neighbor is asked. Each Circle ends with about two still beside it. |
 | Changing sides is rare | Between zero and one neighbor per game, even when both Circles try for it. |
-| The more people are brought out, the more end at the Window | With nobody asking, about two people end at the Window and three go home. With both Circles asking, about six and eight or nine. |
+| The more people are brought out, the more end at the Window | With nobody asking, about two people end at the Window and three go home. With both Circles asking, about six and eight. |
 
 **What that says about the design.**
 
