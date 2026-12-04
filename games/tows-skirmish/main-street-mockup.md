@@ -4,7 +4,7 @@
 
 **Design mock-up, third pass · 28 November 2026 · working title.** A playable sketch of the setting of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming, meaning and presentation layer over the Skirmish text edition.
 
-The world this sits in is described once, without any game's rules, in the Basin setting bible (`settings/bellweather-basin/setting-bible.md` on the library's `rc2` branch, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
+The world this sits in is described once, without any game's rules, in the Basin setting bible (`settings/bellweather-basin/setting-bible.md`, the one copy). This file is Main Street's chapter of it. The second pass was drafted by three agents and checked by two reviewers. The third pass checks the design against the bible. Changes are listed under *What changed*.
 
 ## The brief
 
@@ -17,13 +17,13 @@ Main Street shares a setting with the TOWS card game and nothing else. It propos
 
 ## Where this sits in the world
 
-**Scale.** The card game works at the level of the station's schedule. Main Street is the same weeks seen from the street: what the Lore Guide calls the station's evenings "from the other side of the set, the next morning, in the places people still meet". Its register is the Lore Guide's six small scenes. "Did you see our boy?" is a Main Street moment.
+**Scale.** The card game works at the level of the station's schedule. Main Street is the same weeks seen from the street: what the setting bible calls the station's evenings "from the other side of the set, the next morning, in the places people still meet". Its register is the Lore Guide's six small scenes. "Did you see our boy?" is a Main Street moment.
 
-**The four rules of the world, and how this game keeps them.** The bible gives the station four rules. Main Street never breaks one.
+**Four of the world's invariants, and how this game keeps them.** These are the four the game leans on hardest. The full list is checked under *Checked against the invariants*.
 
 | The world's rule | On Main Street |
 |---|---|
-| The station has no hands | Nothing on the board is the station. No piece, no card, no action belongs to it. |
+| The station has no hands outside its own building | The board is the street, a long way from that building. Nothing on the board is the station. No piece, no card, no action belongs to it. |
 | It needs a yes | Every Line is after a yes. The whole attack sequence is someone being asked. |
 | It works through an expectation somebody else creates | The pieces are neighbors leaning on neighbors about a card in a window. Often no desk asked them to. |
 | Everyone has a good reason | Every Circle wants something decent. None of them is wrong to want it. |
@@ -81,8 +81,10 @@ In a campaign a side may **call it**: elect to fail a morale test that is due, w
 
 A removed piece only has to stop counting. So nobody vanishes.
 
-- **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, reading the card in the glass. The Lore Guide already has the image: once the listings are in the shop window, "people have started stopping to check." They are fine. They are not coming back tonight.
+- **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, reading the card in the glass. The setting bible has the TV shop and its window on the street already. They are fine. They are not coming back tonight.
 - **A piece that fled went home.** That is a different thing and is shown differently: the piece simply leaves.
+
+**The sheet.** A campaign may keep a sheet of who has been at the Window, as names written down. It is never added up, it has no threshold and nothing in play looks at it. In the world it is Booking's sheet of who took part and who turned up. People at the Window are fine, were never taken, and nothing there belongs to the station.
 
 On a table the Window is a marked spot at the board edge where the TV shop front meets it, outside the playable area. On screen a piece can stay where it stopped, faded and turned toward the shop, with no collision and no targeting.
 
@@ -178,7 +180,7 @@ The six ordinary lists differ in trait edges, open skill groups, the free Reason
 | List | Circle | Wants | What the numbers say | A signature item |
 |---|---|---|---|---|
 | A | **The Crew.** The friends and whoever they Called In. | A table of their own. | Cheapest list. Best Clout at the top. No Concealment or Ranged skills: they walk up and say it. Their own cards bring late arrivals and let them pass a Calling It a Night test. The list built to stay. | "You Don't Have To" · Reference Automatic Firearm 1 · 8″/24″, +1/0, Pull 3, supply 5+ |
-| B | **The library volunteers.** They keep the one heated room open. | A seat filled. | Concealment for every role and the weakest Clout of the six. Nobody is in charge and nobody raises their voice. Steady Nerve. | "I Ran Into Your Sister" · Reference Rifle 3 · Said Quietly, Through a Friend |
+| B | **The library volunteers and who they brought.** They keep the one heated room open. The library has three volunteers, so no more than three pieces are volunteers and the rest are people they brought. | A seat filled. | Concealment for every role and the weakest Clout of the six. Nobody is in charge and nobody raises their voice. Steady Nerve. | "I Ran Into Your Sister" · Reference Rifle 3 · Said Quietly, Through a Friend |
 | C | **A Canal Street family.** Related to half the street. | A thing kept in the family. | Mobility for every role, Footing 2+, Say 3 at the head of the table. Always In Conversation. Worst Nerve: when one gives in, the rest scatter. | What People Are Saying · Reference Thrown Item 9 · a Rumor that leaves you Rattled |
 | D | **The early shift.** From the warehouse across the water. | A shift covered. | Pace 4″, Pull 4, Backbone 4, the best Nerve in the game. Hard to refuse and hard to move. Weak Will: they have been up since four and don't have it in them to check what they heard. | "Make Room" · contact item, Pull +1, Steered Aside |
 | E | **The co-op counter.** Over from Alder Landing for the evening. | A debt acknowledged. | Logistics, good Clout all the way down, a Lead with Room 3, a 5+ Reason for everyone but the Tagalong. They stay put and you come to them. | "While You're Here" · 6″/18″, +2/0, Pull 5, pulls you closer |
@@ -196,7 +198,7 @@ One design point follows from putting the Crew among the six. Their Line is true
 
 A Crew that plays this way gives up tempo for it. That is the same trade the card game asks of them, at a different scale.
 
-**Circles the canon already points at.** The Lore Guide's design notes name the station's community agents as townspeople: the woman at the TV shop, the library volunteer, the church treasurer. Two of the six Circles are built from those. Sam runs a church kitchen in Morrow Flat, so the Wednesday supper may be closer to the friends than it looks. Whether to make that link is John's call.
+**Circles the canon already points at.** The setting bible names the station's community agents as townspeople: the woman at the TV shop, the library volunteer, the church treasurer. Two of the six Circles are built from those. Sam runs a church kitchen in Morrow Flat, so the Wednesday supper may be closer to the friends than it looks. Whether to make that link is John's call.
 
 ### Two starter Circles
 
@@ -211,13 +213,13 @@ The repository's two issued starter teams, renamed. Traits, items, skills and th
 | Regular ×3 | A coworker, an uncle, a neighbor | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 7+ 7+ 7+ | "You Don't Have To", a Reason (one also has "Got a Second?") |
 | Tagalong | A brother-in-law | 6″ 5+ 5+ 3 3 1 3+ 1 8+ 8+ 8+ 9+ | "Got a Second?" |
 
-**The library volunteers** (Sample Faction 2, list B)
+**The library volunteers and who they brought** (Sample Faction 2, list B). The Lead and the Second are volunteers. At most one Regular is the third.
 
 | Role | Who | Traits | Has |
 |---|---|---|---|
 | Lead | Has the key to the heated room | 5″ 3+ 3+ 3 3 2 3+ 2 6+ 6+ 5+ 6+ | "We Saved You a Seat", a Reason · *Up the steps without slowing* |
 | Second | On the returns desk | 5″ 3+ 3+ 3 3 2 4+ 2 7+ 6+ 6+ 6+ | "We Saved You a Seat", a Reason · *Finds you behind the counter* |
-| Regular ×3 | Neighbors doing a shift | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "We Saved You a Seat", a Reason |
+| Regular ×3 | Neighbors they brought along | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "We Saved You a Seat", a Reason |
 | Tagalong | New in town, came to help | 6″ 5+ 5+ 3 3 1 3+ 1 9+ 7+ 8+ 8+ | "Got a Second?" |
 
 "We Saved You a Seat" is Reference Automatic Firearm 2 (8″/24″, +1/0, Pull 3, supply 4+). "Got a Second?" is Reference Sidearm 1 (6″/12″, +2/0, Pull 3, supply 4+, one use face to face). A Reason is light protective armour (6+, or 5+ against something said to the group).
@@ -228,7 +230,7 @@ The repository's two issued starter teams, renamed. Traits, items, skills and th
 
 | Existing mechanic | Under the heading |
 |---|---|
-| Holdings (**Mainstays**) | A Mainstay a Circle holds is one that now gets listed. A holding that buys and sells opening priority reads as Booking. Scaled donations read as the Call-In Line. Switching off the lighting reads as Engineering. One holding pays for names deleted from a roster. It is a heavy beat, it fits no desk cleanly, and it should stay rare. |
+| Holdings (**Mainstays**) | A Mainstay a Circle holds is one that now gets listed. A holding that buys and sells opening priority reads as Booking. Scaled donations read as the Ledger, Alder Landing's local desk, because a pledge is something owed. That holding sits most naturally with the co-op counter or on a board set in Alder Landing. Switching off the lighting reads as Engineering. One holding pays for names deleted from a roster. It is a heavy beat, it fits no desk cleanly, and it should stay rare. |
 | Tactical cards (**Tonight cards**) | What was on 47 before you left the house. |
 | Rated abilities | "It was on 47." |
 | Hired units (**Ask**) | Someone outside your circle who came because it was listed. One evening only (`m.hire_contract_duration`). |
@@ -248,22 +250,22 @@ Any Circle can carry any heading, the Crew included. Nobody joins the station. A
 ## The street
 
 ```
-            (board edge)
- +===========[ THE WINDOW ]===========+
- |  TV SHOP front · repair bench behind |
- +---------+   +-------------+   +-----+------+
- |LAUNDRO- |   | EMPTY SHOE  |   |   DINER    |
- |  MAT    |   |    SHOP     |   | back booth |
- +--+ door-+   +---- stoop ^1+   +-- door ----+
- ============== M A I N   S T R E E T =============
-    bench       parked truck        mailbox
- +----------------+        +----------------------+
- |    LIBRARY     | alley  |  CANAL STREET corner |
- | heated room,   |        |  porches ^1          |
- | steps ^1       |        +----------------------+
- +----------------+           to the low dam and the old ferry landing
+ +---------+   +-------------+   +------------+  +=====+
+ |LAUNDRO- |   | EMPTY SHOE  |   |   DINER    |  | TV  |
+ |  MAT    |   |    SHOP     |   | back booth |  |SHOP |
+ +--+ door-+   +---- stoop ^1+   +-- door ----+  |     |
+ ============== M A I N   S T R E E T ==========[ THE  ]
+    bench       parked truck        mailbox      [WINDOW]
+ +----------------+        +----------------------+     |
+ |    LIBRARY     | alley  |  CANAL STREET corner |=====+
+ | heated room,   |        |  porches ^1          | (board edge,
+ | steps ^1       |        +----------------------+  where the
+ +----------------+           to the low dam and     street bends)
+                              the old ferry landing
                               ^n = levels above the street
 ```
+
+The TV shop is at the far end of the block, where the street bends, and its window faces back down the street. So the Window is the board edge at that end, and every piece on the street can see it.
 
 Long ranges read as a channel: the phone, or a note left at the diner. Never a truck from the station.
 
@@ -275,7 +277,7 @@ Each is a printed encounter, used as printed.
 
 **The Sign-Up Table** (Defended marker, seven walled tiles). Indoors: a church basement before a supper. The defender draws five of its people at random and they follow **The Usual**: each activation a roll-off decides which player moves that person (`m.patrol_move`). Before the alarm nobody has asked why the visitors are there. Cover is looking like you belong. **Noticed** is someone asking who you're with. A Line said aloud raises the alarm on 2D6 plus its Pull of 10 or more (`m.alarm_noise`), and then **Word Gets Around**. People near a sheet with names on it are steadier: +2 to Nerve and Clout checks within 6 inches. Folding the table takes both slots, once. Whose hand wrote the names decides whether that is a kindness or a theft, and it can differ by evening. The hosts have home advantage: two dice, keep the lower, on Calling It a Night.
 
-**Boxing Up the Hall** (Container collection, seven walled tiles). The closed hall, and both Circles want the same urn and folding chairs for Saturday. You can't carry a box while In Conversation. This is the evening with **Nobody Around**, and that rule is the reason to play it.
+**Boxing Up the Hall** (Container collection, seven walled tiles). The old hall, opened for the evening by whoever keeps the key, and both Circles want the same urn and folding chairs for Saturday. You can't carry a box while In Conversation. This is the evening with **Nobody Around**, and that rule is the reason to play it.
 
 Two more printed encounters matter for the next section: the **crowd** encounter and the **recruitment contest**.
 
@@ -290,7 +292,7 @@ After an evening the engine runs its post-battle steps in order (`m.campaign_wra
 | Anyone still incapacitated rolls: on 1–2 they are removed and roll a lasting result | **The walk home.** |
 | Captive check: only a side left alone on the field, 2D6 plus opposing removals, 13 or more, drawn from those already removed (`m.custody_check`) | **Helping Out.** One of the people at the Window is at the winners' thing next week. |
 | Rescue challenge, exchange, sale, release | **Go and Get Them**, or it is **Settled**, or they become one of theirs. |
-| Holding income; the home holding always pays and can't be lost | **Goodwill.** Your own kitchen table is always yours. |
+| Holding income; the home holding always pays and can't be lost | **Goodwill.** Your own kitchen table is always yours. Goodwill is favors owed between neighbors. It is never the station's money: in town the station buys nothing, hires nothing and owns nothing. |
 | Critical care, paid in currency | **A Long Talk.** It costs Goodwill and the Lead's evening. |
 | Market visit | **Looking Into It** |
 | Experience and advances (bought before the next game) | **Getting Known** |
@@ -332,7 +334,7 @@ Only partly, and not mainly for the reason the first pass gave. *Shogun* is some
 | Win by follower count | **No.** You win by staying. |
 | A world that never stops running itself | **No.** Outside those encounters every piece has an owner. |
 
-So the honest answer: the opening of a patrol evening, the crowd encounter and the recruitment contest would feel like *Shogun*, and several Circles working one street at once adds to it. The rest would not. Main Street is bounded, legible and dice-driven where *Shogun* was slow and opaque, and that difference is in its favor.
+So the honest answer: the opening of a patrol evening, the crowd encounter and the recruitment contest would feel like *Shogun*, and several Circles working one street at once adds to it. The rest would not. Main Street is turn-based, dice-driven and prints its procedures, where *Shogun* ran continuously and showed the player little of its workings. The two differ in pacing and in how much the player can see.
 
 Readings those two encounters need before they are used:
 
@@ -353,6 +355,19 @@ Open presence on the street above. The Crew against the library volunteers, roun
 
 Every step is a rule the Skirmish book prints. The decisions are about who is standing next to whom.
 
+## Checked against the invariants
+
+**Parents.** Setting: Bellweather Basin setting bible, lore serial 0001 (`settings/bellweather-basin/SERIALS.md` on `rc2`). Engine: the Skirmish text edition in `engines/skirmish/`, which has no serial issued yet. Until it has one this mock-up is tied to no exact engine book, and so cannot be more than a mock-up.
+
+The bible's list, "Invariants: what every game keeps", was read line by line against this file on 28 November 2026, and again the same day after the setting's owner corrected several placements (the TV shop at the bend of Main Street, the bench behind the laundromat, the old hall opening by arrangement, and "no hands outside its own building"). Nothing here contradicts it. Most lines are kept by leaving the subject alone: nothing on the board is the station or its staff, no piece knows more about it than the rest of town, and Jo, the letter, the reunion, the year and the open questions are not touched. Four lines need watching as the game is built out.
+
+| Invariant | Where Main Street comes near it | How it is kept |
+|---|---|---|
+| The town is never to blame for what the station does with its habits | The whole game is neighbors leaning on neighbors, and "the desks' fingerprints" says they have picked up the station's habits | Every Circle wants something decent and says so. The telling never treats a Circle as the cause. This is the line most at risk in card text and gets its own review pass. |
+| The harm is small, ordinary and lasting, and it is rare | The lasting table, critical results and the Archive holding come up as often as the dice say | Most results are read as light and passing. The heavy readings are kept for the few results the dice make rare, as listed under *Where it strains*. |
+| Only the friends say it out loud | Tonight cards and rated abilities are told as "it was on 47" | Other Circles mention the listings the way anyone mentions the weather. Only the Crew's text names what the station is doing. |
+| It accepts the word no; it never punishes | Nobody Around removes a piece who is alone | Told as where a person with no company ends up, never as something done to them. |
+
 ## Where it strains
 
 - **The sneaking half of The Sign-Up Table** still plays like creeping past sentries. The social reading of cover helps; it is the weakest of the three evenings.
@@ -368,7 +383,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 - **The station is in the rules, not on the board.** Each desk's way of overstepping turned out to match one rule family. That is the new *desks' fingerprints* table.
 - **The arc became a season dial**, so the stage of the station's hold shapes the telling without adding a rule.
 - **The Crew's way** is mapped to three moves.
-- **The Window** is tied to the Lore Guide's own image of people stopping at the shop window to check.
+- **The Window** is tied to the TV shop window the setting already has.
 - **The Archive reading of the roster-deletion holding was dropped.** The Archive wants names written down, not removed.
 
 ## What changed in the second pass
@@ -376,7 +391,7 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 - **Sides.** Crew against a desk became six town Circles with the station never a side. The Bench is gone; there is one Window.
 - **Rules errors fixed.** The first sample round named a patrol encounter and then ignored its alarm, patrol draw, home advantage and walled board; it also gave a charger two dice (it is three), skipped suppression on a hit and delayed a panic move that is immediate. "The side still there wins" was true of one encounter, not all. Voluntary withdrawal is two steps and campaign only. The skip-the-reserve profile still tests Backbone and allows a save. Only another ability user can counter a rated ability.
 - **Neutral townspeople.** The first pass said the rules had none. They print bystanders and recruits.
-- **Canon.** The co-op is Alder Landing's. Bellweather's hall has closed and it has no local desk. The board is rebuilt from places the lore names.
+- **Canon.** The co-op is Alder Landing's. Bellweather's old hall has no staff and opens by arrangement, and the town has no local desk. The board is rebuilt from places the lore names.
 - **Names.** American spellings. Ratings became traits and Listing was dropped, because both collide with card-game terms. Several terms that sounded alike were separated (Clout, Speak Up, Mainstays, What's Expected, Thinks Better of It, The Usual).
 
 ## Not covered, and not verified
@@ -391,9 +406,11 @@ Every step is a rule the Skirmish book prints. The decisions are about who is st
 
 ## Open calls
 
-1. Six town Circles with the station as the Window: keep as the main framing?
-2. The six Circle identities, and the Crew on list A. List C (fast, talkative, easily Rattled) is the other honest fit.
-3. Should a campaign sheet keep a running count of who has been at the Window? It would be a record with no effect, so it is presentation, but it is a strong one.
-4. The season dial: is naming the stage for a season, with no mechanical effect, the right way to carry the arc?
-5. Should the Wednesday supper be Sam's church kitchen?
-6. Next step: a paper game of The Meeting About Saturday with three starter Circles, and a recruitment contest to test the *Shogun* feel.
+All settled on 28 November 2026. John passed calls 1 to 4 and 6 to the setting's owner, who ruled as follows.
+
+1. ~~Six town Circles with the station as the Window.~~ **Kept.** The limit: people at the Window are fine and were never taken, and nothing there belongs to the station.
+2. ~~The six Circle identities, and the Crew on list A.~~ **Accepted.** One fix: the library has three volunteers, so list B is the library volunteers and who they brought, with never more than three actual volunteers on the table.
+3. ~~A running record of who has been at the Window.~~ **Yes, as names written down.** Never a total, no threshold, and nothing fires from it. In the world it is Booking's sheet of who took part and who turned up. It must not read as a score against the town.
+4. ~~The season dial.~~ **Yes.** It uses the bible's own stage names, stays in the first arc and has no mechanical effect. A season states its stage, and play never moves the dial.
+5. ~~Should the Wednesday supper be Sam's church kitchen?~~ No. The supper is weekly in Bellweather and is not Sam's kitchen, which is in Morrow Flat.
+6. ~~Next step: a paper game.~~ **Go ahead:** The Meeting About Saturday with three starter Circles, and a recruitment contest. No engine rule changes. Any setting gap the paper game shows goes to the setting's owner as a proposal. **Played:** see [`working/paper/paper-games.md`](working/paper/paper-games.md).

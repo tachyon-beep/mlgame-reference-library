@@ -2,13 +2,15 @@
 
 > **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/basin-expansion-proposal.md`). Paths in the text point at the library layout.
 
+**Adjudicated 28 November 2026. Superseded by the setting bible.** The setting's owner ruled on every entry here, and what was accepted is now chapter 8 of `settings/bellweather-basin/setting-bible.md` on the `rc2` branch, in the owner's wording. Several entries were declined or changed; see the outcome table in `lore-handoff.md` beside this file. This document is kept as the record of what was proposed and why. Do not work from it.
+
 **Draft 3 · 28 November 2026 · a proposal, not canon.** Nothing here is true of the Basin until John accepts it and the setting's owner lane writes it into the bible. This is the first use of ADR-0003.
 
 ## What this is for
 
 The Basin was written for one game, a card game about evenings at a station, so it is rich in programs and thin in everything else a game might need: streets, standing groups, routes, calendars, things that come in sets. This proposal adds content so the same world can feed tactical, strategy, puzzle and story games.
 
-Every addition is a fact about the world. None is a rule, and none assumes who the players are or that there are two sides. The base text is the setting bible on the library's `rc2` branch (`settings/bellweather-basin/setting-bible.md`).
+Every addition is a fact about the world. None is a rule, and none assumes who the players are or that there are two sides. The base text is the setting bible (on the library's `rc2` branch when this was written; now on `main`) (`settings/bellweather-basin/setting-bible.md`).
 
 **How it was made.** Four drafters each read the full bible and the invariants below and proposed additions for one kind of game: tactical, strategy, puzzle, story. That gave 78 proposals, sorted into a first draft. An independent reviewer then read that draft against the bible, the card game's rulebook, chapter and program text, and the Main Street mock-up, and tried to break it. It found 3 blockers, 21 things to fix and 15 minor points. This draft is the result. The drafters' text and both reviews are kept in `working/` beside this file. They are raw material only, and this document wins where they differ.
 
@@ -73,7 +75,7 @@ Each entry ends with tags.
 
 *The old single township is one printed line in the bible. This module turns it into things that can be held and counted. Mostly what it left is remnants.*
 
-**1.1 Basin Township.** The old township was called Basin Township and met in a room above the hall in Bellweather. It was wound up when the mine cut back. Its minute books were boxed when it was wound up. *Township. Risk: low. Draft 2 put the boxes in the county records office, which is where Devon works. That is a paper trail in a friend's hands, and it is now open call 9.*
+**1.1 Basin Township.** The old township was called Basin Township and met in a room above the hall in Bellweather. It was wound up when the mine cut back. Its minute books are in the county records office. The cable company's own papers went with the sale and are not among them. *Township. Risk: low. Accepted by John, 28 November, as canon for every game.*
 
 **1.2 How the Basin dates things.** Older people date by township days, and the wire went in late in them. After that it is "before the cuts" and "after". Only the friends' generation says "the Jo years", and nobody else knows what they mean by it. *Township, with Lantern for the last sentence. Risk: low.*
 
@@ -165,7 +167,7 @@ Each entry ends with tags.
 
 **5.2 The day room.** Four residents decide what the day-room set shows and when it goes off: the township's last clerk, a mine hoist man who wants it off at nine, the last driver of the late bus, the woman who ran the hall kitchen. A tie goes to the night staff. *Town, Station and Friends. Risk: low.*
 
-**5.3 Kin across towns.** Cal and Donna Tolliver are in-laws with an empty house between them. Bea Niemi and Etta Saari are sisters who do not mention the co-op. Lupe Morales is Rudy Salazar's mother-in-law. *Town. Risk: medium. It binds printed people more tightly than the bible does.*
+**5.3 Kin across towns.** Cal and Donna Tolliver are in-laws with an empty house between them. Lupe Morales is Rudy Salazar's mother-in-law. *Town. Risk: low. Accepted by John, 28 November. A third tie, Bea Niemi and Etta Saari as sisters, is dropped: it joined two towns' local-desk stories in one family.*
 
 **5.4 How the town knows the six.** Each is known singly, by a day job. Most people have met one or two and could not name all six. *Friends. Risk: low. This is what lets a friend appear at the edge of someone else's story.*
 
@@ -305,15 +307,17 @@ Main Street invented six town Circles and asked whether the setting really conta
 
 ## Open calls for John
 
+*Calls 10 to 13 are no longer waiting on John. On 28 November he asked that the remaining lore changes be reviewed against one test (does it break anything else) and passed to the setting's owner to adjudicate. See `lore-handoff.md` beside this file.*
+
 1. **The 1997 studio.** Decided, 28 November: two sites, with the mast as a third (2.10, 2.12). The Lantern Room was recorded in the street-door studio in Bellweather, the obligation behind the Host began there, and the Host is met there most often. Two consequences to confirm. The laundromat is therefore not just an ordinary place: it is the one spot in town where the station is present, so Opal Rasmussen (who worked the counter next door) and Odell Varga (three hours there every Thursday) are close to it and need writing with care. And it bears on where Mara's letter sat. The bible leaves where the letter is now open, and nothing here closes it, but "on a desk in the empty station" now has two possible buildings and the setting lane will have to choose its words.
 2. **How thin the valley is.** Decided, 28 November: grow and cut back. Module 7 adds twelve things that closed, and Modules 3, 4 and 6 now show much of what still runs as reduced. Nothing was deleted to get there: under the ruling that the bible should be as detailed as practicable, a thing that used to run is kept as detail of what it was.
 3. **Customs that echo the station.** Decided, 28 November: allowed. Entries 1.8, 2.9, 3.6, 4.4, 4.7, 4.9, 6.11 and 6.12 are marked Echo with the desk each belongs to. The desk named on each is my reading and the setting lane should check it.
-4. **The kin ties between printed people** (5.3). Note that Bea and Etta as sisters joins two towns' local-desk stories in one family.
-5. **The cast as an appendix** (5.1), and which four or five people, if any, are promoted into the bible.
-6. **The second arc.** The bible now says "nothing here stops" a story being set there, while the card chapter treats it as backdrop. Two questions: may a game be set there, and must every addition stay true there? Today several are first-arc only and are tagged so.
-7. **The librarian** (5.9). The principle is yours already. The instance is that "the librarian" is Ines. The bible also lists four figures as "Unnamed" (the woman at the TV shop, the woman in Morrow Flat and her brother, the night driver, the mail carrier). I have read those as left open on purpose. Say if they are gaps too.
-8. **What a game may fix for itself.** Populations, distances and set sizes are open or approximate here, and a strategy or puzzle game has to pick numbers. Proposed rule: a game may fix an open number for itself if it says so and keeps the relative order the bible gives.
-9. **Where the township's papers are** (1.1). In the county records office they are in Devon's hands.
+4. **The kin ties between printed people** (5.3). Decided, 28 November: the Tollivers and Lupe and Rudy accepted, Bea and Etta dropped.
+5. **The cast as an appendix** (5.1). Decided, 28 November: all of them stay in the bible as a roster, and a name moves into the main text only when a game uses it.
+6. **The second arc.** Decided, 28 November: a game may be set there, and an addition need not hold there if it is tagged with its stage. A game may also reach into the later stages for a reason in the fiction for an effect it already has, which never varies a rule (ADR-0001, 6b).
+7. **The librarian** (5.9). Decided, 28 November: Ines is the Bellweather librarian, and the four unnamed figures stay unnamed. John's suggestion, for the setting's owner to decide: an annex at the end of the bible recording open hooks.
+8. **What a game may fix for itself.** Decided, 28 November: a game may fix an open number for itself but may not claim it is the whole (ADR-0001, 6a).
+9. **Where the township's papers are** (1.1). Decided, 28 November: the county records office, with the cable company's papers gone with the sale. This is canon for every game.
 10. **Whether the old hall can still be used** (1.7, 2.7). The bible and a card use its closing as a loss.
 11. **Whether "circle" and the Main Street block become setting vocabulary** (2.4, 4.1).
 12. **Whether Bellweather was the township seat** (1.1). It quietly answers which town is biggest.

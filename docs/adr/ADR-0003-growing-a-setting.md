@@ -2,7 +2,7 @@
 
 > **Library note (28 November 2026).** Moved here with its history from the skirmish engine's repository (necro, branch `claude/project-thread-fpult3`, `rules/neutral/future/adr/ADR-0003-growing-a-setting.md`). Paths in the text point at the library layout.
 
-**Status:** Proposed
+**Status:** Accepted (John, 28 November 2026)
 **Date:** 28 November 2026
 **Deciders:** John
 **Depends on:** ADR-0001, ADR-0002
@@ -42,6 +42,15 @@ Prefer additions that generate situations over additions that only list things. 
 
 A detail that first appeared in a game can be a fact of the setting, and the game is then simply using the setting the way any other game could. The test is how it is written, not where it came from. A canon event may have named consequences: "here are three things that happened as a result" is a fact about the world, on the understanding that other things happened too and went unrecorded. What does not belong in the setting is a count or limit stated as if the world could hold no more because one engine has room for no more. So the bible says three things happened. It does not say only three could. The same event can be picked up from any direction. The card game uses the first calls to Mara as its opening jobs. Another game could spend its whole length on the six getting out to a closed station to find out why one of them is being called from it. Both are the same canon event, and neither owns it.
 
+### Questions from a game
+
+There are two cases, and they are handled differently.
+
+- **Ask first.** A conflict in the bible, or a gap whose filling would touch printed text, another game, a lore invariant or a question the bible leaves open on purpose. The game's lane does not settle it. It asks the setting's owner and waits for the ruling.
+- **Fill, then report.** A plain gap that touches none of those. The game's lane may fill it without asking, as set out under "The lore is as universal as the rules" below, and registers the fill with the owner straight away. The fact is canon from the moment it is registered, unless the owner rejects it.
+
+If a lane is not sure which case it has, it is the first. Either way the owner's ruling, or the registered fill, goes to every lane building on that setting, not only the one that asked. What a lane learns about growing or using a setting, beyond the fact itself, goes to the design wiki.
+
 ### What an addition may never do
 
 - Change or contradict a lore invariant.
@@ -50,6 +59,10 @@ A detail that first appeared in a game can be a fact of the setting, and the gam
 - Raise the tone ceiling, or concentrate harm on one person or one kind of person.
 - Exist only to make one game work. If it would be false in another game, it belongs in that game's chapter, as presentation or interpretation.
 - Turn something that happened in one game's play into a fact. Outcomes of play are possible histories, not canon.
+
+**The lore is as universal as the rules.** A reasonable change that breaks nothing else is permitted, and a game's lane may make it without asking: if no game cares where the township's papers are kept, the lane that needs them somewhere may place them. Having placed them, that is where they are, for every game. The fact travels back up to the bible and binds all games from then on, exactly as a rule in the engine would. So the freedom to fill a gap comes with the duty to report it to the setting's owner, who adjudicates anything that touches printed text or another game. *(John, 28 November 2026.)*
+
+**When the owner says no.** The setting's owner may reject a change. It does not reject unreasonably, but it will not let one game alter what carries weight for another. A rejection is not an invitation to argue the change through or to route round it. The game's lane then has to make its game work without it, and that usually means stepping back and adjusting the game at a larger scale (a different slice, a different reading of an effect, a different stage), as ADR-0002 does when a concept will not fit an engine. *(John, 28 November 2026.)*
 
 A game's silence is not an invariant. If a game built on the setting never names a person, a place or a date, that is a gap the setting may fill, not a fact the setting must protect. Games are not fixed consumers of the setting. The setting may change under them, on the same condition the engine works to: the change has to be one every game built on it can take. "Can take" means the game is still true as printed, or can be made true with a small patch its owner agrees to. Naming the librarian passes: a card that says "the librarian" is still true, and a game that wanted the name could add it in a line. The cost rises with how much a game leans on the thing being filled. If a game had the librarian as its central character, naming her or giving her a history would be a change to that game, and its owner would have to be asked first. Only something the bible leaves open on purpose, and says so, is protected from being filled.
 
