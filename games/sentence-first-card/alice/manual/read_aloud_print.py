@@ -21,7 +21,11 @@ from .read_aloud_cards import faces, verify_copy
 
 HERE = Path(__file__).resolve().parent
 PARENT = ROOT / "releases/Sentence-First-Manual-0001.20261202T1153Z.pdf"
-DEFAULT = HERE / "Sentence-First-Manual-0001.20261202T1739Z.md"
+DEFAULT = HERE / "Sentence-First-Manual-0001.20261204T1545Z.md"
+# Numbered pages whose plates in the parent book were generated with AI (its
+# credits say ten were). From 0001.20261204T1545Z the manual carries only
+# John Tenniel's public-domain engravings, so these ten are left out.
+AI_PLATES = frozenset({1, 5, 35, 37, 41, 47, 51, 57, 60, 64})
 LABEL = re.compile(
     r"^(Still on the board at game end|Way In A/B|Make Sense A/B|Last Word A/B|"
     r"Left behind|Clean head start|Opener rounds|Stage Objection|Pet Peeve|Soft spot|"
@@ -230,6 +234,14 @@ def sheet_page(n, text):
 def browser_pdf(source, parent, out, cards, work):
     number = reference_pages(source)
     css, art = assets(work, parent)
+    # The AI plates are the parent's greyscale JPEGs; the Tenniel engravings are
+    # transparent PNGs. Check both before leaving any plate out.
+    for n, tag in art.items():
+        if (n in AI_PLATES) != ('.jpeg"' in tag or '.jpg"' in tag):
+            raise ValueError(f"Unexpected plate on page {n}: {tag[:60]}")
+    if len(AI_PLATES & art.keys()) != 10:
+        raise ValueError("Expected ten AI plates in the parent book")
+    art = {n: tag for n, tag in art.items() if n not in AI_PLATES}
     with ZipFile(DESIGN) as design:
         for name in ("white-rabbit-herald.png", "alice-and-the-flamingo.png"):
             (work / name).write_bytes(

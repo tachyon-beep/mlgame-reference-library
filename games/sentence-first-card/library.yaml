@@ -5,7 +5,8 @@ engine: card
 setting: sentence-first
 # Imported 4 December 2026 from tachyon-beep/sentence-first with full history
 # (default branch codex/playtest-readiness at 607de1c). Authoritative edition:
-# Alice 0001, player's manuscript 0001.20261202T1739Z on Docket
+# Alice 0001, player's manuscript 0001.20261204T1545Z (1739Z without the AI
+# plates) on Docket
 # 0001.20261128T1215Z (see releases/README.md). The repository's own README.md
 # and alice/CHANGES.md describe the editions, tools and studies.
 licence: "Public-domain sources; the project's own additions CC-BY-4.0"
