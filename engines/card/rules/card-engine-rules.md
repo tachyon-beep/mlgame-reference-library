@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1215Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261204T1950Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -123,7 +123,9 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 ## 4. Setup
 
-**SU-01 Roles.** Choose who is Solver and who is Setter.
+Setup runs in this order: SU-01, then the prologue (section 14), then SU-02 to SU-08, then SU-09.
+
+**SU-01 Roles.** Choose who is Solver and who is Setter. Then play the prologue (section 14) before step SU-02.
 
 **SU-02 Deal the board.** Set the finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal five face up in a row, left to right, at positions **I, II, III, I, II**. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
 
@@ -139,7 +141,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **SU-08 Draw.** Each role shuffles its deck and draws five cards privately. There is no mulligan. Drawing from an empty deck gives nothing. Discards are public and are never shuffled back into a deck.
 
-**SU-09 Begin.** Play the prologue (section 14). Then begin cycle 1 with its refresh phase (RF-01).
+**SU-09 Begin.** Apply the prologue's result (PL-04). Then begin cycle 1 with its refresh phase (RF-01).
 
 ## 5. The cycle
 
@@ -508,7 +510,7 @@ A short opening that teaches the operation before the first cycle. Every game su
 - **Operation.** Six ticks; the Solver may only Challenge or Withdraw. Openers are never narrowed. The Setter may intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. No scouting, no anchors.
 - **No points.** A concession makes the job Salvaging and records nothing. An overrun fatigues the party and records nothing.
 
-**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup (section 4). Then apply the result: add the head start to the Solver's starting position, or let the Setter place the residue: that problem's own faction helper, at one of the five opening problems, within its room, under the ordinary helper rules.
+**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup steps SU-02 to SU-08. Then, at SU-09, apply the result: add the head start to the Solver's starting position, or let the Setter place the residue. To place the residue, the Setter chooses one of the five opening problems and places that problem's own faction helper there, within its room, under the ordinary helper rules.
 
 ## 15. Variants
 
