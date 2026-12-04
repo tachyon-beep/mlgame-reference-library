@@ -1,0 +1,42 @@
+# The One Who Stayed card game: product serial register
+
+A product is one game: one engine serial paired with one lore serial, and the game book that joins them. A product serial is a formal release, cut by John's decision. The game book is authoritative only for its pairing, and only through its two parents; it is never authoritative on its own.
+
+## Product serials
+
+| Product serial | Cut | Engine parent | Lore parent | Game book |
+|---|---|---|---|---|
+| **0001** | 28 November 2026 (John) | [Card engine rules](../../engines/card/rules/card-engine-rules.md) serial 0001, version 0001.20261128T1215Z (`card-engine-rules.md` SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`) | [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) lore serial 0001, version 0001.20261128T1120Z (`setting-bible.md` SHA-256 `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef`) | TOWS RC2 card rules on `rc2` at 5dd1447 (`playtest/rulebook.md` SHA-256 `3bd8665ae6ed39851dabe17f780f2206dc84825c7cf26d662b8009eadd78d6b1`), as printed in edition 0001.20261128T1434Z with its inherited engine clarifications, with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md` |
+
+Product 0001 is the first complete product in the Machine Learning - Game Reference Library: a game whose engine and setting are both released serials. How the TOWS terms map to the engine is in [ENGINE-CONFORMANCE.md](ENGINE-CONFORMANCE.md).
+
+## Versions and errata
+
+Testing and formal verification will find wording mistakes where the game book and engine 0001 disagree. Each fix is an erratum under the engine register's [errata procedure](../../engines/card/rules/SERIALS.md#errata): the engine rules and this book are corrected in the same change, and a version row is added here. Errata never need a new product serial.
+
+| Version | Change |
+|---|---|
+| 0001.20261128T1123Z | Product serial 0001 cut on engine version 0001.20261128T1123Z |
+| 0001.20261128T1132Z | Engine pin moved to 0001.20261128T1132Z (the errata rule, wording only). No change to the game book |
+| 0001.20261128T1158Z | Engine pin moved to 0001.20261128T1158Z (version stamp for the typeset edition, no rule change). No change to the game book |
+| 0001.20261128T1201Z | Engine pin moved to 0001.20261128T1201Z (erratum; no change to TOWS play, since every TOWS specialist has an anchor and TOWS already words CH-04 without "cancelled"). Book alignment of hand privacy and the prelude refresh wording is with the RC2 lane |
+| 0001.20261128T1211Z | Engine pin moved to 0001.20261128T1211Z (roles not seats; prologue core). TOWS already plays its prelude, so no change to the game book |
+| 0001.20261128T1215Z | Engine pin moved to 0001.20261128T1215Z (engine named Docket; Stand Down works in the reserve). The book's Stand Down wording is with the RC2 lane |
+| 0001.20261204T0907Z | Game book pin briefly moved to `rc2` 146cc49. Withdrawn at 0001.20261204T1225Z, below |
+| 0001.20261204T1225Z | Game book pin restored to `rc2` 5dd1447, the text John's edition 0001.20261128T1434Z was built from. That edition carries the engine wording itself (its "Inherited engine clarifications" page), so it already matches engine 0001.20261128T1215Z, including the prelude as core. The `rc2` book is the working copy: from e01212f it is written against lore serial 0002, so it belongs to a later product edition or serial, not this one |
+
+## Editions
+
+| Edition | What it is | Parents |
+|---|---|---|
+| 0001.20261128T1434Z | The authoritative typeset *Comprehensive Rulebook* (106 pages), issued by John. PDF SHA-256 `b098e99f6c96c2fb4c05712178e24d0e5b81ce2845a01b78f1dfcf15fe9a1fb6`; a text extract is kept under `releases/tows-card/0001/` | Engine 0001.20261128T1215Z, lore 0001 at version 0001.20261128T1120Z, game text `rc2` 5dd1447 |
+
+Lore serial 0001 was later cut at version 0001.20261128T1154Z. This edition names the earlier version 0001.20261128T1120Z, as printed; the edition is not changed after the fact.
+
+## Known gap
+
+Engine serial 0001 has no formal specification yet. The authority order puts a formal specification above the engine rules; until a TLA+ model of serial 0001 exists, the engine rules are the top authority for this product's mechanics.
+
+## Cutting a new product serial
+
+A new product serial is cut when John decides, usually when the game moves to a new engine or lore serial or the game book is released again. Updates to the game book between releases are tracked as versions of the current product serial, written `0001.<UTC time>`.
