@@ -10,7 +10,7 @@ Turn the program card toward both seats. Put its position marker at the left edg
 
 **From the booth.** Put a prepared cart where moving equipment will tie up the crew’s hands. Its numbered slip and the price you paid belong in public view. A player who visits the other program has made your cart sit idle for a Night. If the library survives, the cart will still be there when it becomes due. If the studio closes, that preparation returns unbound. There is an actual difference between parking at those doors even if the World spends no response tonight.
 
-**When The Foldout Table (P05) is on the board.** At I, viewers bring spare leads and plugs. The boxes are on the public counter. Someone from another job can draw on them too. Either seat taking ordinary Day Supplies gets 3. By III, viewers are phoning in tips: a bench with room, a driver still awake. Either desk taking the ordinary Day Draw hears two leads and draws two cards. The Morning Delivery uses its own printed effect. Read the current row before taking an ordinary Day action. On The Farewell Jo Never Filmed (P10), spare cutting time at III makes preparing Plans cheaper even for a crew at another site. At IV the booth bills for that time again. Anyone who booked ahead has already paid.
+**When The Foldout Table (P05) is on the board.** At I, viewers bring spare leads and plugs. The boxes are on the public counter. Someone from another job can draw on them too. Either seat taking ordinary Day Supplies gets 3. By III, viewers are phoning in tips: a bench with room, a driver still awake. Either desk taking the ordinary Day Draw hears two leads and draws two cards. The Morning Delivery uses its own printed effect. Read the current row before taking an ordinary Day action. On The Farewell Jo Never Filmed (P10), spare cutting time at II makes preparing Plans cheaper even for a crew at another site. At III the booth bills for that time again. Anyone who booked ahead has already paid.
 
 ## Reading a card and its program panel
 
@@ -63,6 +63,6 @@ The crew has the recording. The World has put two other programs through to thei
 
 ## Read the routes aloud · The Summer Special
 
-**Approach.** Call the booth on the live return or quietly check with the guest who remembers the booking. **Undertaking.** Send the announcer a cue and talk them through tonight’s introduction, or find the maker’s original cue on tape and patch the deck into the booth. **Securing.** Read the agreed billing back to the desk from memory, or load the closing cue by hand and send it to the outgoing feed.
+**Approach.** Ask the singer what was agreed, or check the booking slip backstage. **Undertaking.** Put out the one song and nothing more, or find the producer’s tape and load it for the slot that follows. **Securing.** Say on air who is booked next, or see the guests to the door and call the shuttle.
 
 Choose a route separately at each stage. The panel for [P24 The Summer Special](#P24) gives its actual requirements at each dial position.

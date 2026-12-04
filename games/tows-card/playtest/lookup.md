@@ -30,6 +30,7 @@ A **figure** is a friend, fixture, specialist or helper. A **permanent** is a pr
 | Public identities | Number matching tokens and preparation slips. A publicly learned identity stays known through reassignment or reclaim. |
 | Crew economy | Supplies 0–12, four Day actions, available effort per friend, Fatigue and anyone Called Away. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
+| The finale | Which finale is booked and who booked it, face up beside the listings until it enters. The other two are put away. |
 | Local state | Position, place in the row (left is oldest), point tokens and Ratings token, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
 | A fixture or holding | Strain 0–3, broken/used/Drive on fixtures; temporary or permanent status on holdings. Keep attachments with hosts. |
 | A Night | Party, carried kit, target, stages cleared, cues spent 0–6, Salvaging status, and recorded points by source. The first counted H20 helper contribution in the whole game has its own World-point marker. |

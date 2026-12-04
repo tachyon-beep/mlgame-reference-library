@@ -1,6 +1,6 @@
 # Bellweather art review · 26 November 2026
 
-Page numbers refer to the [Bellweather art library](../print-and-play/TOWS-Art-Library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
+Page numbers refer to the [Bellweather art library](../print-and-play/tows-card-0001-20261204T1216Z-art-library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
 
 | Art PDF | Kind of feedback | Finding and editorial decision |
 |---|---|---|
@@ -32,7 +32,7 @@ Page numbers refer to the [Bellweather art library](../print-and-play/TOWS-Art-L
 
 Original AI-assisted editorial analysis by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-[Subsequent print review, independent plate reports and final decisions](../print-art-audit-2026-11-26/README.md) cover the Morrow Flat ridge, wheel stand, dryer enamel, kitchen bicycle and early-shift casting.
+[Subsequent print review, independent plate reports and final decisions](../studies/print-art-audit-2026-11-26/README.md) cover the Morrow Flat ridge, wheel stand, dryer enamel, kitchen bicycle and early-shift casting.
 
 ## Regional art direction
 

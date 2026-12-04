@@ -1,10 +1,8 @@
 kind: setting
 name: bellweather-basin
-title: Bellweather Basin (setting of The One Who Stayed)
+title: "Bellweather Basin: World Guide"
 # The setting bible (setting-bible.md, the single manuscript, edited directly since
-# RC2-13) is on the rc2 branch (S3, S7). The retired Basin
-# primer (primer.md) and the proposals (proposals/, not canon) came from necro fpult3
-# with their history (S4). README.md says which file is canon.
+# RC2-13), its register SERIALS.md and its PDF. README.md says which file is canon.
 licence: CC-BY-4.0
 ml_clean: true
 status: active

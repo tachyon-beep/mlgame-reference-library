@@ -110,7 +110,7 @@ export function Card({
 
 /** One of the six friends: who they are, what they can do, how they are tonight. */
 export function FriendCard({
-  name, capabilities = [], line, tags = [], effort = 2, effortMax = 2, fatigue, stunned = false, committed = false,
+  name, capabilities = [], line, tags = [], effort = 3, effortMax = 3, fatigue, stunned = false, committed = false,
   revision, scale, onTable = false, grow = false, className,
 }) {
   const caps = parseClauses(capabilities);
@@ -190,13 +190,13 @@ const STAGES = [['approach', 'Approach'], ['undertaking', 'Undertaking'], ['secu
 /** A programme's public panel: its dial rows and the routes through each stage. Also the small draw slip. */
 export function ProgrammePanel({
   id, title, tier = 'Minor', faction, hold, final, tightFrom, secure, conclusion, arrivals, reward, rows = [],
-  position, seals = {}, variant = 'panel', scale, onTable = false, className,
+  position, seals = {}, routeNames, variant = 'panel', scale, onTable = false, className,
 }) {
   const last = final || rows.length || 4;
   const awards = (
     <Fragment>
       {secure != null && <Stamp variant="tag" tone="crew" glyph="crew">Secure {secure}</Stamp>}
-      {conclusion != null && <Stamp variant="tag" tone="world" glyph="world">Concludes {conclusion}</Stamp>}
+      {conclusion != null && <Stamp variant="tag" tone="world" glyph="world">Airs {conclusion}</Stamp>}
     </Fragment>
   );
   if (variant === 'slip') {
@@ -230,7 +230,14 @@ export function ProgrammePanel({
       <div className="tows-panel__grid" role="table" aria-label={'Routes for ' + title}>
         <div className="tows-panel__row tows-panel__row--head" role="row">
           <span className="tows-panel__colhead slug" role="columnheader">Dial</span>
-          {STAGES.map(([, label]) => <span key={label} className="tows-panel__colhead slug" role="columnheader">{label}</span>)}
+          {STAGES.map(([key, label]) => (
+            <span key={label} className="tows-panel__colhead slug" role="columnheader">
+              {label}
+              {routeNames && routeNames[key] && Object.entries(routeNames[key]).map(([letter, text]) => (
+                <span key={letter} className="tows-panel__routename"><b className="code">{letter}</b>{text}</span>
+              ))}
+            </span>
+          ))}
         </div>
         {rows.slice(0, last).map((row, i) => {
           const n = i + 1;

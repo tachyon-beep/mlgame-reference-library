@@ -10,7 +10,7 @@
 
 ## The grid (John, 28 November 2026)
 
-Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: the walled setting in impaired/, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](../../settings/bellweather-basin/primer.md), with its notes in [basin-bible-notes.md](../../settings/bellweather-basin/proposals/basin-bible-notes.md).
+Two independent axes. One is the dry mechanical reference games, such as *ML Reference Library · Reference Game Series · Skirmish*. The other is settings only: the walled setting in impaired/, TOWS, Alice and so on. Each intersection is a specific game someone can download and play. A setting bible carries no rules, an engine book carries no setting, and each intersection has one chapter that joins them. The first setting bible written this way is [Bellweather Basin](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/settings/bellweather-basin/primer.md), with its notes in [basin-bible-notes.md](../../settings/bellweather-basin/proposals/basin-bible-notes.md).
 
 ## The method: putting a setting onto an engine it wasn't made for
 

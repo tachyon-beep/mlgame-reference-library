@@ -1,6 +1,6 @@
 # Sentence First
 
-Editorial playtest manuscript **0001.20261202T1153Z**, based on the [issued Beat edition](../../releases/Sentence-First-Manual-0001.20261130T2250Z.pdf). Alice stock **0001.20261202T1153Z** · Docket **0001.20261128T1215Z**. Page numbers refer to the issued edition.
+Editorial playtest manuscript **0001.20261202T1153Z**, based on the [issued Beat edition](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/games/sentence-first-card/releases/Sentence-First-Manual-0001.20261130T2250Z.pdf). Alice stock **0001.20261202T1153Z** · Docket **0001.20261128T1215Z**. Page numbers refer to the issued edition.
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 

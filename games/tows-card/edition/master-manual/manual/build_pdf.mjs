@@ -1,7 +1,7 @@
 // Build the master manual: book.json + the design system -> manual/manual.html -> PDF.
 //
-//   node manual/build_pdf.mjs            paper ground  -> manual/out/TOWS-Comprehensive-Rulebook-r13.pdf
-//   node manual/build_pdf.mjs --white    white ground  -> manual/out/TOWS-Comprehensive-Rulebook-r13-print.pdf
+//   node manual/build_pdf.mjs            paper ground  -> manual/out/tows-card-0001-<stamp>-rulebook.pdf
+//   node manual/build_pdf.mjs --white    white ground  -> manual/out/tows-card-0001-<stamp>-rulebook-print.pdf
 //
 // The book is rendered in passes. Each pass prints a PDF with a probe page of links to every anchor, reads back
 // which page each anchor landed on (pagemap.py), and feeds those numbers into the contents, the indexes and every
@@ -62,7 +62,7 @@ const html = (pages, probe) => `<!doctype html>
 <html lang="en-GB" data-theme="paper">
 <head>
 <meta charset="utf-8">
-<title>The One Who Stayed: Comprehensive Rulebook</title>
+<title>${book.meta.pdf_title || 'The One Who Stayed: Comprehensive Rulebook'}</title>
 <link rel="stylesheet" href="../build/tokens.css">
 <link rel="stylesheet" href="../design-system/components/bundle.css">
 <link rel="stylesheet" href="manual.css">
@@ -127,7 +127,9 @@ for (let pass = 1; pass <= 4; pass++) {
   if (pass === 4) throw new Error('Page references did not converge');
 }
 fs.writeFileSync(`${out}/pages.json`, JSON.stringify(pages, null, 1));
-const final = `${out}/TOWS-Comprehensive-Rulebook-r13${ground === 'white' ? '-print' : ''}.pdf`;
+// Named <name>-<serial>-<UTC time>-<part>; `npm run release` sets TOWS_STAMP once for the whole build.
+const stamp = process.env.TOWS_STAMP || new Date().toISOString().replace(/[-:]/g, '').slice(0, 13) + 'Z';
+const final = `${out}/tows-card-0001-${stamp}-rulebook${ground === 'white' ? '-print' : ''}.pdf`;
 info = await render(pages, false, final);
 if (info.clipped.length) throw new Error('Clipped panels: ' + info.clipped.join(', '));
 console.log('clipped:', info.clipped.length ? info.clipped : 'none');

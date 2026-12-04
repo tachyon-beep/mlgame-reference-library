@@ -1,11 +1,16 @@
 # Bellweather Basin
 
-The setting of *The One Who Stayed*, kept apart from any game's rules. Games set here: [games/tows-card/](../../games/tows-card/README.md) (the card game) and [games/tows-skirmish/](../../games/tows-skirmish/main-street-mockup.md) (*Main Street*, a mock-up on the skirmish engine).
+The setting of *The One Who Stayed*, kept apart from any game's rules. It establishes the shared facts for every work set in the Basin: the history of Channel 47, the six friends, the four towns and the futures open to them. Games set here: [games/tows-card/](../../games/tows-card/README.md) (the card game) and [games/tows-skirmish/](../../games/tows-skirmish/main-street-mockup.md) (*Main Street*, a mock-up on the skirmish engine).
 
 | Path | What it is | Canon? |
 |---|---|---|
-| `setting-bible.md` (on the `rc2` branch) | The Basin setting bible: the single setting manuscript, edited directly (John, 28 November 2026; RC2-13 retired the Lore Guide manuscript and the split generator). It and its illustrated edition, `Bellweather-Basin-Setting-Bible.pdf`, are on the library's `rc2` branch only; they are not on `main` until rc2 merges. | **Yes** |
-| [primer.md](primer.md) | The short Basin primer, written in the skirmish engine's repository (necro) as `basin-bible.md`. Retired on 28 November 2026: it is now a stub that only points to the bible. Its last full text is in its history (`git log --follow -p -- settings/bellweather-basin/primer.md`). It is not the bible. | No |
-| [proposals/](proposals/) | Not canon. Proposals and working notes against the bible, from necro with their history: [basin-expansion-proposal.md](proposals/basin-expansion-proposal.md) is a live proposal (draft 3): nothing in it is true of the Basin until John accepts it and the setting's owner lane writes it into the bible. [basin-bible-notes.md](proposals/basin-bible-notes.md) is historical (the primer's provenance and handoff notes, superseded). | No |
+| [setting-bible.md](setting-bible.md) | The single setting manuscript, edited directly (John, 28 November 2026; RC2-13). Change shared facts here. | **Yes** |
+| [bellweather-basin-0002-20261130T1456Z-world-guide.pdf](bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | *Bellweather Basin: World Guide*, the illustrated edition typeset from the manuscript, lore serial 0002, built 30 November 2026 at 14:56 UTC | Yes (an edition of it) |
+| [SERIALS.md](SERIALS.md) | The register of lore serials and versions | |
+| [proposals/](proposals/) | Not canon. [basin-expansion-proposal.md](proposals/basin-expansion-proposal.md) is a live proposal (draft 3): nothing in it is true of the Basin until John accepts it and it is written into the manuscript. [basin-bible-notes.md](proposals/basin-bible-notes.md) is historical. | No |
+
+The card game applies the setting in its [Card Game Setting Guide](../../games/tows-card/print-and-play/tows-card-0001-20261204T1216Z-setting-guide.pdf), built from the [game manuscript](../../games/tows-card/edition/setting-companion/card-game-chapter.md). The Comprehensive Rulebook governs play.
+
+Lore serial 0001 was cut by John at version 0001.20261128T1154Z (commit `d040230`); its typeset edition was built at commit `e035f86`. Read either with `git show <commit>:settings/bellweather-basin/setting-bible.md`. The manuscript has changed since the World Guide was last built (a scope note restored at 16:09 UTC on 30 November), so rebuild the PDF at the next change.
 
 How a setting grows is set out in [ADR-0003](../../docs/adr/ADR-0003-growing-a-setting.md).
