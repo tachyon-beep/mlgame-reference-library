@@ -37,6 +37,7 @@ class Contest(M.Game):
         g.shots = 1  # nobody waits in this encounter
         g.woken = g.round = 0
         g.asked = g.turned = g.refused = 0
+        g.prio = 0
         g.units = []
         for i, sheet in enumerate((M.SHEET1, M.SHEET2)):
             for k, (role, st, it, sv) in enumerate(sheet[:4]):
@@ -122,8 +123,12 @@ class Contest(M.Game):
     def run(g):
         while g.round < M.MAX_ROUNDS:
             g.round += 1
-            a, b = g.d6(), g.d6()
-            order = [0, 1] if a >= b else [1, 0]
+            a, b = g.d6(), g.d6()  # m.priority_duel
+            while a == b and g.round == 1:
+                a, b = g.d6(), g.d6()
+            first = (0 if a > b else 1) if a != b else 1 - g.prio
+            g.prio = first
+            order = [first, 1 - first]
             g.say(f"\nRound {g.round}. Priority: {NAMES[order[0]]}.")
             for u in g.units:
                 u.ready = u.on() and u.side is not None and not u.panic
@@ -151,12 +156,13 @@ class Contest(M.Game):
                     roll = g.d6()
                     g.failed[i] = roll + n > 4
                     g.say(f"  {NAMES[i]}: Calling It a Night test {roll}+{n} against a starting four. " + ("People start going home." if g.failed[i] else "They stay."))
+            used = set()
             for u in g.units:
                 if u.state != "incap":
                     continue
-                helper = any(f.state == "up" and M.dist(f, u) <= 1.01 for f in g.side(u.side) if f is not u) if u.side is not None else False
+                helper = g.helper(u, used)
                 dice = sorted(g.d6() for _ in range(2 if helper else 1))
-                x = min(dice, key=lambda v: (0 if v <= 2 else 1 if v <= 5 else 2))
+                x = g.pick_recovery(u, dice)
                 if x <= 2 and u.T > 1:
                     u.T -= 1
                     u.state = "pinned"

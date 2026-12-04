@@ -20,36 +20,36 @@ Round 2. Priority: Crew.
   Crew Regular 2 Asks Neighbor 5 (Crew): Clout 10 against 7+. They'll come along.
   Library Regular 2 Asks Neighbor 3 (Library): Clout 11 against 7+. They'll come along.
 
-Round 3. Priority: Crew.
-  Crew Lead Asks Neighbor 6 (Crew): Clout 10 against 4+. They'll come along.
+Round 3. Priority: Library.
   Library Lead walks toward Neighbor 7.
-  Crew Second walks toward Neighbor 2.
+  Crew Lead Asks Neighbor 6 (Crew): Clout 10 against 4+. They'll come along.
   Library Second Asks Neighbor 7 (Library): Clout 9 against 7+. They'll come along.
-  Crew Regular 1 Asks Neighbor 2 (Crew): Clout 10 against 7+. They'll come along.
+  Crew Second walks toward Neighbor 2.
   Library Regular 1 walks toward Neighbor 10.
-  Crew Regular 2 walks toward Neighbor 9.
+  Crew Regular 1 Asks Neighbor 2 (Crew): Clout 10 against 7+. They'll come along.
   Library Regular 2 Asks Neighbor 10: Clout 4 against 7+. Not tonight.
-  Neighbor 5 (Crew) steps closer to Library Regular 2 (9 in).
-  Neighbor 5 (Crew) Speaks Up to Library Regular 2 at 9 in with "Got a Second?": 1+0 against Carry 4+.
-    It doesn't land.
+  Crew Regular 2 walks toward Neighbor 9.
   Neighbor 1 (Library) steps closer to Neighbor 6 (Crew) (10 in).
   Neighbor 1 (Library) Speaks Up to Neighbor 6 (Crew) at 10 in with "Got a Second?": 1+0 against Carry 4+.
+    It doesn't land.
+  Neighbor 5 (Crew) steps closer to Library Regular 2 (9 in).
+  Neighbor 5 (Crew) Speaks Up to Library Regular 2 at 9 in with "Got a Second?": 1+0 against Carry 4+.
     Wears Thin: supply check 1 against 4+. They've heard that one.
     It doesn't land.
-  Neighbor 8 (Crew) steps closer to Library Regular 2 (10 in).
-  Neighbor 8 (Crew) Speaks Up to Library Regular 2 at 10 in with "Got a Second?": 4+0 against Carry 4+.
-    It lands. Library Regular 2 is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
   Neighbor 3 (Library) steps closer to Neighbor 5 (Crew) (5 in).
-  Neighbor 3 (Library) Speaks Up to Neighbor 5 (Crew) at 5 in with "Got a Second?": 3+2 against Carry 4+.
+  Neighbor 3 (Library) Speaks Up to Neighbor 5 (Crew) at 5 in with "Got a Second?": 4+2 against Carry 4+.
     It lands. Neighbor 5 (Crew) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Neighbor 11 (Crew) steps closer to Neighbor 7 (Library) (7 in).
-  Neighbor 11 (Crew) Speaks Up to Neighbor 7 (Library) at 7 in with "Got a Second?": 3+0 against Carry 4+.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 8 (Crew) steps closer to Neighbor 3 (Library) (7 in).
+  Neighbor 8 (Crew) Speaks Up to Neighbor 3 (Library) at 7 in with "Got a Second?": 3+0 against Carry 4+.
     It doesn't land.
   Neighbor 4 (Library) steps closer to Crew Regular 2 (7 in).
-  Neighbor 4 (Library) Speaks Up to Crew Regular 2 at 7 in with "Got a Second?": 6+0 against Carry 4+.
+  Neighbor 4 (Library) Speaks Up to Crew Regular 2 at 7 in with "Got a Second?": 5+0 against Carry 4+.
     It lands. Crew Regular 2 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 11 (Crew) steps closer to Neighbor 7 (Library) (7 in).
+  Neighbor 11 (Crew) Speaks Up to Neighbor 7 (Library) at 7 in with "Got a Second?": 6+0 against Carry 4+.
+    It lands. Neighbor 7 (Library) is On the Spot.
     Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
 
 Round 4. Priority: Crew.
@@ -62,251 +62,154 @@ Round 4. Priority: Crew.
   Crew Regular 2 Collects themselves.
   Crew Regular 2 Speaks Up to Neighbor 3 (Library) at 6 in with "You Don't Have To": 2+1 against Carry 4+.
     It doesn't land.
-  Library Regular 2 Collects themselves.
-  Library Regular 2 Speaks Up to Crew Regular 1 at 4 in with "We Saved You a Seat": 1+1 against Carry 4+.
-    It doesn't land.
-  Neighbor 2 (Crew) steps closer to Neighbor 3 (Library) (6 in).
-  Neighbor 2 (Crew) Speaks Up to Neighbor 3 (Library) at 6 in with "Got a Second?": 2+2 against Carry 4+.
-    It lands. Neighbor 3 (Library) is On the Spot.
-    Pull through on 6; no Reason (5).
-    Injury die 3: Neighbor 3 (Library) is Talked Around.
-  Neighbor 1 (Library) Rephrases (4 against 4+): has it again.
-  Neighbor 5 (Crew) Collects themselves.
-  Neighbor 5 (Crew) Speaks Up to Neighbor 4 (Library) at 7 in with "Got a Second?": 3+0 against Carry 4+.
-    It doesn't land.
-  Neighbor 6 (Crew) steps closer to Neighbor 7 (Library) (6 in).
-  Neighbor 6 (Crew) Speaks Up to Neighbor 7 (Library) at 6 in with "Got a Second?": 3+2 against Carry 4+.
-    It lands. Neighbor 7 (Library) is On the Spot.
-    Pull through on 5; no Reason (5).
-    Injury die 2: a Small Yes. Neighbor 7 (Library) Backbone now 2.
-  Neighbor 4 (Library) Catches Neighbor 9 (Crew)'s Eye.
-  Neighbor 4 (Library) Speaks Up to Neighbor 9 (Crew) at 4 in with "Got a Second?": 1+3 against Carry 4+.
-    It doesn't land.
-  Neighbor 8 (Crew) steps closer to Neighbor 10 (Library) (6 in).
-  Neighbor 8 (Crew) Speaks Up to Neighbor 10 (Library) at 6 in with "Got a Second?": 1+2 against Carry 4+.
-    It doesn't land.
-  Neighbor 7 (Library) Collects themselves.
-  Neighbor 7 (Library) Speaks Up to Neighbor 6 (Crew) at 6 in with "Got a Second?": 6+2 against Carry 4+.
-    It lands. Neighbor 6 (Crew) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Neighbor 11 (Crew) steps closer to Neighbor 7 (Library) (5 in).
-  Neighbor 11 (Crew) Speaks Up to Neighbor 7 (Library) at 5 in with "Got a Second?": 5+2 against Carry 4+.
-    It lands. Neighbor 7 (Library) is On the Spot.
-    Pull through on 4; no Reason (5).
-    Injury die 3: Neighbor 7 (Library) is Talked Around.
-    Neighbor 1 (Library) saw it: Nerve 5+0 against 7+. Rattled, and heads for somewhere private.
-  Library: Calling It a Night test 2+2 against a starting four. They stay.
-  Neighbor 3 (Library) is still nodding ([3]).
-  Neighbor 7 (Library) is still nodding ([3]).
-
-Round 5. Priority: Library.
-  Library Lead Asks Neighbor 12 (Crew) (Clout 7). They hold: Will 8+1 against 7+, and say so.
-  Neighbor 12 (Crew) Speaks Up to Library Lead at 3 in with "Got a Second?": 1+2 against Carry 4+.
-    It doesn't land.
-  Crew Lead Catches Library Lead's Eye.
-  Crew Lead Speaks Up to Library Lead at 5 in with "You Don't Have To": 5+2 against Carry 4+.
-    It lands. Library Lead is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Library Second Asks Neighbor 12 (Crew) (Clout 9). Will 3+1 against 7+: they change their mind and cross the street.
-  Crew Second Catches Neighbor 4 (Library)'s Eye.
-  Crew Second Speaks Up to Neighbor 4 (Library) at 6 in with "You Don't Have To": 2+2 against Carry 3+.
-    It lands. Neighbor 4 (Library) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Library Regular 1 Asks Neighbor 8 (Crew) (Clout 9). They hold: Will 7+0 against 7+, and say so.
-  Neighbor 8 (Crew) Speaks Up to Library Regular 1 at 3 in with "Got a Second?": 2+2 against Carry 4+.
-    It lands. Library Regular 1 is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Crew Regular 1 Catches Library Regular 1's Eye.
-  Crew Regular 1 Speaks Up to Library Regular 1 at 1 in with "You Don't Have To": 4+2 against Carry 4+.
-    Pull through on 6; no Reason (4).
-    Injury die 3: Library Regular 1 is Talked Around.
-  Library Regular 2 Asks Neighbor 8 (Crew) (Clout 9). They hold: Will 9+0 against 7+, and say so.
-  Neighbor 8 (Crew) Speaks Up to Library Regular 2 at 3 in with "Got a Second?": 5+2 against Carry 4+.
-    Wears Thin: supply check 2 against 4+. They've heard that one.
-    It lands. Library Regular 2 is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Crew Regular 2 Catches Neighbor 4 (Library)'s Eye.
-  Crew Regular 2 Speaks Up to Neighbor 4 (Library) at 7 in with "You Don't Have To": 5+2 against Carry 4+.
-    Wears Thin: supply check 2 against 5+. They've heard that one.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Neighbor 1 (Library) steps closer to Neighbor 6 (Crew) (6 in).
-  Neighbor 1 (Library) Speaks Up to Neighbor 6 (Crew) at 6 in with "Got a Second?": 2+2 against Carry 4+.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Library Regular 2 Asks Neighbor 9 (Crew): Clout 2 against 7+. Not tonight.
   Neighbor 2 (Crew) Catches Library Regular 2's Eye.
-  Neighbor 2 (Crew) Speaks Up to Library Regular 2 at 5 in with "Got a Second?": 4+3 against Carry 4+.
-    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
-  Neighbor 5 (Crew) Catches Library Regular 2's Eye.
-  Neighbor 5 (Crew) Speaks Up to Library Regular 2 at 5 in with "Got a Second?": 1+3 against Carry 4+.
-    It doesn't land.
-  Neighbor 4 (Library) Collects themselves.
-  Neighbor 4 (Library) Speaks Up to Neighbor 9 (Crew) at 4 in with "Got a Second?": 2+2 against Carry 4+.
+  Neighbor 2 (Crew) Speaks Up to Library Regular 2 at 6 in with "Got a Second?": 6+3 against Carry 4+.
+    It lands. Library Regular 2 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Neighbor 1 (Library) steps closer to Neighbor 12 (Crew) (6 in).
+  Neighbor 1 (Library) Speaks Up to Neighbor 12 (Crew) at 6 in with "Got a Second?": 5+2 against Carry 4+.
+    It lands. Neighbor 12 (Crew) is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 5 (Crew) Collects themselves.
+  Neighbor 5 (Crew) Rephrases (4 against 4+): has it again.
+  Neighbor 3 (Library) Catches Crew Regular 1's Eye.
+  Neighbor 3 (Library) Speaks Up to Crew Regular 1 at 2 in with "Got a Second?": 3+3 against Carry 4+.
+    It lands. Crew Regular 1 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Neighbor 6 (Crew) steps closer to Neighbor 7 (Library) (6 in).
+  Neighbor 6 (Crew) Speaks Up to Neighbor 7 (Library) at 6 in with "Got a Second?": 5+2 against Carry 4+.
+    Pull through on 5; no Reason (2).
+    Injury die 4: Neighbor 7 (Library) is Talked Around.
+  Neighbor 4 (Library) Catches Neighbor 9 (Crew)'s Eye.
+  Neighbor 4 (Library) Speaks Up to Neighbor 9 (Crew) at 4 in with "Got a Second?": 5+3 against Carry 4+.
+    Wears Thin: supply check 1 against 4+. They've heard that one.
     It lands. Neighbor 9 (Crew) is On the Spot.
     Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Neighbor 6 (Crew) Collects themselves.
-  Neighbor 6 (Crew) Speaks Up to Neighbor 12 (Library) at 4 in with "Got a Second?": 6+2 against Carry 4+.
-    It lands. Neighbor 12 (Library) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
-  Neighbor 8 (Crew) Rephrases (3 against 4+): still nothing new to say.
-  Neighbor 10 (Library) Catches Crew Regular 1's Eye.
-  Neighbor 10 (Library) Speaks Up to Crew Regular 1 at 3 in with "Got a Second?": 6+3 against Carry 4+.
-    It lands. Crew Regular 1 is On the Spot.
-    Pull through on 6. A Reason on 6: "I've got work in the morning."
-  Neighbor 9 (Crew) Collects themselves.
-  Neighbor 9 (Crew) Speaks Up to Neighbor 4 (Library) at 4 in with "Got a Second?": 2+2 against Carry 4+.
+  Neighbor 8 (Crew) steps closer to Neighbor 3 (Library) (6 in).
+  Neighbor 8 (Crew) Speaks Up to Neighbor 3 (Library) at 6 in with "Got a Second?": 2+2 against Carry 4+.
+    It lands. Neighbor 3 (Library) is On the Spot.
+    Pull through on 4; no Reason (5).
+    Injury die 4: Neighbor 3 (Library) is Talked Around.
+  Neighbor 11 (Crew) steps closer to Neighbor 1 (Library) (6 in).
+  Neighbor 11 (Crew) Speaks Up to Neighbor 1 (Library) at 6 in with "Got a Second?": 3+2 against Carry 4+.
+    It lands. Neighbor 1 (Library) is On the Spot.
+    Pull through on 4; no Reason (6).
+    Injury die 2: a Small Yes. Neighbor 1 (Library) Backbone now 2.
+  Library: Calling It a Night test 3+2 against a starting four. People start going home.
+  Neighbor 3 (Library) is still nodding ([3]).
+  Neighbor 7 (Library) is still nodding ([4]).
+
+Round 5. Priority: Crew.
+  Library Lead Calls It a Night (Nerve 5 against 6+) and goes home.
+  Neighbor 1 (Library) Calls It a Night (Nerve 3 against 7+) and goes home.
+  Crew Lead Catches Library Second's Eye.
+  Crew Lead Speaks Up to Library Second at 8 in with "You Don't Have To": 1+2 against Carry 4+.
+    It doesn't land.
+  Library Second Asks Neighbor 8 (Crew) (Clout 7). They hold: Will 8+1 against 7+, and say so.
+  Neighbor 8 (Crew) Speaks Up to Library Second at 2 in with "Got a Second?": 3+2 against Carry 4+.
+    It lands. Library Second is On the Spot.
+    Pull through on 4. A Reason on 6: "I've got work in the morning."
+  Crew Second Catches Library Regular 2's Eye.
+  Crew Second Speaks Up to Library Regular 2 at 4 in with "You Don't Have To": 2+2 against Carry 3+.
+    Pull through on 4; no Reason (4).
+    Injury die 6: Library Regular 2 goes to the Window.
+  Library Regular 1 walks toward Neighbor 8 (Crew).
+  Crew Regular 1 Collects themselves.
+  Crew Regular 1 Speaks Up to Library Regular 1 at 1 in with "You Don't Have To": 5+1 against Carry 4+.
+    It lands. Library Regular 1 is On the Spot.
+    Pull through on 6; no Reason (3).
+    Injury die 5: Library Regular 1 is Talked Around.
+    Library Second saw it: Nerve 5+0 against 6+. Rattled, and heads for somewhere private.
+  Crew Regular 2 Catches Neighbor 4 (Library)'s Eye.
+  Crew Regular 2 Speaks Up to Neighbor 4 (Library) at 7 in with "You Don't Have To": 2+2 against Carry 4+.
     It lands. Neighbor 4 (Library) is On the Spot.
-    Pull through on 6; no Reason (4).
-    Injury die 1: a Small Yes. Neighbor 4 (Library) Backbone now 2.
-  Neighbor 11 (Crew) Catches Neighbor 12 (Library)'s Eye.
-  Neighbor 11 (Crew) Speaks Up to Neighbor 12 (Library) at 5 in with "Got a Second?": 2+3 against Carry 4+.
     Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Library: Calling It a Night test 5+3 against a starting four. People start going home.
-  Library Regular 1 Thinks Better of It ([1]).
-  Neighbor 3 (Library) drifts to the Window ([6]).
-  Neighbor 7 (Library) drifts to the Window ([6]).
+  Neighbor 4 (Library) Collects themselves.
+  Neighbor 4 (Library) Rephrases (1 against 4+): still nothing new to say.
+  Neighbor 2 (Crew) Catches Library Second's Eye.
+  Neighbor 2 (Crew) Speaks Up to Library Second at 5 in with "Got a Second?": 2+3 against Carry 4+.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Neighbor 5 (Crew) Catches Library Second's Eye.
+  Neighbor 5 (Crew) Speaks Up to Library Second at 5 in with "Got a Second?": 2+3 against Carry 4+.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 10 (Library) Catches Crew Regular 1's Eye.
+  Neighbor 10 (Library) Speaks Up to Crew Regular 1 at 3 in with "Got a Second?": 4+3 against Carry 4+.
+    It lands. Crew Regular 1 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
+  Neighbor 6 (Crew) steps closer to Library Second (6 in).
+  Neighbor 6 (Crew) Speaks Up to Library Second at 6 in with "Got a Second?": 1+2 against Carry 4+.
+    It doesn't land.
+  Neighbor 8 (Crew) Catches Library Second's Eye.
+  Neighbor 8 (Crew) Speaks Up to Library Second at 2 in with "Got a Second?": 2+3 against Carry 4+.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 9 (Crew) Collects themselves.
+  Neighbor 9 (Crew) Speaks Up to Neighbor 4 (Library) at 4 in with "Got a Second?": 6+2 against Carry 4+.
+    It lands. Neighbor 4 (Library) is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
+  Neighbor 11 (Crew) steps closer to Library Second (6 in).
+  Neighbor 11 (Crew) Speaks Up to Library Second at 6 in with "Got a Second?": 6+2 against Carry 4+.
+    Pull through on 6. A Reason on 6: "I've got work in the morning."
+  Neighbor 12 (Crew) Collects themselves.
+  Neighbor 12 (Crew) Speaks Up to Library Second at 5 in with "Got a Second?": 4+2 against Carry 4+.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Library Regular 1 drifts to the Window ([6]).
+  Neighbor 3 (Library) is still nodding ([4]).
+  Neighbor 7 (Library) Thinks Better of It ([1]).
 
 Round 6. Priority: Library.
-  Library Lead Calls It a Night (Nerve 4 against 6+) and goes home.
-  Library Second Asks Neighbor 8 (Crew) (Clout 11). They hold: Will 9+0 against 7+, and say so.
-  Crew Lead Catches Neighbor 12 (Library)'s Eye.
-  Crew Lead Speaks Up to Neighbor 12 (Library) at 3 in with "You Don't Have To": 5+2 against Carry 4+.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Library Regular 1 Collects themselves.
-  Library Regular 1 Speaks Up to Crew Regular 1 at 1 in with "We Saved You a Seat": 6+1 against Carry 4+.
+  Neighbor 7 (Library) Calls It a Night (Nerve 4 against 7+) and goes home.
+  Crew Lead Catches Library Second's Eye.
+  Crew Lead Speaks Up to Library Second at 6 in with "You Don't Have To": 5+2 against Carry 4+.
     Pull through on 4; no Reason (5).
-    Injury die 5: Crew Regular 1 is Talked Around.
-  Crew Second goes and stands at Crew Regular 1's elbow.
-  Library Regular 2 Collects themselves.
-  Library Regular 2 Puts Crew Regular 1's Name Down. Crew Regular 1 is at the Window.
-    Crew Second saw it: Nerve 2+0 against 6+. Rattled, and heads for somewhere private.
-  Library Regular 2 Speaks Up to Crew Second at 1 in with "We Saved You a Seat": 1+1 against Carry 4+.
-    It doesn't land.
-  Crew Regular 2 Rephrases (5 against 5+): has it again.
-  Neighbor 1 (Library) Catches Neighbor 6 (Crew)'s Eye.
-  Neighbor 1 (Library) Speaks Up to Neighbor 6 (Crew) at 6 in with "Got a Second?": 3+3 against Carry 4+.
-    It lands. Neighbor 6 (Crew) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Neighbor 2 (Crew) Catches Library Regular 2's Eye.
-  Neighbor 2 (Crew) Speaks Up to Library Regular 2 at 5 in with "Got a Second?": 6+3 against Carry 4+.
-    It lands. Library Regular 2 is On the Spot.
-    Pull through on 4; no Reason (3).
-    Injury die 6: Library Regular 2 goes to the Window.
+    Library Second has Room 1 left.
   Neighbor 4 (Library) Collects themselves.
-  Neighbor 4 (Library) Speaks Up to Neighbor 9 (Crew) at 4 in with "Got a Second?": 4+2 against Carry 4+.
-    It lands. Neighbor 9 (Crew) is On the Spot.
+  Neighbor 4 (Library) Rephrases (3 against 4+): still nothing new to say.
+  Crew Second Catches Library Second's Eye.
+  Crew Second Speaks Up to Library Second at 6 in with "You Don't Have To": 6+2 against Carry 3+.
     Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Neighbor 5 (Crew) Catches Library Regular 1's Eye.
-  Neighbor 5 (Crew) Speaks Up to Library Regular 1 at 5 in with "Got a Second?": 2+3 against Carry 4+.
-    It lands. Library Regular 1 is On the Spot.
-    Pull through on 5; no Reason (4).
-    Injury die 5: Library Regular 1 is Talked Around.
-    Neighbor 10 (Library) saw it: Nerve 6+0 against 7+. Rattled, and heads for somewhere private.
-  Neighbor 12 (Library) Collects themselves.
-  Neighbor 12 (Library) Speaks Up to Crew Lead at 3 in with "Got a Second?": 4+2 against Carry 4+.
-    It lands. Crew Lead is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Neighbor 6 (Crew) Collects themselves.
-  Neighbor 6 (Crew) Speaks Up to Neighbor 12 (Library) at 4 in with "Got a Second?": 5+2 against Carry 4+.
-    It lands. Neighbor 12 (Library) is On the Spot.
-    Pull through on 5; no Reason (4).
-    Injury die 1: a Small Yes. Neighbor 12 (Library) Backbone now 2.
-  Neighbor 8 (Crew) Rephrases (3 against 4+): still nothing new to say.
-  Neighbor 9 (Crew) Collects themselves.
-  Neighbor 9 (Crew) Speaks Up to Neighbor 4 (Library) at 4 in with "Got a Second?": 4+2 against Carry 4+.
+  Neighbor 10 (Library) Catches Crew Regular 1's Eye.
+  Neighbor 10 (Library) Speaks Up to Crew Regular 1 at 3 in with "Got a Second?": 2+3 against Carry 4+.
+    Pull through on 5; no Reason (2).
+    Injury die 6: Crew Regular 1 goes to the Window.
+  Crew Regular 2 Catches Neighbor 4 (Library)'s Eye.
+  Crew Regular 2 Speaks Up to Neighbor 4 (Library) at 7 in with "You Don't Have To": 4+2 against Carry 4+.
     It lands. Neighbor 4 (Library) is On the Spot.
-    Pull through on 5; no Reason (3).
-    Injury die 5: Neighbor 4 (Library) is Talked Around.
-  Neighbor 11 (Crew) Catches Neighbor 12 (Library)'s Eye.
-  Neighbor 11 (Crew) Speaks Up to Neighbor 12 (Library) at 5 in with "Got a Second?": 1+3 against Carry 4+.
-    It doesn't land.
+    Pull through on 5; no Reason (5).
+    Injury die 1: a Small Yes. Neighbor 4 (Library) Backbone now 2.
+  Neighbor 2 (Crew) Catches Library Second's Eye.
+  Neighbor 2 (Crew) Speaks Up to Library Second at 5 in with "Got a Second?": 2+3 against Carry 4+.
+    Wears Thin: supply check 3 against 4+. They've heard that one.
+    Pull through on 6; no Reason (1).
+    Injury die 5: Library Second is Talked Around.
+  Neighbor 5 (Crew) steps closer to Neighbor 4 (Library) (5 in).
+  Neighbor 5 (Crew) Speaks Up to Neighbor 4 (Library) at 5 in with "Got a Second?": 3+2 against Carry 4+.
+    Pull through on 3; no Reason (1).
+    Injury die 6: Neighbor 4 (Library) goes to the Window.
+  Neighbor 6 (Crew) steps closer to Neighbor 10 (Library) (5 in).
+  Neighbor 6 (Crew) Speaks Up to Neighbor 10 (Library) at 5 in with "Got a Second?": 4+2 against Carry 4+.
+    It lands. Neighbor 10 (Library) is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Neighbor 8 (Crew) steps closer to Neighbor 10 (Library) (6 in).
+  Neighbor 8 (Crew) Speaks Up to Neighbor 10 (Library) at 6 in with "Got a Second?": 2+2 against Carry 4+.
+    Pull through on 6; no Reason (5).
+    Injury die 6: Neighbor 10 (Library) goes to the Window.
   Crew: Calling It a Night test 5+1 against a starting four. People start going home.
-  Library Regular 1 Thinks Better of It ([2]).
-  Neighbor 4 (Library) drifts to the Window ([6]).
+  Library Second is still nodding ([4]).
+  Neighbor 3 (Library) is still nodding ([4]).
 
 Round 7. Priority: Crew.
-  Neighbor 1 (Library) Calls It a Night (Nerve 5 against 7+) and goes home.
-  Crew Lead Collects themselves.
-  Crew Lead Speaks Up to Neighbor 12 (Library) at 3 in with "You Don't Have To": 2+1 against Carry 4+.
-    It doesn't land.
-  Library Second Asks Neighbor 8 (Crew) (Clout 10). Will 6+0 against 7+: they change their mind and cross the street.
-  Crew Second Catches Library Regular 1's Eye.
-  Crew Second Speaks Up to Library Regular 1 at 2 in with "You Don't Have To": 2+2 against Carry 3+.
-    Pull through on 4; no Reason (2).
-    Injury die 4: Library Regular 1 is Talked Around.
-  Crew Regular 2 Catches Neighbor 8 (Library)'s Eye.
-  Crew Regular 2 Speaks Up to Neighbor 8 (Library) at 7 in with "You Don't Have To": 2+2 against Carry 4+.
-    It lands. Neighbor 8 (Library) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
-  Neighbor 10 (Library) Catches Crew Second's Eye.
-  Neighbor 10 (Library) Speaks Up to Crew Second at 3 in with "Got a Second?": 2+3 against Carry 4+.
-    It lands. Crew Second is On the Spot.
-    Pull through on 5; no Reason (5).
-    Crew Second has Room 1 left.
-  Neighbor 2 (Crew) Catches Neighbor 8 (Library)'s Eye.
-  Neighbor 2 (Crew) Speaks Up to Neighbor 8 (Library) at 4 in with "Got a Second?": 2+3 against Carry 4+.
-    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
-  Neighbor 12 (Library) Collects themselves.
-  Neighbor 12 (Library) Speaks Up to Crew Lead at 3 in with "Got a Second?": 2+2 against Carry 4+.
-    It lands. Crew Lead is On the Spot.
-    Pull through on 6; no Reason (1).
-    Crew Lead has Room 1 left.
-  Neighbor 5 (Crew) Catches Neighbor 8 (Library)'s Eye.
-  Neighbor 5 (Crew) Speaks Up to Neighbor 8 (Library) at 4 in with "Got a Second?": 1+3 against Carry 4+.
-    It doesn't land.
-  Neighbor 6 (Crew) Catches Neighbor 12 (Library)'s Eye.
-  Neighbor 6 (Crew) Speaks Up to Neighbor 12 (Library) at 4 in with "Got a Second?": 2+3 against Carry 4+.
-    It lands. Neighbor 12 (Library) is On the Spot.
-    Pull through on 5; no Reason (2).
-    Injury die 1: a Small Yes. Neighbor 12 (Library) Backbone now 1.
-  Neighbor 9 (Crew) steps closer to Neighbor 8 (Library) (6 in).
-  Neighbor 9 (Crew) Speaks Up to Neighbor 8 (Library) at 6 in with "Got a Second?": 5+2 against Carry 4+.
-    Pull through on 6; no Reason (3).
-    Injury die 5: Neighbor 8 (Library) is Talked Around.
-  Neighbor 11 (Crew) Catches Neighbor 12 (Library)'s Eye.
-  Neighbor 11 (Crew) Speaks Up to Neighbor 12 (Library) at 5 in with "Got a Second?": 3+3 against Carry 4+.
-    Pull through on 6; no Reason (3).
-    Injury die 6: Neighbor 12 (Library) goes to the Window.
-  Library Regular 1 drifts to the Window ([2]).
-  Neighbor 8 (Library) is still nodding ([4]).
+  Library Second Calls It a Night (Nerve 5 against 6+) and goes home.
+  Neighbor 3 (Library) is still nodding ([4]).
 
-Round 8. Priority: Crew.
-  Crew Lead Calls It a Night (Nerve 3 against 6+) and goes home.
-  Neighbor 11 (Crew) Calls It a Night (Nerve 4 against 7+) and goes home.
-  Crew Second Collects themselves.
-  Crew Second Speaks Up to Neighbor 10 (Library) at 3 in with "You Don't Have To": 2+1 against Carry 3+.
-    It lands. Neighbor 10 (Library) is On the Spot.
-    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
-  Library Second Asks Neighbor 5 (Crew): Clout 4 against 7+. Not tonight.
-  Crew Regular 2 Catches Library Second's Eye.
-  Crew Regular 2 Speaks Up to Library Second at 5 in with "You Don't Have To": 6+2 against Carry 4+.
-    It lands. Library Second is On the Spot.
-    Pull through on 5; no Reason (5).
-    Library Second has Room 1 left.
-  Neighbor 2 (Crew) Catches Library Second's Eye.
-  Neighbor 2 (Crew) Speaks Up to Library Second at 3 in with "Got a Second?": 6+3 against Carry 4+.
-    Pull through on 5; no Reason (1).
-    Injury die 6: Library Second goes to the Window.
-  Neighbor 10 (Library) Collects themselves.
-  Neighbor 10 (Library) Speaks Up to Crew Second at 3 in with "Got a Second?": 1+2 against Carry 4+.
-    It doesn't land.
-  Neighbor 5 (Crew) steps closer to Neighbor 10 (Library) (5 in).
-  Neighbor 5 (Crew) Speaks Up to Neighbor 10 (Library) at 5 in with "Got a Second?": 3+2 against Carry 4+.
-    It lands. Neighbor 10 (Library) is On the Spot.
-    Pull through on 4; no Reason (3).
-    Injury die 2: a Small Yes. Neighbor 10 (Library) Backbone now 2.
-  Neighbor 6 (Crew) steps closer to Neighbor 10 (Library) (6 in).
-  Neighbor 6 (Crew) Speaks Up to Neighbor 10 (Library) at 6 in with "Got a Second?": 3+2 against Carry 4+.
-    Pull 3 against Backbone 2: needs 3+, rolls 1. It doesn't take.
-  Neighbor 9 (Crew) steps closer to Neighbor 10 (Library) (5 in).
-  Neighbor 9 (Crew) Speaks Up to Neighbor 10 (Library) at 5 in with "Got a Second?": 1+2 against Carry 4+.
-    It doesn't land.
-  Neighbor 8 (Library) Thinks Better of It ([2]).
+Round 8. Priority: Library.
+  Crew Lead Calls It a Night (Nerve 5 against 6+) and goes home.
+  Neighbor 12 (Crew) Calls It a Night (Nerve 3 against 7+) and goes home.
+  Neighbor 3 (Library) is still nodding ([5]).
 
-Round 9. Priority: Crew.
-  Neighbor 8 (Library) Calls It a Night (Nerve 6 against 7+) and goes home.
-  Crew Second Catches Neighbor 10 (Library)'s Eye.
-  Crew Second Speaks Up to Neighbor 10 (Library) at 3 in with "You Don't Have To": 2+2 against Carry 3+.
-    Pull through on 3; no Reason (3).
-    Injury die 6: Neighbor 10 (Library) goes to the Window.
+Round 9. Priority: Library.
+  Neighbor 3 (Library) Calls It a Night (Nerve 6 against 7+) and goes home.
+  Neighbor 6 (Crew) Calls It a Night (Nerve 5 against 7+) and goes home.
 
 Result: Crew are the ones still out.
-  Neighbors with the Crew 4, with the library 0, never asked 0. Changed sides 2 times. At the Window 9, went home 5.
+  Neighbors with the Crew 5, with the library 0, never asked 0. Changed sides 0 times. At the Window 5, went home 8.

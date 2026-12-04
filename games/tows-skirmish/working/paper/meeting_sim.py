@@ -147,9 +147,11 @@ class Game:
             if roll + bonus < f.Cl:
                 f.panic, f.ready = True, False
                 g.say(f"    {f.name} saw it: Nerve {roll}+{bonus} against {f.Cl}+. Rattled, and heads for somewhere private.")
-                far = max(g.enemies(f), key=lambda e: -dist(e, f), default=None)
-                if far and f.state == "up" and not f.engaged:
-                    g.move_toward(f, far, -g.d2())
+                near = min(g.enemies(f), key=lambda e: dist(e, f), default=None)
+                if near and f.state == "up" and not f.engaged:  # m.panic_move
+                    d, run = max(dist(f, near), 0.01), g.d2()
+                    f.pos = (min(47, max(1, f.pos[0] + (f.pos[0] - near.pos[0]) * run / d)),
+                             min(47, max(1, f.pos[1] + (f.pos[1] - near.pos[1]) * run / d)))
 
     def injury(g, u, by):
         x = g.d6()
@@ -245,15 +247,17 @@ class Game:
         return True
 
     def fight(g, a, t, dice):  # m.contact_dice, m.contact_hit, m.contact_reaction
+        if t.state == "pinned":  # m.suppressed_contact
+            t.state = "up"
         for who, tgt, n in ((a, t, dice), (t, a, t.A)):
-            if who.state != "up" or not tgt.on() or tgt.state == "incap":
+            if who.state != "up" or not tgt.on():
                 continue
             for _ in range(n):
                 h = g.d6()
                 if h >= who.WS:
                     g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {who.WS}+, it lands.")
                     g.resolve_hit(who, tgt, who.S)
-                    if not tgt.on() or tgt.state == "incap":
+                    if not tgt.on():
                         break
                 else:
                     g.say(f"  {who.name} Has a Word with {tgt.name}: {h} against Close {who.WS}+, nothing.")
@@ -264,6 +268,25 @@ class Game:
             a.engaged = None
             if t.on():
                 t.engaged = None
+
+    def helper(g, u, used):
+        """One upright free friend within 1 inch, each helping once per end phase."""
+        if u.side is None:
+            return None
+        for f in g.side(u.side):
+            if f is not u and f not in used and f.state == "up" and not f.engaged and dist(f, u) <= 1.01:
+                used.add(f)
+                return f
+        return None
+
+    @staticmethod
+    def pick_recovery(u, dice):
+        """Best face for the patient: a minor result only if Backbone survives it."""
+        def rank(v):
+            if v <= 2:
+                return 0 if u.T > 1 else 2
+            return 1 if v <= 5 else 3
+        return min(dice, key=rank)
 
     def nearest(g, u, pool):
         pool = [p for p in pool if p.on()]
@@ -296,6 +319,8 @@ class Game:
             g.remove(down[0], "window")
             g.nearby(down[0])
             slots -= 1
+            if slots <= 0:
+                return
         # the Crew's way: go and stand at a friend's elbow
         if u.side == 0:
             hurt = [f for f in g.side(0) if f.state == "incap" and dist(u, f) > 1.01 and dist(u, f) <= u.M * slots + 1]
@@ -388,12 +413,13 @@ class Game:
                         g.say(f"  {CIRCLES[i][0]}: Calling It a Night test {roll}+{n} against 6. They have had enough; people start going home.")
                     else:
                         g.say(f"  {CIRCLES[i][0]}: Calling It a Night test {roll}+{n} against 6. They stay.")
+            used = set()
             for u in g.units:  # m.recovery_roll, m.recovery_assist, m.recovery_outcome
                 if u.state != "incap":
                     continue
-                helper = any(f.state == "up" and not f.engaged and dist(f, u) <= 1.01 for f in g.side(u.side) if f is not u)
+                helper = g.helper(u, used)
                 dice = sorted(g.d6() for _ in range(2 if helper else 1))
-                x = min(dice, key=lambda v: (0 if v <= 2 else 1 if v <= 5 else 2))
+                x = g.pick_recovery(u, dice)
                 tag = " with a friend at their elbow" if helper else ""
                 if x <= 2:
                     u.T -= 1
