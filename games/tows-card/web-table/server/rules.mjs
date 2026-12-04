@@ -144,7 +144,7 @@ function duskProblems(s) {
 // ---------- phase entry ----------
 export function enterPhase(s, data, phase) {
   if (!guided(s)) return "";
-  if (phase === "Dawn") { s.dawn = { cycle: s.meta.cycle, advanced: s.meta.cycle === 1, pending: [], arrived: s.meta.cycle === 1, upkeep: false }; s.day = null; s.night = null; s.dusk = null; s.aftermathDone = false; return ""; }
+  if (phase === "Dawn") { finaleDue(s, "schedule"); s.dawn = { cycle: s.meta.cycle, advanced: s.meta.cycle === 1, pending: [], arrived: s.meta.cycle === 1, upkeep: false }; s.day = null; s.night = null; s.dusk = null; s.aftermathDone = false; return ""; }
   if (phase === "Day") { s.day = { turn: firstSeat(s.meta.cycle), passes: 0 }; return ` (${seatName(s.day.turn)} acts first)`; }
   if (phase === "Dusk") { s.players.world.responses = 3; s.dusk = { discards: {} }; s.night = null; return " (World responses set to 3)"; }
   if (phase === "Night") { s.players.crew.cues = 6; if (s.night) Object.assign(s.night, { handPlanUsed: false, attempt: null, attempts: 0, failedEarlier: false }); return " (crew cues set to 6)"; }
@@ -153,7 +153,7 @@ export function enterPhase(s, data, phase) {
 }
 
 // ---------- guided actions ----------
-export const RULE_ACTIONS = new Set(["preludeHelper", "preludeDawn", "preludeResidue", "dawnAdvance", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
+export const RULE_ACTIONS = new Set(["preludeHelper", "preludeDawn", "preludeResidue", "dawnAdvance", "bookFinale", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
   "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
 
 export function applyRule(s, data, seat, a) {
@@ -194,11 +194,36 @@ export function applyRule(s, data, seat, a) {
       s.dawn.advanced = true;
       return done({ summary: `advanced the survivors: ${notes.join("; ") || "none"}` });
     }
+    case "bookFinale": {
+      const f = s.meta.finale;
+      hard(f, "This game has no finales.");
+      need(seat === "world", "The World books the finale.");
+      need(!!f.due && !f.booked, f.booked ? "A finale is already booked." : "No finale is due yet: the crew has not Secured or Salvaged a program with a Familiar mark, and it is not yet Dawn 5.");
+      if (!f.due || f.booked) { done({ summary: "" }); throw new Error("No finale booking is due."); }
+      const p = P(a.pid);
+      hard(p.kind === "programme" && p.zone === "finales", "Choose one of the finales beside the listings.");
+      const out = done({ summary: `booked ${name(p)} as the finale (${f.due.by === "crew" ? `the crew ended ${f.due.program}` : f.due.by === "bump" ? `the World bumped ${f.due.program}` : "the station's own schedule"}); the other finales are put away` });
+      out.extra = { finale: { booked: p.ref, by: f.due.by, trigger: f.due.program || null, triggerOutcome: f.due.outcome || null, triggerCycle: f.due.cycle, cycle: s.meta.cycle } };
+      Object.assign(f, { booked: p.ref, bookedBy: f.due.by, bookedCycle: s.meta.cycle, trigger: f.due.program || null });
+      for (const pid of [...zone(s, "finales")]) if (pid !== p.pid) { s.pieces[pid].faceUp = false; place(s, pid, "boxed"); }
+      return out;
+    }
     case "dawnRefill": {
       need(seat === "world", "The World chooses the refill.");
       need(ph === "Dawn" && s.dawn?.advanced && !s.dawn?.arrived, "Refill after advancing and before arrivals.");
       const q = zone(s, "queue");
       const p = P(a.pid);
+      const fin = finaleWaiting(s);
+      if (fin.owed) need(false, "The World books a finale first.");
+      if (fin.enters) {
+        need(p.zone === "finales", "The booked finale takes the first empty place before anything from the listings.");
+        enterBoard(s, p);
+        s.meta.finale.entered = s.meta.cycle;
+        s.dawn?.pending.push({ pid: p.pid, dial: 0 });
+        const out = done({ summary: `brought the finale ${name(p)} onto the board at I${zone(s, "board").length > 5 ? " as a sixth program" : ""}` });
+        out.extra = { finale: { entered: p.ref, cycle: s.meta.cycle, bookedBy: s.meta.finale.bookedBy } };
+        return out;
+      }
       need(q.slice(0, 2).includes(p.pid), "Refill from the first two programs in the listings.");
       need(zone(s, "board").length < 5, "The board already has five programs.");
       enterBoard(s, p);
@@ -208,6 +233,7 @@ export function applyRule(s, data, seat, a) {
     case "dawnArrivals": {
       need(ph === "Dawn" && s.dawn?.advanced, "Advance the survivors first.");
       need(!s.dawn?.arrived, "Arrivals have already been resolved this Dawn.");
+      { const fin = finaleWaiting(s); need(!fin.owed, "The World books a finale first."); need(!fin.enters, "Bring in the booked finale first: it takes the first empty place."); }
       need(zone(s, "board").length >= 5 || zone(s, "queue").length === 0, "Refill the board to five first (the World chooses from the first two in the listings).");
       const called = new Set(), notes = [];
       for (const it of [...(s.dawn?.pending || [])].sort((x, y) => (s.pieces[x.pid]?.counters.creation || 0) - (s.pieces[y.pid]?.counters.creation || 0))) {
@@ -538,6 +564,7 @@ export function applyRule(s, data, seat, a) {
       const plan = planAftermath(s, data, a.sacrifice || []);
       if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programs may remain: the World chooses ${plan.excess} to Bump.`);
       if (plan.excess > 0) need(seat === "world", "The World chooses which programs to Bump.");
+      need(!plan.sacrifice.some((pid) => data.programmes[s.pieces[pid]?.ref]?.finale), "A finale can't be bumped.");
       const out = done({ summary: "" });
       out.summary = runAftermath(s, data, plan);
       out.snapshot = true;
@@ -546,6 +573,25 @@ export function applyRule(s, data, seat, a) {
     }
   }
   throw new Error(`Unknown rule action ${a.type}`);
+}
+// ---------- the finale ----------
+// A booking falls due the first time the crew Secures or Salvages a program with a Familiar mark,
+// or at the Dawn 5 refill if no finale has entered. The World then chooses with "bookFinale".
+const FINALE_FIRST_DAWN = 3, FINALE_LAST_DAWN = 5;
+function finaleDue(s, by, info = {}) {
+  const f = s.meta.finale;
+  if (!f || f.due || f.booked || f.entered) return false;
+  if (by === "schedule" && s.meta.cycle < FINALE_LAST_DAWN) return false;
+  f.due = { by, cycle: s.meta.cycle, ...info };
+  return true;
+}
+// owed: the World must book now. enters: the booked finale must take a place at this Dawn's refill.
+export function finaleWaiting(s) {
+  const f = s.meta.finale;
+  if (!f || f.entered) return { owed: false, enters: false };
+  if (!f.booked) return { owed: !!f.due, enters: false };
+  const c = s.meta.cycle;
+  return { owed: false, enters: c >= FINALE_LAST_DAWN || (c >= FINALE_FIRST_DAWN && zone(s, "board").length < 5) };
 }
 const byCreation = (x, y) => (x.counters.creation || 0) - (y.counters.creation || 0);
 function enterBoard(s, p) {
@@ -1010,6 +1056,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const prog = P(a.pid);
       need(prog.zone === "board", "Seal at a live program.");
+      need(!data.programmes[prog.ref]?.finale, "A finale has one route for each stage and can't be sealed.");
       need(["Approach", "Undertaking", "Securing"].includes(a.stage), "Pick a stage.");
       need(!prog.seals?.[a.stage], "That stage already has a seal.");
       const otherRoute = a.route === "A" ? "B" : "A";
@@ -1117,6 +1164,8 @@ function runAftermath(s, data, plan) {
     departProgramme(s, data, p, outcome);
   };
   if (plan.secure) {
+    const ended = data.programmes[s.pieces[plan.secure.pid]?.ref];
+    if (ended?.familiar && !ended.finale && finaleDue(s, "crew", { program: ended.name, outcome: plan.secure.outcome })) parts.push(`${ended.name} carried a Familiar mark: the World books a finale`);
     depart(plan.secure.pid, plan.secure.outcome);
     parts.push(`${plan.secure.name} ${plan.secure.outcome}${plan.secure.outcome === "Secured" ? ` for ${plan.secure.points}${plan.secure.seals ? ` (incl. ${plan.secure.seals} for seals)` : ""}` : ""}`);
     const m = plan.secure.outcome === "Secured" && /Crew gains (H\d\d)/.exec(plan.secure.reward || "");
@@ -1140,7 +1189,11 @@ function runAftermath(s, data, plan) {
   if (plan.conclusions.length) parts.push(`aired: ${plan.conclusions.map((c) => c.name).join(", ")}`);
   const paidC = plan.paid.filter((x) => x.kind === "conclusion"), paidH = plan.paid.filter((x) => x.kind === "hold" && x.paid);
   if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World (cap 4): ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Ratings ${x.paid}`)].join(", ")}`);
-  for (const pid of plan.sacrifice) depart(pid, "Bumped");
+  for (const pid of plan.sacrifice) {
+    const d = data.programmes[s.pieces[pid]?.ref];
+    if (s.meta.options?.bumpBooksFinale && d?.familiar && !d.finale && finaleDue(s, "bump", { program: d.name, outcome: "Bumped" })) parts.push(`${d.name} carried a Familiar mark: the World books a finale (table option)`);
+    depart(pid, "Bumped");
+  }
   if (plan.sacrifice.length) parts.push(`Bumped: ${plan.sacrifice.map((pid) => pieceName(data, s.pieces[pid])).join(", ")}`);
   s.players.crew.score += plan.award.crew;
   s.players.world.score += plan.award.world;
@@ -1150,7 +1203,7 @@ function runAftermath(s, data, plan) {
   const { crew, world } = s.players;
   if (crew.score >= 10 || world.score >= 10 || s.meta.cycle >= 10) {
     const winner = crew.score > world.score ? "crew" : world.score > crew.score ? "world" : "draw";
-    s.meta.ended = { at: new Date().toISOString(), winner, reason: crew.score >= 10 || world.score >= 10 ? "Reached 10 points" : "End of cycle 10", by: "table", scores: { crew: crew.score, world: world.score }, cycle: s.meta.cycle };
+    s.meta.ended = { at: new Date().toISOString(), winner, reason: crew.score >= 10 || world.score >= 10 ? "Reached 10 points" : "End of cycle 10", by: "table", scores: { crew: crew.score, world: world.score }, cycle: s.meta.cycle, finale: s.meta.finale || null };
     parts.push(`game over: ${winner === "draw" ? "a draw" : seatName(winner) + " wins"}`);
     return `ran Sign-Off: ${parts.join("; ")}`;
   }

@@ -160,6 +160,7 @@ dialog .buttons { display: flex; gap: 6px; justify-content: flex-end; margin-top
 .route .rl { font-family: AtkinsonMono, monospace; font-weight: 700; display: inline-flex; align-items: center; min-width: 30px; gap: 1px; }
 .route .rl .ic { width: 12px; height: 12px; }
 .route .clauses { display: inline-flex; flex-wrap: wrap; }
+.route .rname { flex-basis: 100%; padding-left: 30px; font-style: italic; color: var(--ink-soft); line-height: 1.2; }
 .route.closed { text-decoration: none; color: var(--ink-faint); }
 .route.closed .clauses { text-decoration: line-through; opacity: .6; }
 .state-word { font-family: AtkinsonMono, monospace; font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; }

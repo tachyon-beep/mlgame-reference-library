@@ -1,11 +1,18 @@
-# Bellweather Basin
+# Bellweather Basin: World Guide
 
-The setting of *The One Who Stayed*, kept apart from any game's rules. Games set here: [games/tows-card/](../../games/tows-card/README.md) (the card game) and [games/tows-skirmish/](../../games/tows-skirmish/main-street-mockup.md) (*Main Street*, a mock-up on the skirmish engine).
+For the history of Channel 47, the six friends, the four towns and the futures open to them, start with the [World Guide](Bellweather-Basin-World-Guide.pdf). It establishes the shared facts for every work set in Bellweather Basin. Edit those facts in the [setting manuscript](setting-bible.md).
+
+For the story at the card table, read the [Card Game Setting Guide](../../games/tows-card/edition/setting-companion/TOWS-Card-Game-Setting-Guide.pdf). It draws its introduction and crew portraits from the World Guide and adds the meaning of each seat, the broadcast programs and their possible outcomes. Its [game manuscript](../../games/tows-card/edition/setting-companion/card-game-chapter.md) is where those interpretations belong. The Comprehensive Rulebook governs play.
+
+## In the library
 
 | Path | What it is | Canon? |
 |---|---|---|
-| `setting-bible.md` (on the `rc2` branch) | The Basin setting bible: the single setting manuscript, edited directly (John, 28 November 2026; RC2-13 retired the Lore Guide manuscript and the split generator). It and its illustrated edition, `Bellweather-Basin-Setting-Bible.pdf`, are on the library's `rc2` branch only; they are not on `main` until rc2 merges. | **Yes** |
-| [primer.md](primer.md) | The short Basin primer, written in the skirmish engine's repository (necro) as `basin-bible.md`. Retired on 28 November 2026: it is now a stub that only points to the bible. Its last full text is in its history (`git log --follow -p -- settings/bellweather-basin/primer.md`). It is not the bible. | No |
-| [proposals/](proposals/) | Not canon. Proposals and working notes against the bible, from necro with their history: [basin-expansion-proposal.md](proposals/basin-expansion-proposal.md) is a live proposal (draft 3): nothing in it is true of the Basin until John accepts it and the setting's owner lane writes it into the bible. [basin-bible-notes.md](proposals/basin-bible-notes.md) is historical (the primer's provenance and handoff notes, superseded). | No |
+| [setting-bible.md](setting-bible.md) | The World Guide’s single setting manuscript, edited directly (John, 28 November 2026; RC2-13). | **Yes** |
+| [Bellweather-Basin-World-Guide.pdf](Bellweather-Basin-World-Guide.pdf) | The illustrated edition typeset from the bible. | Yes (an edition of it) |
+| `primer.md` (on `main`) | The short Basin primer from the skirmish engine's repository (necro, `basin-bible.md`). Retired: a stub that only points to the bible. It is not a bible. | No |
+| `proposals/` (on `main`) | Not canon. `basin-expansion-proposal.md` is a live proposal: nothing in it is true of the Basin until John accepts it and it is written into the bible. `basin-bible-notes.md` is historical (the primer's provenance and handoff notes). | No |
 
-How a setting grows is set out in [ADR-0003](../../docs/adr/ADR-0003-growing-a-setting.md).
+`primer.md` and `proposals/` came from necro on `main` (S4); this branch has them once it merges `main`.
+
+`SERIALS.md` is the register of tracked versions. The current lore serial is 0002. Its change log covers the World Guide and Card Game Setting Guide.

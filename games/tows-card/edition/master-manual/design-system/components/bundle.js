@@ -360,8 +360,8 @@
     capabilities = [],
     line: line2,
     tags = [],
-    effort = 2,
-    effortMax = 2,
+    effort = 3,
+    effortMax = 3,
     fatigue,
     stunned = false,
     committed = false,
@@ -421,17 +421,18 @@
     rows = [],
     position,
     seals = {},
+    routeNames,
     variant = "panel",
     scale,
     onTable = false,
     className
   }) {
     const last = final || rows.length || 4;
-    const awards = /* @__PURE__ */ h(Fragment, null, secure != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew", glyph: "crew" }, "Secure ", secure), conclusion != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "world", glyph: "world" }, "Concludes ", conclusion));
+    const awards = /* @__PURE__ */ h(Fragment, null, secure != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "crew", glyph: "crew" }, "Secure ", secure), conclusion != null && /* @__PURE__ */ h(Stamp, { variant: "tag", tone: "world", glyph: "world" }, "Airs ", conclusion));
     if (variant === "slip") {
       return /* @__PURE__ */ h("article", { className: cx("tows-card", "tows-card--slip", "tows-card--programme", onTable && "is-on-table", className), style: zoom(scale) }, /* @__PURE__ */ h(Band, { id, title }), /* @__PURE__ */ h("div", { className: "tows-card__type slug" }, /* @__PURE__ */ h("span", { className: "tows-card__what" }, [tier, faction].filter(Boolean).join(" · "))), /* @__PURE__ */ h("div", { className: "tows-card__body" }, /* @__PURE__ */ h(Dial, { size: "sm", position, hold, final: last, tightFrom }), /* @__PURE__ */ h("div", { className: "tows-slip__awards" }, awards)), /* @__PURE__ */ h("footer", { className: "tows-card__foot slug" }, /* @__PURE__ */ h("span", null, "Program")));
     }
-    return /* @__PURE__ */ h("article", { className: cx("tows-panel", onTable && "is-on-table", className), style: zoom(scale) }, /* @__PURE__ */ h("header", { className: "tows-panel__head" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "tows-panel__slug slug" }, /* @__PURE__ */ h("span", { className: "code" }, id), /* @__PURE__ */ h("span", null, [tier, faction].filter(Boolean).join(" · "))), /* @__PURE__ */ h("h3", { className: "tows-panel__title title-panel", "data-position": position || void 0 }, title)), /* @__PURE__ */ h("div", { className: "tows-panel__side" }, /* @__PURE__ */ h("span", { className: "tows-panel__awards" }, awards), /* @__PURE__ */ h("span", { className: "tows-panel__key slug" }, /* @__PURE__ */ h(Glyph, { name: "hard", size: 9 }), " hard ", /* @__PURE__ */ h(Glyph, { name: "tight", size: 9 }), " shut when tight ", /* @__PURE__ */ h("b", null, "bold"), " rose"))), /* @__PURE__ */ h("div", { className: "tows-panel__grid", role: "table", "aria-label": "Routes for " + title }, /* @__PURE__ */ h("div", { className: "tows-panel__row tows-panel__row--head", role: "row" }, /* @__PURE__ */ h("span", { className: "tows-panel__colhead slug", role: "columnheader" }, "Dial"), STAGES.map(([, label]) => /* @__PURE__ */ h("span", { key: label, className: "tows-panel__colhead slug", role: "columnheader" }, label))), rows.slice(0, last).map((row, i) => {
+    return /* @__PURE__ */ h("article", { className: cx("tows-panel", onTable && "is-on-table", className), style: zoom(scale) }, /* @__PURE__ */ h("header", { className: "tows-panel__head" }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { className: "tows-panel__slug slug" }, /* @__PURE__ */ h("span", { className: "code" }, id), /* @__PURE__ */ h("span", null, [tier, faction].filter(Boolean).join(" · "))), /* @__PURE__ */ h("h3", { className: "tows-panel__title title-panel", "data-position": position || void 0 }, title)), /* @__PURE__ */ h("div", { className: "tows-panel__side" }, /* @__PURE__ */ h("span", { className: "tows-panel__awards" }, awards), /* @__PURE__ */ h("span", { className: "tows-panel__key slug" }, /* @__PURE__ */ h(Glyph, { name: "hard", size: 9 }), " hard ", /* @__PURE__ */ h(Glyph, { name: "tight", size: 9 }), " shut when tight ", /* @__PURE__ */ h("b", null, "bold"), " rose"))), /* @__PURE__ */ h("div", { className: "tows-panel__grid", role: "table", "aria-label": "Routes for " + title }, /* @__PURE__ */ h("div", { className: "tows-panel__row tows-panel__row--head", role: "row" }, /* @__PURE__ */ h("span", { className: "tows-panel__colhead slug", role: "columnheader" }, "Dial"), STAGES.map(([key, label]) => /* @__PURE__ */ h("span", { key: label, className: "tows-panel__colhead slug", role: "columnheader" }, label, routeNames && routeNames[key] && Object.entries(routeNames[key]).map(([letter, text]) => /* @__PURE__ */ h("span", { key: letter, className: "tows-panel__routename" }, /* @__PURE__ */ h("b", { className: "code" }, letter), text))))), rows.slice(0, last).map((row, i) => {
       const n = i + 1;
       const tight = tightFrom != null && n >= tightFrom;
       const tags = [];

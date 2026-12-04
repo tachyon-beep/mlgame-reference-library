@@ -246,4 +246,15 @@ Line 14:
 
 ````text
 | **Wernford** | *Night Over Wernford* (exists) | |
+
+## Addendum (S3, rc2 branch only)
+
+Rewritten on the `rc2` branch after the merge of `seg-S2-verified` (rewrite W12). Line number as of library commit `dfa98e9` on `rc2`.
+
+### games/tows-card/rc2/CHANGES.md
+
+Line 114:
+
+````text
+John's decision (28 Nov): the product line is a grid. One axis is engine-only reference rules with no setting; the other is setting-only bibles (The One Who Stayed, Night Over Wernford, Alice). Each crossing is a game someone can download. So the Lore Guide becomes a setting bible that names no game, plus a chapter that belongs to the card game. The Lore Guide stays canon until the split lands. This entry is the map; no text has moved yet.
 ````

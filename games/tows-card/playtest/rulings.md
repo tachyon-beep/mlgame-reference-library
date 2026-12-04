@@ -24,7 +24,7 @@ Had the World waited until III, it could seal the already-closed B route while A
 
 **The Drive makes the break first.** Use the same allocation with X04 starting at Strain 2 and its Drive unused. The Voice commitment immediately breaks it and retreats P19 to III. Keep the declared Voice 3 and Signal 3 anchor and the paid sources. Finish the check and leave X04 broken in its slot. A clean check causes no further movement. A failed check would leave the Drive break and the retreat in place too. If P19 remains at III, it is below final at capture, and its Ratings mark is eligible if unpaid.
 
-**Working a specialist’s anchor.** Sam can meet face-up Cable Wrangler S03’s printed Voice 2 by leading with Voice 2. A nearby TV Shop Owner has no anchor. During Day the crew can Clear Out the Clerk for 3 Supplies and 1 effort. An unmet anchor stays unresolved without a concession, and a successful check clears no stage. Removing a specialist also discards any attachment on it. A fixture broken in its slot keeps its attachments.
+**Working a specialist’s anchor.** Sam can meet face-up Cable Wrangler S03’s printed Voice 2 by leading with Voice 2. A nearby TV Shop Owner has no anchor. During Day the crew can Clear Out the TV Shop Owner for 3 Supplies and 1 effort. An unmet anchor stays unresolved without a concession, and a successful check clears no stage. Removing a specialist also discards any attachment on it. A fixture broken in its slot keeps its attachments.
 
 ## Breaks during a stage attempt
 
@@ -49,7 +49,7 @@ Had the World waited until III, it could seal the already-closed B route while A
 - An exchange by S16 can give C11 its Reply window at Undertaking or Securing because the lower requirement rises. C11 must still offer a matching capability.
 - W13 adds Hands 2 whenever it is invoked from preparation, including after a departure and recovery or W29's move. Played from hand at Night, it adds Hands 1. The Plan's prepayment survives those moves. Reclaim ends prepayment and uses a Day action. Revealed Plans keep their known identity throughout these moves.
 - A program attachment like W26 leaves when its program departs. A surviving defender keeps its attachments on a Salvage, airing or bump and has no active abilities on standby. On a Secure, discard attachments on assigned World figures before they enter standby. An attachment on a surviving visitor follows its host home.
-- A cap of four governs Ratings and airing points combined. An airing can receive a partial payment and still leave with its printed World holding reward granted. Unpaid Ratings remain eligible later. Funding at step 4 gives Supplies independently of a Ratings payment payment. A program can pay a Ratings payment and then be bumped in the same Sign-Off. That point stays recorded.
+- A cap of four governs Ratings and airing points combined. An airing can receive a partial payment and still leave with its printed World holding reward granted. Unpaid Ratings remain eligible later. Funding at step 4 gives Supplies independently of a Ratings payment. A program can pay a Ratings payment and then be bumped in the same Sign-Off. That point stays recorded.
 
 ## What reaches the desk
 

@@ -21,9 +21,9 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-REVISION = "r13"
-ISSUED = "27 November 2026"
-# Public names of the document set. The Rulebook and the Lore Guide lead; the rest derive from them.
+REVISION = "RC2"
+ISSUED = "28 November 2026"
+# Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
 RULEBOOK = f"TOWS-Comprehensive-Rulebook-{REVISION}"
 PRINT_KIT = f"TOWS-Print-Kit-{REVISION}"
 HOW_TO_PLAY = "TOWS-How-to-Play.pdf"
@@ -60,7 +60,7 @@ HEADER = r"""
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{station} CHANNEL 47\quad /\quad BELLWEATHER BASIN}
 \fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED EDITION}
-\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 27 NOVEMBER 2026\quad /\quad r13}
+\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 28 NOVEMBER 2026\quad /\quad RC2}
 \fancyfoot[R]{\sffamily\thepage}
 \titleformat{\section}{\Large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{station}}{}{0pt}{}
@@ -99,7 +99,7 @@ def cover(art, title, note=""):
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
                + rf"{{\Large\sffamily\color{{station}} {title}}}\par "
                + (rf"\medskip{{\small\sffamily {note}}}\par " if note else "") + r"\vfill "
-               + r"{\small BELLWEATHER BASIN\qquad 27 NOVEMBER 2026\qquad r13}\end{center}\clearpage")
+               + r"{\small BELLWEATHER BASIN\qquad 28 NOVEMBER 2026\qquad RC2}\end{center}\clearpage")
 
 
 def contents():
@@ -136,16 +136,6 @@ PROGRAMME_STUDIES = {
 }
 
 
-# Plain-language names for each route, set beside the dial where a programme
-# asks the table to choose a route at every stage.
-ROUTE_CAPTIONS = {
-    "P24": ("| Stage | Route A | Route B |\n|---|---|---|\n"
-            "| Approach | Call the booth | Ask the guest privately |\n"
-            "| Undertaking | Cue the announcer | Patch in the maker’s tape |\n"
-            "| Securing | Read the billing back | Send the closing cue |\n"),
-}
-
-
 def study(art, name, caption, source_dir=STUDIES):
     from PIL import Image
     target = art / (name + ".jpg")
@@ -163,7 +153,8 @@ def programme_layout(reference, art):
     formatted = [raw(r"\begin{DeskProgramme}") + entry.replace(refs.PROGRAMME_KEY, "") + raw(r"\end{DeskProgramme}")
                  for entry in entries]
     legend = ("**Program key.** ★ marks the hard route. † marks the route closed while tight unless a seal keeps it open. "
-              "Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
+              "Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal. "
+              "In the list below, Finale marks the three finales and Familiar marks a program with a Familiar mark in its header.")
     companion = doc(HERE, "programme-endings")
     body, coda = companion.split("## After a particularly hard game\n")
     outcomes = dict(re.findall(r"^## (P\d+) — [^\n]+\n\n(.*?)(?=^## |\Z)", body, re.M | re.S))
@@ -172,9 +163,6 @@ def programme_layout(reference, art):
         raise ValueError("Programme endings must match the reference cards in order")
     pages = []
     for ident, card in zip(ids, formatted):
-        if ident in ROUTE_CAPTIONS:
-            arrivals = re.search(r"^\*\*Arrivals:\*\*[^\n]*\n", card, re.M)
-            card = card[:arrivals.end()] + "\n" + ROUTE_CAPTIONS[ident] + "\n" + card[arrivals.end():]
         inset = study(art, *PROGRAMME_STUDIES[ident]) if ident in PROGRAMME_STUDIES else ""
         pages.append(inset + card + "### Possible endings\n\n" + outcomes[ident].strip()
                      + raw(r"\vfill") + legend)
@@ -278,7 +266,7 @@ def source_manual(art):
     table_reference = table_reference.replace(example + "\n\n", "").replace(
         r"\newpage", example + CUT, 1)
     table_reference = table_reference.replace("## Six cues:", raw(r"\small") + "## Six cues:", 1)
-    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its program schedule. Each Night the crew can visit one program. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r13 play kit. Read the Table sheet together and your own seat sheet privately. "
+    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its program schedule. Each Night the crew can visit one program. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the RC2 play kit. Read the Table sheet together and your own seat sheet privately. "
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
@@ -339,7 +327,7 @@ def credits():
 
 The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated edition r13 • 27 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated edition RC2 • 28 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
 This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
@@ -412,7 +400,7 @@ def cut_pdf(body, path, paper, work):
 
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
-\textbf{Edition r13}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
+\textbf{Edition RC2}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
 \small Mark points on the score track as they happen and check for 10 at the end of each Sign-Off. Each live program carries its airing award as point tokens, one marked as its Ratings token: a paid Ratings moves that token to the World, and an airing scores what is left.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}

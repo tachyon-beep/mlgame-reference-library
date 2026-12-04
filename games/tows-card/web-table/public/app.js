@@ -113,7 +113,7 @@
     const m = /^p:([^:]+):(\w+)$/.exec(z);
     if (m) return `${nameOf(P(m[1]))} › ${m[2] === "power" ? "fixture" : m[2]}`;
     return ({
-      standby: "Standby", queue: "Listings", resolved: "Resolved pile", board: "Live board", boxed: "Put away",
+      standby: "Standby", queue: "Listings", finales: "Finales", resolved: "Resolved pile", board: "Live board", boxed: "Put away",
       "home:friends": "Crew home · friends", "home:tools": "Crew home · tools", "home:helpers": "Crew home · waiting helpers", "home:holdings": "Crew home · holdings",
       "hand:crew": "Crew hand", "hand:world": "World hand", "deck:crew": "Crew deck", "deck:world": "World deck",
       "discard:crew": "Crew discards", "discard:world": "World discards", "table:crew": "Crew play area", "table:world": "World play area",
@@ -328,6 +328,7 @@
       <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the listings and 12 put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
+      <label><input type="checkbox" id="bumpfinale"> Playtest variant: the World bumping a Familiar-marked program also books a finale</label><br>
       <label><input type="checkbox" id="prelude" checked> Open with the prelude, <i>Before the Schedule</i>: three small mysteries, two friends, one or two Nights, no points (needs rule checks; players who know the game can skip it)</label>
       <p><button class="primary" data-act="setup">Deal the opening board</button></p>
       <p class="faint">Both players should be seated first. Either player can deal.</p></section>`;
@@ -336,7 +337,18 @@
     const q = zoneArr("queue");
     return `<section class="section"><h2>Listings <span class="faint">${q.length} public · ${zoneCount("boxed")} put away · ${zoneCount("resolved")} resolved</span></h2>
       <div class="zone queue" data-zone="queue">${q.map((pid, i) => { const p = P(pid); const d = DATA.programmes[p.ref]; return `<div class="qcard ${selected === pid ? "selected" : ""}${freshCls(pid)}" data-pid="${pid}" draggable="true" title="${esc(d.story)}"><span class="pos">#${i + 1}${i < 2 ? " · NEXT" : ""} · ${d.size.toUpperCase()} · ${d.id}</span><span class="n">${esc(d.name)}</span><span class="faint">Secure ${d.securePoints} · Airs ${d.worldPoints} · final ${d.final}</span></div>`; }).join("")}</div>
+      ${finaleStrip()}
       <details style="margin-top:4px"><summary class="faint">Resolved pile</summary>${zoneHtml("resolved", "")}</details></section>`;
+  }
+  function finaleStrip() {
+    const f = state.meta.finale, fz = zoneArr("finales");
+    if (!f) return "";
+    const status = f.entered ? `The finale entered at Dawn ${f.entered}.`
+      : f.booked ? `Booked. It takes the first empty place from Dawn 3, and enters at Dawn 5 regardless.`
+      : f.due ? "A finale is due: the World books one now."
+      : "The first time the crew Secures or Salvages a program with a Familiar mark, the World books one of these. One enters at Dawn 5 regardless.";
+    return `<h2 style="margin-top:8px">Finales <span class="faint">${esc(status)}</span></h2>
+      <div class="zone queue" data-zone="finales">${fz.map((pid) => { const p = P(pid); const d = DATA.programmes[p.ref]; return `<div class="qcard ${selected === pid ? "selected" : ""}${freshCls(pid)}" data-pid="${pid}" title="${esc(d.story)}"><span class="pos">FINALE · ${d.id}</span><span class="n">${esc(d.name)}</span><span class="faint">Secure ${d.securePoints} · World ${d.worldPoints} · final ${d.final}</span></div>`; }).join("")}</div>`;
   }
   function routeHtml(p, prog, row, stage) {
     const seal = p.seals?.[stage];
@@ -344,7 +356,7 @@
       const closed = seal ? seal === r.route : row.tight && r.closedWhenTight;
       const forcedOpen = row.tight && r.closedWhenTight && seal && seal !== r.route;
       const marks = `${r.hard ? `<span class="mark" title="Hard route: stays open when the panel is tight">${icon("hard")}</span>` : ""}${r.closedWhenTight ? `<span class="mark" title="Closes while the panel is tight, unless a seal keeps it open">${icon("tight")}</span>` : ""}`;
-      return `<span class="route ${closed ? "closed" : ""}"><span class="rl">${r.route}${marks}</span><span class="clauses">${reqChips(r.req)}</span>${seal === r.route ? ` <span class="stamp-word">${icon("seal")}SEALED</span>` : closed ? ' <span class="state-word">closed</span>' : ""}${forcedOpen ? ' <span class="state-word">open: other sealed</span>' : ""}</span>`;
+      return `<span class="route ${closed ? "closed" : ""}"><span class="rl">${r.route}${marks}</span><span class="clauses">${reqChips(r.req)}</span>${prog.routeNames?.[stage]?.[r.route] ? `<span class="rname">${esc(prog.routeNames[stage][r.route])}</span>` : ""}${seal === r.route ? ` <span class="stamp-word">${icon("seal")}SEALED</span>` : closed ? ' <span class="state-word">closed</span>' : ""}${forcedOpen ? ' <span class="state-word">open: other sealed</span>' : ""}</span>`;
     }).join("");
   }
   function dialTrack(prog, cur) {
@@ -646,12 +658,19 @@
   function dawnSteps(r) {
     const d = r.dawn || {};
     const boardN = zoneArr("board").length, q = zoneArr("queue");
-    const refilled = d.advanced && (boardN >= 5 || !q.length);
     const can = seated2();
-    const refillBtns = me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : '<span class="faint">The World chooses.</span>';
+    const f = state.meta.finale || {}, fz = zoneArr("finales"), cyc = state.meta.cycle;
+    const finOwed = !!f.due && !f.booked && !f.entered;
+    const finEnters = !!f.booked && !f.entered && (cyc >= 5 || (cyc >= 3 && boardN < 5));
+    const worldOnly = '<span class="faint">The World chooses.</span>';
+    const bookStep = finOwed ? step(false, f.due.by === "crew" ? `Book the finale: the crew ended ${f.due.program}, which carried a Familiar mark` : f.due.by === "bump" ? `Book the finale: the World bumped ${f.due.program}` : "Book the finale: it is Dawn 5 and none has entered", me.seat === "world" ? fz.map((pid) => gbtn(`Book ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "bookFinale", pid })).join(" ") : worldOnly) : "";
+    const finStep = finEnters ? step(false, `The booked finale takes ${boardN < 5 ? "the first empty place" : "a sixth place"} before anything from the listings`, me.seat === "world" && d.advanced ? fz.map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid }, "primary")).join(" ") : (me.seat === "world" ? "" : worldOnly)) : "";
+    const refilled = d.advanced && !finOwed && !finEnters && (boardN >= 5 || !q.length);
+    const refillBtns = finOwed || finEnters ? "" : me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : worldOnly;
     const residue = state.meta.residue ? step(false, "Prelude residue: the World places the faction helper of one opening program at that program.", me.seat === "world" ? zoneArr("board").map((pid) => gbtn(`At ${esc(nameOf(P(pid)))}`, { type: "preludeResidue", pid })).join(" ") : '<span class="faint">The World chooses.</span>') : "";
     return `<ol class="steps">${residue}
       ${step(d.advanced, state.meta.cycle === 1 ? "First Dawn: the opening board stays in place" : "Advance each survivor one position (stops at its final panel)", can ? gbtn("Advance survivors", { type: "dawnAdvance" }, "primary") : "")}
+      ${bookStep}${finStep}
       ${step(refilled, `Refill to five from the first two programs in the listings (${boardN} on the board)`, d.advanced ? refillBtns : "")}
       ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
       ${zoneArr("standby").length ? `<li class="step note"><span class="step-mark">·</span><span class="step-label">Recovery: the World may place its ${zoneArr("standby").length} standby piece(s) by dragging them. Unbound Plans can be placed face down.</span></li>` : ""}
@@ -748,7 +767,7 @@
     if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
     items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
     let pick = "";
-    if (a.excess) pick = me.seat === "world" ? `<p>More than five programs remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid)).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programs remain: the World chooses ${a.excess} to Bump.</p>`;
+    if (a.excess) pick = me.seat === "world" ? `<p>More than five programs remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid) && !DATA.programmes[P(pid).ref].finale).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programs remain: the World chooses ${a.excess} to Bump.</p>`;
     const can = a.excess ? me.seat === "world" : seated2();
     return `<ul class="aftermath">${items.join("")}</ul>${pick}${can ? `<div class="actbar"><button class="small primary" data-act="runAftermath">Run Sign-Off</button></div>` : ""}`;
   }
@@ -1252,7 +1271,7 @@
       case "chime": { store.set("tows:chime", chimeOn() ? "off" : "on"); if (chimeOn()) chime(true); return render(); }
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
-      case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
+      case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, bumpBooksFinale: !!$("#bumpfinale")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
       case "dial": return send({ type: "counter", pid, key: "dial", delta: d, arrivals: d > 0 });
       case "dialNoArr": return send({ type: "counter", pid, key: "dial", delta: 1 });
       case "stage": return send({ type: "counter", pid, key: "stage", delta: d });
