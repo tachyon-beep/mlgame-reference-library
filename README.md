@@ -12,11 +12,12 @@ The project designs original asymmetric games that people can download, print an
 | [engines/skirmish/](engines/README.md) | Skirmish engine: the underhive policy arena, its rules, books and ML experiments |
 | [settings/bellweather-basin/](settings/bellweather-basin/README.md) | Bellweather Basin, the setting of *The One Who Stayed* (its bible is on the rc2 branch; primer and proposals here) |
 | [settings/hromada-1/](settings/hromada-1/setting-bible.md) | Громада-1: The Inquiry |
-| `settings/sentence-first/` | Sentence First (Alice), paused; no setting text yet |
+| `settings/sentence-first/` | Sentence First (Alice); no separate setting text yet (the game uses Carroll's 1865 text directly) |
 | [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: editions, playtest, cards, web table and print kits |
 | [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
-| `games/sentence-first-card/` | Sentence First on the card engine, paused (drafts on the `card/alice-sentence-first` branch) |
+| [games/sentence-first-card/](games/sentence-first-card/README.md) | *Sentence First* (Alice 0001) on the card engine: playtest manuals, cards, two-seat web table, studies. Imported from the sentence-first repository with its history |
 | [games/tows-skirmish/](games/tows-skirmish/main-street-mockup.md) | *Main Street*: Bellweather Basin on the skirmish engine, a design mock-up |
+| [releases/](releases/README.md) | The authoritative edition of each released engine and game: Docket 0001, TOWS product 0001, Alice 0001 |
 | [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, reviews, templates |
 | [archive/](archive/README.md) | Superseded editions and proofs |
 | `impaired/` | Walled-off, licence-encumbered material: read `impaired/README.md` and [LICENSING.md](LICENSING.md) first |
@@ -48,6 +49,7 @@ engines/<engine>/      rules and engine code only
 settings/<setting>/    setting bibles only
 games/<game>/          one setting on one engine
 impaired/<name>/       licence-encumbered material, walled off (read impaired/README.md first)
+releases/              the authoritative edition of each released engine and game
 archive/               superseded material kept for the record
 tools/                 library tooling: manifest schema, wall check, test runner
 .github/workflows/     CI

@@ -1,0 +1,170 @@
+[
+  {
+    "deal": 1,
+    "seed": 24085129079437981,
+    "archive": "ordinary-1.zip",
+    "revisions": 206,
+    "events": 390,
+    "scores": {
+      "alice": 3,
+      "wonderland": 10
+    },
+    "winner": "wonderland",
+    "ribbon_first_seen": null,
+    "ribbon_set_out_choices": [],
+    "d09_offers": [],
+    "d09_departures": [],
+    "overruled_first_seen": null,
+    "overruled_legal": [],
+    "effects": []
+  },
+  {
+    "deal": 2,
+    "seed": 41551838302529220,
+    "archive": "ordinary-2.zip",
+    "revisions": 213,
+    "events": 362,
+    "scores": {
+      "alice": 3,
+      "wonderland": 10
+    },
+    "winner": "wonderland",
+    "ribbon_first_seen": null,
+    "ribbon_set_out_choices": [],
+    "d09_offers": [
+      {
+        "revision": 28,
+        "chapter": 1,
+        "row": 1,
+        "selected": "The Fish-Footman’s Letter"
+      }
+    ],
+    "d09_departures": [
+      {
+        "door": "D09",
+        "reason": "clean",
+        "docket_refs": [
+          "PROBLEM",
+          "Secure"
+        ]
+      }
+    ],
+    "overruled_first_seen": {
+      "revision": 140,
+      "chapter": 4
+    },
+    "overruled_legal": [],
+    "effects": []
+  },
+  {
+    "deal": 3,
+    "seed": 17420900729608366,
+    "archive": "ordinary-3.zip",
+    "revisions": 273,
+    "events": 486,
+    "scores": {
+      "alice": 11,
+      "wonderland": 12
+    },
+    "winner": "wonderland",
+    "ribbon_first_seen": null,
+    "ribbon_set_out_choices": [],
+    "d09_offers": [],
+    "d09_departures": [],
+    "overruled_first_seen": null,
+    "overruled_legal": [],
+    "effects": []
+  },
+  {
+    "deal": 4,
+    "seed": 47070124415421689,
+    "archive": "ordinary-4.zip",
+    "revisions": 243,
+    "events": 419,
+    "scores": {
+      "alice": 9,
+      "wonderland": 11
+    },
+    "winner": "wonderland",
+    "ribbon_first_seen": {
+      "revision": 19,
+      "chapter": 1
+    },
+    "ribbon_set_out_choices": [
+      {
+        "revision": 20,
+        "chapter": 1,
+        "comfits": 8,
+        "selected": "Draw one card"
+      },
+      {
+        "revision": 22,
+        "chapter": 1,
+        "comfits": 8,
+        "selected": "Take 2 Comfits"
+      },
+      {
+        "revision": 24,
+        "chapter": 1,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 26,
+        "chapter": 1,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 62,
+        "chapter": 2,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 64,
+        "chapter": 2,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 66,
+        "chapter": 2,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 68,
+        "chapter": 2,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 70,
+        "chapter": 2,
+        "comfits": 10,
+        "selected": "Pass"
+      },
+      {
+        "revision": 111,
+        "chapter": 3,
+        "comfits": 12,
+        "selected": "Set out A Ribbon for the Visit on Curious Alice"
+      }
+    ],
+    "d09_offers": [],
+    "d09_departures": [],
+    "overruled_first_seen": null,
+    "overruled_legal": [],
+    "effects": [
+      {
+        "chapter": 3,
+        "revision": 135,
+        "kind": "discounted_retort",
+        "name": "A Little Courage",
+        "wearer": "Curious Alice",
+        "paid": 1
+      }
+    ]
+  }
+]

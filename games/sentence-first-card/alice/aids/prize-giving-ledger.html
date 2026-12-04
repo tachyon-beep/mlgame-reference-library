@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prize-Giving ledger · Sentence First</title>
+<style>
+:root { color-scheme: light; color: #241e23; background: white; font: 1rem/1.45 "Source Sans 3","Liberation Sans",Arial,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 1rem; max-width: 65rem; }
+h1,h2,h3 { color: #572438; font-family: "Libre Caslon Text","Liberation Serif",Georgia,serif; line-height: 1.12; }
+h1 { margin: .4rem 0; font-size: 2.25rem; }
+h2 { margin: 0 0 .6rem; font-size: 1.6rem; }
+h3 { margin: 0 0 .3rem; font-size: 1.22rem; }
+p { margin: .5rem 0; }
+nav,.metadata,.chapter-end,.buttons { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+nav { margin: .8rem 0; }
+a { color: #572438; }
+button,input { font: inherit; color: inherit; }
+button { background: white; border: 1px solid #69555d; padding: .38rem .65rem; cursor: pointer; }
+input[type=text],input[type=number] { width: 100%; min-width: 0; background: white; border: 1px solid #756a70; padding: .25rem; }
+:focus-visible { outline: 3px solid #572438; outline-offset: 1px; }
+.metadata { margin: 1rem 0; }
+.metadata label { flex: 1 1 13rem; }
+.metadata input { display: block; }
+.example { border-left: 3px solid #6b273f; padding-left: .7rem; }
+.chapter { margin: 1rem 0; border-top: 2px solid #642e43; padding-top: .6rem; }
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+caption { text-align: left; color: #492130; font-weight: 700; padding: 0 0 .25rem; }
+th,td { text-align: center; padding: .18rem; }
+thead th { background: #efe7e6; color: #492130; }
+th:first-child { width: 25%; }
+td output { display: block; min-height: 1.8rem; border-bottom: 1px solid #756a70; }
+tfoot th,tfoot td { border-top: 1px solid #756a70; }
+.add { margin: .25rem 0; }
+.chapter-end { margin-top: .5rem; }
+.chapter-end output { min-width: 2.5rem; display:inline-block; text-align:center; border-bottom:1px solid #756a70; min-height:1.2em; }
+.status { color: #572438; font-weight: 700; }
+.folio { color: #625c5f; font-size: .88rem; }
+.print-only { display: none; }
+@media screen and (max-width: 44rem) { .groups { grid-template-columns: 1fr; } body { padding: .7rem; } }
+@media screen and (max-width: 30rem) { th { font-size: .85rem; } }
+@page { size: A4 portrait; margin: 11mm 12mm; }
+@media print {
+  :focus, :focus-visible { outline: none; }
+  :root { font-size: 10pt; }
+  body { max-width: none; padding: 0; }
+  .screen,button,nav { display: none !important; }
+  .print-only { display: block; }
+  h1 { font-size: 18pt; } h2 { font-size: 15pt; }
+  .metadata { margin: 2mm 0; }
+  .metadata label { display: flex; gap: 2mm; align-items: baseline; flex: auto; }
+  .metadata input { flex: 1; }
+  .groups { grid-template-columns: 1fr 1fr; gap: 5mm; }
+  th,td { padding: 0 .6mm; }
+  thead th { border-block: .4pt solid #756a70; }
+  .groups input[type=text],.groups input[type=number],td output {
+    border: 0; border-bottom: .45pt solid #756a70; height: 6.5mm; min-height: 0;
+    padding: .5mm; text-align: center; border-radius: 0;
+  }
+  input[type=number] { appearance: textfield; }
+  input::-webkit-inner-spin-button { display: none; }
+  .sheet + .sheet { break-before: page; }
+  .chapter { margin: 4mm 0 0; padding-top: 2mm; }
+  .chapter-end { margin-top: 2mm; }
+  tr { break-inside: avoid; } thead { display: table-header-group; }
+  .folio { margin: 1mm 0; }
+}
+</style>
+</head>
+<body>
+<header>
+<p class="folio">Sentence First · Docket 0001.20261128T1215Z · Table record supplement</p>
+<h1>Prize-Giving ledger</h1>
+<p>Use this with the table record on p. 66. Before any Door moves, give each live Door its position in age order, starting with 1 for the oldest. Keep that number through this Prize-Giving.</p>
+<p>List each Sentenced Door with its remaining tokens. Then list each surviving Door that offers a marked Notice, one point each. Pay Sentences oldest first, then Notices oldest first, up to <strong>4 points combined</strong>. Return unpaid Sentence tokens to the supply. Leave each unpaid Notice on its Door. Concessions, Late points, clean awards and a card’s own points are accounted for separately (pp. 12–13).</p>
+<p class="example"><strong>The p. 13 draw.</strong> Alice’s clean Roses and invented rule take her from 7 to 10. Two Sentences offer 2 each. Pay 2 and 2, lose 0 and defer the survivor’s one Notice. Wonderland goes from 6 to 10. At step 7 the score is 10–10, a draw. In the alternative, the older Sentence offers 3 and the other offers 2. Pay 3 and 1, return the second Door’s last token and defer the same Notice. The score is still 10–10.</p>
+<div class="metadata">
+<label>Match or pair code <input type="text" id="match"></label>
+<label>Alice revision on the cover <input type="text" id="revision" value="0001.20261130T0444Z"></label>
+</div>
+<p>Enter Door IDs and their positions. For zero income, tick the Chapter as recorded and enter zero on p. 66. Keep unplayed Chapters blank. Copy the paid totals into the p. 66 column in its printed order, <strong>Notice / Sentence</strong>.</p>
+<p class="print-only">If a table fills, continue that Chapter on spare paper and include those amounts in the totals.</p>
+<div class="screen">
+<p>Type into the sheet or print it at 100%. Use <strong>Save editable copy</strong> before closing a filled sheet. Reopen the downloaded HTML to continue. Entries stay in the open tab until you save.</p>
+<div class="buttons"><button type="button" id="save">Save editable copy</button><button type="button" id="print">Print ledger</button></div>
+<nav aria-label="Jump to Chapter" id="chapter-links">Chapters</nav>
+</div>
+</header>
+<noscript>
+<style>
+.screen { display: none; }
+.master td { height: 8mm; border-bottom: 1px solid #756a70; }
+body:has(#ledger .chapter) .master { display: none; }
+</style>
+<section class="master">
+<h2>Chapter ______</h2>
+<p>Print ten copies of this master when scripting is off. Number one for each played Chapter. Enter each Door’s ID, age and amounts by hand.</p>
+<div class="groups"><table><caption>Sentences · oldest first</caption><thead><tr><th scope="col">Door ID</th><th scope="col">Age</th><th scope="col">Offered</th><th scope="col">Paid</th><th scope="col">Lost</th></tr></thead><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>
+<table><caption>Notices · oldest first</caption><thead><tr><th scope="col">Door ID</th><th scope="col">Age</th><th scope="col">Eligible</th><th scope="col">Paid</th><th scope="col">Deferred</th></tr></thead><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div>
+<p>Chapter recorded □ &nbsp; Combined income ______ / 4</p>
+</section>
+</noscript>
+<main id="ledger"></main>
+<footer class="folio">Adapted from <cite>Sentence First</cite>, Machine Learning – Game Reference Library, pp. 12–13 and 66. Game writing and arrangement <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Game data <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</footer>
+<script>
+"use strict";
+const ledger = document.querySelector("#ledger");
+const categories = {
+  sentence: {title: "Sentences", offered: "Offered", remainder: "Lost"},
+  notice: {title: "Notices", offered: "Eligible", remainder: "Deferred"}
+};
+function makeRow(table) {
+  const chapter = table.closest(".chapter").dataset.chapter;
+  const group = categories[table.dataset.group];
+  const row = table.tBodies[0].insertRow();
+  for (const [name, label] of [["door","Door ID"],["age","Age"],["offered",group.offered],["paid","Paid"]]) {
+    const input = document.createElement("input");
+    input.type = name === "door" ? "text" : "number";
+    input.dataset.field = name;
+    input.setAttribute("aria-label", `Chapter ${chapter}, ${group.title}, entry ${row.sectionRowIndex + 1}, ${label}`);
+    if (input.type === "number") {
+      input.min = name === "age" ? "1" : "0";
+      input.step = "1";
+    }
+    row.insertCell().append(input);
+  }
+  const result = document.createElement("output");
+  result.setAttribute("aria-label", group.remainder);
+  row.insertCell().append(result);
+  return row;
+}
+function makeGroup(chapter, key) {
+  const group = categories[key];
+  const block = document.createElement("div");
+  block.innerHTML = `<table data-group="${key}"><caption>${group.title} · oldest first</caption>
+    <thead><tr><th scope="col">Door ID</th><th scope="col">Age</th><th scope="col">${group.offered}</th>
+    <th scope="col">Paid</th><th scope="col">${group.remainder}</th></tr></thead><tbody></tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total</th><td data-sum="offered"></td>
+    <td data-sum="paid"></td><td data-sum="remainder"></td></tr></tfoot></table>
+    <button type="button" class="add">Add ${key === "sentence" ? "a Sentence" : "a Notice"} row</button>`;
+  chapter.querySelector(".groups").append(block);
+  for (let n = 0; n < 5; n++) makeRow(block.querySelector("table"));
+}
+function makeLedger() {
+  const links = document.querySelector("#chapter-links");
+  let sheet;
+  for (let number = 1; number <= 10; number++) {
+    if (number % 2 === 1) {
+      sheet = document.createElement("div");
+      sheet.className = "sheet";
+      ledger.append(sheet);
+      if (number !== 1) {
+        sheet.innerHTML = '<p class="folio print-only">Sentence First · Prize-Giving ledger · Match <span data-match></span></p>';
+      }
+    }
+    const chapter = document.createElement("section");
+    chapter.className = "chapter";
+    chapter.id = `chapter-${number}`;
+    chapter.dataset.chapter = number;
+    chapter.innerHTML = `<h2>Chapter ${number}</h2><div class="groups"></div>
+      <div class="chapter-end"><label><input type="checkbox" class="recorded"> Chapter recorded</label>
+      <span>Combined income <output class="income" aria-label="Combined income"></output> / 4</span>
+      <span class="status" role="status"></span></div>`;
+    sheet.append(chapter);
+    for (const key of Object.keys(categories)) makeGroup(chapter, key);
+    const link = document.createElement("a");
+    link.href = `#${chapter.id}`;
+    link.textContent = String(number);
+    link.setAttribute("aria-label", `Go to Chapter ${number}`);
+    links.append(link);
+  }
+}
+function recalculate(chapter) {
+  const recorded = chapter.querySelector(".recorded").checked;
+  let hasEntries = false;
+  let paid = 0;
+  let allowance = 4;
+  let validChapter = true;
+  const errors = new Set();
+  const ages = new Set();
+  const doors = new Set();
+  for (const table of chapter.querySelectorAll("table")) {
+    const isNotice = table.dataset.group === "notice";
+    let priorAge = 0;
+    let hasRows = false;
+    let validGroup = true;
+    const sums = {offered: 0, paid: 0, remainder: 0};
+    for (const row of table.tBodies[0].rows) {
+      const [door, age, offer, payment] = row.querySelectorAll("input");
+      const remaining = row.querySelector("output");
+      remaining.value = "";
+      if (![door, age, offer, payment].some(input => input.value !== "" || input.validity.badInput)) continue;
+      hasRows = hasEntries = true;
+      const inputs = [age, offer, payment];
+      const complete = door.value.trim() && inputs.every(input => input.value !== "" && input.validity.valid);
+      if (!complete) {
+        validGroup = false;
+        if (recorded) errors.add("Complete each started row with a Door ID and whole numbers.");
+        continue;
+      }
+      const rank = age.valueAsNumber;
+      const available = offer.valueAsNumber;
+      const issued = payment.valueAsNumber;
+      if (rank <= priorAge || ages.has(rank)) errors.add("Check the age order and use each position once.");
+      priorAge = rank;
+      ages.add(rank);
+      const id = door.value.trim().toUpperCase();
+      if (doors.has(id)) errors.add("Check the repeated Door ID.");
+      doors.add(id);
+      if (isNotice && available !== 1) errors.add("Each eligible Notice offers 1.");
+      if (issued > available || issued !== Math.min(allowance, available)) {
+        errors.add("Check paid amounts against the remaining cap in age order.");
+      }
+      allowance = Math.max(0, allowance - issued);
+      if (issued <= available) remaining.value = String(available - issued);
+      sums.offered += available;
+      sums.paid += issued;
+      sums.remainder += available - issued;
+    }
+    for (const [key, total] of Object.entries(sums)) {
+      table.querySelector(`[data-sum="${key}"]`).textContent =
+        validGroup && (hasRows || recorded) && (key !== "remainder" || total >= 0) ? String(total) : "";
+    }
+    validChapter = validChapter && validGroup;
+    paid += sums.paid;
+  }
+  chapter.querySelector(".income").value = validChapter && (hasEntries || recorded) ? String(paid) : "";
+  chapter.querySelector(".status").textContent = [...errors].join(" ");
+}
+function refreshMatch() {
+  const value = document.querySelector("#match").value.trim();
+  for (const field of document.querySelectorAll("[data-match]")) field.textContent = value || "________________";
+}
+function saveCopy() {
+  const copy = document.documentElement.cloneNode(true);
+  const fields = document.querySelectorAll("input");
+  copy.querySelectorAll("input").forEach((target, index) => {
+    const source = fields[index];
+    if (source.type === "checkbox") target.toggleAttribute("checked", source.checked);
+    else target.setAttribute("value", source.value);
+  });
+  const blob = new Blob(["<!doctype html>\n", copy.outerHTML], {type: "text/html"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Sentence-First-Prize-Giving-ledger.html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+if (!ledger.children.length) makeLedger();
+for (const chapter of ledger.querySelectorAll(".chapter")) recalculate(chapter);
+refreshMatch();
+ledger.addEventListener("input", event => recalculate(event.target.closest(".chapter")));
+ledger.addEventListener("click", event => {
+  if (!event.target.classList.contains("add")) return;
+  makeRow(event.target.previousElementSibling).querySelector("input").focus();
+});
+document.querySelector("#match").addEventListener("input", refreshMatch);
+document.querySelector("#save").addEventListener("click", saveCopy);
+document.querySelector("#print").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>

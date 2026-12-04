@@ -1,0 +1,77 @@
+# Card engine rules: serial register
+
+A **serial** is a formal release of the [card engine rules](card-engine-rules.md). Serials are cut deliberately, as releases, never automatically on an update. A serial is issued only when the text has been reconciled rule for rule with the game it was formalised from, and contains nothing of that game's setting. A ruleset that has not been reconciled with a tracked version has no serial.
+
+| Serial | Date | Formalised from | Reconciliation | Status |
+|---|---|---|---|---|
+| 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
+
+## What each serial means
+
+| Serial | Meaning (John, 28 November 2026) |
+|---|---|
+| 0001 | The line in the sand: the rules are complete and settled enough to write a formal specification against |
+| 0002 | Refined enough, through playtesting and the formal model, to be useful and defensible; later serials build on it |
+
+The formal model is expected to keep finding bugs and inconsistencies for several releases, probably until 0004 or 0005. That is an expectation, not a target: each serial aims to be right, and the count is whatever it turns out to be. Each release cycle runs the model against the current serial, fixes what it finds (errata as versions, mechanic changes as engine changes), and cuts the next serial when John decides.
+
+## Versions
+
+Each published change to the rules text between releases is a version of the current serial, named `<serial>.<UTC time stamp>`. The version the text carries is in its header line.
+
+| Version | Commit | Change |
+|---|---|---|
+| 0001.20261128T1103Z | 87c52ac | Serial 0001 issued after the reconciliation and confirmation passes |
+| 0001.20261128T1121Z | e546a3d | Authority order stated (formal specification, engine rules, game book through its two parents). Wording only |
+| 0001.20261128T1122Z | 4d3360b | Section 16 marks fixed engine versus game data, and how the engine changes. Wording only |
+| 0001.20261128T1123Z | 8f10caa | Serials become deliberate releases; versions get time stamps; a release may leave a game pinned to an older serial. Wording only |
+| 0001.20261128T1132Z | d03c1dd | Errata rule (AU-03): fixes found by testing or formal verification go in as versions of 0001, applied to the rules and the conforming books together. Wording only |
+| 0001.20261128T1158Z | bc4d3c9 | Typeset edition published: a PDF of the rules with its build source (see Typeset editions). The header line carries the new version; no other text changes |
+| 0001.20261128T1201Z | 36df278 | Erratum, from an outside review checked against the text. Cross-references fixed (PR-08, PR-09, PR-11 cited ST-04/ST-05, which do not exist). Hand privacy states the reclaimed-Plan exception (OB-03, OB-09, PP-06). Work an anchor names only specialists with an anchor (OP-02). Prologue refresh raises effort every round (PL-03). CH-04 drops "cancelled", which no rule allows. The lead figure moves to the Member row and GD-03. GD-03 states the problem pool minimums. GD-04 names a role, not a person. No change to play in any conforming game |
+| 0001.20261128T1211Z | 48ffe06 | John's rulings. The two sides are *roles*, not seats (`ROLE_SOLVER`, `ROLE_SETTER`; FLOW-BACK C1). The prologue is core for every game, not an optional module (AU-04, SU-09, section 14, GD-03; FLOW-BACK C4). No change to TOWS play, which already plays its prologue |
+| 0001.20261128T1215Z | the commit carrying this row | John's rulings. The engine is named Docket. Stand Down works in the reserve, as Contain does (PP-17; FLOW-BACK D3). C10 confirmed with no text change (FLOW-BACK D4). Resolves an ambiguity in TOWS; the TOWS book takes the same wording |
+
+## Errata
+
+Playtesting and the formal model will turn up places where these rules and a conforming game book disagree because one is misworded: a typo, a dropped condition, a number copied wrong. These are errata, not new releases.
+
+1. Decide which text carries the reconciled meaning. If neither does, or the fix would change how the game plays, it is an engine change (section 16, GD-04) and goes to John.
+2. Fix the engine rules and every affected conforming book in the same change, so they never disagree in a published state.
+3. Add a version row above (`0001.<UTC time stamp>`, "Erratum" plus the rule IDs), update the version in the rules header, and move each conforming product's pin and hashes to the new version.
+4. A model or test that found it cites the rule ID, so the trace table records why.
+
+Errata never need a new serial, and a serial's earlier versions stay in this table unchanged.
+
+## Typeset editions
+
+A typeset edition is a PDF of the rules text at one version, built by [typeset/build.py](typeset/build.py). It is a derived copy and changes no rule: where it and the text differ, the text decides.
+
+| Version | File | Built from |
+|---|---|---|
+| 0001.20261128T1132Z | [card-engine-rules-0001.20261128T1132Z.pdf](card-engine-rules-0001.20261128T1132Z.pdf) | `card-engine-rules.md` at d03c1dd, SHA-256 `df5843d7d9aa04ebb481033dc52e36cea38de89bab18428f923d6fc0c2b93770`. The build's word check passed |
+| 0001.20261128T1158Z | [card-engine-rules-0001.20261128T1158Z.pdf](card-engine-rules-0001.20261128T1158Z.pdf) | `card-engine-rules.md` at bc4d3c9, SHA-256 `8859098af1a5f34f2c674312297647a8d28d43ae84284f7bf870a23f4c980346`. The build's word check passed. |
+| 0001.20261128T1201Z | [card-engine-rules-0001.20261128T1201Z.pdf](card-engine-rules-0001.20261128T1201Z.pdf) | `card-engine-rules.md` at 36df278, SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`. The build's word check passed. |
+| 0001.20261128T1211Z | [card-engine-rules-0001.20261128T1211Z.pdf](card-engine-rules-0001.20261128T1211Z.pdf) | `card-engine-rules.md` at 48ffe06, SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`. The build's word check passed. |
+| 0001.20261128T1215Z | [card-engine-rules-0001.20261128T1215Z.pdf](card-engine-rules-0001.20261128T1215Z.pdf) | `card-engine-rules.md` at 9cefae5, SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. The build's word check passed. Current |
+
+## Authority order
+
+1. The formal specification of a serial (TLA+ or similar), where one exists.
+2. The engine rules at that serial.
+3. A game book, only for its own pairing of one engine serial and one setting serial, and only through those two parents. It is never authoritative on its own.
+
+| Serial | Formal specification |
+|---|---|
+| 0001 | None yet. `engines/card/constructed-formal/` is reserved for it. The TLA+ in `engines/card/spec/formal/` models base Netrunner only, not this engine, so these rules are 0001's highest authority until a model exists |
+
+## Conforming rulesets
+
+| Ruleset | Engine serial | Setting serial | Record |
+|---|---|---|---|
+| The One Who Stayed card game (RC2) | 0001 (reconciled against 0001.20261128T1103Z) | Bellweather Basin lore serial 0001, version 0001.20261128T1120Z ([register](../../../settings/bellweather-basin/SERIALS.md)) | [games/tows-card/ENGINE-CONFORMANCE.md](../../../games/tows-card/ENGINE-CONFORMANCE.md); product serial 0001 ([register](../../../games/tows-card/SERIALS.md)) |
+
+Other rulesets on this engine have no serial until they conform to a tracked version. [FLOW-BACK.md](FLOW-BACK.md) lists what an older ruleset must change to reach serial 0001.
+
+## Issuing a new serial
+
+A new serial is a formal release, cut deliberately (by John's decision), never automatically. Accepted engine changes, including mechanic changes, are made as new versions of the current serial until the next release is cut. Each release records its source and reconciliation here. A conforming ruleset is reconciled again before it moves to the new serial; until then it stays on the old one and names the version it was reconciled against. A release may deliberately leave a game behind: if a change is judged worth losing that game's support, the game stays pinned to its last serial (for example, one game on 0001 while the rest move to 0002). A serial's published versions are never edited, so a pinned game stays playable; errata add a new version instead.
