@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript **0001.20261204T1545Z**, with the rules of Docket **0001.20261204T2000Z** folded in and not yet typeset: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. The printed PDFs below are the 1545Z edition on Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
+Player’s manuscript **0001.20261204T1545Z**, with the rules of Docket **0001.20261204T2320Z** folded in and not yet typeset: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. The printed PDFs below are the 1545Z edition on Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -710,7 +710,7 @@ Either player may **Wake Up Early** at any time and give the other player the ma
 
 ##### A Personage takes offence
 
-Each Personage has a paid Objection and a Pet Peeve that happens automatically at its Door. Keep separate marks for the two. The first time each Chapter the Peeve happens there while the Personage has less than 3 Temper, reveal the Personage, mark its Peeve and add 1 Temper. Do this even if it has already objected. Finish the event and any tantrum before anyone makes the next choice. If Peeves happen together at different Doors, resolve them oldest Door first. A Personage keeps its marks when it moves. Watch for its Peeve at its new Door from then on.
+Each Personage has a paid Objection and a Pet Peeve that happens automatically at its Door. Keep separate marks for the two. The first time each Chapter the Peeve happens there while the Personage has less than 3 Temper, reveal the Personage, mark its Peeve and add 1 Temper. Do this even if it has already objected. Finish the event and any tantrum before anyone makes the next choice. Only the tantrum’s move back may wait until the attempt ends. If Peeves happen together at different Doors, resolve them oldest Door first. A Personage keeps its marks when it moves. Watch for its Peeve at its new Door from then on.
 
 At Temper 3 a Personage throws a tantrum and stays face up at its Door. Move the Door back one row, stopping at I. If a Try or a soft-spot attempt is under way, wait until it ends to move the Door: the attempt finishes on the row it started on. There’s one exception. If Alice set the Personage’s Temper to 3 by meeting its soft spot, leave the Door where it is.
 
@@ -778,7 +778,7 @@ Use these cases when the table disagrees about what happens next. Each example s
 
 ##### Keeping the table in order
 
-Slide the surviving Doors left to close a gap. Add each new Door on the right. When two Doors have something to resolve at the same time, start with the leftmost unless the rule gives another order. When a Door leaves, put it in the resolved pile where both players can see it. Mark why it left. Keep the nine set-aside Doors unseen and out of play. The Hall is the separate face-up line you deal from.
+Slide the surviving Doors left to close a gap. Add each new Door on the right. When two Doors have something to resolve at the same time, start with the leftmost unless the rule gives another order. When a Door leaves, put it in the resolved pile where both players can see it. Mark why it left. Keep the set-aside Doors unseen and out of play. The Hall is the separate face-up line you deal from.
 
 Either player can consult the card definitions and both deck lists. You may both inspect the Riverbank, off-stage pieces, Trials and all face-up pieces that remain in play. Keep counters and scores in sight, including each Door’s row, remaining Sentence tokens, marked Notice token, invented rules and Hints. Show whether Wonderland has already used Put the Clock Back this Wandering.
 
@@ -990,7 +990,7 @@ Count it as Alice’s reveal when Alice uncovers a piece or voices a Retort. Whe
 
 ##### Events within one action
 
-If Pet Peeves happen together at different Doors, start with the oldest Door. Finish its Peeve and any tantrum, then move on to the next Door. Resume the action when you’ve settled them all. When a Personage moves, its Pet Peeve mark goes with it. Watch for the next event at its new Door if its Peeve is unmarked and its Temper is below 3. Moving there never replays an event it missed.
+If Pet Peeves happen together at different Doors, start with the oldest Door. Finish its Peeve and any tantrum, then move on to the next Door. A tantrum’s move back may still wait until the attempt ends. Resume the action when you’ve settled them all. When a Personage moves, its Pet Peeve mark goes with it. Watch for the next event at its new Door if its Peeve is unmarked and its Temper is below 3. Moving there never replays an event it missed.
 
 Putting a Notion up a sleeve or playing a daytime Notion does not count as voicing it. When either side voices a Notion, pay and reveal together. Record the voicing, any printed Speaking Up event and, for a Retort, Alice’s reveal. A Peeve during that window can change what the Notion will accomplish. Its price, payment and named targets stay fixed.
 

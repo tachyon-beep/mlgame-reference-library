@@ -119,7 +119,7 @@ A printed target may belong to either seat if it meets the instruction's type, p
 - **Invocation** pays and shows the Plan together. Record invocation, any Broadcast transmission and the crew reveal, where applicable. Then complete the compulsory events before applying the Reply or moving on to any printed bargain choice. A hand Plan is local to the active program for that invocation. Preparation and Day Plans have no invocation event.
 - **Allocation** records all payments, choices and commitments together. Finish commitment Drives before checking Cut Off. Then, if any paid friend or carried item supplies Signal, record a base transmission. Resolve its Drives before W10 can talk over Signal. Keep the paid history even when the final contribution is zero.
 
-Simultaneous Drives resolve in program creation order. Complete each resulting break before continuing. The current action resumes with its original declarations. These events provide no fresh intervention, Reply or allocation window.
+Simultaneous Drives resolve in program creation order. Complete each resulting break before continuing; only its program's move back may wait until the attempt closes. The current action resumes with its original declarations. These events provide no fresh intervention, Reply or allocation window.
 
 ### Reread the declared requirements
 
@@ -143,6 +143,6 @@ During departure, first discard attachments on the departing program and on any 
 
 ## When the Voice clause disappears
 
-**Confirmed ruling for W15.** When the accepted offer resolves, reread the selected route on the current panel. If it has lost its Voice clause, neither part of the offer takes effect. Leave the other program at its current position. If Voice is still present at difficulty 1, the advance goes ahead and Voice stays at 1. Once the advance has resolved, a later panel change cannot undo it.
+**Confirmed ruling for W15.** When the accepted offer resolves, reread the selected route on the current panel. If it has lost its Voice clause, neither part of the offer takes effect. Leave the other program at its current position. If Voice is still present at difficulty 1, the advance goes ahead and Voice stays at 1. Once the advance has resolved, a later panel change cannot undo it. A break never removes the clause during the attempt, because its retreat waits until the attempt closes; this ruling covers a card that changes the panel mid-attempt.
 
 <!-- Original Bellweather reference text, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), The One Who Stayed project. Produced with AI assistance. -->

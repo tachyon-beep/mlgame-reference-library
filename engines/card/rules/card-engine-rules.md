@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261204T2000Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261204T2320Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -353,7 +353,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 **PC-01 No stack.** There is no general stack of effects. Each attempt has one intervention, one Reply, one allocation and one check. Compulsory events resolve as they happen and grant neither role another window.
 
-**PC-02 Order inside an action.** Record each event when it happens, then resolve every compulsory Drive and resulting break before the next instruction of the current action or step. Simultaneous Drives resolve in creation order.
+**PC-02 Order inside an action.** Record each event when it happens, then resolve every compulsory Drive and resulting break before the next instruction of the current action or step. A break's rewind may wait until the open attempt closes (PC-08). Simultaneous Drives resolve in creation order.
 
 **PC-03 Scout.** Pay the effort and record the scout event; resolve Drives; then gain intel or make the declared reveal. If a Drive already revealed the named target, there is no second reveal, refund or new target.
 
