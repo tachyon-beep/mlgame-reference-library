@@ -13,7 +13,7 @@ Each product has one copy in the library, on `main`: its current files, in its o
 | **Docket** card engine | [engines/card/rules/card-engine-rules.md](engines/card/rules/card-engine-rules.md) | [docket-0001-20261128T1215Z.pdf](engines/card/rules/docket-0001-20261128T1215Z.pdf) | [SERIALS.md](engines/card/rules/SERIALS.md) |
 | **Bellweather Basin** setting | [settings/bellweather-basin/setting-bible.md](settings/bellweather-basin/setting-bible.md) | [bellweather-basin-0002-20261130T1456Z-world-guide.pdf](settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | [SERIALS.md](settings/bellweather-basin/SERIALS.md) |
 | ***The One Who Stayed*** card game | [games/tows-card/](games/tows-card/README.md) (rules in `playtest/`, book in `edition/`) | [print-and-play/](games/tows-card/print-and-play/README.md): `tows-card-0001-20261204T1216Z-*` | [SERIALS.md](games/tows-card/SERIALS.md) |
-| ***Sentence First*** (Alice) card game | [games/sentence-first-card/](games/sentence-first-card/README.md) | [manual](games/sentence-first-card/releases/Sentence-First-Manual-0001.20261202T1739Z.pdf) and [cards](games/sentence-first-card/releases/Sentence-First-Cards-0001.20261202T1739Z.pdf), 0001.20261202T1739Z | [library.yaml](games/sentence-first-card/library.yaml) |
+| ***Sentence First*** (Alice) card game | [games/sentence-first-card/](games/sentence-first-card/README.md) | [manual](games/sentence-first-card/releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) and [cards](games/sentence-first-card/releases/Sentence-First-Cards-0001.20261204T1545Z.pdf), 0001.20261204T1545Z | [library.yaml](games/sentence-first-card/library.yaml) |
 
 ### Naming
 
