@@ -98,6 +98,9 @@ const ZONE_NAMES = {
 };
 
 // ---------- setup ----------
+// The live count (OB-10, VA-02): four programs in the standard game, three for an easier game, five for a harder one.
+export const LIVE_COUNTS = [3, 4, 5];
+export const liveCount = (s) => s.meta.options?.liveCount || 4;
 export function setupGame(s, data, options = {}) {
   const keepSeats = s.seats, keepSurveys = {};
   const fresh = newState(s.roomId);
@@ -105,7 +108,7 @@ export function setupGame(s, data, options = {}) {
   for (const k of Object.keys(s)) if (!(k in fresh) && !["seats", "surveys", "version"].includes(k)) delete s[k];
   Object.assign(s, fresh, { seats: keepSeats, surveys: keepSurveys, version: s.version });
   s.gameId = `${new Date().toISOString().slice(0, 10)}-${pidGen()}`;
-  s.meta.options = { faceUpStation: !!options.faceUpStation, bumpBooksFinale: !!options.bumpBooksFinale };
+  s.meta.options = { faceUpStation: !!options.faceUpStation, bumpBooksFinale: !!options.bumpBooksFinale, liveCount: LIVE_COUNTS.includes(Number(options.liveCount)) ? Number(options.liveCount) : 4 };
   s.meta.rules = options.rules === "free" ? "free" : "guided";
   s.meta.cycle = 1; s.meta.phase = "Dawn";
   if (options.prelude && s.meta.rules === "guided") return setupPreludeBoard(s, data);
@@ -115,8 +118,8 @@ export function setupGame(s, data, options = {}) {
   s.meta.finale = { due: null, booked: null, bookedBy: null, bookedCycle: null, trigger: null, entered: null };
   finales.forEach((ref) => create(s, { kind: "programme", ref, owner: null, counters: { dial: 0, stage: 0, notes: 0, holdPaid: 0, salvaging: 0 }, seals: {} }, "finales"));
   const minors = shuffle(ids.filter((id) => data.programmes[id].size === "Minor"));
-  const rest = shuffle([...minors.splice(5), ...ids.filter((id) => data.programmes[id].size === "Major")]);
-  const dials = [0, 1, 2, 0, 1];
+  const rest = shuffle([...minors.splice(liveCount(s)), ...ids.filter((id) => data.programmes[id].size === "Major")]);
+  const dials = [0, 1, 2, 0, 1]; // I, II, III, I, II, cut to the live count
   const board = minors.map((ref, i) => create(s, { kind: "programme", ref, owner: null, counters: { dial: dials[i], stage: 0, notes: 0, holdPaid: 0, salvaging: 0, creation: s.meta.nextCreation++ }, seals: {} }, "board"));
   rest.slice(0, 13).forEach((ref) => create(s, { kind: "programme", ref, owner: null, counters: { dial: 0, stage: 0, notes: 0, holdPaid: 0, salvaging: 0 }, seals: {} }, "queue"));
   rest.slice(13).forEach((ref) => create(s, { kind: "programme", ref, owner: null, faceUp: false, counters: { dial: 0, stage: 0, notes: 0, holdPaid: 0, salvaging: 0 }, seals: {} }, "boxed"));

@@ -50,12 +50,12 @@ def initialize(path):
         if version == 0:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA.read_text() + "\nCOMMIT;")
             version = 1
-        for target in (2, 3, 4, 5, 6):
+        for target in (2, 3, 4, 5, 6, 7):
             if version == target - 1:
                 migration = SCHEMA.with_name(f"schema-v{target}.sql").read_text()
                 db.executescript("BEGIN IMMEDIATE;\n" + migration + "\nCOMMIT;")
                 version = target
-        if version != 6:
+        if version != 7:
             raise RuntimeError(f"Unsupported database schema {version}")
 
 
@@ -212,9 +212,16 @@ def list_games(db, uid):
     ]
 
 
-def create(db, uid, seat, consent, open_placement=False):
+def create(db, uid, seat, consent, open_placement=False, live_doors=None):
     if seat not in engine.SEATS or consent is not True:
         raise Failure(400, "Choose a seat and accept recording to make a table.")
+    # The live Door count: four by default at the current table; the historical
+    # control table plays the five its rules were written for.
+    legacy = referees.DEFAULT is referees.legacy
+    if live_doors is None:
+        live_doors = 5 if legacy else 4
+    if type(live_doors) is not int or live_doors not in (3, 4, 5) or (legacy and live_doors != 5):
+        raise Failure(400, "Choose three, four or five live Doors (the control table plays five).")
     if type(open_placement) is not bool or (
         open_placement and referees.DEFAULT is referees.legacy
     ):
@@ -225,8 +232,8 @@ def create(db, uid, seat, consent, open_placement=False):
     stamp = now()
     with transaction(db):
         db.execute(
-            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated,open_placement)
-                      VALUES(?,?,'waiting',?,?,?,?,?,?,?,?)""",
+            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated,open_placement,live_doors)
+                      VALUES(?,?,'waiting',?,?,?,?,?,?,?,?,?)""",
             (
                 mid,
                 invite,
@@ -238,10 +245,17 @@ def create(db, uid, seat, consent, open_placement=False):
                 stamp,
                 stamp,
                 int(open_placement),
+                live_doors,
             ),
         )
         db.execute("INSERT INTO seats VALUES(?,?,?,?)", (mid, seat, uid, stamp))
     return {"id": mid, "invite": invite}
+
+
+def live_option(live_doors):
+    """Pass the live Door count only when it differs from the recorded five, so
+    referees and histories from before the choice are called exactly as before."""
+    return {} if live_doors == 5 else {"live": live_doors}
 
 
 def check_version(row):
@@ -287,7 +301,9 @@ def join(db, uid, invite, consent, open_placement=False):
             "INSERT INTO seats VALUES(?,?,?,?)",
             (mid, engine.other(host["role"]), uid, stamp),
         )
-        state = referee.lifecycle.new_game(row["seed"], bool(row["open_placement"]))
+        state = referee.lifecycle.new_game(
+            row["seed"], bool(row["open_placement"]), **live_option(row["live_doors"])
+        )
         effects = state.pop("_events", [])
         db.execute(
             "UPDATE matches SET status='active',invite=NULL,revision=1,snapshot=?,updated=? WHERE id=?",
@@ -365,6 +381,7 @@ def view(db, uid, mid):
             "engine": referee.BUILD,
             "legacy": referee is referees.legacy,
             "open_placement": bool(row["open_placement"]),
+            "live_doors": row["live_doors"],
             "my_notes": [
                 dict(note)
                 for note in db.execute(

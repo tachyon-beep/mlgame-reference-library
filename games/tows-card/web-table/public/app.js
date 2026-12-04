@@ -80,16 +80,19 @@
   const reqChips = (req) => req.split(" + ").map((c) => { const m = c.match(/^(\w+) (\d)$/); return m && CAPS[m[1]] ? chip(m[1], m[2]) : esc(c); }).join("");
   const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
+  // The live count chosen at setup (OB-10, VA-02): four by default, three easier, five harder.
+  const LIVE = () => state?.meta?.options?.liveCount || 4;
+  const NUM = { 3: "three", 4: "four", 5: "five" };
   const PHASE_GUIDE = {
-    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two programs in the listings and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Called Away and Steer, raises friends to 3 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to the live count ({live}) from the first two programs in the listings and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Called Away and Steer, raises friends to 3 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or Ask. The crew can Look In, Rest or Clear Out. The World can steer, introduce, Reroute, contain, recruit or seal.",
     Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one program and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
     Night: "The crew has six cues (count them on the crew bar). Each cue: Take the current stage, work an anchor, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
-    Aftermath: "Depart Secured, Salvaged and aired programs and record their points (airings and Ratings pay 4 points at most, together). Bump any programs past five. Then move to the next cycle.",
+    Aftermath: "Depart Secured, Salvaged and aired programs and record their points (airings and Ratings pay 4 points at most, together). Bump any programs past the live count ({live}). Then move to the next cycle.",
   };
   const GUIDED_GUIDE = {
-    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two programs in the listings, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Called Away and Steer, raises friends to 3 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
-    Aftermath: "The panel below works out tonight's outcome, airings and Ratings (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner and start the next cycle.",
+    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to the live count ({live}) from the first two programs in the listings, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Called Away and Steer, raises friends to 3 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Aftermath: "The panel below works out tonight's outcome, airings and Ratings (paid together up to 4), anything recorded during the Night, and any Bump past the live count ({live}). Run it to award the points together, check for a winner and start the next cycle.",
   };
   const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"] };
   function kindLabel(p) {
@@ -254,7 +257,7 @@
     const first = state.meta.cycle % 2 === 1 ? "World" : "Crew";
     const ph = state.meta.phase;
     const gb = GUIDE_BUTTON[ph];
-    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideIsOpen() ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideIsOpen()}">${guideIsOpen() ? "Hide" : "What happens at " + PL(ph) + "?"}</button>${guideIsOpen() ? `<p><b>${PL(ph)}.</b> ${esc(((G() && GUIDED_GUIDE[ph]) || PHASE_GUIDE[ph]).replace("{first}", first === "World" ? "The World" : "The crew"))}${G() ? "" : ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the RC1 Comprehensive Rulebook, which decides disputes.</p>` : ""}</div>` : "";
+    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideIsOpen() ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideIsOpen()}">${guideIsOpen() ? "Hide" : "What happens at " + PL(ph) + "?"}</button>${guideIsOpen() ? `<p><b>${PL(ph)}.</b> ${esc(((G() && GUIDED_GUIDE[ph]) || PHASE_GUIDE[ph]).replace("{first}", first === "World" ? "The World" : "The crew").replace("{live}", NUM[LIVE()]))}${G() ? "" : ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the Comprehensive Rulebook, which decides disputes.</p>` : ""}</div>` : "";
     return `<div class="topbar">
       <span class="title">CH 47 · ${esc(state.roomId)}</span>
       <span class="tracker">Cycle <button class="small" data-act="cycle" data-d="-1" aria-label="Cycle down">−</button><b>${state.meta.cycle}</b><button class="small" data-act="cycle" data-d="1" aria-label="Cycle up">+</button></span>
@@ -325,7 +328,8 @@
   }
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
-      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the listings and 12 put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <p class="soft">This deals the opening board from the rules: as many shuffled minor programs as the live count, at I, II, III, I, II cut to that count, with their arrivals; 13 more in the listings and the rest put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <label>Difficulty (the live count): <select id="livecount"><option value="4" selected>Standard: four live programs</option><option value="3">Easier for the crew: three</option><option value="5">Harder for the crew: five</option></select></label><br>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
       <label><input type="checkbox" id="bumpfinale"> Playtest variant: the World bumping a Familiar-marked program also books a finale</label><br>
@@ -671,7 +675,7 @@
     return `<ol class="steps">${residue}
       ${step(d.advanced, state.meta.cycle === 1 ? "First Dawn: the opening board stays in place" : "Advance each survivor one position (stops at its final panel)", can ? gbtn("Advance survivors", { type: "dawnAdvance" }, "primary") : "")}
       ${bookStep}${finStep}
-      ${step(refilled, `Refill to five from the first two programs in the listings (${boardN} on the board)`, d.advanced ? refillBtns : "")}
+      ${step(refilled, `Refill to the live count of ${NUM[LIVE()]} from the first two programs in the listings (${boardN} on the board)`, d.advanced ? refillBtns : "")}
       ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
       ${zoneArr("standby").length ? `<li class="step note"><span class="step-mark">·</span><span class="step-label">Recovery: the World may place its ${zoneArr("standby").length} standby piece(s) by dragging them. Unbound Plans can be placed face down.</span></li>` : ""}
       ${step(d.upkeep, "Upkeep and income: resets, effort, Fatigue clears, +3 Supplies, draw 1, 4 Day actions", can && d.arrived ? gbtn("Run upkeep and start the Day", { type: "dawnUpkeep" }, "primary") : "")}
@@ -767,7 +771,7 @@
     if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
     items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
     let pick = "";
-    if (a.excess) pick = me.seat === "world" ? `<p>More than five programs remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid) && !DATA.programmes[P(pid).ref].finale).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programs remain: the World chooses ${a.excess} to Bump.</p>`;
+    if (a.excess) pick = me.seat === "world" ? `<p>More than ${NUM[LIVE()]} programs remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid) && !DATA.programmes[P(pid).ref].finale).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than ${NUM[LIVE()]} programs remain: the World chooses ${a.excess} to Bump.</p>`;
     const can = a.excess ? me.seat === "world" : seated2();
     return `<ul class="aftermath">${items.join("")}</ul>${pick}${can ? `<div class="actbar"><button class="small primary" data-act="runAftermath">Run Sign-Off</button></div>` : ""}`;
   }
@@ -1271,7 +1275,7 @@
       case "chime": { store.set("tows:chime", chimeOn() ? "off" : "on"); if (chimeOn()) chime(true); return render(); }
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
-      case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, bumpBooksFinale: !!$("#bumpfinale")?.checked, rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
+      case "setup": { const guidedOn = $("#rules")?.checked !== false; return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, bumpBooksFinale: !!$("#bumpfinale")?.checked, liveCount: Number($("#livecount")?.value || 4), rules: guidedOn ? "guided" : "free", prelude: guidedOn && !!$("#prelude")?.checked } }); }
       case "dial": return send({ type: "counter", pid, key: "dial", delta: d, arrivals: d > 0 });
       case "dialNoArr": return send({ type: "counter", pid, key: "dial", delta: 1 });
       case "stage": return send({ type: "counter", pid, key: "stage", delta: d });

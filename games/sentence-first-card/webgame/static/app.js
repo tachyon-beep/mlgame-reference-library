@@ -351,7 +351,9 @@ async function takeSeat(path,data) {
 byId("create-form").onsubmit = event => submitForm(event, async () => {
   const form = new FormData(byId("create-form"));
   await takeSeat("/api/games", {
-    seat: form.get("seat"), consent: form.has("consent"), open_placement: form.has("open_placement")
+    seat: form.get("seat"), consent: form.has("consent"), open_placement: form.has("open_placement"),
+    // The live Door choice is offered only at the current table; the control table plays five.
+    ...(byId("create-form").querySelector("[name=live_doors]").closest("label").hidden ? {} : {live_doors: Number(form.get("live_doors") || 4)})
   });
 });
 byId("join-form").onsubmit = event => submitForm(event, async () => {
@@ -1150,6 +1152,7 @@ function renderNotebook() {
     page.append(fields([["Room",g.id],["Your seat",seatName(g.seat)],["Other player",g.opponent || "Waiting"],["Revision",g.revision],
       ["Referee",g.engine],
       ["Placement",g.open_placement ? "Open · Personages enter face up" : "Standard"],
+      ["Live Doors",{3:"Three · easier for Alice",4:"Four · the ordinary game",5:"Five · harder for Alice"}[g.live_doors] || g.live_doors],
       ...Object.entries(g.editions || {})]));
     if (g.status!=="waiting") page.append(element("h3","Match exports"));
     const links=element("div",null,"button-row");

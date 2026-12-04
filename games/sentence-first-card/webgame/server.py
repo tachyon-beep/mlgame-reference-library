@@ -33,6 +33,7 @@ from .catalog import (
     VARIANT,
 )
 from .export import archive
+from alice.packs import pack
 
 SESSION_COOKIE = "sf_session_candidate" if EXPERIMENTAL else "sf_session"
 DEFAULT_PORT = 8766 if EXPERIMENTAL else 8765
@@ -141,8 +142,7 @@ def published_catalog():
 
 @functools.cache
 def pack_file(name):
-    pack = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{MANUAL_EDITION}.zip"
-    with ZipFile(pack) as z:
+    with ZipFile(pack(MANUAL_EDITION)) as z:
         return z.read(name)
 
 
@@ -423,6 +423,7 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("seat"),
                         data.get("consent"),
                         data.get("open_placement", False),
+                        data.get("live_doors"),
                     ),
                     201,
                 )

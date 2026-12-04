@@ -49,8 +49,20 @@ def _new_aspects():
     }
 
 
-def new_game(seed: int, open_placement=False):
+LIVE_DOORS = (3, 4, 5)
+
+
+def _live(s):
+    """The number of live Doors (Docket OB-10, VA-02). Four in the ordinary game, three
+    easier, five harder. A game recorded before the choice existed played five, and its
+    state carries no "live" key, so its replays and snapshots stay as recorded."""
+    return s.get("live", 5)
+
+
+def new_game(seed: int, open_placement=False, live=5):
     """Start with the prologue. The main deal does not exist until the prologue ends."""
+    if live not in LIVE_DOORS:
+        raise ValueError("The number of live Doors is 3, 4 or 5")
     s = {
         "seed": seed,
         "open_placement": open_placement,
@@ -85,6 +97,8 @@ def new_game(seed: int, open_placement=False):
         "resolved": [],
         "_events": [],
     }
+    if live != 5:
+        s["live"] = live
     for door in OPENERS:
         enter_door(s, door)
     emit(
@@ -401,11 +415,11 @@ def _main_setup(s):
     ordinary = [d for d in sorted(DOORS) if DOORS[d]["pool"] == "ordinary"]
     little = [d for d in ordinary if DOORS[d]["size"] == "Little"]
     rng.shuffle(little)
-    opening = little[:5]
+    opening = little[: _live(s)]
     rest = [d for d in ordinary if d not in opening]
     rng.shuffle(rest)
     s["hall"], s["set_aside"] = rest[:13], rest[13:]
-    for door, row in zip(opening, [1, 2, 3, 1, 2]):
+    for door, row in zip(opening, [1, 2, 3, 1, 2]):  # cut to the live count
         _put_door(s, door, row)
     spawn_piece(s, "The Queen of Hearts", "personage", "wonderland", opening[1])
     for door in opening:
@@ -490,7 +504,7 @@ def _admit_and_refill(s):
         s["trial"]
         and not s["trial_entered"]
         and s["chapter"] >= 3
-        and (len(s["board"]) < 5 or s["chapter"] >= 5)
+        and (len(s["board"]) < _live(s) or s["chapter"] >= 5)
     ):
         _put_door(s, s["trial"], 1)
         s["crossings"][s["trial"]] = 1
@@ -499,7 +513,7 @@ def _admit_and_refill(s):
 
 
 def _refill(s):
-    if len(s["board"]) < 5 and s["hall"]:
+    if len(s["board"]) < _live(s) and s["hall"]:
         _step(s, "morning_refill", "wonderland")
         return
     summoned = set()
@@ -943,7 +957,7 @@ def _pay_income(s):
         points=total,
         ledger=ledger,
     )
-    if len(s["board"]) > 5:
+    if len(s["board"]) > _live(s):
         _step(s, "prize_shut", "wonderland")
     else:
         _check_victory(s)
@@ -1029,7 +1043,7 @@ def choices(s, seat):
             for dest in destinations
         ]
     if phase == "prize_shut":
-        excess = len(s["board"]) - 5
+        excess = len(s["board"]) - _live(s)
         groups = combinations([d for d in s["board"] if d not in TRIALS], excess)
         return [
             choice("shut/" + ",".join(ds), "Shut " + "; ".join(map(_title, ds)))

@@ -12,6 +12,7 @@ import pymupdf
 from .build import LABELS, OUTPUT, ROOT, VERSION, load_reference
 from .reading_edits import READING_EDITS
 from .proof_candidate import VERSION as PROOF_VERSION, WANDERING
+from alice.packs import pack
 
 
 def links(page, offset=0):
@@ -46,7 +47,7 @@ def verify(path, reference=None):
     from .beats import VERSION as beat_version, PARENT, PARENT_SHA, verify_pages
     if version == beat_version:
         from alice.build import BOOK, digest, require
-        parent = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{PARENT}.zip"
+        parent = pack(PARENT)
         require(digest(parent.read_bytes()) == PARENT_SHA, "Incorrect parent pack")
         with ZipFile(parent) as pack:
             verify_pages(pack.read(BOOK), Path(path).read_bytes(), guide=7)
@@ -54,7 +55,7 @@ def verify(path, reference=None):
         return
     if reference is None and version in {"0001.20261130T1036Z", "0001.20261130T1111Z"}:
         with ZipFile(
-            ROOT / "releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip"
+            pack("0001.20261130T0820Z")
         ) as pack:
             raw = pack.read("Sentence-First-Illustrated.pdf")
     else:

@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pikepdf as pdf
+from alice.packs import pack
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -236,7 +237,7 @@ def build(output=None):
     edition = json.loads((HERE / "edition.json").read_text())
     changes = json.loads((HERE / "book-edits.json").read_text())
     if output is None:
-        output = ROOT / "releases" / f"Sentence-First-Playtest-Pack-{edition['alice']}.zip"
+        output = pack(edition['alice'])
     if output.resolve().is_relative_to(ROOT / "baseline"):
         raise ValueError("Choose an output location outside the issued baseline.")
     docket = ROOT / "baseline" / "docket" / f"card-engine-rules-{edition['docket']}.pdf"

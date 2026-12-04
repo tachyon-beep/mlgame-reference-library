@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript **0001.20261204T1545Z**, with the rules of Docket **0001.20261204T2320Z** folded in and not yet typeset: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. The printed PDFs below are the 1545Z edition on Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
+Player’s manuscript, the 0001.20261204T1545Z edition with the rules of Docket **0001.20261204T2320Z** folded in: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0001-20261204T2353Z**. [Print the manual](../../print-and-play/sentence-first-card-0001-20261204T2353Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0001-20261204T2353Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 

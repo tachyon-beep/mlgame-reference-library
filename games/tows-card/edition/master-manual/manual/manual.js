@@ -17,7 +17,7 @@
     return h('div', { className: 'book-card', id: c.id, key: c.id }, h(T.Card, props, c.text || null));
   }
   function pieceEl(p) {
-    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, revision: 'RC2', grow: true, scale: 0.9 }));
+    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, revision: (BOOK.meta && BOOK.meta.serial) || '0001', grow: true, scale: 0.9 }));
     var props = { kind: p.kind, seat: p.seat, id: p.id, name: p.name, faction: p.faction, anchor: p.anchor, flavour: p.flavour || undefined, grow: true, scale: 0.95 };
     if (p.kind === 'power') props.text = 'Intervention: ' + p.intervention + ' Drive: ' + p.drive + (/[.!?]$/.test(p.drive) ? '' : '.');
     if (p.kind === 'specialist') { props.move = p.move; props.pay = p.pay; props.text = p.effect; }
@@ -32,7 +32,7 @@
       var p02 = BOOK.programmes.filter(function (p) { return p.id === 'P02'; })[0];
       return h('figure', { className: 'book-figure book-figure--pair' },
         h('div', { className: 'book-figure__item' },
-          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Fixture', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: 'RC2', scale: 0.8 }),
+          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Fixture', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: w01.revision, scale: 0.8 }),
           h('figcaption', { className: 'lore' }, b.notes[0])),
         h('div', { className: 'book-figure__item' },
           h(T.ProgrammePanel, Object.assign(panelProps(p02), { position: 3, scale: 0.8 })),

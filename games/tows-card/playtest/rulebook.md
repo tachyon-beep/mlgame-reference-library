@@ -1,5 +1,5 @@
 # The One Who Stayed
-## Bellweather • 28 November 2026 (RC2)
+## Bellweather
 
 Channel 47 is back. One of you programs the station. The other plays six old friends who know the sound of its sign-off. Four jobs are on the board. The crew can visit one each night. The station must decide where to park its people and equipment before it learns where the crew will go.
 

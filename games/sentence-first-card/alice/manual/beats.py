@@ -17,6 +17,7 @@ from alice.build import BOOK, SHEETS, digest, font_map, require
 from alice.experiments.editorial import DATA, RELEASES
 from alice.experiments.editorial import VERSION as PREVIOUS
 from alice.manual.proof_candidate import VERSION as PARENT
+from alice.packs import pack
 
 VERSION = "0001.20261130T2250Z"
 PARENT_SHA = "33a656583818ff244cfd849b67fe59a6beb41328ca9cc304632d8487cb54cbf0"
@@ -166,7 +167,7 @@ def build(browser, no_sandbox):
     from .assemble import merge
     from .build import prepare, render
 
-    parent = RELEASES / f"Sentence-First-Playtest-Pack-{PARENT}.zip"
+    parent = pack(PARENT)
     require(digest(parent.read_bytes()) == PARENT_SHA, "Incorrect parent pack")
     with TemporaryDirectory(dir=RELEASES) as temp, ZipFile(parent) as source:
         work = Path(temp)
@@ -210,20 +211,20 @@ def build(browser, no_sandbox):
             sha256={k: digest(v) for k, v in files.items()},
         )
         files["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
-        pack = work / f"Sentence-First-Playtest-Pack-{VERSION}.zip"
-        with ZipFile(pack, "w") as out:
+        pack_file = work / pack(VERSION).name
+        with ZipFile(pack_file, "w") as out:
             for member in source.infolist():
                 member.date_time = datetime.strptime(
                     VERSION[5:], "%Y%m%dT%H%MZ"
                 ).timetuple()[:6]
                 out.writestr(member, files[member.filename])
-        with ZipFile(pack) as out:
+        with ZipFile(pack_file) as out:
             require(
                 out.testzip() is None and out.read(BOOK) == manual.read_bytes(),
                 "Pack verification failed",
             )
         (DATA / f"stock-{VERSION}.json").write_bytes(stock)
-        for path in (manual, pack):
+        for path in (manual, pack_file):
             path.replace(RELEASES / path.name)
 
 

@@ -163,7 +163,7 @@ test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
   assert.equal(s.meta.phase, "Dawn");
   blocked(() => apply(s, data, "world", { type: "dawnArrivals" }));
   apply(s, data, "world", { type: "dawnAdvance" });
-  assert.equal(board(s).length, 4);
+  assert.equal(board(s).length, 3);
   const q = s.zones.queue;
   blocked(() => apply(s, data, "world", { type: "dawnRefill", pid: q[2] }));
   blocked(() => apply(s, data, "crew", { type: "dawnRefill", pid: q[0] }));
@@ -189,14 +189,14 @@ test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
   assert.equal(fr[0].counters.effort, 1);
 });
 
-test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to Bump past five", () => {
+test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to Bump past the live count", () => {
   const s = fresh();
   s.meta.phase = "Aftermath"; s.night = { declined: true, ended: true };
   for (const p of board(s)) { const d = data.programmes[p.ref]; p.counters.dial = d.positions.length - 1; }
   const plan = planAftermath(s, data);
   const total = plan.conclusions.reduce((t, c) => t + c.points, 0);
   assert.equal(plan.paid.reduce((t, x) => t + x.paid, 0), Math.min(4, total));
-  // Six live programmes with none due: the World must Bump one.
+  // Five live programmes (one over the standard four) with none due: the World must Bump one.
   const s2 = fresh();
   s2.meta.phase = "Aftermath"; s2.night = { declined: true, ended: true };
   const extra = s2.zones.queue[0];
@@ -205,7 +205,7 @@ test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to 
   blocked(() => apply(s2, data, "world", { type: "aftermath" }));
   apply(s2, data, "world", { type: "aftermath", sacrifice: [extra] });
   assert.equal(s2.pieces[extra].outcome, "Bumped");
-  assert.equal(board(s2).length, 5);
+  assert.equal(board(s2).length, 4);
 });
 
 test("free tables skip the checks", () => {
@@ -283,7 +283,7 @@ test("review fixes: Dawn steps before upkeep, token replacement, Reply changes, 
   for (const p of board(b)) p.counters.dial = 0;
   const fin = board(b)[0]; fin.counters.dial = data.programmes[fin.ref].positions.length - 1;
   blocked(() => apply(b, data, "world", { type: "aftermath", sacrifice: [fin.pid] }));
-  const other = board(b)[6].pid;
+  const other = board(b)[5].pid;
   apply(b, data, "world", { type: "aftermath", sacrifice: [other] });
   assert.equal(b.pieces[other].outcome, "Bumped");
 });
@@ -563,7 +563,7 @@ test("prelude: Before the Schedule sets up three openers, plays Night-only rules
   assert.match(res.summary, /prelude ends/);
   assert.equal(s.meta.prelude, undefined);
   assert.equal(s.meta.cycle, 1);
-  assert.equal(board(s).length, 5);
+  assert.equal(board(s).length, 4);
   assert.ok(s.meta.residue);
   const prog = board(s).find((p) => zone(s, `p:${p.pid}:support`).length < 4);
   apply(s, data, "world", { type: "preludeResidue", pid: prog.pid });
@@ -625,7 +625,7 @@ test("setup keeps three finales beside the listings and out of the shuffle", () 
   const s = fresh();
   assert.equal(s.zones.finales.length, 3);
   assert.equal(s.zones.queue.length, 13);
-  assert.equal(s.zones.boxed.length, 9);
+  assert.equal(s.zones.boxed.length, 10);
   assert.ok([...s.zones.board, ...s.zones.queue, ...s.zones.boxed].every((pid) => !isFinale(s.pieces[pid])));
   assert.equal(Object.values(data.programmes).filter((d) => d.familiar && !d.finale && d.final).length, 8, "eight marked programs in the shuffle");
 });
@@ -645,7 +645,7 @@ test("ending a Familiar-marked program makes the World book a finale; it waits f
     const res = apply(s, data, "world", { type: "bookFinale", pid: pick });
     assert.equal(res.extra.finale.by, "crew");
     assert.deepEqual(s.zones.finales, [pick]);
-    assert.equal(s.zones.boxed.length, 11);
+    assert.equal(s.zones.boxed.length, 12);
     blocked(() => apply(s, data, "world", { type: "bookFinale", pid: pick }));
     // Dawn 2 is before the first finale Dawn: the listings refill as usual.
     apply(s, data, "world", { type: "dawnRefill", pid: s.zones.queue[0] });
@@ -684,7 +684,7 @@ test("Dawn 5 brings a finale in on a full board, and it can't be bumped", () => 
   const pick = s.zones.finales[0];
   apply(s, data, "world", { type: "bookFinale", pid: pick });
   apply(s, data, "world", { type: "dawnRefill", pid: pick });
-  assert.equal(s.zones.board.length, 6);
+  assert.equal(s.zones.board.length, 5);
   apply(s, data, "world", { type: "dawnArrivals" });
   s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { declined: true, ended: true };
   for (const p of board(s)) p.counters.dial = 0;
@@ -738,4 +738,23 @@ test("an attempt-wide suppression (\"*\", as W10 talks over every Signal) also c
   apply(s, data, "crew", { type: "nightNoReply" });
   apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: f.pid, cap: fcap }] });
   assert.equal(s.night.attempt.result.totals[fcap], 0);
+});
+
+test("difficulty: the live count is four by default, three easier and five harder", () => {
+  for (const [opt, n, dials] of [[undefined, 4, [0, 1, 2, 0]], [3, 3, [0, 1, 2]], [5, 5, [0, 1, 2, 0, 1]], [9, 4, [0, 1, 2, 0]]]) {
+    const s = newState("d"); setupGame(s, data, opt === undefined ? {} : { liveCount: opt });
+    assert.equal(s.meta.options.liveCount, n);
+    assert.equal(board(s).length, n);
+    assert.deepEqual(board(s).map((p) => p.counters.dial), dials, "I, II, III, I, II cut to the live count");
+    assert.equal(s.zones.queue.length, 13);
+    // One program over the count must be bumped at Sign-Off; at the count nothing is.
+    s.meta.phase = "Aftermath"; s.night = { declined: true, ended: true };
+    for (const p of board(s)) p.counters.dial = 0;
+    assert.equal(planAftermath(s, data).excess, 0);
+    const extra = s.zones.queue.shift(); s.zones.board.push(extra); s.pieces[extra].zone = "board"; s.pieces[extra].counters.creation = 99;
+    assert.equal(planAftermath(s, data).excess, 1);
+  }
+  // The prelude keeps the chosen live count when it deals the match.
+  const p = newState("dp"); setupGame(p, data, { prelude: true, liveCount: 3 });
+  assert.equal(p.meta.options.liveCount, 3);
 });

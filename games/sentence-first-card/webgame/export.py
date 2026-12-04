@@ -187,6 +187,8 @@ def archive(db, uid, mid, scope):
         ]
     if game["open_placement"]:
         meta["open_placement"] = True
+    if game["live_doors"] != 5:
+        meta["live_doors"] = game["live_doors"]
     if referee is not referees.legacy:
         meta["event_vocabulary"] = {"docket": meta["docket"], "field": "data.docket_refs"}
     files = {"events.jsonl": lines(events), "manifest.json": json.dumps(meta, indent=2)}
@@ -202,7 +204,7 @@ def archive(db, uid, mid, scope):
     def verified_positions():
         try:
             for revision, state_at_revision, effects in history.positions(
-                game["seed"], commands, referee, bool(game["open_placement"])
+                game["seed"], commands, referee, bool(game["open_placement"]), game["live_doors"]
             ):
                 yield revision, state_at_revision, effects
         except ValueError as exc:

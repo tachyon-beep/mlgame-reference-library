@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 VERSION = "0001.20261130T1200Z"
 DESIGN = HERE / "Sentence First design system.zip"
-OUTPUT = ROOT / "releases" / f"Sentence-First-Manual-{VERSION}.pdf"
+OUTPUT = ROOT / "print-and-play" / f"Sentence-First-Manual-{VERSION}.pdf"
 LABELS = ("i", "ii", "iii", "iv", "v", "vi", "vii")
 
 
