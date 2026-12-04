@@ -23,7 +23,7 @@ Each game has one current copy, here on `main`. Earlier versions are in git hist
 |---|---|---|
 | The One Who Stayed | [Comprehensive Rulebook and print kits](tows-card/print-and-play/README.md), `tows-card-0001-20261204T1216Z-*`. Product serial 0001 is the 0001.20261128T1434Z typeset edition, recorded in the [register](tows-card/SERIALS.md) | [Rules and card tables](tows-card/playtest/rulebook.md), [book assembly](tows-card/edition/master-manual/README.md), [changes since 0001](tows-card/CHANGES.md) |
 | Sentence First (Alice 0001) | [Manual 0001.20261204T1545Z](sentence-first-card/releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) and [cards](sentence-first-card/releases/Sentence-First-Cards-0001.20261204T1545Z.pdf) | [Manuscript](sentence-first-card/alice/manual/Sentence-First-Manual-0001.20261204T1545Z.md) and [web stock](sentence-first-card/webgame/data/stock-0001.20261202T1153Z.json) |
-| Docket card engine 0001 | [docket-0001-20261204T2000Z.pdf](../engines/card/rules/docket-0001-20261204T2000Z.pdf) | [card-engine-rules.md](../engines/card/rules/card-engine-rules.md) |
+| Docket card engine 0001 | [docket-0001-20261204T2320Z.pdf](../engines/card/rules/docket-0001-20261204T2320Z.pdf) | [card-engine-rules.md](../engines/card/rules/card-engine-rules.md) |
 | Neutral Netrunner reference · v26.03 | [Procedure index](../engines/card/spec/rules/README.md) | The chapters in that index, with evidence tracked under `engines/card/spec/coverage` and `engines/card/spec/formal` |
 
 The games on the card engine share its [engine terms](../engines/card/ENGINE-TERMS.md). A walled sibling game on the same engine is kept under `impaired/` (see [LICENSING.md](../LICENSING.md)).

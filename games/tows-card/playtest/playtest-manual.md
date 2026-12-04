@@ -163,7 +163,7 @@ Three finales sit face up beside the listings. The first time the Crew Secures o
 | Is the World's pick a real choice? | Different finales get booked at different tables | One finale is always picked |
 | Is a finale the right size? | It is the hardest program on the board, and the Crew can still take it with a good party in its first Night | It is taken as easily as any other program. Or it is never attempted and simply airs for 3 |
 | Does it decide the match? | It matters, and the match can still be won by the player who lost it | Whoever gets the finale's points wins |
-| Does a sixth program cause trouble? | The table handles it without a lookup | Confusion about places, the bump or the refill |
+| Does a program over the live count cause trouble? | The table handles it without a lookup | Confusion about places, the bump or the refill |
 | Does the story reason come through? | Players can say why the station booked a finale after that program | The booking reads as a rule with no reason |
 
 The web table has an option in which the World bumping a marked program also books a finale. Leave it off unless the organizer asks for it, and say so in the report if it was on.
