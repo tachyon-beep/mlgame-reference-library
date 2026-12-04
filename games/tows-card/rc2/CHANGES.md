@@ -309,3 +309,12 @@ The bible and Setting Companion PDFs need one rebuild from this version.
 ### RC2-22 · Lore serial 0001 cut (John, 28 Nov)
 
 John cut serial 0001: the Bellweather Basin setting bible as it stands at version 0001.20261128T1154Z (commit d040230) is the first official bible for the setting. TOWS RC2 is paired with it. The bible and Setting Companion PDFs are rebuilt from it. Still to do: print the lore and engine serials in the front matter of the Rulebook and the Setting Companion, once the engine rules branch has merged.
+
+### RC2-23 · Engine 0001 errata matched in the Rulebook (28 Nov, landed 4 Dec)
+
+The neutral rules thread pinned TOWS to card engine version 0001.20261128T1215Z and listed two errata for the book. Both are wording fixes that bring the book in line with the engine; no play changes.
+
+- **Stand Down.** John ruled that Stand Down works on a fixture on standby, as Contain does. The Contain / Stand Down row now says "at zero Strain, also on standby".
+- **Prelude Dawn.** The book read as if effort is raised only on the second Night. Effort is raised and Fatigue cleared every Night; the second Night also moves each opener to II and resets helper uses. The order now matches the engine, in both the Rulebook and the prelude source.
+
+Not taken: the optional note that a reclaimed Plan of known identity is the one visible exception to hand privacy. The engine states it, and the book doesn't need to repeat it. Rulebook re-released at 103 pages.

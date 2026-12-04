@@ -35,7 +35,7 @@ Channel 47 has been back for one night and nobody knows why. Before its schedule
 
 **Play a prelude Night.** Run Dawn, Dusk, Night and Sign-Off. Skip the Day.
 
-- **Dawn.** On the second Night move each opener to II and reset helper uses. Raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
+- **Dawn.** Each Night, raise each friend's effort to 3. A fatigued friend gains no effort. Then remove all Fatigue. On the second Night, also move each opener to II and reset helper uses. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits **exactly two friends** to one opener, or declines. The World gets three responses.
 - **Night.** The crew has six cues to Take or Withdraw. Openers are never tight, so both routes stay open. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. There is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.
@@ -93,7 +93,7 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 | Steer | Once per Day across the board, pay 1 Supply and Rewind a live program above I. Use prices before movement. |
 | Introduce | Pay 1 Supply, choose one of the next two queued programs, bring it in at I and resolve its arrivals. It can temporarily take the board above five. |
 | Reroute | Pay the directory move price to transfer a fixture or specialist from a live zone or standby to another live zone with space. Preserve face, markers and attachments. |
-| Contain / Stand Down | Pay 1 Supply. Contain reduces one fixture’s positive Strain by up to 2, even on standby. Stand Down removes one of your fixtures at zero Strain. |
+| Contain / Stand Down | Pay 1 Supply. Contain reduces one fixture’s positive Strain by up to 2, even on standby. Stand Down removes one of your fixtures at zero Strain, also on standby. |
 | Call In | Pay 2 Supplies for any listed specialist at a program with a World holding and a support vacancy. Choose identity now. It enters face up. |
 | Seal | Pay no Supplies. Shut A or B on one stage at one live program. Its other route must be open now. One seal per stage. The chosen route stays closed at every position and the other stays open even when tight. Each seal adds 1 to the crew's Secure award. The desk has committed to a running order. |
 
