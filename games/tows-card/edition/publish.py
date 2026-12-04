@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import build_kit as kit
 
-ART_LIBRARY = "TOWS-Art-Library.pdf"
+ART_LIBRARY = f"{kit.ID}-art-library.pdf"
 
 
 def art_entries(work):
@@ -86,19 +86,31 @@ def previews(manual=None):
         sheet.save(kit.OUT / "illustrated-rules-preview.jpg", quality=89)
 
 
-LORE_GUIDE = "TOWS-Card-Game-Setting-Guide.pdf"
+LORE_GUIDE = "TOWS-Card-Game-Setting-Guide.pdf"  # as bound in setting-companion/
+SETTING_GUIDE = f"{kit.ID}-setting-guide.pdf"  # its published name
 # Every book published before the document set was named carried this prefix.
 RETIRED = "The-One-Who-Stayed-*"
 
 
 def publish():
     kit.OUT.mkdir(parents=True, exist_ok=True)
+    # The kit folder persists between builds: drop files stamped by an earlier build.
+    for old in kit.OUT.glob("tows-card-*"):
+        if old.is_file() and not old.name.startswith(kit.ID):
+            old.unlink()
     with TemporaryDirectory() as directory:
         work = Path(directory)
         art_library(work)
     # The Card Game Setting Guide is the lead document beside the rulebook. Its PDF is typeset from
-    # the Bellweather Basin setting bible and the card-game chapter outside this pipeline and committed beside it.
-    shutil.copyfile(kit.HERE / "setting-companion" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
+    # the Bellweather Basin setting bible and the card-game chapter outside this pipeline. A fresh
+    # binding is dropped in setting-companion/ as LORE_GUIDE; otherwise the published copy is reused.
+    fresh = kit.HERE / "setting-companion" / LORE_GUIDE
+    published = sorted((kit.GAME / "print-and-play").glob("tows-card-*-setting-guide.pdf"))
+    source = fresh if fresh.exists() else published[-1]
+    for old in kit.OUT.glob("tows-card-*-setting-guide.pdf"):
+        old.unlink()
+    shutil.copyfile(source, kit.OUT / SETTING_GUIDE)
+    (kit.OUT / LORE_GUIDE).unlink(missing_ok=True)
     # The kit folder persists between builds, and the release copies every PDF in
     # it, so remove books published under earlier names.
     (kit.OUT / "TOWS-Setting-Companion.pdf").unlink(missing_ok=True)

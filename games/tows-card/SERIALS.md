@@ -10,6 +10,10 @@ A product is one game: one engine serial paired with one lore serial, and the ga
 
 Product 0001 is the first complete product in the Machine Learning - Game Reference Library: a game whose engine and setting are both released serials. How the TOWS terms map to the engine is in [ENGINE-CONFORMANCE.md](ENGINE-CONFORMANCE.md).
 
+## Naming
+
+Built files are named `tows-card-<serial>-<UTC time>-<part>` (John, 4 December 2026). The time stands in for a version: `tows-card-0001-20261128T1434Z` is product 0001 as issued, and the files in [print-and-play/](print-and-play/) carry the time of their build. Builds made after a cut keep that serial until John cuts the next one, so the current `tows-card-0001-20261204T1216Z` files are serial 0001 by name even though they are written against lore serial 0002.
+
 ## Versions and errata
 
 Testing and formal verification will find wording mistakes where the game book and engine 0001 disagree. Each fix is an erratum under the engine register's [errata procedure](../../engines/card/rules/SERIALS.md#errata): the engine rules and this book are corrected in the same change, and a version row is added here. Errata never need a new product serial.
@@ -29,7 +33,7 @@ Testing and formal verification will find wording mistakes where the game book a
 
 | Edition | What it is | Parents |
 |---|---|---|
-| 0001.20261128T1434Z | The authoritative typeset *Comprehensive Rulebook* (106 pages), issued by John. PDF SHA-256 `b098e99f6c96c2fb4c05712178e24d0e5b81ce2845a01b78f1dfcf15fe9a1fb6`; a text extract is kept under `releases/tows-card/0001/` | Engine 0001.20261128T1215Z, lore 0001 at version 0001.20261128T1120Z, game text `rc2` 5dd1447 |
+| 0001.20261128T1434Z | The authoritative typeset *Comprehensive Rulebook* (106 pages), issued by John. PDF SHA-256 `b098e99f6c96c2fb4c05712178e24d0e5b81ce2845a01b78f1dfcf15fe9a1fb6`; the PDF was never in the repository, and its text extract is in git history (`git show c62cd31:releases/tows-card/0001/TOWS-Comprehensive-Rulebook-0001.20261128T1434Z.text-extract.txt`). Its name under the current rule is `tows-card-0001-20261128T1434Z` | Engine 0001.20261128T1215Z, lore 0001 at version 0001.20261128T1120Z, game text `rc2` 5dd1447 |
 
 Lore serial 0001 was later cut at version 0001.20261128T1154Z. This edition names the earlier version 0001.20261128T1120Z, as printed; the edition is not changed after the fact.
 

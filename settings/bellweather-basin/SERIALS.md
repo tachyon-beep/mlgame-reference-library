@@ -4,6 +4,10 @@ A serial is a formal release of the [setting bible](setting-bible.md). Serials a
 
 A game book names the lore version and the engine version it was built from, and it is authoritative only for that pairing. A game book is never authoritative by itself.
 
+## Naming
+
+Built files are named `bellweather-basin-<serial>-<UTC time>-<part>` (John, 4 December 2026); the time stands in for a version. The current World Guide is `bellweather-basin-0002-20261130T1456Z-world-guide.pdf`. The manuscript keeps its plain name, `setting-bible.md`.
+
 ## Serials
 
 | Serial | Released | What it is |
@@ -24,11 +28,11 @@ Manuscript SHA-256 for the first printing was `b44909ba2f674ddaa21f43f8dd6f80ac8
 
 ### Documentation hierarchy · 1 December 2026
 
-The former Setting Bible is now [Bellweather Basin: World Guide](Bellweather-Basin-World-Guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/edition/setting-companion/TOWS-Card-Game-Setting-Guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
+The former Setting Bible is now [Bellweather Basin: World Guide](bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/print-and-play/tows-card-0001-20261204T1216Z-setting-guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
 
 ### Content retention check · 1 December 2026
 
-The [archived 93-page Setting Companion](../../games/tows-card/print-and-play/old-versions/TOWS-Setting-Companion.pdf) matches the first serial 0002 printing in Git (`f4fca80`) byte for byte. The comparison used that printing and the two guides published in `dfe0134`. Page numbers below are PDF pages. Some sections share a page.
+The [archived 93-page Setting Companion](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/games/tows-card/print-and-play/old-versions/TOWS-Setting-Companion.pdf) matches the first serial 0002 printing in Git (`f4fca80`) byte for byte. The comparison used that printing and the two guides published in `dfe0134`. Page numbers below are PDF pages. Some sections share a page.
 
 | Material in the archived Companion | Old pages | Where to find it now |
 |---|---|---|
@@ -69,7 +73,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game (RC2) | 0001 as released (0001.20261128T1154Z); books rebuilt from it | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`, on the `engine-rules` branch until it merges) |
+| The One Who Stayed card game (RC2) | 0001 as released (0001.20261128T1154Z); books rebuilt from it | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`) |
 
 ## Cutting a new serial
 

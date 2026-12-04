@@ -1,6 +1,6 @@
 # Who gets to tell Alice what happened?
 
-*A literary reading of the 1249Z proof and its 1200Z Alice stock. Page numbers are the printed labels, including the seven opening leaves.* [Illustrated proof](../../releases/Sentence-First-Manual-0001-20261130T1249Z.pdf) · [Card stock](../../webgame/data/stock-0001.20261130T1200Z.json)
+*A literary reading of the 1249Z proof and its 1200Z Alice stock. Page numbers are the printed labels, including the seven opening leaves.* [Illustrated proof](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/games/sentence-first-card/releases/Sentence-First-Manual-0001-20261130T1249Z.pdf) · [Card stock](../../webgame/data/stock-0001.20261130T1200Z.json)
 
 The best piece of adaptation is on p. 14. After a muddle, the Alice player names a requirement she let pass. The Wonderland player then reads what happened. At The Fish-Footman’s Letter, she might let Manners pass while presenting the invitation. She is nevertheless inside, and the footman is still explaining why she is outside (D09, pp. 43, 88). Each player has a perfectly good account of the same door. In Carroll, the Frog-Footman’s argument about knocking holds together exactly as long as Alice is willing to stand outside listening to it. The game gives two people a part in that joke. [Carroll, chapter VI](https://www.cs.cmu.edu/~rgs/alice-VI.html)
 

@@ -17,7 +17,6 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
 PUBLIC = ROOT.parents[1] / "print-and-play"
-OLD = PUBLIC / "old-versions"
 NAME = publish.kit.RULEBOOK
 
 def verify(doc, plate_pages, expected_images):
@@ -74,13 +73,11 @@ def main():
     outputs = [*files, *(p for p in sorted(kit.iterdir())
                          if p != proof and p.suffix in (".pdf", ".zip", ".jpg"))]
     PUBLIC.mkdir(parents=True, exist_ok=True)
+    # The public folder holds only the current set; earlier builds live in git history.
+    current = {p.name for p in outputs}
     for p in PUBLIC.iterdir():
-        # An earlier revision of a book in the set moves aside when a new one is published.
-        revision = re.search(r"-(r\d+)[.-]", p.name)
-        retired_rulebook = p.name.startswith("TOWS-") and revision and revision[1] != publish.kit.REVISION
-        if p.is_file() and (retired_rulebook or p.name == "TOWS-Setting-Companion.pdf"):
-            OLD.mkdir(exist_ok=True)
-            p.replace(OLD / p.name)
+        if p.is_file() and p.suffix in (".pdf", ".zip", ".jpg") and p.name not in current:
+            p.unlink()
     with TemporaryDirectory(dir=PUBLIC) as temp:
         for p in outputs:
             staged = Path(temp) / p.name

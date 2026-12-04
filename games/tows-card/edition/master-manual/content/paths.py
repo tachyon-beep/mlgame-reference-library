@@ -14,5 +14,5 @@ VOCAB = [*sorted((ROOT.parent.parent / 'playtest').glob('*.md')),
 
 
 def rules_pdf():
-    pdf, = KIT.glob('TOWS-Comprehensive-Rulebook-*-A4.pdf')
+    pdf, = KIT.glob('tows-card-*-rulebook-A4.pdf')
     return str(pdf)

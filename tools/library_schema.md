@@ -1,6 +1,6 @@
 # library.yaml schema
 
-Every folder directly under `engines/`, `settings/`, `games/` and `impaired/` must hold a `library.yaml`. `docs/` and `archive/` may hold one too, and it is checked when present. `tools/wall_check.py` validates all of them.
+Every folder directly under `engines/`, `settings/`, `games/` and `impaired/` must hold a `library.yaml`. `docs/` may hold one too, and it is checked when present. `tools/wall_check.py` validates all of them.
 
 ## Example
 
@@ -19,7 +19,7 @@ status: active
 
 | Key | Required | Allowed values |
 |---|---|---|
-| `kind` | always | `engine`, `setting`, `game`, `impaired`, `docs`, `archive`. It must match the parent folder: `engines/` holds `engine`, `settings/` holds `setting`, `games/` holds `game`, `impaired/` holds `impaired` |
+| `kind` | always | `engine`, `setting`, `game`, `impaired`, `docs`. It must match the parent folder: `engines/` holds `engine`, `settings/` holds `setting`, `games/` holds `game`, `impaired/` holds `impaired` |
 | `name` | always | The slug. It must equal the folder name. Lowercase letters, digits and hyphens, starting with a letter or digit |
 | `title` | always | Display title, any non-empty text |
 | `engine` | games | The slug of an existing folder under `engines/`, or `null` |

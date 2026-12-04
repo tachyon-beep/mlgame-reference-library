@@ -6,6 +6,10 @@ A **serial** is a formal release of the [card engine rules](card-engine-rules.md
 |---|---|---|---|---|
 | 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
 
+## Naming
+
+Built files are named `docket-<serial>-<UTC time>` (John, 4 December 2026); the time stands in for a version, so the typeset edition of version 0001.20261128T1215Z is `docket-0001-20261128T1215Z.pdf`. The manuscript keeps its plain name, `card-engine-rules.md`, and carries its version in its header line. Only the current typeset edition is in the tree; earlier ones are in git history.
+
 ## What each serial means
 
 | Serial | Meaning (John, 28 November 2026) |
@@ -48,11 +52,11 @@ A typeset edition is a PDF of the rules text at one version, built by [typeset/b
 
 | Version | File | Built from |
 |---|---|---|
-| 0001.20261128T1132Z | [card-engine-rules-0001.20261128T1132Z.pdf](card-engine-rules-0001.20261128T1132Z.pdf) | `card-engine-rules.md` at d03c1dd, SHA-256 `df5843d7d9aa04ebb481033dc52e36cea38de89bab18428f923d6fc0c2b93770`. The build's word check passed |
-| 0001.20261128T1158Z | [card-engine-rules-0001.20261128T1158Z.pdf](card-engine-rules-0001.20261128T1158Z.pdf) | `card-engine-rules.md` at bc4d3c9, SHA-256 `8859098af1a5f34f2c674312297647a8d28d43ae84284f7bf870a23f4c980346`. The build's word check passed. |
-| 0001.20261128T1201Z | [card-engine-rules-0001.20261128T1201Z.pdf](card-engine-rules-0001.20261128T1201Z.pdf) | `card-engine-rules.md` at 36df278, SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`. The build's word check passed. |
-| 0001.20261128T1211Z | [card-engine-rules-0001.20261128T1211Z.pdf](card-engine-rules-0001.20261128T1211Z.pdf) | `card-engine-rules.md` at 48ffe06, SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`. The build's word check passed. |
-| 0001.20261128T1215Z | [card-engine-rules-0001.20261128T1215Z.pdf](card-engine-rules-0001.20261128T1215Z.pdf) | `card-engine-rules.md` at 9cefae5, SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. The build's word check passed. Current |
+| 0001.20261128T1132Z | [card-engine-rules-0001.20261128T1132Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/engines/card/rules/card-engine-rules-0001.20261128T1132Z.pdf) | `card-engine-rules.md` at d03c1dd, SHA-256 `df5843d7d9aa04ebb481033dc52e36cea38de89bab18428f923d6fc0c2b93770`. The build's word check passed |
+| 0001.20261128T1158Z | [card-engine-rules-0001.20261128T1158Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/engines/card/rules/card-engine-rules-0001.20261128T1158Z.pdf) | `card-engine-rules.md` at bc4d3c9, SHA-256 `8859098af1a5f34f2c674312297647a8d28d43ae84284f7bf870a23f4c980346`. The build's word check passed. |
+| 0001.20261128T1201Z | [card-engine-rules-0001.20261128T1201Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/engines/card/rules/card-engine-rules-0001.20261128T1201Z.pdf) | `card-engine-rules.md` at 36df278, SHA-256 `8ae836ebf0b962d581c07991a5996f402c6412bfae8752a5ca745d39e40b6911`. The build's word check passed. |
+| 0001.20261128T1211Z | [card-engine-rules-0001.20261128T1211Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/engines/card/rules/card-engine-rules-0001.20261128T1211Z.pdf) | `card-engine-rules.md` at 48ffe06, SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`. The build's word check passed. |
+| 0001.20261128T1215Z | [docket-0001-20261128T1215Z.pdf](docket-0001-20261128T1215Z.pdf) | `card-engine-rules.md` at 9cefae5, SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. The build's word check passed. Current |
 
 ## Authority order
 

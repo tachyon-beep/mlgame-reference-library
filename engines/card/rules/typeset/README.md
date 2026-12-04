@@ -6,7 +6,7 @@ The PDF is a derived copy. It changes no rule and is never authoritative: where 
 
 | File | What it is |
 |---|---|
-| `build.py` | Reads the rules and `SERIALS.md`, writes `../card-engine-rules-<version>.pdf` |
+| `build.py` | Reads the rules and `SERIALS.md`, writes `../docket-<serial>-<UTC time>.pdf` |
 | `spec.css` | The layout |
 
 ## Building

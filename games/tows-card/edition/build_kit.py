@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Build the illustrated Bellweather PDFs and self-contained two-seat print kits."""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
+import os
 import re
 import shutil
 import subprocess
@@ -21,13 +23,19 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-REVISION = "RC2"
+REVISION = "RC2"  # label printed inside the books; the file names below carry the identity
 ISSUED = "28 November 2026"
+# Every file is named <name>-<serial>-<UTC time>-<part> (John, 4 December 2026): the
+# product serial plus the build time stand in for a version. Set TOWS_STAMP to rebuild
+# under a fixed time.
+SERIAL = "0001"
+STAMP = os.environ.get("TOWS_STAMP") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%MZ")
+ID = f"tows-card-{SERIAL}-{STAMP}"
 # Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
-RULEBOOK = f"TOWS-Comprehensive-Rulebook-{REVISION}"
-PRINT_KIT = f"TOWS-Print-Kit-{REVISION}"
-HOW_TO_PLAY = "TOWS-How-to-Play.pdf"
-CARD_REFERENCE = "TOWS-Card-Reference.pdf"
+RULEBOOK = f"{ID}-rulebook"
+PRINT_KIT = f"{ID}-print-kit"
+HOW_TO_PLAY = f"{ID}-how-to-play.pdf"
+CARD_REFERENCE = f"{ID}-card-reference.pdf"
 FONT_NOTICE = Path("/usr/share/doc/fonts-dejavu-core/copyright")
 ART = {0: "cb3635bd2bb9681281bf2b4ef6803be662f29d5cb169675ea494a5438b6faa62",
        2: "6cb5f01e95fab32fdc761f5bca49873a9e34b161a452793b550f011eb516bb48",

@@ -2,7 +2,7 @@
 """Typeset the card engine rules as a standards-style PDF.
 
 Reads ../card-engine-rules.md and ../SERIALS.md, and writes
-../card-engine-rules-<version>.pdf. The rule text is reproduced without
+../docket-<serial>-<UTC time>.pdf. The rule text is reproduced without
 change: this script only adds layout, a contents list, running heads and an
 index of the emphasised terms. Run with --check to compare the words of the
 finished PDF against the source.
@@ -304,7 +304,7 @@ def main():
 
     from weasyprint import HTML
     doc, version, body, intro, terms = build_html()
-    pdf = HERE.parent / f"card-engine-rules-{version}.pdf"
+    pdf = HERE.parent / f"docket-{version.replace('.', '-')}.pdf"  # <name>-<serial>-<UTC time>
     if args.html:
         (HERE / "spec.html").write_text(doc, encoding="utf-8")
     HTML(string=doc, base_url=str(HERE)).write_pdf(str(pdf), pdf_identifier=version.encode())

@@ -10,12 +10,13 @@ The release collection from the separate `ml-card-game-release` repository (one 
 |---|---|---|
 | `README.md`, `LICENSING.md`, `SHA256SUMS` | Original release text, unchanged. They name Wernford, so they live here | here |
 | `wernford/Night-Over-Wernford-r6-Letter.zip`, `wernford/CREDITS.txt` | The r6 US Letter print kit (CC BY-SA 4.0) and its Ars Magica Open License credits | here |
-| `research/v26.03.csv`, `research/card-source-sha256.json`, `bellweather/The-One-Who-Stayed-Bellweather-Art-Library.pdf` | ML-clean files of the same release | **symlinks** to `archive/releases/2026-11-26/`, where the clean part lives with its history |
+| `research/v26.03.csv`, `research/card-source-sha256.json` | ML-clean files of the same release | **symlinks** to the byte-identical copies in `engines/card/spec/` (the library's `archive/` was removed on 4 December 2026) |
+| `bellweather/The-One-Who-Stayed-Bellweather-Art-Library.pdf` | ML-clean file of the same release | removed with the library's `archive/` on 4 December 2026; in git history at `c62cd31:archive/releases/2026-11-26/bellweather/` |
 
 The symlinks point outward only (from the wall to the clean side, never the other way), so the original README's links resolve and the full checksum file can be checked in place:
 
 ```
-cd impaired/night-over-wernford/releases/2026-11-26 && sha256sum -c SHA256SUMS   # 7 OK
+cd impaired/night-over-wernford/releases/2026-11-26 && sha256sum -c --ignore-missing SHA256SUMS   # 6 OK (the art library is in git history)
 ```
 
 The nine PDFs inside the kit zip are byte-identical to those in `../ml_card_game/constructed-games/print-and-play/Night-Over-Wernford-2026-11-25-r6-Letter.zip`; the release zip adds `CREDITS.txt` and three font notices.

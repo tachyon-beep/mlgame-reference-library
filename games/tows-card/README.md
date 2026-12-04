@@ -1,16 +1,32 @@
-# The One Who Stayed — development plan
+# The One Who Stayed (card game)
 
-For the whole setting, start with the [Bellweather Basin: World Guide](../../settings/bellweather-basin/Bellweather-Basin-World-Guide.pdf). For the way a broadcast becomes a choice between two players, read [The One Who Stayed: Card Game Setting Guide](print-and-play/TOWS-Card-Game-Setting-Guide.pdf). For legal moves, card text and scoring procedures, use the Comprehensive Rulebook. The [publication index](print-and-play/README.md) links the play and print editions.
+This folder is the one current copy of *The One Who Stayed* on the Docket card engine. Earlier builds are in git history.
 
-**Edition r13.** The [A4 and US Letter print kits](print-and-play/README.md) include the Comprehensive Rulebook, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
+| To | Use |
+|---|---|
+| Play or print | [print-and-play/](print-and-play/README.md): the Comprehensive Rulebook, print kits, How to Play, card reference and art library, built as `tows-card-0001-20261204T1216Z-*` |
+| Settle a ruling | The [rules and card tables](playtest/rulebook.md) and the rest of [playtest/](playtest/) |
+| Edit the book | [edition/](edition/) (manuscripts and build), [master-manual/](edition/master-manual/README.md) (typesetting) |
+| See what changed since product 0001 | [CHANGES.md](CHANGES.md) |
+| Check the product's parents | [SERIALS.md](SERIALS.md) (engine and lore pins) and [ENGINE-CONFORMANCE.md](ENGINE-CONFORMANCE.md) |
+| Play online | [web-table/](web-table/) |
+| Read the studies and reviews | [studies/](studies/): narrative review, print-art audit, lore audit |
 
-The [r10 profile decisions](narrative-review-2026-11-25/14-r10-profile-decisions.md) record the current revisions. The [ordinary r10 opening](narrative-review-2026-11-25/14a-r10-ordinary-opening.md) follows two seats through a scored first Night at the edit suite. The [r9 panel review and reader results](narrative-review-2026-11-25/12-r9-panel-audit-and-remediation.md) cover the r9 changes. The [r8 remediation results and reader checks](narrative-review-2026-11-25/10-r8-remediation-results.md) record the issued changes. The r7 [editorial record and card ledger](narrative-review-2026-11-25/07-editorial-record.md) accompanies the [narrative work plan](narrative-review-2026-11-25/06-narrative-work-plan.md) and [Basin town census](narrative-review-2026-11-25/town-census.md). See the [independent r8 narrative contract audit](narrative-review-2026-11-25/11-independent-r8-narrative-contract-audit.md) for findings against that edition and the [r7 audit](narrative-review-2026-11-25/08-r7-narrative-contract-audit.md) for the earlier baseline.
+For the whole setting, start with the [Bellweather Basin: World Guide](../../settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf). For the way a broadcast becomes a choice between two players, read the [Card Game Setting Guide](print-and-play/tows-card-0001-20261204T1216Z-setting-guide.pdf).
+
+Product serial 0001 is the typeset edition 0001.20261128T1434Z (Docket 0001.20261128T1215Z, lore 0001, game text at commit `5dd1447`); see [SERIALS.md](SERIALS.md). The files here have moved on since: they are written against lore serial 0002 and carry the changes in [CHANGES.md](CHANGES.md). Product serial 0002 has not been cut.
+
+## Development record
+
+The record below is the original development plan, kept as written. Edition names in it (r7 to r13, RC2) are historical labels.
+
+The [r10 profile decisions](studies/narrative-review-2026-11-25/14-r10-profile-decisions.md) record the current revisions. The [ordinary r10 opening](studies/narrative-review-2026-11-25/14a-r10-ordinary-opening.md) follows two seats through a scored first Night at the edit suite. The [r9 panel review and reader results](studies/narrative-review-2026-11-25/12-r9-panel-audit-and-remediation.md) cover the r9 changes. The [r8 remediation results and reader checks](studies/narrative-review-2026-11-25/10-r8-remediation-results.md) record the issued changes. The r7 [editorial record and card ledger](studies/narrative-review-2026-11-25/07-editorial-record.md) accompanies the [narrative work plan](studies/narrative-review-2026-11-25/06-narrative-work-plan.md) and [Basin town census](studies/narrative-review-2026-11-25/town-census.md). See the [independent r8 narrative contract audit](studies/narrative-review-2026-11-25/11-independent-r8-narrative-contract-audit.md) for findings against that edition and the [r7 audit](studies/narrative-review-2026-11-25/08-r7-narrative-contract-audit.md) for the earlier baseline.
 
 Opened 25 November 2026. **Status — iteration three reference set built and desk-checked. Independent two-player teaching and play observations are pending.** The destination is a standalone, printable, two-player Bellweather game at the level of the dated 24 November playtest edition of its walled sibling game.
 
 ## Iteration three • rules for the table
 
-Use the [comprehensive rules](print-and-play/TOWS-Comprehensive-Rulebook-r13.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
+Use the [comprehensive rules](print-and-play/tows-card-0001-20261204T1216Z-rulebook.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
 
 Seven [worked rulings](playtest/worked-examples.md) follow decisions in the recorded six-cycle match. The [arranged rulings](playtest/rulings.md) cover sealing before or after tightening, breaking by a Drive during an anchor, changed requirements after allocation, and last-cue concessions. The comprehensive book combines the [ordinary rule text](playtest/rulebook.md), [lookup guide](playtest/lookup.md) and these examples. The card book builds from the deck, program and directory tables also used by the printable set. Its name index includes hire tokens and page references.
 
@@ -18,7 +34,7 @@ Terra reviewed the program stakes from both seats and the worked scenes for clar
 
 ## Play an ordinary match
 
-Print the [Comprehensive Rulebook](print-and-play/TOWS-Comprehensive-Rulebook-r13.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
+Print the [Comprehensive Rulebook](print-and-play/tows-card-0001-20261204T1216Z-rulebook.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
 
 Editable [rules](playtest/rulebook.md), [deck lists](playtest/decks.md), [station directory](playtest/directory.md) and [program panels](playtest/programmes.md) are the playtest sources. The [builder](playtest/build.py) renders the card and reference handouts. Original theme assets are project-authored text produced with AI assistance, CC BY 4.0. The builder uses MIT and the annotated deal follows the project’s CC BY 4.0 terms.
 

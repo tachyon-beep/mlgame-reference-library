@@ -4,7 +4,7 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 
 | Input | Identifying evidence |
 |---|---|
-| [Issued Docket reference](../baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf) | The cover names upstream source commit `9cefae5` and source-text digest `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. AU-01 identifies the issued rules as the mechanical authority at this version. |
+| [Issued Docket reference](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/games/sentence-first-card/baseline/docket/card-engine-rules-0001.20261128T1215Z.pdf) | The cover names upstream source commit `9cefae5` and source-text digest `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. AU-01 identifies the issued rules as the mechanical authority at this version. |
 | [Supplied Alice pack](../baseline/alice/Sentence-First-Playtest-Pack.zip) | Illustrated book SHA-256 `62d5229e2948753b0749eb8beafb84c630c3b9e03edab6817c7659efc85da15e`. Standalone replacement sheets `064993240b3d04324b834d59ed6818fb4679974c658c0ef12c71ce2c049be1ef`. All 27 replacement pages matched book pp. 68–94 in extracted text and at a 72-dpi raster comparison. |
 | [Archive digests](../baseline/SHA256SUMS) | The historical investigation examined a different illustrated file, `5acf4803a3db5503a24c3d11ec3c8cb07e3bcc278668d8b8d3d29ce1ec87d8f6`. All 711 stage-route vectors on the current cut sheets matched the historical vector table. Current text changes include card conditions and narrative lines. |
 
