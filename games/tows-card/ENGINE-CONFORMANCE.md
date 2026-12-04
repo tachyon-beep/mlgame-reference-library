@@ -8,6 +8,8 @@
 
 **Parents.** Engine: card engine rules serial 0001, reconciled against version 0001.20261128T1103Z (later 0001 versions are wording only). Setting: Bellweather Basin setting bible lore serial 0001, version 0001.20261128T1120Z ([register](../../settings/bellweather-basin/SERIALS.md)).
 
+**Working copy.** The files in this folder follow engine version 0001.20261204T2000Z: the live count and difficulty modes, and a break's retreat waiting until the attempt closes ([FLOW-BACK E](../../engines/card/rules/FLOW-BACK.md)). Product 0001 itself stays on 0001.20261128T1215Z. TOWS calls the live count by the same name.
+
 **Points the Rulebook should state at its next revision.** Serial 0001 spells out some things the Rulebook leaves implicit; they are listed in [FLOW-BACK.md](../../engines/card/rules/FLOW-BACK.md) sections B and C (for example C9 to C11). None changes a printed result.
 
 ## TOWS words for each engine reference
@@ -18,6 +20,7 @@
 | `ROLE_SETTER` | Setter | World |
 | `PROBLEM` | problem | program |
 | `QUEUE` | queue | Listings |
+| `LIVE_COUNT` | live count, difficulty modes | live count; standard, easier, harder (rulebook, *Choose a difficulty*) |
 | `PHASE_REFRESH` | Refresh | Dawn |
 | `PHASE_PREPARATION` | Preparation | Day |
 | `PHASE_COMMITMENT` | Commitment | Dusk |

@@ -27,7 +27,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 3. **If the crew Secured none,** read *Airs* on every opener it did not Salvage. The World takes the **residue**.
 4. Read the closing text aloud. Clear all prelude Supplies, effort, Fatigue and helpers. Put the openers away.
 
-**Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the five opening programs at that program, within its room. It follows the ordinary helper rules.
+**Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the opening programs at that program, within its room. It follows the ordinary helper rules.
 
 Prelude Nights are not cycles. Cycle 1 begins at the first Dawn after setup. Every match plays the prelude, including matches between players who know the game well.
 

@@ -27,7 +27,7 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 **How each side wins.** The Crew wins by reaching 10 first. In the World Guide’s words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
 
-**Programs.** The station's local jobs are the **program cards**. Up to five are on the board at once, each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
+**Programs.** The station's local jobs are the **program cards**. Four are on the board at once in the standard game (three or five for an easier or harder one), each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
 
 **The Familiar mark.** The programs the station has promised to somebody carry the **Familiar** mark. The first time the Crew stops one, the World books a finale.
 
@@ -140,7 +140,7 @@ Most programs look like ordinary local TV. A few are where the station's origin 
 
 | In the story | In the rules |
 | --- | --- |
-| A local job being prepared over several evenings | A program on the board (up to five) |
+| A local job being prepared over several evenings | A program on the board (four in the standard game) |
 | The programs coming up next | The Listings |
 | How far a program's arrangements have got | Its dial position (most run I to IV; the finales run I to III) |
 | A program the town has been looking forward to | Familiar (from the position printed on the card) |
