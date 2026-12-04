@@ -1,0 +1,161 @@
+Setup: each Lead plus D3+5 others. A starter Circle has only five others, so all five come.
+  Crew Lead at (24,29)
+  Crew Second at (32,39)
+  Crew Regular 1 at (23,45)
+  Crew Regular 2 at (15,41)
+  Crew Regular 3 at (8,39)
+  Crew Tagalong at (30,46)
+  Library Lead at (20,22)
+  Library Second at (5,32)
+  Library Regular 1 at (8,23)
+  Library Regular 2 at (12,6)
+  Library Regular 3 at (8,13)
+  Library Tagalong at (18,9)
+  Supper Lead at (28,21)
+  Supper Second at (19,2)
+  Supper Regular 1 at (41,27)
+  Supper Regular 2 at (40,14)
+  Supper Regular 3 at (40,34)
+  Supper Tagalong at (36,9)
+
+Round 1. Priority: Supper, Library, Crew.
+  Supper Lead steps closer to Library Lead (8 in).
+  Supper Lead Speaks Up to Library Lead at 8 in with "We Saved You a Seat": 2+1 against Carry 3+.
+    It lands. Library Lead is On the Spot.
+    Pull through on 6; no Reason (1).
+    Library Lead has Room 1 left.
+  Library Lead Collects themselves.
+  Library Lead Speaks Up to Supper Lead at 8 in with "We Saved You a Seat": 1+1 against Carry 3+.
+    It doesn't land.
+  Crew Lead steps closer to Supper Lead (8 in).
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 4+1 against Carry 4+.
+    It lands. Supper Lead is On the Spot.
+    Pull through on 5; no Reason (3).
+    Supper Lead has Room 1 left.
+
+Round 2. Priority: Supper, Library, Crew.
+  Supper Lead Collects themselves.
+  Supper Lead Speaks Up to Library Lead at 8 in with "We Saved You a Seat": 3+1 against Carry 3+.
+    It lands. Library Lead is On the Spot.
+    Pull through on 5; no Reason (1).
+    Injury die 6: Library Lead goes to the Window.
+  Crew Lead Catches Supper Lead's Eye.
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 5+2 against Carry 4+.
+    It lands. Supper Lead is On the Spot.
+    Pull through on 4; no Reason (4).
+    Injury die 1: a Small Yes. Supper Lead Backbone now 2.
+  Library: Calling It a Night test 6+1 against 6. They have had enough; people start going home.
+
+Round 3. Priority: Supper, Crew, Library.
+  Library Regular 3 Calls It a Night (Nerve 5 against 6+) and goes home.
+  Supper Lead Collects themselves.
+  Supper Lead Speaks Up to Crew Lead at 8 in with "We Saved You a Seat": 5+1 against Carry 3+.
+    It lands. Crew Lead is On the Spot.
+    Pull through on 5; no Reason (5).
+    Crew Lead has Room 1 left.
+  Crew Lead Collects themselves.
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 3+1 against Carry 4+.
+    It lands. Supper Lead is On the Spot.
+    Pull through on 5. A Reason on 6: "I've got work in the morning."
+
+Round 4. Priority: Library, Supper, Crew.
+  Library Second Calls It a Night (Nerve 4 against 6+) and goes home.
+  Library Regular 2 Calls It a Night (Nerve 5 against 6+) and goes home.
+  Library Tagalong Calls It a Night (Nerve 6 against 7+) and goes home.
+  Supper Lead Collects themselves.
+  Supper Lead Speaks Up to Crew Lead at 8 in with "We Saved You a Seat": 5+1 against Carry 3+.
+    It lands. Crew Lead is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Crew Lead Collects themselves.
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 5+1 against Carry 4+.
+    Supper Regular 3 heard that (Sense 8 against 7+) and looks up.
+    It lands. Supper Lead is On the Spot.
+    Pull 3 against Backbone 2: needs 3+, rolls 1. It doesn't take.
+  Supper Regular 3 steps closer to Crew Second (8 in).
+  Supper Regular 3 Speaks Up to Crew Second at 8 in with "We Saved You a Seat": 5+1 against Carry 4+.
+    Crew Second heard that (Sense 7 against 7+) and looks up.
+    Supper Regular 1 heard that (Sense 8 against 7+) and looks up.
+    It lands. Crew Second is On the Spot.
+    Pull through on 6; no Reason (4).
+    Crew Second has Room 1 left.
+  Crew Second Collects themselves.
+  Crew Second Speaks Up to Supper Regular 3 at 8 in with "You Don't Have To": 3+1 against Carry 3+.
+    Crew Regular 1 heard that (Sense 9 against 7+) and looks up.
+    It lands. Supper Regular 3 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Supper Regular 1 steps closer to Crew Second (10 in).
+  Supper Regular 1 Speaks Up to Crew Second at 10 in with "We Saved You a Seat": 2+0 against Carry 4+.
+    It doesn't land.
+  Crew Regular 1 steps closer to Supper Regular 3 (9 in).
+  Crew Regular 1 Speaks Up to Supper Regular 3 at 9 in with "You Don't Have To": 6-1 against Carry 4+.
+    Pull through on 5; no Reason (4).
+    Injury die 3: Supper Regular 3 is Talked Around.
+  Supper: Calling It a Night test 6+1 against 6. They have had enough; people start going home.
+  Supper Regular 3 is still nodding ([5]).
+
+Round 5. Priority: Supper, Library, Crew.
+  Supper Second Calls It a Night (Nerve 5 against 6+) and goes home.
+  Supper Regular 3 Calls It a Night (Nerve 4 against 6+) and goes home.
+  Library Regular 1 Calls It a Night (Nerve 5 against 6+) and goes home.
+  Supper Lead Collects themselves.
+  Supper Lead Speaks Up to Crew Lead at 8 in with "We Saved You a Seat": 4+1 against Carry 3+.
+    Supper Regular 2 heard that (Sense 8 against 7+) and looks up.
+    It lands. Crew Lead is On the Spot.
+    Pull through on 4; no Reason (3).
+    Injury die 1: a Small Yes. Crew Lead Backbone now 2.
+  Crew Lead Collects themselves.
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 1+1 against Carry 4+.
+    Crew Regular 2 heard that (Sense 8 against 7+) and looks up.
+    It doesn't land.
+  Supper Regular 1 steps closer to Crew Second (8 in).
+  Supper Regular 1 Speaks Up to Crew Second at 8 in with "We Saved You a Seat": 3+1 against Carry 4+.
+    It lands. Crew Second is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
+  Crew Second Collects themselves.
+  Crew Second Speaks Up to Supper Regular 1 at 8 in with "You Don't Have To": 4+1 against Carry 3+.
+    It lands. Supper Regular 1 is On the Spot.
+    Pull through on 4; no Reason (5).
+    Injury die 6: Supper Regular 1 goes to the Window.
+  Supper Regular 2 steps closer to Crew Lead (11 in).
+  Supper Regular 2 Speaks Up to Crew Lead at 11 in with "We Saved You a Seat": 2+0 against Carry 4+.
+    Supper Tagalong heard that (Sense 10 against 8+) and looks up.
+    It doesn't land.
+  Crew Regular 1 steps closer to Supper Lead (10 in).
+  Crew Regular 1 Speaks Up to Supper Lead at 10 in with "You Don't Have To": 4+0 against Carry 4+.
+    Crew Tagalong heard that (Sense 10 against 9+) and looks up.
+    It lands. Supper Lead is On the Spot.
+    Pull through on 3; no Reason (2).
+    Injury die 6: Supper Lead goes to the Window.
+  Supper Tagalong steps closer to Crew Lead (11 in).
+  Supper Tagalong Speaks Up to Crew Lead at 11 in with "Got a Second?": 5+0 against Carry 5+.
+    It lands. Crew Lead is On the Spot.
+    Pull through on 5; no Reason (3).
+    Injury die 3: Crew Lead is Talked Around.
+  Crew Regular 2 goes and stands at Crew Lead's elbow.
+  Crew Tagalong goes and stands at Crew Lead's elbow.
+  Crew: Calling It a Night test 1+1 against 6. They stay.
+  Crew Lead Thinks Better of It with a friend at their elbow ([1, 2]). Backbone 1.
+
+Round 6. Priority: Library, Supper, Crew.
+  Supper Tagalong Calls It a Night (Nerve 5 against 7+) and goes home.
+  Supper Regular 2 steps closer to Crew Lead (7 in).
+  Supper Regular 2 Speaks Up to Crew Lead at 7 in with "We Saved You a Seat": 2+1 against Carry 4+.
+    It doesn't land.
+  Crew Lead Collects themselves.
+  Crew Lead Speaks Up to Supper Regular 2 at 7 in with "You Don't Have To": 1+1 against Carry 4+.
+    Crew Regular 3 heard that (Sense 9 against 7+) and looks up.
+    It doesn't land.
+  Crew Second steps closer to Supper Regular 2 (11 in).
+  Crew Second Speaks Up to Supper Regular 2 at 11 in with "You Don't Have To": 3+0 against Carry 3+.
+    It lands. Supper Regular 2 is On the Spot.
+    Pull through on 6; no Reason (5).
+    Injury die 1: a Small Yes. Supper Regular 2 Backbone now 2.
+  Crew Regular 1 steps closer to Supper Regular 2 (7 in).
+  Crew Regular 1 Speaks Up to Supper Regular 2 at 7 in with "You Don't Have To": 6+1 against Carry 4+.
+    Pull through on 4; no Reason (2).
+    Injury die 6: Supper Regular 2 goes to the Window.
+
+Result after round 6: Crew has Saturday.
+  Crew: 6 on the street, 0 at the Window, 0 went home.
+  Library: 0 on the street, 1 at the Window, 5 went home.
+  Supper: 0 on the street, 3 at the Window, 3 went home.
