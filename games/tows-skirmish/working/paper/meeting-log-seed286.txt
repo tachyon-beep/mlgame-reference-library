@@ -1,0 +1,141 @@
+Setup: each Lead plus D3+5 others. A starter Circle has only five others, so all five come.
+  Crew Lead at (24,29)
+  Crew Second at (42,33)
+  Crew Regular 1 at (36,33)
+  Crew Regular 2 at (14,37)
+  Crew Regular 3 at (10,31)
+  Crew Tagalong at (14,43)
+  Library Lead at (20,22)
+  Library Second at (3,18)
+  Library Regular 1 at (9,12)
+  Library Regular 2 at (7,24)
+  Library Regular 3 at (6,35)
+  Library Tagalong at (15,8)
+  Supper Lead at (28,21)
+  Supper Second at (43,26)
+  Supper Regular 1 at (20,6)
+  Supper Regular 2 at (39,11)
+  Supper Regular 3 at (29,9)
+  Supper Tagalong at (43,16)
+
+Round 1. Priority: Supper, Crew, Library.
+  Supper Lead steps closer to Library Lead (8 in).
+  Supper Lead Speaks Up to Library Lead at 8 in with "We Saved You a Seat": 6+1 against Carry 3+.
+    It lands. Library Lead is On the Spot.
+    Pull through on 6; no Reason (2).
+    Library Lead has Room 1 left.
+  Crew Lead steps closer to Supper Lead (8 in).
+  Crew Lead Speaks Up to Supper Lead at 8 in with "You Don't Have To": 4+1 against Carry 4+.
+    It lands. Supper Lead is On the Spot.
+    And Another Thing: 3 hits (supply die 6).
+    Pull through on 6; no Reason (5).
+    Supper Lead has Room 1 left.
+    Pull through on 4; no Reason (2).
+    Injury die 6: Supper Lead goes to the Window.
+  Library Lead Collects themselves.
+  Library Lead Speaks Up to Crew Lead at 8 in with "We Saved You a Seat": 1+0 against Carry 3+.
+    It doesn't land.
+  Supper: Calling It a Night test 5+1 against 6. They stay.
+
+Round 2. Priority: Supper, Crew, Library.
+  Crew Lead steps closer to Library Lead (8 in).
+  Crew Lead Speaks Up to Library Lead at 8 in with "You Don't Have To": 6+1 against Carry 4+.
+    It lands. Library Lead is On the Spot.
+    And Another Thing: 2 hits (supply die 5).
+    Pull through on 5. A Reason on 6: "I've got work in the morning."
+    Pull through on 6; no Reason (3).
+    Injury die 2: a Small Yes. Library Lead Backbone now 2.
+  Library Lead Collects themselves.
+  Library Lead Speaks Up to Crew Lead at 8 in with "We Saved You a Seat": 5+1 against Carry 3+.
+    It lands. Crew Lead is On the Spot.
+    And Another Thing: 2 hits (supply die 5).
+    Pull through on 4; no Reason (5).
+    Crew Lead has Room 1 left.
+    Pull through on 5; no Reason (5).
+    Injury die 4: Crew Lead is Talked Around.
+  Crew: Calling It a Night test 6+1 against 6. They have had enough; people start going home.
+  Supper: Calling It a Night test 6+1 against 6. They have had enough; people start going home.
+  Crew Lead drifts to the Window ([6]).
+
+Round 3. Priority: Supper, Crew, Library.
+  Supper Second Calls It a Night (Nerve 5 against 6+) and goes home.
+  Supper Tagalong Calls It a Night (Nerve 6 against 7+) and goes home.
+  Crew Second Calls It a Night (Nerve 4 against 6+) and goes home.
+  Crew Tagalong Calls It a Night (Nerve 6 against 8+) and goes home.
+  Library Lead steps closer to Crew Regular 3 (9 in).
+  Library Lead Speaks Up to Crew Regular 3 at 9 in with "We Saved You a Seat": 2+0 against Carry 3+.
+    Library Second heard that (Sense 6 against 6+) and looks up.
+    Library Regular 2 heard that (Sense 7 against 7+) and looks up.
+    It doesn't land.
+  Library Second steps closer to Crew Regular 3 (7 in).
+  Library Second Speaks Up to Crew Regular 3 at 7 in with "We Saved You a Seat": 1+1 against Carry 3+.
+    Crew Regular 3 heard that (Sense 9 against 7+) and looks up.
+    Library Regular 3 heard that (Sense 9 against 7+) and looks up.
+    It doesn't land.
+  Crew Regular 3 Catches Library Regular 3's Eye.
+  Crew Regular 3 Speaks Up to Library Regular 3 at 1 in with "You Don't Have To": 4+2 against Carry 4+.
+    Crew Regular 2 heard that (Sense 9 against 7+) and looks up.
+    It lands. Library Regular 3 is On the Spot.
+    And Another Thing: 3 hits (supply die 6).
+    Pull through on 6; no Reason (3).
+    Injury die 1: a Small Yes. Library Regular 3 Backbone now 2.
+    Pull 3 against Backbone 2: needs 3+, rolls 1. It doesn't take.
+    Pull through on 5. A Reason on 6: "I've got work in the morning."
+  Library Regular 2 steps closer to Crew Regular 3 (7 in).
+  Library Regular 2 Speaks Up to Crew Regular 3 at 7 in with "We Saved You a Seat": 6+1 against Carry 4+.
+    It lands. Crew Regular 3 is On the Spot.
+    And Another Thing: 2 hits (supply die 5).
+    Pull 3 against Backbone 3: needs 4+, rolls 1. It doesn't take.
+    Pull through on 6; no Reason (5).
+    Injury die 2: a Small Yes. Crew Regular 3 Backbone now 2.
+  Crew Regular 2 Catches Library Regular 3's Eye.
+  Crew Regular 2 Speaks Up to Library Regular 3 at 7 in with "You Don't Have To": 5+2 against Carry 4+.
+    Pull 3 against Backbone 2: needs 3+, rolls 2. It doesn't take.
+  Library Regular 3 Collects themselves.
+  Library Regular 3 Speaks Up to Crew Regular 3 at 1 in with "We Saved You a Seat": 6+1 against Carry 4+.
+    And Another Thing: 2 hits (supply die 4).
+    Pull through on 3; no Reason (4).
+    Injury die 6: Crew Regular 3 goes to the Window.
+
+Round 4. Priority: Library, Crew, Supper.
+  Supper Regular 1 Calls It a Night (Nerve 2 against 6+) and goes home.
+  Supper Regular 2 Calls It a Night (Nerve 5 against 6+) and goes home.
+  Library Lead steps closer to Crew Regular 2 (8 in).
+  Library Lead Speaks Up to Crew Regular 2 at 8 in with "We Saved You a Seat": 1+1 against Carry 3+.
+    It doesn't land.
+  Crew Regular 2 Catches Library Regular 3's Eye.
+  Crew Regular 2 Speaks Up to Library Regular 3 at 7 in with "You Don't Have To": 4+2 against Carry 4+.
+    It lands. Library Regular 3 is On the Spot.
+    And Another Thing: 2 hits (supply die 4).
+    Pull through on 5. A Reason on 6: "I've got work in the morning."
+    Pull 3 against Backbone 2: needs 3+, rolls 2. It doesn't take.
+  Library Second steps closer to Crew Regular 2 (9 in).
+  Library Second Speaks Up to Crew Regular 2 at 9 in with "We Saved You a Seat": 1+0 against Carry 3+.
+    It doesn't land.
+  Library Regular 2 steps closer to Crew Regular 2 (9 in).
+  Library Regular 2 Speaks Up to Crew Regular 2 at 9 in with "We Saved You a Seat": 6+0 against Carry 4+.
+    It lands. Crew Regular 2 is On the Spot.
+    Pull 3 against Backbone 3: needs 4+, rolls 2. It doesn't take.
+  Library Regular 3 Collects themselves.
+  Library Regular 3 Speaks Up to Crew Regular 2 at 7 in with "We Saved You a Seat": 3+1 against Carry 4+.
+    And Another Thing: 2 hits (supply die 4).
+    Pull through on 4; no Reason (2).
+    Injury die 5: Crew Regular 2 is Talked Around.
+    Pull 3 against Backbone 3: needs 4+, rolls 3. It doesn't take.
+  Crew Regular 2 is still nodding ([5]).
+
+Round 5. Priority: Crew, Supper, Library.
+  Crew Regular 2 Calls It a Night (Nerve 6 against 7+) and goes home.
+  Supper Regular 3 Calls It a Night (Nerve 5 against 6+) and goes home.
+  Library Lead steps closer to Crew Regular 1 (16 in).
+  Library Lead Speaks Up to Crew Regular 1 at 16 in with "We Saved You a Seat": 6+0 against Carry 3+.
+    It lands. Crew Regular 1 is On the Spot.
+    Pull through on 6; no Reason (1).
+    Injury die 5: Crew Regular 1 is Talked Around.
+    Crew Regular 1 was spoken to, and is in it now.
+  Crew Regular 1 drifts to the Window ([6]).
+
+Result after round 5: Library has Saturday.
+  Crew: 0 on the street, 3 at the Window, 3 went home.
+  Library: 6 on the street, 0 at the Window, 0 went home.
+  Supper: 0 on the street, 1 at the Window, 5 went home.

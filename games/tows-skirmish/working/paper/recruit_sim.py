@@ -131,7 +131,7 @@ class Contest(M.Game):
             order = [first, 1 - first]
             g.say(f"\nRound {g.round}. Priority: {NAMES[order[0]]}.")
             for u in g.units:
-                u.ready = u.on() and u.side is not None and not u.panic
+                u.ready = u.on() and u.side is not None
             for i in order:
                 if g.failed[i]:
                     safe = set()
@@ -172,6 +172,8 @@ class Contest(M.Game):
                 else:
                     g.say(f"  {u.name} drifts to the Window ({dice}).")
                     g.remove(u, "window")
+                    if u.side is not None:
+                        g.nearby(u)
             for u in g.units:
                 if u.on() and u.panic and u.side is not None:
                     bonus = sum(1 for o in g.side(u.side) if o is not u and M.dist(o, u) <= 3 and o.state != "incap" and not o.panic)

@@ -17,9 +17,9 @@ import random
 import sys
 
 # M, Close, Carry, Pull, Backbone, Room, Footing, Say, Clout, Nerve, Will, Sense
-AF1 = dict(name="You Don't Have To", short=8, long=24, ms=1, ml=0, S=3, supply=5)
-AF2 = dict(name="We Saved You a Seat", short=8, long=24, ms=1, ml=0, S=3, supply=4)
-SIDE = dict(name="Got a Second?", short=6, long=12, ms=2, ml=0, S=3, supply=4)
+AF1 = dict(name="You Don't Have To", short=8, long=24, ms=1, ml=0, S=3, supply=5, burst=True, auto=False)
+AF2 = dict(name="We Saved You a Seat", short=8, long=24, ms=1, ml=0, S=3, supply=4, burst=True, auto=False)
+SIDE = dict(name="Got a Second?", short=6, long=12, ms=2, ml=0, S=3, supply=4, burst=False, auto=True)
 
 SHEET1 = [  # Sample Faction 1, list A
     ("Lead", (5, 3, 4, 3, 3, 2, 4, 2, 4, 6, 5, 6), [AF1, SIDE], 6),
@@ -147,11 +147,16 @@ class Game:
             if roll + bonus < f.Cl:
                 f.panic, f.ready = True, False
                 g.say(f"    {f.name} saw it: Nerve {roll}+{bonus} against {f.Cl}+. Rattled, and heads for somewhere private.")
-                near = min(g.enemies(f), key=lambda e: dist(e, f), default=None)
-                if near and f.state == "up" and not f.engaged:  # m.panic_move
-                    d, run = max(dist(f, near), 0.01), g.d2()
-                    f.pos = (min(47, max(1, f.pos[0] + (f.pos[0] - near.pos[0]) * run / d)),
-                             min(47, max(1, f.pos[1] + (f.pos[1] - near.pos[1]) * run / d)))
+                g.panic_move(f)
+
+    def panic_move(g, f):  # m.panic_move; escape from contact is not modelled
+        near = min(g.enemies(f), key=lambda e: dist(e, f), default=None)
+        if not near or f.engaged or f.state == "incap":
+            return
+        d, run = max(dist(f, near), 0.01), (g.d2() if f.state == "up" else f.M / 2)
+        f.pos = (min(47, max(1, f.pos[0] + (f.pos[0] - near.pos[0]) * run / d)),
+                 min(47, max(1, f.pos[1] + (f.pos[1] - near.pos[1]) * run / d)))
+        g.say(f"  {f.name}, Rattled, keeps away from {near.name}.")
 
     def injury(g, u, by):
         x = g.d6()
@@ -236,13 +241,28 @@ class Game:
                 it["out"] = True
                 g.say(f"    Wears Thin: supply check {chk} against {it['supply']}+. They've heard that one.")
         g.alert(a)
+        hits = 1
+        if it["burst"]:  # m.shot_variable_hits: And Another Thing
+            hits = 1 if sup <= 3 else 2 if sup <= 5 else 3
         if h == 1 or h + mod < a.BS:
             g.say("    It doesn't land.")
+            other = t.engaged if t.engaged and t.engaged.on() and t.engaged is not a else None
+            if other:  # m.shot_stray: the person they were talking to hears it instead
+                for _ in range(hits):
+                    s = g.d6()
+                    if s <= 3 and other.on():
+                        g.say(f"    {other.name} was standing right there and takes it instead (stray {s}).")
+                        g.resolve_hit(a, other, it["S"])
+                        g.wake(other)
             return True
         if t.state == "up" and not t.engaged:
             t.state = "pinned"
             g.say(f"    It lands. {t.name} is On the Spot.")
-        g.resolve_hit(a, t, it["S"])
+        if hits > 1:
+            g.say(f"    And Another Thing: {hits} hits (supply die {sup}).")
+        for _ in range(hits):
+            if t.on():
+                g.resolve_hit(a, t, it["S"])
         g.wake(t)
         return True
 
@@ -298,6 +318,7 @@ class Game:
         if u.state == "incap":
             return
         if u.panic:
+            g.panic_move(u)
             return
         pol = g.pol[u.side]
         provoked = g.shots > 0 or any(x.state != "up" or x.W < (2 if x.role in ("Lead", "Second") else 1) for x in g.units if x.on()) or any(not x.on() for x in g.units)
@@ -353,6 +374,10 @@ class Game:
         best = max((i["long"] for i in u.items if not i["out"]), default=0)
         if best == 0:
             it = u.items[0]
+            if it["auto"]:  # m.automatic_reload
+                it["out"] = False
+                g.say(f"  {u.name} Rephrases, and has it again.")
+                return
             chk = g.d6()
             it["out"] = chk < it["supply"]
             g.say(f"  {u.name} Rephrases ({chk} against {it['supply']}+): {'still nothing new to say' if it['out'] else 'has it again'}.")
@@ -381,7 +406,7 @@ class Game:
             order = [i for _, i in sorted(rolls, reverse=True)]
             g.say(f"\nRound {g.round}. Priority: " + ", ".join(CIRCLES[i][0] for i in order) + ".")
             for u in g.units:
-                u.ready = u.on() and u.aware and not u.panic
+                u.ready = u.on() and u.aware
             for i in order:  # m.flight_checks, m.flight_command
                 if not g.failed[i]:
                     continue
@@ -426,6 +451,7 @@ class Game:
                     if u.T <= 0:
                         g.say(f"  {u.name} Thinks Better of It{tag} ({dice}) but has no Backbone left: the Window.")
                         g.remove(u, "window")
+                        g.nearby(u)
                     else:
                         u.state = "pinned"
                         g.say(f"  {u.name} Thinks Better of It{tag} ({dice}). Backbone {u.T}.")
@@ -434,6 +460,7 @@ class Game:
                 else:
                     g.say(f"  {u.name} drifts to the Window{tag} ({dice}).")
                     g.remove(u, "window")
+                    g.nearby(u)
             for u in g.units:  # m.panic_rally
                 if u.on() and u.panic:
                     bonus = sum(1 for o in g.side(u.side) if o is not u and dist(o, u) <= 3 and o.state != "incap" and not o.panic)
