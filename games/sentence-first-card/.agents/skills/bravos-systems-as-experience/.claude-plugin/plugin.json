@@ -1,0 +1,16 @@
+{
+  "name": "bravos-systems-as-experience",
+  "version": "2.0.0",
+  "description": "Use when gameplay depends on interacting mechanics, player experimentation, optimization, emergent stories or a modding ecosystem.",
+  "author": {
+    "name": "tachyon-beep",
+    "url": "https://github.com/tachyon-beep"
+  },
+  "repository": "https://github.com/tachyon-beep/skillpacks",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "bravos",
+    "systems",
+    "experience"
+  ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#572438">
+  <meta name="referrer" content="no-referrer">
+  <title>Sentence First · A game for two</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to play</a>
+  <header class="mast">
+    <div class="bar">
+      <a class="imprint" href="/" aria-label="Sentence First home">Sentence First</a>
+      <span class="edition">Alice 0001</span>
+      <nav aria-label="Table resources">
+        <a id="rule-link" href="/reference.html" target="_blank" rel="noopener">Table reference</a>
+        <button id="sign-out" type="button" class="text-button" hidden>Sign out</button>
+        <button id="leave" type="button" class="text-button" hidden>Leave table</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="candidate-edition" class="eyebrow" hidden></p>
+    <div role="status" id="message" aria-live="polite"></div>
+    <div class="sr-only" aria-live="polite" id="table-announcement"></div>
+    <section id="lobby" class="frontispiece" aria-labelledby="lobby-title">
+      <div class="opening">
+        <div class="eyebrow">A two-player card game</div>
+        <h1 id="lobby-title">Sentence First</h1>
+        <p class="epigraph">“The sentence is written out. The space for the verdict is perfectly clean.”</p>
+        <p class="premise">Alice chooses which Door to enter. Wonderland chooses which demand to press. Who will have the last word?</p>
+        <div id="auth" class="lobby-forms" hidden>
+          <div class="mode-switch" aria-label="Account access">
+            <button id="show-login" type="button" aria-pressed="true">Sign in</button>
+            <button id="show-register" type="button" aria-pressed="false">Create an account</button>
+          </div>
+          <form id="auth-form">
+            <label for="username">Playtest username</label>
+            <input required id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="auth-hint">
+            <label for="password">Password</label>
+            <input required id="password" name="password" type="password" autocomplete="current-password">
+            <button type="submit" id="auth-submit" class="primary">Sign in</button>
+          </form>
+          <p id="auth-hint" class="form-note">Use your playtest account to create a private table or return to your seat.</p>
+        </div>
+        <div class="lobby-forms" id="room-forms" hidden>
+          <div id="saved-seats"></div>
+          <div class="mode-switch" aria-label="Room options">
+            <button id="show-create" type="button" aria-pressed="true">Create a table</button>
+            <button id="show-join" type="button" aria-pressed="false">Join a table</button>
+          </div>
+          <p id="study-note" class="form-note">This table records both seats’ choices, timing and results. During play, your opponent sees public information. After the game, both players can download the full record, including hidden cards, decisions and optional notes by seat.</p>
+          <form id="create-form">
+            <fieldset id="seat-picker"><legend>Your seat</legend>
+              <label class="seat-option"><input type="radio" name="seat" value="alice" checked> Alice</label>
+              <label class="seat-option"><input type="radio" name="seat" value="wonderland"> Wonderland</label>
+            </fieldset>
+            <label class="placement-option" hidden><input type="checkbox" name="open_placement"> Open placement · all Personages enter face up.</label>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
+            <button type="submit" class="primary">Create private table</button>
+          </form>
+          <form id="join-form" hidden>
+            <label for="room-input">Invitation link or token</label>
+            <input type="text" id="room-input" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <label class="placement-option" hidden><input type="checkbox" name="open_placement"> I agree to open placement · all Personages enter face up.</label>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="study-note"> I agree to record this game.</label>
+            <button type="submit" class="primary">Join table</button>
+          </form>
+        </div>
+      </div>
+      <figure class="plate">
+        <img id="cover-art" src="/assets/cover-alice-and-the-cards.png" width="1011" height="1342" alt="A shower of playing cards flies at Alice as she raises her hands.">
+        <figcaption>John Tenniel · <cite>Alice’s Adventures in Wonderland</cite></figcaption>
+      </figure>
+    </section>
+    <section id="table" hidden aria-label="Private game table">
+      <div class="table-heading">
+        <div><p class="eyebrow" id="room-line"></p><h1 id="phase-title">Your table</h1></div>
+        <div id="seat-identity"></div>
+      </div>
+      <div class="table-jumps" aria-label="Table shortcuts"><a href="#decision" data-jump="decision">Your choice</a><a href="#notebook-page" data-jump="hand">Your hand</a><a href="#notebook-page" data-jump="room">Room and exports</a></div>
+      <div id="ticker" class="ticker" aria-label="Score and resources"></div>
+      <section id="invitation" class="invitation" hidden aria-labelledby="invite-title">
+        <h2 id="invite-title">Invite the other player</h2>
+        <div class="invite-controls"><label for="invite-url">Invitation link</label><input id="invite-url" type="text" readonly><button id="copy-invite" type="button">Copy link</button></div>
+      </section>
+      <div class="table-layout">
+        <div class="play-column">
+          <section id="decision" class="decision" aria-labelledby="decision-title" tabindex="-1"><h2 id="decision-title">Waiting for the table</h2></section>
+          <section id="board" class="board" aria-labelledby="board-title"></section>
+        </div>
+        <aside class="notebook" aria-label="Your notebook">
+          <div class="view-tabs" role="group" aria-label="Notebook pages">
+            <button type="button" data-tab="hand" aria-pressed="true">Your hand</button>
+            <button type="button" data-tab="record" aria-pressed="false">Record</button>
+            <button type="button" data-tab="room" aria-pressed="false">Room</button>
+          </div>
+          <div id="notebook-page" class="notebook-page"></div>
+        </aside>
+      </div>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to join a private table and send your choices.</p></noscript>
+  </main>
+  <footer><span>Machine Learning – Game Reference Library</span><span>Sentence First · Two-player playtest</span></footer>
+</body>
+</html>

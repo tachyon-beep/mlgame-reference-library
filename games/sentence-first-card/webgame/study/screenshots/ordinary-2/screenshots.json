@@ -1,0 +1,43 @@
+{
+  "match": "6DybKH_Kp-el",
+  "alice": "0001.20261130T1200Z",
+  "docket": "0001.20261128T1215Z",
+  "engine": "sentence-first-table.0001.20261130T1007Z",
+  "stock_sha256": "449cf95276a07644446733c3464ce8f78f1defb87a927874c4d8f76c41bd24c6",
+  "winner": "wonderland",
+  "scores": {
+    "alice": 3,
+    "wonderland": 10
+  },
+  "seed": 41551838302529220,
+  "archive_sha256": "ccfbde63b886e54675cc78be7f6483062b8ecda5a0811ee59a64d34cbf1e5ef5",
+  "source": "Reconstructed from the verified analysis export in two isolated browser seats.",
+  "frames": [
+    {
+      "file": "r028-alice-decision.png",
+      "revision": 28,
+      "seat": "alice",
+      "panel": "decision",
+      "sha256": "f2f2f46dc974c4868a81a85f50dc89afc1c993e1e12d8f983411d18d59602d0c",
+      "phase": "commit",
+      "chapter": 1,
+      "scores": {
+        "alice": 0,
+        "wonderland": 0
+      }
+    },
+    {
+      "file": "r213-alice-decision.png",
+      "revision": 213,
+      "seat": "alice",
+      "panel": "decision",
+      "sha256": "c4da6c3f87930d6d270ed3b9ed5970c242c72730cf103fb4ca751d30743c9276",
+      "phase": "ended",
+      "chapter": 5,
+      "scores": {
+        "alice": 3,
+        "wonderland": 10
+      }
+    }
+  ]
+}

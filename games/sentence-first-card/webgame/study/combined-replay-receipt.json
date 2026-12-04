@@ -1,0 +1,124 @@
+{
+  "purpose": "Directed integration fixtures. Seeds were selected for early availability of both experimental cards and D09, not sampled for balance.",
+  "editions": {
+    "alice": "0001.20261130T0820Z",
+    "docket": "0001.20261128T1215Z"
+  },
+  "engine": "sentence-first-table.0001.20261130T0820Z",
+  "fixtures_sha256": "fe2d4f0e13149bf74b07e24d5398394aa43b0c6ac30b03aeca618513fcadaf7e",
+  "counts": {
+    "discounted_retort": 4,
+    "negate_announced": 2,
+    "negate_cancelled": 1,
+    "negate_resolved": 1,
+    "sentence_place_reward": 2
+  },
+  "games": [
+    {
+      "seed": 708,
+      "commands": 104,
+      "revisions": 105,
+      "events": 191,
+      "scores": {
+        "alice": 1,
+        "wonderland": 11
+      },
+      "winner": "wonderland",
+      "stock_sha256": "7ed2599ce8ef2b908a10837a74c9455c64174ff7c5111dbc0478f12276ea9b6e",
+      "final_state_sha256": "27ea92875fdfebbd36efd8a52fc6e65c5f23808881e58e77a991fe77ff31bf37",
+      "control_replay": "rejected at edition check",
+      "witnesses": [
+        {
+          "chapter": 1,
+          "revision": 39,
+          "kind": "negate_announced",
+          "origin": "sleeve",
+          "voice_price": 0
+        },
+        {
+          "chapter": 1,
+          "revision": 41,
+          "kind": "negate_resolved",
+          "lead": "Polite Alice"
+        },
+        {
+          "chapter": 1,
+          "revision": 44,
+          "kind": "discounted_retort",
+          "name": "“Begin at the Beginning”",
+          "wearer": "Polite Alice",
+          "paid": 2
+        },
+        {
+          "chapter": 2,
+          "revision": 74,
+          "kind": "sentence_place_reward",
+          "door": "D09",
+          "name": "Duchess’s Kitchen",
+          "destination": "D21"
+        }
+      ]
+    },
+    {
+      "seed": 967,
+      "commands": 127,
+      "revisions": 128,
+      "events": 240,
+      "scores": {
+        "alice": 1,
+        "wonderland": 10
+      },
+      "winner": "wonderland",
+      "stock_sha256": "7ed2599ce8ef2b908a10837a74c9455c64174ff7c5111dbc0478f12276ea9b6e",
+      "final_state_sha256": "7e6e26ab9c94e40dbaf602039444421443b6972ec4bf5efa9dcf79fd9813deed",
+      "control_replay": "rejected at edition check",
+      "witnesses": [
+        {
+          "chapter": 1,
+          "revision": 39,
+          "kind": "negate_announced",
+          "origin": "sleeve",
+          "voice_price": 0
+        },
+        {
+          "chapter": 1,
+          "revision": 40,
+          "kind": "negate_cancelled",
+          "retort": "“Stuff and Nonsense!”"
+        },
+        {
+          "chapter": 1,
+          "revision": 40,
+          "kind": "discounted_retort",
+          "name": "“Stuff and Nonsense!”",
+          "wearer": "Polite Alice",
+          "paid": 1
+        },
+        {
+          "chapter": 2,
+          "revision": 65,
+          "kind": "discounted_retort",
+          "name": "“Begin at the Beginning”",
+          "wearer": "Polite Alice",
+          "paid": 2
+        },
+        {
+          "chapter": 2,
+          "revision": 68,
+          "kind": "sentence_place_reward",
+          "door": "D09",
+          "name": "Duchess’s Kitchen",
+          "destination": "D06"
+        },
+        {
+          "chapter": 3,
+          "revision": 96,
+          "kind": "discounted_retort",
+          "name": "“Curiouser and Curiouser!”",
+          "wearer": "Polite Alice",
+          "paid": 1
+        }
+      ]
+    }
+  ]
+}

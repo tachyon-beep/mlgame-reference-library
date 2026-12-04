@@ -1,0 +1,34 @@
+{
+  "1": [
+    {"was": "Playtest edition 5 · 30 November 2026", "now": "Playtest revision · Alice {alice}", "font": "/EditionSerif", "x": 198}
+  ],
+  "9": [
+    {"was":"Before any of her Wandering turns (including a pass), before choosing her visitors, or when", "now":"Before her Wandering turn (even a pass), before committing or declining, or when"},
+    {"was":"Wonderland reads the encounter question. Alice may answer in her own words. She declares her", "now":"Wonderland reads the entry. Alice may answer, point, or read silently. She declares her"}
+  ],
+  "10": [
+    {"was":"to give one positive match. Use one unused carried item if the pocket is free. A Retort offering a", "now":"to give one positive match. Alice may use one eligible unused carried item in a free pocket."},
+    {"was":"capability or counting a requirement as met reserves the pocket. Cancellation leaves it free.", "now":"A capability or “counts as met” Retort reserves the pocket. Cancellation leaves it free."}
+  ],
+  "12": [
+    {"was":"Wonderland has no Objection here.", "now":"Wonderland has no Objection here. No Retort in this set matches a Peek."}
+  ],
+  "15": [
+    {"was":"contributions and the check, so neither permits a concession.", "now":"contributions and the check. Neither allows a concession. No piece in this set causes Overruled."}
+  ],
+  "65": [
+    {"was":"play a daytime Notion, Set Out or Call On. See the player book’s action tables for prices. Invent a Rule costs", "now":"play a daytime Notion, Set Out or Call On. See pp. 8–9 for prices. Invent a Rule costs"},
+    {"was":"Pay the lead’s reserved point. A matching second may spend 1 Composure. Use one", "now":"Pay the lead’s reserved point. A matching second may spend 1 Composure."},
+    {"was":"pocket for a carried item or a Retort that reserves it. One unflustered contributor may become Flustered for", "now":"A capability or “counts as met” Retort reserves the pocket. If free, it may hold one eligible unused item."},
+    {"was":"+1 to her capability. Lock in contributions and mark a committed item used. Resolve payment Pet Peeves.", "now":"One unflustered contributor may take Flustered for +1. Lock choices and mark any committed item used."},
+    {"was":"If Overruled still applies, end the attempt with all costs paid and go to ”Whenever an attempt ends”.", "now":"Resolve payment Pet Peeves. If still Overruled, keep costs paid and go to “Whenever an attempt ends”."}
+  ],
+  "66": [
+    {"was":"PLAYTEST EDITION 5  /  RETURN AFTER THE GAME", "now":"ALICE {alice}  /  USE WITH THE PRIZE-GIVING LEDGER", "font":"/EditionSerif"},
+    {"was":"Four Doors v1 (separate sheet)", "now":"Open placement (p. 16)"}
+  ],
+  "67": [
+    {"was":"SENTENCE FIRST  /  PLAYTEST EDITION 5", "now":"SENTENCE FIRST  /  ALICE {alice}", "font":"/EditionSerif"},
+    {"was":"pages 65-66 whole. Cut pages 68-94 along the shared lines.", "now":"pp. 65–66 whole. Cut pp. 68–94. Use the pack’s Prize-Giving ledger with p. 66."}
+  ]
+}

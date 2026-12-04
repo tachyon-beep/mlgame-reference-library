@@ -1,0 +1,65 @@
+.guide main {font-size:15.5px;line-height:1.43}
+.guide h3 {font-size:2.35em}
+.guide h4 {font-size:1.36em;margin:.85em 0 .32em}
+.guide p {margin-bottom:.65em}
+.guide .welcome {float:right;width:25%;margin:.25em 0 .8em 1.2em}
+.guide .garden {float:right;width:11%;margin:.4em 0 .6em 1em}
+.guide .paper-id,.guide .guide-index {font:var(--text-table);margin:.5em 0}
+.guide .guide-index {border-bottom:1px solid var(--rule-rose);padding:.3em 0}
+.guide .case {font-family:var(--font-sans);background:var(--table-head);padding:.35em .7em;color:var(--claret-table-label)}
+.sheet {width:210mm;height:296.5mm;position:relative;break-after:page;color:#201c1e;font-family:var(--font-sans)}
+.sheet:last-child {break-after:auto}
+.sheet .grid {position:absolute;left:30pt;top:48pt;width:535.5pt;height:748pt;
+ display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.sheet.big .grid {left:20.25pt;top:27.75pt;width:555pt;height:787.5pt;
+ grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.sheet header,.sheet footer {position:absolute;left:30pt;right:30pt;font:600 6.6pt var(--font-sans);letter-spacing:.02em}
+.sheet header {top:32pt}
+.sheet footer {display:flex;bottom:auto;top:799pt;text-transform:none;font-weight:400;font-size:5.9pt}
+.sheet.big header,.sheet.big footer {left:20.25pt;right:20.25pt}
+.sheet.big header {top:12pt}
+.sheet.big footer {top:818pt}
+.face {border:.45pt solid #998e91;min-height:0;min-width:0;padding:8pt;position:relative}
+.face article {font:normal 9.25pt/1.29 var(--font-sans);display:flow-root}
+.big .face article {font-size:8.15pt}
+.face .kind {font:700 .78em/1.15 var(--font-sans);color:#762e45;letter-spacing:.045em;margin-bottom:.45em}
+.face h4,.face h5 {font:bold 1.45em/1.04 var(--font-serif);color:#20171a;margin:0 0 .6em;border-bottom:.5pt solid #a3999b;padding-bottom:.37em}
+.face h6,.face .subhead {color:var(--claret);line-height:1.08;font-weight:700;margin:.52em 0 .14em}
+.face p {margin:0 0 .52em}
+.face em {color:#79364c;font-family:var(--font-serif)}
+.face table {font:inherit;width:100%;border-collapse:collapse;margin:.3em 0 .48em}
+.face th,.face td {padding:.22em .26em;border-bottom:.4pt solid #d3cbce;line-height:1.05;vertical-align:top}
+.face th {font-weight:700;color:#3d2830;background:#f3edf0}
+.face tr:has(strong) {background:#eeebec}
+.track b {font-weight:600}
+.track .number {display:inline-block;padding:.02em .29em;border:.4pt solid #93878a;text-align:center}
+.check::before {content:"";display:inline-block;width:.77em;height:.77em;border:.6pt solid #76696d;margin-right:.35em}
+.write {display:block;padding-bottom:.45em;border-bottom:.45pt solid #aa9ea2}
+.record main {font:11.5px/1.26 var(--font-sans)}
+.record h3 {font-size:3.1em;margin:.28em 0}
+.record ul {display:flex;align-items:center;gap:2em;padding:0;list-style:none}
+.record li {white-space:nowrap}
+.record .field {display:block;min-height:15px;border-bottom:.5pt solid #baadb2}
+.record .checkfield {display:inline-block;width:10px;height:10px;border:.5pt solid #806e77;vertical-align:middle;margin-right:5px}
+.record .other {display:inline-block;width:85px;margin-left:6px}
+.record table {margin:.48em 0;font-size:1em}
+.record td,.record th {padding:.12em .35em}
+.record .prompt {display:inline-block;vertical-align:top;width:100%}
+.record .prompt strong {font:700 1.38em var(--font-serif);color:var(--claret)}
+.record .prompt p {margin:.12em 0}
+.record .answer {min-height:31px;margin-bottom:6px}
+.record .prompt.half {width:49%;padding-right:1em}
+/* The quick reference is read in the middle of a turn, with the step names serving as lookup labels. */
+.p65 {padding:12mm 15mm 15mm}
+.p65 main,.p65.compact main {font:14px/1.25 var(--font-sans)}
+.p65 h3 {font-size:2.25em;margin:0 0 .45em}
+.p65 p,.p65.compact p {margin-bottom:.38em}
+.p65 ol {margin:.35em 0;padding-left:1.6em}
+.p65 li,.p65.compact li {margin:.23em 0}
+.p65 li p,.p65.compact li p {margin:0}
+.p65 h5 {margin:.55em 0 .3em}
+#leaf-i h3 {font-size:3.9em;letter-spacing:-.025em}
+.record .prompt p:not(:first-child) strong {font:700 1em var(--font-sans);color:inherit}
+.record .answer {min-height:47px}
+.record td .field {min-height:19px}
+.record .checkfield {min-height:0}
