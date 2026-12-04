@@ -25,6 +25,13 @@ For the revised printed cards and manual, select `SENTENCE_FIRST_EDITION=0001.20
 
 For the **Beat** edition, set `SENTENCE_FIRST_EDITION=0001.20261130T2250Z` when running the server or replay tool. It uses port 8768 and a separate cookie and database. The visit counter is called a Beat throughout play. In SQL and exported event data, `minute` continues to record its ordinal, from 1 to 6, so earlier analyses work across editions.
 
+For the revised manuscript and corrected D26/D27 hearts, start the December 2 edition on [port 8769](http://127.0.0.1:8769). It opens its own SQLite file and uses its own session cookie. Existing tables and invitations resume on the address and stock where they were created. Select the same edition for the replay tool.
+
+```sh
+SENTENCE_FIRST_EDITION=0001.20261202T1153Z python3 -m webgame.server
+SENTENCE_FIRST_EDITION=0001.20261202T1153Z python3 -m webgame.replay match-analysis.zip
+```
+
 1. Register separate pseudonymous accounts. One player creates a table, picks a seat and shares the invitation. The other signs in and accepts it. Both explicitly agree to the play record, including its release to both seats after the game.
 2. Use **Your choice** to play. Select **Inspect** beside a Door to read its current row, occupants and marks without spending a Turn or committing to the Door. Escape or **Return to choice** takes you back. The current row labels each route Open or Closed and shows whether its heart is active. Face-up local Personages give Pet Peeve hints beside relevant choices. Open the Try record to follow a payment, tantrum and row reread in order. The first two Hall Doors stay visible above the remaining queue. Hidden hands, unknown pieces and unconfirmed simultaneous selections have separate seat views.
 3. Either player can leave the page or sign out. Sign back in and select the table to resume the pending decision. **Wake Up Early** concedes the entire match to the opponent.

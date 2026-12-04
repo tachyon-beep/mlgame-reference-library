@@ -981,6 +981,9 @@ function doorCard(id, s, inspecting = false) {
     const active = romans.indexOf(row) >= romans.indexOf(d.heart_from);
     article.append(element("p",active ? "♥ Active on this row" : "♥ Inactive · active from row " + d.heart_from,
       active ? "heart-active" : "status-note"));
+    if (inspecting && d.pool === "ordinary" && !s.trial && !s.trial_entered) {
+      article.append(element("p", "A clean or muddled finish at any row lets Wonderland book a Trial at Prize-Giving.", "status-note"));
+    }
   }
   if (inspecting && d.rows) article.append(routeGrid(d,r,row || "I",stage));
   if (stage !== null && stage < 3 && d.rows?.[row]) {

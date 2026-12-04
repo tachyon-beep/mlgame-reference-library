@@ -148,8 +148,14 @@ class HTTPTable(unittest.TestCase):
         self.assertEqual(
             (public["alice"], public["manual"]), (server.EDITION, expected)
         )
-        self.assertEqual(public["visit_unit"], "Beat" if server.EDITION == server.BEATS else "Minute")
-        if server.EDITION == server.BEATS:
+        uses_beats = server.EDITION in (server.BEATS, server.HEARTS)
+        self.assertEqual(public["visit_unit"], "Beat" if uses_beats else "Minute")
+        for door in ("D26", "D27"):
+            self.assertEqual(
+                public["doors"][door]["heart_from"],
+                "III" if server.EDITION == server.HEARTS else None,
+            )
+        if uses_beats:
             self.assertIn("The Beat and payments stand.", public["cards"]["c08-7"]["text"])
             self.assertIn(b"Beat", self.request("GET", "/reference.html").read())
         for copy in ("c07-1", "c07-2"):
@@ -161,11 +167,14 @@ class HTTPTable(unittest.TestCase):
             self.assertIn("Never repeat the advance.", text)
             self.assertEqual(
                 public["cards"][copy]["page"] + public["guide_pages"],
-                81 if server.EDITION in (server.EDITORIAL, server.BEATS) else 74,
+                81 if uses_beats or server.EDITION == server.EDITORIAL else 74,
             )
-            self.assertTrue(
-                server.STOCK["cards"][copy]["text"].endswith("Alice chooses one offer.")
-            )
+            if server.EDITION == server.HEARTS:
+                self.assertEqual(text, server.STOCK["cards"][copy]["text"])
+            else:
+                self.assertTrue(
+                    server.STOCK["cards"][copy]["text"].endswith("Alice chooses one offer.")
+                )
         with ZipFile(
             server.ROOT / "releases" / f"Sentence-First-Playtest-Pack-{expected}.zip"
         ) as z:

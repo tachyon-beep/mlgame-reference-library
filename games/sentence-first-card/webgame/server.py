@@ -23,6 +23,7 @@ from .catalog import (
     EDITION,
     EDITORIAL,
     BEATS,
+    HEARTS,
     VISIT_UNIT,
     EXPERIMENTAL,
     EDITIONS,
@@ -41,6 +42,9 @@ if EDITION == EDITORIAL:
 elif EDITION == BEATS:
     SESSION_COOKIE = "sf_session_beats"
     DEFAULT_PORT = 8768
+elif EDITION == HEARTS:
+    SESSION_COOKIE = "sf_session_hearts"
+    DEFAULT_PORT = 8769
 CONTROL_DB = ROOT / "var" / "sentence-first.sqlite3"
 STATIC = Path(__file__).with_name("static")
 GALLERY = Path(__file__).parent / "study" / "screenshots"
@@ -130,7 +134,7 @@ def published_catalog():
             if effects.name_key(name) in effects.PEEVES
         },
         "manual": MANUAL_EDITION,
-        "guide_pages": 7 if EDITION in (EDITORIAL, BEATS) else 0,
+        "guide_pages": 7 if EDITION in (EDITORIAL, BEATS, HEARTS) else 0,
         "visit_unit": VISIT_UNIT,
     }
 

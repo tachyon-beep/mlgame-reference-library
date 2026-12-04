@@ -61,9 +61,9 @@ def active_panels(s, effect, targets=()):
     """Read only current rows of surviving Doors. Local effects need an affected target."""
     for source in s["board"]:
         spec = DOORS[source]
-        for rule in spec.get(
-            "panel_effects", PRINTED_PANELS.get(spec.get("panel"), ())
-        ):
+        # The revised manuscript typesets row ranges with an en dash.
+        panel = (spec.get("panel") or "").replace("–", "-")
+        for rule in spec.get("panel_effects", PRINTED_PANELS.get(panel, ())):
             if (
                 rule["effect"] == effect
                 and s["doors"][source]["row"] in rule["rows"]

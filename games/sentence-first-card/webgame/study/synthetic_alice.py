@@ -49,7 +49,7 @@ def pockets(view, door, ids):
     return tuple(
         (uid, tuple(gear_caps(p["name"], DOORS[door]["quarter"]).items()))
         for uid in ids
-        if (p := view["pieces"][uid]) and not p["used"] and not p.get("shushed")
+        if (p := view["pieces"].get(uid)) and not p["used"] and not p.get("shushed")
     )
 
 
