@@ -1,0 +1,102 @@
+/* Layout for the typeset card engine rules. Plain on purpose. */
+@page {
+  size: A4;
+  margin: 27mm 22mm 25mm 22mm;
+  @top-left { content: var(--head); font: 7.5pt "Liberation Sans", sans-serif; color: #333;
+              border-bottom: 0.4pt solid #000; padding-bottom: 2mm; vertical-align: bottom; margin-bottom: 6mm; width: 70%; }
+  @top-right { content: string(sect); font: 7.5pt "Liberation Sans", sans-serif; color: #333;
+               border-bottom: 0.4pt solid #000; padding-bottom: 2mm; vertical-align: bottom; margin-bottom: 6mm; width: 30%; }
+  @bottom-left { content: "CC BY 4.0"; font: 7.5pt "Liberation Sans", sans-serif; color: #333;
+                 border-top: 0.4pt solid #000; padding-top: 2mm; vertical-align: top; margin-top: 6mm; width: 50%; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Liberation Sans", sans-serif; color: #333;
+                  border-top: 0.4pt solid #000; padding-top: 2mm; vertical-align: top; margin-top: 6mm; width: 50%; }
+}
+@page cover {
+  margin: 30mm 25mm 25mm 25mm;
+  @top-left { content: none; border: 0; } @top-right { content: none; border: 0; }
+  @bottom-left { content: none; border: 0; } @bottom-right { content: none; border: 0; }
+}
+
+html { font: 9.5pt/1.42 "Liberation Serif", serif; color: #000; hyphens: none; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+code { font: 0.86em "Liberation Mono", monospace; }
+p { margin: 0 0 1.8mm 0; text-align: left; orphans: 2; widows: 2; }
+strong { font-weight: bold; }
+
+/* Title page */
+.cover { page: cover; page-break-after: always; font-family: "Liberation Sans", sans-serif; }
+.cover-top { display: flex; justify-content: space-between; font-size: 10pt;
+             border-bottom: 1.2pt solid #000; padding-bottom: 3mm; }
+.cover-kind { margin-top: 62mm; font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; }
+.cover h1 { font-size: 26pt; line-height: 1.15; font-weight: bold; margin: 4mm 0 5mm 0; bookmark-level: none; }
+.cover-sub { font-size: 12pt; border-top: 0.4pt solid #000; padding-top: 4mm; }
+table.control { margin-top: 48mm; width: 100%; border-collapse: collapse; font-size: 9pt;
+                border-top: 0.8pt solid #000; border-bottom: 0.8pt solid #000; }
+table.control th { text-align: left; font-weight: bold; width: 34mm; padding: 1.4mm 0; border-bottom: 0.2pt solid #777; vertical-align: top; }
+table.control td { padding: 1.4mm 0; border-bottom: 0.2pt solid #777; }
+table.control tr:last-child th, table.control tr:last-child td { border-bottom: 0; }
+.sha { font: 8pt "Liberation Mono", monospace; }
+.cover-foot { margin-top: 10mm; font-size: 8pt; line-height: 1.4; }
+.cover-foot a { text-decoration: none; }
+
+/* Headings */
+h2 { font: bold 13pt/1.25 "Liberation Sans", sans-serif; margin: 0 0 4mm 0; padding-top: 1mm;
+     page-break-after: avoid; string-set: sect attr(data-head);
+     bookmark-level: 1; bookmark-label: attr(data-head); }
+h2 .num { display: inline-block; min-width: 19mm; }
+.main h2 { margin-top: 9mm; }
+h2.app .num { min-width: 0; margin-right: 1.5mm; }
+.main h2:first-child, .main h2#sec-A, .index h2 { page-break-before: always; margin-top: 0; }
+.front h2 { margin-top: 0; }
+h2.plain { bookmark-level: 1; }
+.front h2#contents { margin-top: 9mm; }
+h3 { font: bold 10.5pt/1.3 "Liberation Sans", sans-serif; margin: 5mm 0 2.5mm 19mm;
+     page-break-after: avoid; bookmark-level: 2; }
+
+/* Rules: identifier in the margin, text in the column */
+.main > p, .main > ul, .main > ol, .main > table, .main > h3 { margin-left: 19mm; }
+p.rule { margin-top: 3.2mm; bookmark-level: 3; bookmark-label: attr(data-label); }
+h2 + p.rule, h3 + p.rule { margin-top: 0; }
+p.rule { text-indent: -19mm; }
+.rid { display: inline-block; width: 19mm; text-indent: 0; font: bold 8.6pt "Liberation Sans", sans-serif; }
+[data-keep] { page-break-after: avoid; }
+.rt { font-family: "Liberation Sans", sans-serif; font-size: 0.93em; }
+.docref { font: 0.86em "Liberation Mono", monospace; }
+
+ul, ol { margin-top: 0; margin-bottom: 1.8mm; padding-left: 5.5mm; }
+li { margin-bottom: 0.9mm; }
+li > p { margin-bottom: 0.9mm; }
+li > ul, li > ol { margin-top: 0.9mm; margin-bottom: 0; }
+ul { list-style-type: "– "; }
+ul ul { list-style-type: "· "; }
+
+/* Tables: ruled, no shading */
+.main table { border-collapse: collapse; width: calc(100% - 19mm); margin-top: 2mm; margin-bottom: 3.5mm;
+              font-size: 8.6pt; line-height: 1.35; border-top: 0.8pt solid #000; border-bottom: 0.8pt solid #000; }
+.main th { font: bold 8.2pt "Liberation Sans", sans-serif; text-align: left; vertical-align: bottom;
+           padding: 1.3mm 2.5mm 1.3mm 0; border-bottom: 0.5pt solid #000; }
+.main td { vertical-align: top; padding: 1.2mm 2.5mm 1.2mm 0; border-bottom: 0.2pt solid #888; }
+.main tr:last-child td { border-bottom: 0; }
+.main td:first-child { white-space: nowrap; }
+.main th:last-child, .main td:last-child { padding-right: 0; }
+.main tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+table.short { page-break-inside: avoid; }
+
+/* Contents */
+.toc a, .ix { display: block; }
+.toc a::after, .ix::after { content: leader(dotted) target-counter(attr(href), page); }
+.toc span, .ix span { display: inline-block; }
+.toc-sec, .toc-front { font: bold 9pt/1.3 "Liberation Sans", sans-serif; margin-top: 3mm; page-break-after: avoid; }
+.toc-front { margin-top: 0; }
+.toc-sec .n { min-width: 19mm; }
+.toc-sub { font: italic 8.8pt/1.3 "Liberation Serif", serif; margin: 1.2mm 0 0.4mm 19mm; page-break-after: avoid; }
+.toc-rule { font-size: 8.8pt; line-height: 1.38; margin-left: 19mm; }
+.toc-rule .n { min-width: 13mm; }
+
+/* Index */
+.note { font-style: italic; margin-bottom: 4mm; }
+.ixlist { columns: 2; column-gap: 9mm; font-size: 8.8pt; line-height: 1.4; }
+.ix { break-inside: avoid; }
+.ix .w { font: 7.6pt "Liberation Sans", sans-serif; margin-left: 1.5mm; }

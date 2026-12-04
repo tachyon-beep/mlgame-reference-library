@@ -1,0 +1,12 @@
+[
+  {
+    "rule": "CH-01, p. 15",
+    "before": "Each attempt has exactly one allocation of sources, frozen at step 5.",
+    "after": "Each attempt that reaches step 5 has one allocation of sources, frozen at that step."
+  },
+  {
+    "rule": "PC-01, p. 17",
+    "before": "Each attempt has one intervention, one Reply, one allocation and one check.",
+    "after": "Each attempt allows at most one intervention and at most one Reply. Allocate once if the attempt reaches step 5 and check once if it reaches step 7 (CH-02)."
+  }
+]

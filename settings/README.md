@@ -10,6 +10,6 @@ To add a setting, add its folder and manifest. Nothing else changes. A setting u
 
 Present:
 
-- [bellweather-basin/](bellweather-basin/README.md): the setting of *The One Who Stayed*. The setting bible, `setting-bible.md`, is the canon: the single manuscript, edited directly, on the library's rc2 branch. On `main`: the retired short primer (`primer.md`) and `proposals/` (not canon).
+- [bellweather-basin/](bellweather-basin/README.md): the setting of *The One Who Stayed*. Its manuscript is [setting-bible.md](bellweather-basin/setting-bible.md), typeset as the [World Guide](bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The [Card Game Setting Guide](../games/tows-card/print-and-play/tows-card-0001-20261204T1216Z-setting-guide.pdf) applies it to the card game.
 - `hromada-1/`: Громада-1: The Inquiry. `setting-bible.md` is the setting half of John's original `world-bible.pdf`, which is kept byte-identical.
-- `sentence-first/`: Sentence First (Alice). Paused; no mechanics-free setting text exists yet, so only its manifest.
+- `sentence-first/`: Sentence First (Alice). No mechanics-free setting text exists yet, so only its manifest.

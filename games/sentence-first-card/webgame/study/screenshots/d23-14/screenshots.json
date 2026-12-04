@@ -1,0 +1,63 @@
+{
+  "match": "H070r-lhTFV_",
+  "alice": "0001.20261130T0444Z",
+  "docket": "0001.20261128T1215Z",
+  "engine": "sentence-first-table.0001.20261130T1007Z",
+  "stock_sha256": "809f42495f2c65cd1bdfc8c39420b8571d27b2a43f6f1ebf3d5b5ad9b7ba6b0d",
+  "winner": "alice",
+  "scores": {
+    "alice": 10,
+    "wonderland": 5
+  },
+  "seed": 69035719966156569,
+  "archive_sha256": "bb4f66a33c1649c7c85c86801f3ff0a3f11c913a465320b425e34ad7bd0afb40",
+  "source": "Reconstructed from the verified analysis export in two isolated browser seats.",
+  "frames": [
+    {
+      "file": "r033-alice-decision.png",
+      "revision": 33,
+      "seat": "alice",
+      "panel": "decision",
+      "sha256": "c39aa7f8318e4f0ea9eff72b5390b36b15dc5ceeecd75a451f0758e8eec6dcc7",
+      "phase": "commit",
+      "chapter": 1,
+      "scores": {
+        "alice": 0,
+        "wonderland": 0
+      }
+    },
+    {
+      "file": "r041-wonderland-decision.png",
+      "revision": 41,
+      "seat": "wonderland",
+      "panel": "decision",
+      "sha256": "b80a7bedce0b3dce7206fe6af2ebe546f1e644638afd10c546eb65b73f9de91c",
+      "phase": "visit_objection",
+      "chapter": 1,
+      "scores": {
+        "alice": 0,
+        "wonderland": 0
+      }
+    },
+    {
+      "file": "r195-alice-decision.png",
+      "revision": 195,
+      "seat": "alice",
+      "panel": "decision",
+      "sha256": "cd7a33c3990d35a68cb4d7dea6e3ffb5e686eebbf2b81dd5acaa233dead41d8a",
+      "phase": "ended",
+      "chapter": 5,
+      "scores": {
+        "alice": 10,
+        "wonderland": 5
+      }
+    }
+  ],
+  "players": {
+    "alice": "gpt-6.2-sol",
+    "wonderland": "gpt-6.1-terra"
+  },
+  "block": 4,
+  "pilot_game": 14,
+  "d23_offer_revision": 33
+}

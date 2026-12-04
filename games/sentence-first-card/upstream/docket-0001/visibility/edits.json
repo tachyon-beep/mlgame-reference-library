@@ -1,0 +1,7 @@
+[
+  {
+    "rule": "OB-09, p. 8",
+    "before": "every choice except a hidden identity",
+    "after": "every choice except a hidden identity or a choice expressly kept secret until joint disclosure (CM-01, DR-03)"
+  }
+]

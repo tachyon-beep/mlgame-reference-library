@@ -128,18 +128,31 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
     });
   }
   const reward = clean((arrLine.match(/\*\*Reward:\*\* (.*)$/) || [])[1] || "none");
+  // What each route is, in a few words: "**Routes:** Approach A: …; B: …. Undertaking A: …. Securing A: …; B: …."
+  const routeNames = {};
+  const routesLine = (body.find((l) => l.startsWith("**Routes:**")) || "").replace("**Routes:**", "").trim().replace(/\.$/, "");
+  for (const part of routesLine.split(". ")) {
+    const sm = part.match(/^(Approach|Undertaking|Securing) (.+)$/);
+    if (!sm) continue;
+    for (const one of sm[2].split("; ")) {
+      const om = one.match(/^([AB]): (.+)$/);
+      if (om) (routeNames[sm[1]] ||= {})[om[1]] = clean(om[2]);
+    }
+  }
+  if (Object.keys(routeNames).length !== 3) throw new Error(`${id}: route descriptions missing`);
   programmes[id] = {
     id, name, story,
     size: /Major/.test(stats) ? "Major" : "Minor",
     final: get(/Final position \*\*([IV]+)\*\*/),
     hold: get(/Ratings at \*\*([IV]+)\*\*/) || null,
+    finale: /\*\*Finale\.\*\*/.test(stats),
     tightFrom: get(/tight from \*\*([IV]+)\*\*/),
     securePoints: +(get(/Secured \*\*(\d+) points?\*\*/) || 0),
     worldPoints: +(get(/Airs \*\*(\d+) points?\*\*/) || 0),
     familiar: get(/Familiar from \*\*([IV]+)\*\*/) || null,
     faction: (facLine.match(/\*\*Faction:\*\* (F\d)/) || [])[1],
     desk: clean((facLine.match(/\*\*Desk:\*\* ([^·]+?) ·/) || [])[1] || ""),
-    arrivalsText: clean(arrText), arrivals, reward, positions,
+    arrivalsText: clean(arrText), arrivals, reward, positions, routeNames,
   };
   if (positions.length < 3) throw new Error(`${id}: parsed ${positions.length} positions`);
 }

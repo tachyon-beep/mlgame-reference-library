@@ -17,6 +17,7 @@ Split from `engines/card/ENGINE-TERMS.md` at library commit `d4eb78c` (S2), so t
 | `HOME` | Home (defined, unused) |
 | `RERUN` | Rerun (defined, unused) |
 | `SIGNATURE_TAG` | Arcane (panel word) |
+| `FINALE` | None (defined, unused) |
 | `STUN` | Stun |
 | `NEGATE` | Negate |
 | `PREVENT` | Prevent |

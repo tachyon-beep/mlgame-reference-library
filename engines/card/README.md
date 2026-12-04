@@ -3,11 +3,12 @@
 Working name until the engine gets its real name. This folder holds the rules of the card engine only, with no setting text:
 
 - [`spec/`](spec/): the neutral reference for the full Null Signal Games *Netrunner Comprehensive Rules* v26.03, in plain English ([`spec/rules/`](spec/rules/README.md)) and TLA+ ([`spec/formal/`](spec/formal/README.md)), with the clause coverage map ([`spec/coverage/`](spec/coverage/README.md)).
+- [`rules/`](rules/README.md): the neutral rules of the shared card engine the constructed games use ([`card-engine-rules.md`](rules/card-engine-rules.md), the Docket rules, serial 0001; typeset as [`docket-0001-20261128T1215Z.pdf`](rules/docket-0001-20261128T1215Z.pdf)), and [`FLOW-BACK.md`](rules/FLOW-BACK.md), the changes older games owe. They are the parent authority for the engine's mechanics. Imported with its history from ml_card_game branch `claude/project-thread-it9evi` (PR 38, `constructed-games/engine-rules/`) in segment S7.
 - [`ENGINE-TERMS.md`](ENGINE-TERMS.md): the shared engine references (`QUEUE`, `CHALLENGE`, `HOLD` and so on) that the constructed games on this engine use, with the rule each one means.
 - [`EDITION-1-SCOPE.md`](EDITION-1-SCOPE.md), [`DESTINATIONS-AND-VICTORY.md`](DESTINATIONS-AND-VICTORY.md), [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`variants/deferred-ml-scope.md`](variants/deferred-ml-scope.md): the first-edition scope, the v26.03 destination and victory rulings, the repository architecture proposal and the deferred ML scope.
 - [`constructed-formal/`](constructed-formal/README.md): reserved for future formal models of the constructed games.
 
-Games on this engine live under `games/` (for example [`games/tows-card/`](../../games/tows-card/README.md)). The shared engine the games use (NR+) has no neutral rules text of its own yet: its rules live in `ENGINE-TERMS.md` and the TOWS rulebook.
+Games on this engine live under `games/` (for example [`games/tows-card/`](../../games/tows-card/README.md)). The shared engine the games use (Docket) now has neutral rules text of its own, draft 1, in [`rules/`](rules/README.md); its README says how those rules relate to each game's book. `ENGINE-TERMS.md` keeps the engine references.
 
 ## Paths and commands
 

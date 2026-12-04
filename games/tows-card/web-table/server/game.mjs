@@ -90,7 +90,7 @@ export function zoneLabel(data, s, z) {
   return ZONE_NAMES[z] || z;
 }
 const ZONE_NAMES = {
-  standby: "standby", queue: "the listings", resolved: "the resolved pile", board: "the board", boxed: "the put-away programmes",
+  standby: "standby", queue: "the listings", resolved: "the resolved pile", board: "the board", boxed: "the put-away programmes", finales: "the finales",
   "home:friends": "crew home (friends)", "home:tools": "crew home (tools)", "home:helpers": "crew home (waiting helpers)", "home:holdings": "crew home (holdings)",
   "hand:crew": "the crew hand", "hand:world": "the World hand", "deck:crew": "the crew deck", "deck:world": "the World deck",
   "discard:crew": "the crew discards", "discard:world": "the World discards", "table:crew": "the crew play area", "table:world": "the World play area",
@@ -105,11 +105,15 @@ export function setupGame(s, data, options = {}) {
   for (const k of Object.keys(s)) if (!(k in fresh) && !["seats", "surveys", "version"].includes(k)) delete s[k];
   Object.assign(s, fresh, { seats: keepSeats, surveys: keepSurveys, version: s.version });
   s.gameId = `${new Date().toISOString().slice(0, 10)}-${pidGen()}`;
-  s.meta.options = { faceUpStation: !!options.faceUpStation };
+  s.meta.options = { faceUpStation: !!options.faceUpStation, bumpBooksFinale: !!options.bumpBooksFinale };
   s.meta.rules = options.rules === "free" ? "free" : "guided";
   s.meta.cycle = 1; s.meta.phase = "Dawn";
   if (options.prelude && s.meta.rules === "guided") return setupPreludeBoard(s, data);
-  const ids = Object.keys(data.programmes);
+  const finales = Object.keys(data.programmes).filter((id) => data.programmes[id].finale);
+  const ids = Object.keys(data.programmes).filter((id) => !data.programmes[id].finale);
+  // The finales wait face up beside the listings. due: who owes a booking; booked: the chosen finale; entered: its Dawn.
+  s.meta.finale = { due: null, booked: null, bookedBy: null, bookedCycle: null, trigger: null, entered: null };
+  finales.forEach((ref) => create(s, { kind: "programme", ref, owner: null, counters: { dial: 0, stage: 0, notes: 0, holdPaid: 0, salvaging: 0 }, seals: {} }, "finales"));
   const minors = shuffle(ids.filter((id) => data.programmes[id].size === "Minor"));
   const rest = shuffle([...minors.splice(5), ...ids.filter((id) => data.programmes[id].size === "Major")]);
   const dials = [0, 1, 2, 0, 1];

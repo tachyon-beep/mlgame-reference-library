@@ -3,8 +3,11 @@ name: sentence-first-card
 title: Sentence First (Alice card game)
 engine: card
 setting: sentence-first
-# Paused drafts. On main this folder holds only its manifest; design.md and
-# rules.md are on the card/alice-sentence-first branch, which S3 lays onto the grid.
+# Imported 4 December 2026 from tachyon-beep/sentence-first with full history
+# (default branch codex/playtest-readiness at 607de1c). Authoritative edition:
+# Alice 0001, player's manuscript 0001.20261202T1739Z on Docket
+# 0001.20261128T1215Z (engines/card/rules/). The repository's own README.md
+# and alice/CHANGES.md describe the editions, tools and studies.
 licence: "Public-domain sources; the project's own additions CC-BY-4.0"
 ml_clean: true
-status: paused
+status: active

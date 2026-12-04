@@ -1,0 +1,16 @@
+{
+  "name": "muna-technical-writer",
+  "version": "2.0.0",
+  "description": "Use when documentation accuracy, executable procedures, institutional register, sensitive information, or source-to-document traceability needs deliberate review.",
+  "author": {
+    "name": "tachyon-beep",
+    "url": "https://github.com/tachyon-beep"
+  },
+  "repository": "https://github.com/tachyon-beep/skillpacks",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "muna",
+    "technical",
+    "writer"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "alice": "0001.20261130T0820Z",
+  "control": "0001.20261130T0444Z",
+  "docket": "0001.20261128T1215Z",
+  "control_pack_sha256": "e096e595c63d09a049067225796bf0e8defaf5a6ba0f2fc3118115c98618fece",
+  "control_stock_sha256": "809f42495f2c65cd1bdfc8c39420b8571d27b2a43f6f1ebf3d5b5ad9b7ba6b0d",
+  "docket_sha256": "f78ec954a575d44198443d2819e9dfd415cd026c7f5645b1b96c78428b1f76f6",
+  "cards": {
+    "c08-7": {
+      "was": "The Witness Must Sit Down",
+      "name": "Overruled!",
+      "price": 3,
+      "kind": "objection",
+      "text": "Objection on a Try at Have the Last Word at an active heart Door. Announce Overruled. Alice may Retort. At step 5 allocate and pay, then resolve payment Pet Peeves. If Overruled still applies, end the attempt. Keep the Minute and costs. Skip allocation Speaking Up, the check and Let It Pass.",
+      "flavour": "The King has crossed out the answer. Alice has already spent it."
+    },
+    "c03-6": {
+      "was": "A Clean Pocket",
+      "name": "A Ribbon for the Visit",
+      "price": 1,
+      "kind": "trimming",
+      "text": "Alice trimming. Set Out face up on a chosen Alice at the Riverbank. It follows her out and back. On a Try at Have the Last Word, if she leads with another Alice visiting, gain Favour 1 on the Retort payment. The other visitor need only be present. A prepaid sleeve costs zero to voice.",
+      "flavour": "She tied it in a bow in case the last word came loose."
+    }
+  },
+  "door": {
+    "id": "D09",
+    "sentence_place_reward": "Duchess’s Kitchen",
+    "text": "On Sentence, Wonderland gains a permanent Duchess’s Kitchen, even if no points are paid. After departures, choose a surviving Door with an empty Place space, or put it off-stage if none exists. Gain the Place alone."
+  }
+}

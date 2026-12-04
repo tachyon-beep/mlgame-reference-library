@@ -1,0 +1,5964 @@
+{
+  "alice": "0001.20261130T0444Z",
+  "docket": "0001.20261128T1215Z",
+  "cards": {
+    "c01-1": {
+      "name": "A Cake Marked “EAT ME”",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Tall 2. Once Only.",
+      "price": 1,
+      "flavour": "The currants spell their instructions in quite a small hand.",
+      "page": 68
+    },
+    "c01-2": {
+      "name": "A Cake Marked “EAT ME”",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Tall 2. Once Only.",
+      "price": 1,
+      "flavour": "The currants spell their instructions in quite a small hand.",
+      "page": 68
+    },
+    "c01-3": {
+      "name": "A Bottle Marked “DRINK ME”",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Small 2. Once Only.",
+      "price": 1,
+      "flavour": "The last mouthful tastes suspiciously like buttered toast.",
+      "page": 68
+    },
+    "c01-4": {
+      "name": "A Bottle Marked “DRINK ME”",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Small 2. Once Only.",
+      "price": 1,
+      "flavour": "The last mouthful tastes suspiciously like buttered toast.",
+      "page": 68
+    },
+    "c01-5": {
+      "name": "A Piece of the Mushroom",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Tall 1 or Small 1. At a Wood Door, choose Tall 2 or Small 2 instead.",
+      "price": 2,
+      "flavour": "Alice keeps her hands apart until she remembers which is which.",
+      "page": 68
+    },
+    "c01-6": {
+      "name": "A Piece of the Mushroom",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Tall 1 or Small 1. At a Wood Door, choose Tall 2 or Small 2 instead.",
+      "price": 2,
+      "flavour": "Alice keeps her hands apart until she remembers which is which.",
+      "page": 68
+    },
+    "c01-7": {
+      "name": "The Rabbit’s Fan",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Small 2.",
+      "price": 2,
+      "flavour": "Each stroke brings her shoes a little closer to her chin.",
+      "page": 68
+    },
+    "c01-8": {
+      "name": "The Little Golden Key",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Curiosity 2.",
+      "price": 2,
+      "flavour": "Such a little key for a garden that size.",
+      "page": 68
+    },
+    "c01-9": {
+      "name": "A Book Without Pictures",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Lessons 2.",
+      "price": 2,
+      "flavour": "Alice turns it sideways. Still no pictures.",
+      "page": 68
+    },
+    "c02-1": {
+      "name": "The Thimble",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Manners 1 or Lessons 1.",
+      "price": 1,
+      "flavour": "She accepts her own thimble with a very proper bow.",
+      "page": 69
+    },
+    "c02-2": {
+      "name": "A Box of Comfits",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Manners 2.",
+      "price": 2,
+      "flavour": "The smallest birds have considerable trouble with the larger sweets.",
+      "page": 69
+    },
+    "c02-3": {
+      "name": "“Stuff and Nonsense!”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort to any pending Objection, including one at a soft spot. Cancel its effect. Costs stay paid, use marks stay put and earlier events still count.",
+      "price": 2,
+      "flavour": "Several jurors get as far as writing Stuff.",
+      "page": 69
+    },
+    "c02-4": {
+      "name": "“Stuff and Nonsense!”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort to any pending Objection, including one at a soft spot. Cancel its effect. Costs stay paid, use marks stay put and earlier events still count.",
+      "price": 2,
+      "flavour": "Several jurors get as far as writing Stuff.",
+      "page": 69
+    },
+    "c02-5": {
+      "name": "“Nothing but a Pack of Cards!”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort at Have the Last Word. Give Nerve 2 or Tall 2. At an active ♥ Door, the chosen capability gives 3.",
+      "price": 2,
+      "flavour": "From up here she can see the pasteboard edges.",
+      "page": 69
+    },
+    "c02-6": {
+      "name": "“Curiouser and Curiouser!”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Give Curiosity 2 or Tall 2.",
+      "price": 2,
+      "flavour": "Her feet have become rather distant acquaintances.",
+      "page": 69
+    },
+    "c02-7": {
+      "name": "“Curiouser and Curiouser!”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Give Curiosity 2 or Tall 2.",
+      "price": 2,
+      "flavour": "Her feet have become rather distant acquaintances.",
+      "page": 69
+    },
+    "c02-8": {
+      "name": "“If You Please, Sir”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort at Find the Way In or a soft spot. Give Manners 2.",
+      "price": 1,
+      "flavour": "Alice curtsies and waits for the whiskers to stop twitching.",
+      "page": 69
+    },
+    "c02-9": {
+      "name": "Pretending to Be Two People",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Give one of the lead’s two printed capabilities at its printed level. The lead still makes her own choice when she spends Composure.",
+      "price": 2,
+      "flavour": "One Alice delivers the scolding. The other looks suitably sorry.",
+      "page": 69
+    },
+    "c03-1": {
+      "name": "“Begin at the Beginning”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Reserve the pocket now. When you choose contributions, name one current requirement. At the check, count it as met if it is still required.",
+      "price": 3,
+      "flavour": "Alice finds the first word and puts her finger on it.",
+      "page": 70
+    },
+    "c03-2": {
+      "name": "“Begin at the Beginning”",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Reserve the pocket now. When you choose contributions, name one current requirement. At the check, count it as met if it is still required.",
+      "price": 3,
+      "flavour": "Alice finds the first word and puts her finger on it.",
+      "page": 70
+    },
+    "c03-3": {
+      "name": "A Friend in the Wood",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain one Place of your choice from the Dodo’s Circle, the Top of the Mushroom, the Cat’s Bough, A Place at the Tea-Table, the Duchess’s Arm or the Gryphon’s Rock.",
+      "price": 3,
+      "flavour": "One branch has whiskers. Alice tries that one first.",
+      "page": 70
+    },
+    "c03-4": {
+      "name": "A Friend in the Wood",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain one Place of your choice from the Dodo’s Circle, the Top of the Mushroom, the Cat’s Bough, A Place at the Tea-Table, the Duchess’s Arm or the Gryphon’s Rock.",
+      "price": 3,
+      "flavour": "One branch has whiskers. Alice tries that one first.",
+      "page": 70
+    },
+    "c03-5": {
+      "name": "A Clean Pocket",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Small 1 or Manners 1. Once Only.",
+      "price": 0,
+      "flavour": "There is just room for a courtesy and a crumb.",
+      "page": 70
+    },
+    "c03-6": {
+      "name": "A Clean Pocket",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Small 1 or Manners 1. Once Only.",
+      "price": 0,
+      "flavour": "There is just room for a courtesy and a crumb.",
+      "page": 70
+    },
+    "c03-7": {
+      "name": "A Slate and Pencil",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Lessons 1. While set out, Alice has Favour 1 to put a Retort up a sleeve at a Door with a Hint. Keep the Hint.",
+      "price": 1,
+      "flavour": "A small arrow on her slate points back to the door.",
+      "page": 70
+    },
+    "c03-8": {
+      "name": "A Slate and Pencil",
+      "side": "alice",
+      "kind": "item",
+      "text": "Pocket thing. Lessons 1. While set out, Alice has Favour 1 to put a Retort up a sleeve at a Door with a Hint. Keep the Hint.",
+      "price": 1,
+      "flavour": "A small arrow on her slate points back to the door.",
+      "page": 70
+    },
+    "c03-9": {
+      "name": "What Is the Use of a Book?",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Choose two different live Doors with fewer than two Hints each. Put one Hint at each.",
+      "price": 1,
+      "flavour": "Two doorways are worth a picture apiece in the margin.",
+      "page": 70
+    },
+    "c04-1": {
+      "name": "What Is the Use of a Book?",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Choose two different live Doors with fewer than two Hints each. Put one Hint at each.",
+      "price": 1,
+      "flavour": "Two doorways are worth a picture apiece in the margin.",
+      "page": 71
+    },
+    "c04-2": {
+      "name": "Her Own Two Feet",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Give Tall 1 or Nerve 1. If only one Alice is visiting tonight, give Tall 2 or Nerve 2 instead.",
+      "price": 1,
+      "flavour": "She stands on tiptoe. Both tips, she is pleased to find, answer.",
+      "page": 71
+    },
+    "c04-3": {
+      "name": "Her Own Two Feet",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort on a Try. Give Tall 1 or Nerve 1. If only one Alice is visiting tonight, give Tall 2 or Nerve 2 instead.",
+      "price": 1,
+      "flavour": "She stands on tiptoe. Both tips, she is pleased to find, answer.",
+      "page": 71
+    },
+    "c04-4": {
+      "name": "Very Good Advice",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort to a Verse. Cancel its effect. Wonderland’s Objection stays spent, along with any Comfits it paid. Any Pet Peeve the Verse triggered still counts.",
+      "price": 1,
+      "flavour": "Alice waits for a breath between rhymes and puts in a word.",
+      "page": 71
+    },
+    "c04-5": {
+      "name": "Very Good Advice",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort to a Verse. Cancel its effect. Wonderland’s Objection stays spent, along with any Comfits it paid. Any Pet Peeve the Verse triggered still counts.",
+      "price": 1,
+      "flavour": "Alice waits for a breath between rhymes and puts in a word.",
+      "page": 71
+    },
+    "c04-6": {
+      "name": "Which Way?",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain the Cat’s Bough.",
+      "price": 2,
+      "flavour": "The Cat has left precisely enough mouth to give directions.",
+      "page": 71
+    },
+    "c04-7": {
+      "name": "A Hand for Bill",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain Bill’s Chimney.",
+      "price": 1,
+      "flavour": "Alice listens for the little scratching noise in the chimney.",
+      "page": 71
+    },
+    "c04-8": {
+      "name": "Sit by Me",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain the Puppy’s Thistle.",
+      "price": 1,
+      "flavour": "A paw the size of her lap settles beside her.",
+      "page": 71
+    },
+    "c04-9": {
+      "name": "A Word in the King’s Ear",
+      "side": "alice",
+      "kind": "daytime",
+      "text": "Daytime. Gain the King’s Pardon.",
+      "price": 2,
+      "flavour": "His crown tips forward when he bends to hear her.",
+      "page": 71
+    },
+    "c05-1": {
+      "name": "The Long Way Round",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort at Find the Way In. Give Small 2 or Curiosity 1.",
+      "price": 1,
+      "flavour": "A hedge has considerably fewer opinions about entrances than a footman.",
+      "page": 72
+    },
+    "c05-2": {
+      "name": "The Long Way Round",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Retort at Find the Way In. Give Small 2 or Curiosity 1.",
+      "price": 1,
+      "flavour": "A hedge has considerably fewer opinions about entrances than a footman.",
+      "page": 72
+    },
+    "c05-3": {
+      "name": "A Little Courage",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Speaking Up Retort on a Try. Give Nerve 2. When Alice voices this Retort, record one moment of speaking up for her at this Door.",
+      "price": 2,
+      "flavour": "Alice can hear her own small voice over the scratching slates.",
+      "page": 72
+    },
+    "c05-4": {
+      "name": "A Little Courage",
+      "side": "alice",
+      "kind": "retort",
+      "text": "Speaking Up Retort on a Try. Give Nerve 2. When Alice voices this Retort, record one moment of speaking up for her at this Door.",
+      "price": 2,
+      "flavour": "Alice can hear her own small voice over the scratching slates.",
+      "page": 72
+    },
+    "c06-1": {
+      "name": "“How Doth the Little Crocodile”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Verse. Objection on any attempt requiring Lessons. Name a party Alice with printed Lessons. If she contributes Lessons on this attempt, that contribution is Ignored.",
+      "price": 2,
+      "flavour": "The recitation shows its teeth somewhere in the second line.",
+      "page": 73
+    },
+    "c06-2": {
+      "name": "“How Doth the Little Crocodile”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Verse. Objection on any attempt requiring Lessons. Name a party Alice with printed Lessons. If she contributes Lessons on this attempt, that contribution is Ignored.",
+      "price": 2,
+      "flavour": "The recitation shows its teeth somewhere in the second line.",
+      "page": 73
+    },
+    "c06-3": {
+      "name": "“You Are Old, Father William”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Verse. Objection on any attempt. Insist Lessons 1.",
+      "price": 2,
+      "flavour": "The old gentleman finds he can answer quite comfortably upside down.",
+      "page": 73
+    },
+    "c06-4": {
+      "name": "“Twinkle, Twinkle, Little Bat”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Verse. Objection at Have the Last Word. Insist Curiosity 1.",
+      "price": 1,
+      "flavour": "The tea-tray wobbles on its way into the rhyme.",
+      "page": 73
+    },
+    "c06-5": {
+      "name": "“Speak Roughly to Your Little Boy”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Verse. Objection on any attempt. Name an unused carried item or a visiting Alice who has Composure and isn’t leading. The target must offer a positive match, counting pending modifiers. If the Objection survives and the target still qualifies, Shush it until Morning.",
+      "price": 3,
+      "flavour": "The baby sneezes in precisely the wrong place in the chorus.",
+      "page": 73
+    },
+    "c06-6": {
+      "name": "“No Room! No Room!”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection at Find the Way In on a route requiring Manners. Turned Away.",
+      "price": 2,
+      "flavour": "Three elbows occupy a table laid for considerably more.",
+      "page": 73
+    },
+    "c06-7": {
+      "name": "“No Room! No Room!”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection at Find the Way In on a route requiring Manners. Turned Away.",
+      "price": 2,
+      "flavour": "Three elbows occupy a table laid for considerably more.",
+      "page": 73
+    },
+    "c06-8": {
+      "name": "“Off With Her Head!”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "♥. Objection on any attempt. Insist Nerve 1, or Insist Nerve 2 at an active ♥ Door.",
+      "price": 2,
+      "flavour": "The Queen points. The gardeners examine the grass very closely.",
+      "page": 73
+    },
+    "c06-9": {
+      "name": "“Off With Her Head!”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "♥. Objection on any attempt. Insist Nerve 1, or Insist Nerve 2 at an active ♥ Door.",
+      "price": 2,
+      "flavour": "The Queen points. The gardeners examine the grass very closely.",
+      "page": 73
+    },
+    "c07-1": {
+      "name": "“Take Some More Tea”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try requiring Manners 2 while another live Door is below Sentence. Before her Retort, Alice chooses one offer.",
+      "price": 2,
+      "flavour": "The cup is empty. The offer nevertheless requires an answer.",
+      "page": 74
+    },
+    "c07-2": {
+      "name": "“Take Some More Tea”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try requiring Manners 2 while another live Door is below Sentence. Before her Retort, Alice chooses one offer.",
+      "price": 2,
+      "flavour": "The cup is empty. The offer nevertheless requires an answer.",
+      "page": 74
+    },
+    "c07-3": {
+      "name": "“Consider, My Dear”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on any attempt. Choose a Personage with positive Temper at another Door. If the Objection survives, remove up to 2 Temper from it.",
+      "price": 1,
+      "flavour": "The King pats one velvet sleeve until its owner stops waving it.",
+      "page": 74
+    },
+    "c07-4": {
+      "name": "“Rule Forty-Two”",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try led by an Alice with printed Tall, if Insist Tall 2 is legal. Before her Retort, Alice chooses to stand her ground (Insist Tall 2) or leave this Try (Turned Away). Apply her choice if the Objection survives.",
+      "price": 2,
+      "flavour": "Alice stands up straight while the King estimates the mile.",
+      "page": 74
+    },
+    "c07-5": {
+      "name": "“Mary Ann!”",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Move a Personage from its Door or off-stage to a different live Door with an empty Personage space. Pay only this Notion’s price. The Personage keeps its state.",
+      "price": 0,
+      "flavour": "The Rabbit calls down the stair before looking up it.",
+      "page": 74
+    },
+    "c07-6": {
+      "name": "“All Must Have Prizes”",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Wonderland gains 3 Comfits, to at most 12.",
+      "price": 0,
+      "flavour": "The Dodo has counted the winners. Now for the prizes.",
+      "page": 74
+    },
+    "c07-7": {
+      "name": "The Duchess",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Wood. Objection: She finds a moral in the interruption. Insist Lessons 1.. Pet Peeve: Wonderland voices a Notion here. Soft spot: Tall 2 + Lessons 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 3,
+      "flavour": "She leans in until her chin has practically made its point.",
+      "page": 74
+    },
+    "c07-8": {
+      "name": "The Caterpillar",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Wood. Objection: He waits for the recitation. If Lessons is required, name a party Alice who could supply it. Her Lessons is Ignored on this attempt.. Pet Peeve: Alice commits a Lessons contribution here. Soft spot: Small 2 + Curiosity 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 3,
+      "flavour": "A ring of smoke hangs exactly where an answer ought to go.",
+      "page": 74
+    },
+    "c07-9": {
+      "name": "The Pigeon",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Wood. Objection: A neck that long must belong to a serpent. If Tall is at least 2, lower Tall by 1 and Insist Manners 1. Both changes must be legal.. Pet Peeve: Alice commits a Tall contribution here. Soft spot: Small 2 + Lessons 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 2,
+      "flavour": "A long neck above the nest is quite enough evidence.",
+      "page": 74
+    },
+    "c08-1": {
+      "name": "The Hatter",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Tea-Table. Objection: He has a riddle and will gladly take an answer. Insist Curiosity 1.. Pet Peeve: Wonderland voices a Verse here. Soft spot: Curiosity 2 + Lessons 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 3,
+      "flavour": "The Hatter turns his cup and waits for an answer himself.",
+      "page": 75
+    },
+    "c08-2": {
+      "name": "The King of Hearts",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Court. Objection: He asks the jury to write that down. Raise the existing Nerve requirement by 1.. Pet Peeve: Alice commits a carried item to an attempt here. Soft spot: Tall 2 + Curiosity 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 3,
+      "flavour": "He wears his crown over his wig to prevent confusion.",
+      "page": 75
+    },
+    "c08-3": {
+      "name": "The Mock Turtle",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Shore. Objection: He takes a sobbing breath for the next lesson. Raise the existing Lessons requirement by 1.. Pet Peeve: Alice commits a Curiosity contribution here. Soft spot: Lessons 2 + Manners 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 2,
+      "flavour": "He pauses between lessons to let the larger sobs through.",
+      "page": 75
+    },
+    "c08-4": {
+      "name": "The White Rabbit",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Hall. Objection: He mistakes Alice for Mary Ann and sends her for his gloves. Insist Small 1.. Pet Peeve: Alice Peeks here. Soft spot: Small 2 + Manners 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 2,
+      "flavour": "His watch goes back into the wrong waistcoat pocket.",
+      "page": 75
+    },
+    "c08-5": {
+      "name": "The Mouse",
+      "side": "wonderland",
+      "kind": "personage",
+      "text": "Personage: Hall. Objection: The swimmers are dripping. The Mouse offers the driest history it knows. Insist Lessons 1.. Pet Peeve: Alice has a moment of speaking up here. Soft spot: Manners 2 + Curiosity 1. To object,: pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper.",
+      "price": 2,
+      "flavour": "The lecture promises to dry everyone down to the whiskers.",
+      "page": 75
+    },
+    "c08-6": {
+      "name": "The Witness Must Sit Down",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try. Raise the existing Manners requirement by 1.",
+      "price": 2,
+      "flavour": "The jury looks up to see where the witness ends.",
+      "page": 75
+    },
+    "c08-7": {
+      "name": "The Witness Must Sit Down",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try. Raise the existing Manners requirement by 1.",
+      "price": 2,
+      "flavour": "The jury looks up to see where the witness ends.",
+      "page": 75
+    },
+    "c08-8": {
+      "name": "Another Cup",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try. Insist Curiosity 1.",
+      "price": 2,
+      "flavour": "The saucer carries a neat brown map of the previous cup.",
+      "page": 75
+    },
+    "c08-9": {
+      "name": "Another Cup",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try. Insist Curiosity 1.",
+      "price": 2,
+      "flavour": "The saucer carries a neat brown map of the previous cup.",
+      "page": 75
+    },
+    "c09-1": {
+      "name": "Pass the Pepper",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try requiring Manners but no Nerve. Replace Manners with Nerve at the same level. If the row changes, repeat at the new Manners level only if the route still requires Manners but no Nerve.",
+      "price": 1,
+      "flavour": "Alice gets halfway through a curtsy before the sneeze.",
+      "page": 76
+    },
+    "c09-2": {
+      "name": "Pass the Pepper",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try requiring Manners but no Nerve. Replace Manners with Nerve at the same level. If the row changes, repeat at the new Manners level only if the route still requires Manners but no Nerve.",
+      "price": 1,
+      "flavour": "Alice gets halfway through a curtsy before the sneeze.",
+      "page": 76
+    },
+    "c09-3": {
+      "name": "A Slate for the Jury",
+      "side": "wonderland",
+      "kind": "trimming",
+      "text": "Court trimming. Set Out face up on a live Door. Wonderland has Favour 1 to put a Verse up a sleeve at this Door.",
+      "price": 1,
+      "flavour": "The juror leaves a line blank in case it rhymes.",
+      "page": 76
+    },
+    "c09-4": {
+      "name": "A Slate for the Jury",
+      "side": "wonderland",
+      "kind": "trimming",
+      "text": "Court trimming. Set Out face up on a live Door. Wonderland has Favour 1 to put a Verse up a sleeve at this Door.",
+      "price": 1,
+      "flavour": "The juror leaves a line blank in case it rhymes.",
+      "page": 76
+    },
+    "c09-5": {
+      "name": "The Gardeners at Work",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Rose-Garden at a live Door with an empty Place space. Favour 1 at a Croquet Door.",
+      "price": 2,
+      "flavour": "Seven paints the petals. Five watches the path.",
+      "page": 76
+    },
+    "c09-6": {
+      "name": "The Gardeners at Work",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Rose-Garden at a live Door with an empty Place space. Favour 1 at a Croquet Door.",
+      "price": 2,
+      "flavour": "Seven paints the petals. Five watches the path.",
+      "page": 76
+    },
+    "c09-7": {
+      "name": "A Seat for the Jury",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Jury-Box at a live Door with an empty Place space. Favour 1 at a Court Door.",
+      "price": 2,
+      "flavour": "Even the smallest juror expects room for a slate.",
+      "page": 76
+    },
+    "c09-8": {
+      "name": "A Seat for the Jury",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Jury-Box at a live Door with an empty Place space. Favour 1 at a Court Door.",
+      "price": 2,
+      "flavour": "Even the smallest juror expects room for a slate.",
+      "page": 76
+    },
+    "c09-9": {
+      "name": "Fetch a Footman",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Duchess’s Kitchen at a live Door with an empty Place space. Favour 1 at a Wood Door.",
+      "price": 2,
+      "flavour": "The invitation arrives with rather more footman than envelope.",
+      "page": 76
+    },
+    "c10-1": {
+      "name": "Fetch a Footman",
+      "side": "wonderland",
+      "kind": "daytime",
+      "text": "Daytime. Put the permanent Place Duchess’s Kitchen at a live Door with an empty Place space. Favour 1 at a Wood Door.",
+      "price": 2,
+      "flavour": "The invitation arrives with rather more footman than envelope.",
+      "page": 77
+    },
+    "c10-2": {
+      "name": "A Question of Size",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try that requires Tall 1 or 2. Raise Tall by 1.",
+      "price": 2,
+      "flavour": "The Caterpillar considers three inches a perfectly respectable answer.",
+      "page": 77
+    },
+    "c10-3": {
+      "name": "A Question of Size",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try that requires Tall 1 or 2. Raise Tall by 1.",
+      "price": 2,
+      "flavour": "The Caterpillar considers three inches a perfectly respectable answer.",
+      "page": 77
+    },
+    "c10-4": {
+      "name": "The White Gloves",
+      "side": "wonderland",
+      "kind": "objection",
+      "text": "Objection on a Try that requires Small 1 or 2. Raise Small by 1.",
+      "price": 2,
+      "flavour": "The thumb alone would do quite nicely for a sleeping bag.",
+      "page": 77
+    }
+  },
+  "aspects": {
+    "Alice, Ten Inches High": {
+      "Small": 2,
+      "Curiosity": 1
+    },
+    "Curious Alice": {
+      "Curiosity": 2,
+      "Lessons": 1
+    },
+    "Alice at Her Lessons": {
+      "Lessons": 2,
+      "Tall": 1
+    },
+    "Alice, Nine Feet High": {
+      "Tall": 2,
+      "Nerve": 1
+    },
+    "Alice Out of Patience": {
+      "Nerve": 2,
+      "Manners": 1
+    },
+    "Polite Alice": {
+      "Manners": 2,
+      "Small": 1
+    }
+  },
+  "profiles": {
+    "The Queen of Hearts": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Croquet",
+        "Objection": "The Queen demands a head. Insist Nerve 1. With Shouting 2, use Insist Nerve 2 instead (maximum level 3).",
+        "Pet Peeve": "Alice chooses this Door to visit",
+        "Soft spot": "Manners 2 + Nerve 2 Curtsey just low enough to keep an eye on the axe. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 78
+    },
+    "The Duchess": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Wood",
+        "Objection": "She finds a moral in the interruption. Insist Lessons 1.",
+        "Pet Peeve": "Wonderland voices a Notion here",
+        "Soft spot": "Tall 2 + Lessons 1 Stand up straight and finish her moral for her. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 78
+    },
+    "The Caterpillar": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Wood",
+        "Objection": "He waits for the recitation. If Lessons is required, name a party Alice who could supply it. Her Lessons is Ignored on this attempt.",
+        "Pet Peeve": "Alice commits a Lessons contribution here",
+        "Soft spot": "Small 2 + Curiosity 1 Ask from under the cap who he thinks he is. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 78
+    },
+    "The Pigeon": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Wood",
+        "Objection": "A neck that long must belong to a serpent. If Tall is at least 2, lower Tall by 1 and Insist Manners 1. Both changes must be legal.",
+        "Pet Peeve": "Alice commits a Tall contribution here",
+        "Soft spot": "Small 2 + Lessons 1 Duck below the nest and explain that little girls eat eggs too. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The Hatter": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Tea-Table",
+        "Objection": "He has a riddle and will gladly take an answer. Insist Curiosity 1.",
+        "Pet Peeve": "Wonderland voices a Verse here",
+        "Soft spot": "Curiosity 2 + Lessons 1 Ask which lesson teaches the answer to his riddle. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The King of Hearts": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Court",
+        "Objection": "He asks the jury to write that down. Raise the existing Nerve requirement by 1.",
+        "Pet Peeve": "Alice commits a carried item to an attempt here",
+        "Soft spot": "Tall 2 + Curiosity 1 Peer over the jury-box to see what they wrote. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The Mock Turtle": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Shore",
+        "Objection": "He takes a sobbing breath for the next lesson. Raise the existing Lessons requirement by 1.",
+        "Pet Peeve": "Alice commits a Curiosity contribution here",
+        "Soft spot": "Lessons 2 + Manners 1 Thank him and ask how long a lesson lasts. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The White Rabbit": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Hall",
+        "Objection": "He mistakes Alice for Mary Ann and sends her for his gloves. Insist Small 1.",
+        "Pet Peeve": "Alice Peeks here",
+        "Soft spot": "Small 2 + Manners 1 Bow beneath his watch and ask whom he sent. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The Mouse": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Hall",
+        "Objection": "The swimmers are dripping. The Mouse offers the driest history it knows. Insist Lessons 1.",
+        "Pet Peeve": "Alice has a moment of speaking up here",
+        "Soft spot": "Manners 2 + Curiosity 1 Politely inquire about the missing part of the tale. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "Time Himself": {
+      "kind": "personage",
+      "heading": "PERSONAGE · PUBLIC PROFILE",
+      "fields": {
+        "Personage": "Tea-Table",
+        "Objection": "The cups come round again. Insist Curiosity 1. With Shouting 2, use Insist Curiosity 2 instead (maximum level 3).",
+        "Pet Peeve": "Alice commits a Manners contribution here",
+        "Soft spot": "Manners 3 + Curiosity 3 Beg a moment to ask where the last one went. To object, spend one Objection and pay 2 Comfits. At Temper 0 or 1, you may instead pay 1 Comfit and add 1 Temper."
+      },
+      "page": 79
+    },
+    "The March Hare": {
+      "kind": "figure",
+      "heading": "FIGURE · TEA-TABLE / 1 COMFIT",
+      "fields": {
+        "Objection": "He offers Alice wine. She can see only tea. Insist Manners 1. At Home, apply Favour 1 to the Comfit cost of his Objection.",
+        "Soft spot": "Nerve 2 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 79
+    },
+    "The Dormouse": {
+      "kind": "figure",
+      "heading": "FIGURE · TEA-TABLE / 1 COMFIT",
+      "fields": {
+        "Objection": "It begins the story in the middle. Name two requirements at different levels. Exchange their levels.",
+        "Soft spot": "Curiosity 1 + Manners 1 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 79
+    },
+    "The Cook": {
+      "kind": "figure",
+      "heading": "FIGURE · WOOD / 1 COMFIT",
+      "fields": {
+        "Objection": "A sneeze scatters the contents of Alice’s pocket. Use only if Alice has at least 1 Comfit. She loses 1 Comfit.",
+        "Soft spot": "Nerve 1 + Small 1 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "The Frog-Footman": {
+      "kind": "figure",
+      "heading": "FIGURE · WOOD / 1 COMFIT",
+      "fields": {
+        "Objection": "Find the Way In only. He will explain the difficulty with knocking. Insist Nerve 1.",
+        "Soft spot": "Nerve 2 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "Bill the Lizard": {
+      "kind": "figure",
+      "heading": "FIGURE · HALL / 1 COMFIT",
+      "fields": {
+        "Objection": "One chimney, just wide enough for Bill. Raise the existing Small requirement by 1.",
+        "Soft spot": "Tall 2 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "The Lory": {
+      "kind": "figure",
+      "heading": "FIGURE · HALL / 1 COMFIT",
+      "fields": {
+        "Objection": "The Lory says she is older and therefore knows better. Choose an existing Lessons or Manners requirement and raise it by 1. At Home, you may choose an existing Curiosity requirement instead.",
+        "Soft spot": "Lessons 1 + Nerve 1 To object, spend one Objection and pay 1 Comfit.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "The Executioner": {
+      "kind": "figure",
+      "heading": "FIGURE · CROQUET / 2 COMFITS",
+      "fields": {
+        "Objection": "Have the Last Word only. He would like someone to show him where the neck begins. Insist Lessons 1.",
+        "Soft spot": "Lessons 2 To object, spend one Objection and pay 2 Comfits.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "Two, Five and Seven": {
+      "kind": "figure",
+      "heading": "FIGURE · CROQUET / 2 COMFITS",
+      "fields": {
+        "Objection": "Paint over the evidence. Choose a level-1 requirement. Name a capability the Try doesn’t require. Use that capability at level 2 in place of the level-1 requirement.",
+        "Soft spot": "Manners 1 + Nerve 1 To object, spend one Objection and pay 2 Comfits.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "The Knave of Hearts": {
+      "kind": "figure",
+      "heading": "FIGURE · COURT / 2 COMFITS",
+      "fields": {
+        "Objection": "Find the Way In only. Name an unused carried pocket thing or Companion able to contribute here. Its contribution is Ignored this Try.",
+        "Soft spot": "Curiosity 2 To object, spend one Objection and pay 2 Comfits.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "The Officers of the Court": {
+      "kind": "figure",
+      "heading": "FIGURE · COURT / 2 COMFITS",
+      "fields": {
+        "Objection": "Make Sense of It only. Name a required capability an eligible second could supply. No second may supply it this Try.",
+        "Soft spot": "Manners 1 + Tall 1 To object, spend one Objection and pay 2 Comfits.",
+        "Send Round": "1 Comfit",
+        "Send For": "2 Comfits at a Door with a Wonderland Place and a free support space."
+      },
+      "page": 80
+    },
+    "Thoughts of Dinah": {
+      "kind": "place",
+      "heading": "ALICE PLACE · HALL",
+      "fields": {
+        "Call On": "1 Comfit for Dinah.",
+        "Companion": "Nerve 1 She remembers how little an argument ever troubled the cat."
+      },
+      "page": 80
+    },
+    "Dinah": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · HALL",
+      "fields": {
+        "Contribution": "Nerve 1 Alice starts with Thoughts of Dinah. During Wandering, spend one Turn and 1 Comfit there to bring Dinah to the Riverbank.",
+        "Carry": "Take Dinah as one of Alice’s two items. If the pocket is free, add Nerve 1 to a matching requirement. This fills the pocket for the attempt. Mark Dinah used for the night."
+      },
+      "page": 81
+    },
+    "The Dodo’s Circle": {
+      "kind": "place",
+      "heading": "ALICE PLACE · HALL",
+      "fields": {
+        "Call On": "1 Comfit for The Dodo.",
+        "Companion": "Manners 1 or Lessons 1 The Dodo would like the presentation of prizes to begin."
+      },
+      "page": 81
+    },
+    "The Dodo": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · HALL",
+      "fields": {
+        "Contribution": "Manners 1 or Lessons 1",
+        "From": "The Dodo’s Circle",
+        "Carry": "Take the Dodo as one of Alice’s two items. If the pocket is free, add Manners 1 or Lessons 1 to one matching requirement. Choose just one. This fills the pocket for the attempt. Mark the Dodo used for the night."
+      },
+      "page": 81
+    },
+    "The Top of the Mushroom": {
+      "kind": "place",
+      "heading": "ALICE PLACE · WOOD",
+      "fields": {
+        "Call On": "2 Comfits for Both Sides of It.",
+        "Companion": "Tall 2 or Small 2 She keeps a piece in each hand so she can tell them apart."
+      },
+      "page": 81
+    },
+    "Both Sides of It": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · WOOD",
+      "fields": {
+        "Contribution": "Tall 2 or Small 2",
+        "From": "The Top of the Mushroom",
+        "Carry": "Take Both Sides of It as one of Alice’s two items. If the pocket is free, add Tall 2 or Small 2 to one matching requirement. Choose just one. This fills the pocket for the attempt. Mark Both Sides of It used for the night."
+      },
+      "page": 81
+    },
+    "The Cat’s Bough": {
+      "kind": "place",
+      "heading": "ALICE PLACE · WOOD",
+      "fields": {
+        "Call On": "2 Comfits for The Cheshire Cat.",
+        "Companion": "Curiosity 3, Once Only She puts the question quickly. Already there is rather less Cat."
+      },
+      "page": 81
+    },
+    "The Cheshire Cat": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · WOOD",
+      "fields": {
+        "Contribution": "Curiosity 3, Once Only",
+        "From": "The Cat’s Bough",
+        "Carry": "Take the Cheshire Cat as one of Alice’s two items. If the pocket is free, add Curiosity 3 to a matching requirement. This fills the pocket for the attempt. Even if his contribution is Ignored, remove the Cat when the attempt closes, after discarding voiced Notions."
+      },
+      "page": 81
+    },
+    "A Place at the Tea-Table": {
+      "kind": "place",
+      "heading": "ALICE PLACE · TEA-TABLE",
+      "fields": {
+        "Call On": "2 Comfits for The Hatter at Alice’s Elbow.",
+        "Companion": "Curiosity 2 At least her neighbour knows whose cup it was."
+      },
+      "page": 81
+    },
+    "The Hatter at Alice’s Elbow": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · TEA-TABLE",
+      "fields": {
+        "Contribution": "Curiosity 2",
+        "From": "A Place at the Tea-Table",
+        "Carry": "Take the Hatter as one of Alice’s two items. If the pocket is free, add Curiosity 2 to a matching requirement. This fills the pocket for the attempt. Mark the Hatter used for the night."
+      },
+      "page": 81
+    },
+    "The Duchess’s Arm": {
+      "kind": "place",
+      "heading": "ALICE PLACE · CROQUET",
+      "fields": {
+        "Call On": "1 Comfit for A Moral.",
+        "Companion": "Lessons 1 or Manners 1 There is one ready for anything Alice might say."
+      },
+      "page": 82
+    },
+    "A Moral": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · CROQUET",
+      "fields": {
+        "Contribution": "Lessons 1 or Manners 1",
+        "From": "The Duchess’s Arm",
+        "Carry": "Take A Moral as one of Alice’s two items. If the pocket is free, add Lessons 1 or Manners 1 to one matching requirement. Choose just one. This fills the pocket for the attempt. Mark A Moral used for the night."
+      },
+      "page": 82
+    },
+    "The Gryphon’s Rock": {
+      "kind": "place",
+      "heading": "ALICE PLACE · SHORE",
+      "fields": {
+        "Call On": "2 Comfits for The Gryphon.",
+        "Companion": "Nerve 2 The Gryphon gives her a moment to catch her breath, then a shove."
+      },
+      "page": 82
+    },
+    "The Gryphon": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · SHORE",
+      "fields": {
+        "Contribution": "Nerve 2",
+        "From": "The Gryphon’s Rock",
+        "Carry": "Take the Gryphon as one of Alice’s two items. If the pocket is free, add Nerve 2 to a matching requirement. This fills the pocket for the attempt. Mark the Gryphon used for the night."
+      },
+      "page": 82
+    },
+    "The Puppy’s Thistle": {
+      "kind": "place",
+      "heading": "ALICE PLACE · HALL",
+      "fields": {
+        "Call On": "1 Comfit for The Puppy.",
+        "Companion": "Tall 1 A paw comes down on the far end of her stick."
+      },
+      "page": 82
+    },
+    "The Puppy": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · HALL",
+      "fields": {
+        "Contribution": "Tall 1",
+        "From": "The Puppy’s Thistle",
+        "Carry": "Take the Puppy as one of Alice’s two items. If the pocket is free, add Tall 1 to a matching requirement. This fills the pocket for the attempt. Mark the Puppy used for the night."
+      },
+      "page": 82
+    },
+    "Bill’s Chimney": {
+      "kind": "place",
+      "heading": "ALICE PLACE · HALL",
+      "fields": {
+        "Call On": "1 Comfit for Bill.",
+        "Companion": "Small 1 Bill knows the way down. He remembers the way up rather better."
+      },
+      "page": 82
+    },
+    "Bill": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · HALL",
+      "fields": {
+        "Contribution": "Small 1",
+        "From": "Bill’s Chimney",
+        "Carry": "Take Bill as one of Alice’s two items. If the pocket is free, add Small 1 to a matching requirement. This fills the pocket for the attempt. Mark Bill used for the night."
+      },
+      "page": 82
+    },
+    "The King’s Pardon": {
+      "kind": "place",
+      "heading": "ALICE PLACE · COURT",
+      "fields": {
+        "Call On": "2 Comfits for A Pardon.",
+        "Companion": "Manners 2 It is considerably easier to bow with a pardon in one’s pocket."
+      },
+      "page": 82
+    },
+    "A Pardon": {
+      "kind": "companion",
+      "heading": "ALICE COMPANION · COURT",
+      "fields": {
+        "Contribution": "Manners 2",
+        "From": "The King’s Pardon",
+        "Carry": "Take A Pardon as one of Alice’s two items. If the pocket is free, add Manners 2 to a matching requirement. This fills the pocket for the attempt. Mark A Pardon used for the night."
+      },
+      "page": 83
+    },
+    "Bank of the Pool": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · HALL",
+      "fields": {
+        "Call On": "1 Comfit for a bound Dripping Creature at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 83
+    },
+    "Dripping Creature": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · HALL",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once per night.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 83
+    },
+    "Duchess’s Kitchen": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · WOOD",
+      "fields": {
+        "Call On": "1 Comfit for a bound Footman at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 83
+    },
+    "Footman": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · WOOD",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once per night.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 83
+    },
+    "Tea-Table": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · TEA-TABLE",
+      "fields": {
+        "Call On": "1 Comfit for a bound Guest at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 84
+    },
+    "Guest": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · TEA-TABLE",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once Only. Remove the Guest when this Try ends, even if Alice cancels its Objection.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 84
+    },
+    "Rose-Garden": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · CROQUET",
+      "fields": {
+        "Call On": "1 Comfit for a bound Card Soldier at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 84
+    },
+    "Card Soldier": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · CROQUET",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once per night.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 84
+    },
+    "Rocks": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · SHORE",
+      "fields": {
+        "Call On": "1 Comfit for a bound Lobster at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 84
+    },
+    "Lobster": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · SHORE",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once per night.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 84
+    },
+    "Jury-Box": {
+      "kind": "place",
+      "heading": "WONDERLAND PLACE · COURT",
+      "fields": {
+        "Call On": "1 Comfit for a bound Juror at this Door.",
+        "Origin": "Temporary if this Place arrives on the Door’s track. Permanent if a card puts it into play or Wonderland gains it as a reward."
+      },
+      "page": 84
+    },
+    "Juror": {
+      "kind": "companion",
+      "heading": "BOUND COMPANION · COURT",
+      "fields": {
+        "Stage Objection": "On a stage Try at this Door, spend one Objection and 1 Comfit. Mark this Companion used and choose an existing requirement below 3. Raise it by 1 if the Objection still applies after Alice’s Retort window.",
+        "Use": "Once per night.",
+        "Bound": "Stays at its Door and leaves when the Door departs."
+      },
+      "page": 84
+    }
+  },
+  "doors": {
+    "D01": {
+      "id": "D01",
+      "name": "The Little Door",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 35,
+      "kit_page": 86,
+      "entry": "The key is up on the table. What good is being the right size on the wrong side of a lock?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Tall": 1,
+              "Small": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 2,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Small": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Tall": 1,
+              "Small": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 3,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Small": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Tall": 2,
+              "Small": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 3,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Small": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Tall": 2,
+              "Small": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 2
+            },
+            {
+              "Small": 3,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Small": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Bill the Lizard"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Reach the key and shrink",
+          "B": "Inspect the lock"
+        },
+        {
+          "A": "Reckon the dose",
+          "B": "Slip under the table"
+        },
+        {
+          "A": "Squeeze through",
+          "B": "Ask to be let in"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She fetches the key before she shrinks.",
+        "Muddled Through": "She gets through. On the other side of the door she remembers what she meant to say to it.",
+        "Sentenced": "The garden stays visible through a very small opening."
+      }
+    },
+    "D02": {
+      "id": "D02",
+      "name": "The Pool of Tears",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 36,
+      "kit_page": 86,
+      "entry": "Something is swimming in Alice’s pool of tears. How should she address it?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1,
+              "Nerve": 1
+            },
+            {
+              "Small": 1,
+              "Manners": 1
+            },
+            {
+              "Tall": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1,
+              "Nerve": 1
+            },
+            {
+              "Small": 1,
+              "Manners": 1
+            },
+            {
+              "Tall": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            },
+            {
+              "Small": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            },
+            {
+              "Small": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "I",
+          "piece": "Dripping Creature"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Swim for it",
+          "B": "Hail a swimmer"
+        },
+        {
+          "A": "Steady the Mouse",
+          "B": "Paddle alongside"
+        },
+        {
+          "A": "Greet the shore party",
+          "B": "Stand to sight land"
+        }
+      ],
+      "panel": "Rows II-IV. When choosing contributions for Find the Way In here, Alice cannot use a pocket thing’s capabilities or abilities. Carried Companions and eligible Retorts work as usual.",
+      "outcomes": {
+        "Kept Her Head": "She asks the Mouse about something other than cats.",
+        "Muddled Through": "On shore the Mouse repeats Alice’s introduction, with a small improvement of its own.",
+        "Sentenced": "The Mouse reaches the bank with every hair standing on end."
+      }
+    },
+    "D03": {
+      "id": "D03",
+      "name": "A Caucus-Race",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 37,
+      "kit_page": 86,
+      "entry": "The runners have stopped in different places. Who gets to call the finish?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Tall": 1,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 1,
+              "Manners": 1
+            },
+            {
+              "Lessons": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 1,
+              "Manners": 1
+            },
+            {
+              "Lessons": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2,
+              "Manners": 1
+            },
+            {
+              "Lessons": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2,
+              "Manners": 1
+            },
+            {
+              "Lessons": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 0,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Bank of the Pool"
+        }
+      ],
+      "clean_place": "The Dodo’s Circle",
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Wave the runners on",
+          "B": "Join the inner circle"
+        },
+        {
+          "A": "Declare the finish",
+          "B": "Find the finishing line"
+        },
+        {
+          "A": "Count the prizes",
+          "B": "Offer a thimble"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice has the Dodo explain the prizes before she empties her pocket.",
+        "Muddled Through": "She accepts her prize. The Dodo puts a mark beside her name under “agreed.”",
+        "Sentenced": "The Dodo solemnly awards Alice her own thimble."
+      }
+    },
+    "D04": {
+      "id": "D04",
+      "name": "The Mouse’s Long Tale",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 38,
+      "kit_page": 86,
+      "entry": "The Mouse has come to the bend in its story and Alice is looking at its tail.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Manners": 1,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Manners": 1,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Small": 1
+            },
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Small": 1
+            },
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Mouse"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Sit ear to whisker",
+          "B": "Find the speaker"
+        },
+        {
+          "A": "Follow the history",
+          "B": "Interrupt the whisper"
+        },
+        {
+          "A": "Ask for the ending",
+          "B": "Untangle the tale"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She catches the thread in time to ask what happened next.",
+        "Muddled Through": "There’s a gap in the story. Alice nods. The Mouse appears to have been waiting for exactly that.",
+        "Sentenced": "The Mouse walks off with the ending."
+      }
+    },
+    "D05": {
+      "id": "D05",
+      "name": "The Rabbit Sends in a Little Bill",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 39,
+      "kit_page": 87,
+      "entry": "The Rabbit wants his gloves. Alice has just discovered that her arm fills his window.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Tall": 1,
+              "Manners": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Tall": 1,
+              "Manners": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Tall": 2,
+              "Manners": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Tall": 2,
+              "Manners": 1
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "II",
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Bill the Lizard"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Reach for the gloves",
+          "B": "Search the floor"
+        },
+        {
+          "A": "Bar the chimney",
+          "B": "Gauge the chimney’s width"
+        },
+        {
+          "A": "Squeeze out",
+          "B": "Lift the sash"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice finds a way outside. The Rabbit may look for his own gloves.",
+        "Muddled Through": "She gets out of the house with the Rabbit still calling her Mary Ann.",
+        "Sentenced": "Bill lands in a heap and the Rabbit still wants his gloves."
+      }
+    },
+    "D06": {
+      "id": "D06",
+      "name": "The Enormous Puppy",
+      "pool": "ordinary",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 40,
+      "kit_page": 87,
+      "entry": "A puppy considers the stick and Alice much the same size.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1
+            },
+            {
+              "Small": 1,
+              "Manners": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1
+            },
+            {
+              "Small": 1,
+              "Manners": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Small": 2,
+              "Manners": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Small": 2,
+              "Manners": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "III",
+          "piece": "Dripping Creature"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Dodge a paw",
+          "B": "Call the puppy"
+        },
+        {
+          "A": "Offer a stick",
+          "B": "Hide by the thistle"
+        },
+        {
+          "A": "Vault the stalk",
+          "B": "Send the puppy after the stick"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice stays behind the thistle while the puppy chases the stick.",
+        "Muddled Through": "Alice gets clear. The puppy believes it has taught her a trick.",
+        "Sentenced": "The puppy lies down with one paw across the path."
+      }
+    },
+    "D07": {
+      "id": "D07",
+      "name": "Advice from a Caterpillar",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Grand",
+      "guide_page": 41,
+      "kit_page": 87,
+      "entry": "”Who are you?” asks the Caterpillar, as though Alice ought to fit inside the answer.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Manners": 2,
+              "Lessons": 1
+            },
+            {
+              "Tall": 1,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Manners": 2,
+              "Lessons": 1
+            },
+            {
+              "Tall": 2,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Manners": 2,
+              "Lessons": 1
+            },
+            {
+              "Tall": 2,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Manners": 3,
+              "Lessons": 1
+            },
+            {
+              "Tall": 2,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Caterpillar"
+        }
+      ],
+      "clean_place": "The Top of the Mushroom",
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Ask his name",
+          "B": "Creep under the cap"
+        },
+        {
+          "A": "Recite for him",
+          "B": "Meet him at eye level"
+        },
+        {
+          "A": "Balance both bites",
+          "B": "Say who you are"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She leaves knowing which side will bring her up and which will bring her down.",
+        "Muddled Through": "She leaves him the last word. The Caterpillar appears to think it was her name.",
+        "Sentenced": "He takes up his pipe while she is still accounting for herself."
+      }
+    },
+    "D08": {
+      "id": "D08",
+      "name": "The Pigeon’s Nest",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Little",
+      "guide_page": 42,
+      "kit_page": 87,
+      "entry": "The Pigeon sees a long neck among her eggs. What evidence would satisfy her?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 2,
+              "Tall": 1
+            },
+            {
+              "Nerve": 2,
+              "Small": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1,
+              "Small": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 2,
+              "Tall": 2
+            },
+            {
+              "Nerve": 2,
+              "Small": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1,
+              "Small": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 2,
+              "Tall": 2
+            },
+            {
+              "Nerve": 2,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2,
+              "Small": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 2,
+              "Tall": 2
+            },
+            {
+              "Nerve": 2,
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2,
+              "Small": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Pigeon"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Rise into the nest",
+          "B": "Look between twigs"
+        },
+        {
+          "A": "Bow over the eggs",
+          "B": "Classify the bird"
+        },
+        {
+          "A": "Edge backwards down the branch",
+          "B": "Slip through the leaves"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice gets clear of the eggs without agreeing that she is a serpent.",
+        "Muddled Through": "The eggs are safe. The Pigeon files Alice under “serpents who mean well.”",
+        "Sentenced": "The Pigeon warns the next branch about the serpent."
+      }
+    },
+    "D09": {
+      "id": "D09",
+      "name": "The Fish-Footman’s Letter",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Little",
+      "guide_page": 43,
+      "kit_page": 88,
+      "entry": "The Fish-Footman brings the Duchess an invitation from the Queen. Who will take it inside?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Lessons": 3,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "III",
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Frog-Footman"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Present the invitation",
+          "B": "Slip past the wigs"
+        },
+        {
+          "A": "Reach the knocker",
+          "B": "Question the frog"
+        },
+        {
+          "A": "Read out the address",
+          "B": "Walk straight in"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice steps inside while the Frog-Footman explains why knocking is no use.",
+        "Muddled Through": "She is inside. The footman continues explaining why she is outside.",
+        "Sentenced": "The letter is accepted outdoors and the door stays shut."
+      }
+    },
+    "D10": {
+      "id": "D10",
+      "name": "Pig and Pepper",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Grand",
+      "guide_page": 44,
+      "kit_page": 88,
+      "entry": "There is pepper in the soup, in the air and apparently in the argument. How will Alice get the baby out?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Tall": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1,
+              "Tall": 1
+            },
+            {
+              "Manners": 2
+            },
+            {
+              "Tall": 1,
+              "Nerve": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Tall": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 1,
+              "Tall": 1
+            },
+            {
+              "Manners": 2
+            },
+            {
+              "Tall": 1,
+              "Nerve": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Tall": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2,
+              "Tall": 1
+            },
+            {
+              "Manners": 3
+            },
+            {
+              "Tall": 2,
+              "Nerve": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Tall": 3,
+              "Lessons": 1
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2,
+              "Tall": 1
+            },
+            {
+              "Manners": 3
+            },
+            {
+              "Tall": 2,
+              "Nerve": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Cook"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Face the pepper",
+          "B": "Slip by the pots"
+        },
+        {
+          "A": "Catch the saucepan",
+          "B": "Ask for the baby"
+        },
+        {
+          "A": "Duck out with the bundle",
+          "B": "Lift the baby clear of the pepper"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice carries the baby outside for a breath.",
+        "Muddled Through": "Alice carries the baby outside. Behind her, the Cook calls the whole affair a success.",
+        "Sentenced": "The Cook reaches for another saucepan."
+      }
+    },
+    "D11": {
+      "id": "D11",
+      "name": "The Baby Is Turning into a Pig",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Little",
+      "guide_page": 45,
+      "kit_page": 88,
+      "entry": "The bundle in her arms grunts. How long must she keep calling it a baby?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 1,
+              "Small": 1
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 1,
+              "Small": 1
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 1,
+              "Small": 1
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 2,
+              "Small": 1
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "III",
+          "piece": "Footman"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Cradle the bundle",
+          "B": "Examine its nose"
+        },
+        {
+          "A": "Lift the bonnet",
+          "B": "Challenge the grunt"
+        },
+        {
+          "A": "Set it on its feet",
+          "B": "Bid it goodbye"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "The little pig trots off, and Alice lets it go.",
+        "Muddled Through": "The pig trots off. Someone in the kitchen says what a credit it is to its nurse.",
+        "Sentenced": "The bonnet is straightened over two unmistakable ears."
+      }
+    },
+    "D12": {
+      "id": "D12",
+      "name": "Which Way I Ought to Go",
+      "pool": "ordinary",
+      "quarter": "Wood",
+      "size": "Little",
+      "guide_page": 46,
+      "kit_page": 88,
+      "entry": "The Cat wants to know where she means to go.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 1
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 1,
+              "Small": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Curiosity": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 1
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 1,
+              "Small": 1
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Curiosity": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 2,
+              "Curiosity": 1
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2,
+              "Small": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Curiosity": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 2,
+              "Curiosity": 1
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2,
+              "Small": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Curiosity": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Duchess’s Kitchen"
+        }
+      ],
+      "clean_place": "The Cat’s Bough",
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Locate the grin",
+          "B": "Tiptoe up politely"
+        },
+        {
+          "A": "Question the directions",
+          "B": "Recall the map"
+        },
+        {
+          "A": "Climb to the fork",
+          "B": "Pick a path"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "”Where does this one lead?” asks Alice.",
+        "Muddled Through": "She takes a path. The grin has already told the other path she chose it.",
+        "Sentenced": "The grin goes last. Both paths are still there."
+      }
+    },
+    "D13": {
+      "id": "D13",
+      "name": "A Mad Tea-Party",
+      "pool": "ordinary",
+      "quarter": "Tea-Table",
+      "size": "Grand",
+      "guide_page": 47,
+      "kit_page": 89,
+      "entry": "There are empty chairs everywhere. The Hatter and the March Hare cry that there is no room.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 1,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 1,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "I",
+          "piece": "The March Hare"
+        }
+      ],
+      "clean_place": "A Place at the Tea-Table",
+      "tight_from": "II",
+      "tight_pattern": [
+        "A",
+        "B",
+        "B"
+      ],
+      "captions": [
+        {
+          "A": "Ask for a chair",
+          "B": "Pull up a chair"
+        },
+        {
+          "A": "Point out the empty chairs",
+          "B": "Look into the teapot"
+        },
+        {
+          "A": "End the visit",
+          "B": "Inquire about supper"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She sits long enough to decide for herself when tea is over.",
+        "Muddled Through": "Alice leaves. The Hare lays a spoon across a cup he says he was saving for yesterday.",
+        "Sentenced": "The party moves one place and calls that hospitality."
+      }
+    },
+    "D14": {
+      "id": "D14",
+      "name": "Why Is a Raven Like a Writing-Desk?",
+      "pool": "ordinary",
+      "quarter": "Tea-Table",
+      "size": "Little",
+      "guide_page": 48,
+      "kit_page": 89,
+      "entry": "The Hatter has set a riddle. Does asking it mean he knows the answer?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2,
+              "Curiosity": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 2,
+              "Manners": 2
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2,
+              "Curiosity": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 3
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Dormouse"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Ask politely for the answer",
+          "B": "Demand an answer"
+        },
+        {
+          "A": "Compare the raven and the desk",
+          "B": "Think back to a school lesson"
+        },
+        {
+          "A": "Question the question",
+          "B": "Thank the Hatter"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice leaves the riddle where it belongs, with the Hatter.",
+        "Muddled Through": "Alice leaves. One of her guesses is now the first line of a fresh riddle.",
+        "Sentenced": "The company begins guessing again from the beginning."
+      }
+    },
+    "D15": {
+      "id": "D15",
+      "name": "The Hatter’s Watch",
+      "pool": "ordinary",
+      "quarter": "Tea-Table",
+      "size": "Little",
+      "guide_page": 49,
+      "kit_page": 89,
+      "entry": "Butter has gone into the watch. The March Hare offers a little tea.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 1,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 1,
+              "Manners": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 1,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 1,
+              "Manners": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Hatter"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Inspect the dial",
+          "B": "Ask what time it is"
+        },
+        {
+          "A": "Read the date",
+          "B": "Ask why there’s butter in the watch"
+        },
+        {
+          "A": "Pick out a crumb",
+          "B": "Ask for a dry cloth"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice can tell what day it is, even through the butter.",
+        "Muddled Through": "She gives back the watch. The Hatter accepts her visit as a unit of time.",
+        "Sentenced": "The Hatter holds the wet watch to his ear."
+      }
+    },
+    "D16": {
+      "id": "D16",
+      "name": "It’s Always Six O’Clock",
+      "pool": "ordinary",
+      "quarter": "Tea-Table",
+      "size": "Grand",
+      "guide_page": 50,
+      "kit_page": 89,
+      "entry": "It is always six. Who ever has time to wash the cups?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Curiosity": 3,
+              "Manners": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Lessons": 3,
+              "Manners": 1
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Curiosity": 3,
+              "Manners": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "IV",
+          "piece": "Time Himself"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Watch the cups move",
+          "B": "Duck under the cloth"
+        },
+        {
+          "A": "Count the used places",
+          "B": "Follow the teapot"
+        },
+        {
+          "A": "Reach a clean cup",
+          "B": "Ask who washes up"
+        }
+      ],
+      "panel": "At rows II-IV, Wonderland cannot use Put the Clock Back on this Door. A tantrum can still move it back one row.",
+      "outcomes": {
+        "Kept Her Head": "Alice leaves the table while she can still tell which cup is hers.",
+        "Muddled Through": "Alice puts down her cup. They move it along with all the others.",
+        "Sentenced": "The last cup has a ring of cold tea at the bottom."
+      }
+    },
+    "D17": {
+      "id": "D17",
+      "name": "Painting the Roses Red",
+      "pool": "ordinary",
+      "quarter": "Croquet",
+      "size": "Little",
+      "guide_page": 51,
+      "kit_page": 90,
+      "entry": "White shows through the red paint. Must Alice help hide the roses, the gardeners or the mistake?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Manners": 2,
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Manners": 2
+            },
+            {
+              "Manners": 2,
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 2,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Manners": 2,
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Manners": 1
+            },
+            {
+              "Manners": 2,
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "III",
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Two, Five and Seven"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Inspect the blooms",
+          "B": "Hide behind the hedge"
+        },
+        {
+          "A": "Count the coats of paint",
+          "B": "Find the white patch"
+        },
+        {
+          "A": "Address the Queen",
+          "B": "Lift the gardeners clear"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "The Queen counts the bushes. Alice knows where the three gardeners are.",
+        "Muddled Through": "The gardeners creep away. One red fingerprint goes into the Queen’s book.",
+        "Sentenced": "The Queen records three sentences. Nobody can show her three heads."
+      }
+    },
+    "D18": {
+      "id": "D18",
+      "name": "The Queen’s Procession",
+      "pool": "ordinary",
+      "quarter": "Croquet",
+      "size": "Grand",
+      "guide_page": 52,
+      "kit_page": 90,
+      "entry": "The procession has reached the gardeners lying face down. Is Alice expected to join them?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Nerve": 3,
+              "Tall": 1
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Nerve": 3,
+              "Tall": 1
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Nerve": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "II",
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Card Soldier"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Acknowledge the court",
+          "B": "Duck past the knaves"
+        },
+        {
+          "A": "Stand up to royalty",
+          "B": "Recite the order of march"
+        },
+        {
+          "A": "Slip through the train",
+          "B": "Refuse to kneel"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice gives the gardeners’ names in her own voice as the procession goes by.",
+        "Muddled Through": "Alice comes out at the rear. The knave’s list says she led the procession.",
+        "Sentenced": "The procession passes and everybody waits for permission to get up."
+      }
+    },
+    "D19": {
+      "id": "D19",
+      "name": "The Queen’s Croquet-Ground",
+      "pool": "ordinary",
+      "quarter": "Croquet",
+      "size": "Grand",
+      "guide_page": 53,
+      "kit_page": 90,
+      "entry": "The mallet looks back at her. The hoop is marching off. Where is a fair shot supposed to go?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 1,
+              "Small": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 1,
+              "Small": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Tall": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 2,
+              "Small": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Small": 3
+            },
+            {
+              "Tall": 3,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 2,
+              "Small": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "III",
+      "arrivals": [
+        {
+          "row": "III",
+          "piece": "The Executioner"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Crawl through a hoop",
+          "B": "Greet the mallet"
+        },
+        {
+          "A": "Sight along the flamingo’s neck",
+          "B": "Steady the hedgehog"
+        },
+        {
+          "A": "Call the score",
+          "B": "Escort the hoop back"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice attends to the flamingo before the score.",
+        "Muddled Through": "She hands back the flamingo. The scorekeeper credits the hoop with her shot.",
+        "Sentenced": "The Queen wins a game whose hoops have gone home."
+      }
+    },
+    "D20": {
+      "id": "D20",
+      "name": "The Cat’s Head",
+      "pool": "ordinary",
+      "quarter": "Croquet",
+      "size": "Little",
+      "guide_page": 54,
+      "kit_page": 90,
+      "entry": "The executioner can see a head and no neck. Who has to settle the point?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Nerve": 2,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 2,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 3,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2,
+              "Small": 1
+            },
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Nerve": 3,
+              "Manners": 1
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2,
+              "Small": 1
+            },
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": "III",
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Executioner"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Find the grin",
+          "B": "Brave the hedge"
+        },
+        {
+          "A": "Meet the Cat’s eye",
+          "B": "Ask the King"
+        },
+        {
+          "A": "Address the officials",
+          "B": "Cite the rule"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice tells them the Cat belongs to the Duchess. By the time they fetch her, only the argument is left.",
+        "Muddled Through": "By the time the Cat fades, the minutes of the meeting have given it a body.",
+        "Sentenced": "The officials enter the disagreement in the record and keep their posts."
+      }
+    },
+    "D21": {
+      "id": "D21",
+      "name": "The Duchess Finds a Moral",
+      "pool": "ordinary",
+      "quarter": "Croquet",
+      "size": "Little",
+      "guide_page": 55,
+      "kit_page": 91,
+      "entry": "The Duchess has her arm through Alice’s and a moral ready for anything Alice might say.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "III",
+          "piece": "The Duchess"
+        }
+      ],
+      "clean_place": "The Duchess’s Arm",
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Offer an arm",
+          "B": "Avoid the chin"
+        },
+        {
+          "A": "Parse the moral",
+          "B": "Look over her shoulder"
+        },
+        {
+          "A": "Slip free of the Duchess’s arm",
+          "B": "Say goodbye politely"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice keeps one thought to herself all the way to the turning.",
+        "Muddled Through": "Alice gets her arm free. The Duchess keeps the part of their conversation that rhymes.",
+        "Sentenced": "The Duchess supplies both the conversation and its lesson."
+      }
+    },
+    "D22": {
+      "id": "D22",
+      "name": "The Mock Turtle’s Story",
+      "pool": "ordinary",
+      "quarter": "Shore",
+      "size": "Grand",
+      "guide_page": 56,
+      "kit_page": 91,
+      "entry": "The Mock Turtle must catch his breath before he can tell her why he sighs.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 1,
+              "Lessons": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            },
+            {
+              "Manners": 1,
+              "Lessons": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 2,
+              "Lessons": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3,
+              "Nerve": 1
+            },
+            {
+              "Curiosity": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            },
+            {
+              "Manners": 2,
+              "Lessons": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Mock Turtle"
+        }
+      ],
+      "clean_place": "The Gryphon’s Rock",
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Let the Mock Turtle catch his breath",
+          "B": "Ask about the tears"
+        },
+        {
+          "A": "Correct the lesson",
+          "B": "Stand to hear the tale"
+        },
+        {
+          "A": "Ask one more question",
+          "B": "Thank the storyteller"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice waits through the silence and hears how school began.",
+        "Muddled Through": "On the way back, Alice remembers which part of the lesson she never quite understood.",
+        "Sentenced": "The Gryphon declares the story finished for him."
+      }
+    },
+    "D23": {
+      "id": "D23",
+      "name": "The Lobster Quadrille",
+      "pool": "ordinary",
+      "quarter": "Shore",
+      "size": "Grand",
+      "guide_page": 57,
+      "kit_page": 91,
+      "entry": "The Gryphon and the Mock Turtle show Alice the first figure. Where is the lobster supposed to land?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 2
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 1,
+              "Tall": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 1,
+              "Tall": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 2,
+              "Tall": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 3
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Curiosity": 2,
+              "Tall": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Lobster"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "B",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Choose a partner",
+          "B": "Slide into line"
+        },
+        {
+          "A": "Count the figures",
+          "B": "Watch the long throw"
+        },
+        {
+          "A": "Catch the lobster",
+          "B": "Bow out of the dance"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She works out where the lobster is to land before anybody counts to three.",
+        "Muddled Through": "She comes ashore. Her name has gone down for the next dance.",
+        "Sentenced": "The demonstration begins from the top."
+      }
+    },
+    "D24": {
+      "id": "D24",
+      "name": "Reeling and Writhing",
+      "pool": "ordinary",
+      "quarter": "Shore",
+      "size": "Little",
+      "guide_page": 58,
+      "kit_page": 91,
+      "entry": "The course gets shorter every day. What lesson is left at the end?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 2,
+              "Lessons": 1
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Small": 2,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2,
+              "Lessons": 2
+            },
+            {
+              "Lessons": 3
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Small": 2,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Manners": 2,
+              "Lessons": 2
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 1
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Small": 3,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Manners": 2,
+              "Lessons": 2
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 3
+            },
+            {
+              "Small": 3,
+              "Curiosity": 1
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Rocks"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Take your place",
+          "B": "Ask about school"
+        },
+        {
+          "A": "Work the sum",
+          "B": "Read the fine print"
+        },
+        {
+          "A": "Show your working",
+          "B": "Excuse yourself"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice counts down to the holiday on the eleventh day. What did they do on the twelfth?",
+        "Muddled Through": "Alice is excused. For homework, she gets the very sum she asked about.",
+        "Sentenced": "The timetable is recited a second time, rather louder."
+      }
+    },
+    "D25": {
+      "id": "D25",
+      "name": "‘Tis the Voice of the Lobster",
+      "pool": "ordinary",
+      "quarter": "Shore",
+      "size": "Little",
+      "guide_page": 59,
+      "kit_page": 92,
+      "entry": "Alice knows how the verse begins. The words in her mouth have other plans.",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Lessons": 2
+            },
+            {
+              "Curiosity": 1,
+              "Small": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1
+            },
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Lessons": 2
+            },
+            {
+              "Curiosity": 1,
+              "Small": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 1
+            },
+            {
+              "Small": 2
+            },
+            {
+              "Lessons": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Lessons": 3
+            },
+            {
+              "Curiosity": 1,
+              "Small": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Lessons": 3
+            },
+            {
+              "Curiosity": 2,
+              "Small": 1
+            },
+            {
+              "Nerve": 3
+            }
+          ],
+          "B": [
+            {
+              "Nerve": 2
+            },
+            {
+              "Small": 3
+            },
+            {
+              "Lessons": 3
+            }
+          ]
+        }
+      },
+      "clean": 1,
+      "sentence": 1,
+      "token_supply": 1,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "III",
+          "piece": "Lobster"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Recall the first line",
+          "B": "Start reciting"
+        },
+        {
+          "A": "Inspect the lobster’s toes",
+          "B": "Crouch beside the shingle"
+        },
+        {
+          "A": "Stop the recital",
+          "B": "Finish the stanza"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice listens to the last words out of her mouth. Did she really say that?",
+        "Muddled Through": "The Gryphon repeats her mistake on the beat, as if it belonged there.",
+        "Sentenced": "The Gryphon calls for the next verse."
+      }
+    },
+    "D26": {
+      "id": "D26",
+      "name": "The Jurors Write Down Their Names",
+      "pool": "ordinary",
+      "quarter": "Court",
+      "size": "Little",
+      "guide_page": 60,
+      "kit_page": 92,
+      "entry": "The jurors are writing their names down. What are they afraid of forgetting?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 1,
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 2,
+              "Nerve": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 1,
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 2
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 2,
+              "Lessons": 1
+            },
+            {
+              "Small": 2,
+              "Nerve": 1
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Small": 1,
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 2
+            },
+            {
+              "Nerve": 3,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Small": 3,
+              "Nerve": 1
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Small": 2,
+              "Curiosity": 2
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 2
+            },
+            {
+              "Nerve": 3,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Manners": 3
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 1
+            },
+            {
+              "Small": 3,
+              "Nerve": 1
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "Jury-Box"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Read the nearest slate",
+          "B": "Request a hearing"
+        },
+        {
+          "A": "Cross-examine a juror",
+          "B": "Compare the names"
+        },
+        {
+          "A": "Stand tall and address the jury",
+          "B": "Whisper to a juror"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice asks the question before they can enter it as evidence.",
+        "Muddled Through": "She gets past the box. A juror adds “witness agrees” and underlines it twice.",
+        "Sentenced": "Eleven slates now bear a copy of the twelfth juror’s mistake. ♥ active from III. If Alice finishes this Door cleanly or muddles through at any row, Wonderland books a Trial at Prize-Giving step 3 if none has been booked."
+      }
+    },
+    "D27": {
+      "id": "D27",
+      "name": "The Hatter Gives Evidence",
+      "pool": "ordinary",
+      "quarter": "Court",
+      "size": "Grand",
+      "guide_page": 61,
+      "kit_page": 92,
+      "entry": "The Hatter brought his bread and butter to the witness box. Which part is evidence?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Tall": 2
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Tall": 3
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 2
+            },
+            {
+              "Nerve": 2
+            },
+            {
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "A": [
+            {
+              "Tall": 3
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 2,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        },
+        "IV": {
+          "A": [
+            {
+              "Tall": 3
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Nerve": 3,
+              "Tall": 1
+            }
+          ],
+          "B": [
+            {
+              "Small": 3
+            },
+            {
+              "Nerve": 3
+            },
+            {
+              "Manners": 3
+            }
+          ]
+        }
+      },
+      "clean": 2,
+      "sentence": 2,
+      "token_supply": 2,
+      "notice_row": "III",
+      "sentence_row": "IV",
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "II",
+          "piece": "The Officers of the Court"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": "III",
+      "tight_pattern": [
+        "A",
+        "A",
+        "A"
+      ],
+      "captions": [
+        {
+          "A": "Look over the jury",
+          "B": "Edge between benches"
+        },
+        {
+          "A": "Test the testimony",
+          "B": "Challenge the date"
+        },
+        {
+          "A": "Rise to be heard",
+          "B": "Excuse the witness"
+        }
+      ],
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "The Hatter takes a bite out of his teacup. Alice waits for him to finish his answer.",
+        "Muddled Through": "The Hatter leaves crumbs on the rail. The King orders one preserved as a quotation.",
+        "Sentenced": "The witness leaves without his shoes and the court calls that progress. ♥ active from III. If Alice finishes this Door cleanly or muddles through at any row, Wonderland books a Trial at Prize-Giving step 3 if none has been booked."
+      }
+    },
+    "T1": {
+      "id": "T1",
+      "name": "Who Stole the Tarts?",
+      "pool": "Trial",
+      "quarter": "Court",
+      "size": "Grand",
+      "guide_page": 62,
+      "kit_page": 93,
+      "entry": "The King holds up a verse. Which word in it mentions a tart?",
+      "rows": {
+        "I": {
+          "single": [
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            }
+          ]
+        },
+        "II": {
+          "single": [
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Curiosity": 2,
+              "Nerve": 1
+            }
+          ]
+        },
+        "III": {
+          "single": [
+            {
+              "Curiosity": 2,
+              "Manners": 2
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Curiosity": 3,
+              "Lessons": 2
+            }
+          ]
+        }
+      },
+      "clean": 3,
+      "sentence": 3,
+      "token_supply": 3,
+      "notice_row": "II",
+      "sentence_row": "III",
+      "heart_from": "I",
+      "arrivals": [],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "The King reads it again. The tarts get no closer to the Knave of Hearts.",
+        "Muddled Through": "The clerk writes “a verse was produced” and draws a little tart beside it.",
+        "Sentenced": "They file the poem under Pastry and order the next witness to speak in rhyme.",
+        "Still live": "The jurors count the tarts once more. The number of verses bothers them."
+      }
+    },
+    "T2": {
+      "id": "T2",
+      "name": "Alice’s Evidence",
+      "pool": "Trial",
+      "quarter": "Court",
+      "size": "Grand",
+      "guide_page": 62,
+      "kit_page": 93,
+      "entry": "Alice rises to give evidence. Her skirt catches the jury-box and the jurors tumble out. Who will put whom right?",
+      "rows": {
+        "I": {
+          "single": [
+            {
+              "Nerve": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 2,
+              "Lessons": 1
+            },
+            {
+              "Tall": 2,
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "single": [
+            {
+              "Nerve": 2,
+              "Manners": 1
+            },
+            {
+              "Tall": 2,
+              "Lessons": 1
+            },
+            {
+              "Tall": 2,
+              "Nerve": 2
+            }
+          ]
+        },
+        "III": {
+          "single": [
+            {
+              "Nerve": 2,
+              "Manners": 2
+            },
+            {
+              "Tall": 2,
+              "Lessons": 2
+            },
+            {
+              "Tall": 3,
+              "Nerve": 2
+            }
+          ]
+        }
+      },
+      "clean": 3,
+      "sentence": 3,
+      "token_supply": 3,
+      "notice_row": "II",
+      "sentence_row": "III",
+      "heart_from": "I",
+      "arrivals": [],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice sets the last juror upright and gives her evidence from her own two feet.",
+        "Muddled Through": "Alice gets the jury back into its box. One small creature goes on recording everything upside down.",
+        "Sentenced": "The King gives the empty space where the witness stood a particularly severe look.",
+        "Still live": "Every face in the court tilts up towards the witness."
+      }
+    },
+    "T3": {
+      "id": "T3",
+      "name": "Sentence First",
+      "pool": "Trial",
+      "quarter": "Court",
+      "size": "Grand",
+      "guide_page": 62,
+      "kit_page": 93,
+      "entry": "The sentence is written out. The space for the verdict is perfectly clean.",
+      "rows": {
+        "I": {
+          "single": [
+            {
+              "Manners": 2
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2,
+              "Manners": 1
+            }
+          ]
+        },
+        "II": {
+          "single": [
+            {
+              "Manners": 2,
+              "Nerve": 1
+            },
+            {
+              "Nerve": 2,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 2,
+              "Manners": 2
+            }
+          ]
+        },
+        "III": {
+          "single": [
+            {
+              "Manners": 2,
+              "Nerve": 2
+            },
+            {
+              "Nerve": 3,
+              "Lessons": 1
+            },
+            {
+              "Nerve": 3,
+              "Manners": 2
+            }
+          ]
+        }
+      },
+      "clean": 3,
+      "sentence": 3,
+      "token_supply": 3,
+      "notice_row": "II",
+      "sentence_row": "III",
+      "heart_from": "I",
+      "arrivals": [],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "Alice asks the jury to read the blank aloud. For once the whole court gives the same answer.",
+        "Muddled Through": "The Queen gets her sentence. The clerk has to leave room for what Alice said about it.",
+        "Sentenced": "The sentence is signed. The King wonders which side of the paper the verdict should go on.",
+        "Still live": "One white space remains between the charge and the signature. The clerk keeps his finger on it."
+      }
+    },
+    "O1": {
+      "id": "O1",
+      "name": "“DRINK ME”",
+      "pool": "opener",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 63,
+      "kit_page": 94,
+      "entry": "The bottle has instructions for drinking it. Where are the instructions for afterwards?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 2,
+              "Curiosity": 1
+            },
+            {
+              "Small": 2
+            }
+          ],
+          "B": [
+            {
+              "Lessons": 1
+            },
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Curiosity": 2
+            },
+            {
+              "Lessons": 3,
+              "Curiosity": 1
+            },
+            {
+              "Small": 3
+            }
+          ],
+          "B": [
+            {
+              "Lessons": 1
+            },
+            {
+              "Nerve": 1,
+              "Small": 1
+            },
+            {
+              "Nerve": 2
+            }
+          ]
+        }
+      },
+      "clean": 0,
+      "sentence": 0,
+      "token_supply": 0,
+      "notice_row": null,
+      "sentence_row": null,
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "I",
+          "piece": "Dripping Creature"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She sets the bottle down. A moment later she has to reach up to put the cork back.",
+        "Muddled Through": "By the time she thinks of a second question, she is looking up at the first line of the label.",
+        "Left behind": "The bottle keeps its cork."
+      }
+    },
+    "O2": {
+      "id": "O2",
+      "name": "“EAT ME”",
+      "pool": "opener",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 63,
+      "kit_page": 94,
+      "entry": "The currants spell out what she ought to do. Which end of the message should she bite first?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Small": 1
+            },
+            {
+              "Curiosity": 2
+            },
+            {
+              "Tall": 2
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 1,
+              "Manners": 1
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 1
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Small": 2
+            },
+            {
+              "Curiosity": 3
+            },
+            {
+              "Tall": 3
+            }
+          ],
+          "B": [
+            {
+              "Curiosity": 1
+            },
+            {
+              "Lessons": 1,
+              "Manners": 1
+            },
+            {
+              "Nerve": 1,
+              "Curiosity": 1
+            }
+          ]
+        }
+      },
+      "clean": 0,
+      "sentence": 0,
+      "token_supply": 0,
+      "notice_row": null,
+      "sentence_row": null,
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "I",
+          "piece": "Dripping Creature"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "A currant drops from her fingers. She has time to wonder how far it will fall.",
+        "Muddled Through": "She eats the last word before she can decide whether she agrees with it.",
+        "Left behind": "The cake waits under the table with its message intact."
+      }
+    },
+    "O3": {
+      "id": "O3",
+      "name": "The Fan and the Gloves",
+      "pool": "opener",
+      "quarter": "Hall",
+      "size": "Little",
+      "guide_page": 63,
+      "kit_page": 94,
+      "entry": "Two gloves and a fan lie where the Rabbit dropped them. Which could be returned to him first?",
+      "rows": {
+        "I": {
+          "A": [
+            {
+              "Manners": 1
+            },
+            {
+              "Curiosity": 2,
+              "Manners": 1
+            },
+            {
+              "Manners": 2
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Tall": 1,
+              "Nerve": 1
+            },
+            {
+              "Small": 2
+            }
+          ]
+        },
+        "II": {
+          "A": [
+            {
+              "Manners": 2
+            },
+            {
+              "Curiosity": 3,
+              "Manners": 1
+            },
+            {
+              "Manners": 3
+            }
+          ],
+          "B": [
+            {
+              "Small": 1
+            },
+            {
+              "Tall": 1,
+              "Nerve": 1
+            },
+            {
+              "Small": 2
+            }
+          ]
+        }
+      },
+      "clean": 0,
+      "sentence": 0,
+      "token_supply": 0,
+      "notice_row": null,
+      "sentence_row": null,
+      "heart_from": null,
+      "arrivals": [
+        {
+          "row": "I",
+          "piece": "Dripping Creature"
+        }
+      ],
+      "clean_place": null,
+      "tight_from": null,
+      "tight_pattern": null,
+      "captions": null,
+      "panel": null,
+      "outcomes": {
+        "Kept Her Head": "She gathers up the things while the Rabbit is still in sight. For once she has a minute in hand.",
+        "Muddled Through": "She has the fan and gloves. The Rabbit has the idea that he sent her for them.",
+        "Left behind": "Two white thumbs point down the hall after their owner."
+      }
+    }
+  }
+}

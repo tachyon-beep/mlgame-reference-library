@@ -4,7 +4,7 @@ Thirty programs, each read three ways. These are alternative endings to the same
 
 A **Secure** finishes all three stages cleanly and pays the printed Crew award, seal bonuses and any Secure reward. A **Salvage** also finishes the job, after at least one concession. World earns a point per conceded clause, and the Crew takes no points or holding from the job. In each Salvage below, somebody can say what the visit achieved and somebody can say what it cost. A **Airs** happens when a program reaches Sign-Off on its final panel and the Crew has neither Secured nor Salvaged it. An unattended program can still be there tomorrow. A failed attempt can still be retried tonight. Printed Ratings payments, airing awards, caps, rewards and departure procedures apply as usual. [Program pool](../playtest/programmes.md) · [Night and Sign-Off rules](../playtest/rulebook.md)
 
-Most of these stories end by the next morning, while somebody can still call the desk or change the listing in the shop. Each ending stands on its own. Either of Cal’s weather reports can be the only one you play. For the shop-window listings, the classmates’ feed and the friends’ own reasons to tune in, see the [Bellweather opening](../edition/bellweather.md).
+Most of these stories end by the next morning, while somebody can still call the desk or change the listing in the shop. Each ending stands on its own. Either of Cal’s weather reports can be the only one you play. For the shop-window listings, the classmates’ feed and the friends’ own reasons to tune in, see the [Bellweather opening](bellweather.md).
 
 ## P01 — The Weather Loop
 
@@ -334,7 +334,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P27 Messages After Sign-off** · Call-In Line · 2 points. The caller calls every morning and starts again from the beginning. The Line answers every time, in a voice he almost knows, and never once asks him to hurry. It goes on for eleven years. He never reaches the end of what he meant to say. By the fourth year his brother no longer comes to the phone with him.
 
-**P28 The Reunion Arrives** · Host · 2 points. The call goes well. She is in every reunion photograph after that, and she never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, and they become how Bellweather does every gathering.
+**P28 The Reunion Arrives** · Host · 3 points. The call goes well. She is in every reunion photograph after that, and she never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, and they become how Bellweather does every gathering.
 
 **P29 The Sponsors Pull Out** · Booking · 1 point. The replacement script is the version people remember. The sponsor’s next three scripts arrive before the producers ask for them. The rehearsed piece never airs.
 
@@ -359,7 +359,7 @@ By now Channel 47 is on around the clock and the goodnight song never plays. Som
 
 ### If the Crew won
 
-Reaching 10 is how the Crew wins. What it means is quieter than beating the station. The friends have done its work well enough, for long enough, that it has stopped trying to do that work its own way. It hasn’t gone anywhere. The town still needs rides arranged, warnings read and a room for the repair club, and Channel 47 is what that need became when nobody else was meeting it. For as long as the friends keep doing the work, the station is satisfied.
+Reaching 10 is how the Crew wins. What it means is quieter than beating the station. The friends have done its work well enough, for long enough, that it has stopped trying to do that work its own way. It hasn’t gone anywhere. The town still needs rides arranged, warnings read and a room for the repair club, and Channel 47 is what that need became when nobody else was meeting it. For as long as the friends keep doing the work, the station leaves it with them.
 
 Read the World’s program lines first. Then, for each of these programs the Crew Secured, read what 47 kept. Finish with the Handover.
 
@@ -379,10 +379,10 @@ Read the World’s program lines first. Then, for each of these programs the Cre
 
 **P27 Messages After Sign-off.** Anything recorded after sign-off goes on a separate reel for the caller to hear first. Devon checks the reel every night. Nobody else has offered to.
 
-**The Handover.** A Friday, some months on. Channel 47 signs on at seven, the way it does every night. The six have a rota now, taped inside the booth door, and somebody’s name is on every night of it. It filled up one evening at a time, because somebody always had to be there. Every guest’s goodbye goes out the way they asked for it. At sign-off the Host reads next week’s schedule, and then, the way a station thanks its crew, next week’s rota. It sounds pleased. It has stopped reaching for the town. It doesn’t need to; the work is getting done. The late bus is still cut, and the library still heats one room. Nobody in the Basin has found another way to do the work, and until somebody does, the six of them are what the town has.
+**The Handover.** A Friday, some months on. Channel 47 signs on at seven, the way it does every night. The six have a rota now, taped inside the booth door, and somebody’s name is on every night of it. It filled up one evening at a time, because somebody always had to be there. Every guest’s goodbye goes out the way they asked for it. At sign-off the Host reads next week’s schedule, and then, the way a station thanks its crew, next week’s rota. It sounds pleased. It has stopped reaching for the town; the work is getting done. Booking has penciled in an extra half-hour. The late bus is still cut, and the library still heats one room. Nobody in the Basin has found another way to do the work, and until somebody does, the six of them are what the town has.
 
 It’s a good arrangement. It holds for as long as somebody keeps it.
 
 ---
 
-Program endings for *The One Who Stayed*, r13. Program situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are original to this edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Program endings for *The One Who Stayed*, RC2. Program situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are original to this edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

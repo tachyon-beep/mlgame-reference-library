@@ -171,6 +171,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .tows-panel__row--head { flex: none; }
 .tows-panel__colhead { padding: var(--space-1) 0 var(--space-1) var(--space-1); color: var(--ink-soft); text-transform: uppercase; }
 .tows-panel__colhead:first-child { padding-left: 0; }
+.tows-panel__routename { display: flex; gap: 5px; align-items: baseline; margin-top: 1px; font-family: var(--font-rules); font-size: 9.2px; font-style: italic; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
+.tows-panel__routename .code { flex: none; width: 8px; font-style: normal; font-weight: 700; color: var(--ink-soft); }
 .tows-panel__num { display: flex; padding: 3px var(--space-1) var(--space-1) 1px; }
 .tows-panel__row.has-effect .tows-panel__num { grid-row: span 2; }
 .tows-dial__cell--row { flex: 1; flex-direction: column; gap: 1px; width: auto; height: auto; min-height: 28px; }
@@ -178,7 +180,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .tows-panel__row.is-tight .tows-dial__cell--row { border-top-width: 3px; }
 .tows-panel__cell { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: var(--space-1) 0 var(--space-1) var(--space-1); }
 .tows-panel__row.has-effect .tows-panel__cell { padding-bottom: 1px; }
-.tows-panel__effect { grid-column: 2 / -1; padding: 1px 0 var(--space-1) var(--space-1); color: var(--ink); }
+.tows-panel__effect { grid-column: 2 / -1; padding: 1px 0 var(--space-1) 14px; color: var(--ink); }
 .tows-panel__row.is-current .tows-panel__cell, .tows-panel__row.is-current .tows-panel__effect { background: var(--paper-shade); }
 .tows-panel__row.is-current .tows-dial__cell { outline: var(--stroke-rule) solid var(--ink); outline-offset: 1px; }
 .tows-panel__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); color: var(--ink-soft); }
