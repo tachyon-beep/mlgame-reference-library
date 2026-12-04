@@ -11,7 +11,7 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards (27 for the shuffle and three finales), the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, fixtures, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies visible.
 
-**The prelude.** [Before the Schedule](#before-the-schedule), below, is an optional opening for a group starting its first full match together. Play it, then come back for steps 1–3. Otherwise read O0 Sign-On aloud and begin at step 1.
+**The prelude.** Every match opens with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3.
 
 1. Set the three **finales** face up beside the listings. Their headers are marked Finale. Shuffle **only the minor programs**. Deal five face up in a row, left to right. Set their dials to **I, II, III, I, II**. Shuffle the other 22 programs together. Deal 13 face up in a row as the listings. Both players can see their full order. Put the last 9 away unseen.
 2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Roster. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Specialists always enter face up.
@@ -49,7 +49,7 @@ Channel 47 has been back for one night and nobody knows why. Before its schedule
 
 Now carry out setup steps 1–3 as printed, then apply the result. Add a Head start to the crew's starting position. For the residue, the World places the faction helper of any one of the five opening programs at that program, within its room. Something followed the crew home. It follows the ordinary helper rules.
 
-Prelude Nights are not cycles. Cycle 1 begins at Dawn 1. If you skip the prelude there is no Head start and no residue.
+Prelude Nights are not cycles. Cycle 1 begins at Dawn 1.
 
 ### 1. Dawn
 

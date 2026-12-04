@@ -29,7 +29,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 
 **Then set up the match** exactly as the rulebook prints it. Afterward apply the result. A Head start is added to the crew's starting position. The residue is one free helper: the World places the faction helper of any one of the five opening programs at that program, within its room. It follows the ordinary helper rules.
 
-Prelude Nights are not cycles. Cycle 1 begins at the first Dawn after setup. Players who know the game can skip the prelude: set up as printed, with no Head start and no residue.
+Prelude Nights are not cycles. Cycle 1 begins at the first Dawn after setup. Every match plays the prelude, including matches between players who know the game well.
 
 ## O0 — Sign-On
 

@@ -318,3 +318,7 @@ The neutral rules thread pinned TOWS to card engine version 0001.20261128T1215Z 
 - **Prelude Dawn.** The book read as if effort is raised only on the second Night. Effort is raised and Fatigue cleared every Night; the second Night also moves each opener to II and resets helper uses. The order now matches the engine, in both the Rulebook and the prelude source.
 
 Not taken: the optional note that a reclaimed Plan of known identity is the one visible exception to hand privacy. The engine states it, and the book doesn't need to repeat it. Rulebook re-released at 103 pages.
+
+### RC2-24 · The prelude is part of every match (4 Dec)
+
+John ruled that the prelude is core to every 0001 game, and the Docket engine makes it core (AU-04, SU-09). The rc2 book still printed *Before the Schedule* as optional for a first match, with a way to skip it. Every mention now says every match opens with it, and the skip wording is gone: the Rulebook's setup and prelude sections, the quick reference, the prelude sheet, the kit's start guide, and the "How it plays" line in the Card Game Setting Guide. No other rule changed. Rulebook re-released at 103 pages; the Card Game Setting Guide was rebuilt at 26 pages.

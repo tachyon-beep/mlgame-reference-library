@@ -9,7 +9,7 @@ The **Crew** are six old friends choosing one job each night. The **World** prog
 
 ## Setup and the day
 
-**Prelude (optional):** read O0; openers O1–O3 at I with one helper each; World adds two helpers and takes 3 Supplies. Up to two Nights with no Day, cards, Look In or points: Crew commits exactly two friends; World uses helpers only. Ends when Crew Secures or Salvages an opener, or after the second Night. A Secure gives its Head start; otherwise World places one free helper after setup.
+**Prelude (every match):** read O0; openers O1–O3 at I with one helper each; World adds two helpers and takes 3 Supplies. Up to two Nights with no Day, cards, Look In or points: Crew commits exactly two friends; World uses helpers only. Ends when Crew Secures or Salvages an opener, or after the second Night. A Secure gives its Head start; otherwise World places one free helper after setup.
 
 Deal five shuffled minor programs in a row, left to right, at I, II, III, I, II. Put each program's airing award on it as point tokens, one marked as its Ratings token if it has a Ratings mark. Set the three finales face up beside the listings. Shuffle the other 22; show 13 as the listings and put 9 away unseen. Put X00 at the second program; resolve each program's arrivals through its starting position, in deal order. Crew takes H14; World places up to three free specialists. Each seat starts at 0 points, 5 Supplies and five cards. Friends start at home with no effort.
 
