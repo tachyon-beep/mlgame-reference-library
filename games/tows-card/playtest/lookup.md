@@ -1,6 +1,6 @@
 ## Finding a ruling at the table
 
-**Start of play.** *Put the town on the table* covers the opening five programs, the listings, the starting fixture and the free placements. The *Card Reference* lists each program by number and name, and each helper beside the holding that hires it. Both players can consult it at any time. A hidden piece keeps its privately fixed identity until a rule reveals it.
+**Start of play.** *Put the town on the table* covers the difficulty, the opening programs, the listings, the starting fixture and the free placements. The *Card Reference* lists each program by number and name, and each helper beside the holding that hires it. Both players can consult it at any time. A hidden piece keeps its privately fixed identity until a rule reveals it.
 
 | What the players need to decide | Where to look |
 |---|---|

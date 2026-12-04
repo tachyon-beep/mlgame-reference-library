@@ -13,9 +13,9 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Attachment | A face-up card on a legal host. It travels with a surviving host and is inactive on standby. Secure has special cleanup for assigned hosts. | RD-12 |
 | Barred | A printed prohibition on use or contribution at the named place and stage. | Terms |
 | Bound | A World helper or temporary holding belongs to its local program and leaves with it. | Sign-Off |
-| Break | At Strain 3 a fixture loses its obstruction and its program usually retreats. A clean anchor breaks it in place. | RD-7 |
+| Break | At Strain 3 a fixture loses its obstruction and its program usually retreats, once any attempt under way has closed. A clean anchor breaks it in place. | RD-7 |
 | Broadcast | A Plan bearing this word transmits at invocation. A committed person or carried item supplying Signal can cause a separate base transmission. | Night |
-| Bump | After World income is settled, remove excess programs to return the board to five. | Sign-Off |
+| Bump | After World income is settled, remove excess programs to return the board to the live count. | Sign-Off |
 | Called Away | Disable a matching nonleader or unused carried item until Dawn. Receiving effort does not end Called Away. | Terms |
 | Capability | Wiring, Privacy, Voice, Hands, Memory or Signal. Each paid source supplies one matching capability to one clause. | Night |
 | Cheap / Costly | Use the highest applicable reduction and the highest increase once each on the Supply payment. | RD-13 |
@@ -36,6 +36,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Insistent | A figure's printed +1 addition or raise uses its highest Insistent rating, capped at level 3. | RD-12 |
 | Intervention | One eligible World response to a declared Take or anchor attempt. | Night |
 | Listings | The 13 programs dealt face up in a row at setup. The World refills the board from the first two. | Dawn |
+| Live count | How many programs stay live at once: four in the standard game, three for an easier game for the crew, five for a harder one. Agreed before the prelude. | Setup |
 | Notes | Local crew information counters. Spend one in a reveal window to learn a hidden identity at that program. | RD-9 |
 | Once Only | A paid intervention or committed contribution consumes the piece. Remove it at attempt close even after cancellation or talking over. | Terms |
 | Overrun | Six cues used with stages outstanding. Record a World point, fatigue the party and remove carried helpers. | RD-4 |

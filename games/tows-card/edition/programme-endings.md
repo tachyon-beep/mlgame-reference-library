@@ -88,7 +88,7 @@ If you called the shop, what happened to Friday in the window? The booth still h
 
 **Airs.** The Host thanks Mara. The paper window opens one last time. Katie and her dad stay on the phone through the first commercials, talking about the kitchen table where they wrote the letter. Next morning Katie meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Katie looks so pleased to have found someone else who remembers it. Mara remembers the away game. Katie is still standing there with her hand on Mara’s sleeve. Someone has already told her which bus Mara takes.
 
-On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Katie and her dad have already heard the answer. Devon can recognize the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
+On Securing A, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Katie and her dad have already heard the answer. Devon can recognize the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
 
 ## P11 — The Box Under Studio Three
 

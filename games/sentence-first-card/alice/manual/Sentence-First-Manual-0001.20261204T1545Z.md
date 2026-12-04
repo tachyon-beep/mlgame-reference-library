@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript **0001.20261204T1545Z**. This read-aloud revision uses Alice stock **0001.20261202T1153Z** and Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
+Player’s manuscript **0001.20261204T1545Z**, with the rules of Docket **0001.20261204T2000Z** folded in and not yet typeset: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. The printed PDFs below are the 1545Z edition on Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -86,14 +86,14 @@ Make a note of who earned the opening bonus, then clear away the opener pieces, 
 
 #### Lay out the court
 
-Lay the three Trial cards face up beside the board. Shuffle the ordinary Little Doors and deal five face up from left to right. These are the **live Doors**. Mark their starting rows as shown.
+Lay the three Trial cards face up beside the board. Shuffle the ordinary Little Doors and deal four face up from left to right. These are the **live Doors**. Mark their starting rows as shown. (For an easier or harder game, see p. 6.)
 
-| Door 1 | Door 2 | Door 3 | Door 4 | Door 5 |
-| --- | --- | --- | --- | --- |
-| I | II | III | I | II |
-| Oldest | Queen of Hearts | | | Newest |
+| Door 1 | Door 2 | Door 3 | Door 4 |
+| --- | --- | --- | --- |
+| I | II | III | I |
+| Oldest | Queen of Hearts | | Newest |
 
-Shuffle the remaining Little Doors with the nine ordinary Grand Doors. Deal 13 Doors face up in a row. This is the **Hall**. Set the other nine aside without looking at them.
+Shuffle the remaining Little Doors with the nine ordinary Grand Doors. Deal 13 Doors face up in a row. This is the **Hall**. Set the rest aside without looking at them.
 
 Follow p. 6 to place the Queen of Hearts, bring in the arrivals shown on the Doors and put out the scoring tokens. Give Alice **Thoughts of Dinah**, her starting Place. Wonderland may add up to three free Figures. Each player takes 5 Comfits and draws five cards from their own shuffled deck. Now give the opening bonus to whoever earned it.
 
@@ -169,11 +169,7 @@ Yes. Alice Out of Patience is wearing the Ribbon and she’s leading. Polite Ali
 
 If the Retort was already up a sleeve at this Door, it costs no Comfits to play. The Ribbon gives no refund on the price paid earlier. See p. 30.
 
-If Alice lets **Overruled!** stand, choose and pay for the contributions. Resolve any Pet Peeves those payments set off. Now look at the Door’s row again.
-
-**Heart still active?** The Try ends here. The Beat is gone and everything you paid stays spent. Skip Speaking Up from these contributions, the check and Let It Pass. It was Beat 6 and the last stage is unfinished, so Alice is **Late!** Wonderland scores 1 point. Mark every visiting Alice Flustered. Alice loses any Companions she brought.
-
-**Heart no longer active?** Go on to Speaking Up. Then check this route’s requirements on the new row. See p. 12.
+If Alice lets **Overruled!** stand, choose and pay for the contributions. Resolve any Pet Peeves those payments set off. Now look at the heart again. A tantrum here would not move the Door until the Try ends, so the heart is still active. The Try ends here. The Beat is gone and everything you paid stays spent. Skip Speaking Up from these contributions, the check and Let It Pass. It was Beat 6 and the last stage is unfinished, so Alice is **Late!** Wonderland scores 1 point. Mark every visiting Alice Flustered. Alice loses any Companions she brought.
 
 [Rulebook contents](#page-2)
 
@@ -205,7 +201,7 @@ Check the Doors still on the table. If a Door has reached or passed its Notice r
 
 Wonderland can earn at most 4 points from Sentences and Notices together. Pay the Sentences in order, starting with the oldest Door. If any of those 4 points are left, pay the Notices in the same order. Return unpaid Sentence tokens to the supply. Leave each unpaid Notice token on its Door.
 
-If more than five Doors are still on the table, Wonderland chooses which ones to **Shut** so that five will remain. Shut the chosen Doors together. The Trial must stay. Now check the scores. If the game continues, advance the Chapter. The full order is on pp. 12–13.
+If more than four Doors are still on the table, Wonderland chooses which ones to **Shut** so that four will remain. Shut the chosen Doors together. The Trial must stay. Now check the scores. If the game continues, advance the Chapter. The full order is on pp. 12–13.
 
 Suppose Alice reached 10 with her clean finish and Wonderland had 9. A paid Notice gives Wonderland 1 more point. The game ends in a 10–10 draw.
 
@@ -409,7 +405,9 @@ The kit has 27 single-sided A4 sheets. Sheets 1–10 hold the two 40-card decks.
 
 Print at actual size and use matching opaque sleeves within each draw deck. Track resources, positions and used pieces with counters or a pencil. Use numbered slips for hidden pieces. Make extra labelled tokens as needed. Number copies of the same Figure so you can tell which one has already acted.
 
-1. **Build the Hall.** Lay the three Trials face up beside the board. Shuffle the ordinary Little Doors and deal five face up from left to right. These are the **live Doors**. The leftmost is the oldest. Mark their starting rows I, II, III, I and II. Shuffle the 13 remaining Little Doors with the 9 ordinary Grand Doors. Lay 13 face up in order as the **Hall**, the Doors waiting to enter play. Set the other 9 aside unseen.
+**How many Doors?** Before the opening scene, agree how many Doors stay live at once. The ordinary game uses **four**. For an easier game for Alice, use **three**; for a harder one, use **five**. Wherever these rules say *the number of live Doors*, they mean the number you chose. Nothing else changes.
+
+1. **Build the Hall.** Lay the three Trials face up beside the board. Shuffle the ordinary Little Doors and deal the number of live Doors face up from left to right. These are the **live Doors**. The leftmost is the oldest. Mark their starting rows I, II, III, I and II in that order, stopping when the row is full: I, II, III and I for four. Shuffle the remaining Little Doors with the 9 ordinary Grand Doors. Lay 13 face up in order as the **Hall**, the Doors waiting to enter play. Set the rest aside unseen.
 
 2. **Receive the court.** Put the Queen of Hearts on the second Door, face up and unused, with 0 Temper. Starting at the leftmost Door, carry out its arrivals in order from row I through the row you marked. Do the same for each remaining Door. Put tokens on each Door equal to its printed Sentence award. If it lists Notice, mark one of those tokens for Notice. Set up tokens this way whenever a Door enters play.
 
@@ -435,12 +433,14 @@ Doors show their Quarter and may have a heart printed on them. Read ♥ as Heart
 
 ## Page 7
 
-**The opening row, left to right**
+**The opening row, left to right** (ordinary game)
 
-| Door 1 | Door 2 | Door 3 | Door 4 | Door 5 |
-| --- | --- | --- | --- | --- |
-| I | II | III | I | II |
-| oldest | Queen | may pay Notice | | newest |
+| Door 1 | Door 2 | Door 3 | Door 4 |
+| --- | --- | --- | --- |
+| I | II | III | I |
+| oldest | Queen | may pay Notice | newest |
+
+For an easier game, deal only Doors 1–3. For a harder game, add a fifth Door at II.
 
 **Hall.** Lay 13 Doors face up in order. Overlap them so that every title shows.
 
@@ -448,7 +448,7 @@ Lift any Door to inspect it.
 
 **Trials.** Lay all three face up beside the board.
 
-**Set aside.** Leave nine Doors unseen.
+**Set aside.** Leave the rest unseen: ten Doors in the ordinary game, eleven in the easier one, nine in the harder one.
 
 **Riverbank.** Put all six Alices and Thoughts of Dinah here.
 
@@ -460,9 +460,9 @@ Keep the opening board in Chapter 1. In each later Chapter do the following in o
 
 1. Move every surviving Door forward one row, stopping at its final row.
 
-2. Starting on Morning 3, put the booked Trial at row I in the first empty space. If no Trial has entered by Morning 5, bring one into play that Morning even if it becomes the sixth Door. If no Trial is booked yet, Wonderland chooses one now.
+2. Starting on Morning 3, put the booked Trial at row I in the first empty space. If no Trial has entered by Morning 5, bring one into play that Morning even if it takes the table one over the number of live Doors. If no Trial is booked yet, Wonderland chooses one now.
 
-3. If fewer than five Doors are live, fill the empty spaces until there are five or the Hall is empty. For each space, Wonderland chooses one of the first two Doors in the Hall, or takes the only one left. Put it on the right at row I. Wonderland may keep choosing the second Door. Finish choosing before you carry out any arrivals.
+3. If fewer Doors are live than the number you chose, fill the empty spaces until there are that many or the Hall is empty. For each space, Wonderland chooses one of the first two Doors in the Hall, or takes the only one left. Put it on the right at row I. Wonderland may keep choosing the second Door. Finish choosing before you carry out any arrivals.
 
 4. Carry out arrivals on every row just entered, oldest Door first. Skip any arrival that has no space. Outside Morning, carry out arrivals as soon as a Door enters play or moves forward. Moving back or staying on the final row brings nothing. If the Door later moves forward across the same row, carry out that arrival again.
 
@@ -506,7 +506,7 @@ A Pet Peeve can interrupt a daytime action. Wonderland objects and Alice answers
 | Spend one Turn | What it buys |
 | --- | --- |
 | Put the Clock Back | Once per Wandering, you may move one live Door back one row. Choose a Door past row I. Check its current row for restrictions or changes to the usual price of 1 Comfit. |
-| Open a Door | Pay 1 Comfit. Choose one of the first two Doors in the Hall, or take the only Door left. Put it into play on the right at I and resolve its arrivals immediately. You may go above five live Doors. |
+| Open a Door | Pay 1 Comfit. Choose one of the first two Doors in the Hall, or take the only Door left. Put it into play on the right at I and resolve its arrivals immediately. You may go above the number of live Doors. |
 
 ##### Whose Place? Whose Companion?
 
@@ -572,7 +572,7 @@ Start at **Find the Way In**. You have up to six Beats. On each Beat, choose one
 
    **Stage.** If Alice meets every requirement, clear the stage. If she falls short, she may stay here and try again on a later Beat, or **Let It Pass** now. Letting it pass clears the stage without spending another Beat. Wonderland immediately scores 1 point for each requirement she missed, however many levels she fell short. Mark the visit. If Alice finishes, it will be a muddle.
 
-**Whenever an attempt ends**, including after Turned Away or Overruled!, discard voiced Notions. Then remove any Once Only pieces used up during the attempt that are still in play.
+**Whenever an attempt ends**, including after Turned Away or Overruled!, discard voiced Notions. Then remove any Once Only pieces used up during the attempt that are still in play. Then move back any Door whose tantrum is waiting.
 
 A retry takes another Beat. Declare the route and lead again. Both players get a fresh chance to respond, and earlier costs stay spent. Read the route on its current row. Changes that lasted for the previous attempt have ended. Shushed still lasts until Morning. Alice can still finish cleanly if she hasn’t let any requirement pass.
 
@@ -626,7 +626,7 @@ Letting Tall pass finishes Painting the Roses Red in a muddle. At Prize-Giving s
 
 **Work a soft spot.** Choose a face-up Personage below Temper 3 or a face-up Figure with a soft spot at this Door. Follow the seven steps using its printed requirements. Each side may use only Objections or Retorts that apply to a soft spot.
 
-If Alice meets every requirement, remove a Figure and discard its trimmings. For a Personage, raise its Temper to 3 and leave it at this Door. Meeting the soft spot itself never moves the Door. If Alice falls short, the attempt fails. A soft spot clears no stage and Alice cannot Let It Pass here. If a Pet Peeve causes a tantrum during the paid attempt, move the Door back one row immediately, stopping at I. Finish against the same soft spot. The Door moves back only once.
+If Alice meets every requirement, remove a Figure and discard its trimmings. For a Personage, raise its Temper to 3 and leave it at this Door. Meeting the soft spot itself never moves the Door. If Alice falls short, the attempt fails. A soft spot clears no stage and Alice cannot Let It Pass here. If a Pet Peeve causes a tantrum during the paid attempt, move the Door back one row when the attempt ends, stopping at I. Finish against the same soft spot. The Door moves back only once.
 
 **Peek.** Choose a Hint at this Door or name an eligible piece here to reveal. Alice may voice one matching Retort before payment, although this set has no Retort that matches a Peek. Wonderland cannot object. Spend 1 Composure from any Alice, even one back at the Riverbank. Resolve any Pet Peeves the paid Peek sets off. Then take the Hint or reveal the chosen piece. If the White Rabbit’s Peeve has just revealed the Rabbit Alice chose, the Peek ends there. Alice has already spent her Composure.
 
@@ -658,7 +658,7 @@ Follow the steps in order, stopping at step 7 if the game ends. Do this every Ch
 
 ## Page 13
 
-6. **Shut excess Doors.** If more than five Doors survive, Wonderland chooses enough of them to leave five. Shut those Doors together. The Trial must stay open. Shutting pays nothing and leaves earlier income untouched.
+6. **Shut excess Doors.** If more Doors survive than the number of live Doors, Wonderland chooses enough of them to leave that many. Shut those Doors together. The Trial must stay open. Shutting pays nothing and leaves earlier income untouched.
 
 7. **Check victory.** If either player has at least 10 points, or this is Chapter 10, compare both scores now. The player with more points wins. If the scores are equal, the game ends in a draw.
 
@@ -712,11 +712,11 @@ Either player may **Wake Up Early** at any time and give the other player the ma
 
 Each Personage has a paid Objection and a Pet Peeve that happens automatically at its Door. Keep separate marks for the two. The first time each Chapter the Peeve happens there while the Personage has less than 3 Temper, reveal the Personage, mark its Peeve and add 1 Temper. Do this even if it has already objected. Finish the event and any tantrum before anyone makes the next choice. If Peeves happen together at different Doors, resolve them oldest Door first. A Personage keeps its marks when it moves. Watch for its Peeve at its new Door from then on.
 
-At Temper 3 a Personage throws a tantrum and stays face up at its Door. Move the Door back one row, stopping at I. There’s one exception. If Alice set the Personage’s Temper to 3 by meeting its soft spot, leave the Door where it is.
+At Temper 3 a Personage throws a tantrum and stays face up at its Door. Move the Door back one row, stopping at I. If a Try or a soft-spot attempt is under way, wait until it ends to move the Door: the attempt finishes on the row it started on. There’s one exception. If Alice set the Personage’s Temper to 3 by meeting its soft spot, leave the Door where it is.
 
 End that Personage’s pending Objection. If you haven’t yet checked the attempt, lift any restrictions, changes to requirements or Ignored effects that Personage was still imposing. Keep earlier payments and events. Leave any Comfits already gained or lost where they are. The change has happened once. The tantrum leaves other pieces’ effects alone. A Figure’s effect lasts for this attempt once it has been applied, even if the Figure subsequently leaves.
 
-**The Mouse hears Nerve.** At row II of The Mouse’s Long Tale, route A at Have the Last Word asks for Nerve 3. The Mouse has 2 Temper and its Peeve is unused. Wonderland spends 2 Comfits and an Objection for the Mouse to Insist Lessons. Alice voices A Little Courage, a Speaking Up Retort she paid to prepare at this Door. The Mouse hears her speak up now. Its Peeve raises its Temper to 3. Its demand for Lessons disappears and the Door retreats to row I. Route A now asks for Nerve 2. The lead Alice still spends 1 Composure. The Retort alone meets Nerve 2. It creates no further Speaking Up event when Alice chooses contributions.
+**The Mouse hears Nerve.** At row II of The Mouse’s Long Tale, route A at Have the Last Word asks for Nerve 3. The Mouse has 2 Temper and its Peeve is unused. Wonderland spends 2 Comfits and an Objection for the Mouse to Insist Lessons. Alice voices A Little Courage, a Speaking Up Retort she paid to prepare at this Door. The Mouse hears her speak up now. Its Peeve raises its Temper to 3. Its demand for Lessons disappears at once, but the Door stays on row II until the Try ends, so route A still asks for Nerve 3. The lead Alice still spends 1 Composure. The Retort gives Nerve 2, so Alice needs one more level of Nerve from a visiting Alice, or she fails or lets it pass. The Retort creates no further Speaking Up event when Alice chooses contributions. When the Try ends, the Door retreats to row I, where route A asks for Nerve 2.
 
 [Contents](#page-2)
 
@@ -739,7 +739,7 @@ End that Personage’s pending Objection. If you haven’t yet checked the attem
 | Speaking Up / Nerve | Voicing a Speaking Up Notion creates one moment of speaking up for its owner, even if it is cancelled. At the separate Speaking Up step, Nerve from one or more Alices or carried items creates one moment for Alice, even if the Nerve is Ignored. Speaking up earns no points or bonus on its own. |
 | At Home / Verse / ♥ | A piece is At Home when its Quarter matches the Door’s. For example, the March Hare is At Home at a Tea-Table Door. Verse matters to cards and Peeves that name it. A heart printed on a Notion has no power of its own. When a card says “at a ♥ Door”, check whether the heart is active on that Door’s current row. |
 
-**Rereading a row.** Keep the route, targets and capabilities already named. If Alice has chosen her contributions, keep them. If she hasn’t, wait until step 5 to choose. Apply each surviving change once to the new row if its original conditions still hold. For example, the Dormouse cannot exchange the levels of two named requirements that are now equal. Keep the payment and original targets.
+**Rereading a row.** A tantrum never changes the row during a Try; only a card that moves the Door can. Then keep the route, targets and capabilities already named. If Alice has chosen her contributions, keep them. If she hasn’t, wait until step 5 to choose. Apply each surviving change once to the new row if its original conditions still hold. For example, the Dormouse cannot exchange the levels of two named requirements that are now equal. Keep the payment and original targets.
 
 A Door moves only during Morning, through Put the Clock Back, in a tantrum or when a card says so. Wonderland can advance a Door by card text only if Alice chooses that advance.
 
@@ -886,7 +886,7 @@ To **Excuse** a Personage, its Temper must be exactly 0. Spend one Turn and 1 Co
 
 **Can Wonderland turn back the clock before Time Himself arrives?** At It’s Always Six O’Clock, there’s nowhere to go back to from row I. The Door forbids **Put the Clock Back** on rows II–IV. Elsewhere, check the price and restrictions on the Door’s starting row. Once per Wandering, Wonderland may spend one Turn to move one live Door past row I back one row. The usual price is 1 Comfit. A tantrum that moves a Door back doesn’t use up this action.
 
-To **Open a Door**, spend one Turn and 1 Comfit. Choose one of the first two Doors in the Hall, or take the only one left. Put it into play at row I and carry out its arrivals immediately, even if there are now more than five live Doors.
+To **Open a Door**, spend one Turn and 1 Comfit. Choose one of the first two Doors in the Hall, or take the only one left. Put it into play at row I and carry out its arrivals immediately, even if there are now more live Doors than the number you chose.
 
 **Can I invent a rule at a Door that is already tight?** Yes, if the route that would stay open is open now. At The Lobster Quadrille from row III, only B is open at Find the Way In. Wonderland may close A here, leaving B open on every row. It can’t close B while A is closed. Either choice was available before row III.
 
@@ -936,9 +936,9 @@ If Alice finishes a Door cleanly or in a muddle, or Wonderland Shuts it, return 
 
 Suppose a route already asks for Nerve 2. **Insist Nerve 2** raises that requirement to Nerve 3, the highest level. There’s still only one Nerve requirement. If the route already needs Nerve 3, Wonderland cannot choose this Objection, because it could add nothing. If Nerve is missing, Insist can add it only if the route will still have at most three different requirements. A simple raise always needs a matching requirement below 3.
 
-When a row changes, keep the choices the players already made. If the Dormouse exchanged two different levels, check those same requirements on the new row. If either is missing or their levels are now equal, the exchange does nothing on that row. For Two, Five and Seven, look for the requirement the gardeners chose to cover up. It must still be at level 1, and the replacement they named must still be missing. For the Pigeon, both changes must still be possible together. The route needs Tall at 2 or more and room to Insist Manners. Nobody pays again, picks a replacement target or gets a refund. If Alice has already paid for her contributions, keep them and check them against the new requirements.
+When a card changes the row during a Try, keep the choices the players already made. If the Dormouse exchanged two different levels, check those same requirements on the new row. If either is missing or their levels are now equal, the exchange does nothing on that row. For Two, Five and Seven, look for the requirement the gardeners chose to cover up. It must still be at level 1, and the replacement they named must still be missing. For the Pigeon, both changes must still be possible together. The route needs Tall at 2 or more and room to Insist Manners. Nobody pays again, picks a replacement target or gets a refund. If Alice has already paid for her contributions, keep them and check them against the new requirements.
 
-Suppose the Cook and the Mouse are at The Mouse’s Long Tale, row II. The Mouse has 2 Temper and its Peeve is unused. The Cook objects when Alice tries route A at Have the Last Word. Alice loses 1 Comfit when the Objection takes effect. A visiting Alice then spends 1 Composure to contribute Nerve. When Alice speaks up, the Mouse throws a tantrum. The Door moves back to row I and the route now asks for Nerve 2 instead of Nerve 3. Compare Alice’s paid contribution with 2. Alice pays for that sneeze just once.
+Suppose the Cook and the Mouse are at The Mouse’s Long Tale, row II. The Mouse has 2 Temper and its Peeve is unused. The Cook objects when Alice tries route A at Have the Last Word. Alice loses 1 Comfit when the Objection takes effect. A visiting Alice then spends 1 Composure to contribute Nerve. When Alice speaks up, the Mouse throws a tantrum. The Door will move back to row I when the Try ends. For this Try the route still asks for Nerve 3, so compare Alice’s paid contribution with 3. Alice pays for that sneeze just once.
 
 ##### Calling the court
 
@@ -964,7 +964,7 @@ At the rose bushes, a Card Soldier raises Tall 2 to Tall 3. Alice falls short. O
 
 Check what each source is allowed to contribute at step 5. At Make Sense of It, the Officers of the Court may name Lessons if the route needs it and a visiting Alice other than the lead could supply it. If they do, a second Alice helping the lead must choose another matching capability. The lead may still contribute Lessons. A carried Companion may supply one matching capability from its profile. When an Alice puts her foot down, add 1 to her own contribution. The requirement stays at its current level.
 
-**Turned Away** ends the attempt at step 4. The lead Alice keeps the Composure she set aside. For **Overruled!**, choose and pay for contributions at step 5, then resolve any payment Pet Peeves. Check the heart again. If it’s still active and Alice hasn’t cancelled Overruled!, the Try ends here. If the heart has gone out or the Objection was cancelled, continue the Try.
+**Turned Away** ends the attempt at step 4. The lead Alice keeps the Composure she set aside. For **Overruled!**, choose and pay for contributions at step 5, then resolve any payment Pet Peeves. Check the heart again. If it’s still active and Alice hasn’t cancelled Overruled!, the Try ends here. A tantrum doesn’t move the Door until the Try ends, so only a card that moves the Door can put the heart out. If the heart has gone out or the Objection was cancelled, continue the Try.
 
 When either effect ends the attempt, skip Speaking Up from contributions, the check and Let It Pass. Earlier payments, voicings and Speaking Up events still count. At the end of any attempt, discard voiced Notions, then remove any Once Only pieces used up in the attempt that are still in play. If the attempt reaches Speaking Up, resolve its Pet Peeves before effects that act on Nerve contributions.
 
@@ -1000,7 +1000,7 @@ Unless a card says to choose later, name its targets and capabilities when you p
 
 Leave the revealed Personage at Temper 3 in its space. End its pending Objection, if it has one. If you haven’t yet checked this attempt, lift the restrictions, modifiers and Ignored effects this Personage was still imposing, even if they had already taken effect. Keep payments, events, completed stages, points and any Comfits already gained or lost.
 
-Meeting a Personage’s soft spot lifts its obstruction without moving the Door. If its Peeve already caused a retreat during this attempt, finish against the same soft spot. The Door moves back only once.
+Meeting a Personage’s soft spot lifts its obstruction without moving the Door. If its Peeve already caused a tantrum during this attempt, the Door's retreat waits until the attempt ends. Finish against the same soft spot. The Door moves back only once.
 
 A Figure works differently. Once its modifier has applied, moving or removing that Figure leaves the modifier in force for the rest of that attempt. Meeting the Figure’s soft spot removes the Figure and discards its trimmings. The Door stays on its row.
 
@@ -1139,7 +1139,7 @@ On a stage Try here, Wonderland may object with an unused bound Companion. Spend
 
 A Place that arrives on a Door’s track is temporary. Clear it when that Door leaves play. A Place put into play by a Notion or earned as a reward is permanent. See “Pack up a departed Door” on p. 13 for what happens to it when its Door leaves.
 
-**Changing the question.** Insist adds the named requirement if it’s missing or raises it if it’s already there. A simple raise needs an existing requirement below 3. A route can have up to three requirements, each at most level 3. Name every target when you object and check that the change is possible. If a tantrum changes the row, read the same route on the new row. Keep the targets and capabilities you named. Apply each surviving change once if it still qualifies. For example, the Dormouse can exchange two levels only if both named requirements are still present and their levels are still different.
+**Changing the question.** Insist adds the named requirement if it’s missing or raises it if it’s already there. A simple raise needs an existing requirement below 3. A route can have up to three requirements, each at most level 3. Name every target when you object and check that the change is possible. If a card changes the row during the Try, read the same route on the new row. Keep the targets and capabilities you named. Apply each surviving change once if it still qualifies. For example, the Dormouse can exchange two levels only if both named requirements are still present and their levels are still different.
 
 **When the Mouse takes offence.** When either player voices a Speaking Up Notion, record one moment of speaking up for that player. At the Speaking Up step, record one moment for Alice if any visiting Alice or carried item gave Nerve, even if that contribution is Ignored. Nerve from a Retort alone gives no further event at this step. See [The Mouse hears Nerve (p. 14)](#page-14).
 
@@ -2609,7 +2609,7 @@ When the Trial is booked, Wonderland sounds three imaginary blasts on the Rabbit
 
 ### One-page table reference
 
-**Morning.** Keep the opening board in Chapter 1. Later, advance surviving Doors one row, stopping at their final row. Admit any due Trial. Refill to five live Doors or an empty Hall. For each vacancy, Wonderland chooses from the first two Hall Doors or takes the last one. Resolve arrivals from left to right. If any Doors left last Chapter, recover once after arrivals.
+**Morning.** Keep the opening board in Chapter 1. Later, advance surviving Doors one row, stopping at their final row. Admit any due Trial. Refill to the number of live Doors or an empty Hall. For each vacancy, Wonderland chooses from the first two Hall Doors or takes the last one. Resolve arrivals from left to right. If any Doors left last Chapter, recover once after arrivals.
 
 Clear use marks, Pet Peeve marks and Shushed. Bring unflustered Alices below 3 Composure up to 3. Then clear Flustered. Each player gains 3 Comfits (maximum 12), draws one card and gets four Turns.
 
@@ -2641,7 +2641,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 **Beat six.** Clearing the last stage ends the visit. Slip Away flusters one visitor and ends the visit. Otherwise, if a stage is still open after Beat 6, Alice is **Late!** Wonderland scores 1. Every visitor becomes Flustered and Alice loses all carried Companions.
 
-**Prize-Giving.** Return unused Objections. Before moving Doors, note which Door Alice finished and which others are Sentenced. For a clean finish Alice scores the printed award plus 1 per invented rule there. A muddle earns her zero. List Notices due. Pay Wonderland up to 4 points from Sentences and Notices together. Pay Sentences first, then Notices, oldest first in each group. If more than five Doors remain, Wonderland chooses which to Shut together to leave five. The Trial must stay. After both players score, the game ends if either has reached 10 or you’ve finished Chapter 10. The higher score wins. A tie is a draw.
+**Prize-Giving.** Return unused Objections. Before moving Doors, note which Door Alice finished and which others are Sentenced. For a clean finish Alice scores the printed award plus 1 per invented rule there. A muddle earns her zero. List Notices due. Pay Wonderland up to 4 points from Sentences and Notices together. Pay Sentences first, then Notices, oldest first in each group. If more Doors remain than the number of live Doors, Wonderland chooses which to Shut together to leave that many. The Trial must stay. After both players score, the game ends if either has reached 10 or you’ve finished Chapter 10. The higher score wins. A tie is a draw.
 
 **Trial.** When Alice finishes an ordinary Door with a printed heart (♥), cleanly or in a muddle, Wonderland books a Trial unless one has already been booked or entered play. Starting on Morning 3, admit the booked Trial in the first vacancy. If none has entered by Morning 5, Wonderland chooses one if necessary and admits it even on a full board.
 

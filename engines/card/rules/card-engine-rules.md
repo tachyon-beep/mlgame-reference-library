@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261128T1215Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261204T2000Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -77,6 +77,8 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals, point tokens and hold token; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand, except a reclaimed Plan of known identity, which is public (PP-06); the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
 
+**OB-10 The live count.** The board is built to hold a set number of live problems, the **live count**. The core live count is four. The difficulty modes (VA-02) set it to three for an easier game or five for a harder one, named from the Solver's side. The opening deal (SU-02), refill (RF-01) and the bump (ST-01 step 6) work to the live count. Introduce (PP-14) and the finale backstop (FN-05) can take the board above it until the next bump.
+
 ## 2. Problems
 
 **PR-01 Problems.** A problem is a job the Solver may take on. It is **live** from the moment it enters the board until it departs. A live problem has a zone (OB-03).
@@ -119,13 +121,15 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **RQ-04 What the levels mean.** Level 1 is met by any one ordinary source. Level 2 is a member's speciality at its best unaided. Level 3 needs a member plus something: a push (CH-08), a second source on the same clause, or a stronger item.
 
-**RQ-05 Rereading changed requirements.** When a panel changes during an attempt, keep the declared route and all named targets and capabilities. Read the route afresh from the new panel. Apply each surviving modifier once to those fresh printed values, rechecking its named clauses and conditions against them. If they no longer qualify, that modifier does nothing on this read; it keeps its costs and use marks, gives no new choice and no refund. Never apply a modifier to its own earlier result. Never reallocate frozen sources. An instant Supply gain or loss already resolved neither reverses nor repeats.
+**RQ-05 Rereading changed requirements.** A break's rewind never changes the panel during an attempt (PC-08); a panel changes mid-attempt only through a printed effect. When a panel changes during an attempt, keep the declared route and all named targets and capabilities. Read the route afresh from the new panel. Apply each surviving modifier once to those fresh printed values, rechecking its named clauses and conditions against them. If they no longer qualify, that modifier does nothing on this read; it keeps its costs and use marks, gives no new choice and no refund. Never apply a modifier to its own earlier result. Never reallocate frozen sources. An instant Supply gain or loss already resolved neither reverses nor repeats.
 
 ## 4. Setup
 
-**SU-01 Roles.** Choose who is Solver and who is Setter.
+Setup runs in this order: SU-01, then the prologue (section 14), then SU-02 to SU-08, then SU-09.
 
-**SU-02 Deal the board.** Set the finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal five face up in a row, left to right, at positions **I, II, III, I, II**. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
+**SU-01 Roles.** Choose who is Solver and who is Setter. Then play the prologue (section 14) before step SU-02.
+
+**SU-02 Deal the board.** Set the finale problems face up in the finale row (section 13). Shuffle only the minor problems and deal as many as the live count (OB-10) face up in a row, left to right, at positions **I, II, III, I, II** in that order, stopping when the row is full: I, II, III, I for the core four; I, II, III for three; all five for five. Shuffle every other problem in the pool together and deal thirteen face up in a row as the **queue**. Set the rest aside unseen; they take no part.
 
 **SU-03 The seed power.** Put the game's seed power face up, at Strain 0 and unused, in the power slot of the second problem dealt.
 
@@ -133,13 +137,13 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **SU-05 The Solver's start.** The Solver takes the game's starting holding at its base.
 
-**SU-06 Free placements.** The Setter may place up to three specialists, free, across the five problems, within each zone's room. It may repeat a profile. Specialists enter face up (HI-02). Unused placements are lost.
+**SU-06 Free placements.** The Setter may place up to three specialists, free, across the opening problems, within each zone's room. It may repeat a profile. Specialists enter face up (HI-02). Unused placements are lost.
 
 **SU-07 Resources.** Both scores start at 0. Each role takes 5 Supplies. Every member starts at the base with 0 available effort and no Fatigue. No seal, intel, preparation or reserve exists yet.
 
 **SU-08 Draw.** Each role shuffles its deck and draws five cards privately. There is no mulligan. Drawing from an empty deck gives nothing. Discards are public and are never shuffled back into a deck.
 
-**SU-09 Begin.** Play the prologue (section 14). Then begin cycle 1 with its refresh phase (RF-01).
+**SU-09 Begin.** Apply the prologue's result (PL-04). Then begin cycle 1 with its refresh phase (RF-01).
 
 ## 5. The cycle
 
@@ -153,7 +157,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 1. **Advance** every surviving problem one position, stopping at its final position.
 2. **The finale** enters or is booked if this cycle requires it (FN-04, FN-05).
-3. **Refill** toward five live problems while the queue lasts. For each empty place, the Setter takes either of the first two problems in the queue, or the only one left. It may keep choosing the second. Choose the whole refill before resolving anything. A new problem enters at I, at the right-hand end, and does not advance this cycle.
+3. **Refill** toward the live count (OB-10) while the queue lasts. For each empty place, the Setter takes either of the first two problems in the queue, or the only one left. It may keep choosing the second. Choose the whole refill before resolving anything. A new problem enters at I, at the right-hand end, and does not advance this cycle.
 4. **Arrivals.** Resolve the arrivals of every problem that advanced or entered, in creation order (PE-11).
 5. **Recovery**, if due (DR-03).
 
@@ -197,7 +201,7 @@ Setter actions:
 
 **PP-13 Steer.** Once per preparation phase across the whole board, pay 1 Supply and Rewind (MV-02) one live problem above I. Prices use the state before movement.
 
-**PP-14 Introduce.** Pay 1 Supply. Take one of the first two problems in the queue (the queue must not be empty) and bring it in at I. Resolve its arrivals at once. The board may briefly hold more than five. A finale is never in the queue and cannot be introduced.
+**PP-14 Introduce.** Pay 1 Supply. Take one of the first two problems in the queue (the queue must not be empty) and bring it in at I. Resolve its arrivals at once. The board may briefly hold more problems than the live count. A finale is never in the queue and cannot be introduced.
 
 **PP-15 Relocate.** Pay the move price (2 for any power; a specialist's is printed) to transfer it from a live zone or the reserve to another live zone with room. It keeps face, Strain, marks and attachments. Earlier events are not replayed. Setter helpers are bound and cannot relocate.
 
@@ -265,7 +269,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
    - After all these departures, the Setter gains any concluding problems' Setter rewards (even where step 5 will leave their points partly or wholly unpaid), in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
 4. **Hold.** For each remaining live problem at or past its hold mark that still has its hold token, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
 5. **Pay income.** Pay conclusions first, oldest first, then holds, oldest first, to a combined cap of **4** points per settlement. A conclusion can be paid in part; tokens the cap leaves unpaid return to the supply after step 5. A hold token left unpaid by the cap stays on its problem and remains eligible later. The cap does not limit Secure awards, concessions, overrun or card points.
-6. **Bump.** If more than five problems remain live, the Setter chooses exactly the excess and they depart together (DR-01). A bump gives no points or rewards and does not undo anything already recorded or paid. A finale cannot be bumped.
+6. **Bump.** If more problems remain live than the live count (OB-10), the Setter chooses exactly the excess and they depart together (DR-01). A bump gives no points or rewards and does not undo anything already recorded or paid. A finale cannot be bumped.
 7. **Check victory** (ST-02). If the game ends, stop.
 8. **Advance the cycle.**
 
@@ -299,7 +303,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
    - **Gaps remain on a stage:** the Solver either fails the attempt and stays on the stage, or **concedes** every gap: record 1 Setter point per missing clause, and the stage clears. Conceding once marks the operation **Salvaging**; clearing Securing while Salvaging is a Salvage.
    - **Gaps remain on an anchor:** the attempt fails. An anchor can never be conceded.
 
-   **Close the attempt:** discard invoked Plans and remove consumed fleeting pieces (PK-06). This happens after every ending, including Prevent and Negate.
+   **Close the attempt:** discard invoked Plans and remove consumed fleeting pieces (PK-06). Then resolve any rewind a break left waiting (PC-08; MV-02). This happens after every ending, including Prevent and Negate.
 
 **CH-03 Interventions.** Each costs one response. Each must be legal against the declared action and route when invoked, and a modifier must change the requirement (RQ-03). Choose every target and capability at invocation. The Setter may choose one of:
 
@@ -364,10 +368,10 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 **PC-08 Breaking.** When a power reaches Strain 3 by any means except a clean anchor:
 
 1. It breaks and stays in its slot at Strain 3, revealed.
-2. Its problem moves back one position (Rewind, MV-02; floor I).
-3. Its obstruction ends: cancel its pending intervention, and remove its ongoing modifiers, restrictions and suppression from any attempt not yet checked, even ones applied at step 4.
+2. Its obstruction ends: cancel its pending intervention, and remove its ongoing modifiers, restrictions and suppression from any attempt not yet checked, even ones applied at step 4.
+3. Its problem moves back one position (Rewind, MV-02; floor I). If an attempt is open, the rewind waits until that attempt closes (CH-02) and the attempt finishes against the panel it started on; otherwise it happens at once. Each waiting rewind moves its own problem back one position, in creation order.
 
-Paid costs, recorded events, cleared stages and points stand. An instant Supply change already resolved stays. A break from a clean anchor sets Strain 3 and ends the obstruction without moving the problem. If a Drive breaks the power whose anchor is being worked, resolve that break (with its retreat) at once, finish the paid attempt against the same anchor, and do not break it or move the problem a second time.
+Paid costs, recorded events, cleared stages and points stand. An instant Supply change already resolved stays. A break from a clean anchor sets Strain 3 and ends the obstruction without moving the problem. If a Drive breaks the power whose anchor is being worked, resolve that break at once, with its retreat waiting for the attempt to close as above; finish the paid attempt against the same anchor, and do not break it or move the problem a second time.
 
 **PC-09 Persistence of a specialist's effect.** Once a specialist's modifier has resolved on an attempt, removing or moving the specialist does not undo it for that attempt.
 
@@ -451,7 +455,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **MV-01 Advance (`ADVANCE`).** Move a live problem forward one position, with that position's arrivals, stopping at its final position. The refresh phase advances every surviving problem.
 
-**MV-02 Rewind (`REWIND`).** Move a live problem above I back one position. Nothing arrives. That position's arrivals come again the next time the problem moves forward into it. Steer and a power's break rewind.
+**MV-02 Rewind (`REWIND`).** Move a live problem above I back one position. Nothing arrives. That position's arrivals come again the next time the problem moves forward into it. Steer and a power's break rewind; a break's rewind waits until the open attempt closes (PC-08).
 
 **MV-03 How a problem moves.** Only by the refresh advance, Steer, a power's break, or a printed effect. A move is legal only if the position changes. Reaching a position scores nothing by itself.
 
@@ -489,7 +493,7 @@ The finale is a core rule: every game on the engine has one. A game supplies onl
 
 **FN-04 Entry.** From the refresh of cycle 3, a booked finale takes the first empty place at refill, before the Setter chooses anything from the queue.
 
-**FN-05 The backstop.** If no finale has entered by the refill of cycle 5, the Setter books one now if it has not, and it enters in that refresh, as a sixth problem if the board is full.
+**FN-05 The backstop.** If no finale has entered by the refill of cycle 5, the Setter books one now if it has not, and it enters in that refresh, as one problem over the live count if the board is full.
 
 **FN-06 Protections.** A finale cannot be bumped. A finale prints one route per stage, so it cannot be sealed (PP-19). It cannot be introduced (PP-14).
 
@@ -508,11 +512,13 @@ A short opening that teaches the operation before the first cycle. Every game su
 - **Operation.** Six ticks; the Solver may only Challenge or Withdraw. Openers are never narrowed. The Setter may intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies. No scouting, no anchors.
 - **No points.** A concession makes the job Salvaging and records nothing. An overrun fatigues the party and records nothing.
 
-**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup (section 4). Then apply the result: add the head start to the Solver's starting position, or let the Setter place the residue: that problem's own faction helper, at one of the five opening problems, within its room, under the ordinary helper rules.
+**PL-04 End.** End the prologue at the settlement of the first round in which the Solver Secures or Salvages an opener, or else after the second round. If the Solver Secured an opener, it gains that opener's head start. If it Secured none, the Setter gains the residue. Clear every prologue Supply, effort, Fatigue and helper, put the openers away, and carry out setup steps SU-02 to SU-08. Then, at SU-09, apply the result: add the head start to the Solver's starting position, or let the Setter place the residue. To place the residue, the Setter chooses one of the opening problems and places that problem's own faction helper there, within its room, under the ordinary helper rules.
 
 ## 15. Variants
 
 **VA-01 Open placement.** Agree before setup. Every Setter power enters face up, including later deployments. Public entry is not a Solver reveal. Hands and prepared Plans keep their usual secrecy, and intel and scouting can still reveal prepared Plans. A game may print variant text for cards whose reveal targets change.
+
+**VA-02 Difficulty modes.** Agree before setup. The core game has a live count of four (OB-10). **Easy** sets the live count to three; **hard** sets it to five. Easy and hard are named from the Solver's side: each live problem ages and pays the Setter while the Solver works elsewhere. Nothing else changes, and every game's card data is the same in every mode. A record of a match names its mode.
 
 ## 16. Fixed engine and game data
 
@@ -523,7 +529,7 @@ A short opening that teaches the operation before the first cycle. Every game su
 | Area | Fixed values |
 |---|---|
 | Roles and length | Two roles; at most ten cycles; victory at 10 points or after cycle 10 (ST-02) |
-| Board and queue | Five live problems; opening deal of five minors at I, II, III, I, II; queue of 13 (SU-02, RF-01) |
+| Board and queue | Live count four, or three or five in the difficulty modes; opening deal of minors at I, II, III, I, II cut to the live count; queue of 13 (OB-10, SU-02, RF-01, VA-02) |
 | Resources | 5 Supplies at start, 3 per refresh, cap 12; five cards at start, one per refresh; hand of seven at commitment; decks of 40 cards (SU-07, RF-02, CM-01) |
 | Actions | Four preparation actions per role; once-per-phase Steer; action prices in PP-04 to PP-19, including Rest 1, Disperse 3 and 1 effort, Steer 1, Introduce 1, Contain 1, Demobilize 1, Recruit 2, Seal 0, and a move price of 2 for any power |
 | Members | Printed effort 3; party of one to three; two carried items; base room of four holdings and three waiting helpers |
@@ -562,6 +568,7 @@ The stable references for these rules. A game's conformance record (AU-03) gives
 | `ROLE_SETTER` | Setter |
 | `PROBLEM` | problem |
 | `QUEUE` | queue |
+| `LIVE_COUNT` | live count, difficulty modes (easy, hard) |
 | `PHASE_REFRESH` | Refresh |
 | `PHASE_PREPARATION` | Preparation |
 | `PHASE_COMMITMENT` | Commitment |
