@@ -6,10 +6,14 @@ import re
 import subprocess
 from datetime import datetime, timezone
 from collections import Counter
+from contextlib import contextmanager
+from functools import partial
 from hashlib import sha256
 from html import escape
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Thread
 from unicodedata import normalize
 from zipfile import ZipFile
 
@@ -248,6 +252,20 @@ def sheet_page(n, text):
     return serial(section)
 
 
+@contextmanager
+def local_assets(directory):
+    """Serve only the temporary print assets over loopback for the renderer."""
+    handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            worker.join()
+
+
 def browser_pdf(source, parent, out, cards, work):
     number = reference_pages(source)
     css, art = assets(work, parent)
@@ -287,7 +305,7 @@ def browser_pdf(source, parent, out, cards, work):
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Sentence First · Read-aloud edition</title>'
         "<style>" + css + "</style><body>" + "".join(pieces) + "</body></html>"
     )
-    with sync_playwright() as driver:
+    with local_assets(work) as asset_url, sync_playwright() as driver:
         executable = os.environ.get("CHROMIUM") or str(driver.chromium.executable_path)
         if not Path(executable).is_file():
             executable = str(
@@ -299,11 +317,11 @@ def browser_pdf(source, parent, out, cards, work):
             )
         browser = driver.chromium.launch(
             executable_path=executable,
-            args=["--no-sandbox", "--allow-file-access-from-files"],
+            args=["--no-sandbox"],
         )
         page = browser.new_page()
         page.emulate_media(media="print")
-        page.goto(layout.as_uri())
+        page.goto(f"{asset_url}/{layout.name}")
         page.evaluate("document.fonts.ready")
         # Keep the teaching guide's folio references clickable after it is reflowed.
         page.evaluate(r"""() => {
