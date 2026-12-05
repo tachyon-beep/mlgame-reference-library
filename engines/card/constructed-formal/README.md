@@ -1,5 +1,5 @@
-# Future TLA+ work for the constructed games
+# Formal work on Docket and the constructed games
 
-Reserved for future formal work on the constructed games on the shared card engine. Both are currently supported by rules manuscripts and tabletop playtest records. Neither has a TLA+ model in this workstream.
+The [Docket research contract](docket/README.md) starts from the 0002.20261205T1900Z rules. It contains a source inventory, draft obligations, bounded TLA+ models and a reproducible attempt. The rules manuscript remains authoritative while this work is under review.
 
-When modelling begins, keep each game’s model, configuration, rule-to-model mapping and check results together here under its game name. Cite the exact playtest edition modelled. The existing [base Netrunner TLA+ work](../spec/formal/README.md) tracks a separate rules corpus and its own verification evidence.
+Alice and TOWS use Docket as their shared mechanical parent. Their game-specific card data, complete conformance assessments and the human playtests have separate evidence requirements. The [base Netrunner TLA+ work](../spec/formal/README.md) tracks its own rules corpus.

@@ -1,0 +1,263 @@
+id,source_line,heading_or_code,obligations
+LY-01,11,Four layers,pending
+LY-02,22,Invariants,A02 H01 R03
+LY-03,36,Fixed values,pending
+LY-04,38,Card data,pending
+LY-05,40,Exceptions stay on the card,pending
+LY-06,42,Keywords are shorthand,pending
+LY-07,44,Presentation gives no rule,R04
+LY-08,46,Variants are table options,pending
+LY-09,48,Card-data corrections version the game,pending
+AU-01,50,Authority,pending
+AU-02,58,"Language is free, meaning is fixed",pending
+AU-03,60,"Serials, versions and conformance",pending
+AU-04,62,Core and variants,pending
+AU-05,64,Rule identifiers,pending
+AU-06,66,Reading card text,pending
+OB-01,70,Two roles,pending
+OB-02,72,Components,pending
+OB-03,80,Places,pending
+OB-04,98,"Permanents, Plans and records",pending
+OB-05,100,Cards and tokens,pending
+OB-06,102,Figures,pending
+OB-07,113,Creation order,pending
+OB-08,115,Owner and controller,pending
+OB-09,117,Public and private information,H01 H02
+OB-10,119,The live count,pending
+PR-01,123,Problems,pending
+PR-02,125,Tier,pending
+PR-03,127,The track,pending
+PR-04,129,Stages and routes,R01
+PR-05,131,Route labels,R04
+PR-06,133,Narrowing,R01 R02
+PR-07,135,Awards,pending
+PR-08,137,Hold mark (`HOLD`),pending
+PR-09,139,Panel effects,pending
+PR-10,141,Arrivals,pending
+PR-11,143,Rewards,pending
+PR-12,145,Faction (`HOME`),pending
+PR-13,147,Category codes,pending
+PR-14,149,Signature tag (`SIGNATURE_TAG`),pending
+PR-15,151,Due,pending
+RQ-01,155,Capabilities,pending
+RQ-02,157,Clauses,pending
+RQ-03,159,Modifiers,pending
+RQ-04,161,What the levels mean,pending
+RQ-05,163,Rereading changed requirements,pending
+SU-01,169,Roles,pending
+SU-02,171,Deal the board,pending
+SU-03,173,The seed power,pending
+SU-04,175,Opening arrivals,pending
+SU-05,177,The Solver's start,pending
+SU-06,179,Free placements,pending
+SU-07,181,Resources,pending
+SU-08,183,Draw,pending
+SU-09,185,Begin,pending
+CY-01,189,Phases,pending
+CY-02,191,Who acts first,pending
+RF-01,195,Advance and refill,pending
+RF-02,203,Resets,pending
+PP-01,211,Taking turns,pending
+PP-02,213,Intel before Solver turns,pending
+PP-03,215,Effort spent now stays spent,pending
+PP-04,219,Gain or draw,pending
+PP-05,221,Prepare,pending
+PP-06,223,Reclaim,pending
+PP-07,225,Immediate Plan,pending
+PP-08,227,Deploy,pending
+PP-09,229,Hire (`HIRE`),pending
+PP-10,233,Scout,pending
+PP-11,235,Rest,pending
+PP-12,237,Disperse (`DISPERSE`),pending
+PP-13,241,Steer,pending
+PP-14,243,Introduce,pending
+PP-15,245,Relocate,pending
+PP-16,247,Contain,pending
+PP-17,249,Demobilize (`DEMOBILIZE`),pending
+PP-18,251,Recruit (`RECRUIT`),pending
+PP-19,253,Seal,R03
+PP-20,255,Nothing else moves,pending
+CM-01,259,Discard to seven,H01 H03
+CM-02,261,Intel,pending
+CM-03,263,Commit or decline,pending
+CM-04,271,Committing is an event,pending
+CM-05,273,Responses,pending
+CM-06,275,Declining,pending
+OP-01,279,Ticks,A01
+OP-02,281,Operation actions,pending
+OP-03,292,Ending the operation,pending
+OP-04,294,After the operation,pending
+OP-05,296,Levels of ending,pending
+ST-01,300,Order,pending
+ST-02,315,Scoring and victory,pending
+ST-03,317,Points at a glance,A13
+CH-01,330,One attempt,A03 A04 A14
+CH-02,332,The procedure,A01 A02 A03 A04 A05 A12 A13 A14
+CH-03,347,Interventions,A05
+CH-04,357,Replies,A06 A07 A08
+CH-05,363,People,A09
+CH-06,365,The external slot,A06 A07 A08
+CH-07,367,Contributions,A09
+CH-08,369,Push,pending
+CH-09,371,Restrictions and disabling,A10
+CH-10,383,Stun,pending
+CH-11,385,The keyed capability,A10
+CH-12,387,Clean,pending
+CH-13,389,Concession details,A13
+PC-01,393,No stack,A03 A04
+PC-02,395,Order inside an action,A11
+PC-03,397,Scout,pending
+PC-04,399,Solver reveals,pending
+PC-05,401,Invocation,A05 A11
+PC-06,403,Commitment,pending
+PC-07,405,Drives,A11
+PC-08,407,Breaking,A12
+PC-09,415,Persistence of a specialist's effect,pending
+PC-10,417,Fatigue,pending
+PC-11,419,"Targets and ""here""",pending
+PE-01,425,Powers,pending
+PE-02,429,Specialists,pending
+PE-03,433,Holdings,pending
+PE-04,435,Faction holdings,pending
+PE-05,437,Setter helpers,pending
+PE-06,439,Solver helpers,pending
+PE-07,441,Gaining a Solver holding,pending
+PE-08,443,Gaining a Setter holding,pending
+PE-09,447,Tools,pending
+PE-10,449,Attachments,pending
+PE-11,453,When arrivals happen,pending
+PE-12,455,What arrives,pending
+HI-01,459,What may be hidden,pending
+HI-02,461,Always face up,pending
+HI-03,463,When hidden pieces are revealed,A11
+HI-04,465,Revealed Plans,H02
+HI-05,467,Spending intel,pending
+HI-06,469,Scouting,pending
+PK-01,473,Working out a price,pending
+PK-02,475,The Setter's hand-play surcharge,pending
+PK-03,477,Prepayment,pending
+PK-04,479,Supplies cap,pending
+PK-05,481,Potent N (`POTENT`),pending
+PK-06,483,Fleeting (`FLEETING`),pending
+PK-07,485,Rerun (`RERUN`),pending
+PK-08,487,Unique,pending
+PK-09,489,Barred,pending
+PK-10,491,Keywords in general,pending
+MV-01,495,Advance (`ADVANCE`),pending
+MV-02,497,Rewind (`REWIND`),pending
+MV-03,499,How a problem moves,pending
+MV-04,501,No forced advance (`NO_FORCED_ADVANCE`),pending
+DR-01,505,When a problem departs,pending
+DR-02,513,The reserve,pending
+DR-03,515,Recovery,H02 H03
+FN-01,527,Setup,pending
+FN-02,529,The trigger,pending
+FN-03,531,Booking,pending
+FN-04,533,Entry,pending
+FN-05,535,The backstop,pending
+FN-06,537,Protections,R03
+PL-01,543,Data,pending
+PL-02,545,Setup,pending
+PL-03,547,A prologue round,R02
+PL-04,554,End,pending
+VA-01,558,Open placement,pending
+VA-02,560,Difficulty modes,pending
+GD-01,564,The default is zero change,pending
+GD-02,566,Fixed engine,pending
+GD-03,568,Game data,R01
+GD-04,585,Changing the engine,pending
+B-01,651,`ROLES`,pending
+B-02,652,`CYCLES_MAX`,pending
+B-03,653,`VICTORY_SCORE`,pending
+B-04,654,`CAPABILITIES`,pending
+B-05,655,"`LEVEL_MIN`, `LEVEL_MAX`",pending
+B-06,656,`CLAUSES_MAX`,pending
+B-07,657,`SETTLEMENT_STEPS`,pending
+B-08,658,`ATTEMPT_STEPS`,pending
+B-09,659,`FINALE_ROUTES`,pending
+B-10,660,`PHASES`,pending
+B-11,661,`FIRST_ACTOR`,pending
+B-12,662,`LIVE_COUNT`,pending
+B-13,663,"`LIVE_COUNT_EASY`, `LIVE_COUNT_HARD`",pending
+B-14,664,`OPENING_POSITIONS`,pending
+B-15,665,`QUEUE_DEAL`,pending
+B-16,666,`QUEUE_CHOICE`,pending
+B-17,667,`SEED_POWER_PROBLEM`,pending
+B-18,668,`FREE_SPECIALISTS`,pending
+B-19,669,`START_SUPPLIES`,pending
+B-20,670,`START_SCORE`,pending
+B-21,671,`START_EFFORT`,pending
+B-22,672,`OPENING_HAND`,pending
+B-23,673,`STAGES`,pending
+B-24,674,`ROUTES_PER_STAGE`,pending
+B-25,675,`TIERS`,pending
+B-26,676,`HOLD_MARK`,pending
+B-27,677,`CLAUSES_MIN`,pending
+B-28,678,`AWARD_RANGE`,pending
+B-29,679,`HOLD_MIN_CONCLUSION`,pending
+B-30,680,`HOLD_PAY`,pending
+B-31,681,`HOLD_DEDUCTION`,pending
+B-32,682,`INCOME_CAP`,pending
+B-33,683,`REFRESH_EFFORT`,pending
+B-34,684,`REFRESH_SUPPLIES`,pending
+B-35,685,`SUPPLY_CAP`,pending
+B-36,686,`REFRESH_DRAW`,pending
+B-37,687,`PREP_ACTIONS`,pending
+B-38,688,"`GAIN_SUPPLIES`, `GAIN_DRAW`",pending
+B-39,689,`PREPARED_MAX`,pending
+B-40,690,`SCOUT_COST`,pending
+B-41,691,`INTEL_CAP`,pending
+B-42,692,`REVEAL_INTEL`,pending
+B-43,693,`REST_COST`,pending
+B-44,694,`DISPERSE_COST`,pending
+B-45,695,`STEER_COST`,pending
+B-46,696,`INTRODUCE_COST`,pending
+B-47,697,`POWER_MOVE`,pending
+B-48,698,`CONTAIN_COST`,pending
+B-49,699,`DEMOBILIZE_COST`,pending
+B-50,700,`RECRUIT_COST`,pending
+B-51,701,`SEAL_COST`,pending
+B-52,702,"`ZONE_POWER`, `ZONE_HOLDING`, `ZONE_SUPPORT`",pending
+B-53,703,"`BASE_HOLDINGS`, `BASE_HELPERS`",pending
+B-54,704,`HAND_LIMIT`,pending
+B-55,705,`PARTY`,pending
+B-56,706,`CARRIED_ITEMS`,pending
+B-57,707,`RESPONSES`,pending
+B-58,708,`TICKS`,pending
+B-59,709,`WITHDRAW_FATIGUE`,pending
+B-60,710,`OVERRUN`,pending
+B-61,711,`PER_ATTEMPT`,A03 A04
+B-62,712,`MEMBER_SOURCES`,A09
+B-63,713,`EXTERNAL_SLOT`,A06
+B-64,714,`PUSH`,pending
+B-65,715,`POWER_INTERVENTION`,pending
+B-66,716,`HELPER_INTERVENTION`,pending
+B-67,717,`INTERVENTION_USES`,pending
+B-68,718,`HAND_PLAY_SURCHARGE`,pending
+B-69,719,`CONCESSION_POINTS`,A13
+B-70,720,`OVERRUN_POINTS`,pending
+B-71,721,`KEY_EVENT`,pending
+B-72,722,"`STRAIN_RANGE`, `BREAK_AT`",pending
+B-73,723,`DRIVE`,pending
+B-74,724,`BREAK_REWIND`,pending
+B-75,725,`FATIGUE_MAX`,pending
+B-76,726,`MEMBER_EFFORT`,pending
+B-77,727,`CHEAP_COSTLY`,pending
+B-78,728,`POTENT_CAP`,pending
+B-79,729,`UNIQUE`,pending
+B-80,730,`FINALE_ENTRY_CYCLE`,pending
+B-81,731,`FINALE_BACKSTOP_CYCLE`,pending
+B-82,732,`BACKSTOP_OVER`,pending
+B-83,733,`PROLOGUE_ROUNDS`,pending
+B-84,734,`PROLOGUE_PARTY`,pending
+B-85,735,`PROLOGUE_EXTRA_HELPERS`,pending
+B-86,736,`PROLOGUE_SUPPLIES`,pending
+B-87,737,"`PROLOGUE_RESPONSES`, `PROLOGUE_TICKS`",pending
+B-88,738,`PROLOGUE_ADVANCE`,pending
+B-89,739,`PROLOGUE_HELPER_INTERVENTION`,pending
+B-90,740,`RESIDUE`,pending
+B-91,741,`POOL_MIN`,pending
+B-92,742,`FINALES_MIN`,pending
+B-93,743,`OPENERS`,pending
+B-94,744,`MEMBERS_MIN`,pending
+B-95,745,`DECK_SIZE`,pending

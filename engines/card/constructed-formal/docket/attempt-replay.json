@@ -1,0 +1,20 @@
+{
+  "format": "docket-attempt/1",
+  "engine_sha256": "6de7bbaedfb9345d2fdad3a3498b64ea35846c562fb0effec2141d75b61f766f",
+  "scenario": "one-keyed-clause-v1",
+  "start": {"strain": 2, "power_local": true, "drive_used": false},
+  "actions": {"intervention": "SuppressItem", "reply": "cancel", "slot": "item", "leader_contributes": true},
+  "chance_outcomes": [],
+  "columns": ["ticks", "effort", "reserved", "responses", "strain", "drive_used", "identity_known", "rewind_due", "position", "item_ready", "base_key_event", "attempt_result", "setter_points_added", "cleaned"],
+  "checkpoints": {
+    "Declare":   [1,1,false,1,2,false,false,false,2,true,false,"open",0,false],
+    "Intervene": [0,1,true,1,2,false,false,false,2,true,false,"open",0,false],
+    "Reply":     [0,1,true,0,3,true,true,true,2,true,false,"open",0,false],
+    "Apply":     [0,1,true,0,3,true,true,true,2,true,false,"open",0,false],
+    "Allocate":  [0,1,true,0,3,true,true,true,2,true,false,"open",0,false],
+    "Key":       [0,0,false,0,3,true,true,true,2,false,false,"open",0,false],
+    "Check":     [0,0,false,0,3,true,true,true,2,false,true,"open",0,false],
+    "Close":     [0,0,false,0,3,true,true,true,2,false,true,"clear",0,false],
+    "Done":      [0,0,false,0,3,true,true,false,1,false,true,"clear",0,true]
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {"kind": "ordinary", "widths": [2, 2, 2], "hard": ["B", "A", "B"], "admit": true, "final": 4, "narrow": 3},
+  {"kind": "ordinary", "widths": [2, 2, 2], "hard": null, "admit": false, "final": 4, "narrow": 3},
+  {"kind": "ordinary", "widths": [2, 1, 2], "hard": ["A", "A", "B"], "admit": false, "final": 4, "narrow": 3},
+  {"kind": "opener", "widths": [2, 2, 2], "hard": null, "admit": true, "final": 2, "narrow": null},
+  {"kind": "opener", "widths": [2, 2, 2], "hard": ["A", "B", "A"], "admit": false, "final": 2, "narrow": null},
+  {"kind": "finale", "widths": [1, 1, 1], "hard": null, "admit": true, "final": 4, "narrow": null},
+  {"kind": "finale", "widths": [2, 1, 1], "hard": null, "admit": false, "final": 4, "narrow": null},
+  {"kind": "ordinary", "widths": [2, 2, 2], "hard": ["B", "A", "B"], "admit": false, "final": 4, "narrow": null},
+  {"kind": "ordinary", "widths": [2, 2, 2], "hard": ["B", "A", "B"], "admit": false, "final": 4, "narrow": 5},
+  {"kind": "opener", "widths": [2, 2, 2], "hard": null, "admit": false, "final": 2, "narrow": 2},
+  {"kind": "finale", "widths": [1, 1, 1], "hard": null, "admit": false, "final": 4, "narrow": 1}
+]

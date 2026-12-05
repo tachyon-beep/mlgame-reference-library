@@ -1,0 +1,34 @@
+[
+  {
+    "id": "prevent-releases-leader",
+    "predicate": "frame.pc = \"Done\" /\\ frame.result = \"prevented\" /\\ frame.effort = 1 /\\ ~frame.checked"
+  },
+  {
+    "id": "negate-keeps-payment",
+    "predicate": "frame.pc = \"Done\" /\\ frame.result = \"negated\" /\\ frame.effort = 0 /\\ ~frame.key"
+  },
+  {
+    "id": "pass-allows-contribution-reply",
+    "predicate": "frame.pc = \"Done\" /\\ frame.plan = \"none\" /\\ frame.reply = \"give\" /\\ frame.slot = \"give\" /\\ frame.result = \"clear\""
+  },
+  {
+    "id": "unallocated-reply-reserves-slot",
+    "predicate": "frame.pc = \"Done\" /\\ frame.reply = \"give\" /\\ frame.slot = \"empty\" /\\ frame.result = \"fail\""
+  },
+  {
+    "id": "local-drive-before-reply",
+    "predicate": "frame.pc = \"Reply\" /\\ local /\\ ~used0 /\\ strain0 = 0 /\\ frame.plan = \"SuppressItem\" /\\ frame.known /\\ frame.used /\\ frame.strain = 1"
+  },
+  {
+    "id": "cancel-keeps-drive-and-opens-slot",
+    "predicate": "frame.pc = \"Done\" /\\ local /\\ ~used0 /\\ strain0 = 0 /\\ frame.plan = \"SuppressItem\" /\\ frame.reply = \"cancel\" /\\ frame.strain = 1 /\\ frame.slot = \"item\" /\\ frame.result = \"clear\""
+  },
+  {
+    "id": "break-waits-for-close",
+    "predicate": "frame.pc = \"Close\" /\\ local /\\ ~used0 /\\ strain0 = 2 /\\ frame.plan = \"SuppressItem\" /\\ frame.reply = \"none\" /\\ frame.slot = \"item\" /\\ frame.row = 2 /\\ frame.waitRewind /\\ frame.key /\\ frame.result = \"concede\""
+  },
+  {
+    "id": "break-rewind-after-close",
+    "predicate": "frame.pc = \"Done\" /\\ frame.strain = 3 /\\ frame.cleaned /\\ frame.row = 1 /\\ ~frame.waitRewind"
+  }
+]

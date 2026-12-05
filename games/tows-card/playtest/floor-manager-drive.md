@@ -1,0 +1,11 @@
+# The Floor Manager and Dead Carrier
+
+This referee regression position uses the 0002.20261205T1900Z rules. Its purpose is to distinguish a compulsory Drive from the intervention the Crew can cancel. The expected checkpoints come from W02's printed event, the invocation procedure and the break rule. The implementation discrepancy is tracked in [issue 12](https://github.com/tachyon-beep/mlgame-reference-library/issues/12).
+
+1. Put W02 face down at a live Program at position II with its Drive unused and zero Strain. Give World W10, enough Supplies for hand play and a response. Give Crew C09 and its price. Commit at that Program, declare a Challenge with Signal required, and leave World's hand-play allowance available.
+2. Invoke W10 from hand. Before asking Crew for a Reply, check that World paid the price including the hand surcharge, spent the response and its hand-play allowance, revealed W10, and revealed W02, marked its Drive and raised its Strain to one.
+3. Branch from that Reply. On a pass, apply W10 to Signal contributions under its printed timing. On C09, pay the Crew cost and cancel W10's pending effect. In both cases retain W02's reveal, one Strain and used Drive, the W10 invocation and all World costs. C09 leaves the external slot available.
+4. Re-run from two Strain. W02 breaks at three before the Reply. The independent W10 Plan can still be cancelled. Complete the attempt against position II, discard invoked Plans, then rewind to I. W02's own obstruction ends when it breaks.
+5. From the one-Strain branch, invoke another eligible **prepared** World Plan later at that Program in the same cycle. Give World a remaining response. W02 stays at one. In separate unused-Drive positions, invoke elsewhere, prepare locally without invoking, or play an immediate Day Plan. None marks W02's Drive.
+
+The neutral formal model exercises local invocation, cancellation, the used and remote cases and the waiting rewind with prepaid Plans and a single item. This game position additionally tests the actual hand-play payment, W10's effect on all Signal sources and the distinction between preparation, Day play and invocation. Its status is a worked expectation for the game referee. [Card directory](directory.md) · [Rules desk](../edition/rules-desk.md)
