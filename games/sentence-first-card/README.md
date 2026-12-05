@@ -26,7 +26,7 @@ python3.12 -m venv .venv
 (cd baseline && sha256sum -c SHA256SUMS)
 ```
 
-The builder uses the source PDFs in the baseline ZIP, the [text edits](alice/book-edits.json), the tagged-PDF edits in the builder and the three offline HTML aids. The owning editable layout and lore sources were unavailable. The versioned ZIP includes a manifest with both rules pins and a digest for each payload. Pass another output path to either script to rebuild or verify a second copy. The verifier checks the render and text of each cut sheet, the printed changes and margins, tagged Trial cells, art descriptions, link destinations and a form save/reopen.
+Git is the archive, so the builder and verifier read the issued Docket 0001.20261128T1215Z PDF and the control pack's table aids from history (`alice/packs.py`); `alice/aids/` is the working copy the web table serves. The builder uses the source PDFs in the baseline ZIP, the [text edits](alice/book-edits.json), the tagged-PDF edits in the builder and the three offline HTML aids. The owning editable layout and lore sources were unavailable. The versioned ZIP includes a manifest with both rules pins and a digest for each payload. Pass another output path to either script to rebuild or verify a second copy. The verifier checks the render and text of each cut sheet, the printed changes and margins, tagged Trial cells, art descriptions, link destinations and a form save/reopen.
 
 ## Report dispositions for this revision
 

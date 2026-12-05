@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from alice.build import AIDS, BOOK, SHEETS, edit_page  # noqa: E402
 from webgame.build_stock import cards, read_door  # noqa: E402
 from alice.experiments.paper_tags import tag_book  # noqa: E402
-from alice.packs import PACKS, pack as pack_path
+from alice.packs import PACKS, docket_pdf, pack as pack_path
 
 SPEC = json.loads((HERE / "stock-edits.json").read_text())
 VERSION = SPEC["alice"]
@@ -248,10 +248,7 @@ def build():
         pack_path(CONTROL),
         SPEC["control_pack_sha256"],
     )
-    checked(
-        ROOT / "baseline/docket" / f"card-engine-rules-{DOCKET}.pdf",
-        SPEC["docket_sha256"],
-    )
+    require(sha(docket_pdf(DOCKET)) == SPEC["docket_sha256"], "Unexpected Docket digest")
     stock = json.loads(
         checked(ROOT / "webgame/data/stock.json", SPEC["control_stock_sha256"])
     )
