@@ -28,7 +28,7 @@ A game fills layers 3 and 4. It changes layers 1 and 2 only through an engine ch
 5. no effect counts signature-tagged problems or pieces (PR-14);
 6. no forced advance (MV-04);
 7. the order of the steps of an attempt (CH-02) and of settlement (ST-01). A card may add an effect at a step, or end the attempt or the operation there as Prevent, Negate and Withdraw do; it never reorders the steps or repeats one;
-8. points are recorded when they arise and are never spent or lost, and victory is checked only at settlement step 7 (ST-02). A card may award points of its own (ST-03);
+8. points are recorded when they arise and are never spent or lost, and victory is checked only at settlement step 7: the game ends when either score reaches 10 or after the tenth cycle (ST-02). A card may award points of its own (ST-03);
 9. the finale's protections (FN-06).
 
 A card printed against an invariant is misprinted. Apply it without the part that breaks the invariant; the rule stands, and the game corrects its data (LY-09). A card that truly needs to break one is an engine change (GD-04).
