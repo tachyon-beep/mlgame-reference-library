@@ -359,6 +359,15 @@ John approved these after the agent test games (FLOW-BACK F). The books are rebu
 - **Teaching game.** Four live programs stays standard; three is described as the teaching game. The How to Play board already uses three.
 - Salvage +1 Supply was tested and is not adopted. No card text changes.
 
+### Docket 0002.20261205T0830Z: conformance errata (5 Dec)
+
+A mechanical review checked the Rulebook against Docket 0002 rule by rule (every Appendix B constant, the step orders, the invariants, the variants and the card data against GD-03). The rules text matched; these worked examples and statements did not, and follow Docket now. The books are rebuilt as `tows-card-0002-20261205T0830Z-*`, on Docket 0002.20261205T0830Z and lore 0002.20261205T0126Z. No change to play and no card text changes.
+
+- **Rulings from an ordinary deal.** The calls are arranged positions, not one continuous record. *Which pieces return after a Secure?* moves from P30, now a finale with one route per stage, to P29 The Sponsors Pull Out at III. *Can a tired friend take the last cue?* puts S02's intervention before the crew's C16 Reply (attempt step order); the result is unchanged.
+- **Sample opening.** The table plan is named as a harder game with five live programs.
+- **What reaches the desk.** Nadia and Devon start at 2 effort, as the example needs.
+- **Setup and cards.** There is no mulligan; each draw deck holds exactly 40 cards with at most two copies of any card. The list of rules no card can change names the steps of an anchor attempt as well as a Take.
+
 ### Docket 0002.20261205T0415Z: the four layers (5 Dec)
 
 John accepted P1 to P8 of the card-data review as the introduction to Docket 0002 (FLOW-BACK G). The books are rebuilt as `tows-card-0002-20261205T0415Z-*`, on Docket 0002.20261205T0415Z and lore 0002.20261205T0126Z. No change to play and no card text changes.

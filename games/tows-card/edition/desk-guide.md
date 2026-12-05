@@ -18,7 +18,7 @@ The fixture card shows what you pay to deploy it. The panel shows the job the cr
 
 ## Table plan • the opening of the ordinary deal
 
-Read down the first column, oldest program first. Read across a row to find the pieces at that program. Set aside the First Night teaching position. This board shows Day 1 of the recorded six-cycle game, after free placements and before the first Day action.
+Read down the first column, oldest program first. Read across a row to find the pieces at that program. Set aside the First Night teaching position. This board shows Day 1 of a harder game, with five live programs, after free placements and before the first Day action.
 
 | Program (oldest first) | Dial | World holding | Fixture | Local support |
 |---|---|---|---|---|

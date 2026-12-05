@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0415Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0830Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top. Section 0 opens with the four layers every printed word falls into: invariants, fixed values, card data and presentation (LY-01).
 

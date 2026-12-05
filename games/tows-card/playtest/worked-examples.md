@@ -1,6 +1,6 @@
 ## Rulings from an ordinary deal
 
-These calls arose in the six-cycle Bellweather desk game. Each starts from the recorded position. Where a different choice is discussed, the text identifies it. The last cycle began with the crew leading 8–7.
+These calls are arranged positions from one sample game, set out for these rules. The cycle labels only name the position; they are not one continuous record. Where a different choice is discussed, the text identifies it. The last cycle began with the crew leading 8–7.
 
 ### Who pays when the deck is booked? • Cycle 1, Weather Desk
 
@@ -20,11 +20,11 @@ World paid during Day to prepare **Friday Costs Extra (W31)** at P07. Nadia spen
 
 At Night the crew declared Securing B with Voice on the route. World met the card’s Supply condition and invoked W31 for one response. Crew chose to let the station gain 1 Supply, then passed its Reply. Apply that gain now, then allocate Sam’s Voice and Devon’s Memory. Both requirements were met. Had the crew held and played C09 to cancel the intervention, the previously announced choice would have given the station nothing; its response would still be spent.
 
-### Which pieces return after a Secure? • Cycle 4, Payday
+### Which pieces return after a Secure? • Cycle 4, The Sponsors Pull Out
 
-At P30 the station attached **Priority Circuit (W06)** to the local F6 helper and **Expenses Envelope (W25)** to S03. On Approach the helper’s printed increase became +2, but Privacy 2 could rise only to 3. The World paid one response and 1 Supply. On Undertaking, S03 raised Hands from 2 to 3 for a response and zero Supplies because its attachment discounted the payment. Both sources used up their Night intervention.
+P29 stood at III with its temporary H07, its F6 helper and S03. The station attached **Priority Circuit (W06)** to the helper and **Expenses Envelope (W25)** to S03. On Undertaking A the helper’s printed increase became +2, but Voice 2 could rise only to 3. The World paid one response and 1 Supply. On Securing A, S03 raised Hands from 2 to 3 for a response and zero Supplies because its attachment discounted the payment. Both sources used up their Night intervention.
 
-P30 was Secured. Discard both attachments and remove the local helper. S03 and S02 enter standby. Next Dawn P14 enters during refill. After resolving arrivals the World can post both specialists there with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
+P29 was Secured. Discard both attachments and remove the local helper; the temporary H07 stops existing. S03 enters standby. At the next Dawn, after refill and arrivals, the World can post S03 to any program with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
 
 ### When does the light take its second Strain? • Cycle 5, The Out-of-Order Sign
 
@@ -32,9 +32,9 @@ P14 entered with a W01 fixture token. The World’s overdrive activation added S
 
 ### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
 
-Devon and Nadia had each pushed earlier in the Night, and Nadia had spent all three of her effort. On cue four Devon led Securing with his last effort. After the World declined, the crew paid 1 Supply for **I'll Take the Phone (C16)** and named Nadia, who restored 1 effort and could assist. Discard C16. Neither could push again.
+Devon and Nadia had each pushed earlier in the Night, and Nadia had spent all three of her effort. On cue four Devon led Securing with his last effort. The World spent a response for S02 to raise Memory from 1 to 2. As its Reply, the crew paid 1 Supply for **I'll Take the Phone (C16)** and named Nadia, who restored 1 effort and could assist. Neither could push again.
 
-The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S02 raised Memory from 1 to 2. Record a two-point Secure. P02 grants H16; the crew can take a second Archive Key because it has an empty holding place. That reward creates no Indexer.
+The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2. Discard C16 as the attempt closes. Record a two-point Secure. P02 grants H16; the crew can take a second Archive Key because it has an empty holding place. That reward creates no Indexer.
 
 ### Who wins when the crew reaches ten during the reckoning? • Cycle 6, Sign-Off
 

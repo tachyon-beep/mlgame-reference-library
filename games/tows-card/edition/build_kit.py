@@ -252,7 +252,7 @@ def source_manual(art):
         plate(art,3,"The all-clear","Garnet Crossing. The dispatcher at the fire shed needs a fresh report from the high bend. Nobody in the turning circle can see whether the road has iced over. On [P25 The Weather Desk](#P25), listen for the time the report was made.")+"## A room with two clocks")
     guide = guide.replace("## A cue sheet for the attempt", CUT + "## A cue sheet for the attempt")
     guide = guide.replace("Follow the actual calls in *Rulings from an ordinary deal*.",
-        r"Follow [the recorded Cycle 6 calls](#cycle-six-calls) on p. \pageref{cycle-six-calls}.")
+        r"Follow [the Cycle 6 calls](#cycle-six-calls) on p. \pageref{cycle-six-calls}.")
     examples = doc(PACK,"worked-examples").replace("• Cycle 6, The Last Clean Copy\n",
         "• Cycle 6, The Last Clean Copy {#cycle-six-calls}\n")
     desk = doc(HERE,"rules-desk").replace("## 11. Factions, arrival entries and holdings\n",
@@ -336,7 +336,7 @@ The One Who Stayed project • illustrated edition {ID} • {ISSUED}. Built on t
 
 This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
-This edition brings together the rules, seven worked calls from a six-cycle game, timing rulings, the full card directory, a guided first Night and print components.
+This edition brings together the rules, seven worked calls from arranged positions, timing rulings, the full card directory, a guided first Night and print components.
 """
 
 
