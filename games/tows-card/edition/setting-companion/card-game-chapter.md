@@ -156,7 +156,7 @@ Most programs look like ordinary local TV. A few are where the station's origin 
 | A program's regular audience paying off early | Ratings |
 | A friend pulled off to deal with something else | Called Away |
 | A line that stops reaching anyone | Cut Off; a contribution drowned out is Talked Over |
-| Asking for a townsperson's help; calling in the station's | Ask (Crew helpers); Call In and Stand Down (World helpers) |
+| Asking for a townsperson's help; calling in the station's | Ask (helpers, for either player); Call In (World specialists) |
 | The station's people and gear waiting off-board | Standby |
 | The Archivist, Floor Manager, Call-In Line | World Fixtures X00, W02 and W03 |
 | The Host | The story's voice; it has one card of its own, X01 |

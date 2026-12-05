@@ -28,7 +28,7 @@ Manuscript SHA-256 for the first printing was `b44909ba2f674ddaa21f43f8dd6f80ac8
 
 ### Documentation hierarchy · 1 December 2026
 
-The former Setting Bible is now [Bellweather Basin: World Guide](bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/print-and-play/tows-card-0001-20261204T2347Z-setting-guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
+The former Setting Bible is now [Bellweather Basin: World Guide](bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/print-and-play/tows-card-0001-20261205T0119Z-setting-guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
 
 ### Content retention check · 1 December 2026
 

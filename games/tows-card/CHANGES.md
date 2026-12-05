@@ -338,3 +338,8 @@ An independent review of the change found leftovers. The working copy now follow
 - **W15 adjudication** (coverage, rules desk). At P14 III the W01 break no longer drops the panel to II during the attempt, so Voice 1 is still present: the named program advances and Voice stays at 1, and P14 retreats when the attempt closes. The one-offer ruling stands for any card that changes the panel mid-attempt.
 - **Learn to play.** The first broadcast is a fixed teaching position, so it now uses the easier three-program board: the club, the tape and the Weather Desk. The Night Bus and Keys at the Clinic are gone from the table sheet, results and learn-to-play text. Neither paid anything in this position.
 - **Smaller fixes.** Rulebook step 7 closes the attempt with any waiting retreat. The rules desk says only the move back may wait after a break. The playtest manual's "sixth program" question reads "a program over the live count". Two rulings no longer speak of the retreat as already made. The conformance record no longer says every later 0001 version is wording only.
+
+### Monograph errata QA-04 and QA-05 (5 Dec)
+
+- **QA-04.** The Card Game Setting Guide's story-to-rules table said "Call In and Stand Down (World helpers)". Call In brings a station specialist, Stand Down removes a World fixture, and either player Asks for a helper, so the row now reads "Ask (helpers, for either player); Call In (World specialists)".
+- **QA-05.** Already fixed on 4 Dec: P10's ending note reads "On Securing A" (see the errata above).

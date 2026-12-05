@@ -12,7 +12,7 @@ Product 0001 is the first complete product in the Machine Learning - Game Refere
 
 ## Naming
 
-Built files are named `tows-card-<serial>-<UTC time>-<part>` (John, 4 December 2026). The time stands in for a version: `tows-card-0001-20261128T1434Z` is product 0001 as issued, and the files in [print-and-play/](print-and-play/) carry the time of their build. Builds made after a cut keep that serial until John cuts the next one, so the current `tows-card-0001-20261204T2347Z` files are serial 0001 by name even though they are written against lore serial 0002.
+Built files are named `tows-card-<serial>-<UTC time>-<part>` (John, 4 December 2026). The time stands in for a version: `tows-card-0001-20261128T1434Z` is product 0001 as issued, and the files in [print-and-play/](print-and-play/) carry the time of their build. Builds made after a cut keep that serial until John cuts the next one, so the current `tows-card-0001-20261205T0119Z` files are serial 0001 by name even though they are written against lore serial 0002.
 
 ## Versions and errata
 

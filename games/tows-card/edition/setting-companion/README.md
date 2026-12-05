@@ -1,6 +1,6 @@
 # The One Who Stayed: Card Game Setting Guide
 
-The [Card Game Setting Guide](../../print-and-play/tows-card-0001-20261204T2347Z-setting-guide.pdf) is for players and writers working on *The One Who Stayed*. It introduces the Basin and the six friends, then follows the Crew and World through broadcasts, scores and endings. Its parent is the [Bellweather Basin: World Guide](../../../../settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf), the authority for setting facts across games. The [Comprehensive Rulebook](../../print-and-play/tows-card-0001-20261204T2347Z-rulebook.pdf) governs how to play.
+The [Card Game Setting Guide](../../print-and-play/tows-card-0001-20261205T0119Z-setting-guide.pdf) is for players and writers working on *The One Who Stayed*. It introduces the Basin and the six friends, then follows the Crew and World through broadcasts, scores and endings. Its parent is the [Bellweather Basin: World Guide](../../../../settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf), the authority for setting facts across games. The [Comprehensive Rulebook](../../print-and-play/tows-card-0001-20261205T0119Z-rulebook.pdf) governs how to play.
 
 ## Keeping the books in step
 

@@ -14,5 +14,5 @@
 ## Files and versions
 
 - **One copy per product.** Each engine, setting and game keeps its current files in its own folder on `main`. Do not add archive, backup, `old-versions/` or release folders: git history is the archive. When a new build replaces an old one, delete the old files.
-- **Name built files name-serial-time.** For example `docket-0001-20261128T1215Z.pdf` or `tows-card-0001-20261204T2347Z-rulebook.pdf`: the UTC time stands in for a version, and a part name follows where a set has several files. Editable sources keep plain names and carry their serial and time in their header line. Only John cuts a serial.
+- **Name built files name-serial-time.** For example `docket-0001-20261128T1215Z.pdf` or `tows-card-0001-20261205T0119Z-rulebook.pdf`: the UTC time stands in for a version, and a part name follows where a set has several files. Editable sources keep plain names and carry their serial and time in their header line. Only John cuts a serial.
 - **Work on short branches.** Open a pull request onto `main` for each change. Do not keep long-lived lane branches.
