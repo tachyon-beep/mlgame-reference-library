@@ -3,12 +3,15 @@
 from . import engine
 
 
-def positions(seed, commands, referee=engine, open_placement=False):
+def positions(seed, commands, referee=engine, open_placement=False, live_doors=5):
     if type(seed) is not int:
         raise ValueError("Invalid match seed")
     if type(open_placement) is not bool:
         raise ValueError("Invalid open placement option")
-    state = referee.lifecycle.new_game(seed, open_placement)
+    if live_doors not in (3, 4, 5):
+        raise ValueError("Invalid live Door count")
+    extra = {} if live_doors == 5 else {"live": live_doors}
+    state = referee.lifecycle.new_game(seed, open_placement, **extra)
     yield 1, state, state.pop("_events", [])
     for revision, command in enumerate(commands, 2):
         if (

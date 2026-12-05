@@ -6,7 +6,8 @@
 //    that breaks a rule unless the player overrides it; overrides are marked in the log;
 //  - runs the structured steps of a cycle: Dawn, Day actions, Dusk, the Night attempt sequence and Aftermath.
 // Card effects written as free text stay manual: players enter what an intervention or Reply does.
-import { SEATS, STAGES, ROOM_LIMITS, zone, place, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo, setupGame } from "./game.mjs";
+import { SEATS, STAGES, ROOM_LIMITS, zone, place, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo, setupGame, liveCount } from "./game.mjs";
+const NUMBER = { 3: "three", 4: "four", 5: "five" };
 
 export class RuleError extends Error {
   constructor(violations) { super(violations.join(" ")); this.violations = violations; }
@@ -220,12 +221,12 @@ export function applyRule(s, data, seat, a) {
         enterBoard(s, p);
         s.meta.finale.entered = s.meta.cycle;
         s.dawn?.pending.push({ pid: p.pid, dial: 0 });
-        const out = done({ summary: `brought the finale ${name(p)} onto the board at I${zone(s, "board").length > 5 ? " as a sixth program" : ""}` });
+        const out = done({ summary: `brought the finale ${name(p)} onto the board at I${zone(s, "board").length > liveCount(s) ? " as one program over the live count" : ""}` });
         out.extra = { finale: { entered: p.ref, cycle: s.meta.cycle, bookedBy: s.meta.finale.bookedBy } };
         return out;
       }
       need(q.slice(0, 2).includes(p.pid), "Refill from the first two programs in the listings.");
-      need(zone(s, "board").length < 5, "The board already has five programs.");
+      need(zone(s, "board").length < liveCount(s), `The board already has ${NUMBER[liveCount(s)]} programs, the live count.`);
       enterBoard(s, p);
       s.dawn?.pending.push({ pid: p.pid, dial: 0 });
       return done({ summary: `brought ${name(p)} onto the board at I (refill)` });
@@ -234,7 +235,7 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Dawn" && s.dawn?.advanced, "Advance the survivors first.");
       need(!s.dawn?.arrived, "Arrivals have already been resolved this Dawn.");
       { const fin = finaleWaiting(s); need(!fin.owed, "The World books a finale first."); need(!fin.enters, "Bring in the booked finale first: it takes the first empty place."); }
-      need(zone(s, "board").length >= 5 || zone(s, "queue").length === 0, "Refill the board to five first (the World chooses from the first two in the listings).");
+      need(zone(s, "board").length >= liveCount(s) || zone(s, "queue").length === 0, `Refill the board to the live count of ${NUMBER[liveCount(s)]} first (the World chooses from the first two in the listings).`);
       const called = new Set(), notes = [];
       for (const it of [...(s.dawn?.pending || [])].sort((x, y) => (s.pieces[x.pid]?.counters.creation || 0) - (s.pieces[y.pid]?.counters.creation || 0))) {
         const p = s.pieces[it.pid]; if (!p || p.zone !== "board") continue;
@@ -562,7 +563,7 @@ export function applyRule(s, data, seat, a) {
       need(!s.aftermathDone, "Sign-Off has already run this cycle.");
       if (inPrelude(s)) { const out = done({ summary: "" }); out.summary = runPrelude(s, data); out.snapshot = true; return out; }
       const plan = planAftermath(s, data, a.sacrifice || []);
-      if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programs may remain: the World chooses ${plan.excess} to Bump.`);
+      if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `${NUMBER[liveCount(s)][0].toUpperCase() + NUMBER[liveCount(s)].slice(1)} programs may remain: the World chooses ${plan.excess} to Bump.`);
       if (plan.excess > 0) need(seat === "world", "The World chooses which programs to Bump.");
       need(!plan.sacrifice.some((pid) => data.programmes[s.pieces[pid]?.ref]?.finale), "A finale can't be bumped.");
       const out = done({ summary: "" });
@@ -591,7 +592,7 @@ export function finaleWaiting(s) {
   if (!f || f.entered) return { owed: false, enters: false };
   if (!f.booked) return { owed: !!f.due, enters: false };
   const c = s.meta.cycle;
-  return { owed: false, enters: c >= FINALE_LAST_DAWN || (c >= FINALE_FIRST_DAWN && zone(s, "board").length < 5) };
+  return { owed: false, enters: c >= FINALE_LAST_DAWN || (c >= FINALE_FIRST_DAWN && zone(s, "board").length < liveCount(s)) };
 }
 const byCreation = (x, y) => (x.counters.creation || 0) - (y.counters.creation || 0);
 function enterBoard(s, p) {
@@ -1150,7 +1151,7 @@ export function planAftermath(s, data, sacrifice = []) {
     plan.paid.push({ ...c, paid: pay });
   }
   const remaining = liveProgs.length - departing.size;
-  plan.excess = Math.max(0, remaining - 5);
+  plan.excess = Math.max(0, remaining - liveCount(s));
   plan.sacrifice = sacrifice.filter((pid) => s.pieces[pid]?.zone === "board" && !departing.has(pid));
   plan.award.crew = plan.recorded.crew + (plan.secure?.points || 0);
   plan.award.world = plan.recorded.world + plan.paid.reduce((t, x) => t + x.paid, 0);

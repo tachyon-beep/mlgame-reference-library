@@ -13,7 +13,7 @@ from publish import art_entries
 
 def main():
     build = MANUAL.parent / "build"
-    folio, = (build / "kit").glob("*Art-Library.pdf")
+    folio, = (build / "kit").glob("*-art-library.pdf")
     subprocess.run(["pdftotext", "-layout", str(folio), str(build / "art.txt")], check=True)
     target = MANUAL / "plates"
     target.mkdir(exist_ok=True)

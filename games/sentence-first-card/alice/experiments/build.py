@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from alice.build import AIDS, BOOK, SHEETS, edit_page  # noqa: E402
 from webgame.build_stock import cards, read_door  # noqa: E402
 from alice.experiments.paper_tags import tag_book  # noqa: E402
+from alice.packs import PACKS, pack as pack_path
 
 SPEC = json.loads((HERE / "stock-edits.json").read_text())
 VERSION = SPEC["alice"]
@@ -26,8 +27,8 @@ CONTROL = SPEC["control"]
 DOCKET = SPEC["docket"]
 CARD_CHANGES = SPEC["cards"]
 REWARD = SPEC["door"]
-RELEASE = ROOT / "releases"
-FILENAME = f"Sentence-First-Playtest-Pack-{VERSION}.zip"
+RELEASE = PACKS
+FILENAME = pack_path(VERSION).name
 DIGITAL = ROOT / "webgame/data" / f"stock-{VERSION}.json"
 CLARET = (0.443, 0.204, 0.278)
 INK = (0.125, 0.133, 0.145)
@@ -244,7 +245,7 @@ def revised_pdf(data, book):
 
 def build():
     control = checked(
-        RELEASE / f"Sentence-First-Playtest-Pack-{CONTROL}.zip",
+        pack_path(CONTROL),
         SPEC["control_pack_sha256"],
     )
     checked(

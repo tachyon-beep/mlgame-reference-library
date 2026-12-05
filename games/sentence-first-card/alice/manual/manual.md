@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript **0001.20261204T1545Z**, with the rules of Docket **0001.20261204T2320Z** folded in and not yet typeset: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. The printed PDFs below are the 1545Z edition on Docket **0001.20261128T1215Z**. [Print the manual](../../releases/Sentence-First-Manual-0001.20261204T1545Z.pdf) · [Print the cards and tracker](../../releases/Sentence-First-Cards-0001.20261204T1545Z.pdf).
+Player’s manuscript, the 0001.20261204T1545Z edition with the rules of Docket **0001.20261204T2320Z** folded in: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0001-20261205T0003Z**. [Print the manual](../../print-and-play/sentence-first-card-0001-20261205T0003Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0001-20261205T0003Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Playtest manuscript 0001.20261204T1545Z · Alice stock 0001.20261202T1153Z · Docket 0001.20261128T1215Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0001.20261204T2320Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -254,7 +254,7 @@ ALICE 0001 · TWO-PLAYER PLAYTEST EDITION
 
 Machine Learning – Game Reference Library
 
-Playtest manuscript 0001.20261204T1545Z · Alice stock 0001.20261202T1153Z
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z
 
 ## Page 2
 

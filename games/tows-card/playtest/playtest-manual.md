@@ -14,10 +14,10 @@
 
 | Build | What it is | How to play it |
 | --- | --- | --- |
-| Release candidate 1 | The frozen rules and cards. This is the main subject of the playtest | The web table, or the printed kit with the Comprehensive Rulebook |
-| RC2 draft: the finale | One rule change on trial. Three bigger programs are set beside the listings and one of them is booked during the match | The RC2 draft Rulebook, and the web table once the organizer switches it on |
+| The standard game | The current rules and cards, with four live programs and the finale rule. This is the main subject of the playtest | The web table, or the printed kit with the Comprehensive Rulebook |
+| Easier and harder | The same game with three or five live programs, chosen before setup | The same, choosing the difficulty during setup |
 
-Say which build you played in every report. A finale match and an ordinary match are not comparable.
+Say which difficulty you played in every report. Matches at different live counts are not comparable.
 
 ### What we already know, and what we don't
 
@@ -32,7 +32,7 @@ One Night at a time has been checked by computer: which parties can finish which
 | 1. First Night | Two people new to the game | The guided late-game position in Learn to Play, once from each seat | Whether the books teach a Night without help |
 | 2. First match | The same pair | *Before the Schedule*, then a full match | Setup, pace, length and the scored ending |
 | 3. Return match | The same pair, seats swapped | A full match | Balance between the seats, and what changes once you know the game |
-| 4. Finale match | Any pair with a full match behind them | A full match under the RC2 finale rule | Whether the finale rule does its job |
+| 4. Another difficulty | Any pair with a full match behind them | A full match on the harder setting, or the easier one for a pair that found the standard game too much | Whether the difficulty setting changes the match the way its name promises |
 
 One pair playing sessions 1 to 3 is the most valuable thing a pair can give. A single match is still useful.
 
@@ -152,7 +152,7 @@ These changed most recently, so they have had the least play.
 | C13, C19, W34 | These read Familiar or Home. Do players remember to check, and does the bonus ever matter? |
 | The prelude's Head start and residue | Does either one change the first cycle enough to notice? |
 
-### The finale rule (RC2 draft only)
+### The finale rule
 
 Three finales sit face up beside the listings. The first time the Crew Secures or Salvages a program with a Familiar mark, the World books one finale and the other two leave. A booked finale takes the first empty place from Dawn 3. If none has entered by Dawn 5, one enters then.
 
@@ -197,7 +197,7 @@ If a line lands badly for a personal reason, you do not have to say why. Say whi
 
 ### Before a session
 
-- Decide the build and tell the pair. Keep finale matches and ordinary matches in separate batches.
+- Decide the difficulty and tell the pair. Keep matches at different live counts in separate batches.
 - For session 1, give the pair the First Night sheets and hold back Outcomes and Learn to Play's results until both runs are recorded.
 - Note each player's experience: new, one match, several matches.
 - On the web table, start each match as a new game so it gets its own log.

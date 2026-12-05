@@ -34,6 +34,9 @@ def verify(path, observation=None, *, view=None):
             open_placement and referee is referees.legacy
         ):
             raise ValueError("Invalid placement option for this referee")
+        live_doors = manifest.get("live_doors", 5)
+        if live_doors not in (3, 4, 5) or (live_doors != 5 and referee is referees.legacy):
+            raise ValueError("Invalid live Door count for this referee")
         trace = json.loads(archive.read("replay.json"))
         recorded = [
             json.loads(line) for line in archive.read("events.jsonl").splitlines()
@@ -45,7 +48,7 @@ def verify(path, observation=None, *, view=None):
         def checked_positions():
             nonlocal last, pos, s
             for last, s, effects in history.positions(
-                trace["seed"], trace["commands"], referee, open_placement
+                trace["seed"], trace["commands"], referee, open_placement, live_doors
             ):
                 for effect in effects:
                     # Receipt times come from the server clock. Compare the deterministic fields.

@@ -3,7 +3,10 @@
 import argparse
 import os
 import re
+import subprocess
+from datetime import datetime, timezone
 from collections import Counter
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,8 +23,13 @@ from .manuscript_sheets import verify as verify_sheets
 from .read_aloud_cards import faces, verify_copy
 
 HERE = Path(__file__).resolve().parent
-PARENT = ROOT / "releases/Sentence-First-Manual-0001.20261202T1153Z.pdf"
-DEFAULT = HERE / "Sentence-First-Manual-0001.20261204T1545Z.md"
+# The parent book is the issued 0001.20261202T1153Z manual. Git is the archive, so the
+# build reads it from history rather than keeping a copy in the working tree.
+PARENT_NAME = "Sentence-First-Manual-0001.20261202T1153Z"
+PARENT_GIT = "35a00ed:games/sentence-first-card/releases/" + PARENT_NAME + ".pdf"
+PARENT_SHA = "dcdcf966ca8b402fb40d9b42fe3275f7251b8201fbe56375dfaa3cab1e596663"
+DEFAULT = HERE / "manual.md"
+OUT = ROOT / "print-and-play"
 # Numbered pages whose plates in the parent book were generated with AI (its
 # credits say ten were). From 0001.20261204T1545Z the manual carries only
 # John Tenniel's public-domain engravings, so these ten are left out.
@@ -383,12 +391,32 @@ def verify_text(source, pdf):
             raise ValueError(f"Manuscript text missing on physical page {n}: {missing}")
 
 
-def build(source, manual, sheets):
-    if len({path.resolve() for path in (source, PARENT, manual, sheets)}) != 4:
+def parent_pdf(work):
+    """Write the parent book from git history into work and check its digest."""
+    path = work / (PARENT_NAME + ".pdf")
+    path.write_bytes(subprocess.run(["git", "show", PARENT_GIT], cwd=ROOT, check=True, capture_output=True).stdout)
+    if sha256(path.read_bytes()).hexdigest() != PARENT_SHA:
+        raise ValueError("Unexpected parent manual")
+    return path
+
+
+def build(source, manual, sheets, ident):
+    """Typeset source, printing ident (name-serial-time) where it says @@BUILD@@."""
+    if len({path.resolve() for path in (source, manual, sheets)}) != 3:
         raise ValueError("Choose separate paths for the sources, manual and cards")
-    verify_copy(reference_pages(source), HERE / (PARENT.stem + ".md"))
+    stamped = source.with_name(".build-" + source.name)
+    stamped.write_text(source.read_text().replace("@@BUILD@@", ident))
+    try:
+        _build(stamped, manual, sheets)
+    finally:
+        stamped.unlink()
+
+
+def _build(source, manual, sheets):
+    verify_copy(reference_pages(source), HERE / (PARENT_NAME + ".md"))
     with TemporaryDirectory() as folder:
         work = Path(folder)
+        PARENT = parent_pdf(work)
         draft, cut = work / "draft.pdf", work / "cards.pdf"
         fields = browser_pdf(source, PARENT, draft, cut, work)
         verify_sheets(reference_pages(source), cut)
@@ -434,10 +462,16 @@ if __name__ == "__main__":
     parser.add_argument("--manual", type=Path)
     parser.add_argument("--cards", type=Path)
     args = parser.parse_args()
-    releases = ROOT / "releases"
-    build(
-        args.manuscript,
-        args.manual or releases / (args.manuscript.stem + ".pdf"),
-        args.cards
-        or releases / (args.manuscript.stem.replace("-Manual-", "-Cards-") + ".pdf"),
-    )
+    # Built files are named sentence-first-card-<serial>-<UTC time>-<part>; SF_STAMP fixes the time.
+    stamp = os.environ.get("SF_STAMP") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%MZ")
+    name = f"sentence-first-card-0001-{stamp}"
+    manual = args.manual or OUT / f"{name}-manual.pdf"
+    cards = args.cards or OUT / f"{name}-cards.pdf"
+    if not (args.manual or args.cards):
+        OUT.mkdir(exist_ok=True)
+    build(args.manuscript, manual, cards, name)
+    if not (args.manual or args.cards):
+        # One current build: drop the files of earlier builds (git keeps them).
+        for old in OUT.glob("sentence-first-card-*.pdf"):
+            if not old.name.startswith(name):
+                old.unlink()

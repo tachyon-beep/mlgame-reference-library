@@ -18,12 +18,13 @@ from .manuscript_guide import build_guide
 from .manuscript_reference import build_reference, reference_pages
 from .manuscript_sheets import build_sheets
 from .verify import widgets
+from alice.packs import PACKS, pack as pack_path
 
-RELEASES = ROOT / "releases"
+RELEASES = PACKS
 MANUSCRIPT = HERE / f"Sentence-First-Manual-{VERSION}.md"
 STOCK = ROOT / "webgame" / "data" / f"stock-{VERSION}.json"
 PARENT = RELEASES / f"Sentence-First-Manual-{PREVIOUS}.pdf"
-PARENT_PACK = RELEASES / f"Sentence-First-Playtest-Pack-{PREVIOUS}.zip"
+PARENT_PACK = pack_path(PREVIOUS)
 PARENT_PACK_SHA = "500509de7f6918213ebf3ecae5372d45484637a7efbcd9a22ed2854cac426468"
 LARGE_TYPE = "Large-Type-Table-Reference.html"
 
@@ -85,7 +86,7 @@ def build():
         work = Path(temp)
         guide, reference, sheets = [work / f"{section}.pdf" for section in ("guide", "reference", "sheets")]
         manual = work / f"Sentence-First-Manual-{VERSION}.pdf"
-        pack = work / f"Sentence-First-Playtest-Pack-{VERSION}.zip"
+        pack_file = work / pack_path(VERSION).name
         build_guide(MANUSCRIPT, PARENT, guide)
         build_reference(MANUSCRIPT, PARENT, reference)
         build_sheets(MANUSCRIPT, PARENT, sheets)
@@ -103,15 +104,15 @@ def build():
                         manuscript_sha256=digest(MANUSCRIPT.read_bytes()), stock_sha256=digest(STOCK.read_bytes()),
                         sha256={name: digest(data) for name, data in files.items()})
         files["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
-        with ZipFile(pack, "w") as archive:
+        with ZipFile(pack_file, "w") as archive:
             for entry in source.infolist():
                 entry.date_time = datetime.strptime(VERSION[5:], "%Y%m%dT%H%MZ").timetuple()[:6]
                 archive.writestr(entry, files[entry.filename])
-        with ZipFile(pack) as archive:
+        with ZipFile(pack_file) as archive:
             require(archive.testzip() is None, "ZIP CRC check failed")
             for name, checksum in manifest["sha256"].items():
                 require(digest(archive.read(name)) == checksum, f"Incorrect payload: {name}")
-        for path in (manual, pack):
+        for path in (manual, pack_file):
             path.replace(RELEASES / path.name)
 
 

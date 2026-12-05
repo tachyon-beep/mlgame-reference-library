@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pymupdf
+from alice.packs import pack as pack_path
 
 ROOT = Path(__file__).resolve().parent.parent
 CAPS = dict(
@@ -216,7 +217,7 @@ def read_door(doc, i):
 def main():
     ed = json.loads((ROOT / "alice/edition.json").read_text())
     with ZipFile(
-        ROOT / "releases" / f"Sentence-First-Playtest-Pack-{ed['alice']}.zip"
+        pack_path(ed['alice'])
     ) as pack:
         with pymupdf.open(stream=pack.read("Sentence-First-Illustrated.pdf")) as doc:
             stock, aspects, profiles = cards(doc)

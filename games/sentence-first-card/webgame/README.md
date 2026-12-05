@@ -14,7 +14,7 @@ Open [the local table](http://127.0.0.1:8765). On a trusted LAN, pass `--host` w
 
 For the three stock experiments, start a second process. Its default port is 8766. It keeps its own accounts, cookie and SQLite database at `var/sentence-first-0001.20261130T0820Z.sqlite3`. Players use the same candidate address to join each other. A stock experiment label identifies the edition throughout play. Select the same edition when replaying a candidate export.
 
-New candidate tables use [referee 0001.20261130T1007Z](referee-1007Z.md). A saved game or pending invitation keeps the referee selected at creation. The Room tab identifies it. To play with all Personages entering face up, select **Open placement** when creating the candidate table. The other seat must agree when joining. Standard hidden placement is the default.
+New candidate tables use [referee 0001.20261130T1007Z](referee-1007Z.md). A saved game or pending invitation keeps the referee selected at creation. The Room tab identifies it. To play with all Personages entering face up, select **Open placement** when creating the candidate table. The other seat must agree when joining. Standard hidden placement is the default. Candidate tables also choose the number of live Doors when they are made: four in the ordinary game, three for an easier game for Alice, five for a harder one (Docket OB-10, VA-02). Tables made before the choice, and the control table, play five. The Room tab shows the choice, and analysis exports record it as `live_doors` when it is not five.
 
 ```sh
 SENTENCE_FIRST_EDITION=0001.20261130T0820Z python3 -m webgame.server

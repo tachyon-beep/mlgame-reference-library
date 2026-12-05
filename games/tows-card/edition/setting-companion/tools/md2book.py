@@ -1,5 +1,6 @@
 """World Guide markdown -> book.json for the TOWS manual renderer (lore layout)."""
-import json, re, sys, html
+import json, re, sys, html, os
+from datetime import datetime
 
 src, base_book, out = sys.argv[1:4]
 edition = sys.argv[4] if len(sys.argv) > 4 else "Card Game Setting Guide"
@@ -120,9 +121,12 @@ while i < len(md):
 flush_para()
 
 world_edition = edition == "World Guide"
+# BOOK_STAMP (UTC, YYYYMMDDTHHMMZ) dates the build; it is the time in the PDF's file name.
+_stamp = os.environ.get('BOOK_STAMP')
+book_date = (lambda t: f"{t.day} {t:%B %Y}")(datetime.strptime(_stamp, '%Y%m%dT%H%MZ')) if _stamp else '1 December 2026'
 cover_name = "Bellweather Basin" if world_edition else "The One Who Stayed"
 book = {
-    'meta': {'date': '1 December 2026', 'rev': edition + ' / Serial 0002', 'title': cover_name, 'world_cover': world_edition, 'subtitle': edition, 'pdf_title': cover_name + ': ' + edition + ' (Serial 0002)'},
+    'meta': {'date': book_date, 'rev': edition + ' / Serial 0002', 'title': cover_name, 'world_cover': world_edition, 'subtitle': edition, 'pdf_title': cover_name + ': ' + edition + ' (Serial 0002)'},
     'chapters': chapters,
     'plates': base['plates'],
     'used_plates': sorted(used),

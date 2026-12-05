@@ -1,6 +1,6 @@
 # Three stock experiments · Alice 0001.20261130T0820Z
 
-Play this edition against Alice 0001.20261130T0444Z as the frozen control. Both use Docket 0001.20261128T1215Z. TOWS 0001.20261128T1434Z remains the comparison game. The candidate changes two individual deck copies and one Door reward. Each deck still has 40 cards. All 711 printed stage-route vectors, point values and profiles match the control. [Candidate pack](../../releases/Sentence-First-Playtest-Pack-0001.20261130T0820Z.zip) · [Exact stock edits and control hashes](stock-edits.json) · [Table instructions](README.md)
+Play this edition against Alice 0001.20261130T0444Z as the frozen control. Both use Docket 0001.20261128T1215Z. TOWS 0001.20261128T1434Z remains the comparison game. The candidate changes two individual deck copies and one Door reward. Each deck still has 40 cards. All 711 printed stage-route vectors, point values and profiles match the control. [Candidate pack](../../playtest-packs/sentence-first-card-0001-20261130T0820Z-playtest-pack.zip) · [Exact stock edits and control hashes](stock-edits.json) · [Table instructions](README.md)
 
 ## Rulings and independent checks
 

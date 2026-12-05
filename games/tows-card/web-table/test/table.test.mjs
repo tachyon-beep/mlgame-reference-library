@@ -40,9 +40,9 @@ test("two seats play on one table", async () => {
   await crew.open; await world.open; await new Promise((r) => setTimeout(r, 100));
   await crew.act({ type: "setup", options: { rules: "free" } });
   const s = crew.state;
-  assert.equal(s.zones.board.length, 5);
+  assert.equal(s.zones.board.length, 4, "the standard live count");
   assert.equal(s.zones.queue.length, 13);
-  assert.equal(s.zones.boxed.count, 9);
+  assert.equal(s.zones.boxed.count, 10);
   assert.equal(s.zones.finales.length, 3, "the three finales wait face up beside the listings");
   assert.equal(s.zones["hand:crew"].length, 5);
   assert.equal(s.zones["deck:crew"].count, 35);
@@ -52,7 +52,7 @@ test("two seats play on one table", async () => {
   const second = s.zones.board[1];
   assert.equal(s.pieces[s.zones[`p:${second}:power`][0]].ref, "X00");
   // Dials I, II, III, I, II.
-  assert.deepEqual(s.zones.board.map((pid) => s.pieces[pid].counters.dial), [0, 1, 2, 0, 1]);
+  assert.deepEqual(s.zones.board.map((pid) => s.pieces[pid].counters.dial), [0, 1, 2, 0]);
   // Hidden information: the crew sees its own hand and not the World's.
   for (const pid of s.zones["hand:crew"]) assert.ok(s.pieces[pid].ref?.startsWith("C"));
   for (const pid of s.zones["hand:world"]) { assert.equal(s.pieces[pid].ref, undefined); assert.ok(s.pieces[pid].hidden); }

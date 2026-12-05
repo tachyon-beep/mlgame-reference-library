@@ -16,6 +16,7 @@ import pymupdf
 
 from alice.build import AIDS, BOOK, SHEETS
 from webgame.build_stock import cards, read_door
+from alice.packs import PACKS, pack as pack_path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -24,9 +25,9 @@ SOURCE = "0001.20261130T0820Z"
 SPEC = json.loads((HERE / "stock-edits.json").read_text())
 SOURCE_DIGEST = "55eadbb01ab49c8ef98e436d12d4f1024f1d2b1b190b9bbc2b02b304e2efdb22"
 SOURCE_STOCK = "7ed2599ce8ef2b908a10837a74c9455c64174ff7c5111dbc0478f12276ea9b6e"
-RELEASES = ROOT / "releases"
-SOURCE_PACK = RELEASES / f"Sentence-First-Playtest-Pack-{SOURCE}.zip"
-PACK = RELEASES / f"Sentence-First-Playtest-Pack-{VERSION}.zip"
+RELEASES = PACKS
+SOURCE_PACK = pack_path(SOURCE)
+PACK = pack_path(VERSION)
 MANUAL = RELEASES / f"Sentence-First-Manual-{VERSION}.pdf"
 DATA = ROOT / "webgame/data"
 OFFICERS = "The Officers of the Court"

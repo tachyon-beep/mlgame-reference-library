@@ -2,19 +2,19 @@
 
 Bellweather Basin, Channel 47, after midnight. Two players run the crew and the World through the work of getting a program to air.
 
-This folder holds the current build of every book in the set and nothing else. Every file is named `tows-card-0001-20261204T1216Z-<part>`: the product serial, then the UTC time of the build, which stands in for a version. Earlier builds are in git history (`git log -- games/tows-card/print-and-play/`); [SHA256SUMS.txt](SHA256SUMS.txt) lists the current files.
+This folder holds the current build of every book in the set and nothing else. Every file is named `tows-card-0001-20261204T2347Z-<part>`: the product serial, then the UTC time of the build, which stands in for a version. Earlier builds are in git history (`git log -- games/tows-card/print-and-play/`); [SHA256SUMS.txt](SHA256SUMS.txt) lists the current files.
 
 ## World and game guides
 
 1. [Bellweather Basin: World Guide](../../../settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) establishes the shared world, from Channel 47’s first broadcast to the futures open to the four towns.
-2. [The One Who Stayed: Card Game Setting Guide](tows-card-0001-20261204T1216Z-setting-guide.pdf) brings that world to the card table. It covers the six friends, both seats, the programs and their endings.
+2. [The One Who Stayed: Card Game Setting Guide](tows-card-0001-20261204T2347Z-setting-guide.pdf) brings that world to the card table. It covers the six friends, both seats, the programs and their endings.
 
 ## At the table
 
 | Document | Read it | Authoritative for | Sources |
 |---|---|---|---|
-| **TOWS Comprehensive Rulebook** (tows-card-0001-20261204T1216Z) | [A4, paper ground](tows-card-0001-20261204T1216Z-rulebook.pdf) · [A4, white ground for printing](tows-card-0001-20261204T1216Z-rulebook-print.pdf) · [US Letter](tows-card-0001-20261204T1216Z-rulebook-Letter.pdf) | How to play. How the narrative and the rules engage. Card and program names and text. | [Rules and card sources](../playtest/), [opening](../edition/bellweather.md), [program endings](../edition/programme-endings.md), [teaching and layout sources](../edition/), assembled by [build_kit.py](../edition/build_kit.py) |
-| **Card Game Setting Guide** | [Read the guide](tows-card-0001-20261204T1216Z-setting-guide.pdf) | What the game’s choices and outcomes mean in the Basin. | [World manuscript](../../../settings/bellweather-basin/setting-bible.md), [game manuscript](../edition/setting-companion/card-game-chapter.md), [edition notes](../edition/setting-companion/README.md) |
+| **TOWS Comprehensive Rulebook** (tows-card-0001-20261204T2347Z) | [A4, paper ground](tows-card-0001-20261204T2347Z-rulebook.pdf) · [A4, white ground for printing](tows-card-0001-20261204T2347Z-rulebook-print.pdf) · [US Letter](tows-card-0001-20261204T2347Z-rulebook-Letter.pdf) | How to play. How the narrative and the rules engage. Card and program names and text. | [Rules and card sources](../playtest/), [opening](../edition/bellweather.md), [program endings](../edition/programme-endings.md), [teaching and layout sources](../edition/), assembled by [build_kit.py](../edition/build_kit.py) |
+| **Card Game Setting Guide** | [Read the guide](tows-card-0001-20261204T2347Z-setting-guide.pdf) | What the game’s choices and outcomes mean in the Basin. | [World manuscript](../../../settings/bellweather-basin/setting-bible.md), [game manuscript](../edition/setting-companion/card-game-chapter.md), [edition notes](../edition/setting-companion/README.md) |
 
 ## Derived books
 
@@ -22,11 +22,11 @@ Each of these restates a lead for a purpose and adds nothing of its own.
 
 | Document | Read it | Derived from | Purpose |
 |---|---|---|---|
-| **TOWS How to Play** | [Booklet](tows-card-0001-20261204T1216Z-how-to-play.pdf) | Rulebook | Teach a first game in one sitting: the guided first Night, the table sheet, the two seat sheets, the results and the table reference. Built from [learn-to-play.md](../edition/learn-to-play.md), the [first-broadcast sheets](../first-broadcast/) and the [quick reference](../playtest/quick-reference.md). |
-| **TOWS Print Kit** | [A4](tows-card-0001-20261204T1216Z-print-kit-A4.zip) · [US Letter](tows-card-0001-20261204T1216Z-print-kit-Letter.zip) | Rulebook | Everything to cut out and play: decks, program panels, the prelude cards, station pieces, tokens and ledger, with the Rulebook for that paper size. |
-| **TOWS Card Reference** | [Card reference](tows-card-0001-20261204T1216Z-card-reference.pdf) | Rulebook | Look up one card or program quickly at the table. |
-| **Web playtest table** | [Source](../web-table/) | Rulebook | Play and test online with rule enforcement. It has no prelude mode yet. |
-| **TOWS Art Library** | [Browse all 26 paintings](tows-card-0001-20261204T1216Z-art-library.pdf) | Neither (companion) | The paintings, with credits. Sources: [asset register](../edition/assets.md), [studies 1–10](../edition/art/bellweather-studies/README.md), [studies 11–22](../edition/art/bellweather-studies-02/README.md), [folio layout](../edition/art-library.tex). |
+| **TOWS How to Play** | [Booklet](tows-card-0001-20261204T2347Z-how-to-play.pdf) | Rulebook | Teach a first game in one sitting: the guided first Night, the table sheet, the two seat sheets, the results and the table reference. Built from [learn-to-play.md](../edition/learn-to-play.md), the [first-broadcast sheets](../first-broadcast/) and the [quick reference](../playtest/quick-reference.md). |
+| **TOWS Print Kit** | [A4](tows-card-0001-20261204T2347Z-print-kit-A4.zip) · [US Letter](tows-card-0001-20261204T2347Z-print-kit-Letter.zip) | Rulebook | Everything to cut out and play: decks, program panels, the prelude cards, station pieces, tokens and ledger, with the Rulebook for that paper size. |
+| **TOWS Card Reference** | [Card reference](tows-card-0001-20261204T2347Z-card-reference.pdf) | Rulebook | Look up one card or program quickly at the table. |
+| **Web playtest table** | [Source](../web-table/) | Rulebook | Play and test online with rule enforcement. It offers the prelude and the three difficulty settings. |
+| **TOWS Art Library** | [Browse all 26 paintings](tows-card-0001-20261204T2347Z-art-library.pdf) | Neither (companion) | The paintings, with credits. Sources: [asset register](../edition/assets.md), [studies 1–10](../edition/art/bellweather-studies/README.md), [studies 11–22](../edition/art/bellweather-studies-02/README.md), [folio layout](../edition/art-library.tex). |
 
 ## Which document wins
 
@@ -68,7 +68,7 @@ The [r10 narrative review](../studies/narrative-review-2026-11-25/14-r10-profile
 
 **Changes since product 0001.** Listed in [CHANGES.md](../CHANGES.md). Earlier builds are in git history.
 
-**Edition r13.** Jo’s farewell is P10. The text is in American English and follows the Lore Guide: the station has no human staff and Jo moved away after the closure. Every match opens with the *Before the Schedule* prelude. The Club Secretary’s Recruit discount and the S14/C11 Reply window are clarified. Card values, timing windows and scoring follow r10.
+**The r13 proof.** Jo’s farewell is P10. The text is in American English and follows the Lore Guide: the station has no human staff and Jo moved away after the closure. Every match opens with the *Before the Schedule* prelude. The Club Secretary’s Recruit discount and the S14/C11 Reply window are clarified. Card values, timing windows and scoring follow r10.
 
 **Editions r11 and r12** were reading proofs. They renamed Intel to Notes, Reconnoitre to Look In, Reserve to Standby, Relocate to Reroute, Disperse to Call Off and Sacrifice to Bump.
 
@@ -83,5 +83,3 @@ The [r10 narrative review](../studies/narrative-review-2026-11-25/14-r10-profile
 **Retained from r6.** The Morning Delivery replaces the Loading-Door Rota Plan. A Van on Saturdays costs 1 Supply and Archive Key costs 0. Helpers use fixed printed profiles. Powers and specialists have anchors. Face-up personnel are an optional comparison setup.
 
 [Editions before r10 and editorial proofs](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/archive/the-one-who-stayed/print-editions/)
-
-The books' own pages still print the label "RC2" and the date 28 November 2026. The next rebuild should replace them with the name-serial-time.

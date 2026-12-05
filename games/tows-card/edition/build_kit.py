@@ -23,14 +23,11 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-REVISION = "RC2"  # label printed inside the books; the file names below carry the identity
-ISSUED = "28 November 2026"
-# Every file is named <name>-<serial>-<UTC time>-<part> (John, 4 December 2026): the
-# product serial plus the build time stand in for a version. Set TOWS_STAMP to rebuild
-# under a fixed time.
-SERIAL = "0001"
-STAMP = os.environ.get("TOWS_STAMP") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%MZ")
-ID = f"tows-card-{SERIAL}-{STAMP}"
+# Every file and every book is identified as <name>-<serial>-<UTC time>[-<part>] (John,
+# 4 December 2026): the product serial plus the build time stand in for a version. Set
+# TOWS_STAMP to rebuild under a fixed time.
+from edition_id import SERIAL, STAMP, ID, ISSUED
+REVISION = ID  # printed inside the books
 # Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
 RULEBOOK = f"{ID}-rulebook"
 PRINT_KIT = f"{ID}-print-kit"
@@ -68,7 +65,7 @@ HEADER = r"""
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{station} CHANNEL 47\quad /\quad BELLWEATHER BASIN}
 \fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED EDITION}
-\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 28 NOVEMBER 2026\quad /\quad RC2}
+\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad @@ISSUED@@\quad /\quad @@ID@@}
 \fancyfoot[R]{\sffamily\thepage}
 \titleformat{\section}{\Large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{station}}{}{0pt}{}
@@ -107,7 +104,7 @@ def cover(art, title, note=""):
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
                + rf"{{\Large\sffamily\color{{station}} {title}}}\par "
                + (rf"\medskip{{\small\sffamily {note}}}\par " if note else "") + r"\vfill "
-               + r"{\small BELLWEATHER BASIN\qquad 28 NOVEMBER 2026\qquad RC2}\end{center}\clearpage")
+               + rf"{{\small BELLWEATHER BASIN\qquad {ISSUED.upper()}\qquad {ID}}}\end{{center}}\clearpage")
 
 
 def contents():
@@ -274,7 +271,7 @@ def source_manual(art):
     table_reference = table_reference.replace(example + "\n\n", "").replace(
         r"\newpage", example + CUT, 1)
     table_reference = table_reference.replace("## Six cues:", raw(r"\small") + "## Six cues:", 1)
-    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its program schedule. Each Night the crew can visit one program. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the RC2 play kit. Read the Table sheet together and your own seat sheet privately. "
+    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its program schedule. Each Night the crew can visit one program. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the play kit. Read the Table sheet together and your own seat sheet privately. "
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
@@ -331,11 +328,11 @@ def how_to_play(art):
 
 
 def credits():
-    return """# Credits and edition record
+    return f"""# Credits and edition record
 
 The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated edition RC2 • 28 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated edition {ID} • {ISSUED}. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
 This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
@@ -346,7 +343,13 @@ This edition brings together the rules, seven worked calls from a six-cycle game
 def render(src, path, paper, work, small=False, illustrated=False):
     md = work / (path.stem+".md")
     md.write_text(src)
-    header = HERE/"illustrated-rules.tex" if illustrated else work/"header.tex"
+    if illustrated:
+        # The edition identity is set per build; the tex file reads it from these macros.
+        header = work/"illustrated-rules.tex"
+        header.write_text(rf"\newcommand{{\TOWSIssued}}{{{ISSUED.upper()}}}\newcommand{{\TOWSEdition}}{{{ID.upper()}}}"
+                          rf"\newcommand{{\TOWSSerial}}{{{SERIAL}}}" + "\n" + (HERE/"illustrated-rules.tex").read_text())
+    else:
+        header = work/"header.tex"
     geometry = "hmargin=21mm,top=23mm,bottom=21mm" if illustrated else (
         "margin=14mm" if small else "margin=19mm")
     mainfont = "DejaVu Serif" if illustrated else "DejaVu Sans"
@@ -408,7 +411,7 @@ def cut_pdf(body, path, paper, work):
 
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
-\textbf{Edition RC2}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
+\textbf{Edition @@ID@@}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
 \small Mark points on the score track as they happen and check for 10 at the end of each Sign-Off. Each live program carries its airing award as point tokens, one marked as its Ratings token: a paid Ratings moves that token to the World, and an airing scores what is left.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
@@ -450,6 +453,7 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
             content = label(title)+str(i)+r"\quad\hrulefill"
             marks.append(framed(content,12,40))
     private=[framed(label("FOLD / PRIVATE IDENTITY")+r"Piece no. \hrulefill\par ID \hrulefill",19,56) for _ in range(18)]
+    ledger = ledger.replace("@@ID@@", ID)
     return ledger+r"\newpage "+mat+r"\newpage "+cards.sheets(marks,4,13)+r"\newpage "+cards.sheets(private,3,6)
 
 
@@ -460,7 +464,7 @@ def checksum(path):
 def make(paper, display, art, work, manuscript):
     work.mkdir()
     kit=work/"kit"; kit.mkdir()
-    (work/"header.tex").write_text(HEADER)
+    (work/"header.tex").write_text(HEADER.replace("@@ISSUED@@", ISSUED.upper()).replace("@@ID@@", ID))
     render(doc(HERE,"start"),kit/"00-Start-here.pdf",paper,work)
     render(cover(art,"Learn to play")+kit_links(doc(HERE,"learn-to-play")),kit/"01-Learn-to-Play.pdf",paper,work)
     crew,world=cards.deck_pages()
