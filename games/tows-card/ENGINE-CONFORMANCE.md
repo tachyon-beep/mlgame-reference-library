@@ -26,6 +26,8 @@
 | Head starts O1 to O3 (an extra Day action, an extra card, 7 Supplies) | Fixed values only | Prologue data (PL-01). Passes |
 | P19, P27 panel text | Presentation | Story only; gives no rule (LY-07) |
 
+**Errata (Docket 0002.20261205T0830Z).** A mechanical review of the Rulebook against Docket 0002 found the rules text matching every Appendix B value, step order, invariant and variant, and the card data within GD-03. Worked examples that came from a desk game played under earlier rules are restaged as arranged positions legal under 0002, the sample opening is named as a five-program game, and the Rulebook states no mulligan and the copy limit (at most two copies of a card in a 40-card deck). See [CHANGES.md](CHANGES.md). No change to play and no card data changes.
+
 ## TOWS words for each engine reference
 
 | Engine reference | Engine rules | TOWS |

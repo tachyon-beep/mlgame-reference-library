@@ -2666,7 +2666,8 @@ MANUSCRIPT 0002.20261205T0830Z / USE WITH THE PRIZE-GIVING LEDGER
 - [ ] Base game
 - [ ] Open placement (p. 16)
 - [ ] Other
-- Live Doors: [ ] 3 [ ] 4 [ ] 5
+
+Write the number of live Doors (3, 4 or 5) beside the game you played.
 
 | Pair | Alice | Wonderland | Date |
 | --- | --- | --- | --- |

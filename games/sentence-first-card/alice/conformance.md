@@ -14,8 +14,6 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 
 **Docket 0002.20261205T0415Z.** Docket now opens with four layers (LY-01): invariants no card may break (LY-02), fixed values a card may bend for itself only (LY-03, LY-05; every number in Docket Appendix B), card data (GD-03) and presentation (LY-07). The manuscript says the same in Sentence First's words under *When a card and the rules disagree* (printed p. 16), and *How many Doors?* says the number is always the table's choice (LY-08). Every card in Alice stock 0001.20261202T1153Z was checked against the invariants list before the change: the 56 deck card designs (80 copies), the 27 ordinary Doors, three Trials and three openers with their rows, panels, arrivals and rewards, and the 52 public profiles. No card breaks an invariant, so no card data changes. Every route has one to three requirements at levels 1 to 3. The cards that came closest:
 
-**Docket 0002.20261205T0830Z.** An errata version from a mechanical conformance review of the manual against Docket 0002 (two independent reviewers, checked against the text). The rules pages matched; these places did not, and follow Docket now. Leaf iv: a clean finish at D17 scores its Clean award of 2, and the invented rule adds nothing (PP-19). Printed p. 22: the backstop Trial may take the table one over the number of live Doors (FN-05), not "six Doors". Leaf vi: Shut down to the number of live Doors (ST-01 step 6). The attempt-close summaries on printed pp. 23 and 65 end with the waiting tantrum retreat (CH-02). The table record names the number of live Doors (VA-02). Printed p. 30 states the copy limit (GD-03). This record's correspondence table and witnesses no longer describe an income cap, award tokens or an immediate tantrum retreat. No change to play and no card text changes.
-
 | Card | Invariant it touches | Result |
 |---|---|---|
 | “Take Some More Tea” | No forced advance (MV-04) | Alice chooses the offer before her Retort, including the advance. Passes |
@@ -28,6 +26,8 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 | Opener head starts | Fixed values only | Prologue data (PL-01). Passes |
 
 Game data bounds (GD-03): six Alices, three openers, three Trials, two decks of exactly 40 cards each, copy limit 2 (no card has more than two copies). Sentence First defines no rule-giving keyword of its own (LY-06): Once Only, Favour, Toll, Insist, Ignored, Shush and the rest are Docket keywords under Sentence First names. *Verse* is a word other cards name (a Pet Peeve, a Retort), so it gives no rule by itself (PK-10, LY-07).
+
+**Docket 0002.20261205T0830Z.** An errata version from a mechanical conformance review of the manual against Docket 0002 (two independent reviewers, checked against the text). The rules pages matched; these places did not, and follow Docket now. Leaf iv: a clean finish at D17 scores its Clean award of 2, and the invented rule adds nothing (PP-19). Printed p. 22: the backstop Trial may take the table one over the number of live Doors (FN-05), not "six Doors". Leaf vi: Shut down to the number of live Doors (ST-01 step 6). The attempt-close summaries on printed pp. 23 and 65 end with the waiting tantrum retreat (CH-02). The table record names the number of live Doors (VA-02). Printed p. 30 states the copy limit (GD-03). This record's correspondence table and witnesses no longer describe an income cap, award tokens or an immediate tantrum retreat. No change to play and no card text changes.
 
 ## Rule correspondence
 
