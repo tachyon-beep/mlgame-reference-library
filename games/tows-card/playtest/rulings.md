@@ -53,7 +53,7 @@ Had the World waited until III, it could seal the already-closed B route while A
 
 ## What reaches the desk
 
-Set The Foldout Table at IV with no seal. Commit fresh Nadia and Devon without kit. Leave room for H18 and keep local Notes at zero. Both seats pass on interventions and Replies. Nadia leads Approach with Voice 1. Devon leads Undertaking with Memory 2. Each has one effort left.
+Set The Foldout Table at IV with no seal. Commit Nadia and Devon at 2 effort each, without kit. Leave room for H18 and keep local Notes at zero. Both seats pass on interventions and Replies. Nadia leads Approach with Voice 1. Devon leads Undertaking with Memory 2. Each has one effort left.
 
 * **Clean close.** Nadia leads Securing with Voice 1 and Devon assists with Memory 2. Each spends their remaining effort. Vee rides out on her classmates’ feed. Nadia calls the booth. “Stay on Vee as she rides out. Drop Mara’s reunion insert.” Devon checks the outgoing picture. Nobody went round to the shop. The listing still says Friday. Record zero Crew points and take H18. Calling in help is a later choice. Compare the shop’s part in [P05](#P05), p. \pageref{P05}.
 * **One more look.** Instead, spend Devon’s last effort on Look In and take one local Note. Nadia leads Securing alone. Concede the missing Memory clause. Record one World point and Salvage for zero, with no H18. The desk receives Vee’s outgoing cue but nobody checks which shot the desk runs. Her classmates see her ride out. Leave the Friday listing unresolved.

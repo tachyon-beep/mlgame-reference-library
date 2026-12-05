@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0415Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0415Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, no bonus for an invented rule, and the four layers: a card’s exception holds only for that card, and a short list of rules no card can change). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0415Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0415Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0415Z-cards.pdf).
+Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0830Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0830Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, no bonus for an invented rule, and the four layers: a card’s exception holds only for that card, and a short list of rules no card can change). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0830Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0830Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0830Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0415Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0830Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -130,7 +130,7 @@ Find row I on the Door. During Wandering, Wonderland closed route A at **Have th
 
 On Beat 3, choose route B. Alice, Nine Feet High leads and sets aside 1 Composure. Wonderland spends one Objection and 1 Comfit, then marks the Card Soldier used. The Soldier would raise the demand to Tall 3. Alice could answer with a matching card, called a **Retort**. She passes. Now the route asks for Tall 3.
 
-Alice, Nine Feet High spends her reserved Composure for Tall 2. Alice can use one carried item on this Try. That’s what the **pocket** is for. She uses the Cake for another Tall 2. Together they give her 4, enough to clear the stage. The Cake says **Once Only**, so discard it when the Try ends. At Prize-Giving the Alice player earns 3 points for her clean finish, two for the Door and one for the invented rule. See p. 11.
+Alice, Nine Feet High spends her reserved Composure for Tall 2. Alice can use one carried item on this Try. That’s what the **pocket** is for. She uses the Cake for another Tall 2. Together they give her 4, enough to clear the stage. The Cake says **Once Only**, so discard it when the Try ends. At Prize-Giving the Alice player earns 2 points for her clean finish, the Door’s Clean award. The invented rule adds nothing. See p. 11.
 
 #### Your decision at the check
 
@@ -201,7 +201,7 @@ Check the Doors still on the table. If a Door has reached or passed its Notice r
 
 Pay Wonderland every Sentence and every Notice in full. There is no limit. When a Notice pays, turn its marker face down: that Door’s Sentence will pay one less.
 
-If more than four Doors are still on the table, Wonderland chooses which ones to **Shut** so that four will remain. Shut the chosen Doors together. The Trial must stay. Now check the scores. If the game continues, advance the Chapter. The full order is on pp. 12–13.
+If more Doors are still on the table than the number of live Doors (four in this game), Wonderland chooses which ones to **Shut** so that that number will remain. Shut the chosen Doors together. The Trial must stay. Now check the scores. If the game continues, advance the Chapter. The full order is on pp. 12–13.
 
 Suppose Alice reached 10 with her clean finish and Wonderland had 9. A paid Notice gives Wonderland 1 more point. The game ends in a 10–10 draw.
 
@@ -952,7 +952,7 @@ To see whether a heart strengthens a card, check the Door’s current row. Its h
 
 At row I of Painting the Roses Red (D17), Off With Her Head! can Insist Nerve 1. If Alice finishes cleanly or in a muddle at that row, Wonderland must still book a Trial at Prize-Giving if none has been booked or entered. A heart printed on the Objection itself gives no extra effect.
 
-When Wonderland books a Trial, remove the other two immediately. Keep the booked Trial beside the board. From Morning 3, put it at I in the first vacancy, before choosing ordinary Hall Doors. If no Trial has entered by Morning 5, Wonderland chooses one if necessary and admits it that Morning, even if it makes six Doors. Mark its entry on the tracker and keep that mark after it departs. A later ordinary heart finish cannot call a second court.
+When Wonderland books a Trial, remove the other two immediately. Keep the booked Trial beside the board. From Morning 3, put it at I in the first vacancy, before choosing ordinary Hall Doors. If no Trial has entered by Morning 5, Wonderland chooses one if necessary and admits it that Morning, even if it takes the table one over the number of live Doors. Mark its entry on the tracker and keep that mark after it departs. A later ordinary heart finish cannot call a second court.
 
 [Contents](#page-2)
 
@@ -972,7 +972,7 @@ Check what each source is allowed to contribute at step 5. At Make Sense of It, 
 
 **Turned Away** ends the attempt at step 4. The lead Alice keeps the Composure she set aside. For **Overruled!**, choose and pay for contributions at step 5, then resolve any payment Pet Peeves. Check the heart again. If it’s still active and Alice hasn’t cancelled Overruled!, the Try ends here. A tantrum doesn’t move the Door until the Try ends, so only a card that moves the Door can put the heart out. If the heart has gone out or the Objection was cancelled, continue the Try.
 
-When either effect ends the attempt, skip Speaking Up from contributions, the check and Let It Pass. Earlier payments, voicings and Speaking Up events still count. At the end of any attempt, discard voiced Notions, then remove any Once Only pieces used up in the attempt that are still in play. If the attempt reaches Speaking Up, resolve its Pet Peeves before effects that act on Nerve contributions.
+When either effect ends the attempt, skip Speaking Up from contributions, the check and Let It Pass. Earlier payments, voicings and Speaking Up events still count. At the end of any attempt, discard voiced Notions, then remove any Once Only pieces used up in the attempt that are still in play, then move back any Door whose tantrum is waiting. If the attempt reaches Speaking Up, resolve its Pet Peeves before effects that act on Nerve contributions.
 
 ##### The last Beat
 
@@ -1164,6 +1164,8 @@ Alice keeps a carried Companion after a night that ends on time unless it was us
 ## Page 30
 
 ### Alice’s deck
+
+Each draw deck holds exactly 40 cards, with at most two copies of any card.
 
 When Alice voices a Retort that offers a capability, it takes the pocket for that attempt. Even if she leaves its help unused, neither carried item can contribute. If Alice uses the Retort at step 5, she chooses one matching capability. The visiting Alice who leads may contribute that same capability. A Retort that cancels an Objection leaves the pocket free.
 
@@ -2643,7 +2645,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 7. **Check.** Meet every requirement to clear the stage. Otherwise retry later or **Let It Pass**. Let It Pass clears the stage and gives Wonderland 1 point immediately per unmet requirement. A soft spot requires a full match, allows no concession and clears no stage.
 
-**Whenever an attempt ends**, discard voiced Notions. Then remove any Once Only pieces used up in the attempt that are still in play.
+**Whenever an attempt ends**, discard voiced Notions. Then remove any Once Only pieces used up in the attempt that are still in play. Then move back any Door whose tantrum is waiting.
 
 **Beat six.** Clearing the last stage ends the visit. Slip Away flusters one visitor and ends the visit. Otherwise, if a stage is still open after Beat 6, Alice is **Late!** Wonderland scores 1. Every visitor becomes Flustered and Alice loses all carried Companions.
 
@@ -2657,13 +2659,15 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 ## Page 66
 
-MANUSCRIPT 0002.20261205T0415Z / USE WITH THE PRIZE-GIVING LEDGER
+MANUSCRIPT 0002.20261205T0830Z / USE WITH THE PRIZE-GIVING LEDGER
 
 ##### Your table record
 
 - [ ] Base game
 - [ ] Open placement (p. 16)
 - [ ] Other
+
+Write the number of live Doors (3, 4 or 5) beside the game you played.
 
 | Pair | Alice | Wonderland | Date |
 | --- | --- | --- | --- |
@@ -2714,7 +2718,7 @@ Is there a Door, a role or a moment either of you would like to play again?
 
 ## Page 67
 
-SENTENCE FIRST / MANUSCRIPT 0002.20261205T0415Z · ALICE 0001.20261202T1153Z
+SENTENCE FIRST / MANUSCRIPT 0002.20261205T0830Z · ALICE 0001.20261202T1153Z
 
 ##### Credits and edition
 

@@ -9,7 +9,7 @@
 | Which player chooses a bargain, and can the crew cancel it after choosing? | Night, steps 2–4; The Signed Release example (RD-4) |
 | A stage is tight or sealed. Which printed requirements do we actually use? | Sealing a route before it tightens; program dial in the Card Reference (RD-2) |
 | Why did the attempt end before the Signal transmission? | Night, steps 4–6; Weather Desk and Red Tally Light examples (RD-5) |
-| Who may Ask for a helper, what does the helper contribute, and what survives a departure? | Day, Ask; Helpers and holdings; Payday example (RD-11) |
+| Who may Ask for a helper, what does the helper contribute, and what survives a departure? | Day, Ask; Helpers and holdings; Sponsors Pull Out example (RD-11) |
 | Does the World score for an abandoned job? | Sign-Off, steps 2–5; simultaneous award example (RD-10) |
 | A card is set aside, unbound or on standby. Can anybody use it here? | Object and zone definitions below; Sign-Off, Recovery (Zones) |
 

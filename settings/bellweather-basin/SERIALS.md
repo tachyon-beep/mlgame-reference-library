@@ -82,7 +82,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game, product serial 0002 (tows-card-0002-20261205T0415Z) | 0002.20261205T0126Z | Docket 0002.20261205T0415Z (see `engines/card/rules/SERIALS.md`) |
+| The One Who Stayed card game, product serial 0002 (tows-card-0002-20261205T0830Z) | 0002.20261205T0126Z | Docket 0002.20261205T0830Z (see `engines/card/rules/SERIALS.md`) |
 | The One Who Stayed card game, product serial 0001 (typeset edition 0001.20261128T1434Z) | 0001 as released (0001.20261128T1154Z) | Docket 0001.20261128T1215Z |
 
 ## Cutting a new serial
