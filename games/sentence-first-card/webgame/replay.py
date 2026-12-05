@@ -37,6 +37,9 @@ def verify(path, observation=None, *, view=None):
         live_doors = manifest.get("live_doors", 5)
         if live_doors not in (3, 4, 5) or (live_doors != 5 and referee is referees.legacy):
             raise ValueError("Invalid live Door count for this referee")
+        docket_rules = manifest.get("docket_rules", "0001")
+        if docket_rules not in ("0001", "0002") or (docket_rules != "0001" and referee is referees.legacy):
+            raise ValueError("Invalid Docket rules for this referee")
         trace = json.loads(archive.read("replay.json"))
         recorded = [
             json.loads(line) for line in archive.read("events.jsonl").splitlines()
@@ -48,7 +51,7 @@ def verify(path, observation=None, *, view=None):
         def checked_positions():
             nonlocal last, pos, s
             for last, s, effects in history.positions(
-                trace["seed"], trace["commands"], referee, open_placement, live_doors
+                trace["seed"], trace["commands"], referee, open_placement, live_doors, docket_rules
             ):
                 for effect in effects:
                     # Receipt times come from the server clock. Compare the deterministic fields.

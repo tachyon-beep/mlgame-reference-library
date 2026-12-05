@@ -98,7 +98,7 @@ const ZONE_NAMES = {
 };
 
 // ---------- setup ----------
-// The live count (OB-10, VA-02): four programs in the standard game, three for an easier game, five for a harder one.
+// The live count (OB-10, VA-02): four programs in the standard game, three for a teaching game (easier), five for a harder one.
 export const LIVE_COUNTS = [3, 4, 5];
 // A room saved before the choice existed has no liveCount and played five.
 export const liveCount = (s) => s.meta.options?.liveCount || 5;

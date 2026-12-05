@@ -10,7 +10,7 @@ Both constructed games run on one engine. A term defined here works the same way
 | `DISPERSE` | Defending-seat Day action: pay the listed price to remove an opposing specialist, helper or attachment, including from standby. | Clear Out |
 | `PHASE_AFTERMATH` | The fifth phase of a cycle: departures, scoring, income payments, Bump, then the victory check. | Sign-Off |
 | `CONCLUDE` | A problem card due at its final position departs for the opposing seat unless the defending seat finished it, paying its printed award. | Airs (airing) |
-| `HOLD` | One possible opposing-seat income payment from a live problem card at or past its printed mark, paid by moving its marked point token. | Ratings |
+| `HOLD` | One possible opposing-seat income payment from a live problem card at or past its printed mark, paid once, flipping the problem's hold flag; conclusion then pays one less. | Ratings |
 | `ADVANCE` | Move a live problem card forward one position, with that position's arrivals, stopping at its final position. Dawn advances every survivor. | Advance (Dawn; a crew choice on a World card) |
 | `REWIND` | Move a live problem card above I back one position. Nothing arrives at once. That position's arrivals come again on the next forward crossing. | Rewind (Steer; a breaking power; crew card C25) |
 | `NO_FORCED_ADVANCE` (design rule) | No effect lets the opposing seat advance a problem card unless the defending seat chooses it. In a toy simulation of TOWS (scripts kept with the project, not in this repository), one free advance was worth about 6 points of win rate and a repeatable group advance pushed one seat to about 90% wins. | Rulebook, Advance and Rewind |

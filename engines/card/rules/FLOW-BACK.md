@@ -1,6 +1,6 @@
 # Changes that flow back to other games
 
-*Companion to [card-engine-rules.md](card-engine-rules.md) · for serial 0001, 28 November 2026*
+*Companion to [card-engine-rules.md](card-engine-rules.md) · begun for serial 0001, 28 November 2026; section F added for serial 0002*
 
 The neutral card engine rules formalise the current game's closed card rules (The One Who Stayed RC2). The engine's earlier game was written before several of those rules changed, and it was used only as a secondary reference. Where the two differ, the current game's rule is the engine rule, and the earlier game adopts it at its next revision. This file lists those changes by mechanic, plus the points where the neutral text had to fill a gap or make a call.
 
@@ -16,7 +16,7 @@ Under the authority rule (card-engine-rules.md, AU-01), nothing here waits for a
 | A4 | Rest | Restores 1 effort, up to 3. (It needs no Fatigue clause, because Fatigue never survives into the preparation phase) | Also removed Fatigue; cap 2 | PP-11 |
 | A5 | Second resource and boost | One resource (Supplies) and one boost (push). The keyed capability (CH-11) records an event the cards can watch | A second, capped resource, a preparation action to make it, a second boost spending it, and a casting event tied to one capability | CH-08, CH-11 |
 | A6 | Hidden pieces | Only Setter powers may enter face down. Specialists (free placements and Recruit) and helpers always enter face up | Specialists and helpers could also enter face down | HI-01, HI-02, PP-18, SU-06 |
-| A7 | Hold income | Printed hold mark per problem, paid by moving a marked point token (an engine-level restatement of "award less one") | Hold defaulted to the position before final | PR-08 |
+| A7 | Hold income | Printed hold mark per problem, paid by moving a marked point token (an engine-level restatement of "award less one"; superseded by a hold flag in F2) | Hold defaulted to the position before final | PR-08 |
 | A8 | Signature tag | A header mark "tag from position", in force at and past that position; the finale trigger reads the printed mark at any position | A word the current panel gave the problem | PR-14 |
 | A9 | Finale | A core rule for every game. The game supplies at least two finale problems and the signature marks that trigger booking; the trigger and cycles 3 and 5 are fixed | Not in the rules (listed as unused in the shared engine-terms table). Backport agreed by John, 28 November | Section 13 |
 | A10 | Prologue | Core: every game supplies opener data (John, 28 November 2026: the prologue is part of all three 0001 games) | Not present | Section 14 |
@@ -45,8 +45,8 @@ The current game's rulebook is compressed and leaves these points implicit. The 
 | AU-06 | Where a card and these rules conflict, the card wins for that card only (needed for cards that override a core rule) |
 | PC-11 | Targets are rechecked at resolution; a lost target spends the effect with no new choice or refund; the meaning of "here". (Restates the current game's lookup chapter) |
 | FN-03 | When the backstop books a finale, the unbooked ones leave, as when the trigger books one |
-| ST-01 step 3 | A concluding problem's tokens are set aside with it for step 5 (the current game removes it at step 3 and pays at step 5 without saying where the tokens wait) |
-| Minor clarifiers | No mulligan (SU-08); replacing a token power with its card readies nothing (PP-08); no core rule removes a tool, returns a discard or grants an action (PP-20); a face-down power is revealed before its intervention is paid (CH-03); Stun matching counts pending modifiers (CH-10); prepayment strengthens nothing unless a card says so (PK-03); duplicate keywords never add (PK-10); every card's own points are outside the income cap (ST-03; the current game names only one such card). None changes a result in the current game |
+| ST-01 step 3 | A concluding problem's tokens are set aside with it for step 5 (the current game removes it at step 3 and pays at step 5 without saying where the tokens wait; superseded by F2, which notes the amount instead) |
+| Minor clarifiers | No mulligan (SU-08); replacing a token power with its card readies nothing (PP-08); no core rule removes a tool, returns a discard or grants an action (PP-20); a face-down power is revealed before its intervention is paid (CH-03); Stun matching counts pending modifiers (CH-10); prepayment strengthens nothing unless a card says so (PK-03); duplicate keywords never add (PK-10); every card's own points are paid as printed (ST-03; the current game names only one such card; income has no cap since F1). None changes a result in the current game |
 
 ## C. Calls made in this draft (John to confirm or change)
 
@@ -56,8 +56,8 @@ The current game's rulebook is compressed and leaves these points implicit. The 
 | C2 | Phases are **Refresh, Preparation, Commitment, Operation, Settlement**; the six operation actions are **ticks** | Both games name phases after times of day, which assumes a setting. Settlement keeps the existing reference `PHASE_AFTERMATH` |
 | C3 | Words both games already share (Approach, Secure, Seal, Steer, Supplies, Drive, Strain and so on) stay unchanged | They are already engine words in practice; renaming them would only add a mapping |
 | C4 | **Prologue** becomes core engine (`PROLOGUE`), not an optional module (John, 28 November 2026) | It is a rules procedure, not setting, and all three 0001 games use it. No rule of the current game changes |
-| C5 | A problem with a hold mark must have a conclusion award of at least 1 | The token model (PR-08) needs a token to mark. Every current problem already satisfies this ("Ratings: none" is on the 0-point problems) |
-| C6 | The engine's numbers (live count four, or three or five in the difficulty modes (FLOW-BACK E1), six ticks, three responses, four actions, effort 3, Supplies 3 and cap 12, hand seven, victory at 10 or after cycle 10, income cap 4, three prepared Plans, party of one to three, two carried items, four holdings and three waiting helpers at the base, zone room, intel cap 2, opening deal and queue of 13) are engine rules, not game data | They are identical in both games today. A game that wants a different number is proposing an engine change |
+| C5 | A problem with a hold mark must have a conclusion award of at least 1 | Award less 1 must never fall below 0 (PR-08; the token model's reason before F2). Every current problem already satisfies this ("Ratings: none" is on the 0-point problems) |
+| C6 | The engine's numbers (live count four, or three or five in the difficulty modes (FLOW-BACK E1), six ticks, three responses, four actions, effort 3, Supplies 3 and cap 12, hand seven, victory at 10 or after cycle 10, income uncapped (FLOW-BACK F1), three prepared Plans, party of one to three, two carried items, four holdings and three waiting helpers at the base, zone room, intel cap 2, opening deal and queue of 13) are engine rules, not game data | They are identical in both games today. A game that wants a different number is proposing an engine change |
 | C7 | New engine references added in Appendix A (`ROLE_SOLVER`, `ROLE_SETTER`, `PROBLEM`, `PHASE_REFRESH` and the other phases, `TICK`, `MEMBER`, `BASE`, `RESERVE`, `INTEL`, `SCOUT`, `KEYED`, `PLAN_IMMEDIATE`, `PROLOGUE`, `SEED_POWER`, `POWER_SLOT`, `ACTION_GAIN`, `REPLY_SATISFACTION`, `FINALE_ROW`, `FRESH`, `RELOCATE`, `BUMP`, `NARROWED`) | The shared engine-terms table has none for these. It should gain them and point to the neutral rules as the authority. That file is outside this folder, so it is left for the owner of the current game's books |
 | C8 | The finale's trigger and its cycles (3 and 5) are engine rules, not game data | John made the finale core (28 Nov). The shared engine-terms table had listed them as per-game data; fixing them keeps the rule one rule. A game still chooses its finale cards and which problems carry the mark |
 | C9 | No Reply window in the preparation phase, so a Reply that answers scouting works only during the operation | The current game opens Reply windows only for operation actions; one card answers "Look In for Notes" without naming a phase. Its book should say the same |
@@ -85,3 +85,17 @@ John's rulings of 4 December 2026, from the two investigation monographs and Gem
 C6's list of engine numbers now reads "live count four (three or five in the difficulty modes)" in place of "board of five". Hard mode plays as every game played before this version, except for E2.
 
 Award and hold values were tuned for five live problems. Retuning each game's data for the core four is game-data work for each game's lane, after a test run (streamlining doc T1); it is not part of this change. Gemini's proposed consolation for a Salvage (+1 Supply) is listed for that test run only and is not adopted.
+
+## F. Engine changes within serial 0002 that every conforming game adopts
+
+John's rulings of 5 December 2026, from the streamlining proposals and the agent test games ([decision record](https://claude.ai/artifact/3chyimgPAsCXjjKeg3DYT7)). They are engine changes under GD-04, made as version 0002.20261205T0204Z. Every conforming game takes them in the same change. No card text changes.
+
+| # | Mechanic | Engine rule now | Was | Rule |
+|---|---|---|---|---|
+| F1 | Settlement income | Every conclusion and hold is paid in full. A game's designer keeps single-settlement swings in check through its data | A combined cap of 4 points per settlement, with partial conclusions and waiting hold tokens | ST-01 step 5, ST-03, GD-02 |
+| F2 | Hold flag | A problem with a hold mark carries one hold flag. A hold pays 1 and flips it; conclusion pays the printed award, less 1 if flipped | Point tokens for the whole conclusion award, one marked as the hold token | PR-08, SU-04, ST-01 steps 3 to 5, OB-09 |
+| F3 | Seal | Still free, and changes no award | Each seal added 1 to the Solver's Secure award | PP-19, ST-01 step 3, ST-03, CH-13 |
+| F4 | Revealed Plans | A revealed Plan stays revealed, including when it is re-placed at another problem; only a card that says so hides it again | Silent on re-placement | HI-04 |
+| F5 | Teaching mode | The core live count stays four. Easy (three) is described as a teaching game | Easy was described as an easier game | OB-10, VA-02 |
+
+Salvage +1 Supply (Gemini's consolation) was tested and is not adopted. Settling unbound Plans at departure (streamlining T3) stays parked.

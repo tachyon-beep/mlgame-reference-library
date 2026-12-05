@@ -124,9 +124,12 @@ world_edition = edition == "World Guide"
 # BOOK_STAMP (UTC, YYYYMMDDTHHMMZ) dates the build; it is the time in the PDF's file name.
 _stamp = os.environ.get('BOOK_STAMP')
 book_date = (lambda t: f"{t.day} {t:%B %Y}")(datetime.strptime(_stamp, '%Y%m%dT%H%MZ')) if _stamp else '1 December 2026'
+# BOOK_ID is the build identity (bellweather-basin-0002-<time> or tows-card-0002-<time>);
+_ident = os.environ.get('BOOK_ID')
+book_rev = edition + ' / ' + _ident if _ident else edition + ' / Serial 0002'
 cover_name = "Bellweather Basin" if world_edition else "The One Who Stayed"
 book = {
-    'meta': {'date': book_date, 'rev': edition + ' / Serial 0002', 'title': cover_name, 'world_cover': world_edition, 'subtitle': edition, 'pdf_title': cover_name + ': ' + edition + ' (Serial 0002)'},
+    'meta': {'date': book_date, 'rev': book_rev, 'title': cover_name, 'world_cover': world_edition, 'subtitle': edition, 'pdf_title': cover_name + ': ' + edition + ' (' + (_ident or 'Serial 0002') + ')'},
     'chapters': chapters,
     'plates': base['plates'],
     'used_plates': sorted(used),

@@ -59,10 +59,22 @@ def _live(s):
     return s.get("live", 5)
 
 
-def new_game(seed: int, open_placement=False, live=5):
+RULES = (None, "0002")
+
+
+def _docket_0002(s):
+    """Docket 0002.20261205T0204Z: income is uncapped and an invented rule adds nothing to
+    a clean award (FLOW-BACK F1, F3). A game recorded before these rules carries no
+    "rules" key, so its replays and snapshots stay as recorded."""
+    return s.get("rules") == "0002"
+
+
+def new_game(seed: int, open_placement=False, live=5, rules=None):
     """Start with the prologue. The main deal does not exist until the prologue ends."""
     if live not in LIVE_DOORS:
         raise ValueError("The number of live Doors is 3, 4 or 5")
+    if rules not in RULES:
+        raise ValueError("Unknown rules option")
     s = {
         "seed": seed,
         "open_placement": open_placement,
@@ -99,6 +111,8 @@ def new_game(seed: int, open_placement=False, live=5):
     }
     if live != 5:
         s["live"] = live
+    if rules:
+        s["rules"] = rules
     for door in OPENERS:
         enter_door(s, door)
     emit(
@@ -791,7 +805,7 @@ def _settlement(s, target, reason, conceded):
     if target:
         entry = DOORS[target]
         if reason == "clean":
-            award = entry["clean"] + len(s["doors"][target]["seals"])
+            award = entry["clean"] + (0 if _docket_0002(s) else len(s["doors"][target]["seals"]))
             s["scores"]["alice"] += award
             emit(
                 s,
@@ -910,7 +924,8 @@ def _book_trial(s, door):
 
 def _pay_income(s):
     _step(s, "prize_giving", None)
-    remaining = 4
+    cap = None if _docket_0002(s) else 4
+    remaining = float("inf") if cap is None else cap
     ledger = []
     captured = s.pop("settlement")
     for door, offered in captured["sentences"]:
@@ -948,7 +963,7 @@ def _pay_income(s):
             local = s["doors"][entry["door"]]
             local["notice"] = False
             local["tokens"] -= 1
-    total = 4 - remaining
+    total = sum(entry["paid"] for entry in ledger)
     s["scores"]["wonderland"] += total
     emit(
         s,

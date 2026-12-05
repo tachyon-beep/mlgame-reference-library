@@ -8,7 +8,7 @@
 
 **The game is not finished.** The rules, the cards and the stories can all still change. Nothing you say can be too small or too blunt. The most useful report is the first moment something went wrong, in your own words, with the page you were looking at.
 
-> A note that says "we stopped at Sign-Off step 5 and argued for ten minutes about the cap" is worth more than a score.
+> A note that says "we stopped at Sign-Off step 5 and argued for ten minutes about the Ratings flag" is worth more than a score.
 
 ### What is being tested
 
@@ -32,7 +32,7 @@ One Night at a time has been checked by computer: which parties can finish which
 | 1. First Night | Two people new to the game | The guided late-game position in Learn to Play, once from each seat | Whether the books teach a Night without help |
 | 2. First match | The same pair | *Before the Schedule*, then a full match | Setup, pace, length and the scored ending |
 | 3. Return match | The same pair, seats swapped | A full match | Balance between the seats, and what changes once you know the game |
-| 4. Another difficulty | Any pair with a full match behind them | A full match on the harder setting, or the easier one for a pair that found the standard game too much | Whether the difficulty setting changes the match the way its name promises |
+| 4. Another difficulty | Any pair with a full match behind them | A full match on the harder setting, or the three-program teaching game for a pair that found the standard game too much | Whether the difficulty setting changes the match the way its name promises |
 
 One pair playing sessions 1 to 3 is the most valuable thing a pair can give. A single match is still useful.
 
@@ -135,7 +135,7 @@ A friend has 3 effort. Pushing gives +1 and Fatigue, and a fatigued friend gains
 | Question | Good sign | Bad sign |
 | --- | --- | --- |
 | Can players score a Sign-Off without the book? | By the third cycle, yes | The eight steps are read out every time, or two players get different totals |
-| Is the cap of four understood? | Players can say what was left unpaid and why | The cap is skipped, or surprises someone when it first applies |
+| Does any one Sign-Off swing the game? | Points arrive across several Sign-Offs | One Sign-Off pays the World four or more and decides the game; note the programs that did it |
 | Do Ratings change behavior? | The Crew visits a program to stop its Ratings paying | Ratings pay unnoticed |
 | Does the score feel earned? | Players can say where their points came from | Points arrive from rules nobody at the table was thinking about |
 

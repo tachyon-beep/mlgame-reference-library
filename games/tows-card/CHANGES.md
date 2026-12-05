@@ -338,3 +338,23 @@ An independent review of the change found leftovers. The working copy now follow
 - **W15 adjudication** (coverage, rules desk). At P14 III the W01 break no longer drops the panel to II during the attempt, so Voice 1 is still present: the named program advances and Voice stays at 1, and P14 retreats when the attempt closes. The one-offer ruling stands for any card that changes the panel mid-attempt.
 - **Learn to play.** The first broadcast is a fixed teaching position, so it now uses the easier three-program board: the club, the tape and the Weather Desk. The Night Bus and Keys at the Clinic are gone from the table sheet, results and learn-to-play text. Neither paid anything in this position.
 - **Smaller fixes.** Rulebook step 7 closes the attempt with any waiting retreat. The rules desk says only the move back may wait after a break. The playtest manual's "sixth program" question reads "a program over the live count". Two rulings no longer speak of the retreat as already made. The conformance record no longer says every later 0001 version is wording only.
+
+### Monograph errata QA-04 and QA-05 (5 Dec)
+
+- **QA-04.** The Card Game Setting Guide's story-to-rules table said "Call In and Stand Down (World helpers)". Call In brings a station specialist, Stand Down removes a World fixture, and either player Asks for a helper, so the row now reads "Ask (helpers, for either player); Call In (World specialists)".
+- **QA-05.** Already fixed on 4 Dec: P10's ending note reads "On Securing A" (see the errata above).
+
+### Promoted into serial 0002 (5 Dec)
+
+- **Serial 0002, version 0002.20261205T0126Z.** John promoted the working copy into product serial 0002 without closing it. The books were rebuilt as `tows-card-0002-20261205T0126Z-*`. Their parents are Docket 0002.20261205T0126Z (0001.20261204T2320Z promoted with no change to play) and Bellweather Basin lore 0002.20261205T0126Z. The Rulebook credits and the Card Game Setting Guide name both. No rule or card text changes.
+
+### Docket 0002.20261205T0204Z rule changes (5 Dec)
+
+John approved these after the agent test games (FLOW-BACK F). The books are rebuilt as `tows-card-0002-20261205T0204Z-*`, on Docket 0002.20261205T0204Z and lore 0002.20261205T0126Z.
+
+- **No income cap.** Sign-Off pays every airing and Ratings point in full. Big single-Sign-Off swings are now a design constraint on program data.
+- **Ratings flag.** A program with a Ratings mark carries one flag in place of its point tokens. Ratings pays 1 and flips it; an airing pays its printed award, less 1 if flipped.
+- **Seal.** Still free, and no longer adds 1 to a Secure award.
+- **Revealed Plans.** A revealed Plan stays revealed, even when it is placed at another program after a departure.
+- **Teaching game.** Four live programs stays standard; three is described as the teaching game. The How to Play board already uses three.
+- Salvage +1 Supply was tested and is not adopted. No card text changes.

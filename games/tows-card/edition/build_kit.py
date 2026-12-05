@@ -26,7 +26,7 @@ CUT = refs.BREAK
 # Every file and every book is identified as <name>-<serial>-<UTC time>[-<part>] (John,
 # 4 December 2026): the product serial plus the build time stand in for a version. Set
 # TOWS_STAMP to rebuild under a fixed time.
-from edition_id import SERIAL, STAMP, ID, ISSUED
+from edition_id import SERIAL, STAMP, ID, ISSUED, DOCKET_VERSION, LORE_VERSION
 REVISION = ID  # printed inside the books
 # Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
 RULEBOOK = f"{ID}-rulebook"
@@ -220,7 +220,7 @@ def source_manual(art):
     end = basic.index("\n\n", start)
     basic = (basic[:start] + manifest + " Display each live program’s panel where both seats can read it. "
              "Use identical opaque sleeves or folded paper for hidden cards. Track positions, effort, Fatigue, uses, "
-             "Strain, Drives, preparation, Notes, seals and point tokens. Keep both Supply totals "
+             "Strain, Drives, preparation, Notes, seals and Ratings flags. Keep both Supply totals "
              "visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
              + basic[end:])
     glossary = doc(HERE, "glossary")
@@ -332,7 +332,7 @@ def credits():
 
 The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated edition {ID} • {ISSUED}. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated edition {ID} • {ISSUED}. Built on the Docket card engine rules, version {DOCKET_VERSION}, and the Bellweather Basin World Guide, lore version {LORE_VERSION}. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
 This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
@@ -412,7 +412,7 @@ def cut_pdf(body, path, paper, work):
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
 \textbf{Edition @@ID@@}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
-\small Mark points on the score track as they happen and check for 10 at the end of each Sign-Off. Each live program carries its airing award as point tokens, one marked as its Ratings token: a paid Ratings moves that token to the World, and an airing scores what is left.\par\bigskip
+\small Mark points on the score track as they happen and check for 10 at the end of each Sign-Off. A program with a Ratings mark carries a Ratings flag: a paid Ratings scores 1 for the World and flips the flag, and an airing scores its printed award, less 1 if the flag is flipped. There is no cap.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
 Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Airing\\points} & Zero-point airings (names or IDs) & Ratings & \shortstack{Other\\World} & \shortstack{Crew\\total} & \shortstack{World\\total}\\\hline
@@ -447,7 +447,7 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
     mat += r"At attempt close remove consumed Once Only pieces. At Night end resolve the outcome before returning surviving kit."
     marks=[]
     for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
-                        ("Ratings token",6),("Point",12),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
+                        ("Ratings flag",6),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
                         ("Fatigue",6),("Effort",6),("Other / Away",6)]:
         for i in range(1,count+1):
             content = label(title)+str(i)+r"\quad\hrulefill"

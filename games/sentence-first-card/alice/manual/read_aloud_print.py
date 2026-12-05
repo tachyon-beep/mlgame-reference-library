@@ -113,7 +113,7 @@ def table_record(text):
     section = html.fragment_fromstring(
         f'<section class="record folio" id="page-66"><main>'
         f'<p class="eyebrow">{escape(eyebrow)}</p>{MD.render(raw)}</main>'
-        '<footer><span>Sentence First / Alice 0001</span><a href="#page-2">Contents</a><span>66</span></footer></section>'
+        '<footer><span>Sentence First / Alice 0002</span><a href="#page-2">Contents</a><span>66</span></footer></section>'
     )
     main = section.find("main")
     main.find("h5").tag = "h3"
@@ -273,7 +273,7 @@ def browser_pdf(source, parent, out, cards, work):
         if n == 66:
             pieces.append(table_record(number[n]))
         else:
-            body = flow(n, number[n], art.get(n, ""))
+            body = flow(n, number[n], art.get(n, ""), "Sentence First / Alice 0002")
             body = body.replace(f'data-page="{n}"', f'data-page="{n}" id="page-{n}"')
             pieces.append(
                 re.sub(r"https://manual.invalid/ref/0*(\d+)", r"#page-\1", body)
@@ -464,7 +464,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     # Built files are named sentence-first-card-<serial>-<UTC time>-<part>; SF_STAMP fixes the time.
     stamp = os.environ.get("SF_STAMP") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%MZ")
-    name = f"sentence-first-card-0001-{stamp}"
+    name = f"sentence-first-card-0002-{stamp}"
     manual = args.manual or OUT / f"{name}-manual.pdf"
     cards = args.cards or OUT / f"{name}-cards.pdf"
     if not (args.manual or args.cards):

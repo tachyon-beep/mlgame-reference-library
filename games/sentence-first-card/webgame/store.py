@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import engine, referees
-from .catalog import CONTENT_HASH, EDITIONS
+from .catalog import CONTENT_HASH, EDITION, EDITIONS, HEARTS
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 SESSION_TTL = 30 * 86400
@@ -50,12 +50,12 @@ def initialize(path):
         if version == 0:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA.read_text() + "\nCOMMIT;")
             version = 1
-        for target in (2, 3, 4, 5, 6, 7):
+        for target in (2, 3, 4, 5, 6, 7, 8):
             if version == target - 1:
                 migration = SCHEMA.with_name(f"schema-v{target}.sql").read_text()
                 db.executescript("BEGIN IMMEDIATE;\n" + migration + "\nCOMMIT;")
                 version = target
-        if version != 7:
+        if version != 8:
             raise RuntimeError(f"Unsupported database schema {version}")
 
 
@@ -232,8 +232,8 @@ def create(db, uid, seat, consent, open_placement=False, live_doors=None):
     stamp = now()
     with transaction(db):
         db.execute(
-            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated,open_placement,live_doors)
-                      VALUES(?,?,'waiting',?,?,?,?,?,?,?,?,?)""",
+            """INSERT INTO matches(id,invite,status,alice_version,docket_version,content_hash,engine_build,seed,created,updated,open_placement,live_doors,docket_rules)
+                      VALUES(?,?,'waiting',?,?,?,?,?,?,?,?,?,?)""",
             (
                 mid,
                 invite,
@@ -246,16 +246,24 @@ def create(db, uid, seat, consent, open_placement=False, live_doors=None):
                 stamp,
                 int(open_placement),
                 live_doors,
+                # Docket 0002.20261205T0204Z rules (FLOW-BACK F1, F3) only at the current
+                # HEARTS table, whose manuscript prints them; study editions keep the
+                # 0001 rules their own manuals print.
+                "0002" if EDITION == HEARTS else "0001",
             ),
         )
         db.execute("INSERT INTO seats VALUES(?,?,?,?)", (mid, seat, uid, stamp))
     return {"id": mid, "invite": invite}
 
 
-def live_option(live_doors):
-    """Pass the live Door count only when it differs from the recorded five, so
-    referees and histories from before the choice are called exactly as before."""
-    return {} if live_doors == 5 else {"live": live_doors}
+def live_option(live_doors, docket_rules="0001"):
+    """Pass the live Door count only when it differs from the recorded five, and the
+    Docket rules only when they are 0002, so referees and histories from before
+    either choice are called exactly as before."""
+    extra = {} if live_doors == 5 else {"live": live_doors}
+    if docket_rules == "0002":
+        extra["rules"] = "0002"
+    return extra
 
 
 def check_version(row):
@@ -302,7 +310,7 @@ def join(db, uid, invite, consent, open_placement=False):
             (mid, engine.other(host["role"]), uid, stamp),
         )
         state = referee.lifecycle.new_game(
-            row["seed"], bool(row["open_placement"]), **live_option(row["live_doors"])
+            row["seed"], bool(row["open_placement"]), **live_option(row["live_doors"], row["docket_rules"])
         )
         effects = state.pop("_events", [])
         db.execute(
@@ -382,6 +390,7 @@ def view(db, uid, mid):
             "legacy": referee is referees.legacy,
             "open_placement": bool(row["open_placement"]),
             "live_doors": row["live_doors"],
+            "docket_rules": row["docket_rules"],
             "my_notes": [
                 dict(note)
                 for note in db.execute(

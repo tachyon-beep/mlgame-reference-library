@@ -16,7 +16,8 @@ doc = pymupdf.open(SRC)
 RUST = (0.57, 0.23)
 
 # ---- plates: match embedded images to the art library
-arts = sorted(glob.glob(str(paths.PLATE_ORIGINALS / 'plate-*.jpg')))
+arts = sorted(glob.glob(str(paths.PLATE_ORIGINALS / 'plate-[0-2][0-9].jpg')))
+arts = [a for a in arts if int(a[-6:-4]) <= 26]  # plate-27 is the setting guides' basin map, not a rulebook plate
 assert len(arts) == 26, 'expected the 26 plates in %s' % paths.PLATE_ORIGINALS
 def sig(im): return np.asarray(im.convert('RGB').resize((24, 24)), dtype=float)
 ASIG = [sig(Image.open(a)) for a in arts]

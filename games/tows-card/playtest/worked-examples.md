@@ -46,7 +46,7 @@ The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S0
 | P26 remains eligible for its first Ratings | | +1 |
 | Score at the end check | **10** | **10** |
 
-Three points of program income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new program.
+The World is paid all three points of program income; there is no cap. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new program.
 
 ## The first evening home
 

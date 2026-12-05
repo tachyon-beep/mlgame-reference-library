@@ -4,6 +4,8 @@
 
 In *The One Who Stayed*, one player takes the evening shift with six old friends. The other runs Channel 47. Both want the broadcast to go well. They can disagree about whether to leave the camera on for the last five seconds.
 
+This guide belongs to product serial 0002 of the card game. Its parents are the Bellweather Basin World Guide at lore version 0002.20261205T0126Z, which decides setting facts, and the Docket card engine rules at version 0002.20261205T0204Z, which decide how play works.
+
 This guide follows one night at the table from the people who take the desks to the programs that go out over the air. Read *Bellweather Basin: World Guide* for the shared history of the station and its towns, including what the station could become beyond the span of a game. For setup, legal moves and scoring decisions, use the *Comprehensive Rulebook*.
 
 ## What the setting becomes at the table
@@ -27,7 +29,7 @@ The game stops at 10 because what comes after would be a different game. The cod
 
 **How each side wins.** The Crew wins by reaching 10 first. In the World Guide’s words the friends hold: they have done the station's work well enough that it leaves the work with them. The Handover in the Comprehensive Rulebook tells that story at the table. The World wins by reaching 10, and the station has the town.
 
-**Programs.** The station's local jobs are the **program cards**. Four are on the board at once in the standard game (three or five for an easier or harder one), each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
+**Programs.** The station's local jobs are the **program cards**. Four are on the board at once in the standard game (three in the teaching game, five in a harder one), each being prepared over several evenings. Both players can see which programs are coming next. The three bigger productions the station is saving (the reunion, Jo's farewell and payday) are the finales, face up beside the listings from the first evening. The World player can pull an ordinary production forward in the schedule. Each night the Crew player picks one program to visit and which friends go. The station's first small jobs for Mara are the three openers of Before the Schedule. The three finales and the three openers are the ones this game plays. In the setting they are three things that happened among others nobody listed.
 
 **The Familiar mark.** The programs the station has promised to somebody carry the **Familiar** mark. The first time the Crew stops one, the World books a finale.
 
@@ -156,7 +158,7 @@ Most programs look like ordinary local TV. A few are where the station's origin 
 | A program's regular audience paying off early | Ratings |
 | A friend pulled off to deal with something else | Called Away |
 | A line that stops reaching anyone | Cut Off; a contribution drowned out is Talked Over |
-| Asking for a townsperson's help; calling in the station's | Ask (Crew helpers); Call In and Stand Down (World helpers) |
+| Asking for a townsperson's help; calling in the station's | Ask (helpers, for either player); Call In (World specialists) |
 | The station's people and gear waiting off-board | Standby |
 | The Archivist, Floor Manager, Call-In Line | World Fixtures X00, W02 and W03 |
 | The Host | The story's voice; it has one card of its own, X01 |

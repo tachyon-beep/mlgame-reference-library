@@ -5,6 +5,7 @@ A **serial** is a formal release of the [card engine rules](card-engine-rules.md
 | Serial | Date | Formalised from | Reconciliation | Status |
 |---|---|---|---|---|
 | 0001 | 28 November 2026 | The One Who Stayed card rules, RC2 (`rc2` at 87344ea, `games/tows-card/playtest/`) | Independent two-way review and a confirmation pass on the fixes, both 28 November 2026: 1:1 with the source, allowing only the differences recorded in FLOW-BACK B and C, and free of the source game's setting | ISSUED |
+| 0002 | 5 December 2026 | Docket 0001.20261204T2320Z, promoted into serial 0002 by John ("we aren't closing 0002, just promoting into it") | The 0001 versions after 0001.20261128T1215Z were each reviewed independently before they merged (Gemini audit verdict, Fable reviews of the 4 December changes). No change to play in the promotion | OPEN |
 
 ## Naming
 
@@ -37,6 +38,8 @@ Each published change to the rules text between releases is a version of the cur
 | 0001.20261204T1950Z | db1c49b | Erratum, from Gemini's conformance audit checked against the text (docs/reviews/docket-0001-20261128T1215Z-gemini-audit-verdict.md, N1 and N4). Setup no longer reads as a loop: section 4 states the order SU-01, the prologue, SU-02 to SU-08, SU-09, and PL-04 carries out SU-02 to SU-08 and applies its result at SU-09. The residue sentence names the opening problem before the helper. No change to play: both conforming books already play the prologue first, then setup |
 | 0001.20261204T2000Z | 6bb8810 | John's rulings (4 December 2026), engine changes under GD-04 (FLOW-BACK E). Difficulty modes: the core live count is four, with easy (three) and hard (five) as a variant agreed before setup (OB-10, VA-02; SU-02, SU-06, RF-01, PP-14, ST-01 step 6, FN-05, PL-04, GD-02, Appendix A `LIVE_COUNT`). A break's rewind waits until the open attempt closes (PC-08, CH-02, MV-02, RQ-05). TOWS and Sentence First take both in the same change; no card text changes |
 | 0001.20261204T2320Z | b115563 | Erratum, from an independent review of the 2000Z change. PC-02 says a break's rewind may wait until the open attempt closes, matching PC-08. Wording only. TOWS and Sentence First take the same clarification and fix other leftovers from the change: TOWS W15 adjudication recalculated under the new timing, rulebook step 7 closes with the waiting retreat, and the learn-to-play position uses the easier three-program board |
+| 0002.20261205T0126Z | `38345d6` | Serial 0002 opened (John, 5 December 2026). The text of 0001.20261204T2320Z is promoted with no change to play: only the header line and AU-01's note on formal specifications (now naming both serials) change. Serial 0002 stays open: later changes are new 0002 versions. TOWS (product serial 0002) and Sentence First move their pins here, with lore 0002.20261205T0126Z for TOWS |
+| 0002.20261205T0204Z | `28d5c04` | John's rulings (5 December 2026), engine changes under GD-04 (FLOW-BACK F), from the streamlining proposals and the agent test games. Income is uncapped (ST-01 step 5, ST-03, GD-02). A problem's point tokens become one hold flag: a hold pays 1 and flips it, and conclusion pays the printed award less 1 if flipped (PR-08, SU-04, ST-01 steps 3 to 5, OB-09, OB-01, OB-04). Seal stays free and no longer adds to a Secure award (PP-19, ST-01 step 3, ST-03, CH-13). A revealed Plan stays revealed when re-placed; only a card that says so hides it again (HI-04). Three live problems is described as a teaching game (OB-10, VA-02). Salvage +1 Supply is not adopted. TOWS and Sentence First take the changes in the same change; no card text changes |
 
 ## Errata
 
@@ -61,7 +64,9 @@ A typeset edition is a PDF of the rules text at one version, built by [typeset/b
 | 0001.20261128T1211Z | [card-engine-rules-0001.20261128T1211Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/engines/card/rules/card-engine-rules-0001.20261128T1211Z.pdf) | `card-engine-rules.md` at 48ffe06, SHA-256 `828e70e052d3b86e208d0fdc8e84f0ab4ec56e5a07acfd0524c7b840de083854`. The build's word check passed. |
 | 0001.20261128T1215Z | [docket-0001-20261128T1215Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/bf159b8c1784bc17570b20295870e858a287cc26/engines/card/rules/docket-0001-20261128T1215Z.pdf) | `card-engine-rules.md` at 9cefae5, SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`. The build's word check passed. |
 | 0001.20261204T2000Z | [docket-0001-20261204T2000Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/4282fef8df7eff247ce04174f28097fdccdda21b/engines/card/rules/docket-0001-20261204T2000Z.pdf) | `card-engine-rules.md` at 6bb8810, SHA-256 `a64d176b3c55943a26dc928b863ee8e73a07b63599669329515fd3432beb0185`. The build's word check passed. |
-| 0001.20261204T2320Z | [docket-0001-20261204T2320Z.pdf](docket-0001-20261204T2320Z.pdf) | `card-engine-rules.md` at b115563, SHA-256 `5e4cab49548eed358282f535263127ae133382c50193eff0b3f3776cf76ed57e`. The build's word check passed. Current |
+| 0001.20261204T2320Z | [docket-0001-20261204T2320Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/engines/card/rules/docket-0001-20261204T2320Z.pdf) | `card-engine-rules.md` at b115563, SHA-256 `5e4cab49548eed358282f535263127ae133382c50193eff0b3f3776cf76ed57e`. The build's word check passed. |
+| 0002.20261205T0126Z | [docket-0002-20261205T0126Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/015a81bc13cf939ddec9dfb6ad262e4e9476d914/engines/card/rules/docket-0002-20261205T0126Z.pdf) | `card-engine-rules.md` at `38345d6`, SHA-256 `56a53a4e99be236ee55aa8e5c81bba97831258bcd00e1987c162a1bba305b48f`. The build's word check passed. |
+| 0002.20261205T0204Z | [docket-0002-20261205T0204Z.pdf](docket-0002-20261205T0204Z.pdf) | `card-engine-rules.md` at `28d5c04`, SHA-256 `60ea463b7fa086fb93dc2de23657133e44dd65838ecdfe2d7b55c932997090e6`. The build's word check passed. Current |
 
 ## Authority order
 
@@ -72,12 +77,14 @@ A typeset edition is a PDF of the rules text at one version, built by [typeset/b
 | Serial | Formal specification |
 |---|---|
 | 0001 | None yet. `engines/card/constructed-formal/` is reserved for it. The TLA+ in `engines/card/spec/formal/` models base Netrunner only, not this engine, so these rules are 0001's highest authority until a model exists |
+| 0002 | None yet. The TLA+ plan targets the current serial; until a model exists these rules are 0002's highest authority |
 
 ## Conforming rulesets
 
 | Ruleset | Engine serial | Setting serial | Record |
 |---|---|---|---|
-| The One Who Stayed card game (RC2) | 0001 (reconciled against 0001.20261128T1103Z) | Bellweather Basin lore serial 0001, version 0001.20261128T1120Z ([register](../../../settings/bellweather-basin/SERIALS.md)) | [games/tows-card/ENGINE-CONFORMANCE.md](../../../games/tows-card/ENGINE-CONFORMANCE.md); product serial 0001 ([register](../../../games/tows-card/SERIALS.md)) |
+| The One Who Stayed card game | 0002, version 0002.20261205T0204Z | Bellweather Basin lore serial 0002, version 0002.20261205T0126Z ([register](../../../settings/bellweather-basin/SERIALS.md)) | [games/tows-card/ENGINE-CONFORMANCE.md](../../../games/tows-card/ENGINE-CONFORMANCE.md); product serial 0002 ([register](../../../games/tows-card/SERIALS.md)). Product serial 0001 was built on 0001.20261128T1215Z and lore 0001 |
+| Sentence First (Alice) card game | 0002, version 0002.20261205T0204Z | None: Carroll's 1865 text, no lore serial | [games/sentence-first-card/alice/conformance.md](../../../games/sentence-first-card/alice/conformance.md); build sentence-first-card-0002-20261205T0204Z |
 
 Other rulesets on this engine have no serial until they conform to a tracked version. [FLOW-BACK.md](FLOW-BACK.md) lists what an older ruleset must change to reach serial 0001.
 

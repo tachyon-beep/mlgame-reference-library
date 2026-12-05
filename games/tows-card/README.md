@@ -4,7 +4,7 @@ This folder is the one current copy of *The One Who Stayed* on the Docket card e
 
 | To | Use |
 |---|---|
-| Play or print | [print-and-play/](print-and-play/README.md): the Comprehensive Rulebook, print kits, How to Play, card reference and art library, built as `tows-card-0001-20261204T2347Z-*` |
+| Play or print | [print-and-play/](print-and-play/README.md): the Comprehensive Rulebook, print kits, How to Play, card reference and art library, built as `tows-card-0002-20261205T0204Z-*` |
 | Settle a ruling | The [rules and card tables](playtest/rulebook.md) and the rest of [playtest/](playtest/) |
 | Edit the book | [edition/](edition/) (manuscripts and build), [master-manual/](edition/master-manual/README.md) (typesetting) |
 | See what changed since product 0001 | [CHANGES.md](CHANGES.md) |
@@ -12,9 +12,9 @@ This folder is the one current copy of *The One Who Stayed* on the Docket card e
 | Play online | [web-table/](web-table/) |
 | Read the studies and reviews | [studies/](studies/): narrative review, print-art audit, lore audit |
 
-For the whole setting, start with the [Bellweather Basin: World Guide](../../settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf). For the way a broadcast becomes a choice between two players, read the [Card Game Setting Guide](print-and-play/tows-card-0001-20261204T2347Z-setting-guide.pdf).
+For the whole setting, start with the [Bellweather Basin: World Guide](../../settings/bellweather-basin/bellweather-basin-0002-20261205T0126Z-world-guide.pdf). For the way a broadcast becomes a choice between two players, read the [Card Game Setting Guide](print-and-play/tows-card-0002-20261205T0204Z-setting-guide.pdf).
 
-Product serial 0001 is the typeset edition 0001.20261128T1434Z (Docket 0001.20261128T1215Z, lore 0001, game text at commit `5dd1447`); see [SERIALS.md](SERIALS.md). The files here have moved on since: they are written against lore serial 0002 and carry the changes in [CHANGES.md](CHANGES.md). Product serial 0002 has not been cut.
+Product serial 0001 is the typeset edition 0001.20261128T1434Z (Docket 0001.20261128T1215Z, lore 0001, game text at commit `5dd1447`); see [SERIALS.md](SERIALS.md). The files here are product serial 0002, version 0002.20261205T0204Z, built on Docket 0002.20261205T0204Z and lore 0002.20261205T0126Z, and carry the changes in [CHANGES.md](CHANGES.md). Serial 0002 is open: later changes take new times within it until John closes it.
 
 ## Development record
 
@@ -26,7 +26,7 @@ Opened 25 November 2026. **Status — iteration three reference set built and de
 
 ## Iteration three • rules for the table
 
-Use the [comprehensive rules](print-and-play/tows-card-0001-20261204T2347Z-rulebook.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
+Use the [comprehensive rules](print-and-play/tows-card-0002-20261205T0204Z-rulebook.pdf) to settle timing and departures, the [card reference](playtest/card-reference.pdf) to look up a card, token or helper, and the [two-page quick reference](playtest/quick-reference.pdf) during play. The [ordinary card fronts](playtest/cards.pdf) still supply the draw decks and program panels.
 
 Seven [worked rulings](playtest/worked-examples.md) follow decisions in the recorded six-cycle match. The [arranged rulings](playtest/rulings.md) cover sealing before or after tightening, breaking by a Drive during an anchor, changed requirements after allocation, and last-cue concessions. The comprehensive book combines the [ordinary rule text](playtest/rulebook.md), [lookup guide](playtest/lookup.md) and these examples. The card book builds from the deck, program and directory tables also used by the printable set. Its name index includes hire tokens and page references.
 
@@ -34,7 +34,7 @@ Terra reviewed the program stakes from both seats and the worked scenes for clar
 
 ## Play an ordinary match
 
-Print the [Comprehensive Rulebook](print-and-play/tows-card-0001-20261204T2347Z-rulebook.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
+Print the [Comprehensive Rulebook](print-and-play/tows-card-0002-20261205T0204Z-rulebook.pdf) and the [two draw decks and program cards](playtest/cards.pdf). The cards PDF contains 40 crew cards, 40 World cards and 30 programs. The rules include ordinary setup and the counters needed. The [six-cycle deal](playtest/deal.md) records what each seat did from a reproducible shuffle through a 10–10 draw, followed by five arranged checks for ending and accounting rules.
 
 Editable [rules](playtest/rulebook.md), [deck lists](playtest/decks.md), [station directory](playtest/directory.md) and [program panels](playtest/programmes.md) are the playtest sources. The [builder](playtest/build.py) renders the card and reference handouts. Original theme assets are project-authored text produced with AI assistance, CC BY 4.0. The builder uses MIT and the annotated deal follows the project’s CC BY 4.0 terms.
 
@@ -92,7 +92,7 @@ Each iteration ends with something another pair can use. At review, record the v
 
 ## First iteration ready to pick up
 
-1. **Build the public position.** Use the archive-recovery panel at III with unpaid Hold for *The Last Clean Copy*, and the hospitality panel at IV for *The Foldout Table*. The tape offers two points and an archive relationship for a Secure. The club offers zero points and a holding that can supply flexible help later. Specify all five live panels, the relevant queue, their order and the score so the other three panels and income cap are accounted for. Write down the date of the library refit, Vee's offer to host tonight and the unagreed Friday listing as public stakes.
+1. **Build the public position.** Use the archive-recovery panel at III with unpaid Hold for *The Last Clean Copy*, and the hospitality panel at IV for *The Foldout Table*. The tape offers two points and an archive relationship for a Secure. The club offers zero points and a holding that can supply flexible help later. Specify all five live panels, the relevant queue, their order and the score so the other three panels and income are accounted for. Write down the date of the library refit, Vee's offer to host tonight and the unagreed Friday listing as public stakes.
 2. **Deal both seats.** Fix hands, Supplies, fresh or tired crew, tools, local defenders and the available Day actions. Give the World a genuine choice of where to prepare before the crew commits. Supply a reference position with the fixture and prepared Plan at the tape, the local crowd at the club, and enough Intel to inspect the tape Plan. Keep private identities on the appropriate seat's sheet. Record an alternate placement at the club and check that the crew can read and respond to that choice too.
 3. **Write three answer keys.** From the reference placement, a clean tape finish gives the crew two points and its reward while the unattended club concludes for zero. A completed tape Salvage with one conceded clause gives the World one concession point and the crew no award. A clean club finish grants the flexible holding while the unattended tape pays one Hold point and remains live. For each, record the permitted interventions, Replies, cues, effort, costs, departing pieces and surviving preparations. Carry the club line into next Dawn to show the tape becoming due. Check all three against the actual rules.
 4. **Run the review.** Before Dusk, ask each player where they expect the crew to go and why. After Aftermath, ask the crew what was worth giving up and the World what its placement achieved. Ask both what Vee agreed to before and after play. If the players agree about her answer but disagree about which destination was better, capture their reasons. If the only credible move was dictated by the deal, adjust the position and try again.

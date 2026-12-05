@@ -1,7 +1,7 @@
 // Build the master manual: book.json + the design system -> manual/manual.html -> PDF.
 //
-//   node manual/build_pdf.mjs            paper ground  -> manual/out/tows-card-0001-<stamp>-rulebook.pdf
-//   node manual/build_pdf.mjs --white    white ground  -> manual/out/tows-card-0001-<stamp>-rulebook-print.pdf
+//   node manual/build_pdf.mjs            paper ground  -> manual/out/tows-card-<serial>-<stamp>-rulebook.pdf
+//   node manual/build_pdf.mjs --white    white ground  -> manual/out/tows-card-<serial>-<stamp>-rulebook-print.pdf
 //
 // The book is rendered in passes. Each pass prints a PDF with a probe page of links to every anchor, reads back
 // which page each anchor landed on (pagemap.py), and feeds those numbers into the contents, the indexes and every
@@ -129,7 +129,7 @@ for (let pass = 1; pass <= 4; pass++) {
 fs.writeFileSync(`${out}/pages.json`, JSON.stringify(pages, null, 1));
 // Named <name>-<serial>-<UTC time>-<part>; `npm run release` sets TOWS_STAMP once for the whole build.
 const stamp = process.env.TOWS_STAMP || new Date().toISOString().replace(/[-:]/g, '').slice(0, 13) + 'Z';
-const final = `${out}/tows-card-0001-${stamp}-rulebook${ground === 'white' ? '-print' : ''}.pdf`;
+const final = `${out}/tows-card-${book.meta.serial || '0002'}-${stamp}-rulebook${ground === 'white' ? '-print' : ''}.pdf`;
 info = await render(pages, false, final);
 if (info.clipped.length) throw new Error('Clipped panels: ' + info.clipped.join(', '));
 console.log('clipped:', info.clipped.length ? info.clipped : 'none');

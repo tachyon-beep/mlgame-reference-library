@@ -1,6 +1,6 @@
 # Sentence First playtest table
 
-Two people can play the base game from Down the Rabbit-Hole through the Trial and Prize-Giving. The referee uses Alice **0001.20261130T0444Z** and Docket **0001.20261128T1215Z**. It deals from the current pack, enforces seat-specific choices and handles the score. The paper rules and large-type reference are available from the table.
+Two people can play the base game from Down the Rabbit-Hole through the Trial and Prize-Giving. The referee uses Alice **0001.20261130T0444Z** and Docket **0001.20261128T1215Z**. A table made at the HEARTS edition (Alice stock 0001.20261202T1153Z) after Docket 0002.20261205T0204Z records `docket_rules` 0002 and plays its income and invented-rule changes, as the current manuscript prints; the Room tab shows which rules a table plays. It deals from the current pack, enforces seat-specific choices and handles the score. The paper rules and large-type reference are available from the table.
 
 ## Start a table
 
