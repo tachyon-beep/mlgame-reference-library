@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0830Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0830Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, no bonus for an invented rule, and the four layers: a card’s exception holds only for that card, and a short list of rules no card can change). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0830Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0830Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0830Z-cards.pdf).
+Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T1900Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T1900Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, no bonus for an invented rule, and the four layers: a card’s exception holds only for that card, and a short list of rules no card can change). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T1900Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T1900Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T1900Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0830Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T1900Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -487,7 +487,7 @@ A Pet Peeve can interrupt a daytime action. Wonderland objects and Alice answers
 | Spend one Turn | What it buys |
 | --- | --- |
 | Take Comfits or draw | Gain 2 Comfits (cap 12) or draw one card. |
-| Put a Notion Up a Sleeve | Choose a live Door and an eligible Objection Notion or Retort from your hand. Pay its price and place it face down at that Door. Announce who owns it, the Door, its marker number and what you paid. You may have three prepared Notions, including loose ones. Leave out any Notion that is currently resolving. Check its printed timing when you come to voice it. |
+| Put a Notion Up a Sleeve | Choose a live Door and an eligible Objection Notion or Retort from your hand. Pay its price and place it face down at that Door. Announce who owns it, the Door, its marker number and what you paid. You may have three prepared Notions, including loose ones. Leave out any Notion that is currently resolving. Alice may voice a prepared Retort only at its Door. Check its printed timing. |
 | Take It Back | Return one of your sleeved or loose Notions to your hand. You get no Comfits back. If you play it again, pay the new cost. If its name is public, leave it face up beside your hand and count it towards your hand size. |
 | Play a daytime Notion | Choose a daytime Notion from your hand. Choose its targets and check the price and any space it needs. Pay, carry out its instructions and discard it. Playing it this way doesn’t count as voicing a Notion or speaking up. |
 | Set Out | Pay to put a pocket thing at the Riverbank, a Personage in an empty Personage space at a live Door, or a trimming face up on a piece it can attach to. A new Personage enters unused at Temper 0. If a token already represents that Personage, you may pay the usual price to replace it with its card. Keep it in the same space, face up or face down as before, with its marks, Temper and trimmings. |
@@ -554,7 +554,7 @@ Start at **Find the Way In**. You have up to six Beats. On each Beat, choose one
 
 2. **Objection.** Wonderland may pass or object. To object, choose one eligible piece at this Door or a matching Notion. Name its targets and capabilities. Spend one Objection and pay the full cost. If you used a piece, mark it used. When you voice a Notion, pay and reveal it together. Record the voicing and any Speaking Up event printed on the card. Resolve Pet Peeves immediately. If the Objection offers Alice a choice, she makes it now. Wait to apply the effect until after her chance to Retort.
 
-3. **Retort.** Alice may voice one matching Retort, even if Wonderland passed. If the Retort comes from her hand, pay its Comfit price. If she prepared it at this Door, she’s already paid. Record the voicing, Alice’s reveal and any printed Speaking Up event. Resolve Pet Peeves, then carry out the Retort. Alice can cancel an Objection only while it is waiting to take effect. If she cancels it, Wonderland has still spent its Objection and paid its costs. Keep any use marks and events already triggered. There is no reply to a Retort.
+3. **Retort.** Alice may voice one matching Retort from her hand or prepared at this Door, even if Wonderland passed. From hand, pay its Comfit price; a Retort prepared here is prepaid. Record the voicing, Alice’s reveal and any printed Speaking Up event. Resolve Pet Peeves, then carry out the Retort. Alice can cancel an Objection only while it is waiting to take effect. If she cancels it, Wonderland has still spent its Objection and paid its costs. Keep any use marks and events already triggered. There is no reply to a Retort.
 
 4. **Apply effects.** If the Objection still applies, carry it out using the choices already made. If **Turned Away** ends the attempt, the lead Alice keeps the Composure she set aside. Go straight to “Whenever an attempt ends” below. The Beat and all earlier costs stay spent.
 
@@ -562,7 +562,7 @@ Start at **Find the Way In**. You have up to six Beats. On each Beat, choose one
 
    If the pocket is free, one eligible unused item may help, or Alice can leave the pocket empty. A Retort that offers a capability or counts a requirement as met takes the pocket for this attempt, even if Alice doesn’t use its help. A Retort that cancels an Objection leaves the pocket free.
 
-   One unflustered contributor may put her foot down to add 1 to her own contribution. Mark her Flustered. Once Alice has chosen and paid, the contributions are fixed. Mark each item she committed as used for the night. Resolve any Pet Peeves the payments set off. If the Door’s heart is still active and **Overruled!** was not cancelled, the Try ends here.
+   One unflustered contributor may put her foot down to add 1 to her own contribution. Mark her Flustered. Once Alice has chosen and paid, the contributions are fixed. Mark each item she committed as used for the night. Resolve any Pet Peeves the payments set off. A surviving **Overruled** effect ends the Try here. The card **Overruled!** requires the heart still to be active (p. 33).
 
 6. **Speaking Up.** If any visiting Alice or carried item supplied Nerve, record one moment of speaking up for Alice, even if that contribution is Ignored. Nerve from a Retort doesn’t create a Speaking Up event at this step. Resolve Pet Peeves before applying effects that act on Nerve contributions.
 
@@ -735,7 +735,7 @@ End that Personage’s pending Objection. If you haven’t yet checked the attem
 | No Admittance | Check when choosing contributions. The specified kind cannot contribute or use abilities while the condition applies. At The Pool of Tears II–IV, pocket things are barred only at Find the Way In. A carried Companion or matching Retort can still use the pocket. |
 | Ignored | The named contribution counts as zero when you check the attempt. Its cost is still paid. Keep any use mark and any moment of speaking up it caused. |
 | Shushed | When Wonderland objects, choose an unused carried item or a visiting Alice who has Composure and isn’t leading. Choose a target that could help with a requirement, taking pending changes into account. Until Morning it stays with the visitors but cannot contribute or use abilities. A Shushed Alice keeps her Composure and may gain more, but she cannot spend it or lead. |
-| Turned Away / Overruled | Turned Away ends the attempt at step 4. The lead Alice keeps the Composure she set aside. For Overruled!, choose and pay for contributions at step 5, then resolve payment Pet Peeves. If the Door’s heart is still active and Overruled! was not cancelled, the Try ends. Both endings skip Speaking Up from contributions, the check and Let It Pass. |
+| Turned Away / Overruled | Turned Away ends the attempt at step 4 and releases the lead Alice’s reserved Composure. Overruled ends it at step 5, after contributions are paid and payment Pet Peeves resolve. Both skip Speaking Up from contributions, the check and Let It Pass. The card Overruled! adds its own active-heart condition (p. 33). |
 | Speaking Up / Nerve | Voicing a Speaking Up Notion creates one moment of speaking up for its owner, even if it is cancelled. At the separate Speaking Up step, Nerve from one or more Alices or carried items creates one moment for Alice, even if the Nerve is Ignored. Speaking up earns no points or bonus on its own. |
 | At Home / Verse / ♥ | A piece is At Home when its Quarter matches the Door’s. For example, the March Hare is At Home at a Tea-Table Door. Verse matters to cards and Peeves that name it. A heart printed on a Notion has no power of its own. When a card says “at a ♥ Door”, check whether the heart is active on that Door’s current row. |
 
@@ -1130,7 +1130,7 @@ If a Door says its home Place arrives, find the Door’s Quarter in the table on
 
 ## Page 29
 
-On a stage Try here, Wonderland may object with an unused bound Companion. Spend one Objection and 1 Comfit to raise an existing requirement below 3 by one. A bound Companion stays until its Door departs or the Companion is removed. If Wonderland used the Guest, remove it when the Try ends, even if Alice cancelled its Objection.
+On a stage Try here, Wonderland may object with an unused bound Companion. Spend one Objection and 1 Comfit to raise an existing requirement below 3 by one. A bound Companion stays until its Door departs or the Companion is removed. If Wonderland used the Guest, remove it when the Try ends, even if Alice cancelled its Objection. The Guest can enter as Wonderland’s opening bonus at a Tea-Table Door; that placement needs no Place.
 
 | Quarter | Place | Bound Companion | Use |
 | --- | --- | --- | --- |
@@ -2635,11 +2635,11 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 2. **Objection.** Wonderland may pass or spend one Objection. For an eligible local piece, pay its price and mark it used. A matching Notion sleeved here is prepaid. Once per night, Wonderland may play an Objection from hand. Apply Toll 1 to its price. Alice chooses any offered bargain now.
 
-3. **Retort.** Alice may play one matching Retort even after a pass. From hand, pay its price. A Retort that gives a capability or counts a requirement as met reserves the pocket. Cancellation leaves it free. Keep the Objection’s costs paid, its use marked and any events it triggered.
+3. **Retort.** Alice may voice one matching Retort from hand or prepared at this Door, even after a pass. From hand, pay its price; a Retort prepared here is prepaid. A capability or satisfaction Retort reserves the pocket; cancellation leaves it free. Keep the Objection’s costs, use marks and triggered events.
 
 4. **Apply effects.** Resolve the surviving Objection. If **Turned Away** ends the attempt, the Alice who leads keeps her reserved Composure. The Beat and earlier costs stay spent. Go to **Whenever an attempt ends** below.
 
-5. **Pay and contribute.** The Alice who leads spends her reserved point and may give one matching capability. One other visitor may spend 1 Composure to give a matching capability above zero. Both may help with the same requirement. If the pocket is free, one eligible unused carried item may help. One unflustered contributor may put her foot down for +1 to her contribution. Mark her Flustered. Keep these choices. Mark chosen items used for the night. Resolve any Pet Peeves these payments trigger. Uncancelled **Overruled!** ends the Try if the heart is still active.
+5. **Pay and contribute.** The Alice who leads spends her reserved point and may give one matching capability. One other visitor may spend 1 Composure to give a matching capability above zero. Both may help with the same requirement. If the pocket is free, one eligible unused carried item may help. One unflustered contributor may put her foot down for +1 to her contribution. Mark her Flustered. Keep these choices. Mark chosen items used for the night. Resolve any Pet Peeves these payments trigger. A surviving **Overruled** effect ends the Try; the card **Overruled!** requires an active heart.
 
 6. **Speaking Up.** If a visiting Alice or carried item gave Nerve, record one moment of Speaking Up for Alice, even if that Nerve is Ignored. A Speaking Up Notion has its own event when voiced.
 
@@ -2659,7 +2659,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 ## Page 66
 
-MANUSCRIPT 0002.20261205T0830Z / USE WITH THE PRIZE-GIVING LEDGER
+MANUSCRIPT 0002.20261205T1900Z / USE WITH THE PRIZE-GIVING LEDGER
 
 ##### Your table record
 
@@ -2718,7 +2718,7 @@ Is there a Door, a role or a moment either of you would like to play again?
 
 ## Page 67
 
-SENTENCE FIRST / MANUSCRIPT 0002.20261205T0830Z · ALICE 0001.20261202T1153Z
+SENTENCE FIRST / MANUSCRIPT 0002.20261205T1900Z · ALICE 0001.20261202T1153Z
 
 ##### Credits and edition
 
