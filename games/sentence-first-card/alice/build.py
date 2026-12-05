@@ -13,9 +13,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pikepdf as pdf
 try:
-    from alice.packs import pack as pack_path
+    from alice.packs import control_aid, docket_pdf, pack as pack_path
 except ModuleNotFoundError:  # run as a script from alice/
-    from packs import pack as pack_path
+    from packs import control_aid, docket_pdf, pack as pack_path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -243,9 +243,8 @@ def build(output=None):
         output = pack_path(edition['alice'])
     if output.resolve().is_relative_to(ROOT / "baseline"):
         raise ValueError("Choose an output location outside the issued baseline.")
-    docket = ROOT / "baseline" / "docket" / f"card-engine-rules-{edition['docket']}.pdf"
     original = (ROOT / "baseline" / "alice" / "Sentence-First-Playtest-Pack.zip").read_bytes()
-    require(digest(docket.read_bytes()) == edition["docket_pdf_sha256"], "Incorrect Docket input")
+    require(digest(docket_pdf(edition["docket"])) == edition["docket_pdf_sha256"], "Incorrect Docket input")
     require(digest(original) == edition["original_pack_sha256"], "Incorrect Alice input")
     with ZipFile(io.BytesIO(original)) as pack:
         book, sheets = pack.read(BOOK), pack.read(SHEETS)
@@ -253,7 +252,7 @@ def build(output=None):
             digest(sheets) == edition["original_sheets_sha256"], "Incorrect source PDF")
     files = {BOOK: revise_book(book, edition, changes), SHEETS: sheets}
     for name in AIDS:
-        files[name] = (HERE / "aids" / name).read_bytes()
+        files[name] = control_aid(name)
     files["READ-ME.md"] = (HERE / "CHANGES.md").read_bytes()
     files["MANIFEST.json"] = (json.dumps({
         "alice": edition["alice"], "docket": edition["docket"],

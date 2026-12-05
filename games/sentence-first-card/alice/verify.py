@@ -11,9 +11,9 @@ import pymupdf
 
 from build import AIDS, BOOK, FIGURES, HERE, ROOT, SHEETS, digest, plain, require, struct_nodes
 try:
-    from alice.packs import pack as pack_path
+    from alice.packs import control_aid, docket_pdf, pack as pack_path
 except ModuleNotFoundError:  # run as a script from alice/
-    from packs import pack as pack_path
+    from packs import control_aid, docket_pdf, pack as pack_path
 
 
 def page_links(page):
@@ -119,9 +119,8 @@ def verify(output=None):
     version = edition["alice"]
     if output is None:
         output = pack_path(version)
-    docket = ROOT / "baseline" / "docket" / f"card-engine-rules-{edition['docket']}.pdf"
     source = ROOT / "baseline" / "alice" / "Sentence-First-Playtest-Pack.zip"
-    require(digest(docket.read_bytes()) == edition["docket_pdf_sha256"], "Docket pin differs")
+    require(digest(docket_pdf(edition["docket"])) == edition["docket_pdf_sha256"], "Docket pin differs")
     require(digest(source.read_bytes()) == edition["original_pack_sha256"], "Original ZIP differs")
     with ZipFile(source) as baseline, ZipFile(output) as pack:
         files = {name: pack.read(name) for name in pack.namelist()}
@@ -133,7 +132,7 @@ def verify(output=None):
         require(manifest["sha256"] == {n: digest(data) for n, data in files.items()},
                 "Manifest output hashes differ")
         for aid in AIDS:
-            require(files[aid] == (HERE / "aids" / aid).read_bytes(), f"Stale aid: {aid}")
+            require(files[aid] == control_aid(aid), f"Stale aid: {aid}")
             require(all(pin.encode() in files[aid] for pin in (version, edition["docket"])),
                     f"Missing version in {aid}")
         require(files["READ-ME.md"] == (HERE / "CHANGES.md").read_bytes(), "Stale release notes")
