@@ -95,7 +95,7 @@ John's rulings of 5 December 2026, from the streamlining proposals and the agent
 | F1 | Settlement income | Every conclusion and hold is paid in full. A game's designer keeps single-settlement swings in check through its data | A combined cap of 4 points per settlement, with partial conclusions and waiting hold tokens | ST-01 step 5, ST-03, GD-02 |
 | F2 | Hold flag | A problem with a hold mark carries one hold flag. A hold pays 1 and flips it; conclusion pays the printed award, less 1 if flipped | Point tokens for the whole conclusion award, one marked as the hold token | PR-08, SU-04, ST-01 steps 3 to 5, OB-09 |
 | F3 | Seal | Still free, and changes no award | Each seal added 1 to the Solver's Secure award | PP-19, ST-01 step 3, ST-03, CH-13 |
-| F4 | Revealed Plans | A revealed Plan stays revealed, including when it is re-placed at another problem; only a card that says so hides it again | Silent on re-placement | HI-04 |
+| F4 | Revealed Plans | A revealed Plan stays revealed, including when it is re-placed at another problem; only a card that says so hides it again (superseded by G2: no card may) | Silent on re-placement | HI-04 |
 | F5 | Teaching mode | The core live count stays four. Easy (three) is described as a teaching game | Easy was described as an easier game | OB-10, VA-02 |
 
 Salvage +1 Supply (Gemini's consolation) was tested and is not adopted. Settling unbound Plans at departure (streamlining T3) stays parked.

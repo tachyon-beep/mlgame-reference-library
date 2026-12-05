@@ -28,10 +28,10 @@ A game fills layers 3 and 4. It changes layers 1 and 2 only through an engine ch
 5. no effect counts signature-tagged problems or pieces (PR-14);
 6. no forced advance (MV-04);
 7. the order of the steps of an attempt (CH-02) and of settlement (ST-01). A card may add an effect at a step, or end the attempt or the operation there as Prevent, Negate and Withdraw do; it never reorders the steps or repeats one;
-8. how points are scored and when victory is checked (ST-02);
+8. points are recorded when they arise and are never spent or lost, and victory is checked only at settlement step 7 (ST-02). A card may award points of its own (ST-03);
 9. the finale's protections (FN-06).
 
-A card printed against an invariant is misprinted. Apply it without the part that breaks the invariant; the rule stands, and the game corrects its data (LY-09).
+A card printed against an invariant is misprinted. Apply it without the part that breaks the invariant; the rule stands, and the game corrects its data (LY-09). A card that truly needs to break one is an engine change (GD-04).
 
 **LY-03 Fixed values.** Every number and procedure in sections 1 to 15 that LY-02 does not list is a fixed value. [Appendix B](#appendix-b-constants-register) registers every number these rules fix, each with its rule and a stable `CODE` name, and marks the numbers that belong to an invariant. The procedures are the rules themselves. A card may make an exception to a fixed value for itself (LY-05). A game may not change a fixed value for all its cards: that is an engine change (GD-04). Where the register and a rule differ, the rule decides and the register is corrected.
 
@@ -41,7 +41,7 @@ A card printed against an invariant is misprinted. Apply it without the part tha
 
 **LY-06 Keywords are shorthand.** The engine's keywords are defined in these rules. A game may define its own keyword only as shorthand for card text: its definition must read correctly if printed in full on every card that bears it. A keyword that would add a rule no single card could state is an engine change (GD-04). A game's keyword definitions are card data.
 
-**LY-07 Presentation gives no rule.** A game may rename any term (AU-02). A card's title, art and story explain its result but never add an actor, method, condition or permission. Route labels (PR-05), faction names (PR-12), category codes (PR-13) and the signature tag word (PR-14) give no rule of their own; they matter only where a card or rule names them. A word on a card that these rules do not define gives no rule unless another card names it (PK-10).
+**LY-07 Presentation gives no rule.** A game may rename any term (AU-02). A card's title, art and story explain its result but never add an actor, method, condition or permission. Route labels (PR-05), faction names (PR-12), category codes (PR-13) and the signature tag word (PR-14) give no rule of their own. A word on a card that these rules do not define gives no rule unless another card names it (PK-10).
 
 **LY-08 Variants are table options.** The players choose any variant (section 15) together before setup. A game may recommend a variant, for example the easy difficulty mode for a first game, but may not require or forbid one. A game's card data is the same under every variant, apart from variant text a variant lets it print (VA-01). A game that needs a variant always on proposes it as core (GD-04).
 
@@ -482,7 +482,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **PK-06 Fleeting (`FLEETING`).** The piece is consumed by its first paid intervention or committed contribution, even if cancelled or suppressed. Carrying, revealing or a Drive is not use. It stays in play with its state until the attempt closes, then is removed (after the attempt's outcome and Plan discards). A piece already removed is not removed again.
 
-**PK-07 Rerun (`RERUN`).** After the Plan resolves, return it face up and turned sideways to its location as a prepared Plan with known identity. It cannot be reclaimed. Discard it when it next resolves or its location departs.
+**PK-07 Rerun (`RERUN`).** After the Plan resolves, return it face up and turned sideways to its location as a prepared Plan with known identity. It cannot be reclaimed. Discard it when it next resolves or its location departs. Returning is not preparing; at the three-Plan limit it still returns (LY-05).
 
 **PK-08 Unique.** Only one piece with a given rules name may be in play, counting the reserve. A card and its token copy are the same piece. Every power is Unique. A Unique piece cannot be deployed, relocated or recovered into a zone while another with the same name is in play.
 
@@ -563,7 +563,7 @@ A short opening that teaches the operation before the first cycle. Every game su
 
 **GD-01 The default is zero change.** Everything in sections 1 to 15 is fixed engine unless this section names it as game data; LY-01 sorts it into invariants and fixed values. A game supplies its data and changes nothing else. A game does not need to use every engine feature its cards could reach, but it may not contradict one.
 
-**GD-02 Fixed engine.** The invariants (LY-02) and the fixed values (LY-03) are engine rules for every game, not settings a game may choose. [Appendix B](#appendix-b-constants-register) registers every number they fix. The procedures are the rules themselves: every step order and timing rule in sections 4 to 14.
+**GD-02 Fixed engine.** The invariants (LY-02) and the fixed values (LY-03) are engine rules for every game, not settings a game may choose. [Appendix B](#appendix-b-constants-register) registers every number they fix. The procedures are the rules themselves: every step order and timing rule in sections 1 to 15.
 
 **GD-03 Game data.** A game supplies the following, within the bounds given:
 
@@ -644,7 +644,7 @@ Words the engine's games already share are used here unchanged, with no separate
 
 ## Appendix B. Constants register
 
-Every number these rules fix, with the rule that fixes it and a stable `CODE` name for tools, logs and formal models (LY-03). "Invariant" marks a number that belongs to an invariant (LY-02); every other row is a fixed value. A card may make an exception to a fixed value for itself only (LY-05). Bounds on game data are in GD-03 and listed here too. Where this register and a rule differ, the rule decides.
+Every number these rules fix, with the rule that fixes it and a stable `CODE` name for tools, logs and formal models (LY-03). "Invariant" marks a number that belongs to an invariant (LY-02), "Game data bound" a bound on what a game supplies (GD-03); every other row is a fixed value. A card may make an exception to a fixed value for itself only (LY-05). Where this register and a rule differ, the rule decides.
 
 | # | `CODE` | Value | Rule | Layer |
 |---|---|---|---|---|
@@ -655,84 +655,94 @@ Every number these rules fix, with the rule that fixes it and a stable `CODE` na
 | B-05 | `LEVEL_MIN`, `LEVEL_MAX` | 1, 3 | RQ-01, RQ-02 | Invariant |
 | B-06 | `CLAUSES_MAX` | 3 per route | RQ-02, RQ-03 | Invariant |
 | B-07 | `SETTLEMENT_STEPS` | 8, in order | ST-01 | Invariant |
-| B-08 | `PHASES` | 5 per cycle, in order | CY-01 | Fixed |
-| B-09 | `LIVE_COUNT` | 4 | OB-10 | Fixed |
-| B-10 | `LIVE_COUNT_EASY`, `LIVE_COUNT_HARD` | 3, 5 | VA-02 | Fixed |
-| B-11 | `OPENING_POSITIONS` | I, II, III, I, II, cut to the live count | SU-02 | Fixed |
-| B-12 | `QUEUE_DEAL` | 13 | SU-02 | Fixed |
-| B-13 | `QUEUE_CHOICE` | the first 2 in the queue | RF-01, PP-14 | Fixed |
-| B-14 | `SEED_POWER_PROBLEM` | the 2nd problem dealt, at Strain 0 | SU-03 | Fixed |
-| B-15 | `FREE_SPECIALISTS` | 3 | SU-06 | Fixed |
-| B-16 | `START_SUPPLIES` | 5 | SU-07 | Fixed |
-| B-17 | `START_SCORE` | 0 each | SU-07 | Fixed |
-| B-18 | `START_EFFORT` | 0 | SU-07, PL-02 | Fixed |
-| B-19 | `OPENING_HAND` | 5, no mulligan | SU-08 | Fixed |
-| B-20 | `STAGES` | 3 per panel | PR-04 | Fixed |
-| B-21 | `ROUTES_PER_STAGE` | 2; 1 on a finale | PR-04, FN-06 | Fixed |
-| B-22 | `CLAUSES_MIN` | 1 per route | PR-04 | Fixed |
-| B-23 | `AWARD_RANGE` | 0 to 3 | PR-07 | Fixed |
-| B-24 | `HOLD_MIN_CONCLUSION` | 1 | PR-08 | Fixed |
-| B-25 | `HOLD_PAY` | 1 point, once per problem | PR-08, ST-01 | Fixed |
-| B-26 | `HOLD_DEDUCTION` | 1 from the conclusion award once the flag is flipped | PR-08, ST-01 | Fixed |
-| B-27 | `INCOME_CAP` | none | ST-01 | Fixed |
-| B-28 | `REFRESH_EFFORT` | raise to 3 | RF-02 | Fixed |
-| B-29 | `REFRESH_SUPPLIES` | 3 | RF-02 | Fixed |
-| B-30 | `SUPPLY_CAP` | 12 | RF-02, PK-04 | Fixed |
-| B-31 | `REFRESH_DRAW` | 1 | RF-02 | Fixed |
-| B-32 | `PREP_ACTIONS` | 4 per role | RF-02 | Fixed |
-| B-33 | `GAIN_SUPPLIES`, `GAIN_DRAW` | 2, or 1 card | PP-04 | Fixed |
-| B-34 | `PREPARED_MAX` | 3 per role | PP-05 | Fixed |
-| B-35 | `SCOUT_COST` | 1 effort | PP-10, OP-02, HI-06 | Fixed |
-| B-36 | `INTEL_CAP` | 2 per problem | OB-03, PP-10, HI-06 | Fixed |
-| B-37 | `REVEAL_INTEL` | 1 intel per reveal | HI-05 | Fixed |
-| B-38 | `REST` | 1 Supply for 1 effort, up to 3 | PP-11 | Fixed |
-| B-39 | `DISPERSE_COST` | 3 Supplies and 1 effort | PP-12 | Fixed |
-| B-40 | `STEER` | 1 Supply, once per preparation phase | PP-13 | Fixed |
-| B-41 | `INTRODUCE_COST` | 1 Supply | PP-14 | Fixed |
-| B-42 | `POWER_MOVE` | 2 Supplies | PP-15 | Fixed |
-| B-43 | `CONTAIN` | 1 Supply, up to 2 Strain | PP-16 | Fixed |
-| B-44 | `DEMOBILIZE` | 1 Supply, at Strain 0 | PP-17 | Fixed |
-| B-45 | `RECRUIT_COST` | 2 Supplies | PP-18 | Fixed |
-| B-46 | `SEAL` | no Supply cost, at most 1 per stage, no award change | PP-19 | Fixed |
-| B-47 | `ZONE_POWER`, `ZONE_HOLDING`, `ZONE_SUPPORT` | 1, 1, 4 | OB-03 | Fixed |
-| B-48 | `BASE_HOLDINGS`, `BASE_HELPERS` | 4, 3 | OB-03, PE-06, PE-07 | Fixed |
-| B-49 | `HAND_LIMIT` | 7, at commitment | CM-01 | Fixed |
-| B-50 | `PARTY` | 1 to 3 members | CM-03 | Fixed |
-| B-51 | `CARRIED_ITEMS` | 2 | CM-03, PE-09 | Fixed |
-| B-52 | `RESPONSES` | 3 | CM-05 | Fixed |
-| B-53 | `TICKS` | 6 | OP-01 | Fixed |
-| B-54 | `PER_ATTEMPT` | 1 intervention, 1 Reply, 1 allocation, 1 check | CH-02, PC-01 | Fixed |
-| B-55 | `MEMBER_SOURCES` | at most 2: a leader and 1 assistant, 1 effort each | CH-05 | Fixed |
-| B-56 | `EXTERNAL_SLOT` | 1 | CH-06 | Fixed |
-| B-57 | `PUSH` | 1 per attempt, +1 to the pusher's own contribution | CH-08 | Fixed |
-| B-58 | `POWER_INTERVENTION` | 2 Supplies, or 1 Supply and 1 Strain at Strain 0 or 1 | CH-03 | Fixed |
-| B-59 | `HELPER_INTERVENTION` | 1 Supply, raise 1 | CH-03, PE-05 | Fixed |
-| B-60 | `HAND_PLAY_SURCHARGE` | Costly 1, once per operation | CH-03, PK-02 | Fixed |
-| B-61 | `CONCESSION_POINTS` | 1 per conceded clause | CH-02, ST-03 | Fixed |
-| B-62 | `OVERRUN_POINTS` | 1 | OP-03, ST-03 | Fixed |
-| B-63 | `KEY_EVENT` | 1 per attempt from allocation | CH-11 | Fixed |
-| B-64 | `STRAIN_RANGE`, `BREAK_AT` | 0 to 3, breaks at 3 | PE-01, PC-08 | Fixed |
-| B-65 | `DRIVE` | 1 Strain, first event per cycle | PC-07 | Fixed |
-| B-66 | `BREAK_REWIND` | 1 position, floor I | PC-08, MV-02 | Fixed |
-| B-67 | `FATIGUE_MAX` | 1 per member | PC-10 | Fixed |
-| B-68 | `MEMBER_EFFORT` | printed 3 | OB-06, GD-03 | Fixed |
-| B-69 | `CHEAP_COSTLY` | the largest of each, once; price floor 0 | PK-01 | Fixed |
-| B-70 | `POTENT_CAP` | level 3 | PK-05 | Fixed |
-| B-71 | `UNIQUE` | 1 in play per rules name | PK-08 | Fixed |
-| B-72 | `FINALE_ENTRY_CYCLE` | 3 | FN-04 | Fixed |
-| B-73 | `FINALE_BACKSTOP_CYCLE` | 5 | FN-05 | Fixed |
-| B-74 | `PROLOGUE_ROUNDS` | at most 2 | PL-04 | Fixed |
-| B-75 | `PROLOGUE_PARTY` | exactly 2 members | PL-03 | Fixed |
-| B-76 | `PROLOGUE_EXTRA_HELPERS` | 2 | PL-02 | Fixed |
-| B-77 | `PROLOGUE_SUPPLIES` | Setter 3, Solver 0 | PL-02 | Fixed |
-| B-78 | `PROLOGUE_RESPONSES`, `PROLOGUE_TICKS` | 3, 6 | PL-03 | Fixed |
-| B-79 | `PROLOGUE_HELPER_INTERVENTION` | 1 response and 1 Supply | PL-03 | Fixed |
-| B-80 | `RESIDUE` | 1 faction helper | PL-01, PL-04 | Fixed |
-| B-81 | `POOL_MIN` | 5 minor problems; 18 that are not finales | GD-03 | Game data bound |
-| B-82 | `FINALES_MIN` | 2 | FN-01, GD-03 | Game data bound |
-| B-83 | `OPENERS` | 2 to 4 | PL-01, GD-03 | Game data bound |
-| B-84 | `MEMBERS_MIN` | 2 | GD-03 | Game data bound |
-| B-85 | `DECK_SIZE` | exactly 40, copy limit stated by the game | GD-03 | Game data bound |
+| B-08 | `ATTEMPT_STEPS` | 7, in order | CH-02 | Invariant |
+| B-09 | `FINALE_ROUTES` | 1 per stage | PR-04, FN-06 | Invariant |
+| B-10 | `PHASES` | 5 per cycle, in order | CY-01 | Fixed |
+| B-11 | `FIRST_ACTOR` | Setter in odd cycles, Solver in even | CY-02 | Fixed |
+| B-12 | `LIVE_COUNT` | 4 (the same name as the Appendix A reference) | OB-10 | Fixed |
+| B-13 | `LIVE_COUNT_EASY`, `LIVE_COUNT_HARD` | 3, 5 | VA-02 | Fixed |
+| B-14 | `OPENING_POSITIONS` | I, II, III, I, II, cut to the live count | SU-02 | Fixed |
+| B-15 | `QUEUE_DEAL` | 13 | SU-02 | Fixed |
+| B-16 | `QUEUE_CHOICE` | the first 2 in the queue | RF-01, PP-14 | Fixed |
+| B-17 | `SEED_POWER_PROBLEM` | the 2nd problem dealt, at Strain 0 | SU-03 | Fixed |
+| B-18 | `FREE_SPECIALISTS` | 3 | SU-06 | Fixed |
+| B-19 | `START_SUPPLIES` | 5 | SU-07 | Fixed |
+| B-20 | `START_SCORE` | 0 each | SU-07 | Fixed |
+| B-21 | `START_EFFORT` | 0 | SU-07, PL-02 | Fixed |
+| B-22 | `OPENING_HAND` | 5, no mulligan | SU-08 | Fixed |
+| B-23 | `STAGES` | 3 per panel | PR-04 | Fixed |
+| B-24 | `ROUTES_PER_STAGE` | 2, except on a finale | PR-04 | Fixed |
+| B-25 | `TIERS` | 2: minor and major | PR-02 | Fixed |
+| B-26 | `HOLD_MARK` | at most 1 position per problem | PR-08 | Fixed |
+| B-27 | `CLAUSES_MIN` | 1 per route | PR-04 | Fixed |
+| B-28 | `AWARD_RANGE` | 0 to 3 | PR-07 | Fixed |
+| B-29 | `HOLD_MIN_CONCLUSION` | 1 | PR-08 | Fixed |
+| B-30 | `HOLD_PAY` | 1 point, once per problem | PR-08, ST-01 | Fixed |
+| B-31 | `HOLD_DEDUCTION` | 1 from the conclusion award once the flag is flipped | PR-08, ST-01 | Fixed |
+| B-32 | `INCOME_CAP` | none | ST-01 | Fixed |
+| B-33 | `REFRESH_EFFORT` | raise to 3 | RF-02 | Fixed |
+| B-34 | `REFRESH_SUPPLIES` | 3 | RF-02 | Fixed |
+| B-35 | `SUPPLY_CAP` | 12 | RF-02, PK-04 | Fixed |
+| B-36 | `REFRESH_DRAW` | 1 | RF-02 | Fixed |
+| B-37 | `PREP_ACTIONS` | 4 per role | RF-02 | Fixed |
+| B-38 | `GAIN_SUPPLIES`, `GAIN_DRAW` | 2, or 1 card | PP-04 | Fixed |
+| B-39 | `PREPARED_MAX` | 3 per role | PP-05 | Fixed |
+| B-40 | `SCOUT_COST` | 1 effort | PP-10, OP-02, HI-06 | Fixed |
+| B-41 | `INTEL_CAP` | 2 per problem | OB-03, PP-10, HI-06 | Fixed |
+| B-42 | `REVEAL_INTEL` | 1 intel per reveal | HI-05 | Fixed |
+| B-43 | `REST_COST` | 1 Supply for 1 effort, up to 3 | PP-11 | Fixed |
+| B-44 | `DISPERSE_COST` | 3 Supplies and 1 effort, removes 1 piece | PP-12 | Fixed |
+| B-45 | `STEER_COST` | 1 Supply, once per preparation phase | PP-13 | Fixed |
+| B-46 | `INTRODUCE_COST` | 1 Supply | PP-14 | Fixed |
+| B-47 | `POWER_MOVE` | 2 Supplies | PP-15 | Fixed |
+| B-48 | `CONTAIN_COST` | 1 Supply, up to 2 Strain | PP-16 | Fixed |
+| B-49 | `DEMOBILIZE_COST` | 1 Supply, at Strain 0 | PP-17 | Fixed |
+| B-50 | `RECRUIT_COST` | 2 Supplies | PP-18 | Fixed |
+| B-51 | `SEAL_COST` | no Supply cost, at most 1 per stage, no award change | PP-19 | Fixed |
+| B-52 | `ZONE_POWER`, `ZONE_HOLDING`, `ZONE_SUPPORT` | 1, 1, 4 | OB-03 | Fixed |
+| B-53 | `BASE_HOLDINGS`, `BASE_HELPERS` | 4, 3 | OB-03, PE-06, PE-07 | Fixed |
+| B-54 | `HAND_LIMIT` | 7, at commitment | CM-01 | Fixed |
+| B-55 | `PARTY` | 1 to 3 members | CM-03 | Fixed |
+| B-56 | `CARRIED_ITEMS` | 2 | CM-03, PE-09 | Fixed |
+| B-57 | `RESPONSES` | 3 | CM-05 | Fixed |
+| B-58 | `TICKS` | 6 | OP-01 | Fixed |
+| B-59 | `WITHDRAW_FATIGUE` | 1 party member | OP-02 | Fixed |
+| B-60 | `OVERRUN` | every party member Fatigued; carried Solver helpers removed | OP-03 | Fixed |
+| B-61 | `PER_ATTEMPT` | 1 intervention, 1 Reply, 1 allocation, 1 check | CH-02, PC-01 | Fixed |
+| B-62 | `MEMBER_SOURCES` | at most 2: a leader and 1 assistant, 1 effort each | CH-05 | Fixed |
+| B-63 | `EXTERNAL_SLOT` | 1 | CH-06 | Fixed |
+| B-64 | `PUSH` | 1 per attempt, +1 to the pusher's own contribution | CH-08 | Fixed |
+| B-65 | `POWER_INTERVENTION` | 2 Supplies, or 1 Supply and 1 Strain at Strain 0 or 1 | CH-03 | Fixed |
+| B-66 | `HELPER_INTERVENTION` | 1 Supply, raise 1 | CH-03, PE-05 | Fixed |
+| B-67 | `INTERVENTION_USES` | once per operation for each power, specialist and Setter helper | CH-03, PE-01, PE-02, PE-05 | Fixed |
+| B-68 | `HAND_PLAY_SURCHARGE` | Costly 1, once per operation | CH-03, PK-02 | Fixed |
+| B-69 | `CONCESSION_POINTS` | 1 per conceded clause | CH-02, ST-03 | Fixed |
+| B-70 | `OVERRUN_POINTS` | 1 | OP-03, ST-03 | Fixed |
+| B-71 | `KEY_EVENT` | 1 per attempt from allocation | CH-11 | Fixed |
+| B-72 | `STRAIN_RANGE`, `BREAK_AT` | 0 to 3, breaks at 3 | PE-01, PC-08 | Fixed |
+| B-73 | `DRIVE` | 1 Strain, first event per cycle | PC-07 | Fixed |
+| B-74 | `BREAK_REWIND` | 1 position, floor I | PC-08, MV-02 | Fixed |
+| B-75 | `FATIGUE_MAX` | 1 per member | PC-10 | Fixed |
+| B-76 | `MEMBER_EFFORT` | printed 3 | RF-02, GD-03 | Fixed |
+| B-77 | `CHEAP_COSTLY` | the largest of each, once; price floor 0 | PK-01 | Fixed |
+| B-78 | `POTENT_CAP` | level 3 | PK-05 | Fixed |
+| B-79 | `UNIQUE` | 1 in play per rules name | PK-08 | Fixed |
+| B-80 | `FINALE_ENTRY_CYCLE` | 3 | FN-04 | Fixed |
+| B-81 | `FINALE_BACKSTOP_CYCLE` | 5 | FN-05 | Fixed |
+| B-82 | `BACKSTOP_OVER` | may enter 1 over the live count | FN-05 | Fixed |
+| B-83 | `PROLOGUE_ROUNDS` | at most 2 | PL-04 | Fixed |
+| B-84 | `PROLOGUE_PARTY` | exactly 2 members | PL-03 | Fixed |
+| B-85 | `PROLOGUE_EXTRA_HELPERS` | 2 | PL-02 | Fixed |
+| B-86 | `PROLOGUE_SUPPLIES` | Setter 3, Solver 0 | PL-02 | Fixed |
+| B-87 | `PROLOGUE_RESPONSES`, `PROLOGUE_TICKS` | 3, 6 | PL-03 | Fixed |
+| B-88 | `PROLOGUE_ADVANCE` | openers move to II in round 2 | PL-03 | Fixed |
+| B-89 | `PROLOGUE_HELPER_INTERVENTION` | 1 response and 1 Supply | PL-03 | Fixed |
+| B-90 | `RESIDUE` | 1 faction helper | PL-01, PL-04 | Fixed |
+| B-91 | `POOL_MIN` | 5 minor problems; 18 that are not finales | GD-03 | Game data bound |
+| B-92 | `FINALES_MIN` | 2 | GD-03 | Game data bound |
+| B-93 | `OPENERS` | 2 to 4 | PL-01, GD-03 | Game data bound |
+| B-94 | `MEMBERS_MIN` | 2 | GD-03 | Game data bound |
+| B-95 | `DECK_SIZE` | exactly 40, copy limit stated by the game | GD-03 | Game data bound |
 
 ---
 

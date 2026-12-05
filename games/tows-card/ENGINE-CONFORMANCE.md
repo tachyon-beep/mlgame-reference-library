@@ -12,7 +12,7 @@
 
 **Points the Rulebook should state at its next revision.** Serial 0001 spells out some things the Rulebook leaves implicit; they are listed in [FLOW-BACK.md](../../engines/card/rules/FLOW-BACK.md) sections B and C (for example C9 to C11). None changes a printed result.
 
-**Layers and invariants (Docket 0002.20261205T0415Z).** Docket now opens with four layers (LY-01): invariants no card may break (LY-02), fixed values a card may bend for itself only (LY-03, LY-05; every number in Docket Appendix B), card data (GD-03) and presentation (LY-07). The Rulebook says the same in TOWS words under *Cards and the rules*, and *Choose a difficulty* says the live count is always the table's choice (LY-08). Every TOWS card was checked against the invariants list before the change: the 63 deck card designs (C01 to C29 and W01 to W34), the 30 programs with their panels, arrivals and rewards, the 13 fixtures, 16 specialists and 28 holdings, the starting holding and the four prelude cards. No card breaks an invariant, so no card data changes. Every route has one to three requirements at levels 1 to 3. The cards that came closest are recorded here:
+**Layers and invariants (Docket 0002.20261205T0415Z).** Docket now opens with four layers (LY-01): invariants no card may break (LY-02), fixed values a card may bend for itself only (LY-03, LY-05; every number in Docket Appendix B), card data (GD-03) and presentation (LY-07). The Rulebook says the same in TOWS words under *Cards and the rules*, and *Choose a difficulty* says the live count is always the table's choice (LY-08). Every TOWS card was checked against the invariants list before the change: the 63 deck card designs (C01 to C29 and W01 to W34), the 30 programs with their panels, arrivals and rewards, the 13 fixtures, 16 specialists and 28 holdings (including the starting holding, H14) and the four prelude cards. No card breaks an invariant, so no card data changes. Every route has one to three requirements at levels 1 to 3. The cards that came closest are recorded here:
 
 | Card | Invariant it touches | Result |
 |---|---|---|
@@ -20,8 +20,9 @@
 | W29 Send the Van Around | Public and private (OB-09); owner and controller (OB-08) | It reveals a placed Plan and moves it, keeping owner, marker, identity and prepayment. A card may reveal; nothing is hidden again. Passes |
 | W33 Please Stand By | Step order (CH-02); scoring (ST-02) | It ends the Night as a Withdraw does and records crew points at once, as a card's own points (ST-03). No step is reordered or repeated. Passes |
 | C13, S04, W34 and the other "At a Familiar program" cards | No counting of tags (PR-14) | Each reads only its own program. Passes |
-| W10 Dead Carrier | Fixed value: three prepared Plans (PP-05) | Not an invariant. Its Rerun returns it even when the World already has three; until it leaves, the World cannot prepare another (LY-05) |
-| X04, S13, H12, H13 (Insistent 2) | Levels 1 to 3 (RQ-01) | Capped at 3 (PK-05). Passes |
+| W10 Dead Carrier | Fixed value: three prepared Plans (PP-05) | Not an invariant. Its Rerun returns it even when the World already has three; the World then cannot prepare another until it has fewer than three (LY-05) |
+| W06 Priority Circuit (grants Insistent 2); H12, H13 (Insistent 2); X04, S13 (say what Insistent 2 does to them) | Levels 1 to 3 (RQ-01) | Capped at 3 (PK-05). Passes |
+| H20 The Unlisted Stop (Last Passenger records 1 World point, once a game) | Scoring (ST-02) | A card's own point, recorded at once (ST-03); never spent or lost. Passes |
 | Head starts O1 to O3 (an extra Day action, an extra card, 7 Supplies) | Fixed values only | Prologue data (PL-01). Passes |
 | P19, P27 panel text | Presentation | Story only; gives no rule (LY-07) |
 

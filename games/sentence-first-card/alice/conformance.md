@@ -16,7 +16,8 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 
 | Card | Invariant it touches | Result |
 |---|---|---|
-| “Take Some More Tea”, Rule Forty-Two | No forced advance (MV-04) | Alice chooses the offer before her Retort, including the advance. Passes |
+| “Take Some More Tea” | No forced advance (MV-04) | Alice chooses the offer before her Retort, including the advance. Passes |
+| Rule Forty-Two | Step order (CH-02) | Alice chooses before her Retort between Insist Tall 2 and Turned Away (a Prevent). Passes |
 | Overruled! | Step order (CH-02) | It ends the Try after payment, as a Negate does. No step is reordered or repeated. Passes |
 | “Nothing but a Pack of Cards!”, “Off With Her Head!”, Overruled! | No counting of tags (PR-14) | Each reads only whether its own Door's heart is active. Passes |
 | Pass the Pepper, The Dormouse, Two, Five and Seven | Three clauses, levels 1 to 3 (RQ-02, RQ-03) | Replace or exchange within the limits. Passes |
@@ -24,7 +25,7 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 | “Consider, My Dear”, The Cook | Fixed values only | Temper and Comfits, not invariants. Passes |
 | Opener head starts | Fixed values only | Prologue data (PL-01). Passes |
 
-Game data bounds (GD-03): six Alices, three openers, three Trials, two decks of exactly 40 cards each, copy limit 2 (no card has more than two copies). Sentence First defines no keyword of its own (LY-06): Once Only, Favour, Toll, Insist, Ignored, Shush and the rest are Docket keywords under Sentence First names.
+Game data bounds (GD-03): six Alices, three openers, three Trials, two decks of exactly 40 cards each, copy limit 2 (no card has more than two copies). Sentence First defines no rule-giving keyword of its own (LY-06): Once Only, Favour, Toll, Insist, Ignored, Shush and the rest are Docket keywords under Sentence First names. *Verse* is a word other cards name (a Pet Peeve, a Retort), so it gives no rule by itself (PK-10, LY-07).
 
 ## Rule correspondence
 
