@@ -1,6 +1,6 @@
 # Changes that flow back to other games
 
-*Companion to [card-engine-rules.md](card-engine-rules.md) · begun for serial 0001, 28 November 2026; section F added for serial 0002*
+*Companion to [card-engine-rules.md](card-engine-rules.md) · begun for serial 0001, 28 November 2026; sections F and G added for serial 0002*
 
 The neutral card engine rules formalise the current game's closed card rules (The One Who Stayed RC2). The engine's earlier game was written before several of those rules changed, and it was used only as a secondary reference. Where the two differ, the current game's rule is the engine rule, and the earlier game adopts it at its next revision. This file lists those changes by mechanic, plus the points where the neutral text had to fill a gap or make a call.
 
@@ -99,3 +99,22 @@ John's rulings of 5 December 2026, from the streamlining proposals and the agent
 | F5 | Teaching mode | The core live count stays four. Easy (three) is described as a teaching game | Easy was described as an easier game | OB-10, VA-02 |
 
 Salvage +1 Supply (Gemini's consolation) was tested and is not adopted. Settling unbound Plans at departure (streamlining T3) stays parked.
+
+## G. Reading rules within serial 0002 that every conforming game states
+
+John's rulings of 5 December 2026, accepting P1 to P8 of the card-data review ([proposal](https://claude.ai/artifact/UUXzGfPTGN1cVd35S3M1Sb)) as the introduction to Docket 0002, made as version 0002.20261205T0415Z. They change how the text is read, not how either game plays: every card of both games was checked against the invariants before the change, and none breaks one.
+
+| # | Proposal | Engine rule now | Rule |
+|---|---|---|---|
+| G1 | Four layers | Every printed word is an invariant, a fixed value, card data or presentation | LY-01 |
+| G2 | Name the invariants (P1) | A closed list no card may override; a card printed against one is misprinted and corrected in the game's data. A revealed identity stays revealed, so HI-04 no longer lets a card hide a Plan again (no card in either game did) | LY-02, HI-04 |
+| G3 | Bound card exceptions (P2) | A card's exception holds only while its own text is applied, only against the rule it contradicts. A Rerun Plan returns even at the three-Plan limit and then counts toward it | LY-05, AU-06 |
+| G4 | Constants register (P3) | Every fixed number, with its rule and a `CODE` name, in Appendix B; the GD-02 table is replaced. Income cap gone, Seal free with no bonus, one hold flag, live count four with three and five as variants | LY-03, GD-02, Appendix B |
+| G5 | Bounds for game data (P4) | Two to four openers, at least two members, at least two finales, decks of exactly 40, copy limit stated by each game | GD-03, PL-01 |
+| G6 | Keywords are shorthand (P5) | A game keyword must read correctly if printed in full on each card | LY-06, PK-10 |
+| G7 | One home for presentation (P6) | Names, titles, art, story, route labels, faction names and category codes give no rule | LY-07, AU-06, PR-05, PR-13 |
+| G8 | Variants are table options (P7) | A game may recommend a variant but not require or forbid one; the difficulty modes fit | LY-08, VA-02 |
+| G9 | Card-data fixes version the game (P8) | A card-data correction is a new game version, not an engine erratum | LY-09, AU-03 |
+
+TOWS states these under *Cards and the rules* in its Rulebook; Sentence First under *When a card and the rules disagree* in its manual. Both conformance records list the cards that came closest to an invariant and why each passes.
+

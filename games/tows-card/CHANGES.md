@@ -358,3 +358,12 @@ John approved these after the agent test games (FLOW-BACK F). The books are rebu
 - **Revealed Plans.** A revealed Plan stays revealed, even when it is placed at another program after a departure.
 - **Teaching game.** Four live programs stays standard; three is described as the teaching game. The How to Play board already uses three.
 - Salvage +1 Supply was tested and is not adopted. No card text changes.
+
+### Docket 0002.20261205T0415Z: the four layers (5 Dec)
+
+John accepted P1 to P8 of the card-data review as the introduction to Docket 0002 (FLOW-BACK G). The books are rebuilt as `tows-card-0002-20261205T0415Z-*`, on Docket 0002.20261205T0415Z and lore 0002.20261205T0126Z. No change to play and no card text changes.
+
+- **Cards and the rules.** A new entry in the Rulebook's timing reference: a card wins over a rule only while its own text is carried out, a short list of rules no card can change, and what to do with a card printed against one. Dead Carrier's Rerun is the worked example.
+- **Choose a difficulty.** The live count is always the table's choice; the book suggests three for a first match but never requires a count.
+- **Card check.** Every card was checked against the invariants list before the change. None breaks one; the closest cases are listed in ENGINE-CONFORMANCE.md.
+

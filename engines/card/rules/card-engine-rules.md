@@ -1,12 +1,51 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0204Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0415Z*
 
-These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
+These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top. Section 0 opens with the four layers every printed word falls into: invariants, fixed values, card data and presentation (LY-01).
 
 The engine is called **Docket**. These rules also call it "the card engine".
 
-## 0. Authority and how to read these rules
+## 0. Layers, authority and how to read these rules
+
+**LY-01 Four layers.** Every word a game prints sits in exactly one of four layers. The first two belong to the engine; the last two belong to the game.
+
+| Layer | What it holds | Who owns it | Can a card make an exception? |
+|---|---|---|---|
+| 1. **Invariants** | The short closed list in LY-02: the rules that make a game a Docket game | The engine's owner | Never. A card printed against one is misprinted (LY-02) |
+| 2. **Fixed values** | Every other number and procedure in sections 1 to 15. Appendix B registers every number | The engine's owner | Yes, for that card only, while its text is being applied (LY-05) |
+| 3. **Card data** | The records a game supplies under GD-03, including each card's text | The game, within its pairing | Not applicable: this is the card |
+| 4. **Presentation** | Names for every term, card titles, art, story, route labels, faction names and category codes | The game | Not applicable: it gives no rule (LY-07) |
+
+A game fills layers 3 and 4. It changes layers 1 and 2 only through an engine change (GD-04).
+
+**LY-02 Invariants.** No card text may override these rules:
+
+1. two roles, either of which may concede the match (OB-01);
+2. owner and controller (OB-08);
+3. what is public and what is private (OB-09), and that a revealed identity stays revealed (HI-02, HI-04). A card may reveal or show private information as its effect; no card makes public information private or hides a revealed identity again;
+4. six capabilities, levels 1 to 3, and at most three clauses in a route (RQ-01 to RQ-03);
+5. no effect counts signature-tagged problems or pieces (PR-14);
+6. no forced advance (MV-04);
+7. the order of the steps of an attempt (CH-02) and of settlement (ST-01). A card may add an effect at a step, or end the attempt or the operation there as Prevent, Negate and Withdraw do; it never reorders the steps or repeats one;
+8. how points are scored and when victory is checked (ST-02);
+9. the finale's protections (FN-06).
+
+A card printed against an invariant is misprinted. Apply it without the part that breaks the invariant; the rule stands, and the game corrects its data (LY-09).
+
+**LY-03 Fixed values.** Every number and procedure in sections 1 to 15 that LY-02 does not list is a fixed value. [Appendix B](#appendix-b-constants-register) registers every number these rules fix, each with its rule and a stable `CODE` name, and marks the numbers that belong to an invariant. The procedures are the rules themselves. A card may make an exception to a fixed value for itself (LY-05). A game may not change a fixed value for all its cards: that is an engine change (GD-04). Where the register and a rule differ, the rule decides and the register is corrected.
+
+**LY-04 Card data.** A game supplies its card data under GD-03, within the bounds stated there. Within its pairing, its card data is authoritative for what each card says (AU-01).
+
+**LY-05 Exceptions stay on the card.** A card does exactly what its text says (AU-06). Where its text contradicts a fixed value or procedure, the card wins, but only while its own text is being applied, and only against the rule it names or necessarily contradicts. It changes no other card and no later procedure. A global panel effect is card text whose scope is "while this panel is current, for both roles" (PR-09). For example, a Plan whose Rerun (PK-07) returns it as a prepared Plan when its owner already has three prepared returns anyway, because its own text says so. From then on it counts toward the limit as usual (PP-05): its owner cannot prepare another Plan until it has fewer than three.
+
+**LY-06 Keywords are shorthand.** The engine's keywords are defined in these rules. A game may define its own keyword only as shorthand for card text: its definition must read correctly if printed in full on every card that bears it. A keyword that would add a rule no single card could state is an engine change (GD-04). A game's keyword definitions are card data.
+
+**LY-07 Presentation gives no rule.** A game may rename any term (AU-02). A card's title, art and story explain its result but never add an actor, method, condition or permission. Route labels (PR-05), faction names (PR-12), category codes (PR-13) and the signature tag word (PR-14) give no rule of their own; they matter only where a card or rule names them. A word on a card that these rules do not define gives no rule unless another card names it (PK-10).
+
+**LY-08 Variants are table options.** The players choose any variant (section 15) together before setup. A game may recommend a variant, for example the easy difficulty mode for a first game, but may not require or forbid one. A game's card data is the same under every variant, apart from variant text a variant lets it print (VA-01). A game that needs a variant always on proposes it as core (GD-04).
+
+**LY-09 Card-data corrections version the game.** A mistake in a game's card data, including a card printed against an invariant, is corrected by that game as a new version of the game. It is not an engine erratum and does not move the engine's version. An erratum under AU-03 fixes these rules or a conforming book's statement of them.
 
 **AU-01 Authority.** Duplication is permitted, but authority is never in doubt. For mechanics the order is:
 
@@ -18,13 +57,13 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 
 **AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) lists the references. Each game keeps its own words for them in its conformance record.
 
-**AU-03 Serials, versions and conformance.** A **serial** (0001, 0002 and so on) is a formal release of these rules, cut deliberately. Between releases, each published change to the text is a **version** of the current serial, named by its UTC time stamp (for example 0001.20261128T1103Z). Both are listed in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md). **Errata.** Testing and formal verification will find places where these rules and a conforming game book disagree because one of them is misworded. Such a fix restores the reconciled meaning and changes no mechanic, so it is a new version of the current serial, never a new serial. It is applied to these rules and to every affected conforming book in the same change, and each conformance record moves its pin to the new version. A fix that would change a mechanic is an engine change (GD-04), not an erratum.
+**AU-03 Serials, versions and conformance.** A **serial** (0001, 0002 and so on) is a formal release of these rules, cut deliberately. Between releases, each published change to the text is a **version** of the current serial, named by its UTC time stamp (for example 0001.20261128T1103Z). Both are listed in [SERIALS.md](SERIALS.md). A game's rules conform to a serial when they have been reconciled with it rule for rule; the game's conformance record names the serial and maps its terms. A game whose rules have not been reconciled with a tracked version has no serial. Differences a game must still adopt are listed in [FLOW-BACK.md](FLOW-BACK.md). **Errata.** Testing and formal verification will find places where these rules and a conforming game book disagree because one of them is misworded. Such a fix restores the reconciled meaning and changes no mechanic, so it is a new version of the current serial, never a new serial. It is applied to these rules and to every affected conforming book in the same change, and each conformance record moves its pin to the new version. A fix that would change a mechanic is an engine change (GD-04), not an erratum. A correction to a game's card data is not an erratum either (LY-09).
 
-**AU-04 Core and variants.** Sections 1 to 14 are the core and apply to every game, including the finale (section 13) and the prologue (section 14). Section 15 lists optional variants. Section 16 marks what is fixed engine and what is game data, and how the engine changes.
+**AU-04 Core and variants.** Section 0 sorts every rule into a layer (LY-01). Sections 1 to 14 are the core and apply to every game, including the finale (section 13) and the prologue (section 14). Section 15 lists optional variants, which are table options (LY-08). Section 16 marks what is fixed engine and what is game data, and how the engine changes. Appendix B registers every fixed number.
 
 **AU-05 Rule identifiers.** Each rule has an identifier such as `CH-05`. Identifiers are stable across drafts so that formal models, tests and rulings can cite them. A withdrawn rule keeps its number, marked withdrawn.
 
-**AU-06 Reading card text.** A card does exactly what its text says, at the time and price it states, and nothing else. A card's title, art and story explain the result but never add an actor, method, condition or permission. Where a card and these rules conflict, the card wins for that card only. A word on a card that these rules do not define gives no rule unless another card names it.
+**AU-06 Reading card text.** A card does exactly what its text says, at the time and price it states, and nothing else. Where a card and these rules conflict, the card wins for that card only, and only within LY-02 and LY-05. Its title, art and story give no rule (LY-07).
 
 ## 1. Roles, components and places
 
@@ -89,7 +128,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-04 Stages and routes.** Each panel gives three **stages**, always worked in order: **Approach**, then **Undertaking**, then **Securing**. Each stage normally prints two **routes**, A and B. A finale prints one route per stage. A route is a list of one to three **clauses**, each a capability at a level from 1 to 3 (section 3).
 
-**PR-05 Route labels.** A game may print a few words beside each route to say what that route is in the story. The words belong to the route letter and do not change as the position changes. They change no requirement.
+**PR-05 Route labels.** A game may print a few words beside each route to say what that route is in the story. The words belong to the route letter and do not change as the position changes. They change no requirement (LY-07).
 
 **PR-06 Narrowing.** Each problem prints the position from which it is **narrowed** and marks one route per stage as that stage's **hard route**. At and beyond that position, only the hard route of each stage may be declared, unless a seal decides otherwise (PP-19). Before it, both routes are open. A route already declared for an attempt stays declared if it closes during the attempt; its requirements are always read from the current panel.
 
@@ -105,7 +144,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-12 Faction (`HOME`).** Every problem, Setter piece and holding belongs to one **faction** from the game's list. A faction has no rule of its own. A "Home: …" clause on a piece applies only at a problem of that piece's faction. A Solver card that uses Home names the faction.
 
-**PR-13 Category codes.** A problem may print category codes (a sector and a detail). They give no rule unless a card names them.
+**PR-13 Category codes.** A problem may print category codes (a sector and a detail). They give no rule unless a card names them (LY-07).
 
 **PR-14 Signature tag (`SIGNATURE_TAG`).** A game names one word as the mark of the Setter's own presence. A problem may print "*tag* from *position*" in its header. The problem has the tag while it is at or past that position. "At a *tag* problem, …" applies only there. A piece or Plan printed with the tag gains no rule from it. No effect may count tagged problems or pieces, because the Setter controls what is on the board. The finale trigger (FN-02) reads the printed mark at any position.
 
@@ -423,7 +462,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **HI-03 When hidden pieces are revealed.** A face-down power is revealed when it intervenes, its Drive fires, it breaks, it is removed, it enters the reserve, or a Solver reveal chooses it. Once revealed it stays face up.
 
-**HI-04 Revealed Plans.** A revealed prepared Plan stays face down where it is, with its identity now known through every later legal move, including recovery, re-placement at another problem, becoming unbound and reclaiming. Once revealed, it stays revealed: no core rule hides it again. A card that hides a Plan again must say so, and the other role may still remember what it was.
+**HI-04 Revealed Plans.** A revealed prepared Plan stays face down where it is, with its identity now known through every later legal move, including recovery, re-placement at another problem, becoming unbound and reclaiming. Once revealed, it stays revealed: no rule or card hides it again (LY-02).
 
 **HI-05 Spending intel.** The Solver may spend 1 intel at a problem to reveal one face-down figure or prepared Plan of unknown identity there, of its choice. Intel can be spent before a Solver preparation turn, at commitment before committing, and at step 1 of an attempt at the target. If nothing face down remains there, intel cannot be spent there. Unbound Plans cannot be newly revealed. Intel never lowers a requirement, pays a cost or removes a piece.
 
@@ -449,7 +488,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **PK-09 Barred.** A panel or card may bar a kind of source (for example, tools including carried helpers) from contributing or using abilities at a problem under a stated condition. Legality is checked at allocation. A Reply may still use or reserve the external slot unless the bar names Replies. Barred is not suppression and not an intervention.
 
-**PK-10 Keywords in general.** A keyword is a word that gives a rule or that other cards may name. A component has it or does not; duplicates do not add. Words that only other cards name (factions, category codes, the signature tag) give no rule themselves.
+**PK-10 Keywords in general.** A keyword is a word that gives a rule or that other cards may name. A component has it or does not; duplicates do not add. Words that only other cards name (factions, category codes, the signature tag) give no rule themselves (LY-07). A game's own keyword is shorthand for card text (LY-06).
 
 ## 11. Movement
 
@@ -501,7 +540,7 @@ The finale is a core rule: every game on the engine has one. A game supplies onl
 
 A short opening that teaches the operation before the first cycle. Every game supplies the data below. Prologue rounds are not cycles; cycle 1 begins afterwards.
 
-**PL-01 Data.** The game supplies a small set of **opener** problems, each with an arrival at I, an outcome text, a text for when another opener was finished instead, and a **head start** (a Solver bonus). The **residue** (the Setter's bonus) is one free faction helper (PL-04).
+**PL-01 Data.** The game supplies two to four **opener** problems (GD-03), each with an arrival at I, an outcome text, a text for when another opener was finished instead, and a **head start** (a Solver bonus). The **residue** (the Setter's bonus) is one free faction helper (PL-04).
 
 **PL-02 Setup.** Put every opener face up at I with its arrival. The Setter places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The Setter takes 3 prologue Supplies. The Solver takes none. Every member starts at the base with 0 effort. No queue, decks or powers yet.
 
@@ -518,43 +557,30 @@ A short opening that teaches the operation before the first cycle. Every game su
 
 **VA-01 Open placement.** Agree before setup. Every Setter power enters face up, including later deployments. Public entry is not a Solver reveal. Hands and prepared Plans keep their usual secrecy, and intel and scouting can still reveal prepared Plans. A game may print variant text for cards whose reveal targets change.
 
-**VA-02 Difficulty modes.** Agree before setup. The core game has a live count of four (OB-10). **Easy** sets the live count to three and is meant as a teaching game for new players; **hard** sets it to five. Easy and hard are named from the Solver's side: each live problem ages and pays the Setter while the Solver works elsewhere. Nothing else changes, and every game's card data is the same in every mode. A record of a match names its mode.
+**VA-02 Difficulty modes.** Agree before setup. The core game has a live count of four (OB-10). **Easy** sets the live count to three and is meant as a teaching game for new players; **hard** sets it to five. Easy and hard are named from the Solver's side: each live problem ages and pays the Setter while the Solver works elsewhere. Nothing else changes, and every game's card data is the same in every mode. A game may recommend a mode, for example easy for a first game, but may not require or forbid one (LY-08). A record of a match names its mode.
 
 ## 16. Fixed engine and game data
 
-**GD-01 The default is zero change.** Everything in sections 1 to 15 is fixed engine unless this section names it as game data. A game supplies its data and changes nothing else. A game does not need to use every engine feature its cards could reach, but it may not contradict one.
+**GD-01 The default is zero change.** Everything in sections 1 to 15 is fixed engine unless this section names it as game data; LY-01 sorts it into invariants and fixed values. A game supplies its data and changes nothing else. A game does not need to use every engine feature its cards could reach, but it may not contradict one.
 
-**GD-02 Fixed engine.** These are engine rules for every game, not settings a game may choose:
+**GD-02 Fixed engine.** The invariants (LY-02) and the fixed values (LY-03) are engine rules for every game, not settings a game may choose. [Appendix B](#appendix-b-constants-register) registers every number they fix. The procedures are the rules themselves: every step order and timing rule in sections 4 to 14.
 
-| Area | Fixed values |
-|---|---|
-| Roles and length | Two roles; at most ten cycles; victory at 10 points or after cycle 10 (ST-02) |
-| Board and queue | Live count four, or three or five in the difficulty modes; opening deal of minors at I, II, III, I, II cut to the live count; queue of 13 (OB-10, SU-02, RF-01, VA-02) |
-| Resources | 5 Supplies at start, 3 per refresh, cap 12; five cards at start, one per refresh; hand of seven at commitment; decks of 40 cards (SU-07, RF-02, CM-01) |
-| Actions | Four preparation actions per role; once-per-phase Steer; action prices in PP-04 to PP-19, including Rest 1, Disperse 3 and 1 effort, Steer 1, Introduce 1, Contain 1, Demobilize 1, Recruit 2, Seal 0, and a move price of 2 for any power |
-| Members | Printed effort 3; party of one to three; two carried items; base room of four holdings and three waiting helpers |
-| Zones | One power, one holding, four support places; intel cap 2; one seal per stage; three prepared Plans per role |
-| The operation | Six ticks; three responses; one intervention and one Reply per attempt; power intervention 2, or 1 and 1 Strain; Setter helper intervention 1; Setter hand-play Costly 1, once per operation |
-| Settlement | The eight steps of ST-01; income uncapped |
-| Requirements | Six capabilities; levels 1 to 3; at most three clauses (RQ-01, RQ-02) |
-| The finale | The trigger and cycles 3 and 5 (FN-02, FN-04, FN-05) |
-| Procedures | Every step order and timing rule in sections 5 to 12 |
-
-**GD-03 Game data.** A game supplies:
+**GD-03 Game data.** A game supplies the following, within the bounds given:
 
 - its words for every engine reference it uses, in a conformance record (AU-03);
 - six capability names, and which one is keyed;
 - the faction list and one base holding and helper per faction;
-- the problem pool, with at least five minor problems and at least 18 problems that are not finales, so that the board and queue can always be dealt (SU-02): tier, final position, narrowing position, hard routes, routes and clauses per panel, panel effects, awards, hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels;
-- the members: how many, their capabilities (each with printed effort 3), and which one, if any, is the lead figure;
-- two decks of 40 cards;
+- the problem pool, with at least five minor problems and at least 18 problems that are not finales, so that the board and queue can always be dealt (SU-02): tier, final position, narrowing position, hard routes, routes and clauses per panel (within RQ-02), panel effects, awards (0 to 3; at least 1 to conclude where there is a hold mark), hold mark, faction, category codes, arrival line, rewards, signature mark, finale mark, route labels;
+- the members: at least two, since the prologue commits exactly two; their capabilities (each with printed effort 3); and which one, if any, is the lead figure;
+- two decks of exactly 40 cards each, and the game's copy limit: the most copies of one card a deck may hold, which the game states (it may state that there is none);
 - specialist, helper, holding and token power profiles, including each specialist's price, move price and anchor;
 - the seed power;
 - the Solver's starting holding;
 - the signature tag word, and which problems carry its mark;
 - at least two finale problems (section 13);
-- prologue data (section 14);
-- card text, which may make exceptions for that card (AU-06).
+- prologue data (section 14): two to four openers, each with its arrival, texts and head start;
+- the definitions of its own keywords, each shorthand for card text (LY-06);
+- card text, which may make exceptions for that card (AU-06, LY-05), and any variant text a variant allows (VA-01).
 
 **GD-04 Changing the engine.** A game that needs something the engine does not allow proposes an engine change; it never changes the engine for itself. Anyone may propose a change upstream at any time. It goes into the engine if it holds for every game consuming these rules and each of them is better for it, or at least no worse. Exceptionally, the engine's owner may accept a change that some game cannot follow because it is worth that cost; that game then stays on the last serial it conforms to while the others move on. A serial's published versions never change, so a game pinned to it keeps working; errata add a new version (AU-03). Accepted changes are made in the text as new versions of the current serial (SERIALS.md). A new serial is a formal release, cut deliberately, never automatically; each conforming game is reconciled again before it moves to it.
 
@@ -615,6 +641,98 @@ The stable references for these rules. A game's conformance record (AU-03) gives
 | `FRESH` | unfatigued |
 
 Words the engine's games already share are used here unchanged, with no separate reference: Approach, Undertaking, Securing, Secure, Salvage, Salvaging, Seal, Steer, Introduce, Contain, Prepare, Reclaim, Deploy, Rest, Withdraw, overrun, anchor, Drive, Strain, Supplies, effort, Fatigue, Plan, Reply, intervention, response, route, clause, capability, push, specialist, helper, holding, attachment, tool, recovery, due, unbound, bound, temporary, Cheap, Costly, Unique, Barred, minor and major.
+
+## Appendix B. Constants register
+
+Every number these rules fix, with the rule that fixes it and a stable `CODE` name for tools, logs and formal models (LY-03). "Invariant" marks a number that belongs to an invariant (LY-02); every other row is a fixed value. A card may make an exception to a fixed value for itself only (LY-05). Bounds on game data are in GD-03 and listed here too. Where this register and a rule differ, the rule decides.
+
+| # | `CODE` | Value | Rule | Layer |
+|---|---|---|---|---|
+| B-01 | `ROLES` | 2 | OB-01 | Invariant |
+| B-02 | `CYCLES_MAX` | 10 | CY-01, ST-02 | Invariant |
+| B-03 | `VICTORY_SCORE` | 10 points | ST-02 | Invariant |
+| B-04 | `CAPABILITIES` | 6 | RQ-01 | Invariant |
+| B-05 | `LEVEL_MIN`, `LEVEL_MAX` | 1, 3 | RQ-01, RQ-02 | Invariant |
+| B-06 | `CLAUSES_MAX` | 3 per route | RQ-02, RQ-03 | Invariant |
+| B-07 | `SETTLEMENT_STEPS` | 8, in order | ST-01 | Invariant |
+| B-08 | `PHASES` | 5 per cycle, in order | CY-01 | Fixed |
+| B-09 | `LIVE_COUNT` | 4 | OB-10 | Fixed |
+| B-10 | `LIVE_COUNT_EASY`, `LIVE_COUNT_HARD` | 3, 5 | VA-02 | Fixed |
+| B-11 | `OPENING_POSITIONS` | I, II, III, I, II, cut to the live count | SU-02 | Fixed |
+| B-12 | `QUEUE_DEAL` | 13 | SU-02 | Fixed |
+| B-13 | `QUEUE_CHOICE` | the first 2 in the queue | RF-01, PP-14 | Fixed |
+| B-14 | `SEED_POWER_PROBLEM` | the 2nd problem dealt, at Strain 0 | SU-03 | Fixed |
+| B-15 | `FREE_SPECIALISTS` | 3 | SU-06 | Fixed |
+| B-16 | `START_SUPPLIES` | 5 | SU-07 | Fixed |
+| B-17 | `START_SCORE` | 0 each | SU-07 | Fixed |
+| B-18 | `START_EFFORT` | 0 | SU-07, PL-02 | Fixed |
+| B-19 | `OPENING_HAND` | 5, no mulligan | SU-08 | Fixed |
+| B-20 | `STAGES` | 3 per panel | PR-04 | Fixed |
+| B-21 | `ROUTES_PER_STAGE` | 2; 1 on a finale | PR-04, FN-06 | Fixed |
+| B-22 | `CLAUSES_MIN` | 1 per route | PR-04 | Fixed |
+| B-23 | `AWARD_RANGE` | 0 to 3 | PR-07 | Fixed |
+| B-24 | `HOLD_MIN_CONCLUSION` | 1 | PR-08 | Fixed |
+| B-25 | `HOLD_PAY` | 1 point, once per problem | PR-08, ST-01 | Fixed |
+| B-26 | `HOLD_DEDUCTION` | 1 from the conclusion award once the flag is flipped | PR-08, ST-01 | Fixed |
+| B-27 | `INCOME_CAP` | none | ST-01 | Fixed |
+| B-28 | `REFRESH_EFFORT` | raise to 3 | RF-02 | Fixed |
+| B-29 | `REFRESH_SUPPLIES` | 3 | RF-02 | Fixed |
+| B-30 | `SUPPLY_CAP` | 12 | RF-02, PK-04 | Fixed |
+| B-31 | `REFRESH_DRAW` | 1 | RF-02 | Fixed |
+| B-32 | `PREP_ACTIONS` | 4 per role | RF-02 | Fixed |
+| B-33 | `GAIN_SUPPLIES`, `GAIN_DRAW` | 2, or 1 card | PP-04 | Fixed |
+| B-34 | `PREPARED_MAX` | 3 per role | PP-05 | Fixed |
+| B-35 | `SCOUT_COST` | 1 effort | PP-10, OP-02, HI-06 | Fixed |
+| B-36 | `INTEL_CAP` | 2 per problem | OB-03, PP-10, HI-06 | Fixed |
+| B-37 | `REVEAL_INTEL` | 1 intel per reveal | HI-05 | Fixed |
+| B-38 | `REST` | 1 Supply for 1 effort, up to 3 | PP-11 | Fixed |
+| B-39 | `DISPERSE_COST` | 3 Supplies and 1 effort | PP-12 | Fixed |
+| B-40 | `STEER` | 1 Supply, once per preparation phase | PP-13 | Fixed |
+| B-41 | `INTRODUCE_COST` | 1 Supply | PP-14 | Fixed |
+| B-42 | `POWER_MOVE` | 2 Supplies | PP-15 | Fixed |
+| B-43 | `CONTAIN` | 1 Supply, up to 2 Strain | PP-16 | Fixed |
+| B-44 | `DEMOBILIZE` | 1 Supply, at Strain 0 | PP-17 | Fixed |
+| B-45 | `RECRUIT_COST` | 2 Supplies | PP-18 | Fixed |
+| B-46 | `SEAL` | no Supply cost, at most 1 per stage, no award change | PP-19 | Fixed |
+| B-47 | `ZONE_POWER`, `ZONE_HOLDING`, `ZONE_SUPPORT` | 1, 1, 4 | OB-03 | Fixed |
+| B-48 | `BASE_HOLDINGS`, `BASE_HELPERS` | 4, 3 | OB-03, PE-06, PE-07 | Fixed |
+| B-49 | `HAND_LIMIT` | 7, at commitment | CM-01 | Fixed |
+| B-50 | `PARTY` | 1 to 3 members | CM-03 | Fixed |
+| B-51 | `CARRIED_ITEMS` | 2 | CM-03, PE-09 | Fixed |
+| B-52 | `RESPONSES` | 3 | CM-05 | Fixed |
+| B-53 | `TICKS` | 6 | OP-01 | Fixed |
+| B-54 | `PER_ATTEMPT` | 1 intervention, 1 Reply, 1 allocation, 1 check | CH-02, PC-01 | Fixed |
+| B-55 | `MEMBER_SOURCES` | at most 2: a leader and 1 assistant, 1 effort each | CH-05 | Fixed |
+| B-56 | `EXTERNAL_SLOT` | 1 | CH-06 | Fixed |
+| B-57 | `PUSH` | 1 per attempt, +1 to the pusher's own contribution | CH-08 | Fixed |
+| B-58 | `POWER_INTERVENTION` | 2 Supplies, or 1 Supply and 1 Strain at Strain 0 or 1 | CH-03 | Fixed |
+| B-59 | `HELPER_INTERVENTION` | 1 Supply, raise 1 | CH-03, PE-05 | Fixed |
+| B-60 | `HAND_PLAY_SURCHARGE` | Costly 1, once per operation | CH-03, PK-02 | Fixed |
+| B-61 | `CONCESSION_POINTS` | 1 per conceded clause | CH-02, ST-03 | Fixed |
+| B-62 | `OVERRUN_POINTS` | 1 | OP-03, ST-03 | Fixed |
+| B-63 | `KEY_EVENT` | 1 per attempt from allocation | CH-11 | Fixed |
+| B-64 | `STRAIN_RANGE`, `BREAK_AT` | 0 to 3, breaks at 3 | PE-01, PC-08 | Fixed |
+| B-65 | `DRIVE` | 1 Strain, first event per cycle | PC-07 | Fixed |
+| B-66 | `BREAK_REWIND` | 1 position, floor I | PC-08, MV-02 | Fixed |
+| B-67 | `FATIGUE_MAX` | 1 per member | PC-10 | Fixed |
+| B-68 | `MEMBER_EFFORT` | printed 3 | OB-06, GD-03 | Fixed |
+| B-69 | `CHEAP_COSTLY` | the largest of each, once; price floor 0 | PK-01 | Fixed |
+| B-70 | `POTENT_CAP` | level 3 | PK-05 | Fixed |
+| B-71 | `UNIQUE` | 1 in play per rules name | PK-08 | Fixed |
+| B-72 | `FINALE_ENTRY_CYCLE` | 3 | FN-04 | Fixed |
+| B-73 | `FINALE_BACKSTOP_CYCLE` | 5 | FN-05 | Fixed |
+| B-74 | `PROLOGUE_ROUNDS` | at most 2 | PL-04 | Fixed |
+| B-75 | `PROLOGUE_PARTY` | exactly 2 members | PL-03 | Fixed |
+| B-76 | `PROLOGUE_EXTRA_HELPERS` | 2 | PL-02 | Fixed |
+| B-77 | `PROLOGUE_SUPPLIES` | Setter 3, Solver 0 | PL-02 | Fixed |
+| B-78 | `PROLOGUE_RESPONSES`, `PROLOGUE_TICKS` | 3, 6 | PL-03 | Fixed |
+| B-79 | `PROLOGUE_HELPER_INTERVENTION` | 1 response and 1 Supply | PL-03 | Fixed |
+| B-80 | `RESIDUE` | 1 faction helper | PL-01, PL-04 | Fixed |
+| B-81 | `POOL_MIN` | 5 minor problems; 18 that are not finales | GD-03 | Game data bound |
+| B-82 | `FINALES_MIN` | 2 | FN-01, GD-03 | Game data bound |
+| B-83 | `OPENERS` | 2 to 4 | PL-01, GD-03 | Game data bound |
+| B-84 | `MEMBERS_MIN` | 2 | GD-03 | Game data bound |
+| B-85 | `DECK_SIZE` | exactly 40, copy limit stated by the game | GD-03 | Game data bound |
 
 ---
 

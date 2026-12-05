@@ -126,7 +126,7 @@ def transform(body_html: str):
 
     # Links to sibling files become plain document names; the appendix link is internal.
     out = re.sub(r'<a href="([A-Z-]+\.md)">(.*?)</a>', r'<span class="docref">\2</span>', out)
-    out = out.replace('href="#appendix-a-engine-references"', 'href="#sec-A"')
+    out = re.sub(r'href="#appendix-([a-z])-[a-z-]+"', lambda m: f'href="#sec-{m.group(1).upper()}"', out)
 
     # Walk the text: link rule citations, collect emphasised terms.
     known = set(rule_ids)
