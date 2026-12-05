@@ -277,7 +277,7 @@ const yearsLater = (() => {
 // programs name their own desk, chosen by story.
 const factions = { F1: "The Archive", F2: "Booking", F3: "Engineering", F4: "The Call-In Line", F5: "The Call-In Line", F6: "Booking", F7: "The Host", F8: "The Archive" };
 const out = {
-  source: "tachyon-beep/ml_card_game playtest/*.md and edition/programme-endings.md (RC1), built by web-table/tools/build-data.mjs",
+  source: "tachyon-beep/ml_card_game playtest/*.md and edition/programme-endings.md, built by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
   factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, prelude, icons, yearsLater,
 };

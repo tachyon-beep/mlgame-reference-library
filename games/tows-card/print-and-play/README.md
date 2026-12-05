@@ -68,7 +68,7 @@ The [r10 narrative review](../studies/narrative-review-2026-11-25/14-r10-profile
 
 **Changes since product 0001.** Listed in [CHANGES.md](../CHANGES.md). Earlier builds are in git history.
 
-**Edition r13.** Jo’s farewell is P10. The text is in American English and follows the Lore Guide: the station has no human staff and Jo moved away after the closure. Every match opens with the *Before the Schedule* prelude. The Club Secretary’s Recruit discount and the S14/C11 Reply window are clarified. Card values, timing windows and scoring follow r10.
+**The r13 proof.** Jo’s farewell is P10. The text is in American English and follows the Lore Guide: the station has no human staff and Jo moved away after the closure. Every match opens with the *Before the Schedule* prelude. The Club Secretary’s Recruit discount and the S14/C11 Reply window are clarified. Card values, timing windows and scoring follow r10.
 
 **Editions r11 and r12** were reading proofs. They renamed Intel to Notes, Reconnoitre to Look In, Reserve to Standby, Relocate to Reroute, Disperse to Call Off and Sacrifice to Bump.
 
@@ -83,5 +83,3 @@ The [r10 narrative review](../studies/narrative-review-2026-11-25/14-r10-profile
 **Retained from r6.** The Morning Delivery replaces the Loading-Door Rota Plan. A Van on Saturdays costs 1 Supply and Archive Key costs 0. Helpers use fixed printed profiles. Powers and specialists have anchors. Face-up personnel are an optional comparison setup.
 
 [Editions before r10 and editorial proofs](https://github.com/tachyon-beep/mlgame-reference-library/blob/c62cd317043a29e3f576c6f84187f7cec9af0c8b/archive/the-one-who-stayed/print-editions/)
-
-The books' own pages still print the label "RC2" and the date 28 November 2026. The next rebuild should replace them with the name-serial-time.

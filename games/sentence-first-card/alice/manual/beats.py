@@ -17,7 +17,7 @@ from alice.build import BOOK, SHEETS, digest, font_map, require
 from alice.experiments.editorial import DATA, RELEASES
 from alice.experiments.editorial import VERSION as PREVIOUS
 from alice.manual.proof_candidate import VERSION as PARENT
-from alice.packs import pack
+from alice.packs import pack as pack_path
 
 VERSION = "0001.20261130T2250Z"
 PARENT_SHA = "33a656583818ff244cfd849b67fe59a6beb41328ca9cc304632d8487cb54cbf0"
@@ -167,7 +167,7 @@ def build(browser, no_sandbox):
     from .assemble import merge
     from .build import prepare, render
 
-    parent = pack(PARENT)
+    parent = pack_path(PARENT)
     require(digest(parent.read_bytes()) == PARENT_SHA, "Incorrect parent pack")
     with TemporaryDirectory(dir=RELEASES) as temp, ZipFile(parent) as source:
         work = Path(temp)
@@ -211,7 +211,7 @@ def build(browser, no_sandbox):
             sha256={k: digest(v) for k, v in files.items()},
         )
         files["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
-        pack_file = work / pack(VERSION).name
+        pack_file = work / pack_path(VERSION).name
         with ZipFile(pack_file, "w") as out:
             for member in source.infolist():
                 member.date_time = datetime.strptime(

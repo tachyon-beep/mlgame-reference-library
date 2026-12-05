@@ -33,7 +33,7 @@ from .catalog import (
     VARIANT,
 )
 from .export import archive
-from alice.packs import pack
+from alice.packs import pack as pack_path
 
 SESSION_COOKIE = "sf_session_candidate" if EXPERIMENTAL else "sf_session"
 DEFAULT_PORT = 8766 if EXPERIMENTAL else 8765
@@ -142,7 +142,7 @@ def published_catalog():
 
 @functools.cache
 def pack_file(name):
-    with ZipFile(pack(MANUAL_EDITION)) as z:
+    with ZipFile(pack_path(MANUAL_EDITION)) as z:
         return z.read(name)
 
 

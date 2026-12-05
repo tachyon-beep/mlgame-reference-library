@@ -2,7 +2,7 @@
 
 *The One Who Stayed card game · product serial 0001 (see [SERIALS.md](SERIALS.md)) · engine serial 0001 · lore serial 0001*
 
-**Serial.** The TOWS card rules (RC2: `playtest/rulebook.md` with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md`) conform to [card engine rules serial 0001](../../engines/card/rules/card-engine-rules.md). Serial 0001 was formalised from these rules and reconciled with them rule for rule; the register is [SERIALS.md](../../engines/card/rules/SERIALS.md).
+**Serial.** The TOWS card rules (`playtest/rulebook.md` with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md`) conform to [card engine rules serial 0001](../../engines/card/rules/card-engine-rules.md). Serial 0001 was formalised from these rules and reconciled with them rule for rule; the register is [SERIALS.md](../../engines/card/rules/SERIALS.md).
 
 **Authority.** Duplication is permitted, but authority is never in doubt. This game book is never authoritative on its own, only through its two parents: the engine rules at serial 0001 for mechanics (below the formal specification of 0001, which does not exist yet), and the [setting bible](../../settings/bellweather-basin/setting-bible.md) at lore serial 0001 for setting. Within this pairing, the game's card data is authoritative for what each card says. Where the Rulebook's wording and serial 0001 differ on a mechanic, serial 0001 decides and the Rulebook is corrected at its next revision.
 

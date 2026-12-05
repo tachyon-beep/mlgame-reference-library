@@ -10,7 +10,10 @@ import pikepdf
 import pymupdf
 
 from build import AIDS, BOOK, FIGURES, HERE, ROOT, SHEETS, digest, plain, require, struct_nodes
-from alice.packs import pack
+try:
+    from alice.packs import pack as pack_path
+except ModuleNotFoundError:  # run as a script from alice/
+    from packs import pack as pack_path
 
 
 def page_links(page):
@@ -115,7 +118,7 @@ def verify(output=None):
     changes = json.loads((HERE / "book-edits.json").read_text())
     version = edition["alice"]
     if output is None:
-        output = pack(version)
+        output = pack_path(version)
     docket = ROOT / "baseline" / "docket" / f"card-engine-rules-{edition['docket']}.pdf"
     source = ROOT / "baseline" / "alice" / "Sentence-First-Playtest-Pack.zip"
     require(digest(docket.read_bytes()) == edition["docket_pdf_sha256"], "Docket pin differs")

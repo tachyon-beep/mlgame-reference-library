@@ -754,6 +754,12 @@ test("difficulty: the live count is four by default, three easier and five harde
     const extra = s.zones.queue.shift(); s.zones.board.push(extra); s.pieces[extra].zone = "board"; s.pieces[extra].counters.creation = 99;
     assert.equal(planAftermath(s, data).excess, 1);
   }
+  // A room saved before the choice existed has no liveCount: it played five.
+  const old = newState("do"); setupGame(old, data); delete old.meta.options.liveCount;
+  old.meta.phase = "Aftermath"; old.night = { declined: true, ended: true };
+  for (const p of board(old)) p.counters.dial = 0;
+  { const x = old.zones.queue.shift(); old.zones.board.push(x); old.pieces[x].zone = "board"; old.pieces[x].counters.creation = 99; }
+  assert.equal(planAftermath(old, data).excess, 0, "five programs are within a legacy room's count");
   // The prelude keeps the chosen live count when it deals the match.
   const p = newState("dp"); setupGame(p, data, { prelude: true, liveCount: 3 });
   assert.equal(p.meta.options.liveCount, 3);

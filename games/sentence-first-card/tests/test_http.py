@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 from webgame import server, store
-from alice.packs import pack
+from alice.packs import pack as pack_path
 
 
 class BufferedConnection:
@@ -177,7 +177,7 @@ class HTTPTable(unittest.TestCase):
                     server.STOCK["cards"][copy]["text"].endswith("Alice chooses one offer.")
                 )
         with ZipFile(
-            pack(expected)
+            pack_path(expected)
         ) as z:
             self.assertEqual(
                 self.request("GET", "/rules.pdf").read(),

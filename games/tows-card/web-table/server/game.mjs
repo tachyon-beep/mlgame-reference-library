@@ -100,7 +100,8 @@ const ZONE_NAMES = {
 // ---------- setup ----------
 // The live count (OB-10, VA-02): four programs in the standard game, three for an easier game, five for a harder one.
 export const LIVE_COUNTS = [3, 4, 5];
-export const liveCount = (s) => s.meta.options?.liveCount || 4;
+// A room saved before the choice existed has no liveCount and played five.
+export const liveCount = (s) => s.meta.options?.liveCount || 5;
 export function setupGame(s, data, options = {}) {
   const keepSeats = s.seats, keepSurveys = {};
   const fresh = newState(s.roomId);

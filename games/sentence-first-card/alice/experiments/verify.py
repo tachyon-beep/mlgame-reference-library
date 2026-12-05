@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(HERE.parent)]
 from alice.build import AIDS, BOOK, SHEETS  # noqa: E402
 from alice.verify import page_links, verify_form, verify_tagging  # noqa: E402
-from alice.packs import pack
+from alice.packs import pack as pack_path
 
 # Bounds enclose only the edition lines, counts, new prose, or altered printed cell.
 # All ink outside these rectangles must match at 144 dpi, including neighbouring cards.
@@ -230,10 +230,10 @@ def verify_wording(book, spec, files):
 
 def verify(candidate=None):
     spec = json.loads((HERE / "stock-edits.json").read_text())
-    control = pack(spec['control'])
+    control = pack_path(spec['control'])
     candidate = (
         candidate
-        or pack(spec['alice'])
+        or pack_path(spec['alice'])
     )
     insist(
         digest(control.read_bytes()) == spec["control_pack_sha256"],

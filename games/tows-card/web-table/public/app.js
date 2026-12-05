@@ -81,7 +81,7 @@
   const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
   // The live count chosen at setup (OB-10, VA-02): four by default, three easier, five harder.
-  const LIVE = () => state?.meta?.options?.liveCount || 4;
+  const LIVE = () => state?.meta?.options?.liveCount || 5; // rooms saved before the choice played five
   const NUM = { 3: "three", 4: "four", 5: "five" };
   const PHASE_GUIDE = {
     Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to the live count ({live}) from the first two programs in the listings and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Called Away and Steer, raises friends to 3 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
@@ -482,7 +482,7 @@
       <h4>Reading a program</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Ratings mark.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
       <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a program when it is Secured, Salvaged, aired or bumped. This records the outcome for the playtest.</li></ul>
       <h4>Playtest log</h4><ul><li>Everything you do is logged with time, cycle and phase. Notes you add are the most useful part. Flag rules questions and confusing moments as they happen.</li><li>When you finish, press End game, record the result, and fill in the two-minute survey.</li></ul>
-      <p class="faint">Card text: the RC1 playtest sources in ml_card_game (the same cards the Comprehensive Rulebook prints). The One Who Stayed theme text is CC BY 4.0, produced with AI assistance.</p></div>`;
+      <p class="faint">Card text: the playtest sources in games/tows-card/playtest (the same cards the Comprehensive Rulebook prints). The One Who Stayed theme text is CC BY 4.0, produced with AI assistance.</p></div>`;
   }
   function moveOptions(p) {
     const zones = ["board", "queue", "standby", "resolved", "home:friends", "home:tools", "home:helpers", "home:holdings"];
@@ -665,11 +665,11 @@
     const can = seated2();
     const f = state.meta.finale || {}, fz = zoneArr("finales"), cyc = state.meta.cycle;
     const finOwed = !!f.due && !f.booked && !f.entered;
-    const finEnters = !!f.booked && !f.entered && (cyc >= 5 || (cyc >= 3 && boardN < 5));
+    const finEnters = !!f.booked && !f.entered && (cyc >= 5 || (cyc >= 3 && boardN < LIVE()));
     const worldOnly = '<span class="faint">The World chooses.</span>';
     const bookStep = finOwed ? step(false, f.due.by === "crew" ? `Book the finale: the crew ended ${f.due.program}, which carried a Familiar mark` : f.due.by === "bump" ? `Book the finale: the World bumped ${f.due.program}` : "Book the finale: it is Dawn 5 and none has entered", me.seat === "world" ? fz.map((pid) => gbtn(`Book ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "bookFinale", pid })).join(" ") : worldOnly) : "";
-    const finStep = finEnters ? step(false, `The booked finale takes ${boardN < 5 ? "the first empty place" : "a sixth place"} before anything from the listings`, me.seat === "world" && d.advanced ? fz.map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid }, "primary")).join(" ") : (me.seat === "world" ? "" : worldOnly)) : "";
-    const refilled = d.advanced && !finOwed && !finEnters && (boardN >= 5 || !q.length);
+    const finStep = finEnters ? step(false, `The booked finale takes ${boardN < LIVE() ? "the first empty place" : "a place over the live count"} before anything from the listings`, me.seat === "world" && d.advanced ? fz.map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid }, "primary")).join(" ") : (me.seat === "world" ? "" : worldOnly)) : "";
+    const refilled = d.advanced && !finOwed && !finEnters && (boardN >= LIVE() || !q.length);
     const refillBtns = finOwed || finEnters ? "" : me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : worldOnly;
     const residue = state.meta.residue ? step(false, "Prelude residue: the World places the faction helper of one opening program at that program.", me.seat === "world" ? zoneArr("board").map((pid) => gbtn(`At ${esc(nameOf(P(pid)))}`, { type: "preludeResidue", pid })).join(" ") : '<span class="faint">The World chooses.</span>') : "";
     return `<ol class="steps">${residue}

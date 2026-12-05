@@ -400,9 +400,19 @@ def parent_pdf(work):
     return path
 
 
-def build(source, manual, sheets):
+def build(source, manual, sheets, ident):
+    """Typeset source, printing ident (name-serial-time) where it says @@BUILD@@."""
     if len({path.resolve() for path in (source, manual, sheets)}) != 3:
         raise ValueError("Choose separate paths for the sources, manual and cards")
+    stamped = source.with_name(".build-" + source.name)
+    stamped.write_text(source.read_text().replace("@@BUILD@@", ident))
+    try:
+        _build(stamped, manual, sheets)
+    finally:
+        stamped.unlink()
+
+
+def _build(source, manual, sheets):
     verify_copy(reference_pages(source), HERE / (PARENT_NAME + ".md"))
     with TemporaryDirectory() as folder:
         work = Path(folder)
@@ -459,7 +469,7 @@ if __name__ == "__main__":
     cards = args.cards or OUT / f"{name}-cards.pdf"
     if not (args.manual or args.cards):
         OUT.mkdir(exist_ok=True)
-    build(args.manuscript, manual, cards)
+    build(args.manuscript, manual, cards, name)
     if not (args.manual or args.cards):
         # One current build: drop the files of earlier builds (git keeps them).
         for old in OUT.glob("sentence-first-card-*.pdf"):

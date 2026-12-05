@@ -18,13 +18,13 @@ from .manuscript_guide import build_guide
 from .manuscript_reference import build_reference, reference_pages
 from .manuscript_sheets import build_sheets
 from .verify import widgets
-from alice.packs import PACKS, pack
+from alice.packs import PACKS, pack as pack_path
 
 RELEASES = PACKS
 MANUSCRIPT = HERE / f"Sentence-First-Manual-{VERSION}.md"
 STOCK = ROOT / "webgame" / "data" / f"stock-{VERSION}.json"
 PARENT = RELEASES / f"Sentence-First-Manual-{PREVIOUS}.pdf"
-PARENT_PACK = pack(PREVIOUS)
+PARENT_PACK = pack_path(PREVIOUS)
 PARENT_PACK_SHA = "500509de7f6918213ebf3ecae5372d45484637a7efbcd9a22ed2854cac426468"
 LARGE_TYPE = "Large-Type-Table-Reference.html"
 
@@ -86,7 +86,7 @@ def build():
         work = Path(temp)
         guide, reference, sheets = [work / f"{section}.pdf" for section in ("guide", "reference", "sheets")]
         manual = work / f"Sentence-First-Manual-{VERSION}.pdf"
-        pack_file = work / pack(VERSION).name
+        pack_file = work / pack_path(VERSION).name
         build_guide(MANUSCRIPT, PARENT, guide)
         build_reference(MANUSCRIPT, PARENT, reference)
         build_sheets(MANUSCRIPT, PARENT, sheets)

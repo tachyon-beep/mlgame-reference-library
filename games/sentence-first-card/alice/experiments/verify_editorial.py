@@ -13,7 +13,7 @@ import pymupdf
 from alice.build import AIDS, BOOK, SHEETS
 from alice.experiments.verify import art, digest, insist, plain, untagged_text
 from webgame.build_stock import cards, read_door
-from alice.packs import PACKS, pack
+from alice.packs import PACKS, pack as pack_path
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASES = PACKS
@@ -34,7 +34,7 @@ SHEET_EDITS = {
 
 def verify_archive():
     docket = ROOT / "baseline/docket" / f"card-engine-rules-{DOCKET}.pdf"
-    previous = pack(PRIOR)
+    previous = pack_path(PRIOR)
     old_manual = RELEASES / "Sentence-First-Manual-0001.20261130T1111Z.pdf"
     catalogue = ROOT / "webgame/data"
     previous_stock = catalogue / f"stock-{PRIOR}.json"
@@ -48,9 +48,9 @@ def verify_archive():
         insist(
             digest(path.read_bytes()) == pin, f"Previous release changed: {path.name}"
         )
-    pack_path = pack(VERSION)
+    pack_archive = pack_path(VERSION)
     keys = (BOOK, SHEETS, *AIDS, "READ-ME.md", "PLAYTEST-NOTES.md", "MANIFEST.json")
-    with ZipFile(pack_path) as pack:
+    with ZipFile(pack_archive) as pack:
         insist(
             Counter(pack.namelist()) == Counter(keys),
             "Unexpected or missing pack member",
