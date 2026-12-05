@@ -377,3 +377,7 @@ John accepted P1 to P8 of the card-data review as the introduction to Docket 000
 - **Choose a difficulty.** The live count is always the table's choice; the book suggests three for a first match but never requires a count.
 - **Card check.** Every card was checked against the invariants list before the change. None breaks one; the closest cases are listed in ENGINE-CONFORMANCE.md.
 
+
+### Docket 0002.20261205T1900Z: pre-lock Carbon review (5 Dec UTC)
+
+Docket PP-12 drops an unreachable sentence about a face-down Disperse target. Clear Out already states the correct public targets, so TOWS has no rules or card-data change. The document set moves to the new engine pin; lore remains 0002.20261205T0126Z. The [review](../../docs/reviews/docket-0002-20261205T0830Z-carbon-verdict.md) independently checks a guaranteed three-cue Secure of O2 and evaluates its lore and teaching purpose. The prologue is unchanged; 0002 remains open.

@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0830Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T1900Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top. Section 0 opens with the four layers every printed word falls into: invariants, fixed values, card data and presentation (LY-01).
 
@@ -234,7 +234,7 @@ Solver actions:
 
 **PP-11 Rest.** Pay 1 Supply and restore 1 effort to one member, up to 3.
 
-**PP-12 Disperse (`DISPERSE`).** Pay 3 Supplies and 1 effort from any member. Remove one Setter specialist, helper or attachment anywhere, including the reserve. A face-down figure is revealed as it goes. Removing an attachment leaves its host. This is not a challenge.
+**PP-12 Disperse (`DISPERSE`).** Pay 3 Supplies and 1 effort from any member. Remove one Setter specialist, helper or attachment anywhere, including the reserve. Removing an attachment leaves its host. This is not a challenge.
 
 Setter actions:
 
