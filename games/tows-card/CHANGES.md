@@ -366,6 +366,7 @@ A mechanical review checked the Rulebook against Docket 0002 rule by rule (every
 - **Rulings from an ordinary deal.** The calls are arranged positions, not one continuous record. *Which pieces return after a Secure?* moves from P30, now a finale with one route per stage, to P29 The Sponsors Pull Out at III. *Can a tired friend take the last cue?* puts S02's intervention before the crew's C16 Reply (attempt step order); the result is unchanged.
 - **Sample opening.** The table plan is named as a harder game with five live programs.
 - **What reaches the desk.** Nadia and Devon start at 2 effort, as the example needs.
+- **Night ledger.** The print kit's ledger asks the table to circle its live count (3, 4 or 5), so a record of a match names its mode.
 - **Setup and cards.** There is no mulligan; each draw deck holds exactly 40 cards with at most two copies of any card. The list of rules no card can change names the steps of an anchor attempt as well as a Take.
 
 ### Docket 0002.20261205T0415Z: the four layers (5 Dec)

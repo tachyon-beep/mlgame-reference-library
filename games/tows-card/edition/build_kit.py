@@ -411,7 +411,8 @@ def cut_pdf(body, path, paper, work):
 
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
-\textbf{Edition @@ID@@}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
+\textbf{Edition @@ID@@}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\smallskip
+\textbf{Live programs} (circle the table's choice, made before the prelude):\quad 3\quad 4\quad 5\par\bigskip
 \small Mark points on the score track as they happen and check for 10 at the end of each Sign-Off. A program with a Ratings mark carries a Ratings flag: a paid Ratings scores 1 for the World and flips the flag, and an airing scores its printed award, less 1 if the flag is flipped. There is no cap.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
