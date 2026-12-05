@@ -12,6 +12,21 @@ This record reconciles the supplied *Sentence First* two-player playtest edition
 
 **Docket 0002.20261205T0204Z.** The manuscript follows the 0002 engine changes ([FLOW-BACK F](../../../engines/card/rules/FLOW-BACK.md)). Prize-Giving pays every Sentence and Notice in full (F1). Each Door that lists Notice carries one Notice marker, the engine's hold flag, in place of point tokens: a Notice pays 1 and turns it face down, and a Sentence pays the printed award less 1 if it is face down (F2). An invented rule adds nothing to a clean award (F3). A revealed Notion stays known when it moves to a new Door (F4; the manuscript already said so). Three live Doors is described as a teaching game (F5). No card text changes. At the web table, tables made at the HEARTS edition (Alice stock 0001.20261202T1153Z, the stock this manuscript uses) after this change record `docket_rules` 0002 and play these rules; earlier tables, the study editions and the control table keep the 0001 rules their own manuals print.
 
+**Docket 0002.20261205T0415Z.** Docket now opens with four layers (LY-01): invariants no card may break (LY-02), fixed values a card may bend for itself only (LY-03, LY-05; every number in Docket Appendix B), card data (GD-03) and presentation (LY-07). The manuscript says the same in Sentence First's words under *When a card and the rules disagree* (printed p. 16), and *How many Doors?* says the number is always the table's choice (LY-08). Every card in Alice stock 0001.20261202T1153Z was checked against the invariants list before the change: the 56 deck card designs (80 copies), the 27 ordinary Doors, three Trials and three openers with their rows, panels, arrivals and rewards, and the 52 public profiles. No card breaks an invariant, so no card data changes. Every route has one to three requirements at levels 1 to 3. The cards that came closest:
+
+| Card | Invariant it touches | Result |
+|---|---|---|
+| “Take Some More Tea” | No forced advance (MV-04) | Alice chooses the offer before her Retort, including the advance. Passes |
+| Rule Forty-Two | Step order (CH-02) | Alice chooses before her Retort between Insist Tall 2 and Turned Away (a Prevent). Passes |
+| Overruled! | Step order (CH-02) | It ends the Try after payment, as a Negate does. No step is reordered or repeated. Passes |
+| “Nothing but a Pack of Cards!”, “Off With Her Head!”, Overruled! | No counting of tags (PR-14) | Each reads only whether its own Door's heart is active. Passes |
+| Pass the Pepper, The Dormouse, Two, Five and Seven | Three clauses, levels 1 to 3 (RQ-02, RQ-03) | Replace or exchange within the limits. Passes |
+| The Queen of Hearts, Time Himself (Shouting 2) | Levels 1 to 3 | Printed with "maximum level 3". Passes |
+| “Consider, My Dear”, The Cook | Fixed values only | Temper and Comfits, not invariants. Passes |
+| Opener head starts | Fixed values only | Prologue data (PL-01). Passes |
+
+Game data bounds (GD-03): six Alices, three openers, three Trials, two decks of exactly 40 cards each, copy limit 2 (no card has more than two copies). Sentence First defines no rule-giving keyword of its own (LY-06): Once Only, Favour, Toll, Insist, Ignored, Shush and the rest are Docket keywords under Sentence First names. *Verse* is a word other cards name (a Pet Peeve, a Retort), so it gives no rule by itself (PK-10, LY-07).
+
 ## Rule correspondence
 
 The ranges below include both endpoints. “D” gives a Docket page and “A” an Alice page. Card prices, requirements, printed limits and triggers come from Alice’s own data under AU-06 and GD-03.

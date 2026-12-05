@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0204Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0204Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, and no bonus for an invented rule). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0204Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0204Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0204Z-cards.pdf).
+Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0415Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0415Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, no bonus for an invented rule, and the four layers: a card’s exception holds only for that card, and a short list of rules no card can change). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0415Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0415Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0415Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0204Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0415Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -405,7 +405,7 @@ The kit has 27 single-sided A4 sheets. Sheets 1–10 hold the two 40-card decks.
 
 Print at actual size and use matching opaque sleeves within each draw deck. Track resources, positions and used pieces with counters or a pencil. Use numbered slips for hidden pieces. Make extra labelled tokens as needed. Number copies of the same Figure so you can tell which one has already acted.
 
-**How many Doors?** Before the opening scene, agree how many Doors stay live at once. The ordinary game uses **four**. Three is a teaching game for new players, easier for Alice; for a harder one, use **five**. Wherever these rules say *the number of live Doors*, they mean the number you chose. Nothing else changes.
+**How many Doors?** Before the opening scene, agree how many Doors stay live at once. The ordinary game uses **four**. Three is a teaching game for new players, easier for Alice; for a harder one, use **five**. Wherever these rules say *the number of live Doors*, they mean the number you chose. Nothing else changes. The number is always the table’s choice; no rule in this book requires one.
 
 1. **Build the Hall.** Lay the three Trials face up beside the board. Shuffle the ordinary Little Doors and deal the number of live Doors face up from left to right. These are the **live Doors**. The leftmost is the oldest. Mark their starting rows I, II, III, I and II in that order, stopping when the row is full: I, II, III and I for four. Shuffle the remaining Little Doors with the 9 ordinary Grand Doors. Lay 13 face up in order as the **Hall**, the Doors waiting to enter play. Set the rest aside unseen.
 
@@ -747,7 +747,13 @@ A Door moves only during Morning, through Put the Clock Back, in a tantrum or wh
 
 ## Page 16
 
-If a piece gets the same keyword from several sources, the keyword counts once. A card’s printed exception applies to that card at its stated price and time. Its title, illustration or route caption gives no further permission.
+If a piece gets the same keyword from several sources, the keyword counts once.
+
+##### When a card and the rules disagree
+
+A card does exactly what it says, at the time and price it states. Where a card contradicts a rule, the card wins, but only while its own text is being carried out and only against the rule it contradicts. It changes no other card and nothing that happens later. A Door’s panel works the same way while that row is current.
+
+Some rules no card can change: two players, either of whom may give up the game; who owns and who uses each piece; what is public and what is secret, and that a name once shown stays known; six capabilities, levels 1 to 3 and at most three requirements on a route; nothing counts ♥ Doors or pieces; Wonderland never moves a Door forward unless Alice chooses it; the order of the steps of a Try and of Prize-Giving; points are never spent or lost, and the winner is checked only at Prize-Giving, at 10 points or after Chapter 10 (a card may still score its own points); and what protects a Trial. A card printed against one of these is a misprint. Play it without that part, and the card list is corrected in the game’s next version. Titles, pictures, stories and route captions never add a rule. Keywords such as Once Only and Favour are shorthand for rules text and add nothing beyond it.
 
 ##### Where the inhabitants come from
 
@@ -1000,7 +1006,7 @@ Unless a card says to choose later, name its targets and capabilities when you p
 
 Leave the revealed Personage at Temper 3 in its space. End its pending Objection, if it has one. If you haven’t yet checked this attempt, lift the restrictions, modifiers and Ignored effects this Personage was still imposing, even if they had already taken effect. Keep payments, events, completed stages, points and any Comfits already gained or lost.
 
-Meeting a Personage’s soft spot lifts its obstruction without moving the Door. If its Peeve already caused a tantrum during this attempt, the Door's retreat waits until the attempt ends. Finish against the same soft spot. The Door moves back only once.
+Meeting a Personage’s soft spot lifts its obstruction without moving the Door. If its Peeve already caused a tantrum during this attempt, the Door’s retreat waits until the attempt ends. Finish against the same soft spot. The Door moves back only once.
 
 A Figure works differently. Once its modifier has applied, moving or removing that Figure leaves the modifier in force for the rest of that attempt. Meeting the Figure’s soft spot removes the Figure and discards its trimmings. The Door stays on its row.
 
@@ -2651,7 +2657,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 ## Page 66
 
-MANUSCRIPT 0002.20261205T0204Z / USE WITH THE PRIZE-GIVING LEDGER
+MANUSCRIPT 0002.20261205T0415Z / USE WITH THE PRIZE-GIVING LEDGER
 
 ##### Your table record
 
@@ -2708,7 +2714,7 @@ Is there a Door, a role or a moment either of you would like to play again?
 
 ## Page 67
 
-SENTENCE FIRST / MANUSCRIPT 0002.20261205T0204Z · ALICE 0001.20261202T1153Z
+SENTENCE FIRST / MANUSCRIPT 0002.20261205T0415Z · ALICE 0001.20261202T1153Z
 
 ##### Credits and edition
 
