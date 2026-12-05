@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import engine, referees
-from .catalog import CONTENT_HASH, EDITIONS
+from .catalog import CONTENT_HASH, EDITION, EDITIONS, HEARTS
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 SESSION_TTL = 30 * 86400
@@ -246,7 +246,10 @@ def create(db, uid, seat, consent, open_placement=False, live_doors=None):
                 stamp,
                 int(open_placement),
                 live_doors,
-                "0001" if legacy else "0002",
+                # Docket 0002.20261205T0204Z rules (FLOW-BACK F1, F3) only at the current
+                # HEARTS table, whose manuscript prints them; study editions keep the
+                # 0001 rules their own manuals print.
+                "0002" if EDITION == HEARTS else "0001",
             ),
         )
         db.execute("INSERT INTO seats VALUES(?,?,?,?)", (mid, seat, uid, stamp))

@@ -265,7 +265,7 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
 3. **Departures and awards.**
    - A Secured target: record its Secure award, and the Solver gains its Secure reward (section 8). It departs (DR-01) with the Secure cleanup.
    - A Salvaged target records nothing and departs. Its conceded points were recorded at the time.
-   - Each concluding problem is due its conclusion award, less 1 if its hold flag is flipped (PR-08): set it aside with it for step 5, which pays it. It departs.
+   - Each concluding problem is due its conclusion award, less 1 if its hold flag is flipped (PR-08): note the amount for step 5, which pays it. It departs.
    - After all these departures, the Setter gains any concluding problems' Setter rewards, in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
 4. **Hold.** For each remaining live problem at or past its hold mark whose hold flag is unflipped, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
 5. **Pay income.** Pay every listed conclusion and hold to the Setter in full, and flip the hold flag of each problem paid for a hold. Income has no cap.

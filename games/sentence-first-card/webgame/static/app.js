@@ -1152,7 +1152,8 @@ function renderNotebook() {
     page.append(fields([["Room",g.id],["Your seat",seatName(g.seat)],["Other player",g.opponent || "Waiting"],["Revision",g.revision],
       ["Referee",g.engine],
       ["Placement",g.open_placement ? "Open · Personages enter face up" : "Standard"],
-      ["Live Doors",{3:"Three · easier for Alice",4:"Four · the ordinary game",5:"Five · harder for Alice"}[g.live_doors] || g.live_doors],
+      ["Live Doors",{3:"Three · the teaching game, easier for Alice",4:"Four · the ordinary game",5:"Five · harder for Alice"}[g.live_doors] || g.live_doors],
+      ["Docket rules",g.docket_rules==="0002" ? "0002 · Sentences and Notices paid in full, no bonus for an invented rule" : "0001 · the four-point limit and the invented-rule bonus, as this edition prints"],
       ...Object.entries(g.editions || {})]));
     if (g.status!=="waiting") page.append(element("h3","Match exports"));
     const links=element("div",null,"button-row");

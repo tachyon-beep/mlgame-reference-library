@@ -82,7 +82,7 @@ At Dusk Supplies are **4 / 3**. No trim. Crew takes Heather, Devon and Sam to P0
 | 2 | Undertaking A. S02 raises Memory 2 to 3 (1 Supply, one response). Devon pushes for Memory 3, taking Fatigue, and Sam assists for Voice 2. Clear. |
 | 3 | Securing B. Prepaid W31 names Voice. Crew chooses to give Channel 1 Supply at resolution. Sam Voice 2 and Devon Memory 2 clear it. Secure for 2. |
 
-One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 air and go to the resolved pile. P18 yields 1 after deducting its paid Ratings. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Ratings. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Ratings mark. Two program-income points are within the cap. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon has Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
+One unused response expires. On P07's departure, its H01 is destroyed and S02 goes to standby. P18 and P13 air and go to the resolved pile. P18 yields 1 after deducting its paid Ratings. Its X00, S03 and permanent H01 go to standby. P13 yields 0 after deducting its paid Ratings. Its temporary H04 and F5 helper disappear, and W05 and S05 go to standby. P04 pays its Ratings mark. Both program-income points are paid. Score **3–5**. Effort **1, 0, 1, 0, 2, 2**. Devon has Fatigue. Supplies **2 / 3**. Crew holds C27 C15 C25 C12 C06, Channel W02 W29 W06 W25. New discards C07 and W31.
 
 ## Cycle 4
 

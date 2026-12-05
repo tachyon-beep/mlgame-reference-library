@@ -195,7 +195,7 @@ Suppose **The Fish-Footman’s Letter (D09)** is Sentenced. Wonderland scores it
 
 The Footman comes later. During Wandering, Wonderland can spend one Turn and 1 Comfit to **Call On** the Kitchen once it’s at a Door with a free support space. See p. 43.
 
-#### Who gets the last point?
+#### What does Wonderland collect?
 
 Check the Doors still on the table. If a Door has reached or passed its Notice row and its Notice marker is still face up, add it to the list of Notices due. Then follow any Door text for this step.
 
@@ -664,7 +664,7 @@ Follow the steps in order, stopping at step 7 if the game ends. Do this every Ch
 
 8. Continue. If play continues, advance the Chapter and begin Morning.
 
-**Count a crowded Prize-Giving.** Wonderland has 6 points and Alice has 8. Alice finishes Painting the Roses Red cleanly. At step 3 she scores 2 for the Door, taking her to 10; the rule Wonderland invented there adds nothing. Two other Doors are Sentenced, each with a Sentence award of 2, and neither has paid its Notice. One Door still on the table is due to pay its Notice. At step 5 Wonderland takes all five points, 4 for the Sentences and 1 for the Notice, and reaches 11. At step 7 Wonderland wins 11–10.
+**Count a crowded Prize-Giving.** Wonderland has 6 points and Alice has 8. Alice finishes Painting the Roses Red cleanly. At step 3 she scores 2 for the Door, taking her to 10; the rule Wonderland invented there adds nothing. Two other Doors are Sentenced, and each will pay 2. One Door still on the table is due to pay its Notice. At step 5 Wonderland takes all five points, 4 for the Sentences and 1 for the Notice, and reaches 11. At step 7 Wonderland wins 11–10.
 
 What if one of the Sentenced Doors had already paid its Notice? Its Sentence pays one less, so Wonderland reaches 10 and the players draw 10–10.
 

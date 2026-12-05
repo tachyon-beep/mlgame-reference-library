@@ -29,6 +29,15 @@ def income(s, offered):
     return s["scores"]["wonderland"] - before
 
 
+def notices(s):
+    from webgame.lifecycle import DOORS, ROWS
+    return sum(
+        1
+        for d in s["board"]
+        if DOORS[d]["notice_row"] and s["doors"][d]["notice"] and s["doors"][d]["row"] >= ROWS.index(DOORS[d]["notice_row"])
+    )
+
+
 class Docket0002Test(unittest.TestCase):
     def test_rules_key_only_when_chosen(self):
         self.assertNotIn("rules", lifecycle.new_game(7))
@@ -38,7 +47,7 @@ class Docket0002Test(unittest.TestCase):
 
     def test_income_is_uncapped_under_0002(self):
         self.assertEqual(income(main_deal(), [3, 3]), 4)
-        self.assertGreaterEqual(income(main_deal(rules="0002"), [3, 3]), 6)
+        self.assertEqual(income(main_deal(rules="0002"), [3, 3]), 6 + notices(main_deal(rules="0002")))
 
     def test_new_candidate_tables_record_0002(self):
         with tempfile.TemporaryDirectory() as tmp:

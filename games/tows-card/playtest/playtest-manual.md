@@ -32,7 +32,7 @@ One Night at a time has been checked by computer: which parties can finish which
 | 1. First Night | Two people new to the game | The guided late-game position in Learn to Play, once from each seat | Whether the books teach a Night without help |
 | 2. First match | The same pair | *Before the Schedule*, then a full match | Setup, pace, length and the scored ending |
 | 3. Return match | The same pair, seats swapped | A full match | Balance between the seats, and what changes once you know the game |
-| 4. Another difficulty | Any pair with a full match behind them | A full match on the harder setting, or the easier one for a pair that found the standard game too much | Whether the difficulty setting changes the match the way its name promises |
+| 4. Another difficulty | Any pair with a full match behind them | A full match on the harder setting, or the three-program teaching game for a pair that found the standard game too much | Whether the difficulty setting changes the match the way its name promises |
 
 One pair playing sessions 1 to 3 is the most valuable thing a pair can give. A single match is still useful.
 

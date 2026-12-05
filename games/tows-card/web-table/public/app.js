@@ -559,7 +559,7 @@
       <fieldset id="depart-box"><legend>Depart this program</legend>
         ${(() => { const oc = guessOutcome(p), pts = suggestPoints(p, oc); return `<label class="soft" style="font-size:12px">Outcome <select id="dep-outcome" data-pid="${p.pid}">${[["Secured", "Secured (crew)"], ["Salvaged", "Salvaged"], ["Concluded", "Aired (World)"], ["Bumped", "Bumped (excess)"], ["Other", "Other"]].map(([v, l]) => `<option value="${v}" ${v === oc ? "selected" : ""}>${l}</option>`).join("")}</select></label>
         <div class="ctl"><label class="soft" style="font-size:12px">Crew points <input id="dep-crew" type="number" min="0" max="10" value="${pts.crew}" style="width:60px"></label><label class="soft" style="font-size:12px">World points <input id="dep-world" type="number" min="0" max="10" value="${pts.world}" style="width:60px"></label></div>`; })()}
-        <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points as printed (seals add nothing); World points minus 1 if its Ratings was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Sign-Off cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
+        <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points as printed (seals add nothing); World points minus 1 if its Ratings was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand. Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
         <button class="small primary" data-act="depart" data-pid="${p.pid}">Depart</button></fieldset>`;
     return h;
   }

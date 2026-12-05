@@ -66,7 +66,7 @@ A typeset edition is a PDF of the rules text at one version, built by [typeset/b
 | 0001.20261204T2000Z | [docket-0001-20261204T2000Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/4282fef8df7eff247ce04174f28097fdccdda21b/engines/card/rules/docket-0001-20261204T2000Z.pdf) | `card-engine-rules.md` at 6bb8810, SHA-256 `a64d176b3c55943a26dc928b863ee8e73a07b63599669329515fd3432beb0185`. The build's word check passed. |
 | 0001.20261204T2320Z | [docket-0001-20261204T2320Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/engines/card/rules/docket-0001-20261204T2320Z.pdf) | `card-engine-rules.md` at b115563, SHA-256 `5e4cab49548eed358282f535263127ae133382c50193eff0b3f3776cf76ed57e`. The build's word check passed. |
 | 0002.20261205T0126Z | [docket-0002-20261205T0126Z.pdf](https://github.com/tachyon-beep/mlgame-reference-library/blob/015a81bc13cf939ddec9dfb6ad262e4e9476d914/engines/card/rules/docket-0002-20261205T0126Z.pdf) | `card-engine-rules.md` at `38345d6`, SHA-256 `56a53a4e99be236ee55aa8e5c81bba97831258bcd00e1987c162a1bba305b48f`. The build's word check passed. |
-| 0002.20261205T0204Z | [docket-0002-20261205T0204Z.pdf](docket-0002-20261205T0204Z.pdf) | `card-engine-rules.md` at `ec01739`, SHA-256 `78115f9ce539a943e529d4993b73638e28f1b40015480c49d024610f08a4d3e9`. The build's word check passed. Current |
+| 0002.20261205T0204Z | [docket-0002-20261205T0204Z.pdf](docket-0002-20261205T0204Z.pdf) | `card-engine-rules.md` at `ec01739`, SHA-256 `60ea463b7fa086fb93dc2de23657133e44dd65838ecdfe2d7b55c932997090e6`. The build's word check passed. Current |
 
 ## Authority order
 

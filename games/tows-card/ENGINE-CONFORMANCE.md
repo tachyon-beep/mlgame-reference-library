@@ -20,7 +20,7 @@
 | `ROLE_SETTER` | Setter | World |
 | `PROBLEM` | problem | program |
 | `QUEUE` | queue | Listings |
-| `LIVE_COUNT` | live count, difficulty modes | live count; standard, easier, harder (rulebook, *Choose a difficulty*) |
+| `LIVE_COUNT` | live count, difficulty modes | live count; standard, teaching (easier), harder (rulebook, *Choose a difficulty*) |
 | `PHASE_REFRESH` | Refresh | Dawn |
 | `PHASE_PREPARATION` | Preparation | Day |
 | `PHASE_COMMITMENT` | Commitment | Dusk |
