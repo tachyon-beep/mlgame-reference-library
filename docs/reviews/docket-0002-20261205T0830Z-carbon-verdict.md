@@ -145,12 +145,19 @@ closed. The separate ML-contract work remains necessary before broader claims.
 
 ## Build validation
 
-The Docket build checks PDF words against the source. The Alice builder checks
-text, print-area fit, unchanged stock wording and agreement of bound and standalone
-card sheets. TOWS uses its document-set release checks. The build results and
-remaining limits are recorded here once the revised set has been rebuilt.
+The Docket PDF matched the manuscript in the builder’s 13,414-word check. The
+101-page Alice manual passed the print-area, text and card-sheet checks. The
+extracted words on all 27 standalone sheets also matched the 0830Z sheets.
+The TOWS web table passed 41 tests and its census check. The Alice suite ran
+110 tests with three skips.
 
-The Alice renderer now serves temporary print assets on a loopback HTTP port
-rather than a file URL, so it works in environments whose browser blocks local
-file navigation. It shuts the temporary server down after rendering. This
-changes build transport only, not document content or game behaviour.
+The Alice renderer serves temporary print assets over loopback HTTP so Chromium
+can render them in workspaces with local file navigation disabled. The TOWS print
+layout gives the Years Later paragraphs a wider measure to preserve their page
+count with the available Chromium renderer.
+
+Both TOWS A4 editions passed the 103-page release check with matching text,
+345 internal links and 26 current plates each. Both kit manifests and all nine
+published artifact checksums verified. The Letter edition carries an existing
+contents-page reference to “Night and sign-off” printed as `??` in both 0830Z
+and 1900Z. This affects navigation in that edition.
