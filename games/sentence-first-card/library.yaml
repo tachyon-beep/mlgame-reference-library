@@ -7,7 +7,8 @@ setting: sentence-first
 # (default branch codex/playtest-readiness at 607de1c). Authoritative edition:
 # Alice 0001, player's manuscript 0001.20261204T1545Z (1739Z without the AI
 # plates) on Docket 0001.20261128T1215Z (engines/card/rules/). The working
-# manuscript alice/manual/manual.md now carries Docket 0001.20261204T2320Z. The repository's own README.md
+# manuscript alice/manual/manual.md is serial 0002 (open), version
+# 0002.20261205T0126Z, on Docket 0002.20261205T0126Z (no lore serial: own setting). The repository's own README.md
 # and alice/CHANGES.md describe the editions, tools and studies.
 licence: "Public-domain sources; the project's own additions CC-BY-4.0"
 ml_clean: true

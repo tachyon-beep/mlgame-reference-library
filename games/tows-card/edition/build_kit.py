@@ -26,7 +26,7 @@ CUT = refs.BREAK
 # Every file and every book is identified as <name>-<serial>-<UTC time>[-<part>] (John,
 # 4 December 2026): the product serial plus the build time stand in for a version. Set
 # TOWS_STAMP to rebuild under a fixed time.
-from edition_id import SERIAL, STAMP, ID, ISSUED
+from edition_id import SERIAL, STAMP, ID, ISSUED, DOCKET_VERSION, LORE_VERSION
 REVISION = ID  # printed inside the books
 # Public names of the document set. The Rulebook and the Card Game Setting Guide lead; the rest derive from them.
 RULEBOOK = f"{ID}-rulebook"
@@ -332,7 +332,7 @@ def credits():
 
 The Bellweather illustration studies and program endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated edition {ID} • {ISSUED}. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated edition {ID} • {ISSUED}. Built on the Docket card engine rules, version {DOCKET_VERSION}, and the Bellweather Basin World Guide, lore version {LORE_VERSION}. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and license links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
 This edition was produced with AI assistance. The cover, Lantern Room, Garnet Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 

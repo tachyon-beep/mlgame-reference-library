@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0001 · version 0001.20261204T2320Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0126Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -14,7 +14,7 @@ The engine is called **Docket**. These rules also call it "the card engine".
 2. **these rules**, at a stated serial;
 3. a **game book**, only for its own pairing of one engine serial and one setting (lore) serial, and only through those two parents.
 
-A game book may repeat these rules in its own words, and is encouraged to. It is never authoritative on its own: where its wording and these rules differ on a mechanic, these rules decide, and the book is corrected at its next revision. The setting bible, at its stated serial, is the parent for setting in the same way. Within its pairing, a game's card data (its problems, decks and profiles) is authoritative for what each card says. Serial 0001 has no formal specification yet, so these rules are its highest authority until one is written (SERIALS.md).
+A game book may repeat these rules in its own words, and is encouraged to. It is never authoritative on its own: where its wording and these rules differ on a mechanic, these rules decide, and the book is corrected at its next revision. The setting bible, at its stated serial, is the parent for setting in the same way. Within its pairing, a game's card data (its problems, decks and profiles) is authoritative for what each card says. Neither serial 0001 nor serial 0002 has a formal specification yet, so these rules are the highest authority until one is written (SERIALS.md).
 
 **AU-02 Language is free, meaning is fixed.** A game may rename any term here. Renaming never changes the rule. Each term has a stable engine reference in `CODE` style; tools and logs use that reference. [Appendix A](#appendix-a-engine-references) lists the references. Each game keeps its own words for them in its conformance record.
 

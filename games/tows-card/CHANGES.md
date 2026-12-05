@@ -343,3 +343,7 @@ An independent review of the change found leftovers. The working copy now follow
 
 - **QA-04.** The Card Game Setting Guide's story-to-rules table said "Call In and Stand Down (World helpers)". Call In brings a station specialist, Stand Down removes a World fixture, and either player Asks for a helper, so the row now reads "Ask (helpers, for either player); Call In (World specialists)".
 - **QA-05.** Already fixed on 4 Dec: P10's ending note reads "On Securing A" (see the errata above).
+
+### Promoted into serial 0002 (5 Dec)
+
+- **Serial 0002, version 0002.20261205T0126Z.** John promoted the working copy into product serial 0002 without closing it. The books are rebuilt as `tows-card-0002-20261205T0126Z-*`. Their parents are Docket 0002.20261205T0126Z (0001.20261204T2320Z promoted with no change to play) and Bellweather Basin lore 0002.20261205T0126Z. The Rulebook credits and the Card Game Setting Guide name both. No rule or card text changes.

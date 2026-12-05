@@ -1,14 +1,14 @@
 # TOWS engine conformance record
 
-*The One Who Stayed card game · product serial 0001 (see [SERIALS.md](SERIALS.md)) · engine serial 0001 · lore serial 0001*
+*The One Who Stayed card game · product serial 0002 (see [SERIALS.md](SERIALS.md)) · Docket engine version 0002.20261205T0126Z · Bellweather Basin lore version 0002.20261205T0126Z*
 
-**Serial.** The TOWS card rules (`playtest/rulebook.md` with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md`) conform to [card engine rules serial 0001](../../engines/card/rules/card-engine-rules.md). Serial 0001 was formalised from these rules and reconciled with them rule for rule; the register is [SERIALS.md](../../engines/card/rules/SERIALS.md).
+**Serial.** The TOWS card rules (`playtest/rulebook.md` with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md`) conform to [card engine rules serial 0002](../../engines/card/rules/card-engine-rules.md), version 0002.20261205T0126Z. Serial 0001 was formalised from these rules and reconciled with them rule for rule, and serial 0002 promotes the 0001 text as revised since; the register is [SERIALS.md](../../engines/card/rules/SERIALS.md).
 
-**Authority.** Duplication is permitted, but authority is never in doubt. This game book is never authoritative on its own, only through its two parents: the engine rules at serial 0001 for mechanics (below the formal specification of 0001, which does not exist yet), and the [setting bible](../../settings/bellweather-basin/setting-bible.md) at lore serial 0001 for setting. Within this pairing, the game's card data is authoritative for what each card says. Where the Rulebook's wording and serial 0001 differ on a mechanic, serial 0001 decides and the Rulebook is corrected at its next revision.
+**Authority.** Duplication is permitted, but authority is never in doubt. This game book is never authoritative on its own, only through its two parents: the engine rules at version 0002.20261205T0126Z for mechanics (below the formal specification of serial 0002, which does not exist yet), and the [setting bible](../../settings/bellweather-basin/setting-bible.md) at lore version 0002.20261205T0126Z for setting. Within this pairing, the game's card data is authoritative for what each card says. Where the Rulebook's wording and the engine rules differ on a mechanic, the engine rules decide and the Rulebook is corrected at its next revision.
 
-**Parents.** Engine: card engine rules serial 0001, reconciled against version 0001.20261128T1103Z. Later 0001 versions up to 0001.20261204T1950Z are wording only; 0001.20261204T2000Z changes mechanics (see Working copy below). Setting: Bellweather Basin setting bible lore serial 0001, version 0001.20261128T1120Z ([register](../../settings/bellweather-basin/SERIALS.md)).
+**Parents.** Engine: Docket card engine rules serial 0002, version 0002.20261205T0126Z. Setting: Bellweather Basin lore serial 0002, version 0002.20261205T0126Z ([register](../../settings/bellweather-basin/SERIALS.md)). Product serial 0001 was built on engine version 0001.20261128T1215Z (reconciled against 0001.20261128T1103Z) and lore version 0001.20261128T1120Z.
 
-**Working copy.** The files in this folder follow engine version 0001.20261204T2320Z: the live count and difficulty modes, and a break's retreat waiting until the attempt closes ([FLOW-BACK E](../../engines/card/rules/FLOW-BACK.md)). Product 0001 itself stays on 0001.20261128T1215Z. TOWS calls the live count by the same name.
+**Working copy.** The files in this folder are product serial 0002 at version 0002.20261205T0126Z, built as `tows-card-0002-20261205T0126Z`. They include the live count and difficulty modes, and a break's retreat waiting until the attempt closes ([FLOW-BACK E](../../engines/card/rules/FLOW-BACK.md)). TOWS calls the live count by the same name.
 
 **Points the Rulebook should state at its next revision.** Serial 0001 spells out some things the Rulebook leaves implicit; they are listed in [FLOW-BACK.md](../../engines/card/rules/FLOW-BACK.md) sections B and C (for example C9 to C11). None changes a printed result.
 
@@ -68,7 +68,7 @@
 
 TOWS also uses unchanged every word the engine lists as shared (Approach, Secure, Seal, Steer, Supplies, Drive, Strain and the rest; see the engine rules, Appendix A).
 
-## TOWS data under serial 0001
+## TOWS data under serial 0002
 
 | Game data (section 16, GD-03) | TOWS |
 |---|---|

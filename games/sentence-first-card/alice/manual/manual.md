@@ -1,12 +1,12 @@
 # Sentence First
 
-Player’s manuscript, the 0001.20261204T1545Z edition with the rules of Docket **0001.20261204T2320Z** folded in: four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0001-20261205T0003Z**. [Print the manual](../../print-and-play/sentence-first-card-0001-20261205T0003Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0001-20261205T0003Z-cards.pdf).
+Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0126Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0126Z** (four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0126Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0126Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0126Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
 ## Leaf i
 
-ALICE 0001 · TWO-PLAYER PLAYTEST MANUAL
+ALICE 0002 · TWO-PLAYER PLAYTEST MANUAL
 
 ### Sentence First
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0001.20261204T2320Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0126Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -244,7 +244,7 @@ We ruled _____________________________________________________________
 
 ## Page 1
 
-ALICE 0001 · TWO-PLAYER PLAYTEST EDITION
+ALICE 0002 · TWO-PLAYER PLAYTEST EDITION
 
 ### Sentence First
 
@@ -2651,7 +2651,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 ## Page 66
 
-MANUSCRIPT 0001.20261204T1545Z / USE WITH THE PRIZE-GIVING LEDGER
+MANUSCRIPT 0002.20261205T0126Z / USE WITH THE PRIZE-GIVING LEDGER
 
 ##### Your table record
 
@@ -2708,7 +2708,7 @@ Is there a Door, a role or a moment either of you would like to play again?
 
 ## Page 67
 
-SENTENCE FIRST / MANUSCRIPT 0001.20261204T1545Z · ALICE 0001.20261202T1153Z
+SENTENCE FIRST / MANUSCRIPT 0002.20261205T0126Z · ALICE 0001.20261202T1153Z
 
 ##### Credits and edition
 

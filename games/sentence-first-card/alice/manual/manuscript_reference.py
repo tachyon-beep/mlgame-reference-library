@@ -86,7 +86,7 @@ def assets(work, parent):
     return css, illustrations
 
 
-def flow(n, text, illustration):
+def flow(n, text, illustration, imprint="Sentence First / Alice 0001"):
     backs = BACK.findall(text)
     text = BACK.sub("", text)
     # The editable source follows physical extraction order. Put the Tight rule
@@ -126,7 +126,7 @@ def flow(n, text, illustration):
         body = "<h3>Your table record</h3>"
     nav = "".join(f'<a href="https://manual.invalid/ref/{dest}">{label}</a>' for label, dest in backs)
     return (f'<section class="folio p{n}" data-page="{n}"><main>{eyebrow}{body}</main>'
-            f'<footer><span>Sentence First / Alice 0001</span>{nav}<span>{n}</span></footer></section>')
+            f'<footer><span>{imprint}</span>{nav}<span>{n}</span></footer></section>')
 
 
 def build_reference(manuscript: Path, parent: Path, output: Path):

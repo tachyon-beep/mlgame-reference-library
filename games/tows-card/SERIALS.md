@@ -7,12 +7,13 @@ A product is one game: one engine serial paired with one lore serial, and the ga
 | Product serial | Cut | Engine parent | Lore parent | Game book |
 |---|---|---|---|---|
 | **0001** | 28 November 2026 (John) | [Card engine rules](../../engines/card/rules/card-engine-rules.md) serial 0001, version 0001.20261128T1215Z (`card-engine-rules.md` SHA-256 `184a0bb114a7eb400cbb17483f31733d82cdfc4324679e0574579717645109b9`) | [Bellweather Basin setting bible](../../settings/bellweather-basin/setting-bible.md) lore serial 0001, version 0001.20261128T1120Z (`setting-bible.md` SHA-256 `bb82059934fe409c9c6232bb65b4cc60ac1d74101ec8fa7320684b82f6b522ef`) | TOWS RC2 card rules on `rc2` at 5dd1447 (`playtest/rulebook.md` SHA-256 `3bd8665ae6ed39851dabe17f780f2206dc84825c7cf26d662b8009eadd78d6b1`), as printed in edition 0001.20261128T1434Z with its inherited engine clarifications, with `rulings.md`, `lookup.md`, `directory.md`, `decks.md`, `prelude.md` and `programmes.md` |
+| **0002** | 5 December 2026 (John: promoted, not closed) | [Docket card engine rules](../../engines/card/rules/card-engine-rules.md) serial 0002, version 0002.20261205T0126Z | [Bellweather Basin World Guide](../../settings/bellweather-basin/setting-bible.md) lore serial 0002, version 0002.20261205T0126Z | The working copy in this folder at version 0002.20261205T0126Z, built as `tows-card-0002-20261205T0126Z` ([print-and-play/](print-and-play/)) |
 
 Product 0001 is the first complete product in the Machine Learning - Game Reference Library: a game whose engine and setting are both released serials. How the TOWS terms map to the engine is in [ENGINE-CONFORMANCE.md](ENGINE-CONFORMANCE.md).
 
 ## Naming
 
-Built files are named `tows-card-<serial>-<UTC time>-<part>` (John, 4 December 2026). The time stands in for a version: `tows-card-0001-20261128T1434Z` is product 0001 as issued, and the files in [print-and-play/](print-and-play/) carry the time of their build. Builds made after a cut keep that serial until John cuts the next one, so the current `tows-card-0001-20261205T0119Z` files are serial 0001 by name even though they are written against lore serial 0002.
+Built files are named `tows-card-<serial>-<UTC time>-<part>` (John, 4 December 2026). The time stands in for a version: `tows-card-0001-20261128T1434Z` is product 0001 as issued, and the files in [print-and-play/](print-and-play/) carry the time of their build. Builds made after a cut keep that serial until John cuts the next one, and the current files are `tows-card-0002-20261205T0126Z`. Serial 0002 stays open: later changes are new 0002 versions.
 
 ## Versions and errata
 
@@ -28,6 +29,7 @@ Testing and formal verification will find wording mistakes where the game book a
 | 0001.20261128T1215Z | Engine pin moved to 0001.20261128T1215Z (engine named Docket; Stand Down works in the reserve). The book's Stand Down wording is with the RC2 lane |
 | 0001.20261204T0907Z | Game book pin briefly moved to `rc2` 146cc49. Withdrawn at 0001.20261204T1225Z, below |
 | 0001.20261204T1225Z | Game book pin restored to `rc2` 5dd1447, the text John's edition 0001.20261128T1434Z was built from. That edition carries the engine wording itself (its "Inherited engine clarifications" page), so it already matches engine 0001.20261128T1215Z, including the prelude as core. The `rc2` book is the working copy: from e01212f it is written against lore serial 0002, so it belongs to a later product edition or serial, not this one |
+| 0002.20261205T0126Z | Product serial 0002 opened by John, promoting the working copy: engine pin Docket 0002.20261205T0126Z, lore pin 0002.20261205T0126Z. The book adds the TOWS monograph errata QA-04 and QA-05 and prints both parent versions in its credits |
 
 ## Editions
 

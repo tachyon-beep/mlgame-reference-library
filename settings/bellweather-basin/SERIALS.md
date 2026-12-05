@@ -6,7 +6,7 @@ A game book names the lore version and the engine version it was built from, and
 
 ## Naming
 
-Built files are named `bellweather-basin-<serial>-<UTC time>-<part>` (John, 4 December 2026); the time stands in for a version. The current World Guide is `bellweather-basin-0002-20261130T1456Z-world-guide.pdf`. The manuscript keeps its plain name, `setting-bible.md`.
+Built files are named `bellweather-basin-<serial>-<UTC time>-<part>` (John, 4 December 2026); the time stands in for a version. The current World Guide is `bellweather-basin-0002-20261205T0126Z-world-guide.pdf`, built from version 0002.20261205T0126Z. The manuscript keeps its plain name, `setting-bible.md`.
 
 ## Serials
 
@@ -14,6 +14,15 @@ Built files are named `bellweather-basin-<serial>-<UTC time>-<part>` (John, 4 De
 |---|---|---|
 | 0001 | 28 November 2026, cut by John. It is version 0001.20261128T1154Z: commit d040230 on `rc2`, SHA-256 `e3bd741f4221b4c26c6a44df3c7c20e1a50008ce3d897acf05a287e0936f9225` | The first official Bellweather Basin setting bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
 | 0002 | 1 December 2026 | Revised shared lore, now published as the World Guide and the subordinate Card Game Setting Guide |
+
+## Versions of serial 0002
+
+Serial 0002 stays open (John, 5 December 2026: "we aren't closing 0002, just promoting into it"). Each change is a new 0002 version.
+
+| Version | Change | Built files | Used by |
+|---|---|---|---|
+| 0002.20261130T1456Z | First 0002 printing of the World Guide (manuscript as of `dfe0134`) | [world guide](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | TOWS builds up to tows-card-0001-20261205T0119Z |
+| 0002.20261205T0126Z | Promoted as the current 0002 version (John, 5 December 2026). The manuscript gains this version line; no setting text changes since 0002.20261130T1456Z apart from the restored writer's note of 1 December, which the World Guide does not print | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | The One Who Stayed product serial 0002 (tows-card-0002-20261205T0126Z), on Docket 0002.20261205T0126Z |
 
 ## Changes in serial 0002
 

@@ -1,6 +1,6 @@
 # Bellweather art review · 26 November 2026
 
-Page numbers refer to the [Bellweather art library](../print-and-play/tows-card-0001-20261205T0119Z-art-library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
+Page numbers refer to the [Bellweather art library](../print-and-play/tows-card-0002-20261205T0126Z-art-library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
 
 | Art PDF | Kind of feedback | Finding and editorial decision |
 |---|---|---|

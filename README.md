@@ -10,14 +10,14 @@ Each product has one copy in the library, on `main`: its current files, in its o
 
 | Product | Current copy | Built files | Register |
 |---|---|---|---|
-| **Docket** card engine | [engines/card/rules/card-engine-rules.md](engines/card/rules/card-engine-rules.md) | [docket-0001-20261204T2320Z.pdf](engines/card/rules/docket-0001-20261204T2320Z.pdf) | [SERIALS.md](engines/card/rules/SERIALS.md) |
-| **Bellweather Basin** setting | [settings/bellweather-basin/setting-bible.md](settings/bellweather-basin/setting-bible.md) | [bellweather-basin-0002-20261130T1456Z-world-guide.pdf](settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | [SERIALS.md](settings/bellweather-basin/SERIALS.md) |
-| ***The One Who Stayed*** card game | [games/tows-card/](games/tows-card/README.md) (rules in `playtest/`, book in `edition/`) | [print-and-play/](games/tows-card/print-and-play/README.md): `tows-card-0001-20261205T0119Z-*` | [SERIALS.md](games/tows-card/SERIALS.md) |
-| ***Sentence First*** (Alice) card game | [games/sentence-first-card/](games/sentence-first-card/README.md) | [manual](games/sentence-first-card/print-and-play/sentence-first-card-0001-20261205T0003Z-manual.pdf) and [cards](games/sentence-first-card/print-and-play/sentence-first-card-0001-20261205T0003Z-cards.pdf), 0001.20261204T1545Z | [library.yaml](games/sentence-first-card/library.yaml) |
+| **Docket** card engine | [engines/card/rules/card-engine-rules.md](engines/card/rules/card-engine-rules.md) | [docket-0002-20261205T0126Z.pdf](engines/card/rules/docket-0002-20261205T0126Z.pdf) | [SERIALS.md](engines/card/rules/SERIALS.md) |
+| **Bellweather Basin** setting | [settings/bellweather-basin/setting-bible.md](settings/bellweather-basin/setting-bible.md) | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](settings/bellweather-basin/bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | [SERIALS.md](settings/bellweather-basin/SERIALS.md) |
+| ***The One Who Stayed*** card game | [games/tows-card/](games/tows-card/README.md) (rules in `playtest/`, book in `edition/`) | [print-and-play/](games/tows-card/print-and-play/README.md): `tows-card-0002-20261205T0126Z-*` | [SERIALS.md](games/tows-card/SERIALS.md) |
+| ***Sentence First*** (Alice) card game | [games/sentence-first-card/](games/sentence-first-card/README.md) | [manual](games/sentence-first-card/print-and-play/sentence-first-card-0002-20261205T0126Z-manual.pdf) and [cards](games/sentence-first-card/print-and-play/sentence-first-card-0002-20261205T0126Z-cards.pdf), serial 0002 (open), version 0002.20261205T0126Z on Docket 0002.20261205T0126Z | [library.yaml](games/sentence-first-card/library.yaml) |
 
 ### Naming
 
-Every built file is named **name-serial-time**, with the UTC time standing in for a version (John, 4 December 2026), and a part name where a set has several files: `docket-0001-20261128T1215Z.pdf`, `tows-card-0001-20261205T0119Z-rulebook.pdf`. Editable sources keep plain, stable names (`card-engine-rules.md`, `setting-bible.md`) and carry their serial and time in their header line, so history follows one file. A serial is cut only by John; between cuts, the time alone moves.
+Every built file is named **name-serial-time**, with the UTC time standing in for a version (John, 4 December 2026), and a part name where a set has several files: `docket-0002-20261205T0126Z.pdf`, `tows-card-0002-20261205T0126Z-rulebook.pdf`. Editable sources keep plain, stable names (`card-engine-rules.md`, `setting-bible.md`) and carry their serial and time in their header line, so history follows one file. A serial is cut only by John; between cuts, the time alone moves.
 
 To see an earlier version, use git: `git log --follow -- <path>` lists it and `git show <commit>:<path>` prints it. The registers name the commit of every cut serial.
 
@@ -32,7 +32,7 @@ To see an earlier version, use git: `git log --follow -- <path>` lists it and `g
 | `settings/sentence-first/` | Sentence First (Alice); no separate setting text yet (the game uses Carroll's 1865 text directly) |
 | [games/tows-card/](games/tows-card/README.md) | *The One Who Stayed* on the card engine: rules, book sources, print kits, web table, studies |
 | [games/hromada-1-card/](games/hromada-1-card/engine-mapping.md) | Громада-1 on the card engine, paused (preliminary mapping) |
-| [games/sentence-first-card/](games/sentence-first-card/README.md) | *Sentence First* (Alice 0001) on the card engine: playtest manuals, cards, two-seat web table, studies |
+| [games/sentence-first-card/](games/sentence-first-card/README.md) | *Sentence First* (Alice, serial 0002) on the card engine: playtest manuals, cards, two-seat web table, studies |
 | [games/tows-skirmish/](games/tows-skirmish/main-street-mockup.md) | *Main Street*: Bellweather Basin on the skirmish engine, a design mock-up |
 | [docs/](docs/README.md) | ADRs, the design wiki and lessons learned, outside reviews, templates |
 | `impaired/` | Walled-off, licence-encumbered material: read `impaired/README.md` and [LICENSING.md](LICENSING.md) first |

@@ -4,6 +4,8 @@
 
 In *The One Who Stayed*, one player takes the evening shift with six old friends. The other runs Channel 47. Both want the broadcast to go well. They can disagree about whether to leave the camera on for the last five seconds.
 
+This guide belongs to product serial 0002 of the card game. Its parents are the Bellweather Basin World Guide at lore version 0002.20261205T0126Z, which decides setting facts, and the Docket card engine rules at version 0002.20261205T0126Z, which decide how play works.
+
 This guide follows one night at the table from the people who take the desks to the programs that go out over the air. Read *Bellweather Basin: World Guide* for the shared history of the station and its towns, including what the station could become beyond the span of a game. For setup, legal moves and scoring decisions, use the *Comprehensive Rulebook*.
 
 ## What the setting becomes at the table
