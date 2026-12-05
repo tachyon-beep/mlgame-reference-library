@@ -329,7 +329,7 @@
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
       <p class="soft">This deals the opening board from the rules: as many shuffled minor programs as the live count, at I, II, III, I, II cut to that count, with their arrivals; 13 more in the listings and the rest put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
-      <label>Difficulty (the live count): <select id="livecount"><option value="4" selected>Standard: four live programs</option><option value="3">Easier for the crew: three</option><option value="5">Harder for the crew: five</option></select></label><br>
+      <label>Difficulty (the live count): <select id="livecount"><option value="4" selected>Standard: four live programs</option><option value="3">Teaching game, easier for the crew: three</option><option value="5">Harder for the crew: five</option></select></label><br>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
       <label><input type="checkbox" id="bumpfinale"> Playtest variant: the World bumping a Familiar-marked program also books a finale</label><br>
@@ -533,7 +533,7 @@
   }
   function suggestPoints(p, oc) {
     const d = DATA.programmes[p.ref];
-    if (oc === "Secured") return { crew: d.securePoints + Object.values(p.seals || {}).filter(Boolean).length, world: 0 };
+    if (oc === "Secured") return { crew: d.securePoints, world: 0 };
     if (oc === "Concluded") return { crew: 0, world: Math.max(0, d.worldPoints - (p.counters.holdPaid ? 1 : 0)) };
     return { crew: 0, world: 0 };
   }
@@ -559,7 +559,7 @@
       <fieldset id="depart-box"><legend>Depart this program</legend>
         ${(() => { const oc = guessOutcome(p), pts = suggestPoints(p, oc); return `<label class="soft" style="font-size:12px">Outcome <select id="dep-outcome" data-pid="${p.pid}">${[["Secured", "Secured (crew)"], ["Salvaged", "Salvaged"], ["Concluded", "Aired (World)"], ["Bumped", "Bumped (excess)"], ["Other", "Other"]].map(([v, l]) => `<option value="${v}" ${v === oc ? "selected" : ""}>${l}</option>`).join("")}</select></label>
         <div class="ctl"><label class="soft" style="font-size:12px">Crew points <input id="dep-crew" type="number" min="0" max="10" value="${pts.crew}" style="width:60px"></label><label class="soft" style="font-size:12px">World points <input id="dep-world" type="number" min="0" max="10" value="${pts.world}" style="width:60px"></label></div>`; })()}
-        <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points plus 1 if a seal is on it; World points minus 1 if its Ratings was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Sign-Off cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
+        <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points as printed (seals add nothing); World points minus 1 if its Ratings was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Sign-Off cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
         <button class="small primary" data-act="depart" data-pid="${p.pid}">Depart</button></fieldset>`;
     return h;
   }
@@ -764,10 +764,10 @@
     if (!a) return r.aftermathDone ? '<p class="soft">Sign-Off is done.</p>' : "";
     const line = (t) => `<li>${t}</li>`;
     const items = [];
-    items.push(line(a.secure ? `<b>${esc(a.secure.name)}</b>: ${a.secure.outcome}${a.secure.outcome === "Secured" ? ` · crew ${a.secure.points}${a.secure.seals ? ` (incl. ${a.secure.seals} for seals)` : ""}${a.secure.reward && a.secure.reward !== "none." ? ` · ${esc(a.secure.reward)}` : ""}` : " · no crew points"}` : "No job finished tonight."));
+    items.push(line(a.secure ? `<b>${esc(a.secure.name)}</b>: ${a.secure.outcome}${a.secure.outcome === "Secured" ? ` · crew ${a.secure.points}${a.secure.reward && a.secure.reward !== "none." ? ` · ${esc(a.secure.reward)}` : ""}` : " · no crew points"}` : "No job finished tonight."));
     items.push(line(a.conclusions.length ? `Airing (at final position): ${a.conclusions.map((c) => `${esc(c.name)} ${c.points}`).join(", ")}` : "No program airs."));
     if (a.holds.length) items.push(line(`Ratings due: ${a.holds.map((c) => esc(c.name)).join(", ")}`));
-    items.push(line(`Paid to the World (airings first, then Ratings, cap 4): <b>${a.paid.reduce((t, x) => t + x.paid, 0)}</b>${a.paid.some((x) => x.paid < x.points) ? " (some unpaid at the cap)" : ""}`));
+    items.push(line(`Paid to the World (airings, then Ratings, in full): <b>${a.paid.reduce((t, x) => t + x.paid, 0)}</b>`));
     if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
     items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
     let pick = "";
@@ -1035,7 +1035,7 @@
         return D(act === "contain" ? "Contain" : "Stand Down", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one fixture's Strain by up to 2, even in standby" : "remove one of your fixtures at zero Strain"}.</p>${sel("g-pc", "Fixture", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
       }
       case "recruit": return D("Call In", `<p>Pay 2 Supplies: a listed specialist at a program with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
-      case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. Each seal adds 1 to the crew's Secure award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
+      case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. A seal changes no award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
     }
   }
   function ruleDialog(violations, action) {

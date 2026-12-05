@@ -21,7 +21,7 @@ A **figure** is a friend, fixture, specialist or helper. A **permanent** is a pr
 
 **Assigned** means a World piece is stationed in that program's zone. **Committed** friends are the visiting crew for this Night. They use separate places. Home friends can Look In at Night; they cannot join a Take at the target. A prepared Plan **placed** here can be invoked here in its window. An **unbound** Plan stays prepaid and counts against the preparation limit. Until placed again it offers no local invocation and cannot be newly revealed. A World permanent **on standby** remains in play, face up and inactive; its strain and attachments travel with it. An unseen program **set aside** at setup has no place in this game. When the Transmission Annex is assigned here, this program can ask for its rigging gang. The building stays by the transmitter.
 
-**Record a point** on the score track as soon as the condition occurs. Points are never spent or lost, and victory is checked only at Sign-Off step 7. A program's point tokens show its unpaid airing award and whether its Ratings token is still there. Mark a fixture's fired Drive and a helper's use separately. Only the relevant reset clears each record. A Cycle 10 draw stands even if resources, queues or jobs remain.
+**Record a point** on the score track as soon as the condition occurs. Points are never spent or lost, and victory is checked only at Sign-Off step 7. A program's Ratings flag shows whether its Ratings has paid, and so whether its airing pays its printed award or one less. Mark a fixture's fired Drive and a helper's use separately. Only the relevant reset clears each record. A Cycle 10 draw stands even if resources, queues or jobs remain.
 
 ### What to mark
 
@@ -31,7 +31,7 @@ A **figure** is a friend, fixture, specialist or helper. A **permanent** is a pr
 | Crew economy | Supplies 0–12, four Day actions, available effort per friend, Fatigue and anyone Called Away. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
 | The finale | Which finale is booked and who booked it, face up beside the listings until it enters. The other two are put away. |
-| Local state | Position, place in the row (left is oldest), point tokens and Ratings token, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
+| Local state | Position, place in the row (left is oldest), Ratings flag, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
 | A fixture or holding | Strain 0–3, broken/used/Drive on fixtures; temporary or permanent status on holdings. Keep attachments with hosts. |
 | A Night | Party, carried kit, target, stages cleared, cues spent 0–6, Salvaging status, and recorded points by source. The first counted H20 helper contribution in the whole game has its own World-point marker. |
 

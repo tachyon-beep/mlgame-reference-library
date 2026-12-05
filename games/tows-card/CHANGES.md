@@ -346,4 +346,15 @@ An independent review of the change found leftovers. The working copy now follow
 
 ### Promoted into serial 0002 (5 Dec)
 
-- **Serial 0002, version 0002.20261205T0126Z.** John promoted the working copy into product serial 0002 without closing it. The books are rebuilt as `tows-card-0002-20261205T0126Z-*`. Their parents are Docket 0002.20261205T0126Z (0001.20261204T2320Z promoted with no change to play) and Bellweather Basin lore 0002.20261205T0126Z. The Rulebook credits and the Card Game Setting Guide name both. No rule or card text changes.
+- **Serial 0002, version 0002.20261205T0126Z.** John promoted the working copy into product serial 0002 without closing it. The books were rebuilt as `tows-card-0002-20261205T0126Z-*`. Their parents are Docket 0002.20261205T0126Z (0001.20261204T2320Z promoted with no change to play) and Bellweather Basin lore 0002.20261205T0126Z. The Rulebook credits and the Card Game Setting Guide name both. No rule or card text changes.
+
+### Docket 0002.20261205T0204Z rule changes (5 Dec)
+
+John approved these after the agent test games (FLOW-BACK F). The books are rebuilt as `tows-card-0002-20261205T0204Z-*`, on Docket 0002.20261205T0204Z and lore 0002.20261205T0126Z.
+
+- **No income cap.** Sign-Off pays every airing and Ratings point in full. Big single-Sign-Off swings are now a design constraint on program data.
+- **Ratings flag.** A program with a Ratings mark carries one flag in place of its point tokens. Ratings pays 1 and flips it; an airing pays its printed award, less 1 if flipped.
+- **Seal.** Still free, and no longer adds 1 to a Secure award.
+- **Revealed Plans.** A revealed Plan stays revealed, even when it is placed at another program after a departure.
+- **Teaching game.** Four live programs stays standard; three is described as the teaching game. The How to Play board already uses three.
+- Salvage +1 Supply was tested and is not adopted. No card text changes.

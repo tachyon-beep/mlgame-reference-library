@@ -189,13 +189,14 @@ test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
   assert.equal(fr[0].counters.effort, 1);
 });
 
-test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to Bump past the live count", () => {
+test("Aftermath pays conclusions and Holds in full, with no cap, and asks the World to Bump past the live count", () => {
   const s = fresh();
   s.meta.phase = "Aftermath"; s.night = { declined: true, ended: true };
   for (const p of board(s)) { const d = data.programmes[p.ref]; p.counters.dial = d.positions.length - 1; }
   const plan = planAftermath(s, data);
   const total = plan.conclusions.reduce((t, c) => t + c.points, 0);
-  assert.equal(plan.paid.reduce((t, x) => t + x.paid, 0), Math.min(4, total));
+  assert.ok(total > 4, "the due programs are worth more than the old cap of 4");
+  assert.equal(plan.paid.reduce((t, x) => t + x.paid, 0), total);
   // Five live programmes (one over the standard four) with none due: the World must Bump one.
   const s2 = fresh();
   s2.meta.phase = "Aftermath"; s2.night = { declined: true, ended: true };
@@ -206,6 +207,17 @@ test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to 
   apply(s2, data, "world", { type: "aftermath", sacrifice: [extra] });
   assert.equal(s2.pieces[extra].outcome, "Bumped");
   assert.equal(board(s2).length, 4);
+});
+
+test("a seal adds nothing to a Secure award", () => {
+  const s = fresh();
+  s.meta.phase = "Aftermath";
+  const prog = board(s)[0];
+  prog.seals = { Approach: "A", Securing: "B" }; prog.counters.stage = 3;
+  s.night = { target: prog.pid, ended: true };
+  const plan = planAftermath(s, data);
+  assert.equal(plan.secure.outcome, "Secured");
+  assert.equal(plan.secure.points, data.programmes[prog.ref].securePoints);
 });
 
 test("free tables skip the checks", () => {

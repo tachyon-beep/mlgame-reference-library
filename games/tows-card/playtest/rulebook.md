@@ -11,7 +11,7 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards (27 for the shuffle and three finales), the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, fixtures, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies visible.
 
-**Choose a difficulty.** Before the prelude, agree how many programs stay live at once: the **live count**. The standard game runs **four**. For an easier game for the crew, run **three**; for a harder one, run **five**. Nothing else changes.
+**Choose a difficulty.** Before the prelude, agree how many programs stay live at once: the **live count**. The standard game runs **four**. Three is a teaching game for new players, easier for the crew; for a harder one, run **five**. Nothing else changes.
 
 **The prelude.** Every match opens with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3.
 
@@ -23,7 +23,7 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 
 **Room at home.** The crew has four holding places and room for three waiting helpers. If the crew would gain a fifth holding, it may discard one it already has to make room. Otherwise it loses the new holding. Gaining a holding creates no helper.
 
-**Points on the program.** When a program enters play, put its printed airing award on it as point tokens. If it has a Ratings mark, mark one of those tokens as its Ratings token. When Ratings pays, move the Ratings token to the World’s score. When the program airs, the World scores the tokens still on it. A program that leaves any other way returns its tokens to the supply.
+**Ratings flag.** When a program with a Ratings mark enters play, put a Ratings flag on it, unflipped. When Ratings pays, the World scores 1 and flips the flag; a flipped flag never pays again. When the program airs, the World scores its printed airing award, less 1 if the flag is flipped. The flag leaves with the program.
 
 **Standby.** Standby is a public waiting area for World permanents. Pieces there keep their history. Their abilities are inactive.
 
@@ -97,11 +97,11 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 | Reroute | Pay the directory move price to transfer a fixture or specialist from a live zone or standby to another live zone with space. Preserve face, markers and attachments. |
 | Contain / Stand Down | Pay 1 Supply. Contain reduces one fixture’s positive Strain by up to 2, even on standby. Stand Down removes one of your fixtures at zero Strain, also on standby. |
 | Call In | Pay 2 Supplies for any listed specialist at a program with a World holding and a support vacancy. Choose identity now. It enters face up. |
-| Seal | Pay no Supplies. Shut A or B on one stage at one live program. Its other route must be open now. One seal per stage. The chosen route stays closed at every position and the other stays open even when tight. Each seal adds 1 to the crew's Secure award. The desk has committed to a running order. |
+| Seal | Pay no Supplies. Shut A or B on one stage at one live program. Its other route must be open now. One seal per stage. The chosen route stays closed at every position and the other stays open even when tight. A seal changes no award. The desk has committed to a running order. |
 
 **Working out a price.** Start with the printed Supply cost. Apply the largest eligible Cheap reduction and the largest eligible Costly increase once each. A price can’t go below zero. A modifier changes only the payment it names. The extra charge for playing a Plan from hand at Night counts as Costly. Invoking a Plan that was paid for when it was prepared costs no further Supplies.
 
-**Hidden and shown.** Specialists and helpers always enter face up. A World fixture whose identity is unknown may enter hidden. A named public arrival, or an Ask whose profile is known, enters face up. A hidden figure is revealed when it activates, its Drive fires, it breaks, it is removed, or it enters standby. The crew can spend 1 Note at a program to reveal one hidden figure or prepared Plan of unknown identity there. It can do this before a crew Day action, before committing at Dusk, or after declaring an attempt there. A revealed Plan stays where it is placed, with its identity now known. Hand sizes and discarded cards are public.
+**Hidden and shown.** Specialists and helpers always enter face up. A World fixture whose identity is unknown may enter hidden. A named public arrival, or an Ask whose profile is known, enters face up. A hidden figure is revealed when it activates, its Drive fires, it breaks, it is removed, or it enters standby. The crew can spend 1 Note at a program to reveal one hidden figure or prepared Plan of unknown identity there. It can do this before a crew Day action, before committing at Dusk, or after declaring an attempt there. A revealed Plan stays where it is placed, with its identity now known. Once revealed it stays revealed, even when it is placed again at another program after a departure. Hand sizes and discarded cards are public.
 
 ### 3. Dusk
 
@@ -142,9 +142,9 @@ Clear Securing with no concessions for a Secure. With any concession, Salvage: t
 
 1. Expire unspent responses.
 2. Capture the target outcome and every program at its last position, excluding a Secured or Salvaged target from airings. Use the state now to fix awards and rewards.
-3. Remove completed and aired programs. A Secure records printed crew points plus one per seal and gains its printed Secure reward. Salvage records zero. Each airing is due the point tokens still on it (its printed award less any Ratings already paid); step 5 pays them onto the score track. Award any printed World holdings after all these departures: World chooses reward order and an empty surviving holding slot for each, or standby if none. Previously recorded concessions and overrun points remain.
-4. For each remaining live program at or beyond its printed Ratings mark that still has its Ratings token, list 1 World point for payment in step 5. Resolve any surviving panel's funding now.
-5. Pay **airings first**, oldest program first, then Ratings oldest first, to a combined cap of **4** per Sign-Off. Pay Ratings by moving the program’s Ratings token; a token left unpaid by the cap stays on the program. Pay airings from the tokens on the program; any the cap leaves unpaid return to the supply when it departs. The cap does not affect holding rewards, concessions, overrun or H20's once-per-game point.
+3. Remove completed and aired programs. A Secure records printed crew points and gains its printed Secure reward. Salvage records zero. Each airing is due its printed award, less 1 if its Ratings flag is flipped; step 5 pays it onto the score track. Award any printed World holdings after all these departures: World chooses reward order and an empty surviving holding slot for each, or standby if none. Previously recorded concessions and overrun points remain.
+4. For each remaining live program at or beyond its printed Ratings mark whose Ratings flag is unflipped, list 1 World point for payment in step 5. Resolve any surviving panel's funding now.
+5. Pay every listed airing and Ratings point to the World in full, and flip the Ratings flag of each program paid for Ratings. There is no cap.
 6. If more programs remain than the live count, World bumps the excess simultaneously, choosing which depart. A finale can't be bumped. No further points or rewards.
 7. Check victory. At game end stop here.
 8. Otherwise advance the cycle.

@@ -14,9 +14,9 @@ At Dusk take fresh Heather, Devon and Travis, with the Isolated Recorder (C03) a
 | 2. Undertaking A | Devon pushes for Memory 3. |
 | 3. Securing B | Travis supplies Privacy 2. The receiver supplies Signal 2 against the level-1 clause and records a crew transmission. |
 
-At Sign-Off the crew records 3 points, the printed 2 plus 1 for the seal, and gains H16 if there is room. The seal leaves with the program.
+At Sign-Off the crew records the printed 2 points and gains H16 if there is room. The seal adds nothing to the award; it only fixed which route the crew had to take. The seal leaves with the program.
 
-Had the World waited until III, it could seal the already-closed B route while A was open. It could not then seal A, because B would already be closed when checking the action. Closing B at III makes that closure permanent if the program later retreats to II. A seal applies to a single stage, survives backward movement and is worth a bonus only on Secure.
+Had the World waited until III, it could seal the already-closed B route while A was open. It could not then seal A, because B would already be closed when checking the action. Closing B at III makes that closure permanent if the program later retreats to II. A seal applies to a single stage, survives backward movement and changes no award.
 
 ## Working an anchor
 
@@ -47,9 +47,9 @@ Had the World waited until III, it could seal the already-closed B route while A
 - A paid Steer uses the price before movement. Steer each Day at most once across the board. If a move back changes a global price, that price applies to later payments. Crossing the same position forward on a later Dawn repeats its arrival, subject to capacity and the Unique rule. Contain a fixture with positive Strain, including one on standby. It can bring a broken fixture below 3 Strain without moving it or resetting its use and Drive markers.
 - W15 can move a program forward only through the crew's choice. For example, at P04 I, with W03 there and P16 at I with a free fixture slot, the World invokes W15 on Approach A (Voice 2 and Memory 1) and names P16. The crew accepts. If W15 survives, at step 4 it lowers Voice to 1 and moves P16 to II. P16 summons W03 immediately, with the same Strain, markers and attachments. A later commitment at the original program cannot fire W03's Drive. Recheck the declared route at the active program under W15's surviving effect. There is no second intervention or Reply.
 - An exchange by S16 can give C11 its Reply window at Undertaking or Securing because the lower requirement rises. C11 must still offer a matching capability.
-- W13 adds Hands 2 whenever it is invoked from preparation, including after a departure and recovery or W29's move. Played from hand at Night, it adds Hands 1. The Plan's prepayment survives those moves. Reclaim ends prepayment and uses a Day action. Revealed Plans keep their known identity throughout these moves.
+- W13 adds Hands 2 whenever it is invoked from preparation, including after a departure and recovery or W29's move. Played from hand at Night, it adds Hands 1. The Plan's prepayment survives those moves. Reclaim ends prepayment and uses a Day action. Revealed Plans keep their known identity throughout these moves, including a placement at a new program after recovery.
 - A program attachment like W26 leaves when its program departs. A surviving defender keeps its attachments on a Salvage, airing or bump and has no active abilities on standby. On a Secure, discard attachments on assigned World figures before they enter standby. An attachment on a surviving visitor follows its host home.
-- A cap of four governs Ratings and airing points combined. An airing can receive a partial payment and still leave with its printed World holding reward granted. Unpaid Ratings remain eligible later. Funding at step 4 gives Supplies independently of a Ratings payment. A program can pay a Ratings payment and then be bumped in the same Sign-Off. That point stays recorded.
+- Ratings and airing points are paid in full; there is no cap. An airing pays its printed award, less 1 if its Ratings flag is flipped, and leaves with its printed World holding reward granted. Funding at step 4 gives Supplies independently of a Ratings payment. A program can pay a Ratings payment and then be bumped in the same Sign-Off. That point stays recorded.
 
 ## What reaches the desk
 

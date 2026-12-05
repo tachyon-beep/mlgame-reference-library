@@ -1,6 +1,6 @@
 # Docket card engine reference rules
 
-*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0126Z*
+*Machine Learning - Game Reference Library · shared card engine · neutral rules · serial 0002 · version 0002.20261205T0204Z*
 
 These are the rules of the shared card engine with no setting attached. They name no place, person, period or story, and they assume nothing about what the problems, pieces or capabilities stand for. A game is these rules plus one setting: it gives every term its own words, supplies its cards as data, and tells its story over the top.
 
@@ -36,7 +36,7 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 - two **draw decks**, one per role, of Plans, tools, powers and attachments;
 - the Solver's **members**, who start in play;
 - **reference profiles** for the pieces made as tokens: specialists, helpers, holdings and token-only powers;
-- markers for positions, effort, Fatigue, uses, Strain, Drives, preparation, intel, seals, point tokens and scores. Token supply is unlimited.
+- markers for positions, effort, Fatigue, uses, Strain, Drives, preparation, intel, seals, hold flags and scores. Token supply is unlimited.
 
 **OB-03 Places.**
 
@@ -56,7 +56,7 @@ A game book may repeat these rules in its own words, and is encouraged to. It is
 
 Members who visit a problem during the operation (the **party**) and the items they carry take up none of a zone's places.
 
-**OB-04 Permanents, Plans and records.** A **permanent** stays in play until something removes it: problems, members, powers, specialists, helpers, tools, holdings and attachments. A **Plan** is a card used for its effect and then discarded; it remains a Plan while prepared and is never a permanent. **Records** are counts and markers: Supplies, effort, responses, ticks, intel, seals, point tokens, Strain, Fatigue, use marks and scores.
+**OB-04 Permanents, Plans and records.** A **permanent** stays in play until something removes it: problems, members, powers, specialists, helpers, tools, holdings and attachments. A **Plan** is a card used for its effect and then discarded; it remains a Plan while prepared and is never a permanent. **Records** are counts and markers: Supplies, effort, responses, ticks, intel, seals, hold flags, Strain, Fatigue, use marks and scores.
 
 **OB-05 Cards and tokens.** A permanent is either a card (from a deck or from setup) or a token made from a reference profile. A card and a token of the same type follow the same rules. A token is never in a hand, deck or discard pile; when it leaves play it stops existing and its marker can be reused. A card that leaves play goes to its owner's discard pile unless a rule names another place. Departed problems go to the resolved pile.
 
@@ -75,9 +75,9 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **OB-08 Owner and controller.** The owner of a permanent is the role whose deck, setup or effect supplied it. Its controller is the role that uses it. No rule in the core changes either. Targeting a piece changes neither, and gives no permission to use its abilities or resources. Each role pays its own costs unless an effect says otherwise.
 
-**OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals, point tokens and hold token; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand, except a reclaimed Plan of known identity, which is public (PP-06); the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
+**OB-09 Public and private information.** Public: all rules, card definitions and both deck lists; the queue order; every problem's position, seals and hold flag; whether the Setter has Steered this preparation phase; the base; every face-up permanent; the type, zone, markers and attachments of every face-down one; each prepared Plan's owner, location, marker number and the amount paid for it; entry sources, payments and every choice except a hidden identity; all records and scores; discards; hand sizes; the resolved pile. Private: deck order; the cards in each hand, except a reclaimed Plan of known identity, which is public (PP-06); the identity of a face-down figure; the identity of a prepared Plan not yet revealed. A paid amount may narrow what a hidden thing could be. That is not a reveal.
 
-**OB-10 The live count.** The board is built to hold a set number of live problems, the **live count**. The core live count is four. The difficulty modes (VA-02) set it to three for an easier game or five for a harder one, named from the Solver's side. The opening deal (SU-02), refill (RF-01) and the bump (ST-01 step 6) work to the live count. Introduce (PP-14) and the finale backstop (FN-05) can take the board above it until the next bump.
+**OB-10 The live count.** The board is built to hold a set number of live problems, the **live count**. The core live count is four. The difficulty modes (VA-02) set it to three for a teaching game or five for a harder one, named from the Solver's side. The opening deal (SU-02), refill (RF-01) and the bump (ST-01 step 6) work to the live count. Introduce (PP-14) and the finale backstop (FN-05) can take the board above it until the next bump.
 
 ## 2. Problems
 
@@ -95,7 +95,7 @@ Only figures with printed effort can gain or spend effort, lead, assist or join 
 
 **PR-07 Awards.** Each problem prints a **Secure award** (points to the Solver for a clean finish, 0–3) and a **conclusion award** (points to the Setter when it concludes, 0–3).
 
-**PR-08 Hold mark (`HOLD`).** A problem may print a **hold mark** at one position, or "hold: none". A problem with a hold mark must have a conclusion award of at least 1. When the problem enters play, put its conclusion award on it as point tokens and mark one of them as its **hold token**. Hold income (ST-01 steps 4 and 5) moves the hold token to the Setter's score. Conclusion pays the Setter the tokens still on the problem. A problem that leaves any other way returns its tokens to the supply. (This is the same as paying the conclusion award less one if hold income was paid.)
+**PR-08 Hold mark (`HOLD`).** A problem may print a **hold mark** at one position, or "hold: none". A problem with a hold mark must have a conclusion award of at least 1. When the problem enters play, put a **hold flag** on it, unflipped. Hold income (ST-01 steps 4 and 5) pays the Setter 1 point and flips the flag; a flipped flag never pays again. Conclusion pays the Setter the printed conclusion award, less 1 if the flag is flipped. The flag leaves with the problem.
 
 **PR-09 Panel effects.** A panel may print an effect. A **local** effect reads only that problem. A **global** effect applies to both roles wherever the affected action is taken. Some panel effects resolve at a named settlement step (for example, a once-per-problem Supply gain at ST-01 step 4).
 
@@ -133,7 +133,7 @@ Setup runs in this order: SU-01, then the prologue (section 14), then SU-02 to S
 
 **SU-03 The seed power.** Put the game's seed power face up, at Strain 0 and unused, in the power slot of the second problem dealt.
 
-**SU-04 Opening arrivals.** In deal order, give each problem every arrival from I through its starting position (PR-10). Put the point tokens on each problem (PR-08).
+**SU-04 Opening arrivals.** In deal order, give each problem every arrival from I through its starting position (PR-10). Put a hold flag on each problem that prints a hold mark (PR-08).
 
 **SU-05 The Solver's start.** The Solver takes the game's starting holding at its base.
 
@@ -211,7 +211,7 @@ Setter actions:
 
 **PP-18 Recruit (`RECRUIT`).** Pay 2 Supplies to create any specialist profile at a live problem whose zone holds a Setter holding and has a free support place. Choose the profile now. It enters face up and unused. Never into the reserve.
 
-**PP-19 Seal.** No Supply cost. Choose one live problem, one stage and one route, A or B, of that stage. The stage's other route must be open at the current position. At most one seal per stage. From now on the sealed route is closed at every position and the other route stays open at every position, even when narrowed. Each seal adds 1 point to the Solver's Secure award for that problem; seals add nothing to a Salvage or to Setter awards. Seals survive every movement and break and leave with the problem. Sealing is not an invocation and fires no Drive. A stage with only one route cannot be sealed.
+**PP-19 Seal.** No Supply cost. Choose one live problem, one stage and one route, A or B, of that stage. The stage's other route must be open at the current position. At most one seal per stage. From now on the sealed route is closed at every position and the other route stays open at every position, even when narrowed. Seals change no award. Seals survive every movement and break and leave with the problem. Sealing is not an invocation and fires no Drive. A stage with only one route cannot be sealed.
 
 **PP-20 Nothing else moves.** Apart from Relocate, summoning (PE-12), recovery and printed effects, powers and specialists do not move. No core rule removes a tool, returns a discarded Plan to hand or grants an extra action.
 
@@ -263,12 +263,12 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
 1. **Expire responses.** Clear all unspent Setter responses.
 2. **Capture.** Capture the target's outcome if it was Secured or Salvaged. Capture every live problem at its final position as concluding, except a Secured or Salvaged target. Fix every award and reward from the state now, before anything moves.
 3. **Departures and awards.**
-   - A Secured target: record its Secure award plus 1 per seal, and the Solver gains its Secure reward (section 8). It departs (DR-01) with the Secure cleanup.
+   - A Secured target: record its Secure award, and the Solver gains its Secure reward (section 8). It departs (DR-01) with the Secure cleanup.
    - A Salvaged target records nothing and departs. Its conceded points were recorded at the time.
-   - Each concluding problem is due the point tokens still on it: set them aside with it for step 5, which pays them. It departs.
-   - After all these departures, the Setter gains any concluding problems' Setter rewards (even where step 5 will leave their points partly or wholly unpaid), in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
-4. **Hold.** For each remaining live problem at or past its hold mark that still has its hold token, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
-5. **Pay income.** Pay conclusions first, oldest first, then holds, oldest first, to a combined cap of **4** points per settlement. A conclusion can be paid in part; tokens the cap leaves unpaid return to the supply after step 5. A hold token left unpaid by the cap stays on its problem and remains eligible later. The cap does not limit Secure awards, concessions, overrun or card points.
+   - Each concluding problem is due its conclusion award, less 1 if its hold flag is flipped (PR-08): set it aside with it for step 5, which pays it. It departs.
+   - After all these departures, the Setter gains any concluding problems' Setter rewards, in the order it chooses, each into a surviving zone with an empty holding slot, or the reserve if none.
+4. **Hold.** For each remaining live problem at or past its hold mark whose hold flag is unflipped, list 1 point for payment at step 5. Then resolve any panel effects printed for this step.
+5. **Pay income.** Pay every listed conclusion and hold to the Setter in full, and flip the hold flag of each problem paid for a hold. Income has no cap.
 6. **Bump.** If more problems remain live than the live count (OB-10), the Setter chooses exactly the excess and they depart together (DR-01). A bump gives no points or rewards and does not undo anything already recorded or paid. A finale cannot be bumped.
 7. **Check victory** (ST-02). If the game ends, stop.
 8. **Advance the cycle.**
@@ -277,14 +277,14 @@ Withdraw is legal on any tick, including the sixth, and cannot be interrupted. A
 
 **ST-03 Points at a glance.**
 
-| Event | Points | When recorded | Capped (ST-01 step 5) |
-|---|---|---|---|
-| Secure | Solver: Secure award + 1 per seal | Settlement step 3 | No |
-| Conclusion | Setter: the point tokens still on the problem | Settlement step 5 | Yes |
-| Hold income | Setter: 1 (the hold token) | Settlement step 5 | Yes |
-| A conceded clause | Setter: 1 per clause | At once | No |
-| Overrun | Setter: 1 | At once | No |
-| A card's own point | As printed | As printed | No |
+| Event | Points | When recorded |
+|---|---|---|
+| Secure | Solver: Secure award | Settlement step 3 |
+| Conclusion | Setter: conclusion award, less 1 if the hold flag is flipped | Settlement step 5 |
+| Hold income | Setter: 1, flipping the hold flag | Settlement step 5 |
+| A conceded clause | Setter: 1 per clause | At once |
+| Overrun | Setter: 1 | At once |
+| A card's own point | As printed | As printed |
 
 ## 6. Challenges and anchors
 
@@ -347,7 +347,7 @@ Pieces at other problems cannot intervene. No source is ever a free extra interv
 
 **CH-12 Clean.** Clean means no clause was conceded. A clean attempt may use Replies, pushes, satisfaction effects and Fatigue. A clean attempt does not undo an earlier concession: a Salvaging operation stays Salvaging.
 
-**CH-13 Concession details.** Conceding costs no extra tick. Conceded points are permanent: nothing later erases them. On the sixth tick, conceding to clear Securing completes the Salvage and avoids overrun; conceding to clear Approach or Undertaking leaves stages remaining, so the operation overruns and both the concession and overrun points stand. A Salvage gives the Solver no points, seal bonus or reward.
+**CH-13 Concession details.** Conceding costs no extra tick. Conceded points are permanent: nothing later erases them. On the sixth tick, conceding to clear Securing completes the Salvage and avoids overrun; conceding to clear Approach or Undertaking leaves stages remaining, so the operation overruns and both the concession and overrun points stand. A Salvage gives the Solver no points or reward.
 
 ## 7. Timing and compulsory events
 
@@ -423,7 +423,7 @@ Paid costs, recorded events, cleared stages and points stand. An instant Supply 
 
 **HI-03 When hidden pieces are revealed.** A face-down power is revealed when it intervenes, its Drive fires, it breaks, it is removed, it enters the reserve, or a Solver reveal chooses it. Once revealed it stays face up.
 
-**HI-04 Revealed Plans.** A revealed prepared Plan stays face down where it is, with its identity now known through every later legal move, including recovery, becoming unbound and reclaiming.
+**HI-04 Revealed Plans.** A revealed prepared Plan stays face down where it is, with its identity now known through every later legal move, including recovery, re-placement at another problem, becoming unbound and reclaiming. Once revealed, it stays revealed: no core rule hides it again. A card that hides a Plan again must say so, and the other role may still remember what it was.
 
 **HI-05 Spending intel.** The Solver may spend 1 intel at a problem to reveal one face-down figure or prepared Plan of unknown identity there, of its choice. Intel can be spent before a Solver preparation turn, at commitment before committing, and at step 1 of an attempt at the target. If nothing face down remains there, intel cannot be spent there. Unbound Plans cannot be newly revealed. Intel never lowers a requirement, pays a cost or removes a piece.
 
@@ -518,7 +518,7 @@ A short opening that teaches the operation before the first cycle. Every game su
 
 **VA-01 Open placement.** Agree before setup. Every Setter power enters face up, including later deployments. Public entry is not a Solver reveal. Hands and prepared Plans keep their usual secrecy, and intel and scouting can still reveal prepared Plans. A game may print variant text for cards whose reveal targets change.
 
-**VA-02 Difficulty modes.** Agree before setup. The core game has a live count of four (OB-10). **Easy** sets the live count to three; **hard** sets it to five. Easy and hard are named from the Solver's side: each live problem ages and pays the Setter while the Solver works elsewhere. Nothing else changes, and every game's card data is the same in every mode. A record of a match names its mode.
+**VA-02 Difficulty modes.** Agree before setup. The core game has a live count of four (OB-10). **Easy** sets the live count to three and is meant as a teaching game for new players; **hard** sets it to five. Easy and hard are named from the Solver's side: each live problem ages and pays the Setter while the Solver works elsewhere. Nothing else changes, and every game's card data is the same in every mode. A record of a match names its mode.
 
 ## 16. Fixed engine and game data
 
@@ -535,7 +535,7 @@ A short opening that teaches the operation before the first cycle. Every game su
 | Members | Printed effort 3; party of one to three; two carried items; base room of four holdings and three waiting helpers |
 | Zones | One power, one holding, four support places; intel cap 2; one seal per stage; three prepared Plans per role |
 | The operation | Six ticks; three responses; one intervention and one Reply per attempt; power intervention 2, or 1 and 1 Strain; Setter helper intervention 1; Setter hand-play Costly 1, once per operation |
-| Settlement | The eight steps of ST-01; income cap 4 |
+| Settlement | The eight steps of ST-01; income uncapped |
 | Requirements | Six capabilities; levels 1 to 3; at most three clauses (RQ-01, RQ-02) |
 | The finale | The trigger and cycles 3 and 5 (FN-02, FN-04, FN-05) |
 | Procedures | Every step order and timing rule in sections 5 to 12 |

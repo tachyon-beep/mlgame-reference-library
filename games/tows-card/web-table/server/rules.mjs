@@ -1063,7 +1063,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       const otherRoute = a.route === "A" ? "B" : "A";
       const rs = routeState(data, prog, a.stage, otherRoute);
       need(rs.exists && rs.open, `Route ${otherRoute} must be open now to seal ${a.route}.`);
-      finish(`sealed route ${a.route} of ${a.stage} at ${name(prog)} (adds 1 to a Secure award)`);
+      finish(`sealed route ${a.route} of ${a.stage} at ${name(prog)} (it changes no award)`);
       out.apply = () => { prog.seals = { ...(prog.seals || {}), [a.stage]: a.route }; };
       break;
     }
@@ -1129,8 +1129,8 @@ export function planAftermath(s, data, sacrifice = []) {
   const targetDone = target && target.zone === "board" && target.counters.stage >= 3;
   if (targetDone) {
     const d = data.programmes[target.ref];
-    const seals = Object.values(target.seals || {}).filter(Boolean).length;
-    plan.secure = target.counters.salvaging ? { pid: target.pid, outcome: "Salvaged", points: 0, name: d.name } : { pid: target.pid, outcome: "Secured", points: d.securePoints + seals, seals, reward: d.reward, name: d.name };
+    // Seals change no award (Docket 0002.20261205T0204Z, PP-19).
+    plan.secure = target.counters.salvaging ? { pid: target.pid, outcome: "Salvaged", points: 0, name: d.name } : { pid: target.pid, outcome: "Secured", points: d.securePoints, reward: d.reward, name: d.name };
   }
   const liveProgs = live(s).sort(byCreation);
   for (const p of liveProgs) {
@@ -1145,11 +1145,8 @@ export function planAftermath(s, data, sacrifice = []) {
     const holdIdx = d.hold ? d.positions.findIndex((r) => r.pos === d.hold) : -1;
     if (holdIdx >= 0 && p.counters.dial >= holdIdx && !p.counters.holdPaid) plan.holds.push({ pid: p.pid, name: d.name, points: 1 });
   }
-  let cap = 4;
-  for (const c of [...plan.conclusions.map((x) => ({ ...x, kind: "conclusion" })), ...plan.holds.map((x) => ({ ...x, kind: "hold" }))]) {
-    const pay = Math.min(cap, c.points); cap -= pay;
-    plan.paid.push({ ...c, paid: pay });
-  }
+  // Income is paid in full: no cap (Docket 0002.20261205T0204Z, ST-01 step 5).
+  for (const c of [...plan.conclusions.map((x) => ({ ...x, kind: "conclusion" })), ...plan.holds.map((x) => ({ ...x, kind: "hold" }))]) plan.paid.push({ ...c, paid: c.points });
   const remaining = liveProgs.length - departing.size;
   plan.excess = Math.max(0, remaining - liveCount(s));
   plan.sacrifice = sacrifice.filter((pid) => s.pieces[pid]?.zone === "board" && !departing.has(pid));
@@ -1168,7 +1165,7 @@ function runAftermath(s, data, plan) {
     const ended = data.programmes[s.pieces[plan.secure.pid]?.ref];
     if (ended?.familiar && !ended.finale && finaleDue(s, "crew", { program: ended.name, outcome: plan.secure.outcome })) parts.push(`${ended.name} carried a Familiar mark: the World books a finale`);
     depart(plan.secure.pid, plan.secure.outcome);
-    parts.push(`${plan.secure.name} ${plan.secure.outcome}${plan.secure.outcome === "Secured" ? ` for ${plan.secure.points}${plan.secure.seals ? ` (incl. ${plan.secure.seals} for seals)` : ""}` : ""}`);
+    parts.push(`${plan.secure.name} ${plan.secure.outcome}${plan.secure.outcome === "Secured" ? ` for ${plan.secure.points}` : ""}`);
     const m = plan.secure.outcome === "Secured" && /Crew gains (H\d\d)/.exec(plan.secure.reward || "");
     if (m) {
       if (zone(s, "home:holdings").length < 4) { create(s, { kind: "holding", ref: m[1], owner: "crew", counters: {} }, "home:holdings"); parts.push(`the crew gains ${data.holdings[m[1]].name}`); }
@@ -1189,7 +1186,7 @@ function runAftermath(s, data, plan) {
   }
   if (plan.conclusions.length) parts.push(`aired: ${plan.conclusions.map((c) => c.name).join(", ")}`);
   const paidC = plan.paid.filter((x) => x.kind === "conclusion"), paidH = plan.paid.filter((x) => x.kind === "hold" && x.paid);
-  if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World (cap 4): ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Ratings ${x.paid}`)].join(", ")}`);
+  if (plan.paid.length) parts.push(`paid ${plan.paid.reduce((t, x) => t + x.paid, 0)} to the World in full: ${[...paidC.map((x) => `${x.name} ${x.paid}`), ...paidH.map((x) => `${x.name} Ratings ${x.paid}`)].join(", ")}`);
   for (const pid of plan.sacrifice) {
     const d = data.programmes[s.pieces[pid]?.ref];
     if (s.meta.options?.bumpBooksFinale && d?.familiar && !d.finale && finaleDue(s, "bump", { program: d.name, outcome: "Bumped" })) parts.push(`${d.name} carried a Familiar mark: the World books a finale (table option)`);

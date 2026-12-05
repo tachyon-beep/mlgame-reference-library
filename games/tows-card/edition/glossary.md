@@ -5,7 +5,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Term | Meaning in Bellweather | Rule |
 |---|---|---|
 | Advance | Move a live program forward one position with its arrivals, stopping at final. Only Dawn, or a choice the crew accepts, advances a program. | Terms |
-| Airs | A program still due at capture departs for the World unless the crew Secured or Salvaged it. The World scores the point tokens still on it. | Sign-Off |
+| Airs | A program still due at capture departs for the World unless the crew Secured or Salvaged it. The World scores its printed airing award, less 1 if its Ratings flag is flipped. | Sign-Off |
 | Allocation | The sources and boost the crew pays for on an attempt. If the requirements change after allocation, keep the same sources and boost. | Night |
 | Anchor | The printed weak point of a face-up World fixture or specialist. A clean anchor breaks a fixture or removes a specialist. | RD-7 |
 | Arrival | A free local placement when a program advances into the listed position. A backward move can set up the same arrival on a later forward crossing. | Dawn |
@@ -36,18 +36,18 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Insistent | A figure's printed +1 addition or raise uses its highest Insistent rating, capped at level 3. | RD-12 |
 | Intervention | One eligible World response to a declared Take or anchor attempt. | Night |
 | Listings | The 13 programs dealt face up in a row at setup. The World refills the board from the first two. | Dawn |
-| Live count | How many programs stay live at once: four in the standard game, three for an easier game for the crew, five for a harder one. Agreed before the prelude. | Setup |
+| Live count | How many programs stay live at once: four in the standard game, three for a teaching game (easier for the crew), five for a harder one. Agreed before the prelude. | Setup |
 | Notes | Local crew information counters. Spend one in a reveal window to learn a hidden identity at that program. | RD-9 |
 | Once Only | A paid intervention or committed contribution consumes the piece. Remove it at attempt close even after cancellation or talking over. | Terms |
 | Overrun | Six cues used with stages outstanding. Record a World point, fatigue the party and remove carried helpers. | RD-4 |
 | Prepared | A prepaid Night Plan. Its marker and location are public. Unbound Plans await placement. | Day |
 | Push | Once in an attempt, take Fatigue on a fresh contributing friend for +1 to their contribution. | Night |
-| Ratings | One possible World income payment on a live program at or past its Ratings mark. Mark it only when paid. | Sign-Off |
+| Ratings | One possible World income payment on a live program at or past its Ratings mark. Flip the program's Ratings flag when it pays; its airing then pays one less. | Sign-Off |
 | Recovery | After a departure, next Dawn's arrivals precede World standby assignments and secret destinations for unbound Plans. | Recovery procedure |
 | Reply | The crew's opportunity after the World acts or passes. Check the card's printed window before paying. | Night |
 | Rewind | Move a live program above I back one position. Nothing arrives; the arrival comes again on the next forward crossing. Steer is a paid Rewind. | Terms |
-| Salvage / Secure | Clearing Securing completes the job. Any concession makes it a Salvage. A Secure earns the printed award, seal bonuses and any crew reward. | Sign-Off |
-| Seal | A Day commitment that fixes which route remains open on one stage and adds one to its Secure award. | RD-2 |
+| Salvage / Secure | Clearing Securing completes the job. Any concession makes it a Salvage. A Secure earns the printed award and any crew reward. | Sign-Off |
+| Seal | A Day commitment that fixes which route remains open on one stage. It changes no award. | RD-2 |
 | Sign-Off | The fifth phase. Departures, scoring, Ratings, Bump, then the victory check. Points join the score track as they are recorded. | Sign-Off |
 | Standby | Public area for unassigned World fixtures, specialists and permanent holdings. A fixture keeps Strain here. | Zones |
 | Take | One attempt at the current stage: name a route and a leader, then the World may intervene, the crew may Reply, and the crew allocates and checks. | Night |

@@ -22,7 +22,7 @@ Serial 0002 stays open (John, 5 December 2026: "we aren't closing 0002, just pro
 | Version | Change | Built files | Used by |
 |---|---|---|---|
 | 0002.20261130T1456Z | First 0002 printing of the World Guide (manuscript as of `dfe0134`) | [world guide](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | TOWS builds up to tows-card-0001-20261205T0119Z |
-| 0002.20261205T0126Z | Promoted as the current 0002 version (John, 5 December 2026; commit `38345d6`; manuscript SHA-256 `c9d11276bdec6585876eeca50928b7eb4a2730e27125d68c253d9e23a7a8f5a5`). The manuscript gains this version line; no setting text changes since 0002.20261130T1456Z apart from the writer's note restored on 30 November at 16:09 UTC (`bc3d5cb`), which the World Guide does not print | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | The One Who Stayed product serial 0002 (tows-card-0002-20261205T0126Z), on Docket 0002.20261205T0126Z |
+| 0002.20261205T0126Z | Promoted as the current 0002 version (John, 5 December 2026; commit `38345d6`; manuscript SHA-256 `c9d11276bdec6585876eeca50928b7eb4a2730e27125d68c253d9e23a7a8f5a5`). The manuscript gains this version line; no setting text changes since 0002.20261130T1456Z apart from the writer's note restored on 30 November at 16:09 UTC (`bc3d5cb`), which the World Guide does not print | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | The One Who Stayed product serial 0002: tows-card-0002-20261205T0126Z on Docket 0002.20261205T0126Z, then tows-card-0002-20261205T0204Z on Docket 0002.20261205T0204Z |
 
 ## Changes in serial 0002
 
@@ -82,7 +82,7 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game, product serial 0002 (tows-card-0002-20261205T0126Z) | 0002.20261205T0126Z | Docket 0002.20261205T0126Z (see `engines/card/rules/SERIALS.md`) |
+| The One Who Stayed card game, product serial 0002 (tows-card-0002-20261205T0204Z) | 0002.20261205T0126Z | Docket 0002.20261205T0204Z (see `engines/card/rules/SERIALS.md`) |
 | The One Who Stayed card game, product serial 0001 (typeset edition 0001.20261128T1434Z) | 0001 as released (0001.20261128T1154Z) | Docket 0001.20261128T1215Z |
 
 ## Cutting a new serial

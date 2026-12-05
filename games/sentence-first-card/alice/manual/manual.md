@@ -1,6 +1,6 @@
 # Sentence First
 
-Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0126Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0126Z** (four live Doors in the ordinary game, three or five for an easier or harder one, and a tantrum’s retreat waiting until the attempt ends). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0126Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0126Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0126Z-cards.pdf).
+Player’s manuscript, Sentence First serial 0002 (open), version 0002.20261205T0204Z: the 0001.20261204T1545Z edition promoted into serial 0002, on Docket **0002.20261205T0204Z** (four live Doors in the ordinary game, three for a teaching game or five for a harder one, a tantrum’s retreat waiting until the attempt ends, Sentences and Notices paid in full with a Notice marker, and no bonus for an invented rule). Sentence First has its own setting and no lore serial. This read-aloud revision uses Alice stock **0001.20261202T1153Z**. Current build: **sentence-first-card-0002-20261205T0204Z**. [Print the manual](../../print-and-play/sentence-first-card-0002-20261205T0204Z-manual.pdf) · [Print the cards and tracker](../../print-and-play/sentence-first-card-0002-20261205T0204Z-cards.pdf).
 
 [First game](#leaf-i) · [Rulebook](#page-1) · [Door reference](#page-34) · [Table record](#page-66) · [Printable cards and tracker](#page-68)
 
@@ -34,7 +34,7 @@ iv–v Try a route, answer an Objection, and retry or concede
 
 vi–vii Give prizes, find a ruling, and record your playtest
 
-Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0126Z · The numbered rulebook and cut sheets follow this guide.
+Build @@BUILD@@ · Alice stock 0001.20261202T1153Z · Docket 0002.20261205T0204Z · The numbered rulebook and cut sheets follow this guide.
 
 [Rulebook contents](#page-2)
 
@@ -86,7 +86,7 @@ Make a note of who earned the opening bonus, then clear away the opener pieces, 
 
 #### Lay out the court
 
-Lay the three Trial cards face up beside the board. Shuffle the ordinary Little Doors and deal four face up from left to right. These are the **live Doors**. Mark their starting rows as shown. (For an easier or harder game, see p. 6.)
+Lay the three Trial cards face up beside the board. Shuffle the ordinary Little Doors and deal four face up from left to right. These are the **live Doors**. Mark their starting rows as shown. (For the teaching game or a harder one, see p. 6.)
 
 | Door 1 | Door 2 | Door 3 | Door 4 |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Lay the three Trial cards face up beside the board. Shuffle the ordinary Little 
 
 Shuffle the remaining Little Doors with the nine ordinary Grand Doors. Deal 13 Doors face up in a row. This is the **Hall**. Set the rest aside without looking at them.
 
-Follow p. 6 to place the Queen of Hearts, bring in the arrivals shown on the Doors and put out the scoring tokens. Give Alice **Thoughts of Dinah**, her starting Place. Wonderland may add up to three free Figures. Each player takes 5 Comfits and draws five cards from their own shuffled deck. Now give the opening bonus to whoever earned it.
+Follow p. 6 to place the Queen of Hearts, bring in the arrivals shown on the Doors and put out the Notice markers. Give Alice **Thoughts of Dinah**, her starting Place. Wonderland may add up to three free Figures. Each player takes 5 Comfits and draws five cards from their own shuffled deck. Now give the opening bonus to whoever earned it.
 
 The Doors stay put on Morning 1. Each player gains 3 Comfits and draws one card. You now have 8 Comfits, six cards and four Turns each. If Alice earned her head start at **The Fan and the Gloves**, she gets a fifth Turn this Chapter. Give each of the six Alices 3 Composure.
 
@@ -187,19 +187,19 @@ Hold Prize-Giving at the end of every Chapter, even if Alice stayed home. Put bo
 
 Return any unused Objections. Before you pick up the cards, note which Door Alice finished, if she finished one. Look at the other Doors. Each one on its final row is **Sentenced**. Note its printed reward.
 
-If Alice finished her Door cleanly, she earns its printed award plus 1 point for every rule Wonderland invented there. If she muddled through, she earns no points. Remove the finished and Sentenced Doors. Keep each Sentenced Door’s remaining point tokens with it until you pay the Sentences.
+If Alice finished her Door cleanly, she earns its printed award. If she muddled through, she earns no points. Remove the finished and Sentenced Doors. Note what each Sentenced Door will pay: its printed Sentence award, less 1 if its Notice has already paid.
 
 #### The Fish-Footman’s Letter
 
-Suppose the two oldest Sentenced Doors will give Wonderland all 4 points it can earn from Sentences and Notices this Chapter. **The Fish-Footman’s Letter (D09)** is also Sentenced. It earns no points this time, but Wonderland still gains **Duchess’s Kitchen**, a permanent Place. Once those Doors have left, put the Kitchen in an empty Place space at a surviving Door. If there’s no room, put it off-stage.
+Suppose **The Fish-Footman’s Letter (D09)** is Sentenced. Wonderland scores its Sentence at step 5, and it also gains **Duchess’s Kitchen**, a permanent Place. Once those Doors have left, put the Kitchen in an empty Place space at a surviving Door. If there’s no room, put it off-stage.
 
 The Footman comes later. During Wandering, Wonderland can spend one Turn and 1 Comfit to **Call On** the Kitchen once it’s at a Door with a free support space. See p. 43.
 
 #### Who gets the last point?
 
-Check the Doors still on the table. If a Door has reached or passed its Notice row and still has its marked token, add it to the list of Notices due. Then follow any Door text for this step.
+Check the Doors still on the table. If a Door has reached or passed its Notice row and its Notice marker is still face up, add it to the list of Notices due. Then follow any Door text for this step.
 
-Wonderland can earn at most 4 points from Sentences and Notices together. Pay the Sentences in order, starting with the oldest Door. If any of those 4 points are left, pay the Notices in the same order. Return unpaid Sentence tokens to the supply. Leave each unpaid Notice token on its Door.
+Pay Wonderland every Sentence and every Notice in full. There is no limit. When a Notice pays, turn its marker face down: that Door’s Sentence will pay one less.
 
 If more than four Doors are still on the table, Wonderland chooses which ones to **Shut** so that four will remain. Shut the chosen Doors together. The Trial must stay. Now check the scores. If the game continues, advance the Chapter. The full order is on pp. 12–13.
 
@@ -330,9 +330,9 @@ For Down the Rabbit-Hole, set out the six Alices, three opener cards and five Dr
 
 ##### Where the points come from
 
-In the main game, Alice scores the printed award for finishing a Door cleanly, plus 1 point for each rule Wonderland invented there. If she lets a requirement pass, Wonderland scores 1 point for it immediately. Alice earns nothing for finishing that Door in a muddle.
+In the main game, Alice scores the printed award for finishing a Door cleanly. If she lets a requirement pass, Wonderland scores 1 point for it immediately. Alice earns nothing for finishing that Door in a muddle.
 
-Wonderland also scores 1 point when Alice is Late. At Prize-Giving, Sentences and Notices together can earn Wonderland up to 4 points. Pay Sentences first. Points for being Late or letting requirements pass are separate. See pp. 12–13 for the full order.
+Wonderland also scores 1 point when Alice is Late. At Prize-Giving, Wonderland is paid every Sentence and Notice in full. Points for being Late or letting requirements pass are separate. See pp. 12–13 for the full order.
 
 [Contents](#page-2)
 
@@ -405,11 +405,11 @@ The kit has 27 single-sided A4 sheets. Sheets 1–10 hold the two 40-card decks.
 
 Print at actual size and use matching opaque sleeves within each draw deck. Track resources, positions and used pieces with counters or a pencil. Use numbered slips for hidden pieces. Make extra labelled tokens as needed. Number copies of the same Figure so you can tell which one has already acted.
 
-**How many Doors?** Before the opening scene, agree how many Doors stay live at once. The ordinary game uses **four**. For an easier game for Alice, use **three**; for a harder one, use **five**. Wherever these rules say *the number of live Doors*, they mean the number you chose. Nothing else changes.
+**How many Doors?** Before the opening scene, agree how many Doors stay live at once. The ordinary game uses **four**. Three is a teaching game for new players, easier for Alice; for a harder one, use **five**. Wherever these rules say *the number of live Doors*, they mean the number you chose. Nothing else changes.
 
 1. **Build the Hall.** Lay the three Trials face up beside the board. Shuffle the ordinary Little Doors and deal the number of live Doors face up from left to right. These are the **live Doors**. The leftmost is the oldest. Mark their starting rows I, II, III, I and II in that order, stopping when the row is full: I, II, III and I for four. Shuffle the remaining Little Doors with the 9 ordinary Grand Doors. Lay 13 face up in order as the **Hall**, the Doors waiting to enter play. Set the rest aside unseen.
 
-2. **Receive the court.** Put the Queen of Hearts on the second Door, face up and unused, with 0 Temper. Starting at the leftmost Door, carry out its arrivals in order from row I through the row you marked. Do the same for each remaining Door. Put tokens on each Door equal to its printed Sentence award. If it lists Notice, mark one of those tokens for Notice. Set up tokens this way whenever a Door enters play.
+2. **Receive the court.** Put the Queen of Hearts on the second Door, face up and unused, with 0 Temper. Starting at the leftmost Door, carry out its arrivals in order from row I through the row you marked. Do the same for each remaining Door. If a Door lists Notice, put a Notice marker on it face up. Do this whenever a Door enters play.
 
 3. **Take your places.** Give Alice the Place **Thoughts of Dinah** at the Riverbank. Wonderland may place up to three face-up Figures at the opening Doors for free. You may choose the same Figure more than once. Use any free placements now. Each Door has one Personage space, one Wonderland Place space and four support spaces shared by Figures and Wonderland Companions. The visiting Alices and what they carry take none of these spaces.
 
@@ -440,7 +440,7 @@ Doors show their Quarter and may have a heart printed on them. Read ♥ as Heart
 | I | II | III | I |
 | oldest | Queen | may pay Notice | newest |
 
-For an easier game, deal only Doors 1–3. For a harder game, add a fifth Door at II.
+For the teaching game, deal only Doors 1–3. For a harder game, add a fifth Door at II.
 
 **Hall.** Lay 13 Doors face up in order. Overlap them so that every title shows.
 
@@ -448,7 +448,7 @@ Lift any Door to inspect it.
 
 **Trials.** Lay all three face up beside the board.
 
-**Set aside.** Leave the rest unseen: ten Doors in the ordinary game, eleven in the easier one, nine in the harder one.
+**Set aside.** Leave the rest unseen: ten Doors in the ordinary game, eleven in the teaching game, nine in the harder one.
 
 **Riverbank.** Put all six Alices and Thoughts of Dinah here.
 
@@ -524,7 +524,7 @@ A Pet Peeve can interrupt a daytime action. Wonderland objects and Alice answers
 | Soothe | Choose a Personage with at least 1 Temper, even one off-stage. Pay 1 Comfit and lower its Temper by up to 2. If it drops below 3, its tantrum ends. Keep its use and Peeve marks, and leave it face up or face down as before. |
 | Excuse | For 1 Comfit remove a Personage at exactly 0 Temper, including off-stage. Reveal a hidden one as it leaves. |
 | Send For a Figure | Pay 2 Comfits to put any named Figure face up, unused, at a live Door with a Wonderland Place and a free support space. |
-| Invent a Rule | Spend no Comfits. Choose a stage and close one route. Its other route must be open now and stays open on every row. Each stage can have one invented rule. It survives movement and tantrums and adds 1 to Alice’s clean award at that Door. A Trial has only one route per stage, so you cannot invent a rule there. |
+| Invent a Rule | Spend no Comfits. Choose a stage and close one route. Its other route must be open now and stays open on every row. Each stage can have one invented rule. It survives movement and tantrums and changes no award. A Trial has only one route per stage, so you cannot invent a rule there. |
 
 **Bring Dinah along.** Alice starts with the Place Thoughts of Dinah. During Wandering, spend one Turn and 1 Comfit there to bring Dinah to the Riverbank. When Alice chooses a Door, she may take Dinah as one of her two items. If an attempt asks for Nerve and the pocket is free, Dinah can add Nerve 1. That fills the pocket for this attempt. Mark Dinah used for the night. If Alice is Late, she loses Dinah even if Dinah never helped.
 
@@ -606,7 +606,7 @@ Suppose Painting the Roses Red (D17) is at row I. Wonderland has closed route A 
 | 2 | Make Sense of It, B, Curiosity 2 | Curious Alice leads. Both players pass. Curious Alice spends 1 Composure for Curiosity 2 and clears the stage. |
 | 3 | Have the Last Word, B, Tall 2 | Alice, Nine Feet High leads. Wonderland spends one Objection and 1 Comfit, marks the Card Soldier used and proposes Tall 3. Alice passes on a Retort. Apply the raise. Alice, Nine Feet High spends 1 Composure for Tall 2. The Cake adds Tall 2 in the pocket. Tall 4 meets Tall 3. Discard the Once Only Cake when the Try ends. |
 
-**Alice Kept Her Head.** At Prize-Giving she scores 2 for Painting the Roses Red and 1 for the rule Wonderland invented there. Remove the Door’s Sentence tokens.
+**Alice Kept Her Head.** At Prize-Giving she scores 2 for Painting the Roses Red. The rule Wonderland invented there adds nothing.
 
 If this is the first finished Door with a printed heart and no Trial has been chosen, Wonderland books a Trial. The heart on Painting the Roses Red affects cards only from row III, but its printed heart can book a Trial even at row I.
 
@@ -646,13 +646,13 @@ Follow the steps in order, stopping at step 7 if the game ends. Do this every Ch
 
 2. Note the outcomes. Before moving any Doors, note which one Alice finished cleanly or muddled through, if any. Every other Door on its final row is Sentenced, including one she visited and left unfinished. Read the awards and rewards from the board now.
 
-3. **Remove those Doors and take awards.** For a clean finish, give Alice the Door’s printed award plus 1 point for each rule Wonderland invented there. Alice also gets the printed clean reward. If the Riverbank already has four Places, Alice may discard one to make room or give up the new Place. Gaining a Place doesn’t bring its Companion with it. A muddled finish gives Alice no points or reward.
+3. **Remove those Doors and take awards.** For a clean finish, give Alice the Door’s printed award. Alice also gets the printed clean reward. If the Riverbank already has four Places, Alice may discard one to make room or give up the new Place. Gaining a Place doesn’t bring its Companion with it. A muddled finish gives Alice no points or reward.
 
-   Keep each Sentenced Door’s remaining tokens with it for step 5. After removing the Doors identified in step 2, Wonderland takes the printed Sentence rewards in the order it chooses, even if some Sentence points will go unpaid. Put a rewarded Place in an empty Place space on a surviving Door. If there isn’t one, put the Place off-stage. Book the Trial if the finish calls for it.
+   Each Sentenced Door pays its printed Sentence award at step 5, less 1 if its Notice marker is face down. After removing the Doors identified in step 2, Wonderland takes the printed Sentence rewards in the order it chooses. Put a rewarded Place in an empty Place space on a surviving Door. If there isn’t one, put the Place off-stage. Book the Trial if the finish calls for it.
 
-4. **List Notices.** Each surviving Door at or past its Notice row can pay 1 point if it still holds its marked token. Then carry out any instructions on a Door’s panel for this step.
+4. **List Notices.** Each surviving Door at or past its Notice row can pay 1 point if its Notice marker is still face up. Then carry out any instructions on a Door’s panel for this step.
 
-5. **Pay income.** Wonderland scores up to 4 points from Sentences and Notices combined. Pay Sentences oldest first, then Notices oldest first. If the next Sentence would take Wonderland past the four-point limit, pay only what still fits. Return unpaid Sentence tokens to the supply after this step. When a Notice is paid, move its marked token to Wonderland’s score. An unpaid Notice stays on its Door for a later Chapter. If the Door is eventually Sentenced, only the tokens still on it can pay. Concessions, Late points, clean awards and a card’s own points are outside the four-point limit.
+5. **Pay income.** Pay Wonderland every Sentence and every Notice in full. There is no limit. When a Notice is paid, turn its Door’s marker face down; a Notice pays only once.
 
 [Contents](#page-2)
 
@@ -664,13 +664,13 @@ Follow the steps in order, stopping at step 7 if the game ends. Do this every Ch
 
 8. Continue. If play continues, advance the Chapter and begin Morning.
 
-**Count a crowded Prize-Giving.** Wonderland has 6 points and Alice has 7. Alice finishes Painting the Roses Red cleanly. At step 3 she scores 2 for the Door and 1 for the invented rule, taking her to 10. Two other Doors are Sentenced with two tokens each. One Door still on the table is due to pay its Notice. At step 5 Wonderland takes four Sentence points and also reaches 10. The surviving Door keeps its unpaid Notice. At step 7 the players draw 10–10.
+**Count a crowded Prize-Giving.** Wonderland has 6 points and Alice has 8. Alice finishes Painting the Roses Red cleanly. At step 3 she scores 2 for the Door, taking her to 10; the rule Wonderland invented there adds nothing. Two other Doors are Sentenced, each with a Sentence award of 2, and neither has paid its Notice. One Door still on the table is due to pay its Notice. At step 5 Wonderland takes all five points, 4 for the Sentences and 1 for the Notice, and reaches 11. At step 7 Wonderland wins 11–10.
 
-What if the older Sentenced Door had three tokens? Take three from the older Door and one from the younger. Return the younger Door’s last token to the supply.
+What if one of the Sentenced Doors had already paid its Notice? Its Sentence pays one less, so Wonderland reaches 10 and the players draw 10–10.
 
 ##### Pack up a departed Door
 
-Put the Door in the resolved pile where both players can see it and mark why it left. Slide the surviving Doors left to close the gap. Clear the departed Door’s Hints and invented rules. If Alice finished it cleanly or in a muddle, or Wonderland Shut it, return the remaining point tokens. For a Sentence, follow steps 3 and 5 of Prize-Giving.
+Put the Door in the resolved pile where both players can see it and mark why it left. Slide the surviving Doors left to close the gap. Clear the departed Door’s Hints and invented rules. Its Notice marker leaves with it. For a Sentence, follow steps 3 and 5 of Prize-Giving.
 
 1. Bound Wonderland Companions and temporary Places leave play. On a clean finish, first discard trimmings attached to the Door or to its stationed Personage, Figures and Companions. Remove Wonderland’s Place there from play, even if it is permanent. Trimmings on the visitors return with them.
 
@@ -780,7 +780,7 @@ Use these cases when the table disagrees about what happens next. Each example s
 
 Slide the surviving Doors left to close a gap. Add each new Door on the right. When two Doors have something to resolve at the same time, start with the leftmost unless the rule gives another order. When a Door leaves, put it in the resolved pile where both players can see it. Mark why it left. Keep the set-aside Doors unseen and out of play. The Hall is the separate face-up line you deal from.
 
-Either player can consult the card definitions and both deck lists. You may both inspect the Riverbank, off-stage pieces, Trials and all face-up pieces that remain in play. Keep counters and scores in sight, including each Door’s row, remaining Sentence tokens, marked Notice token, invented rules and Hints. Show whether Wonderland has already used Put the Clock Back this Wandering.
+Either player can consult the card definitions and both deck lists. You may both inspect the Riverbank, off-stage pieces, Trials and all face-up pieces that remain in play. Keep counters and scores in sight, including each Door’s row, Notice marker, invented rules and Hints. Show whether Wonderland has already used Put the Clock Back this Wandering.
 
 Keep the order of each deck secret. Either player can count the other’s hand and inspect either discard pile. The cards in your hand are private, except for a publicly named Notion you took back. Keep that card face up beside your hand and count it in your hand size.
 
@@ -790,7 +790,7 @@ When you move or play a piece, say what kind it is, where it came from, where it
 
 Doors, Alices, Personages, Figures, Companions, pocket things, Places and trimmings all count as **lasting pieces**. A Notion is still a Notion while it waits up a sleeve. Discard it after use at the time the card or rule says.
 
-Use counters, a pencil or labelled slips to keep track of play. Track both players’ Comfits, Turns and scores, the Beats left in Alice’s visit and the Objections Wonderland can still spend. At a Door, track Hints, invented rules and point tokens. On a piece, track Composure, Temper, Flustered, use and Pet Peeve marks as needed. If counters or profile copies run out, make more with labelled slips. The printed limits on spaces at a Door or the Riverbank still apply.
+Use counters, a pencil or labelled slips to keep track of play. Track both players’ Comfits, Turns and scores, the Beats left in Alice’s visit and the Objections Wonderland can still spend. At a Door, track Hints, invented rules and the Notice marker. On a piece, track Composure, Temper, Flustered, use and Pet Peeve marks as needed. If counters or profile copies run out, make more with labelled slips. The printed limits on spaces at a Door or the Riverbank still apply.
 
 A lasting piece follows the same rules whether you use a card or a token for it. Return tokens that leave play to the supply. A card that leaves play goes to its owner’s discard pile unless its rule gives another destination. Departed Doors have their own pile.
 
@@ -890,7 +890,7 @@ To **Open a Door**, spend one Turn and 1 Comfit. Choose one of the first two Doo
 
 **Can I invent a rule at a Door that is already tight?** Yes, if the route that would stay open is open now. At The Lobster Quadrille from row III, only B is open at Find the Way In. Wonderland may close A here, leaving B open on every row. It can’t close B while A is closed. Either choice was available before row III.
 
-Spend one Turn to invent a rule. It costs no Comfits. Each stage can have one invented rule. It stays when the Door moves or a Personage throws a tantrum, sets off no Pet Peeve, and leaves when the Door departs. It adds 1 to Alice’s award only if she finishes cleanly. A Trial has only one route per stage, so it can’t take an invented rule.
+Spend one Turn to invent a rule. It costs no Comfits. Each stage can have one invented rule. It stays when the Door moves or a Personage throws a tantrum, sets off no Pet Peeve, and leaves when the Door departs. It changes no award. A Trial has only one route per stage, so it can’t take an invented rule.
 
 [Contents](#page-2)
 
@@ -926,11 +926,11 @@ At The Pool of Tears (D02), pocket things are barred at the first stage on both 
 
 ##### Notice and Sentence
 
-When an ordinary Door or Trial enters, mark one of its Sentence tokens. At Prize-Giving step 2, note which Doors are on their final row. A Door that moved back before this step is no longer due for Sentence, even if Alice Slipped Away or ran Late. Alice can finish a Door on its final row before this step. A clean or muddled finish removes it without a Sentence.
+When an ordinary Door or Trial that lists Notice enters, put its Notice marker on it face up. At Prize-Giving step 2, note which Doors are on their final row. A Door that moved back before this step is no longer due for Sentence, even if Alice Slipped Away or ran Late. Alice can finish a Door on its final row before this step. A clean or muddled finish removes it without a Sentence.
 
-If the four-point limit stops a surviving Door from paying its Notice, leave the marked token there. The Door may pay it in a later Chapter at or past its Notice row. If the Door retreats below Notice, wait until it reaches that row again. Wonderland keeps any Notice point it already collected.
+A Notice pays once, at the first Prize-Giving where its Door is at or past its Notice row; then turn the marker face down. If the Door retreats below Notice before it pays, wait until it reaches that row again. Wonderland keeps any Notice point it already collected.
 
-If Alice finishes a Door cleanly or in a muddle, or Wonderland Shuts it, return all its remaining tokens to the supply. If the Door is Sentenced, every token still on it counts towards its Sentence, including an unpaid Notice token. Pay up to the four-point limit and return the unpaid Sentence tokens to the supply.
+If the Door is Sentenced, it pays its printed Sentence award, less 1 if its Notice marker is face down. Every Sentence and Notice is paid in full; there is no limit.
 
 ##### When a requirement changes
 
@@ -1257,7 +1257,7 @@ WONDERLAND / ENCOUNTER REFERENCE
 
 When Alice chooses a Door to visit, Wonderland reads its opening aloud. Alice may answer in her own words. At Prize-Giving, read the ending for each clean finish, muddle or Sentence (p. 14).
 
-**Awards.** If a Door says “Clean / Sentence 2/2”, put two Sentence tokens on it. A clean finish earns Alice 2 points, plus 1 for each rule Wonderland invented at that Door.
+**Awards.** If a Door says “Clean / Sentence 2/2”, a clean finish earns Alice 2 points and a Sentence pays Wonderland 2, less 1 if the Door’s Notice has already paid. An invented rule changes no award.
 
 **Routes.** Choose an open route at each stage. Read the three letters on the Tight line in stage order. “Tight from III · A / B / B” means that from row III on, only A is open at the first stage, B at the second and B at the third. If Wonderland invented a rule at a stage, follow that rule there.
 
@@ -2524,7 +2524,7 @@ Tight from III · A / A / A. An invented rule takes precedence at its stage.
 
 ### The court and the three openers
 
-Lay the three Trials face up. Each shows a different moment in the Knave’s trial. Both players may look at them. Alice can consult them before she chooses whom to send. Each Trial is a Grand Door of the Court. Its heart (♥) is active from row I, Notice is at II and Sentence at III. Each Trial awards 3 points for a clean finish and has 3 Sentence tokens. Each stage has one route. The Trials have no arrivals or Place rewards, and Wonderland cannot Invent a Rule here. When Wonderland books one Trial, remove the other two.
+Lay the three Trials face up. Each shows a different moment in the Knave’s trial. Both players may look at them. Alice can consult them before she chooses whom to send. Each Trial is a Grand Door of the Court. Its heart (♥) is active from row I, Notice is at II and Sentence at III. Each Trial awards 3 points for a clean finish and a Sentence of 3. Each stage has one route. The Trials have no arrivals or Place rewards, and Wonderland cannot Invent a Rule here. When Wonderland books one Trial, remove the other two.
 
 T1 Who Stole the Tarts? The Rabbit unfolds the verses. There is no name at the end.
 
@@ -2641,7 +2641,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 **Beat six.** Clearing the last stage ends the visit. Slip Away flusters one visitor and ends the visit. Otherwise, if a stage is still open after Beat 6, Alice is **Late!** Wonderland scores 1. Every visitor becomes Flustered and Alice loses all carried Companions.
 
-**Prize-Giving.** Return unused Objections. Before moving Doors, note which Door Alice finished and which others are Sentenced. For a clean finish Alice scores the printed award plus 1 per invented rule there. A muddle earns her zero. List Notices due. Pay Wonderland up to 4 points from Sentences and Notices together. Pay Sentences first, then Notices, oldest first in each group. If more Doors remain than the number of live Doors, Wonderland chooses which to Shut together to leave that many. The Trial must stay. After both players score, the game ends if either has reached 10 or you’ve finished Chapter 10. The higher score wins. A tie is a draw.
+**Prize-Giving.** Return unused Objections. Before moving Doors, note which Door Alice finished and which others are Sentenced. For a clean finish Alice scores the printed award. A muddle earns her zero. List Notices due. Pay Wonderland every Sentence and Notice in full; a Sentence pays one less if its Notice has paid. If more Doors remain than the number of live Doors, Wonderland chooses which to Shut together to leave that many. The Trial must stay. After both players score, the game ends if either has reached 10 or you’ve finished Chapter 10. The higher score wins. A tie is a draw.
 
 **Trial.** When Alice finishes an ordinary Door with a printed heart (♥), cleanly or in a muddle, Wonderland books a Trial unless one has already been booked or entered play. Starting on Morning 3, admit the booked Trial in the first vacancy. If none has entered by Morning 5, Wonderland chooses one if necessary and admits it even on a full board.
 
@@ -2651,7 +2651,7 @@ Each Beat, Try the current stage, work a soft spot, Peek or Slip Away. For a Try
 
 ## Page 66
 
-MANUSCRIPT 0002.20261205T0126Z / USE WITH THE PRIZE-GIVING LEDGER
+MANUSCRIPT 0002.20261205T0204Z / USE WITH THE PRIZE-GIVING LEDGER
 
 ##### Your table record
 
@@ -2708,7 +2708,7 @@ Is there a Door, a role or a moment either of you would like to play again?
 
 ## Page 67
 
-SENTENCE FIRST / MANUSCRIPT 0002.20261205T0126Z · ALICE 0001.20261202T1153Z
+SENTENCE FIRST / MANUSCRIPT 0002.20261205T0204Z · ALICE 0001.20261202T1153Z
 
 ##### Credits and edition
 
@@ -5758,21 +5758,21 @@ TABLE REFERENCE · GUIDE PP. 12–13
 
 Keep the Door public. Show why it left and close the gap to the left.
 
-Clear its Hints and invented rules. Bound Wonderland Companions and temporary Places disappear.
+Clear its Hints and invented rules. Bound Wonderland Companions and temporary Places disappear. Its Notice marker leaves with it.
 
 ##### Clean finish
 
-Discard the trimmings attached to this Door and to any Personage, Figure or Companion stationed here. Remove Wonderland’s Place there from play, even if it is permanent. Trimmings on visitors return with them. Return remaining point tokens.
+Discard the trimmings attached to this Door and to any Personage, Figure or Companion stationed here. Remove Wonderland’s Place there from play, even if it is permanent. Trimmings on visitors return with them.
 
 ##### Muddled, Sentenced or Shut
 
-Discard the Door’s trimmings. Move its permanent Wonderland Place off-stage. Return remaining tokens on a muddled or Shut Door.
+Discard the Door’s trimmings. Move its permanent Wonderland Place off-stage.
 
-On a Sentence, keep the tokens with the Door until step 5.
+On a Sentence, note what the Door will pay at step 5: its printed Sentence award, less 1 if its Notice marker is face down.
 
 ##### Sentence income · step 5
 
-Wonderland scores up to 4 points from Sentences and Notices combined. Pay Sentences oldest first, in part if necessary. Then pay Notices oldest first. Move each paid Notice token to Wonderland’s score and leave each unpaid one on its Door. At the end of this step, return unpaid Sentence tokens to the supply.
+Pay Wonderland every Sentence and every Notice in full. There is no limit. Turn each paid Notice marker face down. A Sentence pays its printed award, less 1 if its Door’s Notice has paid.
 
 ##### Surviving pieces and prepared Notions
 
