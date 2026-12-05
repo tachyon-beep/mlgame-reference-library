@@ -747,7 +747,13 @@ A Door moves only during Morning, through Put the Clock Back, in a tantrum or wh
 
 ## Page 16
 
-If a piece gets the same keyword from several sources, the keyword counts once. A card’s printed exception applies to that card at its stated price and time. Its title, illustration or route caption gives no further permission.
+If a piece gets the same keyword from several sources, the keyword counts once.
+
+##### When a card and the rules disagree
+
+A card does exactly what it says, at the time and price it states. Where a card contradicts a rule, the card wins, but only while its own text is being carried out and only against the rule it contradicts. It changes no other card and nothing that happens later. A Door's panel works the same way, for both players, while that row is current.
+
+Some rules no card can change: two players, either of whom may give up the game; who owns and who uses each piece; what is public and what is secret, and that a name once shown stays known; six capabilities, levels 1 to 3 and at most three requirements on a route; nothing counts ♥ Doors or pieces; Wonderland never moves a Door forward unless Alice chooses it; the order of the steps of a Try and of Prize-Giving; how points are scored and when the winner is found; and what protects a Trial. A card printed against one of these is a misprint. Play it without that part, and the card list is corrected in the game’s next version. Titles, pictures, stories and route captions never add a rule. Keywords such as Once Only and Favour are shorthand for rules text and add nothing beyond it.
 
 ##### Where the inhabitants come from
 
@@ -773,12 +779,6 @@ A Place that arrives on a Door’s track is temporary. A Place gained as a rewar
 ### Rulings at the table
 
 Use these cases when the table disagrees about what happens next. Each example starts from its own position.
-
-#### When a card and the rules disagree
-
-A card does exactly what it says, at the time and price it states. Where a card contradicts a rule, the card wins, but only while its own text is being carried out and only against the rule it contradicts. It changes no other card and nothing that happens later. A Door's panel works the same way, for both players, while that row is current.
-
-Some rules no card can change: two players, either of whom may give up the game; who owns and who uses each piece; what is public and what is secret, and that a name once shown stays known; six capabilities, levels 1 to 3 and at most three requirements on a route; nothing counts ♥ Doors or pieces; Wonderland never moves a Door forward unless Alice chooses it; the order of the steps of a Try and of Prize-Giving; how points are scored and when the winner is found; and what protects a Trial. A card printed against one of these is a misprint. Play it without that part, and the card list is corrected in the game’s next version. Titles, pictures, stories and route captions never add a rule. Keywords such as Once Only and Favour are shorthand for rules text and add nothing beyond it.
 
 #### What both players can see
 
