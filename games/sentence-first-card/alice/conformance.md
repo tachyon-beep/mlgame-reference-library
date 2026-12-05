@@ -1,4 +1,4 @@
-# Alice 0001 conformance to Docket 0001
+# Sentence First conformance to Docket (serial 0002; reconciled from 0001)
 
 This record reconciles the supplied *Sentence First* two-player playtest edition 5 (30 November 2026) with issued Docket `0001.20261128T1215Z`. Alice `0001.20261130T0444Z` incorporates the Hint-window and optional-pocket rulings below. The witness positions give expected results for the next referee implementation and table walkthrough. References to Alice use the 94-page illustrated book’s PDF pagination. Alice’s replacement sheet 1 is book p. 68.
 

@@ -1,6 +1,6 @@
 # Bellweather Basin World Guide · serial register
 
-A serial is a formal release of the [setting bible](setting-bible.md). Serials are cut on purpose, never automatically. Between releases, each update to the bible is tracked as a timestamped version of the current serial, written `0001.<UTC time>`.
+A serial is a formal release of the [setting bible](setting-bible.md). Serials are cut on purpose, never automatically. Between releases, each update to the bible is tracked as a timestamped version of the current serial, written `<serial>.<UTC time>`.
 
 A game book names the lore version and the engine version it was built from, and it is authoritative only for that pairing. A game book is never authoritative by itself.
 
@@ -13,7 +13,7 @@ Built files are named `bellweather-basin-<serial>-<UTC time>-<part>` (John, 4 De
 | Serial | Released | What it is |
 |---|---|---|
 | 0001 | 28 November 2026, cut by John. It is version 0001.20261128T1154Z: commit d040230 on `rc2`, SHA-256 `e3bd741f4221b4c26c6a44df3c7c20e1a50008ce3d897acf05a287e0936f9225` | The first official Bellweather Basin setting bible: the setting text, chapter 8 "The Basin in detail", the open hooks and the formal invariants list |
-| 0002 | 1 December 2026 | Revised shared lore, now published as the World Guide and the subordinate Card Game Setting Guide |
+| 0002 | 1 December 2026; open (John, 5 December 2026: promoted into, not closed) | Revised shared lore, now published as the World Guide and the subordinate Card Game Setting Guide |
 
 ## Versions of serial 0002
 
@@ -22,7 +22,7 @@ Serial 0002 stays open (John, 5 December 2026: "we aren't closing 0002, just pro
 | Version | Change | Built files | Used by |
 |---|---|---|---|
 | 0002.20261130T1456Z | First 0002 printing of the World Guide (manuscript as of `dfe0134`) | [world guide](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf) | TOWS builds up to tows-card-0001-20261205T0119Z |
-| 0002.20261205T0126Z | Promoted as the current 0002 version (John, 5 December 2026). The manuscript gains this version line; no setting text changes since 0002.20261130T1456Z apart from the restored writer's note of 1 December, which the World Guide does not print | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | The One Who Stayed product serial 0002 (tows-card-0002-20261205T0126Z), on Docket 0002.20261205T0126Z |
+| 0002.20261205T0126Z | Promoted as the current 0002 version (John, 5 December 2026; commit `38345d6`; manuscript SHA-256 `c9d11276bdec6585876eeca50928b7eb4a2730e27125d68c253d9e23a7a8f5a5`). The manuscript gains this version line; no setting text changes since 0002.20261130T1456Z apart from the writer's note restored on 30 November at 16:09 UTC (`bc3d5cb`), which the World Guide does not print | [bellweather-basin-0002-20261205T0126Z-world-guide.pdf](bellweather-basin-0002-20261205T0126Z-world-guide.pdf) | The One Who Stayed product serial 0002 (tows-card-0002-20261205T0126Z), on Docket 0002.20261205T0126Z |
 
 ## Changes in serial 0002
 
@@ -37,7 +37,7 @@ Manuscript SHA-256 for the first printing was `b44909ba2f674ddaa21f43f8dd6f80ac8
 
 ### Documentation hierarchy · 1 December 2026
 
-The former Setting Bible is now [Bellweather Basin: World Guide](bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](../../games/tows-card/print-and-play/tows-card-0001-20261205T0119Z-setting-guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
+The former Setting Bible is now [Bellweather Basin: World Guide](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/settings/bellweather-basin/bellweather-basin-0002-20261130T1456Z-world-guide.pdf). The former Setting Companion is now [The One Who Stayed: Card Game Setting Guide](https://github.com/tachyon-beep/mlgame-reference-library/blob/9e0beacce6484c3565d25211123667549b5958a6/games/tows-card/print-and-play/tows-card-0001-20261205T0119Z-setting-guide.pdf). The card guide carries the shared premise and crew into the programs, outcomes and design notes for this game. The full histories and possible futures belong to the World Guide. Both guides retain lore serial 0002. The world manuscript for this printing has SHA-256 `c31d9b397384643b97329bcf5f43ed1052fadb2d3733c09455142f2e88ab5bbd`.
 
 ### Content retention check · 1 December 2026
 
@@ -82,7 +82,8 @@ Add a row for each pushed update to the bible: the UTC time of the commit, its s
 
 | Game | Lore version | Engine serial |
 |---|---|---|
-| The One Who Stayed card game (RC2) | 0001 as released (0001.20261128T1154Z); books rebuilt from it | Card engine rules 0001 (see `engines/card/rules/SERIALS.md`) |
+| The One Who Stayed card game, product serial 0002 (tows-card-0002-20261205T0126Z) | 0002.20261205T0126Z | Docket 0002.20261205T0126Z (see `engines/card/rules/SERIALS.md`) |
+| The One Who Stayed card game, product serial 0001 (typeset edition 0001.20261128T1434Z) | 0001 as released (0001.20261128T1154Z) | Docket 0001.20261128T1215Z |
 
 ## Cutting a new serial
 

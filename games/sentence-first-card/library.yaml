@@ -4,7 +4,7 @@ title: Sentence First (Alice card game)
 engine: card
 setting: sentence-first
 # Imported 4 December 2026 from tachyon-beep/sentence-first with full history
-# (default branch codex/playtest-readiness at 607de1c). Authoritative edition:
+# (default branch codex/playtest-readiness at 607de1c). Imported as
 # Alice 0001, player's manuscript 0001.20261204T1545Z (1739Z without the AI
 # plates) on Docket 0001.20261128T1215Z (engines/card/rules/). The working
 # manuscript alice/manual/manual.md is serial 0002 (open), version
